@@ -1,0 +1,31 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "fixture",
+  "title": "Fixture deck",
+  "questions": [
+    {
+      "id": "c",
+      "type": "command",
+      "prompt": "Type it.",
+      "match": "math",
+      "accept": [
+        "2 +",
+        "x = 1",
+        "(x+1)(x+2)"
+      ],
+      "form": "expanded",
+      "tolerance": -1,
+      "caseSensitive": true
+    },
+    {
+      "id": "d",
+      "type": "command",
+      "prompt": "Type it.",
+      "match": "math",
+      "accept": [
+        "1"
+      ],
+      "form": "neat"
+    }
+  ]
+}

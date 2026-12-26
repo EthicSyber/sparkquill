@@ -17,6 +17,7 @@ from typing import Any, Callable, Iterator, TextIO
 
 from .engine import QuizSession
 from .errors import ErrorCode, QuizStateError
+from .mathkit.tex import plain_text
 from .models import Deck
 
 CODES = {"cyan": "38;5;51", "magenta": "38;5;199", "lime": "38;5;48", "amber": "38;5;214",
@@ -54,6 +55,7 @@ class Console:
 
     def wrap(self, text: str, indent: str = "", *styles: str) -> None:
         """Word-wrap ``text``; continuation lines line up under the first line's text."""
+        text = plain_text(text)
         hang = " " * len(indent)
         first = True
         for para in text.split("\n"):
@@ -150,7 +152,7 @@ DEFAULT_SHELL = {"cisco-ios": "Router#", "bash": "$", "powershell": "PS>", "pyth
 
 def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str], elapsed: Callable[[], float]):
     """Read a typed answer for a command question; None means the player quit."""
-    label = q.language.replace("cisco-ios", "Cisco IOS") if q.language else "terminal"
+    label = q.language.replace("cisco-ios", "Cisco IOS") if q.language else "math, such as 3/4, x^2 or sqrt(2)" if q.is_math else "terminal"
     c.line(f"  type your answer · {label} · {'an empty line' if q.multiline else 'Enter'} to run", "muted")
     while True:
         try:
@@ -168,7 +170,7 @@ def _ask_typed(c: Console, session: QuizSession, q, read: Callable[[str], str], 
 def _briefing(c: Console, text: str, read: Callable[[str], str], ready: str) -> bool:
     """Show a lesson. Returns False if the player quit instead of pressing Enter."""
     c.line(" BRIEFING ", "bold", "magenta")
-    for para in text.split("\n"):
+    for para in plain_text(text).split("\n"):
         for ln in textwrap.wrap(para, c.width - 2, drop_whitespace=False) or [""]:
             c.line(f"│ {ln.rstrip()}".rstrip(), "magenta")
     try:
@@ -188,7 +190,7 @@ def _show_typed(c: Console, q, outcome) -> None:
     else:
         c.line("ACCESS DENIED", "bold", "red")
         label = "Example" if q.example else "Pattern" if q.match == "regex" else "Accepted"
-        for a in (q.example,) if q.example else q.accept:
+        for a in (q.right_text,) if q.example or q.is_math else q.accept:
             c.wrap(f"{label}:\n{a}" if "\n" in a else f"{label}: {a}", "  ", "lime")
     if q.explanation:
         c.wrap(q.explanation, "  ", "muted")
@@ -235,6 +237,8 @@ def play(deck: Deck, session: QuizSession, *, console: Console | None = None,
             c.exhibit(q.code)
         if q.image:
             c.wrap(q.image_alt, "  [picture] ", "cyan")
+        if q.graph:
+            c.wrap(q.graph_alt, "  [graph] ", "cyan")
         started = clock()
 
         def elapsed() -> float:
@@ -296,6 +300,8 @@ def _play_exam(deck: Deck, session: QuizSession, c: Console, read: Callable[[str
             c.exhibit(q.code)
         if q.image:
             c.wrap(q.image_alt, "  [picture] ", "cyan")
+        if q.graph:
+            c.wrap(q.graph_alt, "  [graph] ", "cyan")
         if q.multiline:
             c.line("  an empty line ends your answer", "muted")
         _show_choices(c, q, shown)

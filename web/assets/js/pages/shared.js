@@ -7,6 +7,7 @@
  */
 import { boot } from '../ui/shell.js';
 import { countAction } from '../ui/actions.js';
+import '../core/math/kit.js';
 import { $, DIFFICULTY_LABEL, h, mount, richText } from '../ui/dom.js';
 import { report, showFault, toast, toastError } from '../ui/fault.js';
 import { PLATFORM_LABEL, SHELL_LABEL, clock } from '../ui/labgrid.js';

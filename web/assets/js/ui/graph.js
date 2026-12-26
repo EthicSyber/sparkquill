@@ -1,0 +1,586 @@
+/**
+ * Draws the graphs and shapes that core/math/graph.js reads, as SVG with no library.
+ *
+ * `graphView(text)` gives a figure: the drawing, a slider for each `slider` line, points
+ * to drag (or to move with the arrow keys) for each `drag` line, and the values of the
+ * `show` lines. Every word is set as text, so nothing from a deck becomes markup.
+ */
+import { MathError } from '../core/errors.js';
+import { compileReal, evalf, mul, num } from '../core/math/expr.js';
+import { parseGraph } from '../core/math/graph.js';
+import { onlyThese } from '../core/math/algebra.js';
+import { h, mount } from './dom.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const MIN_HEIGHT = 240;
+const MAX_HEIGHT = 460;
+/** Far outside every drawing, and still a number that browsers can draw. */
+const FAR = 5000;
+const SERIES = 5;
+
+let made = 0;
+
+function s(tag, attrs = {}, ...inside) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+  el.append(...inside);
+  return el;
+}
+
+/** The real value of a compiled expression, or NaN where it has none. */
+const real = (f) => (env) => {
+  try {
+    return f(env);
+  } catch (err) {
+    onlyThese(err, MathError);
+    return NaN;
+  }
+};
+
+/** A number for people: at most `digits` digits after the point, no "-0". */
+function pretty(v, digits = 3) {
+  if (!Number.isFinite(v)) return 'undefined';
+  return String(Number(v.toFixed(digits)) + 0).replace('-', '−');
+}
+
+function niceStep(rough) {
+  const size = 10 ** Math.floor(Math.log10(rough));
+  return [1, 2, 5, 10].find((m) => m * size >= rough * 0.999) * size;
+}
+
+/** Where the grid lines go, each with its label. A step such as pi/2 keeps its name. */
+function ticks([low, high], pixels, step) {
+  const out = [];
+  let size = step ? evalf(step) : niceStep((high - low) / Math.max(2, pixels / 60));
+  let every = 1;
+  if (step) {
+    if ((high - low) / size > 200) size = (high - low) / 10;
+    else while (((high - low) / (size * every)) * 34 > pixels) every += 1;
+  }
+  for (let k = Math.ceil(low / size - 1e-9); k * size <= high + size * 1e-9; k += 1) {
+    const label =
+      k % every
+        ? ''
+        : step
+          ? String(mul(step, num(k)))
+              .replaceAll('pi', 'π')
+              .replaceAll('*', '')
+          : String(Number((k * size).toPrecision(10)));
+    out.push({ at: k * size, label: label.replace('-', '−') });
+  }
+  return out;
+}
+
+/** Everything a drawing needs, with each expression as a quick function. */
+function prepare(graph) {
+  const go = (v) => (Array.isArray(v) ? v.map(go) : v && typeof v === 'object' ? real(compileReal(v)) : v);
+  let series = 0;
+  return graph.items.map((item) => {
+    const out = { ...item };
+    for (const key of ['at', 'value', 'span', 'radius', 'points']) if (item[key]) out[key] = go(item[key]);
+    const isPlain = ['point', 'drag', 'text', 'show', 'angle'].includes(item.kind);
+    out.series = isPlain ? null : series++ % SERIES;
+    return out;
+  });
+}
+
+/** Pixels for numbers, for one size of the drawing. */
+function makeScale(graph, width) {
+  let { x, y } = graph;
+  let height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, width * 0.7));
+  if (graph.equal) {
+    height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, (width * (y[1] - y[0])) / (x[1] - x[0])));
+    // The same scale both ways: show more of the axis that has room to spare.
+    const unit = Math.min(width / (x[1] - x[0]), height / (y[1] - y[0]));
+    const grow = ([a, b], pixels) => {
+      const more = (pixels / unit - (b - a)) / 2;
+      return [a - more, b + more];
+    };
+    x = grow(x, width);
+    y = grow(y, height);
+  }
+  const clamp = (v) => (Number.isNaN(v) ? v : Math.max(-FAR, Math.min(FAR, v)));
+  return {
+    width,
+    height,
+    x,
+    y,
+    px: (v) => clamp(((v - x[0]) / (x[1] - x[0])) * width),
+    py: (v) => clamp(height - ((v - y[0]) / (y[1] - y[0])) * height),
+    fromX: (p) => x[0] + (p / width) * (x[1] - x[0]),
+    fromY: (p) => y[1] - (p / height) * (y[1] - y[0]),
+  };
+}
+
+/** Whether the curve jumps between two samples, instead of being steep there. */
+function jumps(f, a, b, fa, fb) {
+  const gap = Math.abs(fb - fa);
+  for (let i = 0; i < 24; i += 1) {
+    const m = (a + b) / 2;
+    const fm = f(m);
+    if (!Number.isFinite(fm)) return true;
+    if (Math.abs(fm - fa) > Math.abs(fb - fm)) [b, fb] = [m, fm];
+    else [a, fa] = [m, fm];
+  }
+  return Math.abs(fb - fa) > gap * 0.5;
+}
+
+/** The runs of points of y = f(x), split where it has no value or jumps. */
+function sample(scale, f, low, high) {
+  const count = Math.max(2, Math.ceil((scale.px(high) - scale.px(low)) / 1.5));
+  const runs = [[]];
+  let last = null;
+  for (let i = 0; i <= count; i += 1) {
+    const x = low + ((high - low) * i) / count;
+    const y = f(x);
+    if (!Number.isFinite(y)) {
+      if (last) runs.push([]);
+      last = null;
+      continue;
+    }
+    if (last && Math.abs(scale.py(y) - scale.py(last[1])) > 30 && jumps(f, last[0], x, last[1], y)) runs.push([]);
+    last = [x, y];
+    runs.at(-1).push(last);
+  }
+  return runs.filter((r) => r.length);
+}
+
+const path = (scale, points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${scale.px(x).toFixed(2)},${scale.py(y).toFixed(2)}`).join('');
+const allFinite = (...vs) => vs.flat().every(Number.isFinite);
+
+/** The two far ends of the line through two points. */
+function stretch(scale, [x1, y1], [x2, y2]) {
+  const reach =
+    (2 * (Math.abs(scale.x[1] - scale.x[0]) + Math.abs(scale.y[1] - scale.y[0]) + Math.abs(x1) + Math.abs(y1))) / (Math.hypot(x2 - x1, y2 - y1) || 1);
+  const [dx, dy] = [(x2 - x1) * reach, (y2 - y1) * reach];
+  return [
+    [x1 - dx, y1 - dy],
+    [x1 + dx, y1 + dy],
+  ];
+}
+
+function arrowHead(scale, from, to) {
+  const [x1, y1, x2, y2] = [scale.px(from[0]), scale.py(from[1]), scale.px(to[0]), scale.py(to[1])];
+  const turn = Math.atan2(y2 - y1, x2 - x1);
+  const corner = (by) => `${(x2 - 11 * Math.cos(turn + by)).toFixed(2)},${(y2 - 11 * Math.sin(turn + by)).toFixed(2)}`;
+  return `M${corner(0.45)}L${x2.toFixed(2)},${y2.toFixed(2)}L${corner(-0.45)}`;
+}
+
+/** The mark of an angle: an arc, or a small square for 90 degrees. */
+function angleMark(scale, [a, b, c]) {
+  const at = [scale.px(b[0]), scale.py(b[1])];
+  const turn = (p) => Math.atan2(scale.py(p[1]) - at[1], scale.px(p[0]) - at[0]);
+  const [from, to] = [turn(a), turn(c)];
+  let sweep = to - from;
+  if (sweep > Math.PI) sweep -= 2 * Math.PI;
+  if (sweep < -Math.PI) sweep += 2 * Math.PI;
+  const on = (angle, r) => `${(at[0] + r * Math.cos(angle)).toFixed(2)},${(at[1] + r * Math.sin(angle)).toFixed(2)}`;
+  const middle = from + sweep / 2;
+  const dot = (a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1]);
+  const isSquare = Math.abs(dot) < 1e-9 * (1 + Math.hypot(a[0] - b[0], a[1] - b[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]));
+  const d = isSquare ? `M${on(from, 14)}L${on(middle, 14 * Math.SQRT2)}L${on(to, 14)}` : `M${on(from, 22)}A22,22 0 0 ${sweep > 0 ? 1 : 0} ${on(to, 22)}`;
+  return { d, text: [at[0] + 38 * Math.cos(middle), at[1] + 38 * Math.sin(middle)] };
+}
+
+class Drawing {
+  constructor(graph, items, env, scale, id) {
+    Object.assign(this, { graph, items, env, scale, id });
+    this.back = s('g', { 'clip-path': `url(#${id})` });
+    this.front = s('g');
+  }
+
+  stroke(item, d, className = 'graph__line') {
+    this.back.append(s('path', { class: `${className} viz-c${item.series}`, d }));
+  }
+
+  fill(item, d) {
+    this.back.append(s('path', { class: `graph__fill viz-c${item.series}`, d }));
+  }
+
+  /** Words next to a place, kept inside the drawing. */
+  words(text, px, py, className = 'graph__label') {
+    if (!text || !allFinite(px, py) || px < 0 || px > this.scale.width || py < 0 || py > this.scale.height) return;
+    const isRight = px > this.scale.width - 10 - text.length * 8;
+    this.front.append(
+      s(
+        'text',
+        {
+          class: className,
+          x: (px + (isRight ? -9 : 9)).toFixed(1),
+          y: Math.min(this.scale.height - 6, Math.max(14, py - 9)).toFixed(1),
+          'text-anchor': isRight ? 'end' : null,
+        },
+        text,
+      ),
+    );
+  }
+
+  spot([x, y], text) {
+    this.words(text, this.scale.px(x), this.scale.py(y));
+  }
+
+  of(point) {
+    return point.map((f) => f(this.env));
+  }
+
+  draw(item) {
+    this[item.kind]?.(item);
+  }
+
+  graphOf(item) {
+    return (x) => item.value({ ...this.env, x });
+  }
+
+  ends(item) {
+    if (!item.span) return this.scale.x;
+    const [a, b] = this.of(item.span);
+    return allFinite(a, b) ? [Math.max(Math.min(a, b), this.scale.x[0]), Math.min(Math.max(a, b), this.scale.x[1])] : [0, 0];
+  }
+
+  function(item) {
+    const { scale } = this;
+    const [low, high] = this.ends(item);
+    if (low >= high) return;
+    const runs = sample(scale, this.graphOf(item), low, high);
+    this.stroke(item, runs.map((r) => path(scale, r)).join(''));
+    if (!item.label) return;
+    // The label goes to the last place where the curve is well inside the drawing.
+    const inside = runs.flat().filter(([x, y]) => scale.px(x) < scale.width - 30 && scale.py(y) > 20 && scale.py(y) < scale.height - 12);
+    if (inside.length) this.spot(inside.at(-1), item.label);
+  }
+
+  vertical(item) {
+    const x = item.value(this.env);
+    if (!Number.isFinite(x)) return;
+    this.stroke(item, path(this.scale, [[x, this.scale.y[0]], [x, this.scale.y[1]]])); // prettier-ignore
+    this.words(item.label, this.scale.px(x), 24);
+  }
+
+  shade(item) {
+    const { scale } = this;
+    const isMore = item.op[0] === '>';
+    const edge = item.op.length === 1 ? 'graph__line graph__line--open' : 'graph__line';
+    if (item.axis === 'x') {
+      const x = item.value(this.env);
+      if (!Number.isFinite(x)) return;
+      const [y1, y2] = scale.y;
+      const far = isMore ? Math.max(x, scale.x[1]) : Math.min(x, scale.x[0]);
+      this.fill(item, `${path(scale, [[x, y1], [x, y2], [far, y2], [far, y1]])}Z`); // prettier-ignore
+      this.stroke(item, path(scale, [[x, y1], [x, y2]]), edge); // prettier-ignore
+      this.words(item.label, scale.px(x), 24);
+      return;
+    }
+    const f = this.graphOf(item);
+    const far = isMore ? scale.y[1] : scale.y[0];
+    const past = (y) => (isMore ? Math.max(y, far) : Math.min(y, far));
+    const runs = sample(scale, f, ...scale.x);
+    for (const run of runs) {
+      const end = run.at(-1);
+      const top = Math[isMore ? 'max' : 'min'](...run.map(([, y]) => past(y)));
+      this.fill(item, `${path(scale, [...run, [end[0], top], [run[0][0], top]])}Z`);
+    }
+    this.stroke(item, runs.map((r) => path(scale, r)).join(''), edge);
+    const middle = runs.flat().find(([x, y]) => scale.px(x) > scale.width * 0.1 && scale.py(y) > 20 && scale.py(y) < scale.height - 12);
+    if (middle) this.spot(middle, item.label);
+  }
+
+  area(item) {
+    const [low, high] = this.ends(item);
+    if (low >= high) return;
+    const runs = sample(this.scale, this.graphOf(item), low, high);
+    for (const run of runs) {
+      const d = path(this.scale, [[run[0][0], 0], ...run, [run.at(-1)[0], 0]]);
+      this.fill(item, `${d}Z`);
+      this.stroke(item, d);
+    }
+    const all = runs.flat();
+    if (all.length) this.spot([(low + high) / 2, all[Math.floor(all.length / 2)][1] / 2], item.label);
+  }
+
+  curve(item) {
+    const [low, high] = this.of(item.span);
+    if (!allFinite(low, high)) return;
+    const runs = [[]];
+    for (let i = 0; i <= 600; i += 1) {
+      const env = { ...this.env, [item.letter]: low + ((high - low) * i) / 600 };
+      const at = item.at.map((f) => f(env));
+      if (allFinite(at)) runs.at(-1).push(at);
+      else if (runs.at(-1).length) runs.push([]);
+    }
+    this.stroke(item, runs.map((r) => path(this.scale, r)).join(''));
+    if (runs[0].length) this.spot(runs[0][Math.floor(runs[0].length / 8)], item.label);
+  }
+
+  circle(item) {
+    const [x, y] = this.of(item.at);
+    const r = Math.abs(item.radius(this.env));
+    if (!allFinite(x, y, r)) return;
+    const { scale } = this;
+    const size = { cx: scale.px(x), cy: scale.py(y), rx: Math.abs(scale.px(x + r) - scale.px(x)), ry: Math.abs(scale.py(y + r) - scale.py(y)) };
+    this.back.append(s('ellipse', { class: `graph__line viz-c${item.series}`, ...size }));
+    this.spot([x + r * Math.SQRT1_2, y + r * Math.SQRT1_2], item.label);
+  }
+
+  between(item, points) {
+    this.stroke(item, path(this.scale, points));
+    const [[x1, y1], [x2, y2]] = points;
+    this.spot([(x1 + x2) / 2, (y1 + y2) / 2], item.label);
+  }
+
+  segment(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (allFinite(...points)) this.between(item, points);
+  }
+
+  line(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    this.stroke(item, path(this.scale, stretch(this.scale, ...points)));
+    this.spot(points[1], item.label);
+  }
+
+  vector(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    this.between(item, points);
+    this.stroke(item, arrowHead(this.scale, ...points));
+  }
+
+  polygon(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    const d = `${path(this.scale, points)}Z`;
+    this.fill(item, d);
+    this.stroke(item, d);
+    const middle = (i) => points.reduce((sum, p) => sum + p[i], 0) / points.length;
+    this.spot([middle(0), middle(1)], item.label);
+  }
+
+  angle(item) {
+    const points = item.points.map((p) => this.of(p));
+    if (!allFinite(...points)) return;
+    const mark = angleMark(this.scale, points);
+    this.back.append(s('path', { class: 'graph__angle', d: mark.d }));
+    if (item.label) this.front.append(s('text', { class: 'graph__label', x: mark.text[0], y: mark.text[1] + 4, 'text-anchor': 'middle' }, item.label));
+  }
+
+  point(item) {
+    const at = this.of(item.at);
+    if (!allFinite(at)) return;
+    this.front.append(s('circle', { class: 'graph__point', cx: this.scale.px(at[0]), cy: this.scale.py(at[1]), r: 4.5 }));
+    this.spot(at, item.label || item.name);
+  }
+
+  text(item) {
+    const at = this.of(item.at);
+    if (allFinite(at))
+      this.front.append(s('text', { class: 'graph__label', x: this.scale.px(at[0]), y: this.scale.py(at[1]) + 4, 'text-anchor': 'middle' }, item.label));
+  }
+
+  grid() {
+    const { scale, graph } = this;
+    const { width, height } = scale;
+    const out = s('g', { 'aria-hidden': 'true' });
+    const zeroX = scale.px(0);
+    const zeroY = scale.py(0);
+    const labelY = Math.min(height - 5, Math.max(13, zeroY + 14));
+    const labelX = Math.min(width - 5, Math.max(28, zeroX - 5));
+    for (const { at, label } of ticks(scale.x, width, graph.xstep)) {
+      const x = scale.px(at);
+      out.append(s('path', { class: at === 0 ? 'graph__axis' : 'graph__grid', d: `M${x.toFixed(2)},0V${height}` }));
+      if (at !== 0 && label && x > 12 && x < width - 12) out.append(s('text', { class: 'graph__tick', x, y: labelY, 'text-anchor': 'middle' }, label));
+    }
+    for (const { at, label } of ticks(scale.y, height, graph.ystep)) {
+      const y = scale.py(at);
+      out.append(s('path', { class: at === 0 ? 'graph__axis' : 'graph__grid', d: `M0,${y.toFixed(2)}H${width}` }));
+      if (at !== 0 && label && y > 12 && y < height - 8) out.append(s('text', { class: 'graph__tick', x: labelX, y: y + 4, 'text-anchor': 'end' }, label));
+    }
+    return out;
+  }
+}
+
+/** The figure for a graph. Throws a GraphError when the text can't be drawn. */
+export function graphView(text) {
+  const graph = parseGraph(text);
+  const items = prepare(graph);
+  const id = `graph-${(made += 1)}`;
+  const drags = items.filter((i) => i.kind === 'drag');
+  const shows = items.filter((i) => i.kind === 'show');
+  const start = () => ({
+    sliders: Object.fromEntries(graph.sliders.map((v) => [v.name, v.value])),
+    places: Object.fromEntries(drags.map((d) => [d.name, d.at.map((f) => f({}))])),
+  });
+  let state = start();
+  let scale = makeScale(graph, 640);
+  let frame = 0;
+
+  const drawn = s('g');
+  const clip = s('rect', { x: 0, y: 0 });
+  const svg = s(
+    'svg',
+    { class: 'graph__svg', role: drags.length ? 'group' : 'img', 'aria-label': graph.alt },
+    s('defs', {}, s('clipPath', { id }, clip)),
+    drawn,
+  );
+  const board = h('div', { class: 'graph__board' }, svg);
+  const values = shows.map(() => h('strong', { class: 'graph__value' }));
+  const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' });
+
+  const handles = drags.map((d) => {
+    const el = s(
+      'g',
+      { class: 'graph__handle', tabindex: '0', role: 'button' },
+      s('circle', { class: 'graph__grip', r: 20 }),
+      s('circle', { class: 'graph__ring', r: 10 }),
+      s('circle', { class: 'graph__dot', r: 5 }),
+    );
+    el.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      el.focus({ preventScroll: true });
+      el.setPointerCapture(event.pointerId);
+      const move = (e) => {
+        const box = svg.getBoundingClientRect();
+        put(d, [scale.fromX(e.clientX - box.left), scale.fromY(e.clientY - box.top)]);
+      };
+      const stop = () => {
+        el.removeEventListener('pointermove', move);
+        say(d);
+      };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('lostpointercapture', stop, { once: true });
+    });
+    el.addEventListener('keydown', (event) => {
+      const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+      if (!by || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const times = event.shiftKey ? 5 : 1;
+      const [x, y] = state.places[d.name];
+      put(d, [x + by[0] * times * stepOf(d, 'x'), y + by[1] * times * stepOf(d, 'y')]);
+      say(d);
+    });
+    return el;
+  });
+  svg.append(...handles);
+
+  const stepOf = (d, axis) => d.step ?? niceStep((graph[axis][1] - graph[axis][0]) / 100);
+  const placeText = (d) => `(${state.places[d.name].map((v) => pretty(v)).join(', ')})`;
+  const say = (d) => {
+    live.textContent = `${d.name} is at ${placeText(d)}.`;
+  };
+  /** Move a point to the nearest place on its steps, inside the drawing. */
+  function put(d, to) {
+    state.places[d.name] = to.map((v, i) => {
+      const axis = i ? 'y' : 'x';
+      const step = stepOf(d, axis);
+      const [low, high] = graph[axis];
+      const k = Math.min(Math.floor(high / step + 1e-9), Math.max(Math.ceil(low / step - 1e-9), Math.round(v / step)));
+      return Number((k * step).toPrecision(12)) + 0;
+    });
+    redraw();
+  }
+
+  /** The values of the letters: the sliders, then the points, each from the ones above it. */
+  function environment() {
+    const env = { ...state.sliders };
+    for (const item of items) {
+      if (!item.name || (item.kind !== 'point' && item.kind !== 'drag')) continue;
+      const at = item.kind === 'drag' ? state.places[item.name] : item.at.map((f) => f(env));
+      env[`${item.name}_x`] = at[0];
+      env[`${item.name}_y`] = at[1];
+    }
+    return env;
+  }
+
+  function draw() {
+    const env = environment();
+    clip.setAttribute('width', scale.width);
+    clip.setAttribute('height', scale.height);
+    svg.setAttribute('viewBox', `0 0 ${scale.width} ${scale.height}`);
+    const drawing = new Drawing(graph, items, env, scale, id);
+    for (const item of items) drawing.draw(item);
+    drags.forEach((d, i) => {
+      const at = state.places[d.name];
+      handles[i].setAttribute('transform', `translate(${scale.px(at[0]).toFixed(2)} ${scale.py(at[1]).toFixed(2)})`);
+      handles[i].setAttribute('aria-label', `Point ${d.name} at ${placeText(d)}. Move it with the arrow keys.`);
+      drawing.spot(at, d.label || d.name);
+    });
+    drawn.replaceChildren(drawing.grid(), drawing.back, drawing.front);
+    shows.forEach((item, i) => {
+      values[i].textContent = pretty(item.value(env));
+    });
+  }
+  function redraw() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  }
+
+  const inputs = graph.sliders.map((v) => {
+    const out = h('output', { class: 'graph__value' }, pretty(v.value));
+    const input = h('input', { type: 'range', min: String(v.min), max: String(v.max), step: String(v.step), value: String(v.value) });
+    const set = (value) => {
+      state.sliders[v.name] = value;
+      out.textContent = pretty(value);
+      input.setAttribute('aria-valuetext', pretty(value));
+    };
+    input.addEventListener('input', () => {
+      set(Number(input.value));
+      redraw();
+    });
+    const reset = () => {
+      input.value = String(v.value);
+      set(v.value);
+    };
+    return { reset, el: h('label', { class: 'graph__slider' }, h('span', { class: 'graph__name' }, v.name), input, out) };
+  });
+  const isLive = Boolean(inputs.length || drags.length);
+  const reset = h('button', { class: 'btn btn--ghost btn--small', type: 'button' }, 'Reset');
+  reset.addEventListener('click', () => {
+    state = start();
+    for (const i of inputs) i.reset();
+    redraw();
+  });
+
+  draw();
+  new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (!width || width === scale.width) return;
+    scale = makeScale(graph, width);
+    redraw();
+  }).observe(board);
+
+  return h(
+    'figure',
+    { class: 'graph' },
+    graph.title ? h('figcaption', { class: 'graph__title' }, graph.title) : null,
+    board,
+    shows.length
+      ? h(
+          'p',
+          { class: 'graph__shows', 'aria-live': 'polite' },
+          shows.map((item, i) => h('span', { class: 'graph__show' }, `${item.label} = `, values[i])),
+        )
+      : null,
+    isLive ? h('div', { class: 'graph__controls' }, inputs.map((i) => i.el), reset) : null, // prettier-ignore
+    drags.length ? h('p', { class: 'graph__hint muted' }, 'Drag a ringed point, or select it with Tab and use the arrow keys.') : null,
+    live,
+  );
+}
+
+/** Swap the figures that `sparkquill build` wrote for drawings. */
+export function drawGraphs(root) {
+  for (const figure of root.querySelectorAll('figure[data-graph]')) figure.replaceWith(graphView(figure.dataset.graph));
+}
+
+/** Show a graph that may still be wrong, for people who are writing one. */
+export function previewGraph(box, text) {
+  if (!text.trim()) return mount(box);
+  try {
+    return mount(box, graphView(text));
+  } catch (err) {
+    onlyThese(err, MathError);
+    const lines = err.issues?.length ? err.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`) : [err.message];
+    return mount(box, h('p', { class: 'graph__problem' }, lines.join(' · ')));
+  }
+}

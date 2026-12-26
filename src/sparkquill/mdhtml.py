@@ -2,7 +2,9 @@
 
 Only the Markdown the docs use is supported: ATX headings, paragraphs, fenced
 code blocks, pipe tables, ``-``/``*`` and numbered lists, block quotes, ``---``
-rules, and inline code, bold, italics and links. Every piece of text is
+rules, inline code, bold, italics and links, formulas (``$`x^2`$`` and
+```` ```math ```` blocks, see :mod:`sparkquill.mathkit.tex`) and ```` ```graph ````
+blocks (:mod:`sparkquill.mathkit.graph`). Every piece of text is
 HTML-escaped, raw HTML in the source is shown as text, and only ``https:``,
 ``http:``, ``mailto:`` and ``#anchor`` links are kept. Relative links such as
 ``SCHEMA.md#terminal-labs`` are pointed at the file on GitHub (``link_base``),
@@ -25,8 +27,10 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
-from .errors import InvalidArgumentError
+from .errors import GraphError, InvalidArgumentError, MathError
 from .highlight import highlight, language_label
+from .mathkit.graph import parse_graph
+from .mathkit.tex import plain_text, to_mathml
 
 __all__ = ["CALLOUTS", "Heading", "REVEALS", "Rendered", "render_markdown", "slugify"]
 
@@ -39,7 +43,7 @@ _NUMBER = re.compile(r"^([ \t]*)[0-9]{1,9}[.)][ \t]+(.*)$")
 _PICTURE = re.compile(r"^!\[([^\]]+)\]\(([^)\s]+)\)[ \t]*$")
 _RULE = re.compile(r"^[ \t]*(?:-[ \t]*){3,}$|^[ \t]*(?:\*[ \t]*){3,}$")
 _TABLE_SEP = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$")
-_INLINE = re.compile(r"(`+)(.+?)\1|\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)")
+_INLINE = re.compile(r"(`+)(.+?)\1|\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)|\$`([^`\n]+)`\$")
 _SAFE_SCHEME = re.compile(r"^(?:https?:|mailto:)", re.IGNORECASE)
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 _SLUG_DROP = re.compile(r"[^\w\- ]", re.UNICODE)
@@ -100,7 +104,7 @@ def slugify(text: str) -> str:
 
 def _plain(text: str) -> str:
     """Heading text without Markdown marks, for the contents list."""
-    return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text).replace("`", "").replace("**", "")
+    return re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", plain_text(text)).replace("`", "").replace("**", "")
 
 
 @dataclass
@@ -138,6 +142,28 @@ def _href(target: str, ctx: _Ctx) -> str | None:
     return ctx.link_base + target
 
 
+def _formula(tex: str, ctx: _Ctx, display: bool = False) -> str:
+    """The formula as MathML. One that can't be read is reported, and shown as code."""
+    try:
+        return to_mathml(tex, display)
+    except MathError as err:
+        ctx.problems.append(f"formula {tex.strip()}: {err.message}")
+        return f"<code>{html.escape(tex, quote=False)}</code>"
+
+
+def _graph(body: str, ctx: _Ctx) -> str:
+    """The graph in words, with its lines for ``ui/graph.js`` to draw."""
+    try:
+        graph = parse_graph(body)
+    except GraphError as err:
+        ctx.problems.append("graph: " + "; ".join(f"{i.path}: {i.message}" for i in err.issues[:3]) if err.issues else err.message)
+        return f"<pre><code>{html.escape(body, quote=False)}</code></pre>"
+    ctx.plain.append(" ".join(filter(None, (graph["title"], graph["alt"]))))
+    title = f'<figcaption class="graph__title">{html.escape(graph["title"], quote=False)}</figcaption>' if graph["title"] else ""
+    return (f'<figure class="graph" data-graph="{html.escape(body, quote=True)}">{title}'
+            f'<p class="graph__alt">{html.escape(graph["alt"], quote=False)}</p></figure>')
+
+
 def _inline(text: str, ctx: _Ctx) -> str:
     out: list[str] = []
     pos = 0
@@ -145,6 +171,8 @@ def _inline(text: str, ctx: _Ctx) -> str:
         out.append(html.escape(text[pos:m.start()], quote=False))
         if m.group(1):
             out.append(f"<code>{html.escape(m.group(2).strip() or m.group(2), quote=False)}</code>")
+        elif m.group(7) is not None:
+            out.append(_formula(m.group(7), ctx))
         elif m.group(3) is not None:
             out.append(f"<strong>{_inline(m.group(3), ctx)}</strong>")
         elif m.group(4) is not None:
@@ -191,6 +219,11 @@ def _cells(row: str) -> list[str]:
 def _code_block(info: str, body: str, ctx: _Ctx) -> str:
     parts = info.split()
     lang = parts[0].lower() if parts else ""
+    if lang == "math":
+        ctx.plain.append(plain_text(f"$`{' '.join(body.split())}`$"))
+        return f'<div class="math-block" tabindex="0" role="group" aria-label="Formula">{_formula(body, ctx, True)}</div>'
+    if lang == "graph":
+        return _graph(body, ctx)
     if not ctx.extended:
         cls = f' class="lang-{html.escape(lang, quote=True)}"' if lang else ""
         return f"<pre><code{cls}>{html.escape(body, quote=False)}</code></pre>"
@@ -454,6 +487,7 @@ def search_text(text: str) -> str:
     (inline code is kept as written) and whitespace collapsed."""
     out: list[str] = []
     pos = 0
+    text = plain_text(text)
     for m in _INLINE_CODE.finditer(text):
         out.append(_INLINE_MARKS.sub(lambda k: k.group(1) or "", text[pos:m.start()]))
         out.append(m.group(2))

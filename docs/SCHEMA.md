@@ -74,9 +74,10 @@ A mock exam is as long as the deck allows with every domain at its share, and ne
 | `id` | yes | 1–40 characters of `A-Z a-z 0-9 _ -`; unique within the deck |
 | `type` | yes | `multiple-choice`, `true-false`, `multi-select`, `ordering`, `matching`, or `command` (typed answer). The last three are described below |
 | `lesson` | no | A short briefing shown before the question (when the player turns lessons on). Up to 4000 characters, same formatting as `prompt` |
-| `prompt` | yes | Up to 4000 characters. Blank lines make paragraphs; `` `backticks` `` make inline code |
+| `prompt` | yes | Up to 4000 characters. Blank lines make paragraphs; `` `backticks` `` make inline code, and `` $`x^2`$ `` makes [math](MATH.md#show-a-formula) |
 | `code` | no | Exhibit shown in a monospace block (device output, tables). Whitespace is kept. Up to 8000 characters |
 | `image` | no | A picture, such as a network diagram: `{ "file", "alt" }`. See below |
+| `graph` | no | A graph or shape as lines of text, up to 3000 characters. See [Draw a graph](MATH.md#draw-a-graph) |
 | `choices` | yes, except `command` | 2–8 objects `{ "id", "text" }`. Ids are unique; texts are unique (ignoring case). `true-false` needs exactly 2, `ordering` at least 3. In a `matching` question each choice also has a `pair` |
 | `decoys` | no | `matching` only: up to 8 extra options that go with nothing |
 | `answer` | yes, except `command` and `matching` | A choice id. For `multi-select`, an array of 2 or more ids, with at least one choice left wrong. For `ordering`, an array with every id in the right order |
@@ -167,11 +168,13 @@ The player types a command or a line of code into a terminal-style prompt instea
 | Field | Required | Rules |
 |---|---|---|
 | `accept` | yes | 1–20 accepted answers, each up to 500 characters. Any one counts as correct. Trimmed; no duplicates |
-| `match` | no | How typed answers are compared: `command` (default), `abbrev`, `code`, `exact` or `regex`. Left out when it is `command` |
+| `match` | no | How typed answers are compared: `command` (default), `abbrev`, `code`, `exact`, `regex` or `math`. Left out when it is `command` |
 | `caseSensitive` | no | `true` or `false`. Overrides the match mode's default; left out when it equals the default |
 | `shell` | no | Prompt shown before the input, e.g. `R1#`, `$`, `PS>`, `>>>`. Up to 40 characters. The player picks one from `language` when it is missing |
 | `language` | no | `cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `kql` or `text`. Labels the terminal |
 | `multiline` | no | `true` when the answer takes several lines: a configuration block or a short script. The player gets a box where Enter starts a new line. Left out when it is `false` |
+| `form` | no | `math` only: how the answer has to be written, `any` (default), `simplest`, `expanded` or `factored` |
+| `tolerance` | no | `math` only: how far off a number may be, above 0 and up to 1000000 |
 | `example` | no | `regex` only: a readable answer to show the player instead of the pattern. It must be one the question accepts. Up to 500 characters |
 
 A `command` question must not have `choices` or `answer`, and the fields above are refused on every other type. `prompt`, `code`, `category`, `difficulty` and `explanation` work as usual.
@@ -185,6 +188,9 @@ A `command` question must not have `choices` or `answer`, and the fields above a
 | `code` | **matters** | Spaces are ignored except between two word characters (`return x`) and inside quotes, which are kept exactly | `print('hi')` → `print( 'hi' )`, but not `print(' hi')` |
 | `exact` | **matters** | Only outer spaces are ignored | `13100` → ` 13100 ` |
 | `regex` | ignored | The whole trimmed answer must match the pattern | `nmap\s+-p-\s+10\.0\.0\.5` |
+| `math` | small letters and capitals are different letters | The value is the same. See [Mark an answer as math](MATH.md#mark-an-answer-as-math) | `1/2` → `0.5`, `2/4` |
+
+`math` works in questions only, not in labs, and `caseSensitive`, `multiline` and `example` don't go with it.
 
 `abbrev` does not expand interface names (`gi0/1` is not `gigabitethernet0/1`); list the short form as another accepted answer if you want it. Regex patterns must work the same in Python and JavaScript, so `(?P<name>…)`, named groups, inline flags like `(?i)`, `\A`, `\Z` and `\z` are refused; use `caseSensitive` instead of flags. Blank answers and answers over 1000 characters are never correct.
 

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterable
 
-from .errors import ErrorCode, InvalidArgumentError, QuizStateError
+from .errors import ErrorCode, InvalidArgumentError, MathError, QuizStateError
 from .models import Choice, Deck, Question
 from .schema import DIFFICULTIES
 
@@ -304,6 +304,8 @@ class QuizSession:
                 raise QuizStateError("That answer is too long.", code=ErrorCode.QUIZ_ANSWER_INVALID,
                                      hint=f"Keep it under {MAX_INPUT} characters.")
             late = self._late(q, elapsed)
+            if q.is_math:
+                self._check_math(q, picked, late)
             correct = q.is_correct(picked) and not late
             self.state["responses"].append(self._record({"questionId": q.id, "input": picked, "correct": correct}, late,
                                                          elapsed))
@@ -339,6 +341,17 @@ class QuizSession:
         self.state["responses"].append(self._record({"questionId": q.id, "choiceIds": list(ordered),
                                                      "correct": correct}, late, elapsed))
         return Outcome(correct, ordered, q.answer, q.explanation, late)
+
+    def _check_math(self, q: Question, typed: str, late: bool) -> None:
+        """Send an answer back that can't be read as math, or that is right but not yet in the form asked for.
+        An exam only does the first, because the second would mark the answer."""
+        from .matching import FORM_NOTES, judge
+        try:
+            found = judge(typed, q.accept, q.form, q.tolerance)
+        except MathError as err:
+            raise QuizStateError(err.message, code=ErrorCode.QUIZ_ANSWER_INVALID, hint=err.hint or "Check how it is written.") from err
+        if found == "form" and not late and self.exam_minutes is None:
+            raise QuizStateError(FORM_NOTES[q.form], code=ErrorCode.QUIZ_ANSWER_INVALID, hint="Keep going from there.")
 
     def timeout(self) -> Outcome:
         """The clock ran out before an answer: record the current question as timed out (wrong)."""

@@ -10,14 +10,22 @@
  *   exact              ends trimmed only, case-sensitive
  *   regex              full-match patterns, case-insensitive
  *
+ * Questions have one more mode, `math`: the answers are read as math, see judge().
+ *
  * A multiline answer is compared line by line; see the Python module.
  */
-import { InvalidArgumentError } from './errors.js';
+import { InvalidArgumentError, MathError } from './errors.js';
 import { sameBlock } from './labcode.js';
+import { needMathKit } from './mathkit.js';
 
 export const MATCH_MODES = Object.freeze(['command', 'abbrev', 'code', 'exact', 'regex']);
+export const MATH_MODE = 'math';
+/** The modes of a typed question: those above and `math`. */
+export const QUESTION_MODES = Object.freeze([...MATCH_MODES, MATH_MODE]);
+/** How a `math` answer has to be written: any way, or in one of these forms. */
+export const FORMS = Object.freeze(['any', 'simplest', 'expanded', 'factored']);
 export const DEFAULT_MODE = 'command';
-export const CASE_SENSITIVE_DEFAULT = Object.freeze({ command: false, abbrev: false, code: true, exact: true, regex: false });
+export const CASE_SENSITIVE_DEFAULT = Object.freeze({ command: false, abbrev: false, code: true, exact: true, regex: false, math: false });
 export const MAX_INPUT = 1000;
 
 // Explicit whitespace set, identical in Python (\s differs between the two).
@@ -119,6 +127,25 @@ export function isMatch(typed, accept, mode = DEFAULT_MODE, caseSensitive = null
         throw new InvalidArgumentError(`Unknown match mode "${mode}".`);
     }
   });
+}
+
+/** What to say about an answer with the right value that isn't written the way the question asks. */
+export const FORM_NOTES = Object.freeze({
+  simplest: 'That is equal to the answer, but it is not in its simplest form yet.',
+  expanded: 'That is equal to the answer, but it is not multiplied out yet.',
+  factored: 'That is equal to the answer, but it is not fully factored yet.',
+});
+
+/** `right`, `form` or `wrong` for a `math` answer. Throws a MathError when `typed` can't be read. */
+export const judge = (typed, accept, form = 'any', tolerance = 0) => needMathKit().bestCheck(typed, accept, form, tolerance);
+
+export function isMathMatch(typed, accept, form = 'any', tolerance = 0) {
+  try {
+    return judge(typed, accept, form, tolerance) === 'right';
+  } catch (err) {
+    if (err instanceof MathError) return false;
+    throw err;
+  }
 }
 
 /** Why a regex can't be used, or null. Same rules as the Python side. */

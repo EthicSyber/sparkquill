@@ -53,7 +53,7 @@ These are all the kinds:
 | Multiple choice | choose one | the choices, one marked correct |
 | True / false | choose one | which one is right |
 | Select all that apply | choose several | the choices, every right one ticked |
-| Typed answer | type a command, code or a number | every answer you accept |
+| Typed answer | type a command, code, a number or [math](MATH.md) | every answer you accept |
 | Put in order | sort the choices | the choices in the right order |
 | Match pairs | find what belongs together | each choice and what it goes with |
 
@@ -100,6 +100,7 @@ That checks every row and writes `decks/home-network-basics.json`, or names the 
 
 ## What next
 
+- Write [formulas, math answers and graphs](MATH.md).
 - [Share your deck](SHARING.md) with a link, a Gist or a file.
 - Look up a field in the [deck format](SCHEMA.md), for example the time limit of a question.
 - Put your decks on a website of your own with [`sparkquill init`](PYTHON.md#init-start-a-site-of-your-own).

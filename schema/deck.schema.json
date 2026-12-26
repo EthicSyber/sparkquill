@@ -188,6 +188,11 @@
             }
           }
         },
+        "graph": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "A graph or shape people can move, written as lines of text. See docs/MATH.md."
+        },
         "choices": {
           "type": "array",
           "minItems": 2,
@@ -244,9 +249,25 @@
             "abbrev",
             "code",
             "exact",
-            "regex"
+            "regex",
+            "math"
           ],
-          "description": "command only: how typed answers are compared (default command)"
+          "description": "command only: how typed answers are compared (default command). math reads them as math, so 1/2 = 0.5"
+        },
+        "form": {
+          "enum": [
+            "any",
+            "simplest",
+            "expanded",
+            "factored"
+          ],
+          "description": "match math only: how the answer has to be written (default any)"
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000,
+          "description": "match math only: how far off a number may be"
         },
         "caseSensitive": {
           "type": "boolean",
@@ -355,6 +376,16 @@
                 {
                   "required": [
                     "match"
+                  ]
+                },
+                {
+                  "required": [
+                    "form"
+                  ]
+                },
+                {
+                  "required": [
+                    "tolerance"
                   ]
                 },
                 {
@@ -524,6 +555,55 @@
                 "minItems": 2,
                 "maxItems": 2
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "match": {
+                "const": "math"
+              }
+            },
+            "required": [
+              "match"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "caseSensitive"
+                  ]
+                },
+                {
+                  "required": [
+                    "language"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiline"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "form"
+                  ]
+                },
+                {
+                  "required": [
+                    "tolerance"
+                  ]
+                }
+              ]
             }
           }
         }

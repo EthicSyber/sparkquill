@@ -61,6 +61,14 @@ export const ErrorCode = Object.freeze({
   OFFLINE: 'SQ_OFFLINE',
   SHARE_LINK: 'SQ_SHARE_LINK',
   SHARE_ADDRESS: 'SQ_SHARE_ADDRESS',
+  MATH: 'SQ_MATH',
+  MATH_SYNTAX: 'SQ_MATH_SYNTAX',
+  MATH_DOMAIN: 'SQ_MATH_DOMAIN',
+  MATH_SHAPE: 'SQ_MATH_SHAPE',
+  MATH_UNSOLVED: 'SQ_MATH_UNSOLVED',
+  MATH_LIMIT: 'SQ_MATH_LIMIT',
+  MATH_CONVERGENCE: 'SQ_MATH_CONVERGENCE',
+  MATH_GRAPH: 'SQ_MATH_GRAPH',
 });
 
 /** Base class for every SparkQuill error. */
@@ -386,5 +394,68 @@ export class OfflineError extends SparkQuillError {
 export class ShareError extends SparkQuillError {
   constructor(message, options = {}) {
     super(message, { code: ErrorCode.SHARE_LINK, ...options });
+  }
+}
+
+/** Base class of every math error. */
+export class MathError extends SparkQuillError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH, ...options });
+  }
+}
+
+/** Text can't be read as math. `details.position` says where, when that is known. */
+export class MathSyntaxError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_SYNTAX, ...options });
+  }
+}
+
+/** The value does not exist: a division by zero, the logarithm of 0, a real square root of a negative number. */
+export class MathDomainError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_DOMAIN, ...options });
+  }
+}
+
+/** Lists, vectors or matrices don't have the sizes an operation needs. */
+export class MathShapeError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_SHAPE, ...options });
+  }
+}
+
+/** There may be an answer, but SparkQuill has no exact method for it. */
+export class MathUnsolvedError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_UNSOLVED, ...options });
+  }
+}
+
+/** The numbers, powers or lists are too large to work out safely. */
+export class MathLimitError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_LIMIT, hint: 'Try smaller numbers.', ...options });
+  }
+}
+
+/** A numeric method did not settle on a value. */
+export class MathConvergenceError extends MathError {
+  constructor(message, options = {}) {
+    super(message, { code: ErrorCode.MATH_CONVERGENCE, ...options });
+  }
+}
+
+/** A graph breaks its format. `issues` lists every problem. */
+export class GraphError extends MathError {
+  constructor(message, issues = [], options = {}) {
+    super(message, { code: ErrorCode.MATH_GRAPH, hint: 'Fix the listed lines.', ...options, details: { issues, ...(options.details || {}) } });
+    this.issues = issues;
+  }
+
+  get userMessage() {
+    const shown = this.issues.slice(0, 5).map((i) => `${i.path}: ${i.message}`);
+    const more = this.issues.length > 5 ? ` (+${this.issues.length - 5} more)` : '';
+    return `${this.message} ${shown.join('; ')}${more}`.trim();
   }
 }

@@ -24,6 +24,7 @@ boot(({ store, main }) => {
   const toc = main.querySelector('[data-toc]');
   if (toc && window.matchMedia('(max-width: 56rem)').matches) toc.open = false;
   setUpCodeBlocks(main);
+  if (main.querySelector('[data-graph]')) import('../ui/graph.js').then(({ drawGraphs }) => drawGraphs(main), toastError);
   if (main.dataset.page === 'lesson') setUpLesson(store, main);
   else if (main.dataset.page === 'section') setUpSection(store, main);
 });

@@ -1,0 +1,2677 @@
+{
+  "forms": [
+    "any",
+    "simplest",
+    "expanded",
+    "factored"
+  ],
+  "run": [
+    {
+      "line": "simplify(sqrt(12) + sqrt(27))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sqrt{12} + \\sqrt{27}\\right)",
+        "text": "5sqrt(3)",
+        "tex": "5 \\sqrt{3}",
+        "decimal": "8.660254038"
+      }
+    },
+    {
+      "line": "decimal(pi, 12)",
+      "result": {
+        "typed": "\\operatorname{decimal}\\left(\\pi, 12\\right)",
+        "text": "3.14159265359",
+        "tex": "3.14159265359"
+      }
+    },
+    {
+      "line": "gcd(84, 36)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(84, 36\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "lcm(4, 6, 10)",
+      "result": {
+        "typed": "\\operatorname{lcm}\\left(4, 6, 10\\right)",
+        "text": "60",
+        "tex": "60"
+      }
+    },
+    {
+      "line": "base(255, 16)",
+      "result": {
+        "typed": "\\operatorname{base}\\left(255, 16\\right)",
+        "text": "FF",
+        "tex": "\\text{FF}"
+      }
+    },
+    {
+      "line": "contfrac(415/93)",
+      "result": {
+        "typed": "\\operatorname{contfrac}\\left(\\frac{415}{93}\\right)",
+        "text": "[4, 2, 6, 7]",
+        "tex": "\\left[4, 2, 6, 7\\right]"
+      }
+    },
+    {
+      "line": "expand((x + 2)^3)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 2\\right)^{3}\\right)",
+        "text": "x^3 + 6x^2 + 12x + 8",
+        "tex": "x^{3} + 6x^{2} + 12x + 8"
+      }
+    },
+    {
+      "line": "factor(6x^2 + 5x - 6)",
+      "result": {
+        "typed": "\\operatorname{factor}\\left(6x^{2} + 5x - 6\\right)",
+        "text": "(2x + 3)(3x - 2)",
+        "tex": "\\left(2x + 3\\right) \\left(3x - 2\\right)"
+      }
+    },
+    {
+      "line": "together(1/x + 1/(x + 1))",
+      "result": {
+        "typed": "\\operatorname{together}\\left(\\frac{1}{x} + \\frac{1}{x + 1}\\right)",
+        "text": "(2x + 1)/(x^2 + x)",
+        "tex": "\\frac{2x + 1}{x^{2} + x}"
+      }
+    },
+    {
+      "line": "subs(x^2 + 1, x = 3)",
+      "result": {
+        "typed": "\\operatorname{subs}\\left(x^{2} + 1, x = 3\\right)",
+        "text": "10",
+        "tex": "10"
+      }
+    },
+    {
+      "line": "solve(2x + 3 = 11)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2x + 3 = 11\\right)",
+        "text": "x = 4",
+        "tex": "x = 4",
+        "steps": [
+          {
+            "say": "Subtract 3 from both sides.",
+            "text": "2x = 8",
+            "tex": "2x = 8"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 4",
+            "tex": "x = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nsolve(cos(x) = x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{nsolve}\\left(\\cos\\left(x\\right) = x, 0, 1\\right)",
+        "text": "0.7390851332",
+        "tex": "0.7390851332"
+      }
+    },
+    {
+      "line": "square(x^2 + 6x + 5)",
+      "result": {
+        "typed": "\\operatorname{square}\\left(x^{2} + 6x + 5\\right)",
+        "text": "(x + 3)^2 - 4",
+        "tex": "\\left(x + 3\\right)^{2} - 4",
+        "steps": [
+          {
+            "say": "Half of 6 is 3, and its square is 9."
+          },
+          {
+            "say": "The lowest or highest point is at x = -3."
+          }
+        ]
+      }
+    },
+    {
+      "line": "polydiv(x^3 - 1, x - 2)",
+      "result": {
+        "typed": "\\operatorname{polydiv}\\left(x^{3} - 1, x - 2\\right)",
+        "text": "[x^2 + 2x + 4, 7]",
+        "tex": "\\left[x^{2} + 2x + 4, 7\\right]",
+        "note": "The quotient, then the remainder."
+      }
+    },
+    {
+      "line": "inverse(2x + 3)",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(2x + 3\\right)",
+        "text": "(x - 3)/2",
+        "tex": "\\frac{x - 3}{2}",
+        "steps": [
+          {
+            "say": "Get x on its own.",
+            "text": "x = (y - 3)/2",
+            "tex": "x = \\frac{y - 3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "table(x^2, -3, 3)",
+      "result": {
+        "typed": "\\operatorname{table}\\left(x^{2}, -3, 3\\right)",
+        "text": "x^2",
+        "tex": "x^{2}",
+        "table": {
+          "head": [
+            "x",
+            "x^2"
+          ],
+          "rows": [
+            [
+              "-3",
+              "9"
+            ],
+            [
+              "-2",
+              "4"
+            ],
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dist((1, 2), (4, 6))",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2\\right), \\left(4, 6\\right)\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Subtract each pair of coordinates, square the differences, add them and take the root.",
+            "text": "sqrt(3^2 + 4^2)",
+            "tex": "\\sqrt{3^{2} + 4^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "midpoint((1, 2), (4, 6))",
+      "result": {
+        "typed": "\\operatorname{midpoint}\\left(\\left(1, 2\\right), \\left(4, 6\\right)\\right)",
+        "text": "[5/2, 4]",
+        "tex": "\\left[\\frac{5}{2}, 4\\right]",
+        "decimal": "2.5, 4"
+      }
+    },
+    {
+      "line": "slope((1, 2), (4, 6))",
+      "result": {
+        "typed": "\\operatorname{slope}\\left(\\left(1, 2\\right), \\left(4, 6\\right)\\right)",
+        "text": "4/3",
+        "tex": "\\frac{4}{3}",
+        "decimal": "1.333333333",
+        "steps": [
+          {
+            "say": "Divide the change in y by the change in x.",
+            "text": "4/3",
+            "tex": "\\frac{4}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "line((1, 2), (3, 8))",
+      "result": {
+        "typed": "\\operatorname{line}\\left(\\left(1, 2\\right), \\left(3, 8\\right)\\right)",
+        "text": "y = 3x - 1",
+        "tex": "y = 3x - 1",
+        "steps": [
+          {
+            "say": "The slope is 3."
+          },
+          {
+            "say": "The line crosses the y-axis at -1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "area((0, 0), (4, 0), (4, 3))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(0, 0\\right), \\left(4, 0\\right), \\left(4, 3\\right)\\right)",
+        "text": "6",
+        "tex": "6"
+      }
+    },
+    {
+      "line": "perimeter((0, 0), (4, 0), (4, 3))",
+      "result": {
+        "typed": "\\operatorname{perimeter}\\left(\\left(0, 0\\right), \\left(4, 0\\right), \\left(4, 3\\right)\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "hypot(5, 12)",
+      "result": {
+        "typed": "\\operatorname{hypot}\\left(5, 12\\right)",
+        "text": "13",
+        "tex": "13"
+      }
+    },
+    {
+      "line": "leg(13, 5)",
+      "result": {
+        "typed": "\\operatorname{leg}\\left(13, 5\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "triangle(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(5, 6, 7\\right)",
+        "text": "6sqrt(6)",
+        "tex": "6 \\sqrt{6}",
+        "decimal": "14.69693846",
+        "note": "That is the area. The triangle is acute. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "44.415309°"
+            ],
+            [
+              "B",
+              "57.12165°"
+            ],
+            [
+              "C",
+              "78.463041°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "circle((1, 0), (0, 1), (-1, 0))",
+      "result": {
+        "typed": "\\operatorname{circle}\\left(\\left(1, 0\\right), \\left(0, 1\\right), \\left(-1, 0\\right)\\right)",
+        "text": "x^2 + y^2 = 1",
+        "tex": "x^{2} + y^{2} = 1",
+        "note": "The center is (0, 0) and the radius is 1."
+      }
+    },
+    {
+      "line": "polygon(6)",
+      "result": {
+        "typed": "\\operatorname{polygon}\\left(6\\right)",
+        "text": "720",
+        "tex": "720",
+        "steps": [
+          {
+            "say": "Each corner added after a triangle adds another 180 degrees."
+          }
+        ],
+        "note": "That is the sum of the angles in degrees. In a regular one, each is 120 degrees."
+      }
+    },
+    {
+      "line": "degrees(3pi/4)",
+      "result": {
+        "typed": "\\operatorname{degrees}\\left(\\frac{3 \\pi}{4}\\right)",
+        "text": "135",
+        "tex": "135"
+      }
+    },
+    {
+      "line": "radians(150)",
+      "result": {
+        "typed": "\\operatorname{radians}\\left(150\\right)",
+        "text": "5pi/6",
+        "tex": "\\frac{5 \\pi}{6}",
+        "decimal": "2.617993878"
+      }
+    },
+    {
+      "line": "re((3 + 4i)/(1 - 2i))",
+      "result": {
+        "typed": "\\operatorname{re}\\left(\\frac{3 + 4i}{1 - 2i}\\right)",
+        "text": "-1",
+        "tex": "-1"
+      }
+    },
+    {
+      "line": "im((2 + i)^3)",
+      "result": {
+        "typed": "\\operatorname{im}\\left(\\left(2 + i\\right)^{3}\\right)",
+        "text": "11",
+        "tex": "11"
+      }
+    },
+    {
+      "line": "conj(3 + 4i)",
+      "result": {
+        "typed": "\\operatorname{conj}\\left(3 + 4i\\right)",
+        "text": "3 - 4i",
+        "tex": "3 - 4i"
+      }
+    },
+    {
+      "line": "arg(-1 + i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-1 + i\\right)",
+        "text": "3pi/4",
+        "tex": "\\frac{3 \\pi}{4}",
+        "decimal": "2.35619449"
+      }
+    },
+    {
+      "line": "polar(1 + i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(1 + i\\right)",
+        "text": "[sqrt(2), pi/4]",
+        "tex": "\\left[\\sqrt{2}, \\frac{\\pi}{4}\\right]",
+        "decimal": "1.414213562, 0.7853981634",
+        "note": "The distance from 0, then the angle in radians."
+      }
+    },
+    {
+      "line": "diff(x^2*sin(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{2} \\sin\\left(x\\right)\\right)",
+        "text": "x^2*cos(x) + 2x*sin(x)",
+        "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "integrate(x*e^x)",
+      "result": {
+        "typed": "\\operatorname{integrate}\\left(x e^{x}\\right)",
+        "text": "x*e^x - e^x + C",
+        "tex": "x e^{x} - e^{x} + C",
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "nint(e^(-x^2), -inf, inf)",
+      "result": {
+        "typed": "\\operatorname{nint}\\left(e^{-x^{2}}, -\\infty, \\infty\\right)",
+        "text": "1.772453851",
+        "tex": "1.772453851"
+      }
+    },
+    {
+      "line": "limit(sin(x)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "taylor(sin(x), 0, 5)",
+      "result": {
+        "typed": "\\operatorname{taylor}\\left(\\sin\\left(x\\right), 0, 5\\right)",
+        "text": "x^5/120 - x^3/6 + x",
+        "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+      }
+    },
+    {
+      "line": "extremes(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(x^{3} - 3x\\right)",
+        "text": "[-1, 1]",
+        "tex": "\\left[-1, 1\\right]",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "kind"
+          ],
+          "rows": [
+            [
+              "-1",
+              "2",
+              "maximum"
+            ],
+            [
+              "1",
+              "-2",
+              "minimum"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangent(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(x^{2}, 3\\right)",
+        "text": "y = 6x - 9",
+        "tex": "y = 6x - 9",
+        "steps": [
+          {
+            "say": "The slope there is 6."
+          },
+          {
+            "say": "The point is (3, 9)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(k^2, k, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 10\\right)",
+        "text": "385",
+        "tex": "385"
+      }
+    },
+    {
+      "line": "product(k, k, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{product}\\left(k, k, 1, 6\\right)",
+        "text": "720",
+        "tex": "720"
+      }
+    },
+    {
+      "line": "ode(x + y, (0, 1), 1)",
+      "result": {
+        "typed": "\\operatorname{ode}\\left(x + y, \\left(0, 1\\right), 1\\right)",
+        "text": "3.4365637",
+        "tex": "3.4365637",
+        "note": "The value of y at the end, by Runge and Kutta's method.",
+        "table": {
+          "head": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0.1",
+              "1.1103418"
+            ],
+            [
+              "0.2",
+              "1.2428055"
+            ],
+            [
+              "0.3",
+              "1.3997176"
+            ],
+            [
+              "0.4",
+              "1.5836494"
+            ],
+            [
+              "0.5",
+              "1.7974425"
+            ],
+            [
+              "0.6",
+              "2.0442376"
+            ],
+            [
+              "0.7",
+              "2.3275054"
+            ],
+            [
+              "0.8",
+              "2.6510819"
+            ],
+            [
+              "0.9",
+              "3.0192062"
+            ],
+            [
+              "1",
+              "3.4365637"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "grad(x^2*y, [x, y])",
+      "result": {
+        "typed": "\\operatorname{grad}\\left(x^{2}y, \\left[x, y\\right]\\right)",
+        "text": "[2x*y, x^2]",
+        "tex": "\\left[2x y, x^{2}\\right]"
+      }
+    },
+    {
+      "line": "jacobian([x*y, x + y], [x, y])",
+      "result": {
+        "typed": "\\operatorname{jacobian}\\left(\\left[x y, x + y\\right], \\left[x, y\\right]\\right)",
+        "text": "[[y, x], [1, 1]]",
+        "tex": "\\begin{bmatrix}y & x \\\\ 1 & 1\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "det([[1, 2], [3, 4]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
+        "text": "-2",
+        "tex": "-2"
+      }
+    },
+    {
+      "line": "inv([[2, 1], [5, 3]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}2 & 1 \\\\ 5 & 3\\end{bmatrix}\\right)",
+        "text": "[[3, -1], [-5, 2]]",
+        "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "transpose([[1, 2, 3], [4, 5, 6]])",
+      "result": {
+        "typed": "\\operatorname{transpose}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6\\end{bmatrix}\\right)",
+        "text": "[[1, 4], [2, 5], [3, 6]]",
+        "tex": "\\begin{bmatrix}1 & 4 \\\\ 2 & 5 \\\\ 3 & 6\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "rref([[1, 2, 3], [4, 5, 6]])",
+      "result": {
+        "typed": "\\operatorname{rref}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6\\end{bmatrix}\\right)",
+        "text": "[[1, 0, -1], [0, 1, 2]]",
+        "tex": "\\begin{bmatrix}1 & 0 & -1 \\\\ 0 & 1 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 4 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, -3, -6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & -3 & -6\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -3.",
+            "text": "[[1, 2, 3], [0, 1, 2]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 1 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 1.",
+            "text": "[[1, 0, -1], [0, 1, 2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -1 \\\\ 0 & 1 & 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rank([[1, 2], [2, 4]])",
+      "result": {
+        "typed": "\\operatorname{rank}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "nullspace([[1, 2], [2, 4]])",
+      "result": {
+        "typed": "\\operatorname{nullspace}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}\\right)",
+        "text": "[[-2, 1]]",
+        "tex": "\\begin{bmatrix}-2 & 1\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "eigen([[2, 1], [1, 2]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
+        "text": "[1, 3]",
+        "tex": "\\left[1, 3\\right]",
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "[-1, 1]"
+            ],
+            [
+              "3",
+              "1",
+              "[1, 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "charpoly([[2, 1], [1, 2]])",
+      "result": {
+        "typed": "\\operatorname{charpoly}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
+        "text": "x^2 - 4x + 3",
+        "tex": "x^{2} - 4x + 3"
+      }
+    },
+    {
+      "line": "trace([[1, 2], [3, 4]])",
+      "result": {
+        "typed": "\\operatorname{trace}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "identity(3)",
+      "result": {
+        "typed": "\\operatorname{identity}\\left(3\\right)",
+        "text": "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "dot([1, 2, 3], [4, 5, 6])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[1, 2, 3\\right], \\left[4, 5, 6\\right]\\right)",
+        "text": "32",
+        "tex": "32"
+      }
+    },
+    {
+      "line": "cross([1, 0, 0], [0, 1, 0])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[1, 0, 0\\right], \\left[0, 1, 0\\right]\\right)",
+        "text": "[0, 0, 1]",
+        "tex": "\\left[0, 0, 1\\right]"
+      }
+    },
+    {
+      "line": "norm([3, 4])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[3, 4\\right]\\right)",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "unit([3, 4])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[3, 4\\right]\\right)",
+        "text": "[3/5, 4/5]",
+        "tex": "\\left[\\frac{3}{5}, \\frac{4}{5}\\right]",
+        "decimal": "0.6, 0.8"
+      }
+    },
+    {
+      "line": "angle([1, 0], [1, 1])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[1, 0\\right], \\left[1, 1\\right]\\right)",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634"
+      }
+    },
+    {
+      "line": "proj([3, 4], [1, 0])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[3, 4\\right], \\left[1, 0\\right]\\right)",
+        "text": "[3, 0]",
+        "tex": "\\left[3, 0\\right]"
+      }
+    },
+    {
+      "line": "orthonormal([[1, 1], [1, 0]])",
+      "result": {
+        "typed": "\\operatorname{orthonormal}\\left(\\begin{bmatrix}1 & 1 \\\\ 1 & 0\\end{bmatrix}\\right)",
+        "text": "[[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "mean(4, 8, 15, 16, 23, 42)",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(4, 8, 15, 16, 23, 42\\right)",
+        "text": "18",
+        "tex": "18"
+      }
+    },
+    {
+      "line": "median(4, 8, 15, 16, 23, 42)",
+      "result": {
+        "typed": "\\operatorname{median}\\left(4, 8, 15, 16, 23, 42\\right)",
+        "text": "31/2",
+        "tex": "\\frac{31}{2}",
+        "decimal": "15.5"
+      }
+    },
+    {
+      "line": "mode(1, 2, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{mode}\\left(1, 2, 2, 3\\right)",
+        "text": "{2}",
+        "tex": "\\left\\{2\\right\\}"
+      }
+    },
+    {
+      "line": "range(4, 8, 15)",
+      "result": {
+        "typed": "\\operatorname{range}\\left(4, 8, 15\\right)",
+        "text": "11",
+        "tex": "11"
+      }
+    },
+    {
+      "line": "quartiles(1, 3, 5, 7, 9, 11)",
+      "result": {
+        "typed": "\\operatorname{quartiles}\\left(1, 3, 5, 7, 9, 11\\right)",
+        "text": "[1, 3, 6, 9, 11]",
+        "tex": "\\left[1, 3, 6, 9, 11\\right]",
+        "note": "The lowest value, the first quartile, the median, the third quartile and the highest value."
+      }
+    },
+    {
+      "line": "var(2, 4, 4, 4, 5, 5, 7, 9)",
+      "result": {
+        "typed": "\\operatorname{var}\\left(2, 4, 4, 4, 5, 5, 7, 9\\right)",
+        "text": "32/7",
+        "tex": "\\frac{32}{7}",
+        "decimal": "4.571428571"
+      }
+    },
+    {
+      "line": "stdev(2, 4, 4, 4, 5, 5, 7, 9)",
+      "result": {
+        "typed": "\\operatorname{stdev}\\left(2, 4, 4, 4, 5, 5, 7, 9\\right)",
+        "text": "4sqrt(14)/7",
+        "tex": "\\frac{4 \\sqrt{14}}{7}",
+        "decimal": "2.138089935"
+      }
+    },
+    {
+      "line": "pvar(2, 4, 4, 4, 5, 5, 7, 9)",
+      "result": {
+        "typed": "\\operatorname{pvar}\\left(2, 4, 4, 4, 5, 5, 7, 9\\right)",
+        "text": "4",
+        "tex": "4"
+      }
+    },
+    {
+      "line": "pstdev(2, 4, 4, 4, 5, 5, 7, 9)",
+      "result": {
+        "typed": "\\operatorname{pstdev}\\left(2, 4, 4, 4, 5, 5, 7, 9\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "linreg([1, 2, 3], [2, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{linreg}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
+        "text": "y = 3x/2 + 2/3",
+        "tex": "y = \\frac{3x}{2} + \\frac{2}{3}"
+      }
+    },
+    {
+      "line": "corr([1, 2, 3], [2, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{corr}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
+        "text": "3sqrt(21)/14",
+        "tex": "\\frac{3 \\sqrt{21}}{14}",
+        "decimal": "0.9819805061"
+      }
+    },
+    {
+      "line": "comb(52, 5)",
+      "result": {
+        "typed": "\\operatorname{comb}\\left(52, 5\\right)",
+        "text": "2598960",
+        "tex": "2598960"
+      }
+    },
+    {
+      "line": "perm(10, 3)",
+      "result": {
+        "typed": "\\operatorname{perm}\\left(10, 3\\right)",
+        "text": "720",
+        "tex": "720"
+      }
+    },
+    {
+      "line": "binompdf(10, 1/2, 3)",
+      "result": {
+        "typed": "\\operatorname{binompdf}\\left(10, \\frac{1}{2}, 3\\right)",
+        "text": "15/128",
+        "tex": "\\frac{15}{128}",
+        "decimal": "0.1171875"
+      }
+    },
+    {
+      "line": "binomcdf(10, 1/2, 3)",
+      "result": {
+        "typed": "\\operatorname{binomcdf}\\left(10, \\frac{1}{2}, 3\\right)",
+        "text": "11/64",
+        "tex": "\\frac{11}{64}",
+        "decimal": "0.171875"
+      }
+    },
+    {
+      "line": "poissonpdf(3, 2)",
+      "result": {
+        "typed": "\\operatorname{poissonpdf}\\left(3, 2\\right)",
+        "text": "9/(2e^3)",
+        "tex": "\\frac{9}{2e^{3}}",
+        "decimal": "0.2240418077"
+      }
+    },
+    {
+      "line": "normcdf(1.96)",
+      "result": {
+        "typed": "\\operatorname{normcdf}\\left(1.96\\right)",
+        "text": "0.9750021049",
+        "tex": "0.9750021049"
+      }
+    },
+    {
+      "line": "norminv(0.975)",
+      "result": {
+        "typed": "\\operatorname{norminv}\\left(0.975\\right)",
+        "text": "1.959963985",
+        "tex": "1.959963985"
+      }
+    },
+    {
+      "line": "tcdf(2, 10)",
+      "result": {
+        "typed": "\\operatorname{tcdf}\\left(2, 10\\right)",
+        "text": "0.9633059826",
+        "tex": "0.9633059826"
+      }
+    },
+    {
+      "line": "chisqcdf(3.84, 1)",
+      "result": {
+        "typed": "\\operatorname{chisqcdf}\\left(3.84, 1\\right)",
+        "text": "0.9499564788",
+        "tex": "0.9499564788"
+      }
+    },
+    {
+      "line": "isprime(2^31 - 1)",
+      "result": {
+        "typed": "\\operatorname{isprime}\\left(2^{31} - 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "primefactors(5040)",
+      "result": {
+        "typed": "\\operatorname{primefactors}\\left(5040\\right)",
+        "text": "2^4*3^2*5*7",
+        "tex": "2^{4} \\cdot 3^{2} \\cdot 5 \\cdot 7"
+      }
+    },
+    {
+      "line": "primes(10, 50)",
+      "result": {
+        "typed": "\\operatorname{primes}\\left(10, 50\\right)",
+        "text": "[11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]",
+        "tex": "\\left[11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\\right]"
+      }
+    },
+    {
+      "line": "nextprime(100)",
+      "result": {
+        "typed": "\\operatorname{nextprime}\\left(100\\right)",
+        "text": "101",
+        "tex": "101"
+      }
+    },
+    {
+      "line": "divisors(60)",
+      "result": {
+        "typed": "\\operatorname{divisors}\\left(60\\right)",
+        "text": "[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]",
+        "tex": "\\left[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\\right]"
+      }
+    },
+    {
+      "line": "mod(-7, 5)",
+      "result": {
+        "typed": "\\operatorname{mod}\\left(-7, 5\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "powmod(7, 128, 13)",
+      "result": {
+        "typed": "\\operatorname{powmod}\\left(7, 128, 13\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "modinv(3, 26)",
+      "result": {
+        "typed": "\\operatorname{modinv}\\left(3, 26\\right)",
+        "text": "9",
+        "tex": "9"
+      }
+    },
+    {
+      "line": "bezout(240, 46)",
+      "result": {
+        "typed": "\\operatorname{bezout}\\left(240, 46\\right)",
+        "text": "[2, -9, 47]",
+        "tex": "\\left[2, -9, 47\\right]",
+        "note": "2 = -9*240 + 47*46"
+      }
+    },
+    {
+      "line": "crt([2, 3, 2], [3, 5, 7])",
+      "result": {
+        "typed": "\\operatorname{crt}\\left(\\left[2, 3, 2\\right], \\left[3, 5, 7\\right]\\right)",
+        "text": "23",
+        "tex": "23",
+        "note": "It repeats every 105."
+      }
+    },
+    {
+      "line": "totient(36)",
+      "result": {
+        "typed": "\\operatorname{totient}\\left(36\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "fibonacci(50)",
+      "result": {
+        "typed": "\\operatorname{fibonacci}\\left(50\\right)",
+        "text": "12586269025",
+        "tex": "12586269025"
+      }
+    },
+    {
+      "line": "truth(p and q -> p)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(p \\land q \\to p\\right)",
+        "text": "p and q -> p",
+        "tex": "p \\land q \\to p",
+        "note": "It is always true (a tautology).",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p and q -> p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "equiv(not (p and q), not p or not q)",
+      "result": {
+        "typed": "\\operatorname{equiv}\\left(\\neg \\left(p \\land q\\right), \\neg p \\lor \\neg q\\right)",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "union({1, 2}, {2, 3})",
+      "result": {
+        "typed": "\\operatorname{union}\\left(\\left\\{1, 2\\right\\}, \\left\\{2, 3\\right\\}\\right)",
+        "text": "{1, 2, 3}",
+        "tex": "\\left\\{1, 2, 3\\right\\}"
+      }
+    },
+    {
+      "line": "intersect({1, 2}, {2, 3})",
+      "result": {
+        "typed": "\\operatorname{intersect}\\left(\\left\\{1, 2\\right\\}, \\left\\{2, 3\\right\\}\\right)",
+        "text": "{2}",
+        "tex": "\\left\\{2\\right\\}"
+      }
+    },
+    {
+      "line": "difference({1, 2}, {2, 3})",
+      "result": {
+        "typed": "\\operatorname{difference}\\left(\\left\\{1, 2\\right\\}, \\left\\{2, 3\\right\\}\\right)",
+        "text": "{1}",
+        "tex": "\\left\\{1\\right\\}"
+      }
+    },
+    {
+      "line": "subset({1}, {1, 2})",
+      "result": {
+        "typed": "\\operatorname{subset}\\left(\\left\\{1\\right\\}, \\left\\{1, 2\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "powerset({1, 2, 3})",
+      "result": {
+        "typed": "\\operatorname{powerset}\\left(\\left\\{1, 2, 3\\right\\}\\right)",
+        "text": "{{}, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}}",
+        "tex": "\\left\\{\\left\\{\\right\\}, \\left\\{1\\right\\}, \\left\\{2\\right\\}, \\left\\{3\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{1, 3\\right\\}, \\left\\{2, 3\\right\\}, \\left\\{1, 2, 3\\right\\}\\right\\}",
+        "note": "It has 8 sets in it."
+      }
+    },
+    {
+      "line": "pairs({1, 2}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{pairs}\\left(\\left\\{1, 2\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "{(1, a), (1, b), (2, a), (2, b)}",
+        "tex": "\\left\\{\\left(1, a\\right), \\left(1, b\\right), \\left(2, a\\right), \\left(2, b\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "order(2, 7)",
+      "result": {
+        "typed": "\\operatorname{order}\\left(2, 7\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "primroot(23)",
+      "result": {
+        "typed": "\\operatorname{primroot}\\left(23\\right)",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "units(8)",
+      "result": {
+        "typed": "\\operatorname{units}\\left(8\\right)",
+        "text": "[1, 3, 5, 7]",
+        "tex": "\\left[1, 3, 5, 7\\right]",
+        "note": "This group has 4 members and is not cyclic.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "3",
+            "5",
+            "7"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "3",
+              "5",
+              "7"
+            ],
+            [
+              "3",
+              "3",
+              "1",
+              "7",
+              "5"
+            ],
+            [
+              "5",
+              "5",
+              "7",
+              "1",
+              "3"
+            ],
+            [
+              "7",
+              "7",
+              "5",
+              "3",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cycles([2, 3, 1, 5, 4])",
+      "result": {
+        "typed": "\\operatorname{cycles}\\left(\\left[2, 3, 1, 5, 4\\right]\\right)",
+        "text": "[[1, 2, 3], [4, 5]]",
+        "tex": "\\left[\\left[1, 2, 3\\right], \\left[4, 5\\right]\\right]",
+        "note": "The order is 6, and the permutation is odd."
+      }
+    },
+    {
+      "line": "compose([2, 1, 3], [1, 3, 2])",
+      "result": {
+        "typed": "\\operatorname{compose}\\left(\\left[2, 1, 3\\right], \\left[1, 3, 2\\right]\\right)",
+        "text": "[2, 3, 1]",
+        "tex": "\\left[2, 3, 1\\right]",
+        "note": "The second one is done first."
+      }
+    },
+    {
+      "line": "2 + 3*4",
+      "result": {
+        "typed": "2 + 3 \\cdot 4",
+        "text": "14",
+        "tex": "14"
+      }
+    },
+    {
+      "line": "(2 + 3)*4",
+      "result": {
+        "typed": "\\left(2 + 3\\right) \\cdot 4",
+        "text": "20",
+        "tex": "20"
+      }
+    },
+    {
+      "line": "1/2 + 1/3",
+      "result": {
+        "typed": "\\frac{1}{2} + \\frac{1}{3}",
+        "text": "5/6",
+        "tex": "\\frac{5}{6}",
+        "decimal": "0.8333333333"
+      }
+    },
+    {
+      "line": "0.1 + 0.2",
+      "result": {
+        "typed": "0.1 + 0.2",
+        "text": "3/10",
+        "tex": "\\frac{3}{10}",
+        "decimal": "0.3"
+      }
+    },
+    {
+      "line": "2^100",
+      "result": {
+        "typed": "2^{100}",
+        "text": "1267650600228229401496703205376",
+        "tex": "1267650600228229401496703205376"
+      }
+    },
+    {
+      "line": "sqrt(72)",
+      "result": {
+        "typed": "\\sqrt{72}",
+        "text": "6sqrt(2)",
+        "tex": "6 \\sqrt{2}",
+        "decimal": "8.485281374"
+      }
+    },
+    {
+      "line": "cbrt(-8)",
+      "result": {
+        "typed": "\\sqrt[3]{-8}",
+        "text": "-2",
+        "tex": "-2"
+      }
+    },
+    {
+      "line": "20% * 50",
+      "result": {
+        "typed": "20\\% \\cdot 50",
+        "text": "10",
+        "tex": "10"
+      }
+    },
+    {
+      "line": "7!",
+      "result": {
+        "typed": "7!",
+        "text": "5040",
+        "tex": "5040"
+      }
+    },
+    {
+      "line": "-3^2",
+      "result": {
+        "typed": "-3^{2}",
+        "text": "-9",
+        "tex": "-9"
+      }
+    },
+    {
+      "line": "(-3)^2",
+      "result": {
+        "typed": "\\left(-3\\right)^{2}",
+        "text": "9",
+        "tex": "9"
+      }
+    },
+    {
+      "line": "|3 - 5|",
+      "result": {
+        "typed": "\\left|3 - 5\\right|",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "1/0",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "0^0",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "0 to the power 0 is not defined.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inf - inf",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Infinity is not a number you can calculate with.",
+        "hint": "Use it in limit, integrate or sum."
+      }
+    },
+    {
+      "line": "2x + 3 = 11",
+      "result": {
+        "typed": "2x + 3 = 11",
+        "text": "x = 4",
+        "tex": "x = 4",
+        "steps": [
+          {
+            "say": "Subtract 3 from both sides.",
+            "text": "2x = 8",
+            "tex": "2x = 8"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 4",
+            "tex": "x = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3(x - 2) = 3x - 6",
+      "result": {
+        "typed": "3 \\left(x - 2\\right) = 3x - 6",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are always equal."
+          }
+        ]
+      }
+    },
+    {
+      "line": "3(x - 2) = 3x",
+      "result": {
+        "typed": "3 \\left(x - 2\\right) = 3x",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Every x cancels out.",
+            "text": "-6 = 0",
+            "tex": "-6 = 0"
+          },
+          {
+            "say": "What is left is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 = 2",
+      "result": {
+        "typed": "x^{2} = 2",
+        "text": "x = -sqrt(2) or x = sqrt(2)",
+        "tex": "x = -\\sqrt{2} \\text{ or } x = \\sqrt{2}",
+        "decimal": "-1.414213562, 1.414213562",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 2",
+            "tex": "x^{2} = 2"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±sqrt(2)",
+            "tex": "x = \\pm \\sqrt{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 = -4",
+      "result": {
+        "typed": "x^{2} = -4",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -4",
+            "tex": "x^{2} = -4"
+          },
+          {
+            "say": "A square is never negative, so no real number works."
+          },
+          {
+            "say": "x = -2i does not work in the original equation, so it is left out."
+          },
+          {
+            "say": "x = 2i does not work in the original equation, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 - 5x + 6 = 0",
+      "result": {
+        "typed": "x^{2} - 5x + 6 = 0",
+        "text": "x = 2 or x = 3",
+        "tex": "x = 2 \\text{ or } x = 3",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "(x - 2)(x - 3) = 0",
+            "tex": "\\left(x - 2\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x - 3 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x - 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^3 - 6x^2 + 11x - 6 = 0",
+      "result": {
+        "typed": "x^{3} - 6x^{2} + 11x - 6 = 0",
+        "text": "x = 1 or x = 2 or x = 3",
+        "tex": "x = 1 \\text{ or } x = 2 \\text{ or } x = 3",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "(x - 1)(x - 2)(x - 3) = 0",
+            "tex": "\\left(x - 1\\right) \\left(x - 2\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 1 = 0 or x - 2 = 0 or x - 3 = 0",
+            "tex": "x - 1 = 0 \\text{ or } x - 2 = 0 \\text{ or } x - 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sqrt(x) = -1",
+      "result": {
+        "typed": "\\sqrt{x} = -1",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "sqrt(x) = -1",
+            "tex": "\\sqrt{x} = -1"
+          },
+          {
+            "say": "A square root is never negative, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "|x - 2| = 5",
+      "result": {
+        "typed": "\\left|x - 2\\right| = 5",
+        "text": "x = -3 or x = 7",
+        "tex": "x = -3 \\text{ or } x = 7",
+        "steps": [
+          {
+            "say": "Add 5 to both sides.",
+            "text": "abs(x - 2) = 5",
+            "tex": "\\left|x - 2\\right| = 5"
+          },
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "x - 2 = 5 or x - 2 = -5",
+            "tex": "x - 2 = 5 \\text{ or } x - 2 = -5"
+          },
+          {
+            "say": "Add 2 to both sides.",
+            "text": "x = -3",
+            "tex": "x = -3"
+          },
+          {
+            "say": "Add 2 to both sides.",
+            "text": "x = 7",
+            "tex": "x = 7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "-2x + 1 < 7",
+      "result": {
+        "typed": "-2x + 1 < 7",
+        "text": "x > -3",
+        "tex": "x > -3",
+        "steps": [
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "-2x < 6",
+            "tex": "-2x < 6"
+          },
+          {
+            "say": "Divide both sides by -2. A negative number turns the sign around.",
+            "text": "x > -3",
+            "tex": "x > -3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 > 4",
+      "result": {
+        "typed": "x^{2} > 4",
+        "text": "x < -2 or x > 2",
+        "tex": "x < -2 \\text{ or } x > 2",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "(x + 2)(x - 2) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x + 2 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2x + y = 5, x - y = 1",
+      "result": {
+        "typed": "2x + y = 5,\\; x - y = 1",
+        "text": "x = 2, y = 1",
+        "tex": "x = 2,\\; y = 1",
+        "steps": [
+          {
+            "say": "Equation 1 gives y.",
+            "text": "y = 5 - 2x",
+            "tex": "y = 5 - 2x"
+          },
+          {
+            "say": "Put that in place of y in the rest.",
+            "text": "3x - 6 = 0",
+            "tex": "3x - 6 = 0"
+          },
+          {
+            "say": "The last equation gives x.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x + y = 1, 2x + 2y = 3",
+      "result": {
+        "typed": "x + y = 1,\\; 2x + 2y = 3",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Equation 1 gives x.",
+            "text": "x = 1 - y",
+            "tex": "x = 1 - y"
+          },
+          {
+            "say": "Put that in place of x in the rest.",
+            "text": "-1 = 0",
+            "tex": "-1 = 0"
+          },
+          {
+            "say": "What is left is never true, so there is no solution."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sin(x) = 1/2",
+      "result": {
+        "typed": "\\sin\\left(x\\right) = \\frac{1}{2}",
+        "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Add 1 to both sides.",
+            "text": "2sin(x) = 1",
+            "tex": "2 \\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "e^x = 5",
+      "result": {
+        "typed": "e^{x} = 5",
+        "text": "x = ln(5)",
+        "tex": "x = \\ln\\left(5\\right)",
+        "decimal": "1.609437912",
+        "steps": [
+          {
+            "say": "Add 5 to both sides.",
+            "text": "e^x = 5",
+            "tex": "e^{x} = 5"
+          },
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "x = ln(5)",
+            "tex": "x = \\ln\\left(5\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x) = 2",
+      "result": {
+        "typed": "\\ln\\left(x\\right) = 2",
+        "text": "x = e^2",
+        "tex": "x = e^{2}",
+        "decimal": "7.389056099",
+        "steps": [
+          {
+            "say": "Add 2 to both sides.",
+            "text": "ln(x) = 2",
+            "tex": "\\ln\\left(x\\right) = 2"
+          },
+          {
+            "say": "Raise e to both sides.",
+            "text": "x = e^2",
+            "tex": "x = e^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^x = 32",
+      "result": {
+        "typed": "2^{x} = 32",
+        "text": "x = 5",
+        "tex": "x = 5",
+        "steps": [
+          {
+            "say": "Add 32 to both sides.",
+            "text": "2^x = 32",
+            "tex": "2^{x} = 32"
+          },
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "x = 5",
+            "tex": "x = 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3 > 2",
+      "result": {
+        "typed": "3 > 2",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "1/x = 0",
+      "result": {
+        "typed": "\\frac{1}{x} = 0",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Bring everything to one side, over one denominator.",
+            "text": "1/x = 0",
+            "tex": "\\frac{1}{x} = 0"
+          },
+          {
+            "say": "A fraction is zero when its top is zero.",
+            "text": "1 = 0",
+            "tex": "1 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(x + 2)^3",
+      "result": {
+        "typed": "\\left(x + 2\\right)^{3}",
+        "text": "(x + 2)^3",
+        "tex": "\\left(x + 2\\right)^{3}"
+      }
+    },
+    {
+      "line": "expand((x + 2)^3)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 2\\right)^{3}\\right)",
+        "text": "x^3 + 6x^2 + 12x + 8",
+        "tex": "x^{3} + 6x^{2} + 12x + 8"
+      }
+    },
+    {
+      "line": "x + x",
+      "result": {
+        "typed": "x + x",
+        "text": "2x",
+        "tex": "2x"
+      }
+    },
+    {
+      "line": "sin(x)^2 + cos(x)^2",
+      "result": {
+        "typed": "\\sin^{2}\\left(x\\right) + \\cos^{2}\\left(x\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "i^2",
+      "result": {
+        "typed": "i^{2}",
+        "text": "-1",
+        "tex": "-1"
+      }
+    },
+    {
+      "line": "(1 + i)(1 - i)",
+      "result": {
+        "typed": "\\left(1 + i\\right) \\left(1 - i\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "e^(i pi)",
+      "result": {
+        "typed": "e^{i \\pi}",
+        "text": "e^(i*pi)",
+        "tex": "e^{i \\pi}"
+      }
+    },
+    {
+      "line": "2 ± 3",
+      "result": {
+        "typed": "2 \\pm 3",
+        "text": "[-1, 5]",
+        "tex": "\\left[-1, 5\\right]"
+      }
+    },
+    {
+      "line": "p -> q",
+      "result": {
+        "typed": "p \\to q",
+        "text": "p -> q",
+        "tex": "p \\to q",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "[1, 2] + [3, 4]",
+      "result": {
+        "typed": "\\left[1, 2\\right] + \\left[3, 4\\right]",
+        "text": "[4, 6]",
+        "tex": "\\left[4, 6\\right]"
+      }
+    },
+    {
+      "line": "[[1, 2], [3, 4]] * [5, 6]",
+      "result": {
+        "typed": "\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix} \\left[5, 6\\right]",
+        "text": "[17, 39]",
+        "tex": "\\left[17, 39\\right]"
+      }
+    },
+    {
+      "line": "integrate(x*e^x)",
+      "result": {
+        "typed": "\\operatorname{integrate}\\left(x e^{x}\\right)",
+        "text": "x*e^x - e^x + C",
+        "tex": "x e^{x} - e^{x} + C",
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(1/x, x, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The logarithm of 0 is not defined: it needs a number above zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "integrate(e^(-x^2), x, -inf, inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find this integral in exact form.",
+        "hint": "With two limits, nint gives it as a decimal."
+      }
+    },
+    {
+      "line": "integrate(sin(x^2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find this integral in exact form.",
+        "hint": "With two limits, nint gives it as a decimal."
+      }
+    },
+    {
+      "line": "limit(sin(x)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "limit((1 + 1/x)^x, x, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\left(1 + \\frac{1}{x}\\right)^{x}, x, \\infty\\right)",
+        "text": "e",
+        "tex": "e",
+        "decimal": "2.718281828"
+      }
+    },
+    {
+      "line": "diff(x^x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{x}\\right)",
+        "text": "x^x*(ln(x) + 1)",
+        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
+      }
+    },
+    {
+      "line": "sum(1/2^n, n, 1, inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{n}}, n, 1, \\infty\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Each term is 1/2 times the one before, so the sum is the first term divided by 1 minus 1/2.",
+            "text": "1/2/(1 - 1/2)",
+            "tex": "\\frac{\\frac{1}{2}}{1 - \\frac{1}{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inv([[1, 2], [2, 4]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This matrix has no inverse: its determinant is 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "eigen([[2, 0], [0, 3]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix}\\right)",
+        "text": "[2, 3]",
+        "tex": "\\left[2, 3\\right]",
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "2",
+              "1",
+              "[1, 0]"
+            ],
+            [
+              "3",
+              "1",
+              "[0, 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "mean(1, 2, 4)",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(1, 2, 4\\right)",
+        "text": "7/3",
+        "tex": "\\frac{7}{3}",
+        "decimal": "2.333333333"
+      }
+    },
+    {
+      "line": "quartiles([6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49])",
+      "result": {
+        "typed": "\\operatorname{quartiles}\\left(\\left[6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49\\right]\\right)",
+        "text": "[6, 15, 40, 43, 49]",
+        "tex": "\\left[6, 15, 40, 43, 49\\right]",
+        "note": "The lowest value, the first quartile, the median, the third quartile and the highest value."
+      }
+    },
+    {
+      "line": "2 +",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "(1 + 2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A \"(\" is never closed.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "foo(3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is no function called \"foo\".",
+        "hint": "Look it up in the list of tools, or put * between letters that are multiplied."
+      }
+    },
+    {
+      "line": "solve()",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "solve got 0 values.",
+        "hint": "Write solve(equation, letter), for example solve(2x + 3 = 11)."
+      }
+    },
+    {
+      "line": "5 5",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\"55\" can't be read.",
+        "hint": "Write 5^5 for a power, or put a sign between them."
+      }
+    },
+    {
+      "line": "x + \"a\"",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\"\"\" can't be read as math.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "2x =",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gcd(1.5, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "[1, 2] + 3",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A number and a matrix can't be added.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "det([[1, 2, 3]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix, and yours is 1 by 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "10^10^10",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number has too many digits.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "999999!",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number has too many digits.",
+        "hint": "Try smaller numbers."
+      }
+    }
+  ],
+  "answers": [
+    {
+      "call": [
+        "0.5",
+        "1/2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2/4",
+        "1/2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2/4",
+        "1/2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "1/2",
+        "1/2",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "3+x",
+        "x + 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = 5",
+        "5",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "5",
+        "x = 5",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2, 3",
+        "x = 3 or x = 2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x=2",
+        "x = 3 or x = 2",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x < 3",
+        "x < 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "3 > x",
+        "x < 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x <= 3",
+        "x < 3",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "(2, 3)",
+        "x = 2, y = 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "y = 3, x = 2",
+        "x = 2, y = 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(x+1)(x+2)",
+        "x^2 + 3x + 2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(x+1)(x+2)",
+        "x^2 + 3x + 2",
+        "expanded",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x^2 + 3x + 2",
+        "(x + 1)(x + 2)",
+        "factored",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(x+2)(x+1)",
+        "(x + 1)(x + 2)",
+        "factored",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2sqrt(2)",
+        "sqrt(8)",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sqrt(8)",
+        "2sqrt(2)",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "3.14",
+        "pi",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "3.14",
+        "pi",
+        "any",
+        0.01
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "3.2",
+        "pi",
+        "any",
+        0.01
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "1/3",
+        "0.333",
+        "any",
+        0.001
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "6",
+        "5",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "",
+        "5",
+        "any",
+        0
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is nothing to read.",
+        "hint": "Type a number or an expression, such as 2x + 3."
+      }
+    },
+    {
+      "call": [
+        "5 +",
+        "5",
+        "any",
+        0
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end.",
+        "hint": ""
+      }
+    },
+    {
+      "call": [
+        "no solution",
+        "no solution",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "[1, 2]",
+        "[1, 2]",
+        "any",
+        0
+      ],
+      "result": "right"
+    }
+  ],
+  "tex": [
+    {
+      "tex": "x^2 + \\frac{1}{2}",
+      "result": [
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "x² + 1/2"
+      ]
+    },
+    {
+      "tex": "\\sqrt[3]{x}",
+      "result": [
+        "<math><mrow><mroot><mi>x</mi><mn>3</mn></mroot></mrow></math>",
+        "³√x"
+      ]
+    },
+    {
+      "tex": "\\sum_{k=1}^{n} k^2",
+      "result": [
+        "<math><mrow><munderover><mo movablelimits=\"true\">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mi>k</mi><mn>2</mn></msup></mrow></math>",
+        "∑_(k = 1)ⁿk²"
+      ]
+    },
+    {
+      "tex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+      "result": [
+        "<math><mrow><mrow><mo stretchy=\"true\">(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+        "(1, 2; 3, 4)"
+      ]
+    },
+    {
+      "tex": "x \\le 3 \\text{ or } x > 5",
+      "result": [
+        "<math><mrow><mi>x</mi><mo>≤</mo><mn>3</mn><mtext> or </mtext><mi>x</mi><mo>&gt;</mo><mn>5</mn></mrow></math>",
+        "x ≤ 3 or x > 5"
+      ]
+    },
+    {
+      "tex": "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}",
+      "result": [
+        "<math><mrow><mrow><mo stretchy=\"true\">{</mo><mtable class=\"math-cases\" displaystyle=\"true\"><mtr><mtd><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>x</mi><mo>−</mo><mi>y</mi><mo>=</mo><mn>3</mn></mtd></mtr></mtable></mrow></mrow></math>",
+        "{x + y = 1; x − y = 3"
+      ]
+    },
+    {
+      "tex": "\\int_0^1 x\\,dx",
+      "result": [
+        "<math><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mspace width=\"0.1667em\"></mspace><mi>d</mi><mi>x</mi></mrow></math>",
+        "∫₀¹x dx"
+      ]
+    },
+    {
+      "tex": "\\frac{1}",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end of the formula.",
+        "hint": ""
+      }
+    },
+    {
+      "tex": "\\href{x}{y}",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\\href is not known.",
+        "hint": "The commands you can use are listed in the math guide."
+      }
+    },
+    {
+      "tex": "{",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "} is missing at the end of the formula.",
+        "hint": ""
+      }
+    },
+    {
+      "tex": "x_1 < y",
+      "result": [
+        "<math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&lt;</mo><mi>y</mi></mrow></math>",
+        "x₁ < y"
+      ]
+    },
+    {
+      "tex": "90^\\circ",
+      "result": [
+        "<math><mrow><msup><mn>90</mn><mo>∘</mo></msup></mrow></math>",
+        "90°"
+      ]
+    },
+    {
+      "tex": "",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The formula is empty.",
+        "hint": ""
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "lines": "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
+      "problem": null,
+      "result": {
+        "alt": "A line you can tilt.",
+        "title": "",
+        "x": [
+          -5.0,
+          5.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "function",
+            "value": "m*x + 1",
+            "label": "line"
+          },
+          {
+            "kind": "show",
+            "label": "Slope",
+            "value": "m"
+          }
+        ],
+        "sliders": [
+          {
+            "name": "m",
+            "value": 1.0,
+            "min": -3.0,
+            "max": 3.0,
+            "step": 0.5
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: A triangle.\nsize: equal\ndrag A = (0, 0)\ndrag B = (4, 0) step 1\npoint C = (A_x, B_y + 3)\npolygon A B C\nangle B A C\nshow \"Area\" = area(A, B, C)",
+      "problem": null,
+      "result": {
+        "alt": "A triangle.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": true,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "A",
+            "at": [
+              "0",
+              "0"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "drag",
+            "name": "B",
+            "at": [
+              "4",
+              "0"
+            ],
+            "label": "",
+            "step": 1.0
+          },
+          {
+            "kind": "point",
+            "name": "C",
+            "at": [
+              "A_x",
+              "B_y + 3"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "B_x",
+                "B_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "angle",
+            "points": [
+              [
+                "B_x",
+                "B_y"
+              ],
+              [
+                "A_x",
+                "A_y"
+              ],
+              [
+                "C_x",
+                "C_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "show",
+            "label": "Area",
+            "value": "abs(A_x*B_y - A_x*C_y - A_y*B_x + A_y*C_x + B_x*C_y - B_y*C_x)/2"
+          }
+        ],
+        "sliders": [],
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "lines": "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
+      "problem": null,
+      "result": {
+        "alt": "Waves.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": false,
+        "xstep": "pi/2",
+        "ystep": null,
+        "items": [
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "cos(t)",
+              "sin(t)"
+            ],
+            "span": [
+              "0",
+              "2pi"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "area",
+            "value": "sin(x)",
+            "span": [
+              "0",
+              "pi"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "shade",
+            "axis": "y",
+            "op": ">",
+            "value": "x^2",
+            "label": ""
+          },
+          {
+            "kind": "vertical",
+            "value": "3",
+            "label": ""
+          },
+          {
+            "kind": "circle",
+            "at": [
+              "0",
+              "0"
+            ],
+            "radius": "2",
+            "label": ""
+          },
+          {
+            "kind": "text",
+            "at": [
+              "1",
+              "1"
+            ],
+            "label": "hi"
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "y = x",
+      "problem": "alt: is missing: say in words what the graph shows",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: nothing",
+      "problem": "graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ny = q",
+      "problem": "line 2: \"q\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nx: 5..1\ny = x\nfoo",
+      "problem": "line 2: The first number of a range must be the smaller one.; line 4: \"foo\" does not start any line of a graph.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nslider x = 1 (0..2)\ny = x",
+      "problem": "line 2: A slider is written like: slider m = 1 (-3..3 step 0.5), with one small letter that isn't x, y, t, e or i.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    }
+  ]
+}

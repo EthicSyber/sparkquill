@@ -6,8 +6,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { validateDeck, LIMITS, DECK_KEYS, QUESTION_KEYS, CHOICE_KEYS, QUESTION_TYPES, DIFFICULTIES, LANGUAGES } from '../../web/assets/js/core/schema.js';
-import { isMatch, MATCH_MODES } from '../../web/assets/js/core/matching.js';
+import { MATCH_MODES, QUESTION_MODES, isMatch } from '../../web/assets/js/core/matching.js';
 import { parseDeckText } from '../../web/assets/js/core/decks.js';
+import '../../web/assets/js/core/math/kit.js';
 import { DeckValidationError, ErrorCode } from '../../web/assets/js/core/errors.js';
 
 const FIX = new URL('../fixtures/', import.meta.url);
@@ -76,7 +77,7 @@ test('limits, fields and enums match schema/deck.schema.json', async () => {
   assert.equal(q.shell.maxLength, LIMITS.maxShell);
   assert.equal(q.accept.maxItems, LIMITS.maxAccept);
   assert.equal(q.accept.items.maxLength, LIMITS.maxAcceptText);
-  assert.deepEqual(q.match.enum, [...MATCH_MODES]);
+  assert.deepEqual(q.match.enum, [...QUESTION_MODES]);
   assert.deepEqual(q.language.enum, [...LANGUAGES]);
 });
 

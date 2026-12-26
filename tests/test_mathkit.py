@@ -1,0 +1,123 @@
+"""The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
+import json
+import re
+
+import pytest
+
+from sparkquill.cli import run as cli
+from sparkquill.engine import QuizSession
+from sparkquill.errors import ErrorCode, GraphError, MathError, QuizStateError, SparkQuillError
+from sparkquill.generate import KINDS, TOPICS, build_question, generate_deck
+from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
+from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
+from sparkquill.mathkit.graph import parse_graph
+from sparkquill.models import Deck
+
+# Each answer was worked out by hand or taken from a table, not from the code.
+FACTS = [
+    ("1/2 + 1/3", "5/6"), ("0.1 + 0.2", "3/10"), ("sqrt(72)", "6sqrt(2)"), ("20! / 18!", "380"), ("base(255, 16)", "FF"),
+    ("2x + 3 = 11", "x = 4"), ("x^2 - 5x + 6 = 0", "x = 2 or x = 3"), ("-2x + 1 < 7", "x > -3"), ("2x + y = 5, x - y = 1", "x = 2, y = 1"),
+    ("3(x - 2) = 3x", "no solution"), ("factor(x^4 - 1)", "(x - 1)*(x + 1)*(x^2 + 1)"), ("expand((x + 1)^3)", "x^3 + 3x^2 + 3x + 1"),
+    ("dist((0, 0), (3, 4))", "5"), ("sin(pi/6)", "1/2"), ("e^(i*pi)", "-1"), ("(1 + i)^2", "2i"),
+    ("diff(x^3)", "3x^2"), ("integrate(x^2, x, 0, 3)", "9"), ("limit(sin(x)/x, x, 0)", "1"), ("sum(1/2^n, n, 1, inf)", "1"),
+    ("integrate(1/(1 + x^2), x, -inf, inf)", "pi"), ("det([[1, 2], [3, 4]])", "-2"), ("cross([1, 0, 0], [0, 1, 0])", "[0, 0, 1]"),
+    ("mean(1, 2, 3, 4)", "5/2"), ("comb(5, 2)", "10"), ("primefactors(360)", "2^3*3^2*5"), ("modinv(3, 11)", "4"), ("totient(36)", "12"),
+    ("crt([2, 3, 2], [3, 5, 7])", "23"), ("fibonacci(10)", "55"), ("order(2, 7)", "3"),
+]
+
+
+@pytest.mark.parametrize("line,answer", FACTS)
+def test_known_answers(line, answer):
+    found = run(line).text
+    assert found == answer or same_value(expr(found), expr(answer))
+
+
+@pytest.mark.parametrize("tool", TOOLS, ids=lambda t: t.name)
+def test_every_example_works(tool):
+    result = run(tool.example).to_dict()
+    assert result["text"] and result["tex"]
+    assert to_plain(result["tex"]) and to_plain(result["typed"])
+
+
+@pytest.mark.parametrize("line", ["", "2 +", "(1", "1/0", "foo(2)", "solve()", "[1, 2] + 3", "999999!", "10^10^10", "ln(0)", "x" * 5000, "\x00", "((" * 500])
+def test_every_failure_is_a_sparkquill_error(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and caught.value.code.value.startswith("SQ_MATH")
+
+
+def test_forms():
+    assert check_answer("2/4", "1/2") == "right"
+    assert check_answer("2/4", "1/2", "simplest") == "form"
+    assert check_answer("(x+1)(x+2)", "x^2+3x+2", "expanded") == "form"
+    assert judge("3.14", ["pi"], tolerance=0.01) == "right"
+    assert set(FORM_NOTES) == set(FORMS) - {"any"} and "math" in QUESTION_MODES
+
+
+def test_a_graph_says_what_is_wrong_and_where():
+    with pytest.raises(GraphError) as caught:
+        parse_graph("y = q\nfoo")
+    assert [i["path"] for i in caught.value.issues] == ["line 1", "line 2", "alt", "graph"]
+
+
+QUESTION = {"id": "q", "type": "command", "prompt": "Simplify $`\\frac{2}{4}`$.", "accept": ["1/2"], "match": "math", "form": "simplest"}
+
+
+def session(**options):
+    return QuizSession.create(Deck.from_dict({"schema": "sparkquill.deck/1", "id": "m", "title": "M", "questions": [QUESTION]}), **options)
+
+
+def test_an_answer_that_is_not_finished_goes_back_to_the_player():
+    quiz = session()
+    for typed, message in (("1/", None), ("2/4", FORM_NOTES["simplest"])):
+        with pytest.raises(QuizStateError) as caught:
+            quiz.answer(typed)
+        assert caught.value.code is ErrorCode.QUIZ_ANSWER_INVALID and message in (None, caught.value.message)
+    assert quiz.answer("0.5").correct if judge("0.5", ["1/2"], "simplest") == "right" else quiz.answer("1/2").correct
+    assert not session(exam_minutes=5).answer("2/4").correct
+
+
+# --- generated questions -------------------------------------------------------
+
+MATH_KINDS = [k for k, v in KINDS.items() if v.topic in {t.id for t in TOPICS if t.tag == "math"}]
+
+
+def typed(text):
+    """A choice or prompt formula the way someone would type it."""
+    tex = re.search(r"\$`(.*?)`\$", text, re.S)[1]
+    for a, b in ((r"\text{ or }", " or "), (r"\\", ","), ("\\ ", " "), (r"\le", "<="), (r"\ge", ">="), (r"\cdot", "*"), (r"\div", "/"), (r"\%", "%"),
+                 (r"\begin{cases}", ""), (r"\end{cases}", "")):
+        tex = tex.replace(a, b)
+    tex = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", tex)
+    return re.sub(r"\^\{(\d+)\}", r"^\1", re.sub(r"\\sqrt\{(\w+)\}", r"sqrt(\1)", tex)).strip()
+
+
+@pytest.mark.parametrize("kind", MATH_KINDS)
+def test_generated_math_is_right(kind):
+    """The solver gets the right answer from the prompt alone, and no wrong choice is equal to it."""
+    for n in range(60):
+        seed = n * 2654435761 % 2 ** 32
+        q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
+        assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
+        line = typed(q["prompt"])
+        solved = run(f"factor({line})" if asked.get("form") == "factored" else f"expand({line})" if asked.get("form") == "expanded" else line).text
+        assert judge(solved, asked["accept"], asked.get("form", "any")) == "right", (q["prompt"], solved)
+        for c in q["choices"]:
+            verdict = judge(typed(c["text"]), asked["accept"], asked.get("form", "any"))
+            assert verdict == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+
+
+def test_generated_math_decks_have_the_math_tag():
+    assert generate_deck("equations", 3, seed=1).tags == ("generated", "math")
+    assert generate_deck("routing", 3, seed=1).tags == ("generated", "networking")
+
+
+def test_command_line(capsys):
+    assert cli(["math", "2x + 3 = 11"]) == 0
+    assert "x = 4" in capsys.readouterr().out
+    assert cli(["math", "--json", "1/3"]) == 0
+    assert json.loads(capsys.readouterr().out)["decimal"].startswith("0.333")
+    assert cli(["math"]) == 0
+    assert "solve(equation, letter)" in capsys.readouterr().out
+    assert cli(["math", "1/0"]) == 1
+    assert "SQ_MATH_DOMAIN" in capsys.readouterr().err

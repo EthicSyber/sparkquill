@@ -1,0 +1,299 @@
+"""Graphs and shapes, written as a few lines of text. Mirrors ``web/assets/js/core/math/graph.js``.
+
+::
+
+    alt: A line with a slope and a starting height you can change.
+    x: -5..5
+    y: -5..5
+    slider m = 1 (-3..3 step 0.5)
+    slider b = 0 (-4..4)
+    y = m*x + b
+    point (0, b) "start"
+    show "Slope" = m
+
+Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
+them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from ..errors import GraphError, MathError, MathSyntaxError
+from .expr import HALF, PI, Expr, add, div, evalf, fn, from_tree, letters, mul, num, power, sub, sym
+from .syntax import parse
+
+MAX_GRAPH = 3000
+MAX_LINES = 40
+MAX_SLIDERS = 6
+HELPERS = ("dist", "angle", "area")
+_NAME = re.compile(r"^[A-Z][0-9]?$")
+_SLIDER = re.compile(r"^([a-z])[ ]*=[ ]*(.+?)[ ]*\((.+?)\.\.(.+?)(?:[ ]+step[ ]+(.+?))?\)$")
+_NAMED = re.compile(r"^([A-Z][0-9]?)[ ]*=[ ]*(\(.*\))$")
+_LABEL = re.compile(r'^(.*?)[ ]*"([^"]*)"$')
+_FOR = re.compile(r"^(.*?)[ ]+for[ ]+(?:([a-z])[ ]+in[ ]+)?(.+?)\.\.(.+)$")
+_KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size")
+_SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3)}
+
+
+class _Reader:
+    def __init__(self) -> None:
+        self.points: list[str] = []
+        self.sliders: list[dict[str, Any]] = []
+
+    def expr(self, text: str, more: tuple[str, ...] = ()) -> Expr:
+        e = from_tree(self._plain(parse(text, HELPERS)))
+        known = {*more, *(s["name"] for s in self.sliders), *(f"{p}_{c}" for p in self.points for c in "xy")}
+        for name in letters(e):
+            if name not in known:
+                raise MathSyntaxError(f'"{name}" is not known here.')
+        return e
+
+    def _plain(self, t):
+        if t[0] == "call" and t[1] in HELPERS:
+            ps = []
+            for a in t[2:]:
+                if a[0] != "sym" or a[1] not in self.points:
+                    raise MathSyntaxError(f"{t[1]} needs the names of points.")
+                ps.append((sym(a[1] + "_x"), sym(a[1] + "_y")))
+            return ("value", _measure(t[1], ps))
+        return tuple(self._plain(x) if isinstance(x, tuple) else x for x in t)
+
+    def number(self, text: str) -> float:
+        e = from_tree(parse(text))
+        if letters(e):
+            raise MathSyntaxError("This needs a plain number.")
+        v = evalf(e)
+        if v != v or abs(v) > 1e6:
+            raise MathSyntaxError("Numbers in a graph go up to 1000000.")
+        return v
+
+    def span(self, text: str) -> list[float]:
+        a, dots, b = text.partition("..")
+        if not dots:
+            raise MathSyntaxError("A range is written like -5..5.")
+        out = [self.number(a), self.number(b)]
+        if out[0] >= out[1]:
+            raise MathSyntaxError("The first number of a range must be the smaller one.")
+        return out
+
+    def point(self, text: str) -> list[Expr]:
+        """A name or ``(a, b)``."""
+        text = text.strip(" ")
+        if _NAME.match(text):
+            if text not in self.points:
+                raise MathSyntaxError(f'There is no point called "{text}" above this line.')
+            return [sym(text + "_x"), sym(text + "_y")]
+        if text[:1] == "(" and text[-1:] == ")":
+            parts = split_top(text[1:-1])
+            if len(parts) == 2:
+                return [self.expr(p) for p in parts]
+        raise MathSyntaxError("A point is a name such as A, or two numbers such as (1, 2).")
+
+
+def _measure(name: str, ps: list) -> Expr:
+    def gap(p, q):
+        return sub(q[0], p[0]), sub(q[1], p[1])
+    if len(ps) != (2 if name == "dist" else 3) and not (name == "area" and 3 <= len(ps) <= 12):
+        raise MathSyntaxError(f"{name} needs {'2 points' if name == 'dist' else '3 points'}.")
+    if name == "dist":
+        x, y = gap(*ps)
+        return power(add(mul(x, x), mul(y, y)), HALF)
+    if name == "area":
+        return fn("abs", mul(HALF, add(*(sub(mul(p[0], q[1]), mul(q[0], p[1])) for p, q in zip(ps, ps[1:] + ps[:1])))))
+    (a, b), (c, d) = gap(ps[1], ps[0]), gap(ps[1], ps[2])
+    size = mul(power(add(mul(a, a), mul(b, b)), HALF), power(add(mul(c, c), mul(d, d)), HALF))
+    return mul(num(180), power(PI, num(-1)), fn("acos", div(add(mul(a, c), mul(b, d)), size)))
+
+
+def split_top(text: str) -> list[str]:
+    """``text`` at the commas that are outside every bracket."""
+    out, cur, depth = [], "", 0
+    for ch in text:
+        depth += (ch in "([") - (ch in ")]")
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    return [*out, cur]
+
+
+def _operands(text: str) -> list[str]:
+    """``A (1, 2) B`` as three pieces."""
+    out, cur, depth = [], "", 0
+    for ch in text:
+        if ch == " " and depth == 0:
+            if cur:
+                out.append(cur)
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    return [*out, cur] if cur else out
+
+
+def _item(r: _Reader, line: str) -> dict[str, Any]:
+    label = ""
+    m = _LABEL.match(line)
+    if m and not line.startswith("show "):
+        line, label = m.group(1), m.group(2)
+        if len(label) > 60:
+            raise MathSyntaxError("A label can have at most 60 characters.")
+    word, _, rest = line.partition(" ")
+    rest = rest.strip(" ")
+    if word == "slider":
+        m = _SLIDER.match(rest)
+        if not m or m.group(1) in "xyte" or m.group(1) == "i":
+            raise MathSyntaxError("A slider is written like: slider m = 1 (-3..3 step 0.5), with one small letter that isn't x, y, t, e or i.")
+        if len(r.sliders) >= MAX_SLIDERS:
+            raise MathSyntaxError(f"At most {MAX_SLIDERS} sliders fit in one graph.")
+        if any(s["name"] == m.group(1) for s in r.sliders):
+            raise MathSyntaxError(f'There are two sliders called "{m.group(1)}".')
+        low, high = r.span(f"{m.group(3)}..{m.group(4)}")
+        step = r.number(m.group(5)) if m.group(5) else (high - low) / 100
+        value = r.number(m.group(2))
+        if not low <= value <= high or step <= 0 or (high - low) / step > 10000:
+            raise MathSyntaxError("A slider starts inside its range, and its step is above zero.")
+        r.sliders.append({"name": m.group(1), "value": value, "min": low, "max": high, "step": step})
+        return {"kind": "slider", "name": m.group(1)}
+    if word in ("point", "drag"):
+        step = None
+        if word == "drag" and " step " in rest:
+            rest, _, s = rest.rpartition(" step ")
+            step = r.number(s)
+            if step <= 0:
+                raise MathSyntaxError("A step must be above zero.")
+        m = _NAMED.match(rest.strip(" "))
+        if word == "drag" and not m:
+            raise MathSyntaxError("A point to drag needs a name: drag A = (1, 2).")
+        at = r.point(m.group(2) if m else rest)
+        name = m.group(1) if m else ""
+        if name:
+            if name in r.points:
+                raise MathSyntaxError(f'There are two points called "{name}".')
+            r.points.append(name)
+        if word == "drag" and any(letters(c) for c in at):
+            raise MathSyntaxError("A point to drag starts at plain numbers.")
+        return {"kind": word, "name": name, "at": at, "label": label, **({"step": step} if step else {})}
+    if word in _SHAPES:
+        ps = [r.point(p) for p in _operands(rest)]
+        low, high = _SHAPES[word]
+        if not low <= len(ps) <= high:
+            raise MathSyntaxError(f"{word} needs {low if low == high else f'{low} to {high}'} points, with spaces between them.")
+        return {"kind": word, "points": ps, "label": label}
+    if word == "circle":
+        parts = _operands(rest)
+        if len(parts) < 2:
+            raise MathSyntaxError("A circle is written like: circle (0, 0) 2.")
+        return {"kind": "circle", "at": r.point(parts[0]), "radius": r.expr(" ".join(parts[1:])), "label": label}
+    if word == "text":
+        if not label:
+            raise MathSyntaxError('Text is written like: text (1, 2) "words".')
+        return {"kind": "text", "at": r.point(rest), "label": label}
+    if word == "show":
+        m = re.match(r'^"([^"]{1,60})"[ ]*=[ ]*(.+)$', rest)
+        if not m:
+            raise MathSyntaxError('A value to show is written like: show "Slope" = m.')
+        return {"kind": "show", "label": m.group(1), "value": r.expr(m.group(2))}
+    m = _FOR.match(line)
+    span = None
+    var = "x"
+    if m:
+        line, var = m.group(1), m.group(2) or "x"
+        span = [r.expr(m.group(3)), r.expr(m.group(4))]
+    if word == "curve":
+        parts = split_top(line[5:].strip(" ")[1:-1]) if line[5:].strip(" ")[:1] == "(" else []
+        if len(parts) != 2 or not span or var not in ("t", "x"):
+            raise MathSyntaxError("A curve is written like: curve (cos(t), sin(t)) for t in 0..2pi.")
+        return {"kind": "curve", "letter": var, "at": [r.expr(p, (var,)) for p in parts], "span": span, "label": label}
+    if word == "area":
+        if not span:
+            raise MathSyntaxError("An area is written like: area x^2 for 0..2.")
+        return {"kind": "area", "value": r.expr(line[5:], ("x",)), "span": span, "label": label}
+    m = re.match(r"^([xy])[ ]*(<=|>=|=|<|>)[ ]*(.+)$", line)
+    if m:
+        e = r.expr(m.group(3), ("x",) if m.group(1) == "y" else ())
+        if m.group(2) == "=":
+            return {"kind": "function" if m.group(1) == "y" else "vertical", "value": e, "label": label, **({"span": span} if span else {})}
+        return {"kind": "shade", "axis": m.group(1), "op": m.group(2), "value": e, "label": label}
+    raise MathSyntaxError(f'"{word}" does not start any line of a graph.')
+
+
+def parse_graph(text: str) -> dict[str, Any]:
+    """The graph as data. Raises :class:`GraphError` with every line that has a problem."""
+    if not isinstance(text, str) or len(text) > MAX_GRAPH:
+        raise GraphError(f"A graph is text of at most {MAX_GRAPH} characters.")
+    issues: list[dict[str, str]] = []
+    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "xstep": None, "ystep": None, "items": []}
+    r = _Reader()
+    lines = text.replace("\r\n", "\n").split("\n")
+    count = 0
+    for n, raw in enumerate(lines, 1):
+        line = re.sub(r"[ \t]+", " ", raw).strip(" ")
+        if not line or line[0] == "#":
+            continue
+        count += 1
+        if count > MAX_LINES:
+            issues.append({"path": f"line {n}", "message": f"a graph has at most {MAX_LINES} lines"})
+            break
+        try:
+            key, colon, value = line.partition(":")
+            if colon and key in _KEYS:
+                value = value.strip(" ")
+                if key in ("alt", "title"):
+                    if len(value) > (500 if key == "alt" else 80):
+                        raise MathSyntaxError("That is too long.")
+                    out[key] = value
+                elif key in ("x", "y"):
+                    out[key] = r.span(value)
+                elif key == "size":
+                    if value != "equal":
+                        raise MathSyntaxError("The only size is equal, for the same scale on both axes.")
+                    out["equal"] = True
+                else:
+                    out[key] = r.expr(value)
+                    if letters(out[key]) or evalf(out[key]) <= 0:
+                        raise MathSyntaxError("A step must be a number above zero.")
+                continue
+            item = _item(r, line)
+            if item["kind"] != "slider":
+                out["items"].append(item)
+        except MathError as err:
+            issues.append({"path": f"line {n}", "message": f"{err.message}"})
+    if not out["alt"]:
+        issues.append({"path": "alt", "message": "is missing: say in words what the graph shows"})
+    if not out["items"]:
+        issues.append({"path": "graph", "message": "has nothing to draw"})
+    if issues:
+        raise GraphError("This graph can't be drawn.", issues)
+    out["sliders"] = r.sliders
+    out["points"] = r.points
+    return out
+
+
+def graph_problem(text: Any) -> str | None:
+    """Why a graph can't be drawn, or None. The same words in Python and JavaScript."""
+    try:
+        parse_graph(text)
+    except GraphError as err:
+        if not err.issues:
+            return err.message
+        return "; ".join(f"{i['path']}: {i['message']}" for i in err.issues[:3])
+    return None
+
+
+def graph_data(g: dict[str, Any]) -> dict[str, Any]:
+    """The graph with its expressions as text, for tests."""
+    def plain(v: Any) -> Any:
+        if isinstance(v, Expr):
+            return str(v)
+        if isinstance(v, list):
+            return [plain(x) for x in v]
+        if isinstance(v, dict):
+            return {k: plain(x) for k, x in v.items()}
+        return v
+    return plain(g)
+
+
+__all__ = ["graph_data", "graph_problem", "parse_graph"]

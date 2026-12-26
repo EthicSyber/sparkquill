@@ -168,7 +168,7 @@ sparkquill generate [TOPIC] [--count N] [--difficulty LEVEL] [--category NAME] [
                             [--seed N] [--exam [MINUTES]] [--no-xp] [-o FILE] [--force]
 ```
 
-Makes questions on the spot and works out the right answer and the explanation, so practice never runs out. The topics are `subnetting`, `wildcard` (wildcard masks, ACL and OSPF lines), `numbers` (binary and hexadecimal) and `routing` (administrative distance, longest match, OSPF cost, EIGRP metric). Leave out `TOPIC` to list them with their categories.
+Makes questions on the spot and works out the right answer and the explanation, so practice never runs out. The topics are `subnetting`, `wildcard` (wildcard masks, ACL and OSPF lines), `numbers` (binary and hexadecimal), `routing` (administrative distance, longest match, OSPF cost, EIGRP metric), `arithmetic`, `equations` and `quadratics`. Leave out `TOPIC` to list them with their categories.
 
 | Option | Meaning |
 |---|---|
@@ -201,6 +201,20 @@ $ sparkquill list
   ccna-labs                 30 q  Cisco IOS Commands
   ccna-mixed-expert         15 q  Subnetting and Route Selection: Expert Drills
   …
+```
+
+### `math`: work out a line of math
+
+```
+sparkquill math ["LINE"] [--json]
+```
+
+Solves an equation, simplifies an expression or runs a tool, and prints the steps, the exact answer and the decimal. Without a line it lists every tool by subject. Put the line in quotes, because a shell gives `*`, `(` and `<` a meaning of its own.
+
+```console
+$ sparkquill math "2x + 3 = 11"
+$ sparkquill math "integrate(x*e^x)"
+$ sparkquill math "eigen([[2, 1], [1, 2]])" --json
 ```
 
 ### `labs`: the Terminal Labs
@@ -374,7 +388,8 @@ The names above are importable from `sparkquill` directly. Everything else lives
 | `sparkquill.schema` | Validation, normalisation and format constants |
 | `sparkquill.files` | Reading and writing deck files, folder checks |
 | `sparkquill.engine` | `QuizSession`, `Outcome`, `Results` |
-| `sparkquill.generate` | New subnetting, wildcard mask, number and routing questions |
+| `sparkquill.generate` | New subnetting, wildcard mask, number, routing and math questions |
+| `sparkquill.mathkit` | Exact math: solving with steps, calculus, matrices, statistics, formulas and graphs |
 | `sparkquill.labs` | Terminal Lab: validation, `LabSession` (the simulated shell), lab folders and the lab index |
 | `sparkquill.labcode` | Code that takes several lines in a language console |
 | `sparkquill.achievements` | What finishing tracks, labs, quizzes and exams unlocks |
@@ -469,6 +484,41 @@ question = build_question("network-t-0000abcd")
 print(question["prompt"], question["accept"][0])   # What is the network address of 10.219.139.9/29? 10.219.139.8
 ```
 
+### Math (`sparkquill.mathkit`)
+
+Numbers are exact fractions and roots, so `1/3 + 1/6` is `1/2` and not `0.49999…`. The website has the same code in JavaScript, and both give the same answers. [MATH.md](MATH.md) explains formulas, math answers and graphs.
+
+| Name | Meaning |
+|---|---|
+| `run(line)` | Works out one line, like `sparkquill math`. Returns a `Result` with `text`, `tex`, `decimal`, `steps`, `note` and `table`, and `to_dict()` for all of it |
+| `expr(text)` | An `Expr` to calculate with: `+`, `-`, `*`, `/`, `**` and comparing with `same_value(a, b)` |
+| `check_answer(typed, accepted, form="any", tolerance=0)` | `"right"`, `"form"` or `"wrong"` |
+| `FORMS`, `TOOLS` | The four forms, and every tool with its `name`, `call`, `topic`, `about` and `example` |
+| `to_mathml(tex, display=False)`, `to_plain(tex)` | A formula for a web page, or as plain text |
+| `sparkquill.mathkit.graph.parse_graph(text)` | A graph as data. `GraphError` lists every line with a mistake |
+
+```python
+from sparkquill.errors import MathError
+from sparkquill.mathkit import check_answer, expr, run, same_value, to_plain
+
+answer = run("x^2 - 5x + 6 = 0")
+print(answer.text)                                  # x = 2 or x = 3
+for step in answer.to_dict()["steps"]:
+    print("-", step["say"])
+
+print(run("diff(x^2 * sin(x))").text)               # x^2*cos(x) + 2x*sin(x)
+print(run("sqrt(8)").text, run("sqrt(8)").decimal)  # 2sqrt(2) 2.828427125
+print(expr("1/3") + expr("1/6"))                    # 1/2
+print(same_value(expr("(x + 1)^2"), expr("x^2 + 2x + 1")))   # True
+print(check_answer("2/4", "1/2"), check_answer("2/4", "1/2", "simplest"))   # right form
+print(to_plain(r"\frac{1}{2} x^2"))                 # 1/2x²
+
+try:
+    run("1/0")
+except MathError as err:
+    print(err)                                      # [SQ_MATH_DOMAIN] You can't divide by zero.
+```
+
 ### `Deck`, `Question`, `Choice`
 
 Frozen dataclasses: they can't be changed after creation, compare by value, and are safe to share. Build them with `Deck.from_dict` (which validates) rather than by hand.
@@ -494,10 +544,12 @@ Frozen dataclasses: they can't be changed after creation, compare by value, and 
 | `decoys`, `options` | Matching questions: the extra options, and every option in the order it is shown |
 | `code`, `category`, `difficulty`, `explanation`, `lesson` | `""` when not set. `lesson` is the briefing shown before the question |
 | `image`, `image_alt` | The picture's file name in `decks/images`, and the same picture in words |
+| `graph`, `graph_alt` | The lines of a graph, and what it shows in words (`""` when not set) |
+| `form`, `tolerance` | With `match` set to `"math"`: how the answer has to be written, and how far off a number may be |
 | `time_limit` | Seconds allowed (5-900), or `None` for an untimed question |
 | `shell`, `accept`, `match`, `case_sensitive`, `language` | Typed-answer fields. `match` defaults to `"command"`; `case_sensitive` is `None` for "the match mode's default" |
 | `multiline`, `example` | Typed answers: whether the answer takes several lines, and the readable answer of a `regex` question (`""` when not set) |
-| `is_command`, `is_multi`, `is_ordering`, `is_matching` | Type checks |
+| `is_command`, `is_math`, `is_multi`, `is_ordering`, `is_matching` | Type checks |
 | `right_text` | The right answer as one line of text, for any type |
 | `pairs_text(pairs)` | A `{choice id: option}` answer as one line of text |
 | `correct_choices` | The `Choice` objects in `answer` |
@@ -539,7 +591,9 @@ The rules that decide whether a typed answer is accepted. The web app uses an ex
 | Name | Meaning |
 |---|---|
 | `is_match(typed, accept, mode="command", case_sensitive=None, *, multiline=False, language="")` | `True` if `typed` matches any answer in `accept`. `multiline=True` compares [line by line](SCHEMA.md#typed-answers-type-command), and `language="python"` then compares the blocks of the code. Blank input and input over `MAX_INPUT` (1000) characters never match. An unknown mode raises `InvalidArgumentError` |
-| `MATCH_MODES` | `("command", "abbrev", "code", "exact", "regex")` |
+| `MATCH_MODES`, `QUESTION_MODES` | `("command", "abbrev", "code", "exact", "regex")`, and the same with `"math"`, which only questions have |
+| `judge(typed, accept, form="any", tolerance=0)` | A math answer: `"right"`, `"form"` (equal, but not written as asked) or `"wrong"`. Raises `MathError` when it can't be read |
+| `is_math_match(typed, accept, form="any", tolerance=0)` | Whether `judge` says `"right"`. `False` for text that can't be read |
 | `CASE_SENSITIVE_DEFAULT` | Per mode: `code` and `exact` are case-sensitive, the others are not |
 | `regex_problem(pattern)` | Why a pattern can't be used (invalid, or Python-only syntax), or `None` |
 | `trim`, `squash`, `code_key` | The normalisers behind the modes |
@@ -578,7 +632,7 @@ print(session.total == plan.questions, session.exam_minutes == plan.minutes)   #
 | Member | Meaning |
 |---|---|
 | `current()` | `(number, question, choices in display order)`; `number` starts at 1 and choices are `()` for typed questions |
-| `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select, or every id in order for ordering), a dict `{choice id: option}` (matching), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, a choice left out of an order or a match, or blank/too-long typed text; nothing is recorded. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
+| `answer(picked, *, elapsed=None)` | A choice id, a list of ids (multi-select, or every id in order for ordering), a dict `{choice id: option}` (matching), or the typed text. Returns an `Outcome`. Raises `QuizStateError` (`SQ_QUIZ_ANSWER_INVALID`) for no choice, an unknown id, several ids on a single-answer question, a choice left out of an order or a match, or blank/too-long typed text; nothing is recorded. The same goes for a math answer that can't be read, and outside an exam for one that is equal to the right answer but not in the `form` asked for. `elapsed` is the seconds taken: on a timed question a late answer is recorded but wrong (`Outcome.timed_out`). A negative `elapsed` raises `InvalidArgumentError` |
 | `timeout()` | The clock ran out before an answer: records the current question as timed out (wrong) and returns its `Outcome` |
 | `time_limit(question)` | Seconds allowed in this run, or `None` (untimed question, or timers off) |
 | `finish()` | End the run now. Questions without an answer count as wrong and are listed in `Results.unanswered` |
@@ -988,6 +1042,14 @@ SparkQuillError                 SQ_UNKNOWN
 ├── AchievementsError           SQ_ACHIEVEMENTS       has .issues (a file in achievements/ is invalid)
 ├── SearchIndexError            SQ_SEARCH_INDEX       (the Academy's full-text index is too large to ship)
 ├── DataFileError               SQ_DATA_FILE          has .issues (the data dashboard's practice files are incomplete)
+├── MathError                   SQ_MATH               catches the seven below
+│   ├── MathSyntaxError         SQ_MATH_SYNTAX
+│   ├── MathDomainError         SQ_MATH_DOMAIN
+│   ├── MathShapeError          SQ_MATH_SHAPE
+│   ├── MathUnsolvedError       SQ_MATH_UNSOLVED
+│   ├── MathLimitError          SQ_MATH_LIMIT
+│   ├── MathConvergenceError    SQ_MATH_CONVERGENCE
+│   └── GraphError              SQ_MATH_GRAPH         has .issues
 └── OfflineError                SQ_OFFLINE            (web app only)
 ```
 

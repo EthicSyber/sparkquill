@@ -18,10 +18,13 @@ import zlib
 from pathlib import Path
 
 from sparkquill import iosconf, labman, tags
+from sparkquill.errors import SparkQuillError
 from sparkquill.generate import KINDS, build_question, generate_questions
 from sparkquill.engine import mock_plan
 from sparkquill.labs import COMMON_COMMANDS, IOS_SUBMODES, LabSession, check_lab
 from sparkquill.matching import is_match
+from sparkquill.mathkit import FORMS, TOOLS, check_answer, run as run_math, tex
+from sparkquill.mathkit.graph import graph_data, graph_problem, parse_graph
 from sparkquill.models import Deck
 from sparkquill.schema import check_deck
 
@@ -113,6 +116,7 @@ MATCH_CASES = [
     ("command", None, ["ls -la", "ls -al"], "ls -al"),
     ("command", None, ["git status"], "   "),
     ("command", None, ["x"], "x" * 1001),
+
     ("abbrev", None, ["show ip interface brief"], "sh ip int br"),
     ("abbrev", None, ["show ip interface brief"], "s ip int br"),
     ("abbrev", None, ["show ip interface brief"], "sh ip int"),
@@ -186,6 +190,15 @@ def invalid_cases():
         "command-bad-fields": case(lambda d: d.update(questions=[
             {"id": "c", "type": "command", "prompt": "Type it.", "accept": ["a", " a ", "", 3],
              "match": "fuzzy", "caseSensitive": "yes", "language": "cobol", "shell": "x" * 41}])),
+        "math-bad-answers": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it.", "match": "math", "accept": ["2 +", "x = 1", "(x+1)(x+2)"], "form": "expanded",
+             "tolerance": -1, "caseSensitive": True}, {"id": "d", "type": "command", "prompt": "Type it.", "match": "math", "accept": ["1"], "form": "neat"}])),
+        "math-fields-elsewhere": case(lambda d: d.update(questions=[
+            {"id": "c", "type": "command", "prompt": "Type it.", "accept": ["a"], "form": "simplest", "tolerance": 0.1},
+            {**copy.deepcopy(q0(d)), "id": "d", "form": "any"}])),
+        "math-bad-notation": case(lambda d: q0(d).update(prompt="What is $`\\frac{1}`$?", explanation="$`\\href{x}{y}`$", lesson="$`{`$")),
+        "bad-graph": case(lambda d: d.update(questions=[{**copy.deepcopy(q0(d)), "id": "g1", "graph": "y = q"},
+                                                        {**copy.deepcopy(q0(d)), "id": "g2", "graph": 5}])),
         "command-bad-regex": case(lambda d: d.update(questions=[
             {"id": "c", "type": "command", "prompt": "Type it.", "match": "regex",
              "accept": ["(unclosed", "(?P<n>x)", "(?<n>x)", "\\Ax\\Z", "(?i)x", "ok+"]}])),
@@ -231,11 +244,19 @@ def _arranged(index, change):
     return d
 
 
+_LINE = "alt: The line y = x.\ny = x"
+MATH = {**copy.deepcopy(BASE), "id": "fixture-math", "questions": [
+    {"id": "m1", "type": "command", "prompt": "Solve $`2x + 3 = 11`$.", "accept": ["x = 4"], "match": "math"},
+    {"id": "m2", "type": "command", "prompt": "Simplify $`\\frac{2}{4}`$.", "accept": ["1/2"], "match": "math", "form": "simplest", "graph": _LINE},
+    {"id": "m3", "type": "command", "prompt": "Pi?", "accept": ["pi"], "match": "math", "tolerance": 0.01, "explanation": "$`\\pi \\approx 3.14`$"},
+    {**copy.deepcopy(q0(BASE)), "id": "m4", "graph": _LINE}]}
+
+
 def valid_cases():
     unicode_deck = copy.deepcopy(BASE)
     unicode_deck.update(id="fixture-unicode", title="Ünïcödé ⚡ deck")
     q0(unicode_deck)["prompt"] = "😀" * 1999 + "?"  # 3999 UTF-16 units: just inside the limit
-    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck, "commands": COMMANDS, "arrange": ARRANGE}
+    return {"minimal": BASE, "full": FULL, "unicode-at-limit": unicode_deck, "commands": COMMANDS, "arrange": ARRANGE, "math": MATH}
 
 
 UPLOADS = {
@@ -842,6 +863,9 @@ GENERATED_RUNS = [
     ("numbers", {"count": 8, "seed": 2026, "style": "choice", "difficulty": "entry"}),
     # Only nine distances exist, so this one has to repeat itself.
     ("routing", {"count": 25, "seed": 7, "difficulty": "entry", "category": "Administrative distance"}),
+    ("arithmetic", {"count": 12, "seed": 11}),
+    ("equations", {"count": 12, "seed": 12, "style": "typed"}),
+    ("quadratics", {"count": 12, "seed": 13, "difficulty": "intermediate"}),
 ]
 
 
@@ -853,6 +877,63 @@ def generated_fixture() -> dict:
     return {"questions": questions,
             "runs": [{"topic": topic, "options": options, "ids": [q["id"] for q in generate_questions(topic, **options)]}
                      for topic, options in GENERATED_RUNS]}
+
+
+def math_catalog_js() -> str:
+    """The math tools as data, for the list on the math page."""
+    rows = [{"name": t.name, "call": t.call, "topic": t.topic, "about": t.about, "example": t.example, "least": t.least, "most": t.most}
+            for t in TOOLS]
+    return ("/** The math tools. Written by scripts/make_fixtures.py from src/sparkquill/mathkit/tools.py: change that file instead. */\n"
+            f"export const TOOLS = {json.dumps(rows, indent=2, ensure_ascii=False)};\n")
+
+
+def attempt(work) -> object:
+    """What ``work`` gives, or the error it raises, as data."""
+    try:
+        return work()
+    except SparkQuillError as err:
+        return {"error": err.code.value, "message": err.message, "hint": err.hint or ""}
+
+
+MATH_LINES = """
+2 + 3*4 | (2 + 3)*4 | 1/2 + 1/3 | 0.1 + 0.2 | 2^100 | sqrt(72) | cbrt(-8) | 20% * 50 | 7! | -3^2 | (-3)^2 | |3 - 5| | 1/0 | 0^0 | inf - inf
+2x + 3 = 11 | 3(x - 2) = 3x - 6 | 3(x - 2) = 3x | x^2 = 2 | x^2 = -4 | x^2 - 5x + 6 = 0 | x^3 - 6x^2 + 11x - 6 = 0 | sqrt(x) = -1 | |x - 2| = 5
+-2x + 1 < 7 | x^2 > 4 | 2x + y = 5, x - y = 1 | x + y = 1, 2x + 2y = 3 | sin(x) = 1/2 | e^x = 5 | ln(x) = 2 | 2^x = 32 | 3 > 2 | 1/x = 0
+(x + 2)^3 | expand((x + 2)^3) | x + x | sin(x)^2 + cos(x)^2 | i^2 | (1 + i)(1 - i) | e^(i pi) | 2 ± 3 | p -> q | [1, 2] + [3, 4] | [[1, 2], [3, 4]] * [5, 6]
+integrate(x*e^x) | integrate(1/x, x, 0, 1) | integrate(e^(-x^2), x, -inf, inf) | integrate(sin(x^2)) | limit(sin(x)/x, x, 0) | limit((1 + 1/x)^x, x, inf)
+diff(x^x) | sum(1/2^n, n, 1, inf) | inv([[1, 2], [2, 4]]) | eigen([[2, 0], [0, 3]]) | mean(1, 2, 4) | quartiles([6, 7, 15, 36, 39, 40, 41, 42, 43, 47, 49])
+2 + | (1 + 2 | foo(3) | solve() | 5 5 | x + "a" | 2x = | gcd(1.5, 2) | [1, 2] + 3 | det([[1, 2, 3]]) | 10^10^10 | 999999!
+"""
+
+#: (typed, right, form, tolerance)
+MATH_ANSWERS = [
+    ("0.5", "1/2", "any", 0), ("2/4", "1/2", "any", 0), ("2/4", "1/2", "simplest", 0), ("1/2", "1/2", "simplest", 0), ("3+x", "x + 3", "any", 0),
+    ("x = 5", "5", "any", 0), ("5", "x = 5", "any", 0), ("2, 3", "x = 3 or x = 2", "any", 0), ("x=2", "x = 3 or x = 2", "any", 0),
+    ("x < 3", "x < 3", "any", 0), ("3 > x", "x < 3", "any", 0), ("x <= 3", "x < 3", "any", 0), ("(2, 3)", "x = 2, y = 3", "any", 0),
+    ("y = 3, x = 2", "x = 2, y = 3", "any", 0), ("(x+1)(x+2)", "x^2 + 3x + 2", "any", 0), ("(x+1)(x+2)", "x^2 + 3x + 2", "expanded", 0),
+    ("x^2 + 3x + 2", "(x + 1)(x + 2)", "factored", 0), ("(x+2)(x+1)", "(x + 1)(x + 2)", "factored", 0), ("2sqrt(2)", "sqrt(8)", "any", 0),
+    ("sqrt(8)", "2sqrt(2)", "simplest", 0), ("3.14", "pi", "any", 0), ("3.14", "pi", "any", 0.01), ("3.2", "pi", "any", 0.01), ("1/3", "0.333", "any", 0.001),
+    ("6", "5", "any", 0), ("", "5", "any", 0), ("5 +", "5", "any", 0), ("no solution", "no solution", "any", 0), ("[1, 2]", "[1, 2]", "any", 0),
+]
+
+MATH_TEX = ["x^2 + \\frac{1}{2}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
+            "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", ""]
+
+MATH_GRAPHS = [
+    "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
+    "alt: A triangle.\nsize: equal\ndrag A = (0, 0)\ndrag B = (4, 0) step 1\npoint C = (A_x, B_y + 3)\npolygon A B C\nangle B A C\nshow \"Area\" = area(A, B, C)",
+    "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
+    "y = x", "alt: nothing", "alt: x\ny = q", "alt: x\nx: 5..1\ny = x\nfoo", "alt: x\nslider x = 1 (0..2)\ny = x",
+]
+
+
+def math_fixture() -> dict:
+    """What the Python math core says, for the JavaScript one to repeat (tests/js/math.test.mjs)."""
+    lines = [t.example for t in TOOLS] + [x.strip() for row in MATH_LINES.strip().split("\n") for x in re.split(r" \| ", row)]
+    return {"forms": list(FORMS), "run": [{"line": x, "result": attempt(lambda: run_math(x).to_dict())} for x in lines],
+            "answers": [{"call": list(c), "result": attempt(lambda: check_answer(*c))} for c in MATH_ANSWERS],
+            "tex": [{"tex": x, "result": attempt(lambda: [tex.to_mathml(x), tex.to_plain(x)])} for x in MATH_TEX],
+            "graphs": [{"lines": x, "problem": graph_problem(x), "result": attempt(lambda: graph_data(parse_graph(x)))} for x in MATH_GRAPHS]}
 
 
 def dump(obj) -> str:
@@ -992,6 +1073,8 @@ def render() -> dict[Path, str]:
     files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "tags.js"] = tags_js()
     files[ROOT / "tags.json"] = dump(tag_cases())
     files[ROOT / "labs" / "iosconf.json"] = dump(ios_config_cases())
+    files[ROOT.parent.parent / "web" / "assets" / "js" / "core" / "math" / "catalog.js"] = math_catalog_js()
+    files[ROOT / "math.json"] = dump(math_fixture())
     files[ROOT / "generate.json"] = dump(generated_fixture())
     files[ROOT / "mock.json"] = dump(mock_fixture())
     files[ROOT / "gamify.json"] = dump(gamify_fixture())

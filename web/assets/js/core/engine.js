@@ -9,10 +9,10 @@
  * It holds no DOM references and never mutates the deck, so it can be
  * tested in Node and saved/restored with toJSON()/restore().
  */
-import { QuizStateError, InvalidArgumentError, ErrorCode, ensure } from './errors.js';
+import { QuizStateError, InvalidArgumentError, MathError, ErrorCode, ensure } from './errors.js';
 import { createRng, newSeed, shuffled } from './random.js';
 import { DIFFICULTIES, answerIds, givenText, isPlainObject, matchingOptions } from './schema.js';
-import { isMatch, trim, MAX_INPUT } from './matching.js';
+import { FORM_NOTES, MATH_MODE, isMatch, judge, trim, MAX_INPUT } from './matching.js';
 
 export const SESSION_VERSION = 1;
 
@@ -370,6 +370,23 @@ export class QuizSession {
     return { correct, pairs, choiceIds: [], answer: [], explanation: question.explanation, timedOut: late };
   }
 
+  /** @private Marks a typed answer. Math that can't be read, or isn't yet in the form asked for, goes back to the player. */
+  isRight(question, input, late) {
+    if (question.match !== MATH_MODE) return !late && isMatch(input, question.accept, question.match, question.caseSensitive, question);
+    let found;
+    try {
+      found = judge(input, question.accept, question.form, question.tolerance);
+    } catch (err) {
+      if (!(err instanceof MathError)) throw err;
+      throw new QuizStateError(err.message, { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: err.hint || 'Check how it is written.' });
+    }
+    // Not in an exam, because it would mark the answer.
+    if (found === 'form' && !late && this.examMinutes === null) {
+      throw new QuizStateError(FORM_NOTES[question.form], { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: 'Keep going from there.' });
+    }
+    return !late && found === 'right';
+  }
+
   /** Typed answers ("command" questions). */
   answerTyped(question, input, elapsed) {
     if (typeof input !== 'string' || !trim(input)) {
@@ -379,7 +396,7 @@ export class QuizSession {
       throw new QuizStateError('That answer is too long.', { code: ErrorCode.QUIZ_ANSWER_INVALID, hint: `Keep it under ${MAX_INPUT} characters.` });
     }
     const late = this.isLate(question, elapsed);
-    const correct = !late && isMatch(input, question.accept, question.match, question.caseSensitive, question);
+    const correct = this.isRight(question, input, late);
     this.state.responses.push(record({ questionId: question.id, input, correct }, late, elapsed));
     return { correct, input, choiceIds: [], answer: [], accept: question.accept, explanation: question.explanation, timedOut: late };
   }

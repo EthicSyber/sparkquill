@@ -38,7 +38,7 @@ def test_subclasses_have_their_own_code(cls, code):
 def test_class_names_match_the_web_app():
     js = (ROOT / "web/assets/js/core/errors.js").read_text(encoding="utf-8")
     js_classes = set(re.findall(r"export class (\w+Error) extends", js))
-    py_classes = {c.__name__ for c in E.SparkQuillError.__subclasses__()} | {"SparkQuillError"}
+    py_classes = {n for n, c in vars(E).items() if isinstance(c, type) and issubclass(c, E.SparkQuillError)}
     assert js_classes <= py_classes  # Python adds BuildError
     assert py_classes - js_classes == {"BuildError"}
 

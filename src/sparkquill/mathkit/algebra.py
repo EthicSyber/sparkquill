@@ -1,0 +1,992 @@
+"""Polynomials, factoring, simplifying and solving, with the steps written out.
+
+Mirrors ``web/assets/js/core/math/algebra.js``. A polynomial is a list of fractions, lowest power first.
+A solution set is a :class:`Solutions`; a step is ``(what was done, tree or None)``.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from fractions import Fraction as Q
+
+from ..errors import MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError
+from .expr import (E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, as_float, compile_real, content, decimal, div, evalf, expand, fn,
+                   has, is_int, is_num, is_zero, letters, mul, neg, num, parts_of, power, rebuild, same_value, split_coef, sub, subs, sym,
+                   tree_of, walk)
+from .syntax import to_text
+
+MAX_DEGREE = 12
+MAX_COEF = 10 ** 12
+
+
+# --- polynomials --------------------------------------------------------------
+
+def coefficients(e: Expr, x: str) -> list[Expr] | None:
+    """``[c0, c1, ...]`` with ``e = c0 + c1*x + ...``, or None when ``e`` is not a polynomial in ``x``."""
+    out: dict[int, list[Expr]] = {}
+    e = expand(e)
+    for t in e.args if e.kind == "+" else (e,):
+        n = 0
+        rest = []
+        for f in t.args if t.kind == "*" else (t,):
+            if f.key == x:
+                n += 1
+            elif f.kind == "^" and f.args[0].key == x and is_int(f.args[1]) and f.args[1].args[0] > 0:
+                n += f.args[1].args[0].numerator
+            elif has(f, x):
+                return None
+            else:
+                rest.append(f)
+        if n > 200:
+            raise MathLimitError("That power is too large.")
+        out.setdefault(n, []).append(mul(*rest))
+    return trim([add(*out.get(k, [ZERO])) for k in range(max(out) + 1)])
+
+
+def trim(p: list) -> list:
+    p = list(p)
+    while len(p) > 1 and (p[-1] == 0 if isinstance(p[-1], Q) else p[-1].key == "0"):
+        p.pop()
+    return p
+
+
+def poly_of(e: Expr, x: str) -> list[Q] | None:
+    """The coefficients as fractions, or None."""
+    cs = coefficients(e, x)
+    return [c.args[0] for c in cs] if cs is not None and all(is_num(c) for c in cs) else None
+
+
+def poly_expr(p: list[Q], x: str) -> Expr:
+    s = sym(x)
+    return add(*(mul(num(c), power(s, num(k))) if k else num(c) for k, c in enumerate(p)))
+
+
+def poly_mul(a: list[Q], b: list[Q]) -> list[Q]:
+    out = [Q(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return trim(out)
+
+
+def poly_div(a: list[Q], b: list[Q]) -> tuple[list[Q], list[Q]]:
+    """Quotient and remainder."""
+    if b == [0]:
+        raise MathDomainError("You can't divide by zero.")
+    rest = list(a)
+    out = [Q(0)] * max(1, len(a) - len(b) + 1)
+    while len(rest) >= len(b) and rest != [0]:
+        k = len(rest) - len(b)
+        c = rest[-1] / b[-1]
+        out[k] = c
+        for i, y in enumerate(b):
+            rest[i + k] -= c * y
+        rest = trim(rest[:-1] or [Q(0)])
+    return trim(out), rest
+
+
+def poly_gcd(a: list[Q], b: list[Q]) -> list[Q]:
+    while b != [0]:
+        a, b = b, poly_div(a, b)[1]
+    return [c / a[-1] for c in a] if a != [0] else a
+
+
+def poly_diff(p: list[Q]) -> list[Q]:
+    return [c * k for k, c in enumerate(p)][1:] or [Q(0)]
+
+
+def primitive(p: list[Q]) -> tuple[Q, list[Q]]:
+    """The content, with the sign of the first term, and the polynomial with whole coefficients that is left."""
+    top, below = 0, 1
+    for c in p:
+        top = math.gcd(top, c.numerator)
+        below = below * c.denominator // math.gcd(below, c.denominator)
+    if not top:
+        return Q(1), p
+    c = Q(top, below) * (-1 if p[-1] < 0 else 1)
+    return c, [x / c for x in p]
+
+
+def poly_roots(p: list[Q]) -> list[complex]:
+    """Every root as a decimal, for a polynomial without repeated roots (Durand and Kerner's method)."""
+    n = len(p) - 1
+    if n < 1:
+        return []
+    cs = [as_float(c / p[-1]) for c in p]
+    size = 1 + max(abs(c) for c in cs[:-1])
+    size = min(size, 2 * max(abs(c) ** (1 / (n - k)) for k, c in enumerate(cs[:-1]))) or 1.0
+    roots = []
+    z = complex(size * 0.4, size * 0.9)
+    turn = complex(math.cos(2.4), math.sin(2.4))
+    for k in range(n):
+        roots.append(z * (1 - 0.3 * k / n))
+        z *= turn
+
+    def at(v: complex) -> complex:
+        out = 0j
+        for c in reversed(cs):
+            out = out * v + c
+        return out
+
+    for _ in range(800):
+        moved = 0.0
+        for i in range(n):
+            d = 1 + 0j
+            for j in range(n):
+                if j != i:
+                    d *= roots[i] - roots[j]
+            if d == 0:
+                d = 1e-12 + 0j
+            step = at(roots[i]) / d
+            roots[i] -= step
+            moved = max(moved, abs(step) / (1e-9 + abs(roots[i])))
+        if moved < 1e-15:
+            break
+    return sorted((complex(r.real, 0 if abs(r.imag) < 1e-9 * (1 + abs(r)) else r.imag) for r in roots),
+                  key=lambda r: (round(r.real, 8), round(r.imag, 8)))
+
+
+def _split(p: list[Q]) -> list[list[Q]]:
+    """The irreducible factors of a whole, primitive polynomial without repeated ones.
+
+    Roots are found as decimals, groups of them are multiplied to a candidate with whole coefficients, and only a
+    candidate that divides evenly counts, so a factor is never wrong.
+    """
+    out = []
+    while len(p) - 1 > 1:
+        n = len(p) - 1
+        if n > MAX_DEGREE or max(abs(c) for c in p) > MAX_COEF:
+            raise MathLimitError("That polynomial is too large to factor.")
+        roots = poly_roots(p)
+        found = None
+        for d in range(1, n // 2 + 1):
+            for pick in _choose(n, d):
+                cand = [complex(float(p[-1]))]
+                for i in pick:
+                    nxt = [0j] * (len(cand) + 1)
+                    for k, c in enumerate(cand):
+                        nxt[k + 1] += c
+                        nxt[k] -= c * roots[i]
+                    cand = nxt
+                if any(abs(c.imag) > 0.01 or abs(c.real - math.floor(c.real + 0.5)) > 0.01 for c in cand):
+                    continue
+                whole = primitive([Q(math.floor(c.real + 0.5)) for c in cand])[1]
+                if len(whole) - 1 == d and poly_div(p, whole)[1] == [0]:
+                    found = whole
+                    break
+            if found:
+                break
+        if not found:
+            break
+        out.append(found)
+        p = primitive(poly_div(p, found)[0])[1]
+    if len(p) > 1:
+        out.append(p)
+    return out
+
+
+def _choose(n: int, d: int):
+    pick = list(range(d))
+    while True:
+        yield list(pick)
+        i = d - 1
+        while i >= 0 and pick[i] == n - d + i:
+            i -= 1
+        if i < 0:
+            return
+        pick[i] += 1
+        for j in range(i + 1, d):
+            pick[j] = pick[j - 1] + 1
+
+
+def factor_poly(p: list[Q]) -> tuple[Q, list[tuple[list[Q], int]]]:
+    """The number in front, and each irreducible factor with how often it comes."""
+    c, p = primitive(p)
+    if len(p) == 1:
+        return c * p[0], []
+    out = []
+    k = 0
+    while p[0] == 0:
+        p = p[1:]
+        k += 1
+    if k:
+        out.append(([Q(0), Q(1)], k))
+    if len(p) > 1:
+        g = poly_gcd(p, poly_diff(p))
+        flat = poly_div(p, g)[0]
+        n = 1
+        while len(flat) > 1:  # Yun: pull the factors out by how often they come
+            shared = poly_gcd(flat, g)
+            alone = poly_div(flat, shared)[0]
+            if len(alone) > 1:
+                out += [(f, n) for f in _split(primitive(alone)[1])]
+            flat, g = shared, poly_div(g, shared)[0]
+            n += 1
+    out.sort(key=lambda f: (len(f[0]), [abs(x) for x in reversed(f[0])], f[0]))
+    return c, out
+
+
+def as_fraction(e: Expr) -> tuple[Expr, Expr]:
+    """``e`` as one numerator over one denominator."""
+    if e.kind == "n":
+        return num(e.args[0].numerator), num(e.args[0].denominator)
+    if e.kind == "^" and split_coef(e.args[1])[0] < 0:
+        top, low = as_fraction(power(e.args[0], neg(e.args[1])))
+        return low, top
+    if e.kind == "^" and is_int(e.args[1]):
+        top, low = as_fraction(e.args[0])
+        return power(top, e.args[1]), power(low, e.args[1])
+    if e.kind == "*":
+        pairs = [as_fraction(f) for f in e.args]
+        return mul(*(p[0] for p in pairs)), mul(*(p[1] for p in pairs))
+    if e.kind == "+":
+        top, low = ZERO, ONE
+        for t in e.args:
+            a, b = as_fraction(t)
+            if a.key == "0":
+                continue
+            if b.key == low.key:
+                top = add(top, a)
+                continue
+            extra = div(b, low)  # what b has that low lacks, when it is that simple
+            up, under = as_fraction(extra) if extra.kind != "+" else (b, low)
+            top = add(mul(top, up), mul(a, under))
+            low = mul(low, up)
+        return top, low
+    return e, ONE
+
+
+def together(e: Expr) -> Expr:
+    """One fraction, with what the top and bottom share divided out."""
+    top, low = as_fraction(e)
+    top, low = expand(top), expand(low)
+    names = sorted({*letters(top), *letters(low)})
+    if len(names) == 1 and low.kind != "n":
+        a, b = poly_of(top, names[0]), poly_of(low, names[0])
+        if a and b and b != [0]:
+            g = poly_gcd(a, b)
+            if len(g) > 1:
+                a, b = poly_div(a, g)[0], poly_div(b, g)[0]
+            ca, a = primitive(a)
+            cb, b = primitive(b)
+            c = ca / cb
+            return div(mul(num(c.numerator), poly_expr(a, names[0])), mul(num(c.denominator), poly_expr(b, names[0])))
+    return div(top, low)
+
+
+def factor(e: Expr) -> Expr:
+    """``e`` as a product of factors that can't be split further, with whole numbers."""
+    names = letters(e)
+    top, low = as_fraction(e)
+    if low.kind != "n" and letters(low):
+        c = together(e)
+        a, b = as_fraction(c)
+        return div(factor(a), factor(b))
+    if len(names) == 1:
+        p = poly_of(e, names[0])
+        if p:
+            c, fs = factor_poly(p)
+            return mul(num(c), *(power(poly_expr(f, names[0]), num(k)) for f, k in fs))
+    return _factor_many(expand(e))
+
+
+def _factor_many(e: Expr) -> Expr:
+    """Several letters: the common factor, then a square or a quadratic form in one of them."""
+    if e.kind != "+":
+        return e
+    shared: list[Expr] = []
+    for name in letters(e):
+        low = None
+        for t in e.args:
+            k = 0
+            for f in t.args if t.kind == "*" else (t,):
+                if f.key == name:
+                    k = 1
+                elif f.kind == "^" and f.args[0].key == name and is_int(f.args[1]):
+                    k = f.args[1].args[0].numerator
+            low = k if low is None else min(low, k)
+        if low:
+            shared.append(power(sym(name), num(low)))
+    c = content(e)
+    out = mul(num(c), *shared)
+    rest = expand(div(e, out))
+    if rest.kind == "+" and all(k.kind in "ns+*^" for k in walk(rest)):
+        for name in letters(rest):
+            cs = coefficients(rest, name)
+            if cs and len(cs) == 3:
+                d = _exact_root(expand(sub(mul(cs[1], cs[1]), mul(num(4), cs[2], cs[0]))))
+                if d is not None and is_num(cs[2]):
+                    x = sym(name)
+                    two = mul(num(2), cs[2])
+                    l1, l2 = expand(add(mul(two, x), cs[1], neg(d))), expand(add(mul(two, x), cs[1], d))
+                    k1, k2 = content(l1), content(l2)
+                    k = k1 * k2 / (4 * cs[2].args[0])
+                    return mul(out, num(k), expand(mul(num(1 / k1), l1)), expand(mul(num(1 / k2), l2)))
+    return mul(out, rest)
+
+
+def _exact_root(e: Expr) -> Expr | None:
+    """``s`` with ``s^2 = e``, when it is a polynomial."""
+    if e.key == "0":
+        return ZERO
+    if e.kind != "+":
+        s = power(e, HALF)
+        parts = [f.args[0] if f.kind == "f" and f.name == "abs" else f for f in (s.args if s.kind == "*" else (s,))]
+        return None if any(f.kind == "f" or f.kind == "^" and not is_int(f.args[1]) or f.key == "#i" for f in parts) else mul(*parts)
+    names = letters(e)
+    cs = coefficients(e, names[0]) if names else None
+    if cs and len(cs) == 3:
+        a, c = _exact_root(cs[2]), _exact_root(cs[0])
+        if a is not None and c is not None:
+            for sign in (c, neg(c)):
+                s = add(mul(a, sym(names[0])), sign)
+                if expand(sub(mul(s, s), e)).key == "0":
+                    return s
+    return None
+
+
+# --- simplify -----------------------------------------------------------------
+
+def _size(e: Expr) -> int:
+    return len(to_text(tree_of(e)))
+
+
+def _map(e: Expr, change) -> Expr:
+    if e.kind in ("n", "s", "c"):
+        return change(e)
+    return change(rebuild(e, [_map(a, change) for a in e.args]))
+
+
+def simplify(e: Expr) -> Expr:
+    """The shortest of the forms SparkQuill knows how to write ``e`` in."""
+    if has(e, "#i"):
+        try:
+            re, im = parts_of(e)
+            return add(re, mul(im, power(num(-1), HALF)))
+        except (MathDomainError, MathLimitError):
+            pass
+    best = e
+    forms = [lambda: expand(e), lambda: together(e)]
+    names = {f.name for f in walk(e) if f.kind == "f"}
+    if e.kind != "n" and not letters(e):
+        forms.append(lambda: _clear_root(e))
+    if names & {"sin", "cos"}:
+        def squares(one: str, other: str):
+            def change(x: Expr) -> Expr:
+                if x.kind == "^" and x.args[0].kind == "f" and x.args[0].name == one and is_int(x.args[1]) and x.args[1].args[0] >= 2:
+                    k = x.args[1].args[0].numerator
+                    a = x.args[0].args[0]
+                    return mul(power(x.args[0], num(k % 2)), power(sub(ONE, power(fn(other, a), num(2))), num(k // 2)))
+                return x
+            return lambda: expand(_map(expand(e), change))
+
+        def quotient(x: Expr) -> Expr:
+            if x.kind != "*":
+                return x
+            for f in x.args:
+                if f.kind == "f" and f.name == "sin":
+                    cos = power(fn("cos", f.args[0]), MINUS)
+                    if any(g.key == cos.key for g in x.args):
+                        return mul(*(g for g in x.args if g.key not in (f.key, cos.key)), fn("tan", f.args[0]))
+            return x
+        forms += [squares("sin", "cos"), squares("cos", "sin"), lambda: _map(e, quotient)]
+    if names & {"tan"}:
+        forms.append(lambda: expand(_map(e, lambda x: div(fn("sin", x.args[0]), fn("cos", x.args[0])) if x.kind == "f" and x.name == "tan" else x)))
+    if names & {"ln"}:
+        forms.append(lambda: _map(expand(e), _join_logs))
+    if len(letters(e)) == 1 and not names:
+        forms.append(lambda: factor(e))
+    for make in forms:
+        try:
+            f = make()
+        except (MathDomainError, MathLimitError):
+            continue
+        if _size(f) < _size(best):
+            best = f
+    return best
+
+
+def _clear_root(e: Expr) -> Expr:
+    """``1/(1 + sqrt(2))`` without the root below the line."""
+    top, low = as_fraction(e)
+    low = expand(low)
+    if low.kind == "+" and len(low.args) == 2:
+        other = add(low.args[0], neg(low.args[1]))
+        flat = expand(mul(low, other))
+        if flat.kind == "n" and flat.key != "0":
+            return expand(div(expand(mul(top, other)), flat))
+    return e
+
+
+def _join_logs(x: Expr) -> Expr:
+    if x.kind != "+":
+        return x
+    inside, rest = [], []
+    for t in x.args:
+        c, f = split_coef(t)
+        if f.kind == "f" and f.name == "ln":
+            inside.append(power(f.args[0], num(c)))
+        else:
+            rest.append(t)
+    return add(*rest, fn("ln", mul(*inside))) if len(inside) > 1 else x
+
+
+# --- solving ------------------------------------------------------------------
+
+@dataclass
+class Solutions:
+    """What solves an equation or inequality in one letter."""
+
+    letter: str
+    exact: list[Expr] = field(default_factory=list)
+    rounded: list[float] = field(default_factory=list)   # found as decimals only
+    ranges: list[tuple[Expr, Expr, bool, bool]] | None = None   # low, high, low counts, high counts
+    everything: bool = False
+    periodic: bool = False   # an answer has a whole number n in it
+    steps: list[tuple[str, tuple | None]] = field(default_factory=list)
+
+    def tree(self):
+        x = ("sym", self.letter)
+        if self.everything:
+            return ("word", "all real numbers")
+        if self.ranges is not None:
+            if not self.ranges:
+                return ("word", "no solution")
+            out = [range_tree(x, *r) for r in self.ranges]
+            return out[0] if len(out) == 1 else ("or", *out)
+        out = [("rel", "=", x, tree_of(e)) for e in self.exact]
+        out += [("rel", "=", x, number_tree(decimal(v))) for v in self.rounded]
+        if not out:
+            return ("word", "no solution")
+        return out[0] if len(out) == 1 else ("or", *out)
+
+
+def number_tree(text: str):
+    """A decimal such as ``-1.5`` or ``2e-7`` as a tree."""
+    if text == "undefined":
+        return ("word", text)
+    if text[0] == "-":
+        return ("neg", number_tree(text[1:]))
+    if "e" in text:
+        a, b = text.split("e")
+        return ("mul", ("num", a), ("pow", ("num", "10"), number_tree(b)))
+    return ("const", "inf") if text == "inf" else ("num", text)
+
+
+def range_tree(x, low: Expr, high: Expr, low_in: bool, high_in: bool):
+    a, b = tree_of(low), tree_of(high)
+    if low.key == high.key:
+        return ("rel", "=", x, a)
+    if low.key == NEG_INF.key:
+        return ("rel", "<=" if high_in else "<", x, b)
+    if high.key == "#inf":
+        return ("rel", ">=" if low_in else ">", x, a)
+    return ("rel", f"{'<=' if low_in else '<'} {'<=' if high_in else '<'}", a, x, b)
+
+
+NEG_INF = neg(INF)
+
+
+def equation(left: Expr, right: Expr, op: str = "="):
+    return ("rel", op, tree_of(left), tree_of(right))
+
+
+def _by(c: Expr) -> str:
+    return to_text(tree_of(c))
+
+
+def linear_steps(left: Expr, right: Expr, x: str, op: str = "=") -> list | None:
+    """The school way to solve an equation or inequality of the first degree with plain numbers."""
+    a, b = poly_of(left, x), poly_of(right, x)
+    if not a or not b or len(a) > 2 or len(b) > 2:
+        return None
+    flip = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+    steps = []
+    s = sym(x)
+
+    def put(text: str) -> None:
+        steps.append((text, equation(poly_expr(a, x), poly_expr(b, x), op)))
+
+    a, b = [*a, Q(0)][:2], [*b, Q(0)][:2]
+    if poly_expr(a, x).key != left.key or poly_expr(b, x).key != right.key:
+        put("Multiply out the brackets and collect like terms.")
+    low = 1
+    for c in (*a, *b):
+        low = low * c.denominator // math.gcd(low, c.denominator)
+    if low > 1 and (a[1].denominator > 1 or b[1].denominator > 1) and (a[0] or b[1]):
+        a, b = [c * low for c in a], [c * low for c in b]
+        put(f"Multiply both sides by {low} to clear the fractions.")
+    if b[1]:
+        if not a[1] and not a[0]:
+            a, b = b, a
+            op = flip.get(op, op)
+            put("Swap the sides.")
+        else:
+            c = b[1]
+            a, b = [a[0], a[1] - c], [b[0], Q(0)]
+            put(f"{'Subtract' if c > 0 else 'Add'} {_by(mul(num(abs(c)), s))} {'from' if c > 0 else 'to'} both sides.")
+    if not a[1]:
+        return steps
+    if a[0]:
+        c = a[0]
+        a, b = [Q(0), a[1]], [b[0] - c, Q(0)]
+        put(f"{'Subtract' if c > 0 else 'Add'} {_by(num(abs(c)))} {'from' if c > 0 else 'to'} both sides.")
+    c = a[1]
+    if c != 1:
+        turned = c < 0 and op in flip
+        a, b = [Q(0), Q(1)], [b[0] / c, Q(0)]
+        if turned:
+            op = flip[op]
+        more = " A negative number turns the sign around." if turned else ""
+        if abs(c.numerator) == 1 and c.denominator > 1:
+            put(f"Multiply both sides by {_by(num(1 / c))}.{more}")
+        else:
+            put(f"Divide both sides by {_by(num(c))}.{more}")
+    return steps
+
+
+def pick_letter(e: Expr, wanted: str | None = None) -> str:
+    names = letters(e)
+    if wanted:
+        return wanted
+    if len(names) == 1:
+        return names[0]
+    if "x" in names:
+        return "x"
+    if not names:
+        return "x"
+    raise MathSyntaxError("There are several letters.", hint="Say which one to solve for, such as solve(a*b = c, b).")
+
+
+def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
+    """Every real solution of ``left = right``, exactly where that is possible."""
+    f = sub(left, right)
+    x = pick_letter(f, x)
+    out = Solutions(x)
+    d = expand(f)
+    if not has(d, x):
+        if has(f, x) and not is_zero(d):
+            out.steps.append((f"Every {x} cancels out.", equation(d, ZERO)))
+        out.everything = is_zero(d)
+        if out.everything:
+            out.steps.append(("Both sides are always equal.", None))
+        else:
+            out.steps.append(("What is left is never true.", None))
+        return out
+    lines = linear_steps(left, right, x)
+    if lines is not None:
+        p = poly_of(d, x)
+        out.exact = [num(-p[0] / p[1])]
+        out.steps = lines
+        return out
+    top, low = as_fraction(f)
+    if has(low, x):
+        top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
+        out.steps.append(("Bring everything to one side, over one denominator.", equation(div(top, low), ZERO)))
+        out.steps.append(("A fraction is zero when its top is zero.", equation(expand(top), ZERO)))
+    found = _solve_zero(top, x, out, 0)
+    for e in found:
+        if not _fits(left, right, x, e):
+            out.steps.append((f"{x} = {_by(e)} does not work in the original equation, so it is left out.", None))
+        elif all(k.key != e.key for k in out.exact):
+            out.exact.append(e)
+    out.exact.sort(key=lambda e: (evalf(e), e.key) if not letters(e) else (math.inf, e.key))
+    out.rounded = sorted(v for v in out.rounded if _fits_float(left, right, x, v))
+    return out
+
+
+def _fits(left: Expr, right: Expr, x: str, e: Expr) -> bool:
+    if has(e, "#i"):
+        return False
+    try:
+        a, b = subs(left, {x: e}), subs(right, {x: e})
+        if letters(e):
+            return True if letters(e) != ["n"] else same_value(subs(a, {"n": num(2)}), subs(b, {"n": num(2)}))
+        return same_value(a, b) and not has(a, "#i")
+    except MathDomainError:
+        return False
+
+
+def _fits_float(left: Expr, right: Expr, x: str, v: float) -> bool:
+    try:
+        a, b = evalf(left, {x: v}), evalf(right, {x: v})
+        return abs(a - b) <= 1e-6 * max(1.0, abs(a), abs(b))
+    except MathDomainError:
+        return False
+
+
+def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
+    """What makes ``f`` zero. Decimals go into ``out.rounded``."""
+    if depth > 6:
+        raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+    p = poly_of(f, x)
+    if p:
+        return _solve_poly(p, x, out)
+    cs = coefficients(f, x)
+    if cs and len(cs) == 2:
+        e = simplify(div(expand(neg(cs[0])), cs[1]))
+        out.steps.append((f"Get {x} on its own.", equation(sym(x), e)))
+        return [e]
+    if cs and len(cs) == 3:
+        return _quadratic(cs[2], cs[1], cs[0], x, out)
+    if f.kind == "*":
+        found = []
+        out.steps.append(("A product is zero when one of its factors is zero.", None))
+        for g in f.args:
+            if has(g, x):
+                found += _solve_zero(g.args[0] if g.kind == "^" and is_num(g.args[1]) else g, x, out, depth + 1)
+        return found
+    # x in one place only: undo what is done to it, from the outside in
+    if sum(1 for t in walk(f) if t.key == x) == 1:
+        return _undo(f, ZERO, x, out, depth)
+    # the same piece everywhere: solve for the piece first
+    for t in sorted({t.key: t for t in walk(f) if t.kind in "f^" and has(t, x)}.values(), key=lambda t: (-len(t.key), t.key)):
+        u = sym("u")
+        g = subs(f, {t.key: u})
+        if t.kind == "^" and not is_num(t.args[1]):  # e^(2x) is (e^x)^2
+            if any((_ratio(e, t) or Q(1)).denominator != 1 for e in walk(f) if e.kind == "^"):
+                continue
+            g = _map(f, lambda e: power(u, num(_ratio(e, t))) if e.kind == "^" and _ratio(e, t) else e)
+        if t.kind == "^" and is_num(t.args[1]) and t.args[1].args[0].denominator > 1:
+            if t.args[0].key == x:
+                q = t.args[1].args[0].denominator
+                g = expand(subs(f, {x: power(u, num(q))}))
+                g = _map(g, lambda e: e.args[0] if e.kind == "f" and e.name == "abs" and e.args[0].key == "u" else e)
+                t = power(sym(x), num(1, q))
+            elif t.args[1].key == "1/2":
+                g = _isolate_root(f, t, x, out)
+                if g is not None:
+                    return _solve_zero(g, x, out, depth + 1)
+                continue
+        if not has(g, x) and has(g, "u"):
+            out.steps.append((f"Write u for {_by(t)}.", equation(g, ZERO)))
+            inner = Solutions("u")
+            found = []
+            for v in _solve_zero(expand(g), "u", inner, depth + 1):
+                if not has(v, "#i"):
+                    out.steps.append((f"u = {_by(v)}, so:", equation(t, v)))
+                    found += _undo(t, v, x, out, depth + 1)
+            if inner.rounded:
+                raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+            return found
+    top, low = as_fraction(together(f))
+    if has(low, x) and not (top.key == f.key):
+        return _solve_zero(expand(top), x, out, depth + 1)
+    raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+
+
+def _isolate_root(f: Expr, root: Expr, x: str, out: Solutions) -> Expr | None:
+    """``a*sqrt(u) + b = 0`` squared: ``a^2*u - b^2``."""
+    cs = coefficients(subs(f, {root.key: sym("u")}), "u")
+    if not cs or len(cs) != 2:
+        return None
+    side = expand(div(neg(cs[0]), cs[1])) if is_num(cs[1]) else None
+    if side is not None:
+        out.steps.append(("Get the root on its own.", equation(root, side)))
+    g = sub(expand(mul(cs[1], cs[1], root.args[0])), expand(mul(cs[0], cs[0])))
+    g = expand(g)
+    p = poly_of(g, x)
+    if p and p[-1] < 0:
+        g = neg(g)
+    out.steps.append(("Square both sides. This can add answers that don't work, so check at the end.", equation(expand(g), ZERO)))
+    return expand(g)
+
+
+def _ratio(e: Expr, t: Expr) -> Q | None:
+    if e.args[0].key != t.args[0].key:
+        return None
+    a, b = split_coef(e.args[1]), split_coef(t.args[1])
+    return a[0] / b[0] if a[1].key == b[1].key else None
+
+
+def _solve_poly(p: list[Q], x: str, out: Solutions) -> list[Expr]:
+    if len(p) == 1:
+        return []
+    if len(p) == 2:
+        e = num(-p[0] / p[1])
+        out.steps.append((f"Get {x} on its own.", equation(sym(x), e)))
+        return [e]
+    c, fs = factor_poly(p)
+    if len(fs) == 1 and fs[0][1] == 1 and len(p) == 3:
+        return _quadratic(num(p[2]), num(p[1]), num(p[0]), x, out)
+    if len(fs) > 1 or fs[0][1] > 1:
+        whole = mul(num(c), *(power(poly_expr(f, x), num(k)) for f, k in fs))
+        out.steps.append(("Factor it.", equation(whole, ZERO)))
+        out.steps.append(("A product is zero when one of its factors is zero.",
+                          ("or", *(equation(poly_expr(f, x), ZERO) for f, _ in fs)) if len(fs) > 1 else equation(poly_expr(fs[0][0], x), ZERO)))
+    found = []
+    for f, _ in fs:
+        if len(f) == 2:
+            found.append(num(-f[0] / f[1]))
+        elif len(f) == 3:
+            found += _quadratic(num(f[2]), num(f[1]), num(f[0]), x, out)
+        else:
+            found += _solve_high(f, x, out)
+    return found
+
+
+def _solve_high(f: list[Q], x: str, out: Solutions) -> list[Expr]:
+    """An irreducible factor of degree 3 or more."""
+    n = len(f) - 1
+    step = math.gcd(*(k for k, c in enumerate(f) if c and k))
+    if step == n:  # a*x^n + c
+        v = -f[0] / f[-1]
+        if n % 2 == 0 and v < 0:
+            return []
+        r = power(num(v), num(1, n))
+        out.steps.append((f"Take the {ordinal(n)} root of both sides.", equation(power(sym(x), num(n)), num(v))))
+        return [r] if n % 2 else [neg(r), r]
+    if step > 1 and n // step == 2:  # a quadratic in x^step
+        out.steps.append((f"This is a quadratic in {x}^{step}.", equation(poly_expr(f, x), ZERO)))
+        found = []
+        for v in _quadratic(num(f[2 * step]), num(f[step]), num(f[0]), f"{x}^{step}", out):
+            if has(v, "#i") or (step % 2 == 0 and evalf(v) < 0):
+                continue
+            r = power(v, num(1, step))
+            found += [r] if step % 2 else [neg(r), r]
+        return found
+    out.steps.append(("There is no short exact answer, so the solutions are found as decimals.", None))
+    out.rounded += [r.real for r in poly_roots(f) if r.imag == 0]
+    return []
+
+
+def ordinal(n: int) -> str:
+    return {2: "square", 3: "cube", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth"}.get(n, f"{n}th")
+
+
+def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
+    d = expand(sub(mul(b, b), mul(num(4), a, c)))
+    s = sym(x) if "^" not in x else ("pow", ("sym", x.split("^")[0]), ("num", x.split("^")[1]))
+    left = tree_of(s) if isinstance(s, Expr) else s
+    if b.key == "0":
+        r = simplify(div(neg(c), a))
+        out.steps.append(("Get the square on its own.", ("rel", "=", ("pow", left, ("num", "2")), tree_of(r))))
+        if is_num(r) and r.args[0] < 0:
+            out.steps.append(("A square is never negative, so no real number works.", None))
+        root = power(r, HALF)
+        if not has(root, "#i"):
+            out.steps.append(("Take the square root of both sides. There are two: plus and minus.", ("rel", "=", left, ("pm", ("num", "0"), tree_of(root)))))
+        return [neg(root), root]
+    out.steps.append(("Use the quadratic formula.", ("rel", "=", left, ("div", ("pm", ("neg", ("sym", "b")), ("call", "sqrt", (
+        "add", ("pow", ("sym", "b"), ("num", "2")), ("neg", ("mul", ("num", "4"), ("sym", "a"), ("sym", "c")))))), ("mul", ("num", "2"), ("sym", "a"))))))
+    out.steps.append((f"Here a = {_by(a)}, b = {_by(b)} and c = {_by(c)}, so b^2 - 4ac = {_by(d)}.", None))
+    if is_num(d) and d.args[0] < 0:
+        out.steps.append(("That is negative, and a negative number has no real square root, so no real number works.", None))
+    root = power(d, HALF)
+    two = mul(num(2), a)
+    return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))]
+
+
+def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
+    """Solve ``f = v`` where ``x`` is in one place, by undoing one thing after another."""
+    say = out.steps.append
+    for _ in range(40):
+        if f.key == x:
+            return [simplify(v)]
+        if f.kind == "+":
+            rest = add(*(t for t in f.args if not has(t, x)))
+            f = next(t for t in f.args if has(t, x))
+            v = expand(sub(v, rest))
+            c = split_coef(rest)[0]
+            say((f"{'Subtract' if c > 0 else 'Add'} {_by(rest if c > 0 else neg(rest))} {'from' if c > 0 else 'to'} both sides." if rest.kind != "+"
+                 else "Move the rest to the other side.", equation(f, v)))
+        elif f.kind == "*":
+            rest = mul(*(t for t in f.args if not has(t, x)))
+            f = next(t for t in f.args if has(t, x))
+            v = simplify(div(v, rest))
+            say((f"Divide both sides by {_by(rest)}.", equation(f, v)))
+        elif f.kind == "^" and not has(f.args[1], x):
+            b, e = f.args
+            if not is_num(e):
+                f, v = b, power(v, power(e, MINUS))
+                say(("Undo the power.", equation(f, v)))
+                continue
+            q = e.args[0]
+            if v.key == "0" and q < 0:
+                return []
+            if q.numerator % 2 == 0:
+                if not letters(v) and evalf(v) < 0:
+                    say(("An even power is never negative, so no real number works.", None))
+                    return []
+                r = power(v, num(1 / q))
+                say((f"Take the {ordinal(abs(q.numerator))} root of both sides. There are two: plus and minus."
+                     if q.denominator == 1 else "Undo the power.", ("rel", "=", tree_of(b), ("pm", ("num", "0"), tree_of(r)))))
+                more = [r] if r.key == "0" else [neg(r), r]
+                return [y for w in more for y in _undo(b, w, x, out, depth + 1)]
+            if q.denominator % 2 == 0 and not letters(v) and evalf(v) < 0:
+                say((f"{'A square root' if q.denominator == 2 else 'An even root'} is never negative, so no real number works.", None))
+                return []
+            f, v = b, expand(power(v, num(1 / q)))
+            say((f"Raise both sides to the power {_by(num(1 / q))}." if q.numerator == 1 else f"Take the {ordinal(abs(q.numerator))} root of both sides."
+                 if q.denominator == 1 else "Undo the power.", equation(f, v)))
+        elif f.kind == "^":
+            b, e = f.args
+            if not letters(v) and evalf(v) <= 0:
+                say(("A power of a positive number is never zero or negative, so no real number works.", None))
+                return []
+            f, v = e, (fn("ln", v) if b.key == "#e" else fn("log", v, b))
+            say(("Take the logarithm of both sides.", equation(f, v)))
+        else:
+            name = f.name
+            a = f.args[0]
+            real = not letters(v)
+            if name == "ln":
+                f, v = a, power(E, v)
+                say(("Raise e to both sides.", equation(f, v)))
+            elif name == "log" and not has(f.args[1], x):
+                v, f = power(f.args[1], v), a
+                say(("Raise the base to both sides.", equation(f, v)))
+            elif name == "abs":
+                if real and evalf(v) < 0:
+                    say(("An absolute value is never negative, so no real number works.", None))
+                    return []
+                say(("What is inside is either the number or its opposite.", ("or", equation(a, v), equation(a, neg(v))) if v.key != "0" else equation(a, v)))
+                return [y for w in ([v] if v.key == "0" else [neg(v), v]) for y in _undo(a, w, x, out, depth + 1)]
+            elif name in ("asin", "acos", "atan"):
+                f, v = a, fn(name[1:], v)
+                say((f"Take the {name[1:]} of both sides.", equation(f, v)))
+            elif name in ("sin", "cos", "tan") and real:
+                if name != "tan" and abs(evalf(v)) > 1:
+                    say((f"{name} is never outside -1 to 1, so no real number works.", None))
+                    return []
+                out.periodic = True
+                base = fn("a" + name, v)
+                turn = mul(num(1 if name == "tan" or (v.key == "0") else 2), PI, sym("n"))
+                if name == "cos" and v.key == "0":
+                    turn = mul(PI, sym("n"))
+                bases = [base] if name == "tan" or v.key in ("0", "1", "-1") else [base, sub(PI, base) if name == "sin" else neg(base)]
+                say((f"{name} repeats, so n can be any whole number.", ("or", *(equation(a, add(w, turn)) for w in bases)) if len(bases) > 1
+                     else equation(a, add(bases[0], turn))))
+                return [y for w in bases for y in _undo(a, add(w, turn), x, out, depth + 1)]
+            else:
+                raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+    raise MathUnsolvedError("SparkQuill has no exact method for this equation.")
+
+
+def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> Solutions:
+    """The ranges where ``left op right`` holds."""
+    f = sub(left, right)
+    x = pick_letter(f, x)
+    out = Solutions(x, ranges=[])
+    if letters(f) not in ([x], []):
+        raise MathUnsolvedError("An inequality can only have one letter here.")
+
+    def holds(v: float) -> bool | None:
+        try:
+            y = run({x: v})
+        except MathDomainError:
+            return None
+        if y != y:
+            return None
+        return y < 0 if op in ("<", "<=") else y > 0 if op in (">", ">=") else y != 0
+
+    run = compile_real(f)
+    lines = linear_steps(left, right, x, op)
+    if lines is not None:
+        out.steps = lines
+    marks: dict[str, tuple[Expr, bool]] = {}
+    if has(expand(f), x):
+        inner = solve(f, ZERO, x)
+        if inner.periodic:
+            raise MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", hint="Draw it to see where it holds.")
+        if inner.everything:
+            marks = {}
+        for e in inner.exact:
+            marks[e.key] = (e, op in ("<=", ">="))
+        for v in inner.rounded:
+            e = num(Q(decimal(v)))
+            marks[e.key] = (e, op in ("<=", ">="))
+        if lines is None and marks:
+            out.steps += [*inner.steps, ("The two sides are equal there. Between those points, one side stays larger, so test one number in each part.", None)]
+    # points where f stops being defined count as borders too
+    for e in _borders(f, x):
+        marks.setdefault(e.key, (e, bool(holds(evalf(e)))))
+    points = sorted(marks.values(), key=lambda m: evalf(m[0]))
+    ends = [evalf(m[0]) for m in points]
+    tests = [ends[0] - 1, *((a + b) / 2 for a, b in zip(ends, ends[1:])), ends[-1] + 1] if ends else [0.7310585786]
+    for k, t in enumerate(tests):
+        low = points[k - 1] if k else (NEG_INF, False)
+        high = points[k] if k < len(points) else (INF, False)
+        good = holds(t)
+        if good and op in ("<=", ">=", "<", ">", "!="):
+            if out.ranges and out.ranges[-1][1].key == low[0].key and (out.ranges[-1][3] or low[1]):
+                a = out.ranges.pop()
+                out.ranges.append((a[0], high[0], a[2], high[1]))
+            else:
+                out.ranges.append((low[0], high[0], low[1], high[1]))
+        elif high[1] and k < len(points) and not holds(tests[k + 1]):
+            out.ranges.append((high[0], high[0], True, True))
+    if len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf":
+        out.everything = True
+    return out
+
+
+def _borders(f: Expr, x: str) -> list[Expr]:
+    out: list[Expr] = []
+    for t in walk(f):
+        inner = None
+        if t.kind == "^" and is_num(t.args[1]) and has(t.args[0], x) and (t.args[1].args[0] < 0 or t.args[1].args[0].denominator % 2 == 0):
+            inner = t.args[0]
+        elif t.kind == "f" and t.name == "ln" and has(t, x):
+            inner = t.args[0]
+        if inner is not None:
+            found = solve(inner, ZERO, x)
+            out += found.exact + [num(Q(decimal(v))) for v in found.rounded]
+    return out
+
+
+def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = None) -> tuple[list[dict[str, Expr]], list, list[str]]:
+    """Values for several letters: a list of answers (empty when there is none), the steps, and the free letters."""
+    fs = [expand(sub(a, b)) for a, b in equations]
+    names = names or sorted({n for f in fs for n in letters(f)})
+    if len(names) > 8 or len(fs) > 12:
+        raise MathLimitError("That is too many letters or equations.")
+    steps: list = []
+    order = {n: k for k, n in enumerate(names)}
+
+    def go(fs: list[Expr], known: dict[str, Expr], depth: int) -> list[dict[str, Expr]]:
+        fs = [f for f in fs if not is_zero(f)]
+        if any(not any(has(f, n) for n in names) for f in fs):
+            return []
+        if not fs:
+            return [known]
+        # the easiest letter to get on its own: first degree, with a plain number in front if possible
+        best = None
+        for i, f in enumerate(fs):
+            for n in names:
+                if not has(f, n):
+                    continue
+                cs = coefficients(f, n)
+                if not cs or len(cs) != 2:
+                    continue
+                c = cs[1]
+                cost = (not is_num(c), not (is_num(c) and abs(c.args[0]) == 1), i, order[n])
+                if (best is None or cost < best[0]) and (is_num(c) or not any(has(c, m) for m in names)):
+                    best = (cost, i, n, [expand(div(neg(cs[0]), c))])
+        if best is None:
+            for i, f in enumerate(fs):
+                inside = [n for n in names if has(f, n)]
+                if len(inside) == 1:
+                    s = solve(f, ZERO, inside[0])
+                    if s.periodic or s.rounded:
+                        break
+                    best = (None, i, inside[0], s.exact)
+                    break
+        if best is None or depth > 8:
+            raise MathUnsolvedError("SparkQuill has no exact method for this system.")
+        _, i, n, values = best
+        out = []
+        for v in values:
+            steps.append((f"Equation {i + 1 if len(fs) > 1 else 1} gives {n}." if len(fs) > 1 else f"The last equation gives {n}.", equation(sym(n), v)))
+            rest = [simplify(expand(subs(f, {n: v}))) for k, f in enumerate(fs) if k != i]
+            if rest and any(has(f, n) for k, f in enumerate(fs) if k != i):
+                steps.append((f"Put that in place of {n} in the rest.", ("seq", *(equation(f, ZERO) for f in rest)) if len(rest) > 1 else equation(rest[0], ZERO)))
+            changed = {k: expand(subs(e, {n: v})) for k, e in known.items()}
+            out += go(rest, {**changed, n: v}, depth + 1)
+        return out
+
+    answers = go(fs, {}, 0)
+    free = [n for n in names if answers and n not in answers[0]]
+    if not answers:
+        steps.append(("What is left is never true, so there is no solution.", None))
+    return answers, steps, free

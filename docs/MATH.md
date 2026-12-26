@@ -1,0 +1,175 @@
+# Math in questions and lessons
+
+SparkQuill can show formulas, mark an answer as math, draw graphs people can move, and work out problems with every step. All of it runs in the browser and in Python, with nothing to install and nothing sent anywhere.
+
+Want to try it first? Open the [math tools](https://ethicsyber.github.io/sparkquill/math.html), or run `sparkquill math "2x + 3 = 11"`.
+
+## Show a formula
+
+Put math between `` $` `` and `` `$ ``, the way GitHub does. It works in a question's text, choices, explanation and briefing, and in lessons and docs:
+
+```text
+What is $`\frac{1}{2} + \frac{1}{3}`$?
+```
+
+becomes: What is $`\frac{1}{2} + \frac{1}{3}`$?
+
+In a question, a formula with a paragraph to itself is larger and stands in the middle. In a lesson, use a block with the label `math`:
+
+````text
+```math
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+```
+````
+
+```math
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+```
+
+The notation is LaTeX, the part of it you need for school and university math:
+
+| You write | You get |
+|---|---|
+| `x^2`, `x_1`, `x^{10}` | $`x^2`$, $`x_1`$, $`x^{10}`$ |
+| `\frac{a}{b}`, `\sqrt{x}`, `\sqrt[3]{x}` | $`\frac{a}{b}`$, $`\sqrt{x}`$, $`\sqrt[3]{x}`$ |
+| `3 \cdot 4`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx` | $`3 \cdot 4`$, $`\div`$, $`\pm`$, $`\le`$, $`\ge`$, $`\ne`$, $`\approx`$ |
+| `\pi`, `\theta`, `\Delta`, `\infty`, `90^\circ` | $`\pi`$, $`\theta`$, $`\Delta`$, $`\infty`$, $`90^\circ`$ |
+| `\sin x`, `\log_2 8`, `\lim_{x \to 0} f(x)` | $`\sin x`$, $`\log_2 8`$, $`\lim_{x \to 0} f(x)`$ |
+| `\sum_{k=1}^{n} k`, `\int_0^1 x\,dx` | $`\sum_{k=1}^{n} k`$, $`\int_0^1 x\,dx`$ |
+| `\vec{v}`, `\overline{AB}`, `\mathbb{R}` | $`\vec{v}`$, $`\overline{AB}`$, $`\mathbb{R}`$ |
+| `\in`, `\cup`, `\land`, `\to`, `\iff` | $`\in`$, $`\cup`$, $`\land`$, $`\to`$, $`\iff`$ |
+| `x = 1 \text{ or } x = 2` | $`x = 1 \text{ or } x = 2`$ |
+| `\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` | $`\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}`$ |
+| `\begin{cases} x + y = 1 \\ x - y = 3 \end{cases}` | $`\begin{cases} x + y = 1 \\ x - y = 3 \end{cases}`$ |
+
+`\begin{aligned}` lines up steps at each `&`. A command SparkQuill doesn't know is an error, so a typing mistake can't reach your readers. In the terminal a formula turns into plain text, such as `x² + 1/2`.
+
+## Mark an answer as math
+
+A [typed answer](SCHEMA.md#typed-answers-type-command) with `"match": "math"` is compared by its value, not by its letters:
+
+```json
+{
+  "id": "q3",
+  "type": "command",
+  "prompt": "Solve for x.\n\n$`2x + 3 = 11`$",
+  "accept": ["x = 4"],
+  "match": "math",
+  "explanation": "Subtract $`3`$ from both sides, then divide by $`2`$."
+}
+```
+
+One accepted answer is enough. These all count as the same:
+
+| The answer | Also right |
+|---|---|
+| `1/2` | `0.5`, `2/4`, `50%` |
+| `x + 3` | `3 + x`, `(2x + 6)/2` |
+| `x = 4` | `4` |
+| `x = 2 or x = 3` | `3, 2` |
+| `x > 3` | `3 < x` |
+| `x = 2, y = 3` | `(2, 3)`, `y = 3, x = 2` |
+| `2sqrt(2)` | `sqrt(8)`, `2√2` |
+
+When the point of the question is how the answer is written, add `form`:
+
+| `form` | The answer has to be |
+|---|---|
+| `any` | anything equal. This is the default |
+| `simplest` | in simplest form, so `2/4` isn't finished |
+| `expanded` | multiplied out |
+| `factored` | factored all the way |
+
+Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
+
+What people can type: `3/4`, `1 1/2`, `0.75`, `x^2` or `x²`, `sqrt(2)` or `√2`, `pi`, `2x`, `|x|`, `sin(x)`, `<=`, `or`, `no solution`. The page shows how the text is read while they type. Something that can't be read as math doesn't count as an answer: they get a note and another try.
+
+In the [deck builder](https://ethicsyber.github.io/sparkquill/builder.html), add a **Typed answer** and set **Matching** to **Math**.
+
+## Draw a graph
+
+A graph is a few lines of text: in a question's `graph` field (**Graph or shape** in the builder), or in a lesson in a block with the label `graph`.
+
+```text
+alt: The line y = mx + b, with a slope and a starting height you can change.
+x: -5..5
+y: -5..5
+slider m = 1 (-3..3 step 0.5)
+slider b = 0 (-4..4 step 0.5)
+y = m*x + b
+point (0, b) "start"
+show "Slope" = m
+```
+
+```graph
+alt: The line y = mx + b, with a slope and a starting height you can change.
+x: -5..5
+y: -5..5
+slider m = 1 (-3..3 step 0.5)
+slider b = 0 (-4..4 step 0.5)
+y = m*x + b
+point (0, b) "start"
+show "Slope" = m
+```
+
+`alt` is the only line every graph needs. It says in words what the graph shows, for screen readers, for the terminal and for anyone without scripts. Give the numbers a question needs, but not its answer.
+
+**Settings**
+
+| Line | What it does |
+|---|---|
+| `title: Two lines` | A heading above the graph |
+| `x: -5..5`, `y: 0..100` | The part you see. Without them, -10 to 10 |
+| `size: equal` | The same scale on both axes, so that a circle is round |
+| `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart |
+
+**Things to move**
+
+| Line | What it does |
+|---|---|
+| `slider m = 1 (-3..3 step 0.5)` | A slider for a small letter other than x, y, t, e and i |
+| `drag A = (1, 2) step 0.5` | A point to drag, or to move with the arrow keys. Its places are `A_x` and `A_y` |
+
+**Things to draw**
+
+| Line | What it does |
+|---|---|
+| `y = x^2 for 0..3` | A function, here only from 0 to 3 |
+| `x = 2` | An upright line |
+| `y < 2x`, `y >= x^2`, `x > 1` | The part of the plane where that is true |
+| `area x^2 for 0..2` | The area between a function and the x-axis |
+| `curve (cos(t), sin(t)) for t in 0..2pi` | A curve given by two functions |
+| `point C = (A_x, 3)` | A point. The name is optional |
+| `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
+| `polygon A B C` | A shape with 3 to 12 corners |
+| `angle A B C` | The mark of the angle at B |
+| `circle A 2` | A circle with its middle and its radius |
+| `text (1, 1) "words"` | Words at a place |
+| `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |
+
+Put a label in quotes at the end of any line that draws something. A line that starts with `#` is a note to yourself. One graph can have 40 lines, 6 sliders and 3,000 characters.
+
+## Let SparkQuill do the math
+
+The [math tools](https://ethicsyber.github.io/sparkquill/math.html) page works out one line at a time and shows the steps. The same tools are in the terminal and in Python:
+
+```console
+$ sparkquill math "x^2 - 5x + 6 = 0"
+$ sparkquill math "integrate(x*e^x)"
+$ sparkquill math
+```
+
+The last one lists every tool, by subject:
+
+- **Numbers and algebra**: fractions, roots, factoring, equations, inequalities, systems
+- **Geometry and trigonometry**: distances, lines, triangles, polygons, complex numbers
+- **Calculus**: derivatives, integrals, limits, series, differential equations
+- **Linear algebra**: determinants, inverses, eigenvalues, vectors
+- **Statistics and probability**: averages, spread, regression, distributions
+- **Number theory, logic, sets and abstract algebra**
+
+Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
+
+For new questions on every run, play Endless arithmetic, equations or quadratics on the [Quizzes](https://ethicsyber.github.io/sparkquill/quizzes.html) page, or `sparkquill generate equations`.
+
+In code, see [the math section](PYTHON.md#math-sparkquillmathkit) of the Python reference. Every error is a `MathError`, listed with the [error codes](ERRORS.md#classes).

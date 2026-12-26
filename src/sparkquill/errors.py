@@ -64,6 +64,14 @@ class ErrorCode(str, enum.Enum):
     OFFLINE = "SQ_OFFLINE"
     SHARE_LINK = "SQ_SHARE_LINK"
     SHARE_ADDRESS = "SQ_SHARE_ADDRESS"
+    MATH = "SQ_MATH"
+    MATH_SYNTAX = "SQ_MATH_SYNTAX"
+    MATH_DOMAIN = "SQ_MATH_DOMAIN"
+    MATH_SHAPE = "SQ_MATH_SHAPE"
+    MATH_UNSOLVED = "SQ_MATH_UNSOLVED"
+    MATH_LIMIT = "SQ_MATH_LIMIT"
+    MATH_CONVERGENCE = "SQ_MATH_CONVERGENCE"
+    MATH_GRAPH = "SQ_MATH_GRAPH"
 
     def __str__(self) -> str:  # "SQ_DECK_INVALID", not "ErrorCode.DECK_INVALID"
         return self.value
@@ -336,6 +344,67 @@ class ShareError(SparkQuillError):
     default_code = ErrorCode.SHARE_LINK
 
 
+class MathError(SparkQuillError):
+    """Base class of every math error. ``except MathError`` catches them all."""
+
+    default_code = ErrorCode.MATH
+
+
+class MathSyntaxError(MathError):
+    """Text can't be read as math. ``details["position"]`` says where, when that is known."""
+
+    default_code = ErrorCode.MATH_SYNTAX
+
+
+class MathDomainError(MathError):
+    """The value does not exist: a division by zero, the logarithm of 0, a real square root of a negative number."""
+
+    default_code = ErrorCode.MATH_DOMAIN
+
+
+class MathShapeError(MathError):
+    """Lists, vectors or matrices don't have the sizes an operation needs."""
+
+    default_code = ErrorCode.MATH_SHAPE
+
+
+class MathUnsolvedError(MathError):
+    """There may be an answer, but SparkQuill has no exact method for it."""
+
+    default_code = ErrorCode.MATH_UNSOLVED
+
+
+class MathLimitError(MathError):
+    """The numbers, powers or lists are too large to work out safely."""
+
+    default_code = ErrorCode.MATH_LIMIT
+    default_hint = "Try smaller numbers."
+
+
+class MathConvergenceError(MathError):
+    """A numeric method did not settle on a value."""
+
+    default_code = ErrorCode.MATH_CONVERGENCE
+
+
+class GraphError(MathError):
+    """A graph breaks its format. ``issues`` lists every problem."""
+
+    default_code = ErrorCode.MATH_GRAPH
+    default_hint = "Fix the listed lines."
+
+    def __init__(self, message: str, issues: list[dict[str, str]] | None = None, **kwargs: Any) -> None:
+        self.issues = list(issues or [])
+        details = {"issues": self.issues, **(kwargs.pop("details", None) or {})}
+        super().__init__(message, details=details, **kwargs)
+
+    @property
+    def user_message(self) -> str:
+        shown = "; ".join(f"{i['path']}: {i['message']}" for i in self.issues[:5])
+        more = f" (+{len(self.issues) - 5} more)" if len(self.issues) > 5 else ""
+        return f"{self.message} {shown}{more}".strip()
+
+
 E = TypeVar("E", bound=SparkQuillError)
 T = TypeVar("T")
 
@@ -371,6 +440,7 @@ __all__ = [
     "QuestionValidationError", "QuizStateError", "StorageError", "ImportExportError",
     "LegacyFormatError", "RenderError", "BuildError", "LabValidationError", "LabStateError",
     "LessonValidationError", "SqlConsoleError", "SearchIndexError", "DataFileError", "ExamTopicsError", "AchievementsError", "OfflineError",
-    "ShareError",
+    "ShareError", "MathError", "MathSyntaxError", "MathDomainError", "MathShapeError", "MathUnsolvedError", "MathLimitError",
+    "MathConvergenceError", "GraphError",
     "wrap_error", "ensure", "attempt",
 ]

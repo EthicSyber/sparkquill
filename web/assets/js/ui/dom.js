@@ -2,7 +2,8 @@
  * Tiny DOM helpers. SparkQuill never assigns untrusted text to innerHTML:
  * every string goes through textContent, so deck content cannot inject markup.
  */
-import { RenderError } from '../core/errors.js';
+import { MathError, RenderError } from '../core/errors.js';
+import { mathKit } from '../core/mathkit.js';
 
 /**
  * Create an element.
@@ -52,18 +53,67 @@ export function $(selector, root = document) {
   return el;
 }
 
+const MATHML = 'http://www.w3.org/1998/Math/MathML';
+
+/** A node from core/math/tex.js as an element. */
+function mathElement([tag, attrs, inside]) {
+  const el = document.createElementNS(MATHML, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  append(el, typeof inside === 'string' ? [inside] : inside.map(mathElement));
+  return el;
+}
+
+/** A formula in the LaTeX that core/math/tex.js knows. One that can't be read, or a page without the math core, shows it as code. */
+export function formula(tex, { isBlock = false } = {}) {
+  try {
+    const node = mathKit()?.parseTex(tex);
+    if (node) return mathElement(['math', isBlock ? { display: 'block' } : {}, [node]]);
+  } catch (err) {
+    if (!(err instanceof MathError)) throw err;
+  }
+  return h('code', {}, tex);
+}
+
+/** What someone typed as math, such as `x^2/3`, as a formula. */
+export function typedMath(text) {
+  try {
+    return formula(mathKit().toTex(mathKit().parse(text)));
+  } catch (err) {
+    if (!(err instanceof MathError)) throw err;
+    return h('code', {}, text);
+  }
+}
+
+const FORMULA = /^\$`([^`]+)`\$$/;
+
+/** One line of text with its $`formulas`$ drawn: strings and elements, for h(). */
+export const mathLine = (text) =>
+  String(text)
+    .split(/(\$`[^`\n]+`\$|`[^`\n]+`)/)
+    .map((part) => (FORMULA.test(part) ? formula(FORMULA.exec(part)[1]) : part));
+
+/** The same line for places that hold only text, such as a list to pick from. */
+export const mathWords = (text) => mathKit()?.plainText(text) ?? text;
+
 /**
  * Render question text: blank lines become paragraphs, single newlines become
- * line breaks, and `backticks` become inline code.
+ * line breaks, `backticks` become inline code and $`backticks between dollars`$
+ * become math. A formula with a paragraph to itself is larger.
  */
 export function richText(text, className = 'rich') {
   const wrap = h('div', { class: className });
   for (const para of String(text ?? '').split(/\n\s*\n/)) {
+    const alone = FORMULA.exec(para.trim());
+    if (alone) {
+      wrap.appendChild(h('p', { class: 'math-block', tabindex: '0', role: 'group', 'aria-label': 'Formula' }, formula(alone[1], { isBlock: true })));
+      continue;
+    }
     const p = h('p');
     para.split('\n').forEach((line, i) => {
       if (i) p.appendChild(h('br'));
-      line.split(/(`[^`\n]+`)/g).forEach((part) => {
-        if (/^`[^`]+`$/.test(part)) p.appendChild(h('code', {}, part.slice(1, -1)));
+      mathLine(line).forEach((part) => {
+        if (part instanceof Node) p.appendChild(part);
+        else if (/^`[^`]+`$/.test(part)) p.appendChild(h('code', {}, part.slice(1, -1)));
         else if (part) p.appendChild(document.createTextNode(part));
       });
     });

@@ -532,7 +532,7 @@ boot(async ({ store }) => {
     return h(
       'section',
       { class: 'library lab-group sql-card' },
-      h('h2', { class: 'section-title' }, 'Data and databases'),
+      h('h2', { class: 'section-title' }, 'Data and math'),
       h(
         'div',
         { class: 'deck-grid' },
@@ -571,6 +571,23 @@ boot(async ({ store }) => {
           h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'Data files'), h('li', { class: 'tag' }, 'no clock')),
           h('p', { class: 'deck-card__score' }, answered ? `${answered} question${answered === 1 ? '' : 's'} solved` : 'Not attempted'),
           h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'data.html' }, 'Open dashboard')),
+        ),
+        h(
+          'article',
+          { class: 'deck-card lab-card panel' },
+          h(
+            'header',
+            { class: 'deck-card__head' },
+            h('h3', { class: 'deck-card__title' }, 'Math tools'),
+            h('span', { class: 'deck-card__count' }, 'exact answers'),
+          ),
+          h(
+            'p',
+            { class: 'deck-card__desc' },
+            'Type a line of math and see the answer, the steps and the graph: equations, factoring, calculus, matrices, statistics and number theory.',
+          ),
+          h('ul', { class: 'tags' }, h('li', { class: 'tag' }, 'Math'), h('li', { class: 'tag' }, 'no clock')),
+          h('div', { class: 'actions' }, h('a', { class: 'btn', href: 'math.html' }, 'Open the tools')),
         ),
       ),
     );

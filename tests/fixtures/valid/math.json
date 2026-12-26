@@ -1,0 +1,59 @@
+{
+  "schema": "sparkquill.deck/1",
+  "id": "fixture-math",
+  "title": "Fixture deck",
+  "questions": [
+    {
+      "id": "m1",
+      "type": "command",
+      "prompt": "Solve $`2x + 3 = 11`$.",
+      "accept": [
+        "x = 4"
+      ],
+      "match": "math"
+    },
+    {
+      "id": "m2",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{2}{4}`$.",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "graph": "alt: The line y = x.\ny = x"
+    },
+    {
+      "id": "m3",
+      "type": "command",
+      "prompt": "Pi?",
+      "accept": [
+        "pi"
+      ],
+      "match": "math",
+      "tolerance": 0.01,
+      "explanation": "$`\\pi \\approx 3.14`$"
+    },
+    {
+      "id": "m4",
+      "type": "multiple-choice",
+      "prompt": "Which layer routes packets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Network"
+        },
+        {
+          "id": "B",
+          "text": "Transport"
+        },
+        {
+          "id": "C",
+          "text": "Session"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: The line y = x.\ny = x"
+    }
+  ]
+}

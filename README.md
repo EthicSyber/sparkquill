@@ -263,11 +263,13 @@ More in [docs/QUICKSTART.md](https://github.com/EthicSyber/sparkquill/blob/main/
 - Multiple choice, true/false, select-all-that-apply, putting things in order, matching pairs, and **typed answers** at a terminal prompt
 - Lessons before questions and **timed challenges** with a visible countdown
 - **Exam mode**: one clock for the whole run at the pace of the CCNA exam, and nothing marked until the end (in the terminal: `sparkquill play DECK --exam`)
-- **Endless practice**: subnetting, wildcard mask, binary and hex, and routing questions made on the spot, each with its working (in the terminal: `sparkquill generate subnetting`)
+- **Endless practice**: subnetting, wildcard mask, binary and hex, routing, arithmetic, equation and quadratics questions made on the spot, each with its working (in the terminal: `sparkquill generate subnetting`)
 - **Study runs from every deck at once**: questions due today (spaced repetition with five memory boxes), your weak spots, and the questions you flagged
 - A **statistics page** with score trends by deck and category, time per question and streaks, and CSV files of your runs, questions and answers
 - A **Terminal Lab** with command history, Tab completion, manual pages, files to explore, hints, pause and resume, best times and a lab report
 - **Speed runs**: timed command ladders with a combo multiplier, three lives and a leaderboard
+- **Math tools**: type a line of math and get the exact answer, the steps and the graph, from fractions to calculus, matrices and statistics (in the terminal: `sparkquill math "2x + 3 = 11"`)
+- **Math in questions**: formulas, answers marked by their value (`1/2`, `0.5` and `2/4` are the same), and graphs with sliders and points to drag
 - A **SQL console** with real SQLite in the browser and exercises that check your query's rows
 - A **data dashboard** that opens CSV, JSON, logs, Excel, SQLite, Parquet and XML files, with practice files and questions
 - XP, ranks, badges and daily streaks
@@ -292,7 +294,7 @@ academy/          The Academy: docs/, reference shelves and tracks/<track>/ less
 schema/           deck.schema.json and lab.schema.json, the canonical formats
 tests/            pytest suites, tests/js (node:test), tests/fixtures (shared by both)
 scripts/          make_fixtures.py and the other generators
-docs/             BUILD-A-DECK and SHARING (guides), PYTHON (reference), CLI, SCHEMA, ERRORS, QUICKSTART, TESTING, RELEASING; pictures/ for the guides, assets/ for this README
+docs/             BUILD-A-DECK, SHARING and MATH (guides), PYTHON (reference), CLI, SCHEMA, ERRORS, QUICKSTART, TESTING, RELEASING; pictures/ for the guides, assets/ for this README
 examples/         quickstart.py
 _site/            Build output (git-ignored); what GitHub Pages publishes
 ```
@@ -311,6 +313,7 @@ Everything is on the site's [**Docs** page](https://ethicsyber.github.io/sparkqu
 |---|---|---|
 | **Build your first deck**: a quiz of your own in the browser, step by step, with pictures | [read](https://ethicsyber.github.io/sparkquill/docs/build-a-deck.html) | [BUILD-A-DECK.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/BUILD-A-DECK.md) |
 | **Share a deck or lab**: a link, a Gist or a file, and what to do when one doesn't open | [read](https://ethicsyber.github.io/sparkquill/docs/sharing.html) | [SHARING.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SHARING.md) |
+| **Math in questions and lessons**: formulas, answers marked as math, and graphs people can move | [read](https://ethicsyber.github.io/sparkquill/docs/math.html) | [MATH.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/MATH.md) |
 | **Python API**: every command, function and error, with recipes | [read](https://ethicsyber.github.io/sparkquill/api.html) | [PYTHON.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/PYTHON.md) |
 | **Command line**: all commands on one page, and the spreadsheet columns | [read](https://ethicsyber.github.io/sparkquill/docs/cli.html) | [CLI.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/CLI.md) |
 | **Deck and lab format**: every field, with examples | [read](https://ethicsyber.github.io/sparkquill/docs/schema.html) | [SCHEMA.md](https://github.com/EthicSyber/sparkquill/blob/main/docs/SCHEMA.md) |

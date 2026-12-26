@@ -20,6 +20,7 @@ from .mdhtml import Rendered, render_markdown
 PAGES = {
     "BUILD-A-DECK": "Build your first quiz deck in the browser, step by step: questions, checks, a test run and a backup.",
     "SHARING": "Share a deck or lab with a link, a Gist or a file, and open one that somebody sent you.",
+    "MATH": "Write formulas, mark answers as math, and draw graphs that people can move.",
     "CLI": "Every sparkquill command on one page, and the columns of a spreadsheet of questions.",
     "SCHEMA": "Every field of a deck and of a terminal lab, with examples.",
     "ERRORS": "What each SQ_ error code means, and the classes behind them.",

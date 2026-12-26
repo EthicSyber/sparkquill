@@ -4,7 +4,7 @@
  */
 import { boot } from '../ui/shell.js';
 import { h, $ } from '../ui/dom.js';
-import { toast } from '../ui/fault.js';
+import { toast, toastError } from '../ui/fault.js';
 
 /** Hide contents entries that don't contain the filter text (a section stays when a child matches). */
 export function filterContents(nav, query) {
@@ -54,6 +54,7 @@ boot(async () => {
   const nav = $('#api-toc');
   const input = document.getElementById('api-filter');
   addCopyButtons(document);
+  if (document.querySelector('[data-graph]')) import('../ui/graph.js').then(({ drawGraphs }) => drawGraphs(document), toastError);
   if (!input) return; // a short page has no filter
   const empty = h('p', { class: 'muted api-toc__empty', hidden: true }, 'No sections match.');
   nav.append(empty);

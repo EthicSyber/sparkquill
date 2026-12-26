@@ -33,6 +33,14 @@ The class names and `SQ_*` codes are identical in both. `tests/test_errors.py` f
 | `DataFileError` | `SQ_DATA_FILE` | The data dashboard can't open a file: it is damaged, too large, or stored in a way the page can't read (web), or the practice files don't match their list (Python). Has `issues` in Python |
 | `OfflineError` | `SQ_OFFLINE` | The offline copy could not be saved, updated or removed (web only) |
 | `ShareError` | `SQ_SHARE_LINK` | A link with a deck or lab in it is damaged, cut off or too long, or an address is not one they can come from |
+| `MathError` | `SQ_MATH` | Base class of every math error: `except MathError` catches the ones below |
+| `MathSyntaxError` | `SQ_MATH_SYNTAX` | Text, a formula or a tool's values can't be read as math |
+| `MathDomainError` | `SQ_MATH_DOMAIN` | The value doesn't exist: a division by zero, the logarithm of 0, an even root of a negative number where only real numbers fit |
+| `MathShapeError` | `SQ_MATH_SHAPE` | Lists, vectors or matrices don't have the sizes the operation needs |
+| `MathUnsolvedError` | `SQ_MATH_UNSOLVED` | There may be an answer, but SparkQuill has no exact method for it |
+| `MathLimitError` | `SQ_MATH_LIMIT` | The numbers, powers or lists are too large to work out safely |
+| `MathConvergenceError` | `SQ_MATH_CONVERGENCE` | A numeric method didn't settle on a value |
+| `GraphError` | `SQ_MATH_GRAPH` | A graph breaks its [format](MATH.md#draw-a-graph). Has `issues` |
 
 Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JSON-safe context), the original error as its cause, and a timestamp. JavaScript adds `userMessage` and `toJSON()`; Python has `user_message` and `to_dict()`. In Python, `InvalidArgumentError` is also a `ValueError`.
 
@@ -72,6 +80,14 @@ Every instance has `code`, `message`, `hint` (user-facing advice), `details` (JS
 | `SQ_OFFLINE` | The offline copy of the site could not be saved, updated or removed |
 | `SQ_SHARE_LINK` | A share link is damaged, cut off, too long or holds no deck or lab |
 | `SQ_SHARE_ADDRESS` | An address is not a public file or Gist on GitHub (web only) |
+| `SQ_MATH` | Any other math error |
+| `SQ_MATH_SYNTAX` | Something can't be read as math |
+| `SQ_MATH_DOMAIN` | The value doesn't exist, such as `1/0` |
+| `SQ_MATH_SHAPE` | Sizes that don't fit, such as adding a vector of 2 to one of 3 |
+| `SQ_MATH_UNSOLVED` | No exact method for this problem |
+| `SQ_MATH_LIMIT` | Too large to work out safely |
+| `SQ_MATH_CONVERGENCE` | A numeric method didn't settle |
+| `SQ_MATH_GRAPH` | A graph's lines have mistakes |
 
 Codes are a public contract. Add new ones at the end of their group; never rename or reuse one.
 

@@ -1,0 +1,1323 @@
+"""Every math tool by name: ``run("solve(2x + 3 = 11)")``. Mirrors ``web/assets/js/core/math/tools.js``.
+
+A tool gets values, not text: an :class:`Expr`, a list, a :class:`SetOf`, a :class:`Rel` or a tree of logic. It gives back a
+value, or an :class:`Answer` when there is more to say (steps, a table, a note). ``web/assets/js/core/math/catalog.js`` (names,
+signatures, summaries and examples) is generated from :data:`TOOLS` by ``scripts/make_fixtures.py``.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from fractions import Fraction as Q
+from typing import Any, Callable
+
+from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
+from . import algebra as al
+from . import calculus as ca
+from . import matrix as mx
+from . import numbers as nt
+from .algebra import number_tree, simplify
+from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
+                   is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, tree_of)
+from .syntax import parse, to_tex, to_text
+
+
+@dataclass(frozen=True)
+class SetOf:
+    items: tuple
+
+    @staticmethod
+    def of(values) -> "SetOf":
+        out: dict[str, Any] = {}
+        for v in values:
+            out.setdefault(to_text(tree(v)), v)
+        return SetOf(tuple(out[k] for k in sorted(out, key=lambda k: _place(out[k]))))
+
+
+def _place(v) -> tuple:
+    if isinstance(v, Expr) and not letters(v) and not has(v, "#i"):
+        return (0, evalf(v), "")
+    return (1, 0.0, to_text(tree(v)))
+
+
+@dataclass(frozen=True)
+class Rel:
+    op: str
+    left: Expr
+    right: Expr
+
+
+@dataclass
+class Answer:
+    value: Any
+    steps: list = field(default_factory=list)   # (words, tree or None)
+    note: str = ""
+    table: dict | None = None                   # {"head": [...], "rows": [[...]]}
+
+
+@dataclass(frozen=True)
+class Result:
+    """What :func:`run` gives back. ``to_dict()`` is what the website and the fixtures use."""
+
+    typed: Any
+    value: Any
+    steps: list
+    note: str
+    table: dict | None
+
+    @property
+    def tree(self):
+        return tree(self.value)
+
+    @property
+    def text(self) -> str:
+        return to_text(self.tree)
+
+    @property
+    def tex(self) -> str:
+        return to_tex(self.tree)
+
+    @property
+    def decimal(self) -> str:
+        """The value as a decimal, when that says more than the exact one."""
+        return _decimals(self.value)
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"typed": to_tex(self.typed), "text": self.text, "tex": self.tex}
+        if self.decimal:
+            out["decimal"] = self.decimal
+        if self.steps:
+            out["steps"] = [{"say": s, **({"text": to_text(t), "tex": to_tex(t)} if t else {})} for s, t in self.steps]
+        if self.note:
+            out["note"] = self.note
+        if self.table:
+            out["table"] = self.table
+        return out
+
+
+def _decimals(v) -> str:
+    if isinstance(v, al.Solutions) and v.ranges is None and v.exact:
+        parts = [_decimals(e) or str(e) for e in v.exact]
+        return ", ".join(parts) if any(_decimals(e) for e in v.exact) else ""
+    if isinstance(v, list) and v and all(isinstance(e, Expr) for e in v) and any(_decimals(e) for e in v):
+        return ", ".join(_decimals(e) or str(e) for e in v)
+    if not isinstance(v, Expr) or letters(v) or has(v, "#i") or has(v, "#inf") or is_int(v):
+        return ""
+    try:
+        return decimal(evalf(v))
+    except MathError:
+        return ""
+
+
+# --- values and trees ---------------------------------------------------------
+
+def tree(v):
+    """Any value as a tree."""
+    if isinstance(v, Expr):
+        return tree_of(v)
+    if isinstance(v, tuple):
+        return v
+    if isinstance(v, bool):
+        return ("word", "true" if v else "false")
+    if isinstance(v, int):
+        return tree_of(num(v))
+    if isinstance(v, float):
+        return number_tree(decimal(v))
+    if isinstance(v, str):
+        return ("word", v)
+    if isinstance(v, list):
+        return ("group", "[", "]", *(tree(x) for x in v))
+    if isinstance(v, SetOf):
+        return ("group", "{", "}", *(tree(x) for x in v.items))
+    if isinstance(v, Rel):
+        return ("rel", v.op, tree(v.left), tree(v.right))
+    if isinstance(v, al.Solutions):
+        return v.tree()
+    raise MathSyntaxError("That value can't be written as math.")
+
+
+_LOGIC = ("and", "or", "not", "imp", "iff")
+
+
+def value_of(t):
+    """The value of a tree, with every tool in it worked out."""
+    kind = t[0]
+    if kind == "group":
+        items = [value_of(x) for x in t[3:]]
+        return SetOf.of(items) if t[1] == "{" else items
+    if kind == "rel":
+        ops = t[1].split(" ")
+        if len(ops) > 1:
+            raise MathSyntaxError("Use one sign at a time here.", hint="Write 1 < x and x < 3 as two parts.")
+        return Rel(ops[0], _number(t[2]), _number(t[3]))
+    if kind == "word" or kind in _LOGIC:
+        return t
+    if kind == "call" and t[1] in BY_NAME:
+        return _call(t).value
+    if kind in ("add", "mul", "neg", "pow", "div"):
+        kids = [value_of(x) for x in t[1:]]
+        if any(isinstance(k, list) for k in kids):
+            return _matrix_sum(kind, kids)
+    return _number(t)
+
+
+def _number(t) -> Expr:
+    """The expression a tree stands for, with tools inside it worked out first."""
+    def clean(x):
+        if x[0] in ("num", "mixed", "sym", "const", "word"):
+            return x
+        if x[0] == "call" and x[1] in BY_NAME:
+            return tree(_call(x).value)
+        return tuple(clean(y) if isinstance(y, tuple) else y for y in x)
+    return from_tree(clean(t))
+
+
+def _matrix_sum(kind: str, kids: list):
+    """Signs between matrices and vectors."""
+    def grid(v):
+        return isinstance(v, list) and v and isinstance(v[0], list)
+    if kind == "neg":
+        kids, kind = [MINUS, kids[0]], "mul"
+    if kind == "div":
+        if isinstance(kids[1], list):
+            raise MathShapeError("You can't divide by a matrix.", hint="Multiply by its inverse: A*inv(B).")
+        kids, kind = [kids[0], power(kids[1], MINUS)], "mul"
+    if kind == "pow":
+        if not grid(kids[0]) or not isinstance(kids[1], Expr) or not is_int(kids[1]):
+            raise MathShapeError("Only a square matrix can have a power, and the power must be a whole number.")
+        return mx.mat_pow(kids[0], kids[1].args[0].numerator)
+    out = kids[0]
+    for v in kids[1:]:
+        if kind == "add":
+            if not isinstance(out, list) or not isinstance(v, list):
+                raise MathShapeError("A number and a matrix can't be added.")
+            out = mx.mat_add(out, v) if grid(out) and grid(v) else mx.mat_add([mx.vector(out)], [mx.vector(v)])[0]
+        elif isinstance(out, Expr) and isinstance(v, Expr):
+            out = mul(out, v)
+        elif isinstance(out, Expr) or isinstance(v, Expr):
+            c, m = (out, v) if isinstance(out, Expr) else (v, out)
+            out = mx.scale(c, mx.check(m)) if grid(m) else mx.scale(c, [mx.vector(m)])[0]
+        elif grid(out) and grid(v):
+            out = mx.mat_mul(mx.check(out), mx.check(v))
+        elif grid(out):
+            out = [r[0] for r in mx.mat_mul(mx.check(out), [[x] for x in mx.vector(v)])]
+        else:
+            raise MathShapeError("Use dot(a, b) or cross(a, b) to multiply two vectors.")
+    return out
+
+
+# --- checking arguments -------------------------------------------------------
+
+def _expr(v, what: str = "an expression") -> Expr:
+    if not isinstance(v, Expr):
+        raise MathSyntaxError(f"This needs {what}.")
+    return v
+
+
+def _int(v, what: str = "a whole number") -> int:
+    if not isinstance(v, Expr) or not is_int(v):
+        raise MathDomainError(f"This needs {what}.", hint="Only whole numbers work here.")
+    return v.args[0].numerator
+
+
+def _float(v) -> float:
+    if not isinstance(v, Expr) or letters(v):
+        raise MathDomainError("This needs a number.")
+    return evalf(v)
+
+
+def _letter(v) -> str:
+    if not isinstance(v, Expr) or v.kind != "s":
+        raise MathSyntaxError("This needs a letter, such as x.")
+    return v.name
+
+
+def _of(e: Expr, v=None) -> str:
+    return _letter(v) if v is not None else al.pick_letter(e)
+
+
+def _data(args) -> list[Expr]:
+    """Values given one by one or as one list."""
+    vs = args[0] if len(args) == 1 and isinstance(args[0], list) else list(args)
+    if not vs or not all(isinstance(v, Expr) for v in vs):
+        raise MathShapeError("This needs a list of numbers, such as 2, 4, 9.")
+    return vs
+
+
+def _numbers(args) -> list[Expr]:
+    vs = _data(args)
+    if any(letters(v) for v in vs):
+        raise MathDomainError("This needs numbers, not letters.")
+    return vs
+
+
+def _set(v) -> SetOf:
+    if isinstance(v, SetOf):
+        return v
+    if isinstance(v, tuple) and v == ("word", "no solution"):
+        return SetOf(())
+    raise MathSyntaxError("This needs a set, such as {1, 2, 3}.")
+
+
+def _point(v) -> list[Expr]:
+    return mx.vector(v)
+
+
+def _mean(vs: list[Expr]) -> Expr:
+    return simplify(div(add(*vs), num(len(vs))))
+
+
+# --- the tools ----------------------------------------------------------------
+
+def t_simplify(e):
+    if isinstance(e, Expr):
+        return simplify(e)
+    return e
+
+
+def t_decimal(e, digits=None):
+    n = _int(digits) if digits is not None else 10
+    if not 1 <= n <= 15:
+        raise MathLimitError("A decimal has from 1 to 15 figures here.")
+    return number_tree(decimal(_float(e), n))
+
+
+def t_factor(e):
+    e = _expr(e)
+    if is_int(e):
+        return t_primefactors(e)
+    return al.factor(e)
+
+
+def t_primefactors(n):
+    v = _int(n)
+    fs = nt.factorize(abs(v)) if v else []
+    if not fs:
+        return num(v)
+    parts = [("num", str(p)) if k == 1 else ("pow", ("num", str(p)), ("num", str(k))) for p, k in fs]
+    t = parts[0] if len(parts) == 1 else ("mul", *parts)
+    return ("neg", t) if v < 0 else t
+
+
+def t_subs(e, *changes):
+    e = _expr(e)
+    if not changes or not all(isinstance(c, Rel) and c.op == "=" and c.left.kind == "s" for c in changes):
+        raise MathSyntaxError("Say what to put in, such as subs(x^2 + 1, x = 3).")
+    out = subs(e, {c.left.key: c.right for c in changes})
+    return Answer(simplify(out))
+
+
+def t_polydiv(a, b):
+    a, b = _expr(a), _expr(b)
+    x = al.pick_letter(add(a, mul(b, sym("x"))) if not letters(a) and not letters(b) else a if letters(a) else b)
+    p, q = al.poly_of(a, x), al.poly_of(b, x)
+    if not p or not q:
+        raise MathUnsolvedError("Both must be polynomials in the same letter, with plain numbers.")
+    whole, rest = al.poly_div(p, q)
+    left, r = al.poly_expr(whole, x), al.poly_expr(rest, x)
+    return Answer([left, r], note="The quotient, then the remainder.")
+
+
+def t_square(e):
+    e = _expr(e)
+    x = al.pick_letter(e)
+    p = al.poly_of(e, x)
+    if not p or len(p) != 3:
+        raise MathUnsolvedError("Completing the square needs a quadratic, such as x^2 + 6x + 5.")
+    h = p[1] / (2 * p[2])
+    s = add(sym(x), num(h))
+    out = add(mul(num(p[2]), power(s, TWO)), num(p[0] - p[2] * h * h))
+    steps = [(f"Half of {num(p[1] / p[2])} is {num(h)}, and its square is {num(h * h)}.", None),
+             (f"The lowest or highest point is at {x} = {num(-h)}.", None)]
+    return Answer(out, steps)
+
+
+def t_solve(first, *rest):
+    if isinstance(first, list) and all(isinstance(r, Rel) for r in first):
+        return _system(first, [_letter(v) for v in rest])
+    if len(rest) and isinstance(rest[0], Rel):
+        rels = [first, *(r for r in rest if isinstance(r, Rel))]
+        return _system(rels, [_letter(v) for v in rest if not isinstance(v, Rel)])
+    if len(rest) > 1:
+        raise MathSyntaxError("solve takes an equation and the letter to solve for.")
+    x = _letter(rest[0]) if rest else None
+    if isinstance(first, Expr):
+        first = Rel("=", first, ZERO)
+    if not isinstance(first, Rel):
+        raise MathSyntaxError("This needs an equation, such as 2x + 3 = 11.")
+    s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
+    note = "n is any whole number." if s.periodic else ""
+    return Answer(s, s.steps, note)
+
+
+def _system(rels: list, names: list[str]):
+    if not all(isinstance(r, Rel) and r.op == "=" for r in rels):
+        raise MathSyntaxError("A system needs equations, such as x + y = 5, x - y = 1.")
+    found, steps, free = al.solve_system([(r.left, r.right) for r in rels], names or None)
+    if not found:
+        return Answer(("word", "no solution"), steps)
+    if not found[0]:
+        return Answer(("word", "all real numbers"), steps)
+    sets = [("seq", *(("rel", "=", ("sym", n), tree_of(simplify(s[n]))) for n in sorted(s))) for s in found]
+    sets = [s[1] if len(s) == 2 else s for s in sets]
+    note = f"There are endlessly many solutions: {' and '.join(free)} can be any number." if free else ""
+    return Answer(sets[0] if len(sets) == 1 else ("or", *sets), steps, note)
+
+
+def t_nsolve(eq, low, high):
+    f = sub(eq.left, eq.right) if isinstance(eq, Rel) else _expr(eq)
+    return ca.nsolve(f, al.pick_letter(f), _float(low), _float(high))
+
+
+def t_inverse(e):
+    e = _expr(e)
+    x = al.pick_letter(e)
+    s = al.solve(e, sym("y"), x)
+    if not s.exact:
+        raise MathUnsolvedError("SparkQuill can't undo this function.")
+    out = [subs(v, {"y": sym(x)}) for v in s.exact]
+    return Answer(out[0] if len(out) == 1 else out, s.steps, "" if len(out) == 1 else "It is not one-to-one, so each part has its own inverse.")
+
+
+def t_table(e, low, high, step=ONE):
+    e = _expr(e)
+    x = al.pick_letter(e)
+    a, b, d = _expr(low), _expr(high), _expr(step)
+    n = _float(div(sub(b, a), d)) if not is_zero(d) else -1
+    if not 0 <= n <= 200:
+        raise MathLimitError("A table can have at most 200 rows.")
+    rows = []
+    for k in range(math.floor(n + 1e-9) + 1):
+        v = add(a, mul(num(k), d))
+        try:
+            y = simplify(subs(e, {x: v}))
+            rows.append([str(v), str(y) if is_int(y) or not _decimals(y) else _decimals(y)])
+        except MathDomainError:
+            rows.append([str(v), "undefined"])
+    return Answer(e, table={"head": [x, str(e)], "rows": rows})
+
+
+def t_dist(a, b):
+    a, b = _point(a), _point(b)
+    mx.same_length(a, b)
+    gaps = [sub(y, x) for x, y in zip(a, b)]
+    out = simplify(power(add(*(mul(g, g) for g in gaps)), HALF))
+    return Answer(out, [("Subtract each pair of coordinates, square the differences, add them and take the root.",
+                         ("call", "sqrt", ("add", *(("pow", tree_of(simplify(g)), ("num", "2")) for g in gaps))) if len(gaps) > 1 else tree_of(gaps[0]))])
+
+
+def t_midpoint(a, b):
+    a, b = _point(a), _point(b)
+    mx.same_length(a, b)
+    return [simplify(div(add(x, y), TWO)) for x, y in zip(a, b)]
+
+
+def _flat(*ps):
+    ps = [_point(p) for p in ps]
+    if any(len(p) != 2 for p in ps):
+        raise MathShapeError("These points need two coordinates each.")
+    return ps
+
+
+def t_slope(a, b):
+    a, b = _flat(a, b)
+    run, rise = simplify(sub(b[0], a[0])), simplify(sub(b[1], a[1]))
+    if is_zero(run):
+        raise MathDomainError("A vertical line has no slope.")
+    return Answer(simplify(div(rise, run)), [("Divide the change in y by the change in x.", ("div", tree_of(rise), tree_of(run)))])
+
+
+def t_line(a, b):
+    a, b = _flat(a, b)
+    if is_zero(sub(a[0], b[0])):
+        if is_zero(sub(a[1], b[1])):
+            raise MathDomainError("Two different points are needed for a line.")
+        return Rel("=", sym("x"), a[0])
+    m = simplify(div(sub(b[1], a[1]), sub(b[0], a[0])))
+    c = simplify(sub(a[1], mul(m, a[0])))
+    return Answer(Rel("=", sym("y"), add(expand(mul(m, sym("x"))), c)), [(f"The slope is {m}.", None), (f"The line crosses the y-axis at {c}.", None)])
+
+
+def t_area(*points):
+    ps = _flat(*(points[0] if len(points) == 1 and isinstance(points[0], list) and points[0] and isinstance(points[0][0], list) else points))
+    if len(ps) < 3:
+        raise MathShapeError("An area needs at least three corners.")
+    twice = add(*(sub(mul(p[0], q[1]), mul(q[0], p[1])) for p, q in zip(ps, ps[1:] + ps[:1])))
+    return simplify(fn("abs", simplify(div(twice, TWO))))
+
+
+def t_perimeter(*points):
+    ps = _flat(*points)
+    if len(ps) < 3:
+        raise MathShapeError("A perimeter needs at least three corners.")
+    return simplify(add(*(t_dist(p, q).value for p, q in zip(ps, ps[1:] + ps[:1]))))
+
+
+def t_hypot(a, b):
+    return simplify(power(add(power(_expr(a), TWO), power(_expr(b), TWO)), HALF))
+
+
+def t_leg(c, a):
+    d = simplify(sub(power(_expr(c), TWO), power(_expr(a), TWO)))
+    if not letters(d) and evalf(d) <= 0:
+        raise MathDomainError("The hypotenuse must be the longest side.")
+    return simplify(power(d, HALF))
+
+
+def t_triangle(a, b, c):
+    s = _numbers([a, b, c])
+    v = [evalf(x) for x in s]
+    if min(v) <= 0 or 2 * max(v) >= v[0] + v[1] + v[2]:
+        raise MathDomainError("No triangle has those sides: the two shorter ones must be longer than the third together.")
+    half = div(add(*s), TWO)
+    area = simplify(power(expand(mul(half, *(sub(half, x) for x in s))), HALF))
+    rows = []
+    for k, name in enumerate("ABC"):
+        p, q, r = v[k], v[(k + 1) % 3], v[(k + 2) % 3]
+        rows.append([name, decimal(math.degrees(math.acos(max(-1.0, min(1.0, (q * q + r * r - p * p) / (2 * q * r))))), 8) + "°"])
+    big = max(v)
+    square = simplify(sub(add(*(power(x, TWO) for x in s)), mul(TWO, power(s[v.index(big)], TWO))))
+    kind = "right" if is_zero(square) else "acute" if evalf(square) > 0 else "obtuse"
+    return Answer(area, note=f"That is the area. The triangle is {kind}. Angle A is across from the first side.", table={"head": ["angle", "size"], "rows": rows})
+
+
+def t_circle(a, b, c):
+    p, q, r = _flat(a, b, c)
+    x, y, k = sym("a"), sym("b"), sym("c")
+    eqs = [(add(mul(v[0], x), mul(v[1], y), k), neg(add(power(v[0], TWO), power(v[1], TWO)))) for v in (p, q, r)]
+    found = al.solve_system(eqs, ["a", "b", "c"])
+    if not found[0] or found[2]:
+        raise MathDomainError("Those three points are on one line, so no circle goes through them.")
+    s = found[0][0]
+    h, v = simplify(div(neg(s["a"]), TWO)), simplify(div(neg(s["b"]), TWO))
+    r2 = simplify(sub(add(power(h, TWO), power(v, TWO)), s["c"]))
+    return Answer(Rel("=", add(power(sub(sym("x"), h), TWO), power(sub(sym("y"), v), TWO)), r2),
+                  note=f"The center is ({h}, {v}) and the radius is {simplify(power(r2, HALF))}.")
+
+
+def t_polygon(n):
+    k = _int(n)
+    if not 3 <= k <= 10 ** 6:
+        raise MathDomainError("A polygon has 3 or more sides.")
+    return Answer(num(180 * (k - 2)), [("Each corner added after a triangle adds another 180 degrees.", None)],
+                  note=f"That is the sum of the angles in degrees. In a regular one, each is {num(Q(180 * (k - 2), k))} degrees.")
+
+
+def t_degrees(e):
+    return simplify(div(mul(num(180), _expr(e)), PI))
+
+
+def t_radians(e):
+    return simplify(div(mul(PI, _expr(e)), num(180)))
+
+
+def t_re(z):
+    return simplify(parts_of(_expr(z))[0])
+
+
+def t_im(z):
+    return simplify(parts_of(_expr(z))[1])
+
+
+def t_conj(z):
+    re, im = parts_of(_expr(z))
+    return add(simplify(re), neg(mul(simplify(im), I)))
+
+
+def t_arg(z):
+    re, im = (simplify(p) for p in parts_of(_expr(z)))
+    if letters(re) or letters(im):
+        raise MathDomainError("This needs a number.")
+    if is_zero(re) and is_zero(im):
+        raise MathDomainError("0 has no angle.")
+    if is_zero(re):
+        return mul(num(1 if evalf(im) > 0 else -1, 2), PI)
+    t = fn("atan", simplify(div(im, re)))
+    if evalf(re) > 0:
+        return t
+    return simplify(add(t, PI if evalf(im) >= 0 else neg(PI)))
+
+
+def t_polar(z):
+    return Answer([simplify(fn("abs", _expr(z))), t_arg(z)], note="The distance from 0, then the angle in radians.")
+
+
+def t_diff(e, x=None, n=ONE):
+    e = _expr(e)
+    if isinstance(x, Expr) and is_int(x):
+        x, n = None, x
+    name = _of(e, x)
+    k = _int(n)
+    if not 1 <= k <= 20:
+        raise MathLimitError("From 1 to 20 derivatives can be taken at once.")
+    for _ in range(k):
+        e = simplify(ca.diff(e, name))
+    return e
+
+
+def t_integrate(e, x=None, a=None, b=None):
+    e = _expr(e)
+    if b is None and a is not None:
+        x, a, b = None, x, a
+    name = _of(e, x)
+    if a is None:
+        f = ca.integrate(e, name)
+        return Answer(("add", *(tree_of(f)[1:] if tree_of(f)[0] == "add" else (tree_of(f),)), ("sym", "C")), note="C is any number.")
+    out, f = ca.definite(e, name, _expr(a), _expr(b))
+    return Answer(out, [("Find an antiderivative.", tree_of(f)), (f"Take its value at {b} minus its value at {a}.", tree_of(out))])
+
+
+def t_nint(e, a, b):
+    e = _expr(e)
+    return ca.quad(compile_real(e), al.pick_letter(e), _float(a), _float(b))
+
+
+def t_limit(e, x, at=None, side=None):
+    e = _expr(e)
+    if at is None or (side is None and not (isinstance(x, Expr) and x.kind == "s")):
+        x, at, side = sym(al.pick_letter(e)), x, at
+    s = 0
+    if side is not None:
+        s = _int(side)
+        if s not in (1, -1):
+            raise MathDomainError("The side is 1 for from above or -1 for from below.")
+    return ca.limit(e, _letter(x), _expr(at), s)
+
+
+def t_taylor(e, at, order):
+    e = _expr(e)
+    return ca.taylor(e, al.pick_letter(e), _expr(at), _int(order))
+
+
+def t_extremes(e):
+    e = _expr(e)
+    x = al.pick_letter(e)
+    found = ca.extremes(e, x)
+    if not found:
+        return Answer(("word", "none"), note="The derivative is never zero.")
+    return Answer([p for p, _, _ in found], table={"head": [x, "value", "kind"], "rows": [[str(p), str(v), k] for p, v, k in found]})
+
+
+def t_tangent(e, at):
+    e, at = _expr(e), _expr(at)
+    x = al.pick_letter(e)
+    m = simplify(subs(ca.diff(e, x), {x: at}))
+    y = simplify(subs(e, {x: at}))
+    return Answer(Rel("=", sym("y"), simplify(expand(add(mul(m, sub(sym(x), at)), y)))), [(f"The slope there is {m}.", None), (f"The point is ({at}, {y}).", None)])
+
+
+def _over(e, x, a, b, start, join):
+    e, name, a, b = _expr(e), _letter(x), _int(a), _int(b)
+    if b - a > 5000:
+        raise MathLimitError("At most 5000 terms can be worked out.")
+    out = start
+    batch = []
+    for k in range(a, b + 1):
+        batch.append(subs(e, {name: num(k)}))
+        if len(batch) > 200:
+            out, batch = join(out, *batch), []
+    return simplify(join(out, *batch))
+
+
+def t_sum(e, x, a, b):
+    if isinstance(b, Expr) and b.key == "#inf":
+        return _geometric(_expr(e), _letter(x), _int(a))
+    return _over(e, x, a, b, ZERO, add)
+
+
+def _geometric(e: Expr, x: str, a: int):
+    r = simplify(div(subs(e, {x: add(sym(x), ONE)}), e))
+    if has(r, x) or letters(r):
+        raise MathUnsolvedError("Only a geometric series can be added up without end here.")
+    if abs(evalf(r)) >= 1:
+        raise MathDomainError("This series has no sum: its terms don't shrink.")
+    first = simplify(subs(e, {x: num(a)}))
+    return Answer(simplify(div(first, sub(ONE, r))), [(f"Each term is {r} times the one before, so the sum is the first term divided by 1 minus {r}.",
+                                                       ("div", tree_of(first), ("add", ("num", "1"), ("neg", tree_of(r)))))])
+
+
+def t_product(e, x, a, b):
+    return _over(e, x, a, b, ONE, mul)
+
+
+def t_ode(e, start, end, steps=None):
+    e = _expr(e)
+    x0, y0 = _flat(start)[0]
+    n = _int(steps) if steps is not None else 100
+    pts = ca.ode(e, _float(x0), _float(y0), _float(end), n)
+    show = sorted({(2 * k * n + 10) // 20 for k in range(11)}) if n > 10 else range(n + 1)
+    return Answer(float(decimal(pts[-1][1], 8)), note="The value of y at the end, by Runge and Kutta's method.",
+                  table={"head": ["x", "y"], "rows": [[decimal(pts[k][0], 8), decimal(pts[k][1], 8)] for k in show]})
+
+
+def t_grad(e, names):
+    return [simplify(ca.diff(_expr(e), _letter(x))) for x in mx.vector(names)]
+
+
+def t_jacobian(fs, names):
+    return [t_grad(f, names) for f in mx.vector(fs)]
+
+
+def t_det(m):
+    return mx.det(m)
+
+
+def t_inv(m):
+    return mx.inverse(m)
+
+
+def t_transpose(m):
+    return mx.transpose(mx.check(m))
+
+
+def t_rref(m):
+    done, _, steps = mx.rref(m)
+    return Answer(done, [(s, tree(g)) for s, g in steps])
+
+
+def t_rank(m):
+    return len(mx.rref(m)[1])
+
+
+def t_nullspace(m):
+    found = mx.nullspace(m)
+    return Answer(found, note="" if found else "Only the zero vector is sent to zero.")
+
+
+def t_eigen(m):
+    found = mx.eigen(m)
+    if not found:
+        return Answer(("word", "none"), note="This matrix has no real eigenvalues.")
+    return Answer([v for v, _, _ in found], table={"head": ["value", "times", "vectors"], "rows": [
+        [str(v), str(k), "; ".join(to_text(tree(w)) for w in vs) or "-"] for v, k, vs in found]})
+
+
+def t_charpoly(m):
+    return mx.charpoly(m)
+
+
+def t_trace(m):
+    m = mx.check(m, True)
+    return simplify(add(*(m[i][i] for i in range(len(m)))))
+
+
+def t_identity(n):
+    return mx.identity(_int(n))
+
+
+def t_dot(a, b):
+    return mx.dot(mx.vector(a), mx.vector(b))
+
+
+def t_cross(a, b):
+    return mx.cross(mx.vector(a), mx.vector(b))
+
+
+def t_norm(a):
+    return mx.norm(mx.vector(a))
+
+
+def t_unit(a):
+    size = mx.norm(mx.vector(a))
+    if is_zero(size):
+        raise MathDomainError("The zero vector has no direction.")
+    return [simplify(div(v, size)) for v in a]
+
+
+def t_angle(a, b):
+    a, b = mx.vector(a), mx.vector(b)
+    size = mul(mx.norm(a), mx.norm(b))
+    if is_zero(size):
+        raise MathDomainError("The zero vector has no direction.")
+    return fn("acos", simplify(div(mx.dot(a, b), size)))
+
+
+def t_proj(a, b):
+    a, b = mx.vector(a), mx.vector(b)
+    size = mx.dot(b, b)
+    if is_zero(size):
+        raise MathDomainError("The zero vector has no direction.")
+    c = div(mx.dot(a, b), size)
+    return [simplify(mul(c, v)) for v in b]
+
+
+def t_orthonormal(m):
+    return mx.orthonormal(mx.check(m))
+
+
+def t_mean(*vs):
+    return _mean(_data(vs))
+
+
+def _sorted(vs: list[Expr]) -> list[Expr]:
+    return sorted(vs, key=lambda v: evalf(v))
+
+
+def _middle(vs: list[Expr]) -> Expr:
+    n = len(vs)
+    return vs[n // 2] if n % 2 else simplify(div(add(vs[n // 2 - 1], vs[n // 2]), TWO))
+
+
+def t_median(*vs):
+    return _middle(_sorted(_numbers(vs)))
+
+
+def t_mode(*vs):
+    vs = _sorted(_numbers(vs))
+    count: dict[str, list] = {}
+    for v in vs:
+        count.setdefault(v.key, [0, v])[0] += 1
+    most = max(c for c, _ in count.values())
+    if most == 1 and len(vs) > 1:
+        return Answer(("word", "none"), note="Every value comes once, so there is no mode.")
+    return SetOf.of(v for c, v in count.values() if c == most)
+
+
+def t_range(*vs):
+    vs = _sorted(_numbers(vs))
+    return simplify(sub(vs[-1], vs[0]))
+
+
+def _spread(vs, sample: bool) -> Expr:
+    vs = _data(vs)
+    if len(vs) < (2 if sample else 1):
+        raise MathShapeError("A sample needs at least two values.")
+    m = _mean(vs)
+    return simplify(div(add(*(power(sub(v, m), TWO) for v in vs)), num(len(vs) - 1 if sample else len(vs))))
+
+
+def t_var(*vs):
+    return _spread(vs, True)
+
+
+def t_stdev(*vs):
+    return simplify(power(_spread(vs, True), HALF))
+
+
+def t_pvar(*vs):
+    return _spread(vs, False)
+
+
+def t_pstdev(*vs):
+    return simplify(power(_spread(vs, False), HALF))
+
+
+def t_quartiles(*vs):
+    vs = _sorted(_numbers(vs))
+    if len(vs) < 2:
+        raise MathShapeError("Quartiles need at least two values.")
+    half = len(vs) // 2
+    return Answer([vs[0], _middle(vs[:half]), _middle(vs), _middle(vs[-half:]), vs[-1]],
+                  note="The lowest value, the first quartile, the median, the third quartile and the highest value.")
+
+
+def _pairs(xs, ys) -> tuple[list[Expr], list[Expr], Expr, Expr, Expr]:
+    xs, ys = _numbers([xs]), _numbers([ys])
+    mx.same_length(xs, ys)
+    if len(xs) < 2:
+        raise MathShapeError("This needs at least two pairs.")
+    a, b = _mean(xs), _mean(ys)
+    return (a, b, *(simplify(add(*(mul(sub(p, m), sub(q, k)) for p, q in zip(u, v)))) for u, v, m, k in ((xs, xs, a, a), (xs, ys, a, b), (ys, ys, b, b))))
+
+
+def t_linreg(xs, ys):
+    a, b, sxx, sxy, _ = _pairs(xs, ys)
+    if is_zero(sxx):
+        raise MathDomainError("All the x values are the same, so no line fits.")
+    m = simplify(div(sxy, sxx))
+    return Rel("=", sym("y"), add(mul(m, sym("x")), simplify(sub(b, mul(m, a)))))
+
+
+def t_corr(xs, ys):
+    _, _, sxx, sxy, syy = _pairs(xs, ys)
+    if is_zero(sxx) or is_zero(syy):
+        raise MathDomainError("One list never changes, so there is no correlation.")
+    return simplify(div(sxy, power(mul(sxx, syy), HALF)))
+
+
+def _sd(v) -> float:
+    s = _float(v)
+    if s <= 0:
+        raise MathDomainError("A standard deviation must be above 0.")
+    return s
+
+
+def t_normcdf(x, mean=ZERO, sd=ONE):
+    return nt.normal_cdf((_float(x) - _float(mean)) / _sd(sd))
+
+
+def t_norminv(p, mean=ZERO, sd=ONE):
+    return _float(mean) + _sd(sd) * nt.normal_inverse(_float(p))
+
+
+def _chance(p) -> Expr:
+    p = _expr(p)
+    if not letters(p) and not 0 <= evalf(p) <= 1:
+        raise MathDomainError("A probability must be from 0 to 1.")
+    return p
+
+
+def t_binompdf(n, p, k):
+    n, k, p = _int(n), _int(k), _chance(p)
+    if n > 1000:
+        raise MathLimitError("That number is too large.")
+    if not 0 <= k <= n:
+        return ZERO
+    parts = [num(nt.combinations(n, k))]
+    if k:
+        parts.append(power(p, num(k)))
+    if n - k:
+        parts.append(power(sub(ONE, p), num(n - k)))
+    return simplify(mul(*parts))
+
+
+def t_binomcdf(n, p, k):
+    if _int(n) > 300:
+        raise MathLimitError("That number is too large.")
+    return simplify(add(*(t_binompdf(n, p, num(j)) for j in range(0, min(_int(k), _int(n)) + 1)), ZERO))
+
+
+def t_poissonpdf(mean, k):
+    m, n = _expr(mean), _int(k)
+    if n < 0 or evalf(m) <= 0:
+        raise MathDomainError("The mean must be above 0 and the count 0 or more.")
+    if n > 1000:
+        raise MathLimitError("That number is too large.")
+    return mul(power(m, num(n)) if n else ONE, power(fn("exp", m), MINUS), num(1, math.factorial(n)))
+
+
+def t_tcdf(t, df):
+    return nt.t_cdf(_float(t), _float(df))
+
+
+def t_chi2cdf(x, df):
+    return nt.chi2_cdf(_float(x), _float(df))
+
+
+def t_perm(n, k):
+    return nt.permutations(_int(n), _int(k))
+
+
+def t_comb(n, k):
+    return nt.combinations(_int(n), _int(k))
+
+
+def _fold(args, step):
+    vs = [_int(v) for v in _data(args)]
+    out = abs(vs[0])
+    for v in vs[1:]:
+        out = step(out, abs(v))
+    return out
+
+
+def t_gcd(*vs):
+    return _fold(vs, math.gcd)
+
+
+def t_lcm(*vs):
+    return _fold(vs, lambda a, b: a // math.gcd(a, b) * b if a and b else 0)
+
+
+def t_isprime(n):
+    return nt.is_prime(_int(n))
+
+
+def t_primes(a, b=None):
+    low, high = (2, _int(a)) if b is None else (_int(a), _int(b))
+    return [num(p) for p in nt.primes(low, high)]
+
+
+def t_nextprime(n):
+    k = max(2, _int(n) + 1)
+    while not nt.is_prime(k):
+        k += 1
+    return k
+
+
+def t_divisors(n):
+    return [num(d) for d in nt.divisors(abs(_int(n)))]
+
+
+def t_totient(n):
+    return nt.totient(_int(n))
+
+
+def t_powmod(a, b, n):
+    return nt.power_mod(_int(a), _int(b), _int(n))
+
+
+def t_modinv(a, n):
+    return nt.mod_inverse(_int(a), _int(n))
+
+
+def t_bezout(a, b):
+    a, b = _int(a), _int(b)
+    g, s, t = nt.egcd(a, b)
+    return Answer([num(g), num(s), num(t)], note=f"{g} = {s}*{a} + {t}*{b}")
+
+
+def t_crt(rests, mods):
+    rests, mods = [_int(v) for v in mx.vector(rests)], [_int(v) for v in mx.vector(mods)]
+    mx.same_length(rests, mods)
+    x, m = nt.crt(rests, mods)
+    return Answer(num(x), note=f"It repeats every {m}.")
+
+
+def t_order(a, n):
+    return nt.order_mod(_int(a), _int(n))
+
+
+def t_primroot(n):
+    return nt.primitive_root(_int(n))
+
+
+def t_base(n, b):
+    return nt.to_base(_int(n), _int(b))
+
+
+def t_fibonacci(n):
+    return nt.fibonacci(_int(n))
+
+
+def t_contfrac(x):
+    x = _expr(x)
+    if x.kind != "n":
+        raise MathDomainError("This needs a fraction or a decimal.")
+    out = []
+    v = x.args[0]
+    while len(out) < 60:
+        k = math.floor(v)
+        out.append(num(k))
+        if v == k:
+            break
+        v = 1 / (v - k)
+    return out
+
+
+# logic: a tree whose letters are true or false
+
+def _names(t) -> set[str]:
+    if t[0] == "sym":
+        return {t[1]}
+    if t[0] == "word" and t[1] in ("true", "false"):
+        return set()
+    if t[0] not in _LOGIC:
+        raise MathSyntaxError("Logic uses letters with and, or, not, -> and <->.")
+    return set().union(*(_names(x) for x in t[1:]))
+
+
+def _truth(t, env: dict[str, bool]) -> bool:
+    kind = t[0]
+    if kind == "sym":
+        return env[t[1]]
+    if kind == "word":
+        return t[1] == "true"
+    vs = [_truth(x, env) for x in t[1:]]
+    return {"and": all(vs), "or": any(vs), "not": not vs[0], "imp": not vs[0] or vs[-1], "iff": vs[0] == vs[-1]}[kind]
+
+
+def _logic(v):
+    t = tree_of(v) if isinstance(v, Expr) else v
+    if not isinstance(t, tuple):
+        raise MathSyntaxError("Logic uses letters with and, or, not, -> and <->.")
+    return t
+
+
+def _cases(*ts):
+    names = sorted(set().union(*(_names(t) for t in ts)))
+    if len(names) > 6:
+        raise MathLimitError("A truth table can have at most 6 letters.")
+    return names, [{n: not (k >> (len(names) - 1 - i)) & 1 for i, n in enumerate(names)} for k in range(2 ** len(names))]
+
+
+def t_truth(p):
+    t = _logic(p)
+    names, cases = _cases(t)
+    ends = [_truth(t, env) for env in cases]
+    note = "It is always true (a tautology)." if all(ends) else "It is never true (a contradiction)." if not any(ends) else ""
+    return Answer(t, note=note, table={"head": [*names, to_text(t)], "rows": [[*("T" if env[n] else "F" for n in names), "T" if v else "F"] for env, v in zip(cases, ends)]})
+
+
+def t_equiv(p, q):
+    a, b = _logic(p), _logic(q)
+    _, cases = _cases(a, b)
+    return all(_truth(a, env) == _truth(b, env) for env in cases)
+
+
+def _key(v) -> str:
+    return to_text(tree(v))
+
+
+def t_union(*sets):
+    return SetOf.of(v for s in sets for v in _set(s).items)
+
+
+def t_intersect(first, *sets):
+    out = list(_set(first).items)
+    for s in sets:
+        keep = {_key(v) for v in _set(s).items}
+        out = [v for v in out if _key(v) in keep]
+    return SetOf.of(out)
+
+
+def t_difference(a, b):
+    drop = {_key(v) for v in _set(b).items}
+    return SetOf.of(v for v in _set(a).items if _key(v) not in drop)
+
+
+def t_subset(a, b):
+    inside = {_key(v) for v in _set(b).items}
+    return all(_key(v) in inside for v in _set(a).items)
+
+
+def t_powerset(a):
+    items = _set(a).items
+    if len(items) > 8:
+        raise MathLimitError("A power set is listed for at most 8 values.")
+    out = [[v for i, v in enumerate(items) if k >> i & 1] for k in range(2 ** len(items))]
+    out.sort(key=len)
+    return Answer(("group", "{", "}", *(tree(SetOf(tuple(s))) for s in out)), note=f"It has {len(out)} sets in it.")
+
+
+def t_pairs(a, b):
+    out = [("group", "(", ")", tree(x), tree(y)) for x in _set(a).items for y in _set(b).items]
+    if len(out) > 400:
+        raise MathLimitError("That is more than 400 pairs.")
+    return ("group", "{", "}", *out)
+
+
+def _perm(v) -> list[int]:
+    p = [_int(x) for x in mx.vector(v)]
+    if sorted(p) != list(range(1, len(p) + 1)):
+        raise MathDomainError("A permutation lists every number from 1 up once, such as [2, 3, 1].")
+    return p
+
+
+def _cycles(p: list[int]) -> list[list[int]]:
+    seen: set[int] = set()
+    out = []
+    for k in range(1, len(p) + 1):
+        c = []
+        while k not in seen:
+            seen.add(k)
+            c.append(k)
+            k = p[k - 1]
+        if len(c) > 1:
+            out.append(c)
+    return out
+
+
+def t_cycles(p):
+    p = _perm(p)
+    cs = _cycles(p)
+    order = 1
+    for c in cs:
+        order = order * len(c) // math.gcd(order, len(c))
+    odd = sum(len(c) - 1 for c in cs) % 2
+    return Answer([[num(v) for v in c] for c in cs], note=f"The order is {order}, and the permutation is {'odd' if odd else 'even'}.")
+
+
+def t_compose(p, q):
+    p, q = _perm(p), _perm(q)
+    mx.same_length(p, q)
+    return Answer([num(p[k - 1]) for k in q], note="The second one is done first.")
+
+
+def t_units(n):
+    k = _int(n)
+    if not 2 <= k <= 60:
+        raise MathLimitError("The modulus must be from 2 to 60.")
+    us = [a for a in range(1, k) if math.gcd(a, k) == 1]
+    cyclic = any(nt.order_mod(a, k) == len(us) for a in us)
+    return Answer([num(a) for a in us], note=f"This group has {len(us)} members and is {'cyclic' if cyclic else 'not cyclic'}.",
+                  table={"head": ["*", *map(str, us)], "rows": [[str(a), *(str(a * b % k) for b in us)] for a in us]})
+
+
+@dataclass(frozen=True)
+class Tool:
+    name: str
+    call: str
+    topic: str
+    about: str
+    example: str
+    run: Callable
+    least: int
+    most: int
+
+
+#: Subjects in the order people learn them.
+TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
+          "Number theory", "Logic and sets", "Abstract algebra")
+
+
+def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
+    return Tool(call.split("(")[0], call, TOPICS[topic], about, example, run, least, least if most is None else most)
+
+
+TOOLS = (
+    _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
+    _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
+    _t(0, "gcd(a, b, ...)", "The largest number that divides all of them.", "gcd(84, 36)", t_gcd, 1, 99),
+    _t(0, "lcm(a, b, ...)", "The smallest number that all of them divide.", "lcm(4, 6, 10)", t_lcm, 1, 99),
+    _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", t_base, 2),
+    _t(0, "contfrac(number)", "A fraction as a continued fraction.", "contfrac(415/93)", t_contfrac, 1),
+    _t(1, "expand(expression)", "Brackets multiplied out.", "expand((x + 2)^3)", lambda e: expand(_expr(e)), 1),
+    _t(1, "factor(expression)", "A product of factors that can't be split further.", "factor(6x^2 + 5x - 6)", t_factor, 1),
+    _t(1, "together(expression)", "One fraction, with common factors divided out.", "together(1/x + 1/(x + 1))", lambda e: al.together(_expr(e)), 1),
+    _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
+    _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
+    _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
+    _t(1, "square(quadratic)", "The square completed.", "square(x^2 + 6x + 5)", t_square, 1),
+    _t(1, "polydiv(a, b)", "One polynomial divided by another: quotient and remainder.", "polydiv(x^3 - 1, x - 2)", t_polydiv, 2),
+    _t(1, "inverse(function)", "The function that undoes another.", "inverse(2x + 3)", t_inverse, 1),
+    _t(1, "table(expression, from, to, step)", "A table of values.", "table(x^2, -3, 3)", t_table, 3, 4),
+    _t(2, "dist(point, point)", "The distance between two points.", "dist((1, 2), (4, 6))", t_dist, 2),
+    _t(2, "midpoint(point, point)", "The point halfway.", "midpoint((1, 2), (4, 6))", t_midpoint, 2),
+    _t(2, "slope(point, point)", "How steep a line is.", "slope((1, 2), (4, 6))", t_slope, 2),
+    _t(2, "line(point, point)", "The equation of the line through two points.", "line((1, 2), (3, 8))", t_line, 2),
+    _t(2, "area(point, point, point, ...)", "The area of a shape from its corners, in order.", "area((0, 0), (4, 0), (4, 3))", t_area, 1, 50),
+    _t(2, "perimeter(point, point, point, ...)", "The way around a shape.", "perimeter((0, 0), (4, 0), (4, 3))", t_perimeter, 3, 50),
+    _t(2, "hypot(a, b)", "The longest side of a right triangle.", "hypot(5, 12)", t_hypot, 2),
+    _t(2, "leg(hypotenuse, side)", "The missing short side of a right triangle.", "leg(13, 5)", t_leg, 2),
+    _t(2, "triangle(a, b, c)", "The area, the angles and the kind of a triangle from its sides.", "triangle(5, 6, 7)", t_triangle, 3),
+    _t(2, "circle(point, point, point)", "The circle through three points.", "circle((1, 0), (0, 1), (-1, 0))", t_circle, 3),
+    _t(2, "polygon(sides)", "The angles of a polygon.", "polygon(6)", t_polygon, 1),
+    _t(3, "degrees(radians)", "An angle in degrees.", "degrees(3pi/4)", t_degrees, 1),
+    _t(3, "radians(degrees)", "An angle in radians.", "radians(150)", t_radians, 1),
+    _t(3, "re(z)", "The real part.", "re((3 + 4i)/(1 - 2i))", t_re, 1),
+    _t(3, "im(z)", "The imaginary part.", "im((2 + i)^3)", t_im, 1),
+    _t(3, "conj(z)", "The conjugate.", "conj(3 + 4i)", t_conj, 1),
+    _t(3, "arg(z)", "The angle of a complex number.", "arg(-1 + i)", t_arg, 1),
+    _t(3, "polar(z)", "Size and angle of a complex number.", "polar(1 + i)", t_polar, 1),
+    _t(4, "diff(expression, letter, times)", "The derivative.", "diff(x^2*sin(x))", t_diff, 1, 3),
+    _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
+    _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),
+    _t(4, "limit(expression, letter, value, side)", "What it gets close to.", "limit(sin(x)/x, x, 0)", t_limit, 2, 4),
+    _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
+    _t(4, "extremes(expression)", "Where the slope is zero: minimum, maximum or flat.", "extremes(x^3 - 3x)", t_extremes, 1),
+    _t(4, "tangent(expression, at)", "The line that touches a curve at a point.", "tangent(x^2, 3)", t_tangent, 2),
+    _t(4, "sum(expression, letter, from, to)", "Terms added up. A geometric series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
+    _t(4, "product(expression, letter, from, to)", "Terms multiplied.", "product(k, k, 1, 6)", t_product, 4),
+    _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),
+    _t(4, "grad(expression, letters)", "The gradient: one derivative for each letter.", "grad(x^2*y, [x, y])", t_grad, 2),
+    _t(4, "jacobian(expressions, letters)", "All first derivatives, as a matrix.", "jacobian([x*y, x + y], [x, y])", t_jacobian, 2),
+    _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
+    _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
+    _t(5, "transpose(matrix)", "Rows and columns swapped.", "transpose([[1, 2, 3], [4, 5, 6]])", t_transpose, 1),
+    _t(5, "rref(matrix)", "Reduced row echelon form, with every step.", "rref([[1, 2, 3], [4, 5, 6]])", t_rref, 1),
+    _t(5, "rank(matrix)", "How many rows are independent.", "rank([[1, 2], [2, 4]])", t_rank, 1),
+    _t(5, "nullspace(matrix)", "Vectors that span everything sent to zero.", "nullspace([[1, 2], [2, 4]])", t_nullspace, 1),
+    _t(5, "eigen(matrix)", "Real eigenvalues and their vectors.", "eigen([[2, 1], [1, 2]])", t_eigen, 1),
+    _t(5, "charpoly(matrix)", "The characteristic polynomial.", "charpoly([[2, 1], [1, 2]])", t_charpoly, 1),
+    _t(5, "trace(matrix)", "The diagonal added up.", "trace([[1, 2], [3, 4]])", t_trace, 1),
+    _t(5, "identity(size)", "The identity matrix.", "identity(3)", t_identity, 1),
+    _t(5, "dot(a, b)", "The dot product.", "dot([1, 2, 3], [4, 5, 6])", t_dot, 2),
+    _t(5, "cross(a, b)", "The cross product.", "cross([1, 0, 0], [0, 1, 0])", t_cross, 2),
+    _t(5, "norm(vector)", "The length of a vector.", "norm([3, 4])", t_norm, 1),
+    _t(5, "unit(vector)", "The same direction with length 1.", "unit([3, 4])", t_unit, 1),
+    _t(5, "angle(a, b)", "The angle between two vectors, in radians.", "angle([1, 0], [1, 1])", t_angle, 2),
+    _t(5, "proj(a, b)", "The part of a that points along b.", "proj([3, 4], [1, 0])", t_proj, 2),
+    _t(5, "orthonormal(vectors)", "Perpendicular unit vectors that span the same space.", "orthonormal([[1, 1], [1, 0]])", t_orthonormal, 1),
+    _t(6, "mean(values)", "The average.", "mean(4, 8, 15, 16, 23, 42)", t_mean, 1, 200),
+    _t(6, "median(values)", "The middle value.", "median(4, 8, 15, 16, 23, 42)", t_median, 1, 200),
+    _t(6, "mode(values)", "The value that comes most often.", "mode(1, 2, 2, 3)", t_mode, 1, 200),
+    _t(6, "range(values)", "Highest minus lowest.", "range(4, 8, 15)", t_range, 1, 200),
+    _t(6, "quartiles(values)", "The five-number summary.", "quartiles(1, 3, 5, 7, 9, 11)", t_quartiles, 1, 200),
+    _t(6, "var(values)", "The variance of a sample (divided by n - 1).", "var(2, 4, 4, 4, 5, 5, 7, 9)", t_var, 1, 200),
+    _t(6, "stdev(values)", "The standard deviation of a sample.", "stdev(2, 4, 4, 4, 5, 5, 7, 9)", t_stdev, 1, 200),
+    _t(6, "pvar(values)", "The variance of everyone (divided by n).", "pvar(2, 4, 4, 4, 5, 5, 7, 9)", t_pvar, 1, 200),
+    _t(6, "pstdev(values)", "The standard deviation of everyone.", "pstdev(2, 4, 4, 4, 5, 5, 7, 9)", t_pstdev, 1, 200),
+    _t(6, "linreg(xs, ys)", "The line that fits best.", "linreg([1, 2, 3], [2, 4, 5])", t_linreg, 2),
+    _t(6, "corr(xs, ys)", "How closely two lists follow a line, from -1 to 1.", "corr([1, 2, 3], [2, 4, 5])", t_corr, 2),
+    _t(6, "comb(n, k)", "Ways to choose k of n when order doesn't matter.", "comb(52, 5)", t_comb, 2),
+    _t(6, "perm(n, k)", "Ways to arrange k of n.", "perm(10, 3)", t_perm, 2),
+    _t(6, "binompdf(n, p, k)", "The chance of exactly k successes in n tries.", "binompdf(10, 1/2, 3)", t_binompdf, 3),
+    _t(6, "binomcdf(n, p, k)", "The chance of at most k successes in n tries.", "binomcdf(10, 1/2, 3)", t_binomcdf, 3),
+    _t(6, "poissonpdf(mean, k)", "The chance of exactly k events.", "poissonpdf(3, 2)", t_poissonpdf, 2),
+    _t(6, "normcdf(x, mean, sd)", "The chance of at most x in a normal distribution.", "normcdf(1.96)", t_normcdf, 1, 3),
+    _t(6, "norminv(p, mean, sd)", "The value with chance p below it.", "norminv(0.975)", t_norminv, 1, 3),
+    _t(6, "tcdf(t, df)", "The chance of at most t in Student's t distribution.", "tcdf(2, 10)", t_tcdf, 2),
+    _t(6, "chisqcdf(x, df)", "The chance of at most x in a chi-squared distribution.", "chisqcdf(3.84, 1)", t_chi2cdf, 2),
+    _t(7, "isprime(n)", "Whether n is prime.", "isprime(2^31 - 1)", t_isprime, 1),
+    _t(7, "primefactors(n)", "The primes a number is made of.", "primefactors(5040)", t_primefactors, 1),
+    _t(7, "primes(from, to)", "The primes in a range.", "primes(10, 50)", t_primes, 1, 2),
+    _t(7, "nextprime(n)", "The first prime above n.", "nextprime(100)", t_nextprime, 1),
+    _t(7, "divisors(n)", "Everything that divides n.", "divisors(60)", t_divisors, 1),
+    _t(7, "mod(a, n)", "The remainder.", "mod(-7, 5)", lambda a, n: from_tree(("call", "mod", tree_of(_expr(a)), tree_of(_expr(n)))), 2),
+    _t(7, "powmod(a, b, n)", "The remainder of a^b, quickly.", "powmod(7, 128, 13)", t_powmod, 3),
+    _t(7, "modinv(a, n)", "The number that undoes multiplying by a, modulo n.", "modinv(3, 26)", t_modinv, 2),
+    _t(7, "bezout(a, b)", "The gcd as a sum of multiples of a and b.", "bezout(240, 46)", t_bezout, 2),
+    _t(7, "crt(remainders, moduli)", "The number with these remainders (Chinese remainder theorem).", "crt([2, 3, 2], [3, 5, 7])", t_crt, 2),
+    _t(7, "totient(n)", "How many numbers below n share no factor with it.", "totient(36)", t_totient, 1),
+    _t(7, "fibonacci(n)", "The nth Fibonacci number.", "fibonacci(50)", t_fibonacci, 1),
+    _t(8, "truth(statement)", "A truth table.", "truth(p and q -> p)", t_truth, 1),
+    _t(8, "equiv(statement, statement)", "Whether two statements always agree.", "equiv(not (p and q), not p or not q)", t_equiv, 2),
+    _t(8, "union(set, set)", "Everything in any of them.", "union({1, 2}, {2, 3})", t_union, 1, 20),
+    _t(8, "intersect(set, set)", "Only what is in all of them.", "intersect({1, 2}, {2, 3})", t_intersect, 1, 20),
+    _t(8, "difference(set, set)", "What is in the first and not in the second.", "difference({1, 2}, {2, 3})", t_difference, 2),
+    _t(8, "subset(set, set)", "Whether all of the first is in the second.", "subset({1}, {1, 2})", t_subset, 2),
+    _t(8, "powerset(set)", "Every set you can make from its members.", "powerset({1, 2, 3})", t_powerset, 1),
+    _t(8, "pairs(set, set)", "Every pair with one from each.", "pairs({1, 2}, {a, b})", t_pairs, 2),
+    _t(9, "order(a, n)", "How often a is multiplied by itself until it is 1 modulo n.", "order(2, 7)", t_order, 2),
+    _t(9, "primroot(n)", "The smallest number whose powers give every unit modulo n.", "primroot(23)", t_primroot, 1),
+    _t(9, "units(n)", "The multiplication group modulo n, with its table.", "units(8)", t_units, 1),
+    _t(9, "cycles(permutation)", "A permutation as cycles, with its order.", "cycles([2, 3, 1, 5, 4])", t_cycles, 1),
+    _t(9, "compose(p, q)", "Two permutations after each other.", "compose([2, 1, 3], [1, 3, 2])", t_compose, 2),
+)
+BY_NAME = {t.name: t for t in TOOLS}
+NAMES = frozenset(BY_NAME)
+
+
+def _call(t) -> Answer:
+    tool = BY_NAME[t[1]]
+    count = len(t) - 2
+    if not tool.least <= count <= tool.most:
+        raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
+    if tool.name in ("truth", "equiv"):
+        out = tool.run(*t[2:])
+    else:
+        out = tool.run(*(value_of(x) for x in t[2:]))
+    return out if isinstance(out, Answer) else Answer(out)
+
+
+def _constants(t) -> set[str]:
+    """The names of the constants in a tree, apart from what is inside a tool."""
+    if t[0] == "const":
+        return {t[1]}
+    if t[0] == "call" and t[1] in BY_NAME:
+        return set()
+    return set().union(*(_constants(x) for x in t if isinstance(x, tuple)))
+
+
+def run(text: str) -> Result:
+    """Work out one line: a tool, an equation to solve, or an expression to simplify."""
+    t = parse(text, NAMES)
+    kind = t[0]
+    if kind == "call" and t[1] in BY_NAME:
+        a = _call(t)
+    elif kind == "seq" and all(x[0] == "rel" for x in t[1:]):
+        a = t_solve(*(value_of(x) for x in t[1:]))
+    elif kind == "seq":
+        raise MathSyntaxError("Type one thing at a time.", hint="For a list, use brackets: [1, 2, 3].")
+    elif kind == "rel":
+        rel = value_of(t)
+        if letters(rel.left) or letters(rel.right):
+            a = t_solve(rel)
+        elif rel.op in ("=", "!="):
+            a = Answer(same_value(rel.left, rel.right) == (rel.op == "="))
+        else:
+            gap = 0 if same_value(rel.left, rel.right) else evalf(sub(rel.left, rel.right))
+            a = Answer(gap < 0 if rel.op == "<" else gap > 0 if rel.op == ">" else gap <= 0 if rel.op == "<=" else gap >= 0)
+    elif kind in _LOGIC:
+        a = t_truth(t)
+    elif kind == "pm":
+        a = Answer([simplify(_number(("add", t[1], ("neg", t[2])))), simplify(_number(("add", t[1], t[2])))])
+    else:
+        v = value_of(t)
+        if isinstance(v, Expr) and has(v, "#inf") and v.key not in ("#inf", al.NEG_INF.key) or "inf" in _constants(t) and isinstance(v, Expr) and is_num(v):
+            raise MathDomainError("Infinity is not a number you can calculate with.", hint="Use it in limit, integrate or sum.")
+        a = Answer(t_simplify(v))
+    return Result(t, a.value, a.steps, a.note, a.table)
+
+
+__all__ = ["Answer", "NAMES", "Rel", "Result", "SetOf", "TOOLS", "TOPICS", "Tool", "run"]

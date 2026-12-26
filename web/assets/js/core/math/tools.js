@@ -1,0 +1,1061 @@
+/**
+ * Every math tool by name: `run('solve(2x + 3 = 11)')`. Mirrors
+ * src/sparkquill/mathkit/tools.py. Names, summaries and examples are in
+ * catalog.js, which scripts/make_fixtures.py writes from the Python list.
+ *
+ * A tool gets values, not text: an Expr, a list, a SetOf, a Rel or a tree of
+ * logic. It gives back a value, or an Answer when there is more to say. A list
+ * and a tree are both arrays: a tree starts with a word, a list never does.
+ */
+import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
+import * as al from './algebra.js';
+import * as ca from './calculus.js';
+import * as mx from './matrix.js';
+import * as nt from './numbers.js';
+import { TOOLS } from './catalog.js';
+// prettier-ignore
+import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
+  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, treeOf } from './expr.js';
+import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
+import { parse, same, toTex, toText } from './syntax.js';
+
+export { TOOLS };
+
+const { simplify, numberTree } = al;
+const isTree = (v) => Array.isArray(v) && typeof v[0] === 'string';
+const isList = (v) => Array.isArray(v) && typeof v[0] !== 'string';
+const isExpr = (v) => v instanceof Expr;
+const say = (v) => toText(tree(v));
+
+export class SetOf {
+  constructor(items) {
+    this.items = items;
+  }
+
+  static of(values) {
+    const out = new Map();
+    for (const v of values) if (!out.has(say(v))) out.set(say(v), v);
+    const place = (v) => (isExpr(v) && !letters(v).length && !has(v, '#i') ? [0, evalf(v), ''] : [1, 0, say(v)]);
+    return new SetOf(sortBy([...out.values()], place));
+  }
+}
+
+export class Rel {
+  constructor(op, left, right) {
+    this.op = op;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+/** A value with steps ([words, tree or null]), a note, and a table { head, rows }. */
+export class Answer {
+  constructor(value, { steps = [], note = '', table = null } = {}) {
+    this.value = value;
+    this.steps = steps;
+    this.note = note;
+    this.table = table;
+  }
+}
+
+function decimals(v) {
+  const list = v instanceof al.Solutions && !v.ranges ? v.exact : v;
+  if (isList(list) && list.length && list.every(isExpr)) {
+    return list.some((e) => decimals(e)) ? list.map((e) => decimals(e) || String(e)).join(', ') : '';
+  }
+  if (!isExpr(v) || letters(v).length || has(v, '#i') || has(v, '#inf') || isInt(v)) return '';
+  try {
+    return decimal(evalf(v));
+  } catch (err) {
+    al.onlyThese(err, MathError);
+    return '';
+  }
+}
+
+/** What `run` gives back: { typed, text, tex, decimal, steps, note, table }, without what is empty. */
+function result(typed, a) {
+  const t = tree(a.value);
+  const out = { typed: toTex(typed), text: toText(t), tex: toTex(t) };
+  const short = decimals(a.value);
+  if (short) out.decimal = short;
+  if (a.steps.length) {
+    out.steps = a.steps.map(([words, line]) => (line ? { say: words, text: toText(line), tex: toTex(line) } : { say: words }));
+  }
+  if (a.note) out.note = a.note;
+  if (a.table) out.table = a.table;
+  return out;
+}
+
+// --- values and trees -------------------------------------------------------
+
+/** Any value as a tree. */
+export function tree(v) {
+  if (isExpr(v)) return treeOf(v);
+  if (isTree(v)) return v;
+  switch (typeof v) {
+    case 'boolean':
+      return ['word', v ? 'true' : 'false'];
+    case 'bigint':
+      return treeOf(num(v));
+    case 'number': // a decimal; whole numbers are BigInt
+      return numberTree(decimal(v));
+    case 'string':
+      return ['word', v];
+    default:
+  }
+  if (Array.isArray(v)) return ['group', '[', ']', ...v.map(tree)];
+  if (v instanceof SetOf) return ['group', '{', '}', ...v.items.map(tree)];
+  if (v instanceof Rel) return ['rel', v.op, tree(v.left), tree(v.right)];
+  if (v instanceof al.Solutions) return v.tree();
+  throw new MathSyntaxError("That value can't be written as math.");
+}
+
+const LOGIC = ['and', 'or', 'not', 'imp', 'iff'];
+const isTool = (t) => t[0] === 'call' && Object.hasOwn(RUN, t[1]);
+
+/** The value of a tree, with every tool in it worked out. */
+function valueOf(t) {
+  const [kind] = t;
+  if (kind === 'group') {
+    const items = t.slice(3).map(valueOf);
+    return t[1] === '{' ? SetOf.of(items) : items;
+  }
+  if (kind === 'rel') {
+    if (t[1].includes(' ')) throw new MathSyntaxError('Use one sign at a time here.', { hint: 'Write 1 < x and x < 3 as two parts.' });
+    return new Rel(t[1], numberOf(t[2]), numberOf(t[3]));
+  }
+  if (kind === 'word' || LOGIC.includes(kind)) return t;
+  if (isTool(t)) return call(t).value;
+  if (['add', 'mul', 'neg', 'pow', 'div'].includes(kind)) {
+    const kids = t.slice(1).map(valueOf);
+    if (kids.some(isList)) return matrixSum(kind, kids);
+  }
+  return numberOf(t);
+}
+
+/** The expression a tree stands for, with tools inside it worked out first. */
+function numberOf(t) {
+  const clean = (x) => (isTool(x) ? tree(call(x).value) : x.map((y) => (Array.isArray(y) ? clean(y) : y)));
+  return fromTree(clean(t));
+}
+
+const isGrid = (v) => isList(v) && v.length > 0 && isList(v[0]);
+
+/** Signs between matrices and vectors. */
+function matrixSum(kind, kids) {
+  if (kind === 'neg') return times(MINUS, kids[0]);
+  if (kind === 'div') {
+    if (isList(kids[1])) throw new MathShapeError("You can't divide by a matrix.", { hint: 'Multiply by its inverse: A*inv(B).' });
+    return times(kids[0], power(expression(kids[1]), MINUS));
+  }
+  if (kind === 'pow') {
+    if (!isGrid(kids[0]) || !isExpr(kids[1]) || !isInt(kids[1])) {
+      throw new MathShapeError('Only a square matrix can have a power, and the power must be a whole number.');
+    }
+    return mx.matPow(mx.check(kids[0], true), small(kids[1]));
+  }
+  return kids.reduce(kind === 'add' ? plus : times);
+}
+
+function plus(a, b) {
+  if (!isList(a) || !isList(b)) throw new MathShapeError("A number and a matrix can't be added.");
+  return isGrid(a) && isGrid(b) ? mx.matAdd(mx.check(a), mx.check(b)) : mx.matAdd([mx.vector(a)], [mx.vector(b)])[0];
+}
+
+function times(a, b) {
+  if (![a, b].every((v) => isExpr(v) || isList(v))) throw new MathSyntaxError('Only numbers, vectors and matrices can be multiplied.');
+  if (isExpr(a) && isExpr(b)) return mul(a, b);
+  if (isExpr(a) || isExpr(b)) {
+    const [c, m] = isExpr(a) ? [a, b] : [b, a];
+    return isGrid(m) ? mx.scale(c, mx.check(m)) : mx.scale(c, [mx.vector(m)])[0];
+  }
+  if (isGrid(a) && isGrid(b)) return mx.matMul(mx.check(a), mx.check(b));
+  if (isGrid(a)) {
+    return mx
+      .matMul(
+        mx.check(a),
+        mx.vector(b).map((x) => [x]),
+      )
+      .map((r) => r[0]);
+  }
+  throw new MathShapeError('Use dot(a, b) or cross(a, b) to multiply two vectors.');
+}
+
+// --- checking arguments -----------------------------------------------------
+
+function expression(v) {
+  if (!isExpr(v)) throw new MathSyntaxError('This needs an expression.');
+  return v;
+}
+
+/** A whole number as a BigInt. */
+function int(v) {
+  if (!isExpr(v) || !isInt(v)) throw new MathDomainError('This needs a whole number.', { hint: 'Only whole numbers work here.' });
+  return v.q.n;
+}
+
+/** A whole number as a Number: exact while it is small, and still too large when it is too large. */
+const small = (v) => Number(int(v));
+
+function float(v) {
+  if (!isExpr(v) || letters(v).length) throw new MathDomainError('This needs a number.');
+  return evalf(v);
+}
+
+function letter(v) {
+  if (!isExpr(v) || v.kind !== 's') throw new MathSyntaxError('This needs a letter, such as x.');
+  return v.name;
+}
+
+/** Values given one by one or as one list. */
+function data(args) {
+  const vs = args.length === 1 && isList(args[0]) ? args[0] : args;
+  if (!vs.length || !vs.every(isExpr)) throw new MathShapeError('This needs a list of numbers, such as 2, 4, 9.');
+  return vs;
+}
+
+function numbers(args) {
+  const vs = data(args);
+  if (vs.some((v) => letters(v).length)) throw new MathDomainError('This needs numbers, not letters.');
+  return vs;
+}
+
+function setOf(v) {
+  if (v instanceof SetOf) return v;
+  if (isTree(v) && same(v, ['word', 'no solution'])) return new SetOf([]);
+  throw new MathSyntaxError('This needs a set, such as {1, 2, 3}.');
+}
+
+const mean = (vs) => simplify(div(add(...vs), num(vs.length)));
+const poly = (e) => {
+  const x = al.pickLetter(expression(e));
+  return [x, al.polyOf(e, x)];
+};
+
+// --- algebra ----------------------------------------------------------------
+
+function primeFactors(n) {
+  const v = int(n);
+  const fs = v ? nt.factorize(absBig(v)) : [];
+  if (!fs.length) return num(v);
+  const parts = fs.map(([p, k]) => (k === 1 ? ['num', String(p)] : ['pow', ['num', String(p)], ['num', String(k)]]));
+  const t = parts.length === 1 ? parts[0] : ['mul', ...parts];
+  return v < 0n ? ['neg', t] : t;
+}
+
+function polyDivide(a, b) {
+  [a, b] = [expression(a), expression(b)];
+  let x = 'x';
+  if (letters(a).length) x = al.pickLetter(a);
+  else if (letters(b).length) x = al.pickLetter(b);
+  const [p, q] = [al.polyOf(a, x), al.polyOf(b, x)];
+  if (!p || !q) throw new MathUnsolvedError('Both must be polynomials in the same letter, with plain numbers.');
+  return new Answer(
+    al.polyDiv(p, q).map((r) => al.polyExpr(r, x)),
+    { note: 'The quotient, then the remainder.' },
+  );
+}
+
+function completeSquare(e) {
+  const [x, p] = poly(e);
+  if (!p || p.length !== 3) throw new MathUnsolvedError('Completing the square needs a quadratic, such as x^2 + 6x + 5.');
+  const [c, b, a] = p;
+  const h = b.div(a.mul(new Q(2)));
+  const out = add(mul(num(a), power(add(sym(x), num(h)), TWO)), num(c.sub(a.mul(h).mul(h))));
+  return new Answer(out, {
+    steps: [
+      [`Half of ${b.div(a)} is ${h}, and its square is ${h.mul(h)}.`, null],
+      [`The lowest or highest point is at ${x} = ${h.neg()}.`, null],
+    ],
+  });
+}
+
+function solveTool(first, ...rest) {
+  if (isList(first) && first.every((r) => r instanceof Rel)) return system(first, rest.map(letter));
+  if (rest[0] instanceof Rel) {
+    const isRel = (v) => v instanceof Rel;
+    return system([first, ...rest.filter(isRel)], rest.filter((v) => !isRel(v)).map(letter));
+  }
+  if (rest.length > 1) throw new MathSyntaxError('solve takes an equation and the letter to solve for.');
+  const x = rest.length ? letter(rest[0]) : null;
+  const eq = isExpr(first) ? new Rel('=', first, ZERO) : first;
+  if (!(eq instanceof Rel)) throw new MathSyntaxError('This needs an equation, such as 2x + 3 = 11.');
+  const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
+  return new Answer(s, { steps: s.steps, note: s.periodic ? 'n is any whole number.' : '' });
+}
+
+function system(rels, names) {
+  if (!rels.length || !rels.every((r) => r instanceof Rel && r.op === '=')) {
+    throw new MathSyntaxError('A system needs equations, such as x + y = 5, x - y = 1.');
+  }
+  const [found, steps, free] = al.solveSystem(
+    rels.map((r) => [r.left, r.right]),
+    names.length ? names : null,
+  );
+  if (!found.length) return new Answer(['word', 'no solution'], { steps });
+  const lines = found.map((s) =>
+    Object.keys(s)
+      .sort()
+      .map((n) => ['rel', '=', ['sym', n], treeOf(simplify(s[n]))]),
+  );
+  if (!lines[0].length) return new Answer(['word', 'all real numbers'], { steps });
+  const sets = lines.map((s) => (s.length === 1 ? s[0] : ['seq', ...s]));
+  const note = free.length ? `There are endlessly many solutions: ${free.join(' and ')} can be any number.` : '';
+  return new Answer(sets.length === 1 ? sets[0] : ['or', ...sets], { steps, note });
+}
+
+function undoFunction(e) {
+  const x = al.pickLetter(expression(e));
+  const s = al.solve(e, sym('y'), x);
+  if (!s.exact.length) throw new MathUnsolvedError("SparkQuill can't undo this function.");
+  const out = s.exact.map((v) => subs(v, { y: sym(x) }));
+  const one = out.length === 1;
+  return new Answer(one ? out[0] : out, { steps: s.steps, note: one ? '' : 'It is not one-to-one, so each part has its own inverse.' });
+}
+
+function valueTable(e, low, high, step = ONE) {
+  const x = al.pickLetter(expression(e));
+  const [a, b, d] = [low, high, step].map(expression);
+  const n = isZero(d) ? -1 : float(div(sub(b, a), d));
+  if (!(n >= 0 && n <= 200)) throw new MathLimitError('A table can have at most 200 rows.');
+  const rows = [];
+  for (let k = 0; k <= Math.floor(n + 1e-9); k += 1) {
+    const v = add(a, mul(num(k), d));
+    let y = 'undefined';
+    try {
+      const at = simplify(subs(e, { [x]: v }));
+      y = decimals(at) || String(at);
+    } catch (err) {
+      al.onlyThese(err, MathDomainError);
+    }
+    rows.push([String(v), y]);
+  }
+  return new Answer(e, { table: { head: [x, String(e)], rows } });
+}
+
+// --- geometry ---------------------------------------------------------------
+
+function distance(a, b) {
+  mx.sameLength(mx.vector(a), mx.vector(b));
+  const gaps = a.map((v, i) => sub(b[i], v));
+  const squares = gaps.map((g) => ['pow', treeOf(simplify(g)), ['num', '2']]);
+  const line = gaps.length > 1 ? ['call', 'sqrt', ['add', ...squares]] : treeOf(gaps[0]);
+  return new Answer(simplify(power(add(...gaps.map((g) => mul(g, g))), HALF)), {
+    steps: [['Subtract each pair of coordinates, square the differences, add them and take the root.', line]],
+  });
+}
+
+function midpoint(a, b) {
+  mx.sameLength(mx.vector(a), mx.vector(b));
+  return a.map((v, i) => simplify(div(add(v, b[i]), TWO)));
+}
+
+function flat(...ps) {
+  ps.forEach(mx.vector);
+  if (ps.some((p) => p.length !== 2)) throw new MathShapeError('These points need two coordinates each.');
+  return ps;
+}
+
+function slope(a, b) {
+  flat(a, b);
+  const [run1, rise] = [0, 1].map((k) => simplify(sub(b[k], a[k])));
+  if (isZero(run1)) throw new MathDomainError('A vertical line has no slope.');
+  return new Answer(simplify(div(rise, run1)), { steps: [['Divide the change in y by the change in x.', ['div', treeOf(rise), treeOf(run1)]]] });
+}
+
+function lineThrough(a, b) {
+  flat(a, b);
+  if (isZero(sub(a[0], b[0]))) {
+    if (isZero(sub(a[1], b[1]))) throw new MathDomainError('Two different points are needed for a line.');
+    return new Rel('=', sym('x'), a[0]);
+  }
+  const m = simplify(div(sub(b[1], a[1]), sub(b[0], a[0])));
+  const c = simplify(sub(a[1], mul(m, a[0])));
+  return new Answer(new Rel('=', sym('y'), add(expand(mul(m, sym('x'))), c)), {
+    steps: [
+      [`The slope is ${m}.`, null],
+      [`The line crosses the y-axis at ${c}.`, null],
+    ],
+  });
+}
+
+const around = (ps) => ps.map((p, i) => [p, ps[(i + 1) % ps.length]]);
+
+function polygonArea(...points) {
+  const ps = flat(...(points.length === 1 && isGrid(points[0]) ? points[0] : points));
+  if (ps.length < 3) throw new MathShapeError('An area needs at least three corners.');
+  const twice = add(...around(ps).map(([p, q]) => sub(mul(p[0], q[1]), mul(q[0], p[1]))));
+  return simplify(fn('abs', simplify(div(twice, TWO))));
+}
+
+function perimeter(...points) {
+  const ps = flat(...points);
+  return simplify(add(...around(ps).map(([p, q]) => distance(p, q).value)));
+}
+
+function leg(c, a) {
+  const d = simplify(sub(power(expression(c), TWO), power(expression(a), TWO)));
+  if (!letters(d).length && evalf(d) <= 0) throw new MathDomainError('The hypotenuse must be the longest side.');
+  return simplify(power(d, HALF));
+}
+
+function triangle(...sides) {
+  const s = numbers(sides);
+  const v = s.map((x) => evalf(x));
+  const big = Math.max(...v);
+  if (Math.min(...v) <= 0 || 2 * big >= v[0] + v[1] + v[2]) {
+    throw new MathDomainError('No triangle has those sides: the two shorter ones must be longer than the third together.');
+  }
+  const half = div(add(...s), TWO);
+  const area = simplify(power(expand(mul(half, ...s.map((x) => sub(half, x)))), HALF));
+  const rows = [...'ABC'].map((name, k) => {
+    const [p, q, r] = [v[k], v[(k + 1) % 3], v[(k + 2) % 3]];
+    const cos = Math.max(-1, Math.min(1, (q * q + r * r - p * p) / (2 * q * r)));
+    return [name, `${decimal(Math.acos(cos) * (180 / Math.PI), 8)}°`];
+  });
+  const square = simplify(sub(add(...s.map((x) => power(x, TWO))), mul(TWO, power(s[v.indexOf(big)], TWO))));
+  let kind = 'right';
+  if (!isZero(square)) kind = evalf(square) > 0 ? 'acute' : 'obtuse';
+  return new Answer(area, {
+    note: `That is the area. The triangle is ${kind}. Angle A is across from the first side.`,
+    table: { head: ['angle', 'size'], rows },
+  });
+}
+
+function circleThrough(...ps) {
+  flat(...ps);
+  const [x, y, k] = ['a', 'b', 'c'].map(sym);
+  const eqs = ps.map((v) => [add(mul(v[0], x), mul(v[1], y), k), neg(add(power(v[0], TWO), power(v[1], TWO)))]);
+  const [found, , free] = al.solveSystem(eqs, ['a', 'b', 'c']);
+  if (!found.length || free.length) throw new MathDomainError('Those three points are on one line, so no circle goes through them.');
+  const [{ a, b, c }] = found;
+  const [h, v] = [a, b].map((w) => simplify(div(neg(w), TWO)));
+  const r2 = simplify(sub(add(power(h, TWO), power(v, TWO)), c));
+  return new Answer(new Rel('=', add(power(sub(sym('x'), h), TWO), power(sub(sym('y'), v), TWO)), r2), {
+    note: `The center is (${h}, ${v}) and the radius is ${simplify(power(r2, HALF))}.`,
+  });
+}
+
+function polygon(n) {
+  const k = int(n);
+  if (k < 3n || k > 10n ** 6n) throw new MathDomainError('A polygon has 3 or more sides.');
+  const total = 180n * (k - 2n);
+  return new Answer(num(total), {
+    steps: [['Each corner added after a triangle adds another 180 degrees.', null]],
+    note: `That is the sum of the angles in degrees. In a regular one, each is ${num(total, k)} degrees.`,
+  });
+}
+
+// --- complex numbers --------------------------------------------------------
+
+const parts = (z) => partsOf(expression(z)).map(simplify);
+
+function argument(z) {
+  const [re, im] = parts(z);
+  if (letters(re).length || letters(im).length) throw new MathDomainError('This needs a number.');
+  if (isZero(re)) {
+    if (isZero(im)) throw new MathDomainError('0 has no angle.');
+    return mul(num(evalf(im) > 0 ? 1 : -1, 2), PI);
+  }
+  const t = fn('atan', simplify(div(im, re)));
+  if (evalf(re) > 0) return t;
+  return simplify(add(t, evalf(im) >= 0 ? PI : neg(PI)));
+}
+
+// --- calculus ---------------------------------------------------------------
+
+function derivative(e, x, n = ONE) {
+  expression(e);
+  if (x && isExpr(x) && isInt(x)) [x, n] = [null, x];
+  const name = x ? letter(x) : al.pickLetter(e);
+  const k = small(n);
+  if (k < 1 || k > 20) throw new MathLimitError('From 1 to 20 derivatives can be taken at once.');
+  for (let j = 0; j < k; j += 1) e = simplify(ca.diff(e, name));
+  return e;
+}
+
+function integrateTool(e, x, a, b) {
+  expression(e);
+  if (!b && a) [x, a, b] = [null, x, a];
+  const name = x ? letter(x) : al.pickLetter(e);
+  if (!a) {
+    const t = treeOf(ca.integrate(e, name));
+    return new Answer(['add', ...(t[0] === 'add' ? t.slice(1) : [t]), ['sym', 'C']], { note: 'C is any number.' });
+  }
+  const [out, f] = ca.definite(e, name, expression(a), expression(b));
+  return new Answer(out, {
+    steps: [
+      ['Find an antiderivative.', treeOf(f)],
+      [`Take its value at ${b} minus its value at ${a}.`, treeOf(out)],
+    ],
+  });
+}
+
+function limitTool(e, x, at, side) {
+  expression(e);
+  if (!at || (!side && !(isExpr(x) && x.kind === 's'))) [x, at, side] = [sym(al.pickLetter(e)), x, at];
+  const s = side ? small(side) : 0;
+  if (side && Math.abs(s) !== 1) throw new MathDomainError('The side is 1 for from above or -1 for from below.');
+  return ca.limit(e, letter(x), expression(at), s);
+}
+
+function extremesTool(e) {
+  const x = al.pickLetter(expression(e));
+  const found = ca.extremes(e, x);
+  if (!found.length) return new Answer(['word', 'none'], { note: 'The derivative is never zero.' });
+  return new Answer(
+    found.map((f) => f[0]),
+    { table: { head: [x, 'value', 'kind'], rows: found.map((f) => f.map(String)) } },
+  );
+}
+
+function tangent(e, at) {
+  const x = al.pickLetter(expression(e));
+  const m = simplify(subs(ca.diff(e, x), { [x]: expression(at) }));
+  const y = simplify(subs(e, { [x]: at }));
+  return new Answer(new Rel('=', sym('y'), simplify(expand(add(mul(m, sub(sym(x), at)), y)))), {
+    steps: [
+      [`The slope there is ${m}.`, null],
+      [`The point is (${at}, ${y}).`, null],
+    ],
+  });
+}
+
+function over(e, x, from, to, start, join) {
+  const name = letter(x);
+  expression(e);
+  const [a, b] = [int(from), int(to)];
+  if (b - a > 5000n) throw new MathLimitError('At most 5000 terms can be worked out.');
+  let out = start;
+  let batch = [];
+  for (let k = a; k <= b; k += 1n) {
+    batch.push(subs(e, { [name]: num(k) }));
+    if (batch.length > 200) [out, batch] = [join(out, ...batch), []];
+  }
+  return simplify(join(out, ...batch));
+}
+
+function geometric(e, x, a) {
+  const r = simplify(div(subs(e, { [x]: add(sym(x), ONE) }), e));
+  if (has(r, x) || letters(r).length) throw new MathUnsolvedError('Only a geometric series can be added up without end here.');
+  if (Math.abs(evalf(r)) >= 1) throw new MathDomainError("This series has no sum: its terms don't shrink.");
+  const first = simplify(subs(e, { [x]: num(a) }));
+  const words = `Each term is ${r} times the one before, so the sum is the first term divided by 1 minus ${r}.`;
+  return new Answer(simplify(div(first, sub(ONE, r))), {
+    steps: [[words, ['div', treeOf(first), ['add', ['num', '1'], ['neg', treeOf(r)]]]]],
+  });
+}
+
+function odeTool(e, start, end, steps) {
+  expression(e);
+  const [[x0, y0]] = flat(start);
+  const n = steps ? small(steps) : 100;
+  const pts = ca.ode(e, float(x0), float(y0), float(end), n);
+  const every = (k) => Math.floor((2 * k * n + 10) / 20);
+  const show = n > 10 ? Array.from({ length: 11 }, (_, k) => every(k)) : pts.map((_, k) => k);
+  return new Answer(Number(decimal(pts.at(-1)[1], 8)), {
+    note: "The value of y at the end, by Runge and Kutta's method.",
+    table: { head: ['x', 'y'], rows: show.map((k) => pts[k].map((v) => decimal(v, 8))) },
+  });
+}
+
+const gradient = (e, names) => mx.vector(names).map((x) => simplify(ca.diff(expression(e), letter(x))));
+
+// --- matrices and vectors ---------------------------------------------------
+
+function eigenTool(m) {
+  const found = mx.eigen(m);
+  if (!found.length) return new Answer(['word', 'none'], { note: 'This matrix has no real eigenvalues.' });
+  return new Answer(
+    found.map((f) => f[0]),
+    {
+      table: {
+        head: ['value', 'times', 'vectors'],
+        rows: found.map(([v, k, vs]) => [String(v), String(k), vs.map(say).join('; ') || '-']),
+      },
+    },
+  );
+}
+
+/** The value, unless it is zero. */
+function direction(v) {
+  if (isZero(v)) throw new MathDomainError('The zero vector has no direction.');
+  return v;
+}
+
+function unit(a) {
+  const size = direction(mx.norm(mx.vector(a)));
+  return a.map((v) => simplify(div(v, size)));
+}
+
+function angleBetween(a, b) {
+  const size = direction(mul(mx.norm(mx.vector(a)), mx.norm(mx.vector(b))));
+  return fn('acos', simplify(div(mx.dot(a, b), size)));
+}
+
+function project(a, b) {
+  const size = direction(mx.dot(mx.vector(b), b));
+  const c = div(mx.dot(mx.vector(a), b), size);
+  return b.map((v) => simplify(mul(c, v)));
+}
+
+// --- statistics -------------------------------------------------------------
+
+const sorted = (vs) => sortBy(numbers(vs), (v) => evalf(v));
+
+function middle(vs) {
+  const k = Math.floor(vs.length / 2);
+  return vs.length % 2 ? vs[k] : simplify(div(add(vs[k - 1], vs[k]), TWO));
+}
+
+function mode(...args) {
+  const count = new Map();
+  const vs = sorted(args);
+  for (const v of vs) count.set(v.key, [(count.get(v.key)?.[0] || 0) + 1, v]);
+  const most = Math.max(...[...count.values()].map((c) => c[0]));
+  if (most === 1 && vs.length > 1) return new Answer(['word', 'none'], { note: 'Every value comes once, so there is no mode.' });
+  return SetOf.of([...count.values()].filter((c) => c[0] === most).map((c) => c[1]));
+}
+
+function spread(args, sample) {
+  const vs = data(args);
+  if (vs.length < (sample ? 2 : 1)) throw new MathShapeError('A sample needs at least two values.');
+  const m = mean(vs);
+  return simplify(div(add(...vs.map((v) => power(sub(v, m), TWO))), num(sample ? vs.length - 1 : vs.length)));
+}
+
+function quartiles(...args) {
+  const vs = sorted(args);
+  if (vs.length < 2) throw new MathShapeError('Quartiles need at least two values.');
+  const half = Math.floor(vs.length / 2);
+  return new Answer([vs[0], middle(vs.slice(0, half)), middle(vs), middle(vs.slice(-half)), vs.at(-1)], {
+    note: 'The lowest value, the first quartile, the median, the third quartile and the highest value.',
+  });
+}
+
+/** Both means, and the sums of squares and products around them. */
+function pairs(xs, ys) {
+  [xs, ys] = [numbers([xs]), numbers([ys])];
+  mx.sameLength(xs, ys);
+  if (xs.length < 2) throw new MathShapeError('This needs at least two pairs.');
+  const [a, b] = [mean(xs), mean(ys)];
+  const around1 = (u, v, m, k) => simplify(add(...u.map((p, i) => mul(sub(p, m), sub(v[i], k)))));
+  return [a, b, around1(xs, xs, a, a), around1(xs, ys, a, b), around1(ys, ys, b, b)];
+}
+
+function regression(xs, ys) {
+  const [a, b, sxx, sxy] = pairs(xs, ys);
+  if (isZero(sxx)) throw new MathDomainError('All the x values are the same, so no line fits.');
+  const m = simplify(div(sxy, sxx));
+  return new Rel('=', sym('y'), add(mul(m, sym('x')), simplify(sub(b, mul(m, a)))));
+}
+
+function correlation(xs, ys) {
+  const [, , sxx, sxy, syy] = pairs(xs, ys);
+  if (isZero(sxx) || isZero(syy)) throw new MathDomainError('One list never changes, so there is no correlation.');
+  return simplify(div(sxy, power(mul(sxx, syy), HALF)));
+}
+
+function deviation(v) {
+  const s = float(v);
+  if (s <= 0) throw new MathDomainError('A standard deviation must be above 0.');
+  return s;
+}
+
+function chance(p) {
+  if (!letters(expression(p)).length && !(evalf(p) >= 0 && evalf(p) <= 1)) throw new MathDomainError('A probability must be from 0 to 1.');
+  return p;
+}
+
+const tooLarge = () => new MathLimitError('That number is too large.');
+
+function binomial(tries, p, hits) {
+  const [n, k] = [int(tries), int(hits)];
+  chance(p);
+  if (n > 1000n) throw tooLarge();
+  if (k < 0n || k > n) return ZERO;
+  const out = [num(nt.combinations(n, k))];
+  if (k) out.push(power(p, num(k)));
+  if (n - k) out.push(power(sub(ONE, p), num(n - k)));
+  return simplify(mul(...out));
+}
+
+function binomialUpTo(tries, p, hits) {
+  const n = int(tries);
+  if (n > 300n) throw tooLarge();
+  const k = int(hits);
+  const terms = [];
+  for (let j = 0n; j <= (k < n ? k : n); j += 1n) terms.push(binomial(tries, p, num(j)));
+  return simplify(add(...terms, ZERO));
+}
+
+function poisson(m, hits) {
+  expression(m);
+  const n = int(hits);
+  if (n < 0n || evalf(m) <= 0) throw new MathDomainError('The mean must be above 0 and the count 0 or more.');
+  if (n > 1000n) throw tooLarge();
+  return mul(n ? power(m, num(n)) : ONE, power(fn('exp', m), MINUS), power(fn('factorial', num(n)), MINUS));
+}
+
+// --- whole numbers ----------------------------------------------------------
+
+const fold = (args, step) => data(args).map(int).map(absBig).reduce(step);
+
+function nextPrime(n) {
+  let k = int(n) + 1n;
+  if (k < 2n) k = 2n;
+  while (!nt.isPrime(k)) k += 1n;
+  return k;
+}
+
+function bezout(a, b) {
+  const [g, s, t] = nt.egcd(int(a), int(b));
+  return new Answer(
+    [g, s, t].map((v) => num(v)),
+    { note: `${g} = ${s}*${a} + ${t}*${b}` },
+  );
+}
+
+function remainders(rests, mods) {
+  const [a, b] = [rests, mods].map((v) => mx.vector(v).map(int));
+  mx.sameLength(a, b);
+  const [x, m] = nt.crt(a, b);
+  return new Answer(num(x), { note: `It repeats every ${m}.` });
+}
+
+function continued(x) {
+  if (expression(x).kind !== 'n') throw new MathDomainError('This needs a fraction or a decimal.');
+  const out = [];
+  let [n, d] = [x.q.n, x.q.d];
+  while (d && out.length < 60) {
+    const k = floorDiv(n, d);
+    out.push(num(k));
+    [n, d] = [d, n - k * d];
+  }
+  return out;
+}
+
+// --- logic: a tree whose letters are true or false --------------------------
+
+const LOGIC_HINT = 'Logic uses letters with and, or, not, -> and <->.';
+
+function namesIn(t) {
+  if (t[0] === 'sym') return [t[1]];
+  if (t[0] === 'word' && (t[1] === 'true' || t[1] === 'false')) return [];
+  if (!LOGIC.includes(t[0])) throw new MathSyntaxError(LOGIC_HINT);
+  return t.slice(1).flatMap(namesIn);
+}
+
+function truth(t, env) {
+  if (t[0] === 'sym') return env[t[1]];
+  if (t[0] === 'word') return t[1] === 'true';
+  const vs = t.slice(1).map((x) => truth(x, env));
+  switch (t[0]) {
+    case 'and':
+      return vs.every(Boolean);
+    case 'or':
+      return vs.some(Boolean);
+    case 'not':
+      return !vs[0];
+    case 'imp':
+      return !vs[0] || vs[1];
+    default:
+      return vs[0] === vs[1];
+  }
+}
+
+function cases(...ts) {
+  const names = [...new Set(ts.flatMap(namesIn))].sort();
+  if (names.length > 6) throw new MathLimitError('A truth table can have at most 6 letters.');
+  const line = (k) => Object.fromEntries(names.map((n, i) => [n, !((k >> (names.length - 1 - i)) & 1)]));
+  return [names, Array.from({ length: 2 ** names.length }, (_, k) => line(k))];
+}
+
+function truthTable(t) {
+  const [names, envs] = cases(t);
+  const ends = envs.map((env) => truth(t, env));
+  let note = '';
+  if (ends.every(Boolean)) note = 'It is always true (a tautology).';
+  else if (!ends.some(Boolean)) note = 'It is never true (a contradiction).';
+  const mark = (v) => (v ? 'T' : 'F');
+  const rows = envs.map((env, i) => [...names.map((n) => mark(env[n])), mark(ends[i])]);
+  return new Answer(t, { note, table: { head: [...names, toText(t)], rows } });
+}
+
+function equivalent(a, b) {
+  const [, envs] = cases(a, b);
+  return envs.every((env) => truth(a, env) === truth(b, env));
+}
+
+// --- sets -------------------------------------------------------------------
+
+const keysOf = (s) => new Set(setOf(s).items.map(say));
+
+function intersect(first, ...sets) {
+  const others = sets.map(keysOf);
+  return SetOf.of(setOf(first).items.filter((v) => others.every((s) => s.has(say(v)))));
+}
+
+function powerSet(a) {
+  const { items } = setOf(a);
+  if (items.length > 8) throw new MathLimitError('A power set is listed for at most 8 values.');
+  const all = Array.from({ length: 2 ** items.length }, (_, k) => items.filter((__, i) => (k >> i) & 1));
+  const out = sortBy(all, (s) => s.length);
+  return new Answer(['group', '{', '}', ...out.map((s) => tree(new SetOf(s)))], { note: `It has ${out.length} sets in it.` });
+}
+
+function allPairs(a, b) {
+  const others = setOf(b).items;
+  const out = setOf(a).items.flatMap((x) => others.map((y) => ['group', '(', ')', tree(x), tree(y)]));
+  if (out.length > 400) throw new MathLimitError('That is more than 400 pairs.');
+  return ['group', '{', '}', ...out];
+}
+
+// --- groups -----------------------------------------------------------------
+
+function permutation(v) {
+  const p = mx.vector(v).map(small);
+  if ([...p].sort((a, b) => a - b).some((k, i) => k !== i + 1)) {
+    throw new MathDomainError('A permutation lists every number from 1 up once, such as [2, 3, 1].');
+  }
+  return p;
+}
+
+function cycles(v) {
+  const p = permutation(v);
+  const seen = new Set();
+  const found = [];
+  for (let start = 1; start <= p.length; start += 1) {
+    const c = [];
+    for (let k = start; !seen.has(k); k = p[k - 1]) {
+      seen.add(k);
+      c.push(k);
+    }
+    if (c.length > 1) found.push(c);
+  }
+  const order = found.map((c) => BigInt(c.length)).reduce((a, b) => (a / gcdBig(a, b)) * b, 1n);
+  const odd = found.reduce((n, c) => n + c.length - 1, 0) % 2;
+  return new Answer(
+    found.map((c) => c.map((k) => num(k))),
+    { note: `The order is ${order}, and the permutation is ${odd ? 'odd' : 'even'}.` },
+  );
+}
+
+function compose(a, b) {
+  const [p, q] = [permutation(a), permutation(b)];
+  mx.sameLength(p, q);
+  return new Answer(
+    q.map((k) => num(p[k - 1])),
+    { note: 'The second one is done first.' },
+  );
+}
+
+function units(n) {
+  const k = int(n);
+  if (k < 2n || k > 60n) throw new MathLimitError('The modulus must be from 2 to 60.');
+  const us = [];
+  for (let a = 1n; a < k; a += 1n) if (gcdBig(a, k) === 1n) us.push(a);
+  const cyclic = us.some((a) => nt.orderMod(a, k) === BigInt(us.length));
+  return new Answer(
+    us.map((a) => num(a)),
+    {
+      note: `This group has ${us.length} members and is ${cyclic ? 'cyclic' : 'not cyclic'}.`,
+      table: { head: ['*', ...us.map(String)], rows: us.map((a) => [a, ...us.map((b) => (a * b) % k)].map(String)) },
+    },
+  );
+}
+
+const RUN = {
+  simplify: (e) => (isExpr(e) ? simplify(e) : e),
+  decimal: (e, digits = num(10)) => {
+    const n = small(digits);
+    if (n < 1 || n > 15) throw new MathLimitError('A decimal has from 1 to 15 figures here.');
+    return numberTree(decimal(float(e), n));
+  },
+  gcd: (...vs) => fold(vs, gcdBig),
+  lcm: (...vs) => fold(vs, (a, b) => (a && b ? (a / gcdBig(a, b)) * b : 0n)),
+  base: (n, b) => nt.toBase(int(n), int(b)),
+  contfrac: continued,
+  expand: (e) => expand(expression(e)),
+  factor: (e) => (isInt(expression(e)) ? primeFactors(e) : al.factor(e)),
+  together: (e) => al.together(expression(e)),
+  subs: (e, ...changes) => {
+    expression(e);
+    if (!changes.every((c) => c instanceof Rel && c.op === '=' && c.left.kind === 's')) {
+      throw new MathSyntaxError('Say what to put in, such as subs(x^2 + 1, x = 3).');
+    }
+    return simplify(subs(e, Object.fromEntries(changes.map((c) => [c.left.key, c.right]))));
+  },
+  solve: solveTool,
+  nsolve: (eq, low, high) => {
+    const f = eq instanceof Rel ? sub(eq.left, eq.right) : expression(eq);
+    return ca.nsolve(f, al.pickLetter(f), float(low), float(high));
+  },
+  square: completeSquare,
+  polydiv: polyDivide,
+  inverse: undoFunction,
+  table: valueTable,
+  dist: distance,
+  midpoint,
+  slope,
+  line: lineThrough,
+  area: polygonArea,
+  perimeter,
+  hypot: (a, b) => simplify(power(add(power(expression(a), TWO), power(expression(b), TWO)), HALF)),
+  leg,
+  triangle,
+  circle: circleThrough,
+  polygon,
+  degrees: (e) => simplify(div(mul(num(180), expression(e)), PI)),
+  radians: (e) => simplify(div(mul(PI, expression(e)), num(180))),
+  re: (z) => parts(z)[0],
+  im: (z) => parts(z)[1],
+  conj: (z) => {
+    const [re, im] = parts(z);
+    return add(re, neg(mul(im, I)));
+  },
+  arg: argument,
+  polar: (z) => new Answer([simplify(fn('abs', expression(z))), argument(z)], { note: 'The distance from 0, then the angle in radians.' }),
+  diff: derivative,
+  integrate: integrateTool,
+  nint: (e, a, b) => ca.quad(compileReal(expression(e)), al.pickLetter(e), float(a), float(b)),
+  limit: limitTool,
+  taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
+  extremes: extremesTool,
+  tangent,
+  sum: (e, x, a, b) => (isExpr(b) && b.key === '#inf' ? geometric(expression(e), letter(x), int(a)) : over(e, x, a, b, ZERO, add)),
+  product: (e, x, a, b) => over(e, x, a, b, ONE, mul),
+  ode: odeTool,
+  grad: gradient,
+  jacobian: (fs, names) => mx.vector(fs).map((f) => gradient(f, names)),
+  det: mx.det,
+  inv: mx.inverse,
+  transpose: (m) => mx.transpose(mx.check(m)),
+  rref: (m) => {
+    const [done, , steps] = mx.rref(m);
+    return new Answer(done, { steps: steps.map(([s, g]) => [s, tree(g)]) });
+  },
+  rank: (m) => BigInt(mx.rref(m)[1].length),
+  nullspace: (m) => {
+    const found = mx.nullspace(m);
+    return new Answer(found, { note: found.length ? '' : 'Only the zero vector is sent to zero.' });
+  },
+  eigen: eigenTool,
+  charpoly: (m) => mx.charpoly(m),
+  trace: (m) => simplify(add(...mx.check(m, true).map((r, i) => r[i]))),
+  identity: (n) => mx.identity(small(n)),
+  dot: (a, b) => mx.dot(mx.vector(a), mx.vector(b)),
+  cross: (a, b) => mx.cross(mx.vector(a), mx.vector(b)),
+  norm: (a) => mx.norm(mx.vector(a)),
+  unit,
+  angle: angleBetween,
+  proj: project,
+  orthonormal: (m) => mx.orthonormal(mx.check(m)),
+  mean: (...vs) => mean(data(vs)),
+  median: (...vs) => middle(sorted(vs)),
+  mode,
+  range: (...vs) => {
+    const s = sorted(vs);
+    return simplify(sub(s.at(-1), s[0]));
+  },
+  quartiles,
+  var: (...vs) => spread(vs, true),
+  stdev: (...vs) => simplify(power(spread(vs, true), HALF)),
+  pvar: (...vs) => spread(vs, false),
+  pstdev: (...vs) => simplify(power(spread(vs, false), HALF)),
+  linreg: regression,
+  corr: correlation,
+  comb: (n, k) => nt.combinations(int(n), int(k)),
+  perm: (n, k) => nt.permutations(int(n), int(k)),
+  binompdf: binomial,
+  binomcdf: binomialUpTo,
+  poissonpdf: poisson,
+  normcdf: (x, m = ZERO, sd = ONE) => nt.normalCdf((float(x) - float(m)) / deviation(sd)),
+  norminv: (p, m = ZERO, sd = ONE) => float(m) + deviation(sd) * nt.normalInverse(float(p)),
+  tcdf: (t, df) => nt.tCdf(float(t), float(df)),
+  chisqcdf: (x, df) => nt.chi2Cdf(float(x), float(df)),
+  isprime: (n) => nt.isPrime(int(n)),
+  primefactors: primeFactors,
+  primes: (a, b) => (b ? nt.primes(int(a), int(b)) : nt.primes(2n, int(a))).map((p) => num(p)),
+  nextprime: nextPrime,
+  divisors: (n) => nt.divisors(absBig(int(n))).map((d) => num(d)),
+  mod: (a, n) => fromTree(['call', 'mod', treeOf(expression(a)), treeOf(expression(n))]),
+  powmod: (a, b, n) => nt.powerMod(int(a), int(b), int(n)),
+  modinv: (a, n) => nt.modInverse(int(a), int(n)),
+  bezout,
+  crt: remainders,
+  totient: (n) => nt.totient(int(n)),
+  fibonacci: (n) => nt.fibonacci(int(n)),
+  truth: truthTable,
+  equiv: equivalent,
+  union: (...sets) => SetOf.of(sets.flatMap((s) => setOf(s).items)),
+  intersect,
+  difference: (a, b) => {
+    const drop = keysOf(b);
+    return SetOf.of(setOf(a).items.filter((v) => !drop.has(say(v))));
+  },
+  subset: (a, b) => {
+    const inside = keysOf(b);
+    return [...keysOf(a)].every((k) => inside.has(k));
+  },
+  powerset: powerSet,
+  pairs: allPairs,
+  order: (a, n) => nt.orderMod(int(a), int(n)),
+  primroot: (n) => nt.primitiveRoot(int(n)),
+  units,
+  cycles,
+  compose,
+};
+
+export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
+export const NAMES = new Set(Object.keys(RUN));
+
+function call(t) {
+  const [, name, ...args] = t;
+  const tool = BY_NAME.get(name);
+  const n = args.length;
+  if (n < tool.least || n > tool.most) {
+    throw new MathSyntaxError(`${name} got ${n} value${n === 1 ? '' : 's'}.`, { hint: `Write ${tool.call}, for example ${tool.example}.` });
+  }
+  const out = RUN[name](...(name === 'truth' || name === 'equiv' ? args : args.map(valueOf)));
+  return out instanceof Answer ? out : new Answer(out);
+}
+
+function compared({ op, left, right }) {
+  if (op === '=' || op === '!=') return sameValue(left, right) === (op === '=');
+  const gap = sameValue(left, right) ? 0 : evalf(sub(left, right));
+  if (op === '<') return gap < 0;
+  if (op === '>') return gap > 0;
+  return op === '<=' ? gap <= 0 : gap >= 0;
+}
+
+/** The names of the constants in a tree, apart from what is inside a tool. */
+function constants(t) {
+  if (t[0] === 'const') return [t[1]];
+  return isTool(t) ? [] : t.filter(Array.isArray).flatMap(constants);
+}
+
+function work(t) {
+  const [kind] = t;
+  if (isTool(t)) return call(t);
+  if (kind === 'seq') {
+    if (t.slice(1).every((x) => x[0] === 'rel')) return solveTool(...t.slice(1).map(valueOf));
+    throw new MathSyntaxError('Type one thing at a time.', { hint: 'For a list, use brackets: [1, 2, 3].' });
+  }
+  if (kind === 'rel') {
+    const rel = valueOf(t);
+    return letters(rel.left).length || letters(rel.right).length ? solveTool(rel) : new Answer(compared(rel));
+  }
+  if (LOGIC.includes(kind)) return truthTable(t);
+  if (kind === 'pm') return new Answer([['neg', t[2]], t[2]].map((side) => simplify(numberOf(['add', t[1], side]))));
+  const v = valueOf(t);
+  const endless = isExpr(v) && (has(v, '#inf') ? v.key !== '#inf' && v.key !== al.NEG_INF.key : isNum(v) && constants(t).includes('inf'));
+  if (endless) throw new MathDomainError('Infinity is not a number you can calculate with.', { hint: 'Use it in limit, integrate or sum.' });
+  return new Answer(RUN.simplify(v));
+}
+
+/** Work out one line: a tool, an equation to solve, or an expression to simplify. */
+export function run(text) {
+  const t = parse(text, NAMES);
+  return result(t, work(t));
+}

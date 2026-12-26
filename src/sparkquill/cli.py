@@ -6,7 +6,8 @@
     sparkquill build [--out DIR]          build the site into _site/
     sparkquill serve [--port N]           serve _site/ locally (builds first)
     sparkquill play DECK [options]        take a quiz in the terminal
-    sparkquill generate TOPIC [options]   play new subnetting, wildcard, number or routing questions
+    sparkquill generate TOPIC [options]   play new subnetting, routing, number or algebra questions
+    sparkquill math "LINE"                work out a line of math, with the steps
     sparkquill info DECK                  counts by type, difficulty and category
     sparkquill labs                       list the Terminal Labs
     sparkquill lab LAB [--no-timer]       play a Terminal Lab in this terminal
@@ -352,6 +353,40 @@ def cmd_generate(args: argparse.Namespace) -> int:
         c.line(f"✓ wrote {out}  {len(deck)} questions", "lime")
         return 0
     return _play(deck, dict(shuffle_questions=False, shuffle_choices=False), args)
+
+
+def cmd_math(args: argparse.Namespace) -> int:
+    from .mathkit import TOOLS, run as work_out
+    c = _console()
+    if args.line is None:
+        if args.json:
+            print(json.dumps([{"call": t.call, "topic": t.topic, "about": t.about, "example": t.example} for t in TOOLS], indent=2))
+            return 0
+        for topic in dict.fromkeys(t.topic for t in TOOLS):
+            c.line(topic, "cyan")
+            for t in (t for t in TOOLS if t.topic == topic):
+                c.line(f"  {t.call.ljust(34)} {t.about}")
+        c.line('Try one: sparkquill math "solve(2x + 3 = 11)"', "muted")
+        return 0
+    result = work_out(args.line).to_dict()
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+    for step in result.get("steps", []):
+        c.line(f"  {step['say']}", "muted")
+        if "text" in step:
+            c.line(f"    {step['text']}")
+    c.line(result["text"], "lime")
+    if "decimal" in result:
+        c.line(f"≈ {result['decimal']}")
+    if "note" in result:
+        c.line(result["note"], "amber")
+    if "table" in result:
+        rows = [result["table"]["head"], *result["table"]["rows"]]
+        widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
+        for row in rows:
+            c.line("  " + "  ".join(cell.rjust(w) for cell, w in zip(row, widths)))
+    return 0
 
 
 def _play(deck, options: dict, args: argparse.Namespace) -> int:
@@ -810,8 +845,8 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("--no-xp", action="store_true", help="don't add this run to your profile")
     s.set_defaults(fn=cmd_play)
 
-    s = sub.add_parser("generate", help="play or save new questions: subnetting, wildcard masks, number bases, routing")
-    s.add_argument("topic", nargs="?", help="subnetting, wildcard, numbers or routing (leave out to list them)")
+    s = sub.add_parser("generate", help="play or save new questions: subnetting, wildcard masks, number bases, routing, math")
+    s.add_argument("topic", nargs="?", help="such as subnetting or equations (leave out to list them)")
     s.add_argument("--count", type=int, default=20, help="how many questions (default: 20)")
     s.add_argument("--difficulty", choices=["entry", "intermediate", "advanced", "expert"],
                    help="only questions of this difficulty")
@@ -825,6 +860,11 @@ def make_parser() -> argparse.ArgumentParser:
     s.add_argument("-o", "--output", help="write the questions to this deck file instead of playing them")
     s.add_argument("--force", action="store_true", help="overwrite an existing file")
     s.set_defaults(fn=cmd_generate)
+
+    s = sub.add_parser("math", help="work out a line of math: an expression, an equation or a tool")
+    s.add_argument("line", nargs="?", help='such as "2x + 3 = 11" or "diff(x^2 * sin(x))" (leave out to list the tools)')
+    s.add_argument("--json", action="store_true", help="machine-readable output")
+    s.set_defaults(fn=cmd_math)
 
     s = sub.add_parser("labs", help="list the Terminal Labs")
     s.add_argument("--tag", action="append", help="only labs with this tag, e.g. switching, linux or ccna (repeat to narrow it down)")

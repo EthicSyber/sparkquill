@@ -1,0 +1,518 @@
+"""Marking a typed answer as math: ``1/2``, ``0.5`` and ``2/4`` are the same, and so are ``x + 3`` and ``3 + x``.
+
+Mirrors ``web/assets/js/core/math/answer.js``. :func:`check_answer` compares a typed answer with an accepted one and
+says ``right``, ``form`` (the right value, not written the way the question asks) or ``wrong``. What can be compared:
+
+* numbers and expressions, exactly
+* several answers in any order: ``2, -3`` or ``x = 2 or x = -3``
+* values for several letters: ``x = 1, y = 2``
+* equations: ``y = 2x + 1`` and ``2x - y = -1``
+* inequalities and intervals: ``x > 3``, ``3 < x`` and ``(3, inf)``
+* points ``(2, 3)``, matrices ``[[1, 2], [3, 4]]`` and sets ``{1, 2}``
+* answers in words: ``no solution``, ``all real numbers``, ``undefined``, ``true`` and ``false``
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction as Q
+
+from ..errors import MathDomainError, MathError, MathSyntaxError
+from .algebra import NEG_INF, coefficients, factor_poly, poly_gcd, poly_of
+from .expr import (INF, Expr, evalf, expand, from_tree, has, is_num, letters, neg, num, same_value, split_coef,
+                   sub, sym)
+from .syntax import parse
+
+#: How an answer has to be written: any way, or in one of these forms.
+FORMS = ("any", "simplest", "expanded", "factored")
+
+
+def _lone(t) -> str | None:
+    return t[1] if t[0] == "sym" else None
+
+
+def _split_pm(t) -> list:
+    """``3 ± 2`` as two trees."""
+    if t[0] == "pm":
+        return [("add", t[1], t[2]), ("add", t[1], ("neg", t[2]))]
+    for i in range(1, len(t)):
+        if isinstance(t[i], tuple):
+            parts = _split_pm(t[i])
+            if len(parts) == 2:
+                return [(*t[:i], p, *t[i + 1:]) for p in parts]
+    return [t]
+
+
+_FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+
+
+class _Read:
+    """A tree as something that can be compared.
+
+    ``kind``: ``word``, ``values`` (any order), ``letters`` (a value for each letter), ``equation``, ``range``, ``side``
+    (an inequality in several letters), ``point`` (in order) or ``grid``.
+    """
+
+    def __init__(self, kind: str, data, letter: str | None = None):
+        self.kind, self.data, self.letter = kind, data, letter
+
+
+def _read(t) -> _Read:
+    kind = t[0]
+    if kind == "word":
+        return _Read("word", t[1])
+    if kind == "or":
+        parts = [_read(p) for p in t[1:]]
+        if all(p.kind == "range" for p in parts) and len({p.letter for p in parts}) == 1:
+            return _Read("range", _merge([r for p in parts for r in p.data]), parts[0].letter)
+        if all(p.kind == "letters" for p in parts):
+            return _Read("cases", [p.data for p in parts])
+        return _join(parts)
+    if kind == "and":
+        parts = [_read(p) for p in t[1:]]
+        if all(p.kind == "range" for p in parts) and len({p.letter for p in parts}) == 1:
+            out = parts[0].data
+            for p in parts[1:]:
+                out = _both(out, p.data)
+            return _Read("range", out, parts[0].letter)
+        return _join(parts)
+    if kind == "seq":
+        return _join([_read(p) for p in t[1:]])
+    if kind == "rel":
+        return _relation(t)
+    if kind == "group":
+        inside = t[3:]
+        if t[1] == "{":
+            return _Read("values", [e for p in inside for e in _values(p)])
+        if t[1] == "[" and inside and all(r[0] == "group" and r[1] == "[" for r in inside):
+            return _Read("grid", [[from_tree(v) for v in r[3:]] for r in inside])
+        ends = [from_tree(v) for v in inside]
+        if len(ends) == 2:
+            return _Read("point", ends, t[1] + t[2])
+        return _Read("point", ends, "()" if t[1] + t[2] in ("()", "[]") else t[1] + t[2])
+    return _Read("values", _values(t))
+
+
+def _values(t) -> list[Expr]:
+    return [from_tree(p) for p in _split_pm(t)]
+
+
+def _join(parts: list[_Read]) -> _Read:
+    """Parts with commas or ``or`` between them."""
+    if all(p.kind == "values" for p in parts):
+        names = {p.letter for p in parts if p.letter}
+        if len(names) < 2:
+            return _Read("values", [e for p in parts for e in p.data], min(names) if names else None)
+        if all(p.letter and len(p.data) == 1 for p in parts) and len(names) == len(parts):
+            return _Read("letters", {p.letter: p.data[0] for p in parts})
+    if all(p.kind == "point" for p in parts):
+        return _Read("points", [p.data for p in parts])
+    raise MathSyntaxError("That mix of answers can't be read.", hint="Put commas between numbers, such as 2, -3.")
+
+
+def _relation(t) -> _Read:
+    ops, sides = t[1].split(" "), t[2:]
+    if len(ops) == 1 and ops[0] == "=":
+        a, b = sides
+        for one, other in ((a, b), (b, a)):
+            name = _lone(one)
+            if name:
+                vs = _values(other)
+                if all(name not in letters(v) for v in vs):
+                    return _Read("values", vs, name)
+        return _Read("equation", sub(from_tree(a), from_tree(b)))
+    if "=" in ops or "!=" in ops:
+        if ops == ["!="] and _lone(sides[0]):
+            v = from_tree(sides[1])
+            return _Read("range", [(NEG_INF, v, False, False), (v, INF, False, False)], _lone(sides[0]))
+        raise MathSyntaxError("That mix of signs can't be read.")
+    if len(ops) == 2 and _lone(sides[1]) and ops[0][0] == ops[1][0]:
+        low, high, a, b = from_tree(sides[0]), from_tree(sides[2]), ops[0], ops[1]
+        if a[0] == ">":
+            low, high, a, b = high, low, b, a
+        return _Read("range", [(low, high, a == "<=", b == "<=")], _lone(sides[1]))
+    if len(ops) != 1:
+        raise MathSyntaxError("That chain of signs can't be read.", hint="Write it like 1 < x <= 5.")
+    op, (a, b) = ops[0], sides
+    if not _lone(a) and _lone(b):
+        a, b, op = b, a, _FLIP[op]
+    name = _lone(a)
+    right = from_tree(b)
+    if name and not letters(right):
+        return _Read("range", [(NEG_INF, right, False, op == "<=")] if op[0] == "<" else [(right, INF, op == ">=", False)], name)
+    f = sub(from_tree(a), right)
+    return _Read("side", (f if op[0] == "<" else neg(f), len(op) == 2))
+
+
+def _merge(rs: list) -> list:
+    """Ranges in order, with the ones that touch joined."""
+    rs = sorted(rs, key=lambda r: (evalf(r[0]), not r[2]))
+    out: list = []
+    for r in rs:
+        if out:
+            a = out[-1]
+            gap = evalf(r[0]) - evalf(a[1])
+            if gap < 0 or (gap == 0 and (a[3] or r[2])):
+                later = evalf(r[1]) - evalf(a[1])
+                if later > 0 or (later == 0 and r[3]):
+                    out[-1] = (a[0], r[1], a[2], r[3])
+                continue
+        out.append(r)
+    return out
+
+
+def _both(a: list, b: list) -> list:
+    out = []
+    for p in a:
+        for q in b:
+            dl, dh = evalf(p[0]) - evalf(q[0]) if p[0].key != q[0].key else 0, evalf(p[1]) - evalf(q[1]) if p[1].key != q[1].key else 0
+            low, li = (p[0], p[2]) if dl > 0 else (q[0], q[2]) if dl < 0 else (p[0], p[2] and q[2])
+            high, hi = (p[1], p[3]) if dh < 0 else (q[1], q[3]) if dh > 0 else (p[1], p[3] and q[3])
+            gap = evalf(high) - evalf(low) if high.key != low.key else 0
+            if gap > 0 or (gap == 0 and li and hi):
+                out.append((low, high, li, hi))
+    return out
+
+
+# --- comparing ----------------------------------------------------------------
+
+def _close(a: Expr, b: Expr, tolerance: float) -> bool:
+    if same_value(a, b):
+        return True
+    if not tolerance or letters(a) or letters(b) or has(a, "#i") or has(b, "#i"):
+        return False
+    try:
+        x, y = evalf(a), evalf(b)
+    except MathError:
+        return False
+    return abs(x - y) <= tolerance * (1 + 1e-9)
+
+
+def _same_group(a: list, b: list, tolerance: float) -> bool:
+    """The same values in any order. A repeated one counts once."""
+    def once(vs: list) -> list:
+        out: list = []
+        for v in vs:
+            if not any(same_value(v, w) for w in out):
+                out.append(v)
+        return out
+    a, b = once(a), once(b)
+    if len(a) != len(b):
+        return False
+    rest = list(b)
+    for v in a:
+        found = next((w for w in rest if _close(v, w, tolerance)), None)
+        if found is None:
+            return False
+        rest.remove(found)
+    return True
+
+
+def _same_row(a: list, b: list, tolerance: float) -> bool:
+    return len(a) == len(b) and all(_close(x, y, tolerance) for x, y in zip(a, b))
+
+
+def _times(a: Expr, b: Expr) -> Q | None:
+    """``k`` with ``a = k*b`` for a plain number k that isn't 0."""
+    a, b = expand(a), expand(b)
+    lead = a.args[-1] if a.kind == "+" else a
+    c, rest = split_coef(lead)
+    for t in b.args if b.kind == "+" else (b,):
+        d, other = split_coef(t)
+        if other.key == rest.key and d and c:
+            k = c / d
+            return k if same_value(a, expand(num(k) * b)) else None
+    return None
+
+
+def _same_ranges(a: list, b: list, tolerance: float) -> bool:
+    return len(a) == len(b) and all(p[2] == q[2] and p[3] == q[3] and _end(p[0], q[0], tolerance) and _end(p[1], q[1], tolerance) for p, q in zip(a, b))
+
+
+def _end(a: Expr, b: Expr, tolerance: float) -> bool:
+    if has(a, "#inf") or has(b, "#inf"):
+        return a.key == b.key
+    return _close(a, b, tolerance)
+
+
+def _as_range(r: _Read) -> list | None:
+    if r.kind == "range":
+        return r.data
+    if r.kind == "point" and len(r.data) == 2 and r.letter:
+        return [(r.data[0], r.data[1], r.letter[0] == "[", r.letter[1] == "]")]
+    return None
+
+
+def _same(typed: _Read, wanted: _Read, tolerance: float) -> bool:
+    a, b = typed, wanted
+    if a.kind == "word" or b.kind == "word":
+        if a.kind == b.kind:
+            return a.data == b.data
+        r = _as_range(a if b.kind == "word" else b)
+        word = b.data if b.kind == "word" else a.data
+        return word == "all real numbers" and bool(r) and len(r) == 1 and r[0][0].key == NEG_INF.key and r[0][1].key == "#inf"
+    if a.kind == "point" and b.kind == "point" and a.letter == b.letter:
+        return _same_row(a.data, b.data, tolerance)
+    if a.kind == "points" and b.kind == "points":
+        return len(a.data) == len(b.data) and all(any(_same_row(p, q, tolerance) for q in b.data) for p in a.data) and all(
+            any(_same_row(p, q, tolerance) for p in a.data) for q in b.data)
+    if "range" in (a.kind, b.kind):
+        x, y = _as_range(a), _as_range(b)
+        if a.letter and b.letter and a.kind == b.kind and a.letter != b.letter:
+            return False
+        return x is not None and y is not None and _same_ranges(x, y, tolerance)
+    if a.kind == "values" and b.kind == "values":
+        if a.letter and b.letter and a.letter != b.letter:
+            return _same_equation(a, b)
+        return _same_group(a.data, b.data, tolerance) or _same_equation(a, b)
+    if b.kind == "letters":
+        names = sorted(b.data)
+        if a.kind == "letters":
+            return sorted(a.data) == names and all(_close(a.data[n], b.data[n], tolerance) for n in names)
+        return a.kind == "point" and a.letter == "()" and _same_row(a.data, [b.data[n] for n in names], tolerance)
+    if a.kind == "letters" and b.kind == "point" and b.letter == "()":
+        return _same_row([a.data[n] for n in sorted(a.data)], b.data, tolerance)
+    if a.kind == "cases" or b.kind == "cases":
+        if a.kind != b.kind or len(a.data) != len(b.data):
+            return False
+        return all(any(_same(_Read("letters", p), _Read("letters", q), tolerance) for q in b.data) for p in a.data) and all(
+            any(_same(_Read("letters", p), _Read("letters", q), tolerance) for p in a.data) for q in b.data)
+    if a.kind == "side" and b.kind == "side":
+        k = _times(a.data[0], b.data[0])
+        return k is not None and k > 0 and a.data[1] == b.data[1]
+    if a.kind == "grid" and b.kind == "grid":
+        return len(a.data) == len(b.data) and all(_same_row(p, q, tolerance) for p, q in zip(a.data, b.data))
+    return _same_equation(a, b)
+
+
+def _same_equation(a: _Read, b: _Read) -> bool:
+    """Equations in several letters. One in a single letter has to be solved, so ``2x = 10`` is not ``x = 5``."""
+    def flat(r: _Read) -> Expr | None:
+        if r.kind == "equation":
+            return r.data
+        return sub(sym(r.letter), r.data[0]) if r.kind == "values" and r.letter and len(r.data) == 1 else None
+    x, y = flat(a), flat(b)
+    if x is None or y is None:
+        return False
+    if a.kind == "values" and b.kind == "values" and a.letter == b.letter:
+        return False
+    if len(letters(y)) < 2 and b.kind == "values":
+        return False
+    return _times(x, y) is not None
+
+
+# --- the way it is written ----------------------------------------------------
+
+def _whole(t) -> int | None:
+    if t[0] == "neg":
+        v = _whole(t[1])
+        return None if v is None else -v
+    return int(t[1]) if t[0] == "num" and "." not in t[1] else None
+
+
+def _is_simplest(t) -> bool:
+    """Nothing left to work out: like terms collected, fractions reduced, no square factors under a root."""
+    kind = t[0]
+    if kind in ("num", "sym", "const", "word"):
+        return True
+    if kind == "mixed":
+        n, d = int(t[2]), int(t[3])
+        return 0 < n < d and math.gcd(n, d) == 1
+    if kind == "add":
+        seen = set()
+        for x in t[1:]:
+            v = from_tree(x)
+            rest = split_coef(v)[1].key
+            if rest in seen or v.key == "0":
+                return False
+            seen.add(rest)
+        return all(_is_simplest(x) for x in t[1:])
+    if kind == "neg":
+        return t[1][0] != "neg" and _is_simplest(t[1])
+    if kind == "mul":
+        parts = [x for x in t[1:]]
+        numbers = [x for x in parts if not letters(from_tree(x))]
+        if sum(1 for x in numbers if is_num(from_tree(x))) > 1 or any(from_tree(x).key in ("0", "1", "-1") for x in numbers):
+            return False
+        bases = []
+        for x in parts:
+            v = from_tree(x)
+            if v.kind == "^" and is_num(v.args[1]) and v.args[1].args[0].denominator > 1 and is_num(v.args[0]):
+                bases.append("root")  # two number roots belong under one
+            elif letters(v):
+                bases.append(v.args[0].key if v.kind == "^" else v.key)
+        return len(set(bases)) == len(bases) and all(_is_simplest(x) for x in parts)
+    if kind == "div":
+        a, b = from_tree(t[1]), from_tree(t[2])
+        if b.key in ("1", "-1") or a.key == "0" or (_whole(t[2]) or 0) < 0:
+            return False
+        ca, cb = _content(a), _content(b)
+        if ca.denominator != 1 or cb.denominator != 1 or math.gcd(ca.numerator, cb.numerator) != 1:
+            return False
+        if not letters(b) and not is_num(b):  # a root below the line
+            return False
+        names = letters(b)
+        if len(names) == 1 and letters(a) == names:
+            p, q = poly_of(a, names[0]), poly_of(b, names[0])
+            if p and q and len(poly_gcd(p, q)) > 1:
+                return False
+        elif names and letters(a):
+            for n in names:
+                p, q = coefficients(a, n), coefficients(b, n)
+                if p and q and p[0].key == "0" and q[0].key == "0":
+                    return False
+        return _is_simplest(t[1]) and _is_simplest(t[2])
+    if kind == "pow":
+        v = from_tree(t)
+        return not is_num(v) and _is_simplest(t[1]) and not (t[1][0] == "pow") and from_tree(t[2]).key not in ("0", "1")
+    if kind == "call":
+        v = from_tree(t)
+        if t[1] in ("sqrt", "cbrt", "root"):
+            if is_num(v) or v.kind == "*" and any(is_num(f) for f in v.args) or v.kind != "^" and v.kind != "*":
+                return False
+            return _is_simplest(t[2])
+        return not is_num(v) and v.kind in "f*" and all(_is_simplest(x) for x in t[2:])
+    if kind == "rel":
+        return all(_is_simplest(x) for x in t[2:])
+    if kind in ("seq", "or", "and"):
+        return all(_is_simplest(x) for x in t[1:])
+    if kind == "group":
+        return all(_is_simplest(x) for x in t[3:])
+    if kind == "pm":
+        return all(x == ("num", "0") or _is_simplest(x) for x in t[1:])
+    return False
+
+
+def _content(e: Expr) -> Q:
+    top, low = 0, 1
+    for t in e.args if e.kind == "+" else (e,):
+        c = split_coef(t)[0]
+        top = math.gcd(top, c.numerator)
+        low = low * c.denominator // math.gcd(low, c.denominator)
+    return Q(top, low)
+
+
+def _is_expanded(t) -> bool:
+    if t[0] == "pow" and from_tree(t[1]).kind == "+":
+        return False
+    if t[0] == "mul" and any(from_tree(x).kind == "+" for x in t[1:]):
+        return False
+    if t[0] == "div" and from_tree(t[1]).kind == "+" and _is_expanded(t[1]):
+        return _is_simplest(t)
+    if t[0] in ("rel", "add", "neg", "mul", "seq", "or", "group"):
+        return _is_simplest(t) and all(_is_expanded(x) for x in t[1:] if isinstance(x, tuple))
+    return _is_simplest(t)
+
+
+def _factors(t) -> list:
+    if t[0] == "mul":
+        return [f for x in t[1:] for f in _factors(x)]
+    if t[0] == "neg":
+        return [("num", "-1"), *_factors(t[1])]
+    if t[0] == "pow" and (_whole(t[2]) or 0) > 0:
+        return _factors(t[1])
+    return [t]
+
+
+def _is_factored(t) -> bool:
+    """A product of factors that can't be split further, with every common number in front."""
+    if t[0] == "rel":
+        return all(_is_factored(x) for x in t[2:])
+    if t[0] == "div":
+        return _is_factored(t[1]) and _is_factored(t[2])
+    for f in _factors(t):
+        v = from_tree(f)
+        if v.kind != "+":
+            continue
+        if _content(v) != 1:
+            return False
+        names = letters(v)
+        if len(names) == 1:
+            p = poly_of(v, names[0])
+            if p:
+                _, fs = factor_poly(p)
+                if len(fs) != 1 or fs[0][1] != 1:
+                    return False
+        else:
+            for n in names:
+                cs = coefficients(v, n)
+                if cs and cs[0].key == "0":
+                    return False
+            from .algebra import factor
+            if factor(v).kind != "+":
+                return False
+    return True
+
+
+def in_form(t, form: str) -> bool:
+    """Whether a tree is written in ``form`` (one of :data:`FORMS`)."""
+    if form == "simplest":
+        return _is_simplest(t)
+    if form == "expanded":
+        return _is_expanded(t)
+    if form == "factored":
+        return _is_factored(t)
+    return True
+
+
+def _lower(t):
+    if t[0] == "sym":
+        return ("sym", t[1].lower())
+    return tuple(_lower(x) if isinstance(x, tuple) else x for x in t)
+
+
+def _has_capital(t) -> bool:
+    if t[0] == "sym":
+        return t[1] != t[1].lower()
+    return any(_has_capital(x) for x in t if isinstance(x, tuple))
+
+
+def _wants_list(t) -> bool:
+    return t[0] in ("seq", "group", "or") or t[0] == "rel" and any(_wants_list(x) for x in t[2:])
+
+
+def check_answer(typed: str, accepted: str, form: str = "any", tolerance: float = 0) -> str:
+    """``right``, ``form`` or ``wrong``. Raises :class:`MathSyntaxError` when ``typed`` can't be read."""
+    want = parse(accepted)
+    got = parse(typed, thousands=not _wants_list(want))
+    if not _has_capital(want):
+        got = _lower(got)
+    try:
+        if not _same(_read(got), _read(want), tolerance):
+            return "wrong"
+        return "right" if in_form(got, form) else "form"
+    except MathDomainError:  # such as 1/0: readable, and never the answer
+        return "wrong"
+
+
+def best_check(typed: str, accept: list[str], form: str = "any", tolerance: float = 0) -> str:
+    """The best of :func:`check_answer` over several accepted answers."""
+    best = "wrong"
+    trouble = None
+    for a in accept:
+        try:
+            found = check_answer(typed, a, form, tolerance)
+        except MathError as err:
+            trouble = err
+            continue
+        if found == "right":
+            return found
+        if found == "form":
+            best = found
+    if trouble and best == "wrong":
+        raise trouble
+    return best
+
+
+def answer_problem(accepted: str, form: str = "any") -> str | None:
+    """Why an accepted answer can't be used in a question, or None. The same words in Python and JavaScript."""
+    try:
+        t = parse(accepted)
+        _read(t)
+        if form != "any" and not in_form(t, form):
+            return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored"}[form]
+    except MathError as err:
+        return "can't be read as math: " + err.message
+    return None
+
+
+__all__ = ["FORMS", "answer_problem", "best_check", "check_answer", "in_form"]

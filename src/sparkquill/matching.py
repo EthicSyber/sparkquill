@@ -16,6 +16,11 @@ Modes
 ``regex``    each accepted answer is a pattern that must match the whole input;
              case-insensitive. Use syntax shared by Python and JavaScript.
 
+Questions have one more mode, which labs don't:
+
+``math``     the answers are read as math, so ``1/2``, ``0.5`` and ``2/4`` are the same. See
+             :mod:`sparkquill.mathkit.answer` and :func:`judge`.
+
 ``caseSensitive`` on the question overrides the mode's default.
 
 A ``multiline`` answer (a config block, a short script) is compared line by line. Empty lines
@@ -27,11 +32,14 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-from .errors import InvalidArgumentError
+from .errors import InvalidArgumentError, MathError
 
 MATCH_MODES = ("command", "abbrev", "code", "exact", "regex")
+MATH_MODE = "math"
+#: The modes of a typed question: those above and ``math``.
+QUESTION_MODES = (*MATCH_MODES, MATH_MODE)
 DEFAULT_MODE = "command"
-CASE_SENSITIVE_DEFAULT = {"command": False, "abbrev": False, "code": True, "exact": True, "regex": False}
+CASE_SENSITIVE_DEFAULT = {"command": False, "abbrev": False, "code": True, "exact": True, "regex": False, "math": False}
 MAX_INPUT = 1000
 
 # An explicit whitespace set, identical in JavaScript (\s differs between the two).
@@ -143,6 +151,28 @@ def is_match(typed: str, accept: Iterable[str], mode: str = DEFAULT_MODE, case_s
         if ok:
             return True
     return False
+
+
+#: What to say about an answer with the right value that isn't written the way the question asks.
+FORM_NOTES = {
+    "simplest": "That is equal to the answer, but it is not in its simplest form yet.",
+    "expanded": "That is equal to the answer, but it is not multiplied out yet.",
+    "factored": "That is equal to the answer, but it is not fully factored yet.",
+}
+
+
+def judge(typed: str, accept: Iterable[str], form: str = "any", tolerance: float = 0) -> str:
+    """``right``, ``form`` (the right value, written another way than asked) or ``wrong`` for a ``math`` answer.
+    Raises a :class:`MathError` when ``typed`` can't be read."""
+    from .mathkit.answer import best_check
+    return best_check(typed, list(accept), form, tolerance)
+
+
+def is_math_match(typed: str, accept: Iterable[str], form: str = "any", tolerance: float = 0) -> bool:
+    try:
+        return judge(typed, accept, form, tolerance) == "right"
+    except MathError:
+        return False
 
 
 def regex_problem(pattern: str) -> str | None:

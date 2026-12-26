@@ -17,7 +17,10 @@ from types import MappingProxyType
 from typing import Any, Callable
 
 from .errors import DeckValidationError, ErrorCode, QuestionValidationError
-from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, is_match, regex_problem
+from .matching import CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATH_MODE, QUESTION_MODES, is_match, is_math_match, regex_problem
+from .mathkit.answer import FORMS, answer_problem
+from .mathkit.graph import graph_problem
+from .mathkit.tex import math_problem
 
 DECK_SCHEMA = "sparkquill.deck/1"
 CATALOG_SCHEMA = "sparkquill.catalog/1"
@@ -40,6 +43,7 @@ LIMITS = MappingProxyType({
     "maxDescription": 600,
     "maxPrompt": 4000,
     "maxCode": 8000,
+    "maxGraph": 3000,
     "maxChoiceText": 1000,
     "maxExplanation": 4000,
     "maxCategory": 80,
@@ -56,9 +60,9 @@ LIMITS = MappingProxyType({
 DECK_KEYS = ("$schema", "schema", "id", "title", "description", "tags", "exam", "questions")
 EXAM_KEYS = ("questions", "minutes", "domains")
 DOMAIN_KEYS = ("category", "weight")
-QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "image", "choices", "decoys", "answer", "shell", "accept", "match",
-                 "caseSensitive", "language", "multiline", "example", "category", "difficulty", "timeLimit", "explanation")
-COMMAND_KEYS = ("shell", "accept", "match", "caseSensitive", "language", "multiline", "example")
+QUESTION_KEYS = ("id", "type", "lesson", "prompt", "code", "image", "graph", "choices", "decoys", "answer", "shell", "accept", "match",
+                 "form", "tolerance", "caseSensitive", "language", "multiline", "example", "category", "difficulty", "timeLimit", "explanation")
+COMMAND_KEYS = ("shell", "accept", "match", "form", "tolerance", "caseSensitive", "language", "multiline", "example")
 CHOICE_KEYS = ("id", "text", "pair")
 
 SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
@@ -144,12 +148,13 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
     if qtype not in QUESTION_TYPES:
         add(f"{path}.type", f"must be one of {', '.join(QUESTION_TYPES)}")
 
-    prompt = _text(raw.get("prompt"), f"{path}.prompt", LIMITS["maxPrompt"], add, True)
+    prompt = _math_text(_text(raw.get("prompt"), f"{path}.prompt", LIMITS["maxPrompt"], add, True), f"{path}.prompt", add)
     code = _text(raw.get("code"), f"{path}.code", LIMITS["maxCode"], add, False, keep_whitespace=True)
     image = _check_image(raw["image"], f"{path}.image", add) if "image" in raw else None
-    explanation = _text(raw.get("explanation"), f"{path}.explanation", LIMITS["maxExplanation"], add, False)
+    graph = _check_graph(raw.get("graph"), f"{path}.graph", add)
+    explanation = _math_text(_text(raw.get("explanation"), f"{path}.explanation", LIMITS["maxExplanation"], add, False), f"{path}.explanation", add)
     category = _text(raw.get("category"), f"{path}.category", LIMITS["maxCategory"], add, False)
-    lesson = _text(raw.get("lesson"), f"{path}.lesson", LIMITS["maxLesson"], add, False)
+    lesson = _math_text(_text(raw.get("lesson"), f"{path}.lesson", LIMITS["maxLesson"], add, False), f"{path}.lesson", add)
     time_limit = check_time_limit(raw.get("timeLimit"), f"{path}.timeLimit", add)
 
     difficulty = None
@@ -190,7 +195,7 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
                     add(f"{cp}.id", 'must be 1-40 letters, digits, "-" or "_"')
                 elif cid in seen_ids:
                     add(f"{cp}.id", f'duplicate choice id "{cid}"')
-                ctext = _text(choice.get("text"), f"{cp}.text", LIMITS["maxChoiceText"], add, True)
+                ctext = _math_text(_text(choice.get("text"), f"{cp}.text", LIMITS["maxChoiceText"], add, True), f"{cp}.text", add)
                 if ctext:
                     key = ctext.lower()
                     if key in seen_text:
@@ -199,7 +204,7 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
                 seen_ids.add(cid)
                 item = {"id": cid, "text": ctext}
                 if qtype == "matching":
-                    item["pair"] = _text(choice.get("pair"), f"{cp}.pair", LIMITS["maxChoiceText"], add, True)
+                    item["pair"] = _math_text(_text(choice.get("pair"), f"{cp}.pair", LIMITS["maxChoiceText"], add, True), f"{cp}.pair", add)
                 elif "pair" in choice:
                     add(f"{cp}.pair", "is only used by matching questions")
                 choices.append(item)
@@ -262,6 +267,8 @@ def check_question(raw: object, path: str = "question") -> tuple[dict[str, Any] 
         question["code"] = code
     if image:
         question["image"] = image
+    if graph:
+        question["graph"] = graph
     if category:
         question["category"] = category
     if difficulty:
@@ -312,6 +319,34 @@ def check_time_limit(value: object, path: str, add: Adder) -> int | None:
     return int(value)  # type: ignore[arg-type]
 
 
+def _check_math(raw: dict, path: str, add: Adder, is_math: bool) -> tuple[str, float]:
+    """The ``form`` and ``tolerance`` of a ``math`` answer."""
+    form, tolerance = raw.get("form"), raw.get("tolerance")
+    if not is_math:
+        for key in ("form", "tolerance"):
+            if raw.get(key) is not None:
+                add(f"{path}.{key}", 'is only used with match "math"')
+        return "any", 0
+    for key in ("caseSensitive", "language", "multiline"):
+        if raw.get(key) is not None:
+            add(f"{path}.{key}", 'is not used with match "math"')
+    if form is not None and form not in FORMS:
+        add(f"{path}.form", f"must be one of {', '.join(FORMS)}")
+        form = None
+    if tolerance is not None and (isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not 0 < tolerance <= 1e6):
+        add(f"{path}.tolerance", "must be a number above 0 and at most 1000000")
+        tolerance = None
+    return form or "any", tolerance or 0
+
+
+def _math_text(value: str, path: str, add: Adder) -> str:
+    """Text people read, which may have formulas between ``$``` and ``` `$ ``."""
+    problem = math_problem(value) if "$`" in value else None
+    if problem:
+        add(path, problem)
+    return value
+
+
 def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
     """Validate the fields of a typed-answer question. Returns them normalised, in canonical order."""
     out: dict[str, Any] = {}
@@ -325,9 +360,11 @@ def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
             out["shell"] = shell.strip()
 
     mode = raw.get("match", DEFAULT_MODE)
-    if mode not in MATCH_MODES:
-        add(f"{path}.match", f"must be one of {', '.join(MATCH_MODES)}")
+    if mode not in QUESTION_MODES:
+        add(f"{path}.match", f"must be one of {', '.join(QUESTION_MODES)}")
         mode = DEFAULT_MODE
+    is_math = mode == MATH_MODE
+    form, tolerance = _check_math(raw, path, add, is_math)
 
     accept: list[str] = []
     raw_accept = raw.get("accept")
@@ -348,11 +385,19 @@ def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
                 problem = regex_problem(text)
                 if problem:
                     add(ap, problem)
+            if is_math:
+                problem = answer_problem(text, form)
+                if problem:
+                    add(ap, problem)
             accept.append(text)
     out["accept"] = accept
 
     if mode != DEFAULT_MODE:
         out["match"] = mode
+    if form != "any":
+        out["form"] = form
+    if tolerance:
+        out["tolerance"] = tolerance
     cs = raw.get("caseSensitive")
     if cs is not None:
         if not isinstance(cs, bool):
@@ -375,7 +420,10 @@ def _check_command(raw: dict, path: str, add: Adder) -> dict[str, Any]:
     if example:
         out["example"] = example
         usable = accept and (mode != "regex" or not any(regex_problem(a) for a in accept))
-        if usable and not is_match(example, accept, mode, out.get("caseSensitive"), multiline=bool(out.get("multiline")),
+        if is_math:
+            if usable and not is_math_match(example, accept, form, tolerance):
+                add(f"{path}.example", "is not one of the accepted answers")
+        elif usable and not is_match(example, accept, mode, out.get("caseSensitive"), multiline=bool(out.get("multiline")),
                                    language=out.get("language", "")):
             add(f"{path}.example", "is not one of the accepted answers")
     return out
@@ -388,6 +436,14 @@ def validate_question(raw: object, path: str = "question") -> dict[str, Any]:
         raise QuestionValidationError(f"Question is invalid ({len(issues)} problem(s)).", issues)
     assert question is not None
     return question
+
+
+def _check_graph(raw: object, path: str, add: Adder) -> str:
+    text = _text(raw, path, LIMITS["maxGraph"], add, False, keep_whitespace=True)
+    problem = graph_problem(text) if text else None
+    if problem:
+        add(path, problem)
+    return text
 
 
 def _check_image(raw: object, path: str, add: Adder) -> dict[str, str] | None:

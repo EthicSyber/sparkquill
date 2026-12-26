@@ -113,7 +113,11 @@ SOLVE = {
 SOLVE["network-wide"], SOLVE["broadcast-wide"] = SOLVE["network"], SOLVE["broadcast"]
 
 
-@pytest.mark.parametrize("kind", KINDS)
+#: Math kinds have their own second opinion, the solver: tests/test_mathkit.py.
+MATH = {k for k, v in KINDS.items() if v.topic in {t.id for t in TOPICS if t.tag == "math"}}
+
+
+@pytest.mark.parametrize("kind", [k for k in KINDS if k not in MATH])
 def test_every_answer_is_right(kind):
     for seed in SEEDS:
         q = build_question(f"{kind}-c-{seed:08x}")
@@ -140,7 +144,7 @@ def test_only_one_choice_is_in_the_subnet():
 
 def test_every_kind_has_a_second_opinion():
     unchecked = {"same-subnet", "wildcard-match", "distance-source", "route-code"}
-    assert set(SOLVE) | unchecked == set(KINDS)
+    assert set(SOLVE) | unchecked | MATH == set(KINDS)
     for seed in SEEDS:
         q = build_question(f"distance-source-c-{seed:08x}")
         assert distance(right(q)) == number(q["prompt"])

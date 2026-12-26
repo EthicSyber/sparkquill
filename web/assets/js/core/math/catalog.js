@@ -1,0 +1,975 @@
+/** The math tools. Written by scripts/make_fixtures.py from src/sparkquill/mathkit/tools.py: change that file instead. */
+export const TOOLS = [
+  {
+    "name": "simplify",
+    "call": "simplify(expression)",
+    "topic": "Numbers",
+    "about": "The shortest form SparkQuill knows.",
+    "example": "simplify(sqrt(12) + sqrt(27))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "decimal",
+    "call": "decimal(number, figures)",
+    "topic": "Numbers",
+    "about": "A number as a decimal.",
+    "example": "decimal(pi, 12)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "gcd",
+    "call": "gcd(a, b, ...)",
+    "topic": "Numbers",
+    "about": "The largest number that divides all of them.",
+    "example": "gcd(84, 36)",
+    "least": 1,
+    "most": 99
+  },
+  {
+    "name": "lcm",
+    "call": "lcm(a, b, ...)",
+    "topic": "Numbers",
+    "about": "The smallest number that all of them divide.",
+    "example": "lcm(4, 6, 10)",
+    "least": 1,
+    "most": 99
+  },
+  {
+    "name": "base",
+    "call": "base(number, base)",
+    "topic": "Numbers",
+    "about": "A whole number in another base, from 2 to 36.",
+    "example": "base(255, 16)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "contfrac",
+    "call": "contfrac(number)",
+    "topic": "Numbers",
+    "about": "A fraction as a continued fraction.",
+    "example": "contfrac(415/93)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "expand",
+    "call": "expand(expression)",
+    "topic": "Algebra",
+    "about": "Brackets multiplied out.",
+    "example": "expand((x + 2)^3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "factor",
+    "call": "factor(expression)",
+    "topic": "Algebra",
+    "about": "A product of factors that can't be split further.",
+    "example": "factor(6x^2 + 5x - 6)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "together",
+    "call": "together(expression)",
+    "topic": "Algebra",
+    "about": "One fraction, with common factors divided out.",
+    "example": "together(1/x + 1/(x + 1))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "subs",
+    "call": "subs(expression, x = value)",
+    "topic": "Algebra",
+    "about": "The value when a letter is replaced.",
+    "example": "subs(x^2 + 1, x = 3)",
+    "least": 2,
+    "most": 9
+  },
+  {
+    "name": "solve",
+    "call": "solve(equation, letter)",
+    "topic": "Algebra",
+    "about": "Equations, inequalities and systems, with the steps.",
+    "example": "solve(2x + 3 = 11)",
+    "least": 1,
+    "most": 12
+  },
+  {
+    "name": "nsolve",
+    "call": "nsolve(equation, from, to)",
+    "topic": "Algebra",
+    "about": "A solution between two points, as a decimal.",
+    "example": "nsolve(cos(x) = x, 0, 1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "square",
+    "call": "square(quadratic)",
+    "topic": "Algebra",
+    "about": "The square completed.",
+    "example": "square(x^2 + 6x + 5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "polydiv",
+    "call": "polydiv(a, b)",
+    "topic": "Algebra",
+    "about": "One polynomial divided by another: quotient and remainder.",
+    "example": "polydiv(x^3 - 1, x - 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "inverse",
+    "call": "inverse(function)",
+    "topic": "Algebra",
+    "about": "The function that undoes another.",
+    "example": "inverse(2x + 3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "table",
+    "call": "table(expression, from, to, step)",
+    "topic": "Algebra",
+    "about": "A table of values.",
+    "example": "table(x^2, -3, 3)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "dist",
+    "call": "dist(point, point)",
+    "topic": "Geometry",
+    "about": "The distance between two points.",
+    "example": "dist((1, 2), (4, 6))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "midpoint",
+    "call": "midpoint(point, point)",
+    "topic": "Geometry",
+    "about": "The point halfway.",
+    "example": "midpoint((1, 2), (4, 6))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "slope",
+    "call": "slope(point, point)",
+    "topic": "Geometry",
+    "about": "How steep a line is.",
+    "example": "slope((1, 2), (4, 6))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "line",
+    "call": "line(point, point)",
+    "topic": "Geometry",
+    "about": "The equation of the line through two points.",
+    "example": "line((1, 2), (3, 8))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "area",
+    "call": "area(point, point, point, ...)",
+    "topic": "Geometry",
+    "about": "The area of a shape from its corners, in order.",
+    "example": "area((0, 0), (4, 0), (4, 3))",
+    "least": 1,
+    "most": 50
+  },
+  {
+    "name": "perimeter",
+    "call": "perimeter(point, point, point, ...)",
+    "topic": "Geometry",
+    "about": "The way around a shape.",
+    "example": "perimeter((0, 0), (4, 0), (4, 3))",
+    "least": 3,
+    "most": 50
+  },
+  {
+    "name": "hypot",
+    "call": "hypot(a, b)",
+    "topic": "Geometry",
+    "about": "The longest side of a right triangle.",
+    "example": "hypot(5, 12)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "leg",
+    "call": "leg(hypotenuse, side)",
+    "topic": "Geometry",
+    "about": "The missing short side of a right triangle.",
+    "example": "leg(13, 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "triangle",
+    "call": "triangle(a, b, c)",
+    "topic": "Geometry",
+    "about": "The area, the angles and the kind of a triangle from its sides.",
+    "example": "triangle(5, 6, 7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "circle",
+    "call": "circle(point, point, point)",
+    "topic": "Geometry",
+    "about": "The circle through three points.",
+    "example": "circle((1, 0), (0, 1), (-1, 0))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "polygon",
+    "call": "polygon(sides)",
+    "topic": "Geometry",
+    "about": "The angles of a polygon.",
+    "example": "polygon(6)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "degrees",
+    "call": "degrees(radians)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "An angle in degrees.",
+    "example": "degrees(3pi/4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "radians",
+    "call": "radians(degrees)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "An angle in radians.",
+    "example": "radians(150)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "re",
+    "call": "re(z)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The real part.",
+    "example": "re((3 + 4i)/(1 - 2i))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "im",
+    "call": "im(z)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The imaginary part.",
+    "example": "im((2 + i)^3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "conj",
+    "call": "conj(z)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The conjugate.",
+    "example": "conj(3 + 4i)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "arg",
+    "call": "arg(z)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The angle of a complex number.",
+    "example": "arg(-1 + i)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "polar",
+    "call": "polar(z)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "Size and angle of a complex number.",
+    "example": "polar(1 + i)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "diff",
+    "call": "diff(expression, letter, times)",
+    "topic": "Calculus",
+    "about": "The derivative.",
+    "example": "diff(x^2*sin(x))",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "integrate",
+    "call": "integrate(expression, letter, from, to)",
+    "topic": "Calculus",
+    "about": "An antiderivative, or the exact area between two limits.",
+    "example": "integrate(x*e^x)",
+    "least": 1,
+    "most": 4
+  },
+  {
+    "name": "nint",
+    "call": "nint(expression, from, to)",
+    "topic": "Calculus",
+    "about": "The area as a decimal.",
+    "example": "nint(e^(-x^2), -inf, inf)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "limit",
+    "call": "limit(expression, letter, value, side)",
+    "topic": "Calculus",
+    "about": "What it gets close to.",
+    "example": "limit(sin(x)/x, x, 0)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "taylor",
+    "call": "taylor(expression, at, order)",
+    "topic": "Calculus",
+    "about": "The Taylor polynomial.",
+    "example": "taylor(sin(x), 0, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "extremes",
+    "call": "extremes(expression)",
+    "topic": "Calculus",
+    "about": "Where the slope is zero: minimum, maximum or flat.",
+    "example": "extremes(x^3 - 3x)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "tangent",
+    "call": "tangent(expression, at)",
+    "topic": "Calculus",
+    "about": "The line that touches a curve at a point.",
+    "example": "tangent(x^2, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "sum",
+    "call": "sum(expression, letter, from, to)",
+    "topic": "Calculus",
+    "about": "Terms added up. A geometric series can go on to inf.",
+    "example": "sum(k^2, k, 1, 10)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "product",
+    "call": "product(expression, letter, from, to)",
+    "topic": "Calculus",
+    "about": "Terms multiplied.",
+    "example": "product(k, k, 1, 6)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "ode",
+    "call": "ode(slope, start, end, steps)",
+    "topic": "Calculus",
+    "about": "The solution of y' = slope from a starting point, as decimals.",
+    "example": "ode(x + y, (0, 1), 1)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "grad",
+    "call": "grad(expression, letters)",
+    "topic": "Calculus",
+    "about": "The gradient: one derivative for each letter.",
+    "example": "grad(x^2*y, [x, y])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "jacobian",
+    "call": "jacobian(expressions, letters)",
+    "topic": "Calculus",
+    "about": "All first derivatives, as a matrix.",
+    "example": "jacobian([x*y, x + y], [x, y])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "det",
+    "call": "det(matrix)",
+    "topic": "Linear algebra",
+    "about": "The determinant.",
+    "example": "det([[1, 2], [3, 4]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "inv",
+    "call": "inv(matrix)",
+    "topic": "Linear algebra",
+    "about": "The inverse.",
+    "example": "inv([[2, 1], [5, 3]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "transpose",
+    "call": "transpose(matrix)",
+    "topic": "Linear algebra",
+    "about": "Rows and columns swapped.",
+    "example": "transpose([[1, 2, 3], [4, 5, 6]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rref",
+    "call": "rref(matrix)",
+    "topic": "Linear algebra",
+    "about": "Reduced row echelon form, with every step.",
+    "example": "rref([[1, 2, 3], [4, 5, 6]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rank",
+    "call": "rank(matrix)",
+    "topic": "Linear algebra",
+    "about": "How many rows are independent.",
+    "example": "rank([[1, 2], [2, 4]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "nullspace",
+    "call": "nullspace(matrix)",
+    "topic": "Linear algebra",
+    "about": "Vectors that span everything sent to zero.",
+    "example": "nullspace([[1, 2], [2, 4]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "eigen",
+    "call": "eigen(matrix)",
+    "topic": "Linear algebra",
+    "about": "Real eigenvalues and their vectors.",
+    "example": "eigen([[2, 1], [1, 2]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "charpoly",
+    "call": "charpoly(matrix)",
+    "topic": "Linear algebra",
+    "about": "The characteristic polynomial.",
+    "example": "charpoly([[2, 1], [1, 2]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "trace",
+    "call": "trace(matrix)",
+    "topic": "Linear algebra",
+    "about": "The diagonal added up.",
+    "example": "trace([[1, 2], [3, 4]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "identity",
+    "call": "identity(size)",
+    "topic": "Linear algebra",
+    "about": "The identity matrix.",
+    "example": "identity(3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "dot",
+    "call": "dot(a, b)",
+    "topic": "Linear algebra",
+    "about": "The dot product.",
+    "example": "dot([1, 2, 3], [4, 5, 6])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cross",
+    "call": "cross(a, b)",
+    "topic": "Linear algebra",
+    "about": "The cross product.",
+    "example": "cross([1, 0, 0], [0, 1, 0])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "norm",
+    "call": "norm(vector)",
+    "topic": "Linear algebra",
+    "about": "The length of a vector.",
+    "example": "norm([3, 4])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "unit",
+    "call": "unit(vector)",
+    "topic": "Linear algebra",
+    "about": "The same direction with length 1.",
+    "example": "unit([3, 4])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "angle",
+    "call": "angle(a, b)",
+    "topic": "Linear algebra",
+    "about": "The angle between two vectors, in radians.",
+    "example": "angle([1, 0], [1, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "proj",
+    "call": "proj(a, b)",
+    "topic": "Linear algebra",
+    "about": "The part of a that points along b.",
+    "example": "proj([3, 4], [1, 0])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "orthonormal",
+    "call": "orthonormal(vectors)",
+    "topic": "Linear algebra",
+    "about": "Perpendicular unit vectors that span the same space.",
+    "example": "orthonormal([[1, 1], [1, 0]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "mean",
+    "call": "mean(values)",
+    "topic": "Statistics and probability",
+    "about": "The average.",
+    "example": "mean(4, 8, 15, 16, 23, 42)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "median",
+    "call": "median(values)",
+    "topic": "Statistics and probability",
+    "about": "The middle value.",
+    "example": "median(4, 8, 15, 16, 23, 42)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "mode",
+    "call": "mode(values)",
+    "topic": "Statistics and probability",
+    "about": "The value that comes most often.",
+    "example": "mode(1, 2, 2, 3)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "range",
+    "call": "range(values)",
+    "topic": "Statistics and probability",
+    "about": "Highest minus lowest.",
+    "example": "range(4, 8, 15)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "quartiles",
+    "call": "quartiles(values)",
+    "topic": "Statistics and probability",
+    "about": "The five-number summary.",
+    "example": "quartiles(1, 3, 5, 7, 9, 11)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "var",
+    "call": "var(values)",
+    "topic": "Statistics and probability",
+    "about": "The variance of a sample (divided by n - 1).",
+    "example": "var(2, 4, 4, 4, 5, 5, 7, 9)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "stdev",
+    "call": "stdev(values)",
+    "topic": "Statistics and probability",
+    "about": "The standard deviation of a sample.",
+    "example": "stdev(2, 4, 4, 4, 5, 5, 7, 9)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "pvar",
+    "call": "pvar(values)",
+    "topic": "Statistics and probability",
+    "about": "The variance of everyone (divided by n).",
+    "example": "pvar(2, 4, 4, 4, 5, 5, 7, 9)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "pstdev",
+    "call": "pstdev(values)",
+    "topic": "Statistics and probability",
+    "about": "The standard deviation of everyone.",
+    "example": "pstdev(2, 4, 4, 4, 5, 5, 7, 9)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "linreg",
+    "call": "linreg(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The line that fits best.",
+    "example": "linreg([1, 2, 3], [2, 4, 5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "corr",
+    "call": "corr(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "How closely two lists follow a line, from -1 to 1.",
+    "example": "corr([1, 2, 3], [2, 4, 5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "comb",
+    "call": "comb(n, k)",
+    "topic": "Statistics and probability",
+    "about": "Ways to choose k of n when order doesn't matter.",
+    "example": "comb(52, 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "perm",
+    "call": "perm(n, k)",
+    "topic": "Statistics and probability",
+    "about": "Ways to arrange k of n.",
+    "example": "perm(10, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "binompdf",
+    "call": "binompdf(n, p, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance of exactly k successes in n tries.",
+    "example": "binompdf(10, 1/2, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "binomcdf",
+    "call": "binomcdf(n, p, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance of at most k successes in n tries.",
+    "example": "binomcdf(10, 1/2, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "poissonpdf",
+    "call": "poissonpdf(mean, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance of exactly k events.",
+    "example": "poissonpdf(3, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "normcdf",
+    "call": "normcdf(x, mean, sd)",
+    "topic": "Statistics and probability",
+    "about": "The chance of at most x in a normal distribution.",
+    "example": "normcdf(1.96)",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "norminv",
+    "call": "norminv(p, mean, sd)",
+    "topic": "Statistics and probability",
+    "about": "The value with chance p below it.",
+    "example": "norminv(0.975)",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "tcdf",
+    "call": "tcdf(t, df)",
+    "topic": "Statistics and probability",
+    "about": "The chance of at most t in Student's t distribution.",
+    "example": "tcdf(2, 10)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "chisqcdf",
+    "call": "chisqcdf(x, df)",
+    "topic": "Statistics and probability",
+    "about": "The chance of at most x in a chi-squared distribution.",
+    "example": "chisqcdf(3.84, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "isprime",
+    "call": "isprime(n)",
+    "topic": "Number theory",
+    "about": "Whether n is prime.",
+    "example": "isprime(2^31 - 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "primefactors",
+    "call": "primefactors(n)",
+    "topic": "Number theory",
+    "about": "The primes a number is made of.",
+    "example": "primefactors(5040)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "primes",
+    "call": "primes(from, to)",
+    "topic": "Number theory",
+    "about": "The primes in a range.",
+    "example": "primes(10, 50)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "nextprime",
+    "call": "nextprime(n)",
+    "topic": "Number theory",
+    "about": "The first prime above n.",
+    "example": "nextprime(100)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "divisors",
+    "call": "divisors(n)",
+    "topic": "Number theory",
+    "about": "Everything that divides n.",
+    "example": "divisors(60)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "mod",
+    "call": "mod(a, n)",
+    "topic": "Number theory",
+    "about": "The remainder.",
+    "example": "mod(-7, 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "powmod",
+    "call": "powmod(a, b, n)",
+    "topic": "Number theory",
+    "about": "The remainder of a^b, quickly.",
+    "example": "powmod(7, 128, 13)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "modinv",
+    "call": "modinv(a, n)",
+    "topic": "Number theory",
+    "about": "The number that undoes multiplying by a, modulo n.",
+    "example": "modinv(3, 26)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bezout",
+    "call": "bezout(a, b)",
+    "topic": "Number theory",
+    "about": "The gcd as a sum of multiples of a and b.",
+    "example": "bezout(240, 46)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "crt",
+    "call": "crt(remainders, moduli)",
+    "topic": "Number theory",
+    "about": "The number with these remainders (Chinese remainder theorem).",
+    "example": "crt([2, 3, 2], [3, 5, 7])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "totient",
+    "call": "totient(n)",
+    "topic": "Number theory",
+    "about": "How many numbers below n share no factor with it.",
+    "example": "totient(36)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fibonacci",
+    "call": "fibonacci(n)",
+    "topic": "Number theory",
+    "about": "The nth Fibonacci number.",
+    "example": "fibonacci(50)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "truth",
+    "call": "truth(statement)",
+    "topic": "Logic and sets",
+    "about": "A truth table.",
+    "example": "truth(p and q -> p)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "equiv",
+    "call": "equiv(statement, statement)",
+    "topic": "Logic and sets",
+    "about": "Whether two statements always agree.",
+    "example": "equiv(not (p and q), not p or not q)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "union",
+    "call": "union(set, set)",
+    "topic": "Logic and sets",
+    "about": "Everything in any of them.",
+    "example": "union({1, 2}, {2, 3})",
+    "least": 1,
+    "most": 20
+  },
+  {
+    "name": "intersect",
+    "call": "intersect(set, set)",
+    "topic": "Logic and sets",
+    "about": "Only what is in all of them.",
+    "example": "intersect({1, 2}, {2, 3})",
+    "least": 1,
+    "most": 20
+  },
+  {
+    "name": "difference",
+    "call": "difference(set, set)",
+    "topic": "Logic and sets",
+    "about": "What is in the first and not in the second.",
+    "example": "difference({1, 2}, {2, 3})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "subset",
+    "call": "subset(set, set)",
+    "topic": "Logic and sets",
+    "about": "Whether all of the first is in the second.",
+    "example": "subset({1}, {1, 2})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "powerset",
+    "call": "powerset(set)",
+    "topic": "Logic and sets",
+    "about": "Every set you can make from its members.",
+    "example": "powerset({1, 2, 3})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "pairs",
+    "call": "pairs(set, set)",
+    "topic": "Logic and sets",
+    "about": "Every pair with one from each.",
+    "example": "pairs({1, 2}, {a, b})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "order",
+    "call": "order(a, n)",
+    "topic": "Abstract algebra",
+    "about": "How often a is multiplied by itself until it is 1 modulo n.",
+    "example": "order(2, 7)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "primroot",
+    "call": "primroot(n)",
+    "topic": "Abstract algebra",
+    "about": "The smallest number whose powers give every unit modulo n.",
+    "example": "primroot(23)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "units",
+    "call": "units(n)",
+    "topic": "Abstract algebra",
+    "about": "The multiplication group modulo n, with its table.",
+    "example": "units(8)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "cycles",
+    "call": "cycles(permutation)",
+    "topic": "Abstract algebra",
+    "about": "A permutation as cycles, with its order.",
+    "example": "cycles([2, 3, 1, 5, 4])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "compose",
+    "call": "compose(p, q)",
+    "topic": "Abstract algebra",
+    "about": "Two permutations after each other.",
+    "example": "compose([2, 1, 3], [1, 3, 2])",
+    "least": 2,
+    "most": 2
+  }
+];

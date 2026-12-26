@@ -1,5 +1,5 @@
 /**
- * Questions made on the fly: subnetting, wildcard masks, number bases and routing. No DOM.
+ * Questions made on the fly: subnetting, wildcard masks, number bases, routing and math. No DOM.
  *
  * Mirrors src/sparkquill/generate.py. tests/fixtures/generate.json is checked by both test
  * suites, so the same id gives the same question in the terminal and the browser.
@@ -20,10 +20,23 @@ export const GENERATE_PREFIX = 'generate:';
 export const STYLES = Object.freeze(['mixed', 'typed', 'choice']);
 
 export const TOPICS = Object.freeze([
-  { id: 'subnetting', title: 'Endless subnetting', about: 'Masks, network and broadcast addresses, host ranges, sizing and summary routes.' },
+  {
+    id: 'subnetting',
+    title: 'Endless subnetting',
+    about: 'Masks, network and broadcast addresses, host ranges, sizing and summary routes.',
+    tag: 'networking',
+  },
   { id: 'wildcard', title: 'Endless wildcard masks', about: 'Wildcard masks and the ACL and OSPF lines that use them.' },
   { id: 'numbers', title: 'Endless binary and hex', about: 'Binary, decimal and hexadecimal, both ways, and powers of two.' },
   { id: 'routing', title: 'Endless route selection', about: 'Administrative distance, longest match, OSPF cost and the EIGRP metric.' },
+  { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
+  {
+    id: 'equations',
+    title: 'Endless equations',
+    about: 'Linear equations from one step to letters on both sides, inequalities and pairs of equations.',
+    tag: 'math',
+  },
+  { id: 'quadratics', title: 'Endless factoring and quadratics', about: 'Multiplying out, factoring, and solving quadratic equations.' },
 ]);
 
 /* -------------------------------------------------------- random numbers */
@@ -653,6 +666,579 @@ function eigrpMetric(rng) {
 }
 
 /** `isTyped: false` marks a kind that only makes sense with choices. */
+/* ------------------------------------------------------------------ math */
+// Prompts and explanations hold formulas ($`...`$), typed answers are read as math.
+
+const { abs } = Math;
+const SOLVE = 'Solve for x.';
+const DOT = '\\cdot';
+/** A formula in a sentence. */
+const f = (tex) => `$\`${tex}\`$`;
+/** The remainder with the sign of the divisor, as in Python. */
+const mod = (a, b) => ((a % b) + b) % b;
+const gcd = (a, b) => (b ? gcd(b, a % b) : abs(a));
+
+/** "3x^2 - x + 5" from [3, -1, 5]. */
+function poly(coefs, letter = 'x') {
+  let out = '';
+  coefs.forEach((c, i) => {
+    const n = coefs.length - 1 - i;
+    if (!c) return;
+    const x = n === 0 ? '' : n === 1 ? letter : `${letter}^${n}`;
+    const first = c < 0 ? '-' : '';
+    const next = c < 0 ? ' - ' : ' + ';
+    out += (out ? next : first) + (abs(c) === 1 && x ? '' : abs(c)) + x;
+  });
+  return out || '0';
+}
+
+/** A whole number from `low` to `high` that isn't 0. */
+function nonzero(rng, low, high) {
+  const n = rng.int(low, high - 1);
+  return n < 0 ? n : n + 1;
+}
+
+function lowest(top, bottom) {
+  const d = gcd(top, bottom) * (bottom < 0 ? -1 : 1);
+  return [top / d + 0, bottom / d];
+}
+
+/** The fraction as it is, not in lowest terms. */
+const over = (top, bottom) => `${top < 0 ? '-' : ''}\\frac{${abs(top)}}{${bottom}}`;
+
+/** A fraction in lowest terms, as TeX. */
+function frac(top, bottom) {
+  const [n, d] = lowest(top, bottom);
+  return d === 1 ? String(n) : over(n, d);
+}
+
+function slash(top, bottom) {
+  const [n, d] = lowest(top, bottom);
+  return d === 1 ? String(n) : `${n}/${d}`;
+}
+
+/** How to move `b` to the other side. */
+const undo = (b) => (b > 0 ? `Subtract ${f(b)} from` : `Add ${f(-b)} to`);
+/** The number, or the x term, that follows another term: "+ 3". */
+const nextNumber = (n) => `${n < 0 ? '-' : '+'} ${abs(n)}`;
+const nextX = (a) => `${a < 0 ? '-' : '+'} ${poly([abs(a), 0])}`;
+const bracket = (...coefs) => `(${poly(coefs)})`;
+
+/** A math question: an instruction, a formula in the middle, and formulas to choose from. */
+const math = (ask, tex, right, accept, wrong, why, form = '') => ({
+  prompt: `${ask}\n\n${f(tex)}`,
+  right: f(right),
+  accept: [accept],
+  match: 'math',
+  form,
+  wrong: wrong.map(f),
+  why,
+});
+
+/** The same for an answer that is a whole number. */
+const whole = (ask, tex, right, wrong, why) => math(ask, tex, String(right), String(right), [...wrong, right + 1, right - 1, right + 10], why);
+
+/** An equation with the solution n/d. */
+const xIs = (ask, tex, n, d, wrong, why) =>
+  math(
+    ask,
+    tex,
+    `x = ${frac(n, d)}`,
+    `x = ${slash(n, d)}`,
+    [...wrong, [n + d, d], [n - d, d], [n + 2 * d, d]].map((w) => `x = ${frac(...w)}`),
+    why,
+  );
+
+function orderOps(rng) {
+  const [a, b, c, d] = [rng.int(2, 12), rng.int(2, 9), rng.int(2, 9), rng.int(1, 12)];
+  if (rng.int(0, 1)) {
+    return whole(
+      'Work this out.',
+      `${a} + ${b} ${DOT} ${c} - ${d}`,
+      a + b * c - d,
+      [(a + b) * c - d, a + b * (c - d)],
+      `Multiplication comes before addition and subtraction: ${f(`${b} ${DOT} ${c} = ${b * c}`)}. ` +
+        `Then go from left to right: ${f(`${a} + ${b * c} - ${d} = ${a + b * c - d}`)}.`,
+    );
+  }
+  return whole(
+    'Work this out.',
+    `(${a} + ${b}) ${DOT} ${c} - ${d}`,
+    (a + b) * c - d,
+    [a + b * c - d, (a + b) * (c - d)],
+    `Parentheses come first: ${f(`${a} + ${b} = ${a + b}`)}. Then multiply, ${f(`${a + b} ${DOT} ${c} = ${(a + b) * c}`)}, ` +
+      `and subtract last: ${f(`${(a + b) * c} - ${d} = ${(a + b) * c - d}`)}.`,
+  );
+}
+
+function negatives(rng) {
+  const [a, b, c] = [nonzero(rng, -12, 12), rng.int(2, 12), rng.int(2, 12)];
+  if (rng.int(0, 1)) {
+    return whole(
+      'Work this out.',
+      `${a} - (-${b}) - ${c}`,
+      a + b - c,
+      [a - b - c, a + b + c, -a + b - c],
+      `Subtracting a negative number is adding: ${f(`${a} - (-${b}) = ${a} + ${b} = ${a + b}`)}. Then ${f(`${a + b} - ${c} = ${a + b - c}`)}.`,
+    );
+  }
+  return whole(
+    'Work this out.',
+    `${a} + ${b} ${DOT} (-${c})`,
+    a - b * c,
+    [a + b * c, (a + b) * -c + 0, -a - b * c],
+    `A positive times a negative number is negative: ${f(`${b} ${DOT} (-${c}) = -${b * c}`)}. Then ${f(`${a} - ${b * c} = ${a - b * c}`)}.`,
+  );
+}
+
+function percentOf(rng) {
+  const [p, n] = [rng.pick([5, 10, 15, 20, 25, 30, 40, 60, 75, 80]), 20 * rng.int(2, 30)];
+  const right = (p * n) / 100;
+  return whole(
+    `What is ${p} percent of ${n}?`,
+    `${p}\\% ${DOT} ${n}`,
+    right,
+    [n - right, right * 10, n + right],
+    `Percent means out of a hundred: ${f(`${over(p, 100)} ${DOT} ${n} = ${right}`)}.`,
+  );
+}
+
+function percentChange(rng) {
+  const [p, old] = [rng.pick([5, 10, 15, 20, 25, 30, 40, 50]), 20 * rng.int(2, 30)];
+  const part = (p * old) / 100;
+  const isUp = rng.int(0, 1) === 1;
+  const [sign, right] = isUp ? ['+', old + part] : ['-', old - part];
+  return whole(
+    `A price of ${old} dollars goes ${isUp ? 'up' : 'down'} by ${p} percent. What is the new price, in dollars?`,
+    `${old} ${sign} ${p}\\% ${DOT} ${old}`,
+    right,
+    [isUp ? old + p : old - p, part, isUp ? old - part : old + part],
+    `${p} percent of ${old} is ${f(part)}, and ${f(`${old} ${sign} ${part} = ${right}`)}. ` +
+      `In one step: ${f(`${old} ${DOT} ${over(isUp ? 100 + p : 100 - p, 100)}`)}.`,
+  );
+}
+
+/** A fraction between 0 and 1 in lowest terms. */
+function proper(rng) {
+  const d = rng.int(2, 9);
+  return lowest(rng.int(1, d - 1), d);
+}
+
+const FRACTION = 'Work this out. Give a fraction in simplest form.';
+const fractionAnswer = (tex, n, d, wrong, why) =>
+  math(
+    FRACTION,
+    tex,
+    frac(n, d),
+    slash(n, d),
+    [...wrong, [n + 1, d], [n + 2, d], [n + 3, d], [n + 4, d]].filter((w) => w[1]).map((w) => frac(...w)),
+    why,
+    'simplest',
+  );
+const reduced = (top, bottom) => (lowest(top, bottom)[1] === bottom ? '' : ` In simplest form that is ${f(frac(top, bottom))}.`);
+
+function fractionAdd(rng) {
+  const [[a, b], [c, d]] = [proper(rng), proper(rng)];
+  const isMinus = rng.int(0, 1) === 1;
+  const common = (b * d) / gcd(b, d);
+  const [left, other] = [(a * common) / b, (c * common) / d];
+  const top = isMinus ? left - other : left + other;
+  const both = isMinus ? a - c : a + c;
+  const sign = isMinus ? '-' : '+';
+  return fractionAnswer(
+    `${frac(a, b)} ${sign} ${frac(c, d)}`,
+    top,
+    common,
+    [
+      [both, b + d],
+      [both, common],
+      [a * c, b * d],
+    ],
+    `Give both the same bottom, ${f(common)}: ${f(`${over(left, common)} ${sign} ${over(other, common)} = ${over(top, common)}`)}.${reduced(top, common)}`,
+  );
+}
+
+function fractionTimes(rng) {
+  const [[a, b], [c, d]] = [proper(rng), proper(rng)];
+  if (rng.int(0, 1)) {
+    return fractionAnswer(
+      `${frac(a, b)} ${DOT} ${frac(c, d)}`,
+      a * c,
+      b * d,
+      [
+        [a * d, b * c],
+        [a + c, b + d],
+        [a * c, b + d],
+      ],
+      `Multiply the tops and the bottoms: ${f(over(a * c, b * d))}.${reduced(a * c, b * d)}`,
+    );
+  }
+  return fractionAnswer(
+    `${frac(a, b)} \\div ${frac(c, d)}`,
+    a * d,
+    b * c,
+    [
+      [a * c, b * d],
+      [b * c, a * d],
+      [a + d, b + c],
+    ],
+    `Dividing by a fraction is multiplying by it upside down: ${f(`${frac(a, b)} ${DOT} ${over(d, c)} = ${over(a * d, b * c)}`)}.${reduced(a * d, b * c)}`,
+  );
+}
+
+function signedPower(rng) {
+  const [base, n] = [rng.int(2, 5), rng.int(2, 4)];
+  const value = base ** n;
+  if (rng.int(0, 1)) {
+    const isEven = n % 2 === 0;
+    const right = isEven ? value : -value;
+    return whole(
+      'Work this out.',
+      `(-${base})^${n}`,
+      right,
+      [-right, -base * n, base * n],
+      `The minus sign is inside the parentheses, so it is multiplied ${n} times too. ` +
+        `An ${isEven ? 'even' : 'odd'} number of minus signs gives a ${isEven ? 'positive' : 'negative'} number: ${f(right)}.`,
+    );
+  }
+  return whole(
+    'Work this out.',
+    `-${base}^${n}`,
+    -value,
+    [value, -base * n, base * n],
+    `Without parentheses the power belongs to ${f(base)} alone: ${f(`${base}^${n} = ${value}`)}. The minus sign comes after that: ${f(-value)}.`,
+  );
+}
+
+function powerRules(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 6)];
+  const ask = 'Write this as one power of x.';
+  const powers = (ns) => ns.map((k) => `x^{${k}}`);
+  if (rng.int(0, 1)) {
+    const c = rng.int(2, a + b - 2);
+    const n = a + b - c;
+    return math(
+      ask,
+      `\\frac{x^${a} ${DOT} x^${b}}{x^${c}}`,
+      `x^{${n}}`,
+      `x^${n}`,
+      powers([a * b - c, a + b + c, a * b, n + 1, n + 2, n + 3].filter((k) => k > 1)),
+      `Multiplying powers of the same number adds the exponents, and dividing subtracts them: ${f(`${a} + ${b} - ${c} = ${n}`)}.`,
+      'simplest',
+    );
+  }
+  const n = a * b;
+  return math(
+    ask,
+    `(x^${a})^${b}`,
+    `x^{${n}}`,
+    `x^${n}`,
+    powers([a + b, a ** b < 100 ? a ** b : n + a, n + b, n + 1, n + 3]),
+    `A power of a power multiplies the exponents: ${f(`${a} ${DOT} ${b} = ${n}`)}.`,
+    'simplest',
+  );
+}
+
+function eqOne(rng) {
+  if (rng.int(0, 1)) {
+    const [x, b] = [nonzero(rng, -15, 15), nonzero(rng, -15, 15)];
+    const wrong = [
+      [x + 2 * b, 1],
+      [-x, 1],
+    ];
+    return xIs(SOLVE, `${poly([1, b])} = ${x + b}`, x, 1, wrong, `${undo(b)} both sides: ${f(`x = ${x}`)}.`);
+  }
+  const [x, a] = [nonzero(rng, -12, 12), rng.int(2, 9)];
+  const wrong = [
+    [a * x - a, 1],
+    [-x, 1],
+    [a * x + a, 1],
+  ];
+  return xIs(SOLVE, `${poly([a, 0])} = ${a * x}`, x, 1, wrong, `Divide both sides by ${f(a)}: ${f(`x = ${x}`)}.`);
+}
+
+function eqTwo(rng) {
+  const [first, b, x] = [nonzero(rng, -9, 9), nonzero(rng, -15, 15), nonzero(rng, -12, 12)];
+  const a = abs(first) === 1 ? 2 : first;
+  const c = a * x + b;
+  return xIs(
+    SOLVE,
+    `${poly([a, b])} = ${c}`,
+    x,
+    1,
+    [
+      [c + b, a],
+      [-x, 1],
+      [c - b - a, 1],
+    ],
+    `${undo(b)} both sides: ${f(`${poly([a, 0])} = ${c - b}`)}. Then divide both sides by ${f(a)}: ${f(`x = ${x}`)}.`,
+  );
+}
+
+function eqParen(rng) {
+  const [a, b, x] = [rng.int(2, 9), nonzero(rng, -9, 9), nonzero(rng, -12, 12)];
+  const c = a * (x + b);
+  return xIs(
+    SOLVE,
+    `${a}${bracket(1, b)} = ${c}`,
+    x,
+    1,
+    [
+      [c - b, a],
+      [x + 2 * b, 1],
+      [-x, 1],
+    ],
+    `Divide both sides by ${f(a)}: ${f(`${poly([1, b])} = ${x + b}`)}. ${undo(b)} both sides: ${f(`x = ${x}`)}. ` +
+      `Multiplying out first, ${f(`${poly([a, a * b])} = ${c}`)}, works too.`,
+  );
+}
+
+/** The steps for ax + b = cx + d. */
+function twoSides(a, b, c, d) {
+  const move = c > 0 ? `Subtract ${f(poly([c, 0]))} from` : `Add ${f(poly([-c, 0]))} to`;
+  const divide = a - c === 1 ? '' : ` Divide both sides by ${f(a - c)}: ${f(`x = ${frac(d - b, a - c)}`)}.`;
+  return `${move} both sides: ${f(`${poly([a - c, b])} = ${d}`)}. ${undo(b)} both sides: ${f(`${poly([a - c, 0])} = ${d - b}`)}.${divide}`;
+}
+
+function eqBoth(rng) {
+  const [c, more, b, x] = [nonzero(rng, -6, 6), rng.int(1, 7), nonzero(rng, -12, 12), nonzero(rng, -9, 9)];
+  const a = c + more || 1;
+  const d = (a - c) * x + b;
+  const wrong = [
+    [d + b, a - c],
+    [-x, 1],
+    [d - b, a + c || 1],
+  ];
+  return xIs(SOLVE, `${poly([a, b])} = ${poly([c, d])}`, x, 1, wrong, twoSides(a, b, c, d));
+}
+
+function eqRatio(rng) {
+  const [c, b, last] = [nonzero(rng, -5, 5), nonzero(rng, -12, 12), nonzero(rng, -12, 12)];
+  const a = c + rng.int(2, 9) || 7;
+  const d = (mod(last - b, a - c) === 0 ? last + 1 : last) || a - c + 1;
+  const wrong = [
+    [a - c, d - b || 1],
+    [b - d, a - c],
+    [d + b, a - c],
+  ];
+  return xIs('Solve for x. Give a fraction or an exact decimal.', `${poly([a, b])} = ${poly([c, d])}`, d - b, a - c, wrong, twoSides(a, b, c, d));
+}
+
+function eqFraction(rng) {
+  const [a, b, q] = [rng.int(2, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const c = q + b;
+  const part = `\\frac{x}{${a}}`;
+  return xIs(
+    SOLVE,
+    `${part} ${nextNumber(b)} = ${c}`,
+    a * q,
+    1,
+    [
+      [a * c - b, 1],
+      [q, a],
+      [a * (c + b), 1],
+      [q, 1],
+    ],
+    `${undo(b)} both sides: ${f(`${part} = ${q}`)}. Multiply both sides by ${f(a)}: ${f(`x = ${a * q}`)}.`,
+  );
+}
+
+const SIGN_TEX = { '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge' };
+const TURNED = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+const STRICT = { '<': '<=', '>': '>=', '<=': '<', '>=': '>' };
+
+function inequality(rng) {
+  const [first, b, x, sign] = [nonzero(rng, -9, 9), nonzero(rng, -12, 12), nonzero(rng, -9, 9), rng.pick(Object.keys(SIGN_TEX))];
+  const a = abs(first) === 1 ? -2 : first;
+  const c = a * x + b;
+  const way = a > 0 ? sign : TURNED[sign];
+  const turn = `divide both sides by ${f(a)}${a < 0 ? ', a negative number, so the sign turns around' : ''}`;
+  return math(
+    'Solve the inequality.',
+    `${poly([a, b])} ${SIGN_TEX[sign]} ${c}`,
+    `x ${SIGN_TEX[way]} ${x}`,
+    `x ${way} ${x}`,
+    [`x ${SIGN_TEX[TURNED[way]]} ${x}`, `x ${SIGN_TEX[way]} ${-x}`, `x ${SIGN_TEX[STRICT[way]]} ${x}`],
+    `${undo(b)} both sides: ${f(`${poly([a, 0])} ${SIGN_TEX[sign]} ${c - b}`)}. Then ${turn}: ${f(`x ${SIGN_TEX[way]} ${x}`)}.`,
+  );
+}
+
+function system(rng) {
+  const [x, y, a, c, b] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)];
+  const [e, g] = [a * x + b * y, c * x - b * y];
+  const size = b === 1 ? '' : b;
+  const near = [
+    [y, x],
+    [-x, y],
+    [x, -y],
+    [-x, -y],
+    [x + 1, y],
+    [x, y + 1],
+    [x + 1, y + 1],
+  ];
+  return math(
+    'Solve for x and y. Type the answer like x = 1, y = 2.',
+    `\\begin{cases} ${poly([a, 0])} + ${size}y = ${e} \\\\ ${poly([c, 0])} - ${size}y = ${g} \\end{cases}`,
+    `x = ${x},\\ y = ${y}`,
+    `x = ${x}, y = ${y}`,
+    near.map(([p, q]) => `x = ${p},\\ y = ${q}`),
+    `Add the two equations, and y falls out: ${f(`${poly([a + c, 0])} = ${e + g}`)}. Divide by ${f(a + c)}: ${f(`x = ${x}`)}. ` +
+      `Put it into the first equation: ${f(`${a * x} + ${poly([b, 0], 'y')} = ${e}`)}, so ${f(`y = ${y}`)}.`,
+  );
+}
+
+/** Two different numbers, neither 0, that don't add up to 0. */
+function pairOf(rng, low, high) {
+  const a = nonzero(rng, low, high);
+  let b = nonzero(rng, low, high);
+  while (a === b || a === -b) b = b + 1 || 1;
+  return [a, b];
+}
+
+function expandTwo(rng) {
+  const [a, b] = pairOf(rng, -9, 9);
+  const right = poly([1, a + b, a * b]);
+  return math(
+    'Multiply out.',
+    `${bracket(1, a)}${bracket(1, b)}`,
+    right,
+    right,
+    [poly([1, 0, a * b]), poly([1, a * b, a + b]), poly([1, -a - b, a * b]), poly([1, a + b, -a * b])],
+    `Multiply each part of one by each part of the other: ${f(`${poly([1, b, 0])} ${nextX(a)} ${nextNumber(a * b)}`)}. ` +
+      `The two middle parts add up to ${f(poly([a + b, 0]))}.`,
+    'expanded',
+  );
+}
+
+function factorCommon(rng) {
+  const [k, top, bottom] = [rng.int(2, 9), rng.int(1, 7), nonzero(rng, -9, 9)];
+  const [a, b] = [top / gcd(top, bottom), bottom / gcd(top, bottom)];
+  const right = `${k}${bracket(a, b)}`;
+  return math(
+    'Factor out the greatest common factor.',
+    poly([k * a, k * b]),
+    right,
+    right,
+    [`${k}${bracket(a, k * b)}`, `${k}${bracket(a, -b)}`, `${k}${bracket(k * a, b)}`, `${k}${bracket(a + 1, b)}`, `${k + 1}${bracket(a, b)}`],
+    `${f(k)} is the largest number that goes into both ${f(k * a)} and ${f(abs(k * b))}. Divide each part by it and write the rest in parentheses.`,
+    'factored',
+  );
+}
+
+const findPair = (a, b) => `Look for two numbers with the product ${f(a * b)} and the sum ${f(a + b)}: ${f(a)} and ${f(b)}.`;
+
+function factorQuad(rng) {
+  const [a, b] = pairOf(rng, -9, 9);
+  const right = bracket(1, a) + bracket(1, b);
+  return math(
+    'Factor.',
+    poly([1, a + b, a * b]),
+    right,
+    right,
+    [bracket(1, -a) + bracket(1, -b), bracket(1, a) + bracket(1, -b), bracket(1, -a) + bracket(1, b)],
+    `${findPair(a, b)} So it is ${f(right)}. Multiply it out to check.`,
+    'factored',
+  );
+}
+
+function factorSquares(rng) {
+  const [top, bottom] = [rng.pick([1, 1, 2, 2, 3, 5]), rng.int(1, 11)];
+  const [a, b] = [top / gcd(top, bottom), bottom / gcd(top, bottom)];
+  const right = bracket(a, b) + bracket(a, -b);
+  return math(
+    'Factor.',
+    poly([a * a, 0, -b * b]),
+    right,
+    right,
+    [
+      `${bracket(a, -b)}^2`,
+      `${bracket(a, b)}^2`,
+      a > 1 ? bracket(a * a, b) + bracket(1, -b) : bracket(1, b * b) + bracket(1, -1),
+      bracket(a, b + 1) + bracket(a, -b - 1),
+    ],
+    `A difference of two squares: ${f('A^2 - B^2 = (A + B)(A - B)')}. Here ${f(`A = ${poly([a, 0])}`)} and ${f(`B = ${b}`)}.`,
+    'factored',
+  );
+}
+
+const FIND_ALL = 'Solve for x. Give every solution, like x = 1 or x = 2.';
+
+/** An equation with two solutions, the smaller one first. */
+function roots(tex, pair, wrong, why) {
+  const show = (both, make, word) => {
+    const [low, high] = [...both].sort((p, q) => p[0] / p[1] - q[0] / q[1]);
+    return `x = ${make(...low)}${word}x = ${make(...high)}`;
+  };
+  const word = '\\text{ or }';
+  return math(
+    FIND_ALL,
+    tex,
+    show(pair, frac, word),
+    show(pair, slash, ' or '),
+    wrong.map((w) => show(w, frac, word)),
+    why,
+  );
+}
+
+function quadFactor(rng) {
+  const [r, s] = pairOf(rng, -9, 9);
+  const both = (p, q) => [
+    [p, 1],
+    [q, 1],
+  ];
+  return roots(
+    `${poly([1, -r - s, r * s])} = 0`,
+    both(r, s),
+    [both(-r, -s), both(r, -s), both(-r, s)],
+    `${findPair(-r, -s)} So ${f(`${bracket(1, -r)}${bracket(1, -s)} = 0`)}, ` +
+      `and a product is 0 when one of its parts is: ${f(`x = ${r}`)} or ${f(`x = ${s}`)}.`,
+  );
+}
+
+function quadSquare(rng) {
+  const [m, k] = [nonzero(rng, -9, 9), rng.int(1, 9)];
+  const around = (middle, by) => [
+    [middle + by, 1],
+    [middle - by, 1],
+  ];
+  return roots(
+    `${bracket(1, -m)}^2 = ${k * k}`,
+    around(m, k),
+    [around(-m, k), around(m, k * k), around(0, k), around(m, k + 1), around(m, k + 2)],
+    `Take the root of both sides, with both signs: ${f(`${poly([1, -m])} = \\pm ${k}`)}. That gives ${f(`x = ${m + k}`)} and ${f(`x = ${m - k}`)}.`,
+  );
+}
+
+function quadLead(rng) {
+  const [a, r, last] = [rng.pick([2, 3, 5]), nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const b = (mod(last, a) === 0 ? last + 1 : last) || 1;
+  const both = (p, q, s) => [
+    [p, q],
+    [s, 1],
+  ];
+  return roots(
+    `${poly([a, -a * r - b, b * r])} = 0`,
+    both(b, a, r),
+    [both(-b, a, -r), both(b, 1, r), both(-b, a, r), both(b, a, -r)],
+    `It factors into ${f(`${bracket(a, -b)}${bracket(1, -r)} = 0`)}. ` +
+      `The first part is 0 at ${f(`x = ${frac(b, a)}`)}, the second at ${f(`x = ${r}`)}. The quadratic formula gives the same.`,
+  );
+}
+
+function quadFormula(rng) {
+  const [p, d] = [nonzero(rng, -6, 6), rng.pick([2, 3, 5, 6, 7, 10, 11, 13])];
+  const pair = (m, n) => `x = ${m} - \\sqrt{${n}}\\text{ or }x = ${m} + \\sqrt{${n}}`;
+  return math(
+    'Solve for x. Give every solution, with exact roots such as sqrt(2).',
+    `${poly([1, 2 * p, p * p - d])} = 0`,
+    pair(-p, d),
+    `x = ${-p} - sqrt(${d}) or x = ${-p} + sqrt(${d})`,
+    [pair(p, d), pair(-2 * p, 4 * d), pair(-p, p * p + d), pair(-p, d + 1)],
+    `Two whole numbers don't work here, so complete the square: ${f(`${bracket(1, p)}^2 = ${d}`)}. ` +
+      `Then ${f(`${poly([1, p])} = \\pm \\sqrt{${d}}`)}. The quadratic formula gives the same.`,
+  );
+}
+
 const kind = (topic, category, difficulty, make, isTyped = true) => Object.freeze({ topic, category, difficulty, make, isTyped });
 
 export const KINDS = Object.freeze({
@@ -694,6 +1280,30 @@ export const KINDS = Object.freeze({
   'longest-match': kind('routing', 'Reading the routing table', 'advanced', longestMatch),
   'ospf-path': kind('routing', 'OSPF cost', 'advanced', ospfPath),
   'eigrp-metric': kind('routing', 'EIGRP metric', 'expert', eigrpMetric),
+  'order-ops': kind('arithmetic', 'Order of operations', 'entry', orderOps),
+  negatives: kind('arithmetic', 'Negative numbers', 'entry', negatives),
+  'percent-of': kind('arithmetic', 'Percentages', 'entry', percentOf),
+  'percent-change': kind('arithmetic', 'Percentages', 'intermediate', percentChange),
+  'fraction-add': kind('arithmetic', 'Fractions', 'intermediate', fractionAdd),
+  'fraction-times': kind('arithmetic', 'Fractions', 'intermediate', fractionTimes),
+  'signed-power': kind('arithmetic', 'Powers', 'intermediate', signedPower),
+  'power-rules': kind('arithmetic', 'Powers', 'advanced', powerRules),
+  'eq-one': kind('equations', 'One and two steps', 'entry', eqOne),
+  'eq-two': kind('equations', 'One and two steps', 'entry', eqTwo),
+  'eq-paren': kind('equations', 'Parentheses and fractions', 'intermediate', eqParen),
+  'eq-fraction': kind('equations', 'Parentheses and fractions', 'intermediate', eqFraction),
+  'eq-both': kind('equations', 'Letters on both sides', 'intermediate', eqBoth),
+  'eq-ratio': kind('equations', 'Letters on both sides', 'advanced', eqRatio),
+  inequality: kind('equations', 'Inequalities', 'advanced', inequality),
+  system: kind('equations', 'Two equations', 'expert', system),
+  'expand-two': kind('quadratics', 'Multiplying out', 'entry', expandTwo),
+  'factor-common': kind('quadratics', 'Factoring', 'entry', factorCommon),
+  'factor-quad': kind('quadratics', 'Factoring', 'intermediate', factorQuad),
+  'factor-squares': kind('quadratics', 'Factoring', 'intermediate', factorSquares),
+  'quad-factor': kind('quadratics', 'Quadratic equations', 'intermediate', quadFactor),
+  'quad-square': kind('quadratics', 'Quadratic equations', 'intermediate', quadSquare),
+  'quad-lead': kind('quadratics', 'Quadratic equations', 'advanced', quadLead),
+  'quad-formula': kind('quadratics', 'Quadratic equations', 'expert', quadFormula),
 });
 
 /** The topic with this id, e.g. "subnetting". */
@@ -723,7 +1333,7 @@ export function buildQuestion(id) {
   const question = { id, type: 'multiple-choice', prompt: made.prompt };
   if (parsed.isTyped) {
     Object.assign(question, { type: 'command', accept: made.accept ?? [made.right], shell: made.shell ?? 'answer>' });
-    for (const key of ['match', 'language']) if (made[key]) question[key] = made[key];
+    for (const key of ['match', 'form', 'language']) if (made[key]) question[key] = made[key];
   } else {
     const wrong = unique([...rng.shuffled(made.wrong), ...(made.more ?? [])])
       .filter((w) => w !== made.right)

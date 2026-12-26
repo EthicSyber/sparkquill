@@ -282,6 +282,23 @@ Longer tracks that end in full-scale projects, released in stages next to the mi
 - ✅ `sparkquill share` and `sparkquill import-link` in the terminal
 - ✅ Removed `sparkquill convert`, `sparkquill.legacy` and `scripts/import_legacy.py` (deprecated in 1.6.0)
 
+## Math 🔨
+
+Your ask: a full set of math tools, then all of math from the basics to the most advanced, with each topic building on the one before.
+
+- ✅ **Math tools and objects** (v2.18.0): exact numbers, equations with steps, calculus, matrices, statistics and more, the same in Python and in the browser; formulas, answers marked as math, graphs you can move, endless practice, and every math error on `SparkQuillError`
+- ⬜ **Algebra, unit 1: solving equations**: the first unit of the Mathematics school in the Academy
+- ⬜ **Before algebra**: whole numbers, fractions, decimals, negative numbers, ratios and percentages
+- ⬜ **Algebra**: lines and graphs, systems, inequalities, powers, polynomials, factoring, quadratics
+- ⬜ **Geometry**: angles, triangles, proofs, circles, area and volume, coordinates
+- ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
+- ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits
+- ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
+- ⬜ **Statistics and probability**
+- ⬜ **Linear algebra, discrete math and number theory**
+- ⬜ **Beyond**: real analysis, abstract algebra, topology and numerical methods
+- 💭 A site of its own for mathematics, built on SparkQuill
+
 ## After v2.0 💭
 
 - ✅ Share a lab by link, the same way (v2.1.0)

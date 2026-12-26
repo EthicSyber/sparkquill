@@ -116,6 +116,7 @@ test.describe('every theme is accessible', () => {
         'achievements.html',
         'terminal.html',
         'sql.html',
+        'math.html',
         'data.html',
         'academy/javascript/j02-values-and-types',
       ]) {

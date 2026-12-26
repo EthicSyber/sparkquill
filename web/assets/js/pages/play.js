@@ -1,6 +1,7 @@
 /** Play page (play.html?deck=<id>): setup → questions → results. */
+import '../core/math/kit.js';
 import { VERSION, boot } from '../ui/shell.js';
-import { h, mount, $, param, richText, exhibit, download, DIFFICULTY_LABEL } from '../ui/dom.js';
+import { h, mount, $, param, richText, exhibit, download, mathLine, mathWords, typedMath, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { showFault, toastError } from '../ui/fault.js';
 import { answersCsv } from '../core/stats.js';
 import { STUDY_PREFIX, loadDeck, loadStudyDeck } from '../core/decks.js';
@@ -10,10 +11,11 @@ import { GENERATE_PREFIX, generateQuestions, generatedDeck, topicOptions } from 
 import { MAX_EXAM_MINUTES, QuizSession, deckCategories, deckDifficulties, examPace, mockPlan } from '../core/engine.js';
 import { BOX_DAYS, STUDY_KINDS, isFlagged, loadFlags, recordAnswer, setFlag } from '../core/study.js';
 import { answerIds, matchingOptions, rightText } from '../core/schema.js';
-import { trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
+import { FORM_NOTES, MATH_MODE, trim, caseSensitiveFor, MAX_INPUT } from '../core/matching.js';
 import { Keys, awardQuiz, recordResult } from '../core/storage.js';
 import { awardPanel, topicPanel } from '../ui/profile.js';
 import { showUnlocked } from '../ui/achievements.js';
+import { mathPad, showReading } from '../ui/mathpad.js';
 import { makeSortable } from '../ui/reorder.js';
 import { localDay } from '../core/gamify.js';
 import { isSparkQuillError } from '../core/errors.js';
@@ -59,8 +61,32 @@ function picture({ file, alt }) {
   return h('div', { class: 'picture', tabindex: '0', role: 'group', 'aria-label': 'Picture' }, h('img', { src: `decks/images/${file}`, alt }));
 }
 
+/** The graph of a question. Its code loads with the first one. */
+function graphBox(text) {
+  const box = h('div', { class: 'graph-box' });
+  import('../ui/graph.js').then(({ graphView }) => mount(box, graphView(text)), toastError);
+  return box;
+}
+
+/** A question in one line: its first line, with the formula below it. */
+function heading(prompt) {
+  const [first, , second] = prompt.split('\n');
+  return second?.startsWith('$`') ? `${first} ${second}` : first;
+}
+
+/** What a question shows below its text. */
+const exhibits = (question) => [
+  question.code ? exhibit(question.code) : null,
+  question.image ? picture(question.image) : null,
+  question.graph ? graphBox(question.graph) : null,
+];
+
+/** What someone typed, or what counts as right, the way it reads best. */
+const answerText = (question, text) => (question.match === MATH_MODE && text ? typedMath(text) : codeText(text || '—'));
+
 /** How the right answer of a typed question reads. A regex question shows its example, or else its patterns. */
 function acceptedCode(question) {
+  if (question.match === MATH_MODE) return typedMath(question.example || question.accept[0]);
   if (question.example) return codeText(question.example);
   if (question.match === 'regex') return codeText(`pattern ${question.accept.join('  |  ')}`);
   return question.accept.flatMap((a, i) => [i ? ' or ' : '', codeText(a)]);
@@ -303,7 +329,7 @@ boot(async ({ store }) => {
   }
 
   function timeOutVerdict(text) {
-    return h('div', { class: 'verdict verdict--fail' }, h('strong', {}, 'TIME OUT'), h('span', {}, ` ${text}`));
+    return h('div', { class: 'verdict verdict--fail' }, h('strong', {}, 'TIME OUT'), h('span', {}, ' ', text));
   }
 
   function setKeys(fn) {
@@ -647,7 +673,7 @@ boot(async ({ store }) => {
         { class: 'choice', dataset: { choice: choice.id } },
         h('input', { type: inputType, name: 'choice', value: choice.id, disabled: answered }),
         h('span', { class: 'choice__key', 'aria-hidden': 'true' }, KEYS[i] || ''),
-        h('span', { class: 'choice__text' }, choice.text),
+        h('span', { class: 'choice__text' }, mathLine(choice.text)),
       ),
     );
 
@@ -681,8 +707,8 @@ boot(async ({ store }) => {
       mount(
         feedback,
         result.timedOut
-          ? timeOutVerdict(`The clock ran out. Correct answer: ${rightText(question)}`)
-          : verdict(result.correct, ` Correct answer: ${rightText(question)}`),
+          ? timeOutVerdict(mathLine(`The clock ran out. Correct answer: ${rightText(question)}`))
+          : verdict(result.correct, mathLine(` Correct answer: ${rightText(question)}`)),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
         reviewNote(result),
         reportLink(question),
@@ -778,7 +804,7 @@ boot(async ({ store }) => {
       const right = isOrdering ? `Correct order: ${rightText(question)}` : 'The right matches are in green.';
       mount(
         feedback,
-        result.timedOut ? timeOutVerdict(`The clock ran out. ${right}`) : verdict(result.correct, ` ${right}`),
+        result.timedOut ? timeOutVerdict(mathLine(`The clock ran out. ${right}`)) : verdict(result.correct, mathLine(` ${right}`)),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
         reviewNote(result),
         reportLink(question),
@@ -838,7 +864,7 @@ boot(async ({ store }) => {
         {
           type: 'button',
           class: 'icon-btn',
-          'aria-label': `Move ${choice.text} ${word}`,
+          'aria-label': `Move ${mathWords(choice.text)} ${word}`,
           disabled: isDone || to < 0 || to >= order.length,
           onclick: () => move(from, to, word),
         },
@@ -853,7 +879,7 @@ boot(async ({ store }) => {
             { class: 'order-item', dataset: { choice: c.id } },
             h('span', { class: 'drag-handle', 'aria-hidden': 'true', title: 'Drag to reorder' }, '⋮⋮'),
             h('span', { class: 'choice__key', 'aria-hidden': 'true' }, String(i + 1)),
-            h('span', { class: 'choice__text' }, c.text),
+            h('span', { class: 'choice__text' }, mathLine(c.text)),
             h('span', { class: 'order-item__tools' }, button(c, i, i - 1, 'up', '↑'), button(c, i, i + 1, 'down', '↓')),
           ),
         ),
@@ -866,7 +892,7 @@ boot(async ({ store }) => {
       order = next;
       draw();
       submitBtn.disabled = false;
-      live.textContent = `${moved.text} is now number ${to + 1} of ${order.length}.`;
+      live.textContent = `${mathWords(moved.text)} is now number ${to + 1} of ${order.length}.`;
       if (word === null) return;
       // Keep the focus on the button that was used, or on the other one at the end of the list.
       const [up, down] = list.children[to].querySelectorAll('button');
@@ -894,11 +920,11 @@ boot(async ({ store }) => {
     const rows = question.choices.map((c) => {
       const select = h(
         'select',
-        { 'aria-label': `Match for ${c.text}` },
+        { 'aria-label': `Match for ${mathWords(c.text)}` },
         h('option', { value: '' }, 'Choose…'),
-        options.map((o, i) => h('option', { value: String(i) }, o)),
+        options.map((o, i) => h('option', { value: String(i) }, mathWords(o))),
       );
-      return { choice: c, select, el: h('li', { class: 'pair' }, h('span', { class: 'pair__text' }, c.text), select) };
+      return { choice: c, select, el: h('li', { class: 'pair' }, h('span', { class: 'pair__text' }, mathLine(c.text)), select) };
     });
     const list = h(
       'ul',
@@ -917,7 +943,8 @@ boot(async ({ store }) => {
           select.value = given === undefined ? '' : String(options.indexOf(given));
           select.disabled = true;
           el.classList.add(given === choice.pair ? 'is-correct' : 'is-wrong');
-          if (given !== choice.pair) el.append(h('span', { class: 'pair__right' }, h('span', { class: 'visually-hidden' }, 'Right match: '), choice.pair));
+          if (given !== choice.pair)
+            el.append(h('span', { class: 'pair__right' }, h('span', { class: 'visually-hidden' }, 'Right match: '), mathLine(choice.pair)));
         }
       },
     };
@@ -999,8 +1026,7 @@ boot(async ({ store }) => {
         tags,
       ),
       h('div', { id: 'q-prompt', class: 'prompt', tabindex: '-1' }, richText(question.prompt)),
-      question.code ? exhibit(question.code) : null,
-      question.image ? picture(question.image) : null,
+      exhibits(question),
       body,
       h('p', { class: 'kbd-hint' }, hint),
     );
@@ -1010,7 +1036,8 @@ boot(async ({ store }) => {
     setKeys(null);
     const { number, total, question, response } = session.current();
     const answered = Boolean(response);
-    const shell = question.shell || DEFAULT_SHELL[question.language] || '>';
+    const isMath = question.match === MATH_MODE;
+    const shell = question.shell || DEFAULT_SHELL[question.language] || (isMath ? '=' : '>');
     const limit = answered ? null : session.timeLimit(question);
     const clock = limit || session.examMinutes ? countdown(limit) : null;
     let elapsed = () => 0;
@@ -1036,7 +1063,7 @@ boot(async ({ store }) => {
         'div',
         { class: 'terminal__bar', 'aria-hidden': 'true' },
         h('span', { class: 'terminal__dots' }),
-        h('span', { class: 'terminal__lang' }, LANGUAGE_LABEL[question.language] || 'Terminal'),
+        h('span', { class: 'terminal__lang' }, LANGUAGE_LABEL[question.language] || (isMath ? 'Math' : 'Terminal')),
       ),
       h(
         'label',
@@ -1045,18 +1072,31 @@ boot(async ({ store }) => {
         input,
       ),
     );
-    const submitBtn = h('button', { class: 'btn btn--primary', type: 'submit', disabled: true }, session.examMinutes ? 'Next question' : 'Run');
+    const submitBtn = h(
+      'button',
+      { class: 'btn btn--primary', type: 'submit', disabled: true },
+      session.examMinutes ? 'Next question' : isMath ? 'Check' : 'Run',
+    );
+    const reading = isMath ? h('p', { class: 'math-read' }) : null;
+    const pad = isMath && !answered ? mathPad(input) : null;
     const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const form = h(
       'form',
       { class: 'question-form', novalidate: true, autocomplete: 'off' },
       terminal,
+      pad,
+      reading,
       feedback,
       h('div', { class: 'actions' }, submitBtn, leaveButton()),
     );
 
     input.addEventListener('input', () => {
-      if (!session.isAnswered) submitBtn.disabled = !trim(input.value);
+      if (session.isAnswered) return;
+      submitBtn.disabled = !trim(input.value);
+      if (isMath) {
+        showReading(reading, input.value);
+        mount(feedback);
+      }
     });
 
     if (isMultiline) {
@@ -1079,6 +1119,8 @@ boot(async ({ store }) => {
       clock?.remove();
       input.value = result.input || input.value;
       input.disabled = true;
+      pad?.remove();
+      if (isMath) showReading(reading, input.value);
       terminal.classList.add(result.correct ? 'is-correct' : 'is-wrong');
       const late = result.timedOut && result.input;
       mount(
@@ -1092,15 +1134,22 @@ boot(async ({ store }) => {
           h(
             'span',
             { class: 'accepted__label' },
-            question.example
-              ? 'Example answer: '
-              : question.match === 'regex'
-                ? 'Accepted pattern (regex): '
-                : question.accept.length > 1
-                  ? 'Accepted answers: '
-                  : 'Accepted answer: ',
+            isMath
+              ? 'Right answer: '
+              : question.example
+                ? 'Example answer: '
+                : question.match === 'regex'
+                  ? 'Accepted pattern (regex): '
+                  : question.accept.length > 1
+                    ? 'Accepted answers: '
+                    : 'Accepted answer: ',
           ),
-          (question.example ? [question.example] : question.accept).map((a) => h(a.includes('\n') ? 'pre' : 'code', { class: 'accepted__item' }, a)),
+          isMath
+            ? [
+                h('span', { class: 'accepted__item' }, acceptedCode(question)),
+                question.form && question.form !== 'any' ? null : h('span', { class: 'accepted__label' }, 'Anything equal to it counts.'),
+              ]
+            : (question.example ? [question.example] : question.accept).map((a) => h(a.includes('\n') ? 'pre' : 'code', { class: 'accepted__item' }, a)),
         ),
         result.explanation ? richText(result.explanation, 'rich explanation') : null,
         reviewNote(result),
@@ -1118,9 +1167,22 @@ boot(async ({ store }) => {
       guard((event) => {
         event.preventDefault();
         if (session.isAnswered) goOn();
+        else if (isMath) tryMath();
         else submitAnswer(input.value, elapsed, showOutcome);
       }),
     );
+
+    /** Math that can't be read, or isn't yet in the form asked for, gets another try. */
+    function tryMath() {
+      try {
+        submitAnswer(input.value, elapsed, showOutcome);
+      } catch (err) {
+        if (!isSparkQuillError(err) || err.code !== 'SQ_QUIZ_ANSWER_INVALID') throw err;
+        const isClose = err.message === FORM_NOTES[question.form];
+        mount(feedback, h('p', { class: ['math-note', isClose && 'is-close'] }, `${err.message} ${err.hint ?? ''}`));
+        input.focus();
+      }
+    }
 
     const mode = question.match || 'command';
     const caseNote = caseSensitiveFor(mode, question.caseSensitive) ? 'Case matters.' : 'Case is ignored.';
@@ -1130,6 +1192,7 @@ boot(async ({ store }) => {
       code: `Spaces around symbols are ignored. ${caseNote}`,
       exact: `Must match exactly, apart from outer spaces. ${caseNote}`,
       regex: `Several forms are accepted. ${caseNote}`,
+      math: 'Type x^2 for a power, 3/4 for a fraction and sqrt(2) for a root.',
     };
     mount(
       stage,
@@ -1144,7 +1207,7 @@ boot(async ({ store }) => {
           ' ',
           isMultiline ? [h('kbd', {}, 'Ctrl'), ' or ', h('kbd', {}, '⌘'), ' + '] : null,
           h('kbd', {}, 'Enter'),
-          session.examMinutes ? ' next' : ' run / next',
+          session.examMinutes ? ' next' : isMath ? ' check / next' : ' run / next',
         ],
         clock,
       ),
@@ -1167,17 +1230,21 @@ boot(async ({ store }) => {
     return h(
       'details',
       { class: ['review__item', a.isCorrect && 'is-right'] },
-      h('summary', {}, question.prompt.split('\n')[0]),
+      h('summary', {}, mathLine(heading(question.prompt))),
       richText(question.prompt),
-      question.code ? exhibit(question.code) : null,
-      question.image ? picture(question.image) : null,
-      h('div', { class: a.isCorrect ? 'review__right' : 'review__wrong' }, typed ? ['You typed: ', codeText(a.given || '—')] : `You: ${a.given || '—'}`, note),
+      exhibits(question),
+      h(
+        'div',
+        { class: a.isCorrect ? 'review__right' : 'review__wrong' },
+        typed ? ['You typed: ', answerText(question, a.given)] : mathLine(`You: ${a.given || '—'}`),
+        note,
+      ),
       a.isCorrect
         ? null
         : h(
             'div',
             { class: 'review__right' },
-            typed ? [question.example ? 'Example: ' : 'Accepted: ', acceptedCode(question)] : `Answer: ${rightText(question)}`,
+            typed ? [question.example ? 'Example: ' : 'Accepted: ', acceptedCode(question)] : mathLine(`Answer: ${rightText(question)}`),
           ),
       question.explanation ? richText(question.explanation, 'rich explanation') : null,
       h('div', { class: 'actions review__actions' }, flagButton(question)),

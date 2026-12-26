@@ -1,0 +1,471 @@
+/**
+ * Marking a typed answer as math: `1/2`, `0.5` and `2/4` are the same, and so
+ * are `x + 3` and `3 + x`. Mirrors src/sparkquill/mathkit/answer.py, where what
+ * can be compared is listed.
+ */
+import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
+import { gcdBig, sortBy } from './rational.js';
+import { NEG_INF, coefficients, factor, factorPoly, onlyThese, polyGcd, polyOf } from './algebra.js';
+import { INF, content, evalf, expand, fromTree, has, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym } from './expr.js';
+import { parse, same } from './syntax.js';
+
+const kids = (t) => t.slice(1).filter(Array.isArray);
+const lone = (t) => (t[0] === 'sym' ? t[1] : null);
+
+/** `3 ± 2` as two trees. */
+function splitPm(t) {
+  if (t[0] === 'pm') {
+    return [
+      ['add', t[1], t[2]],
+      ['add', t[1], ['neg', t[2]]],
+    ];
+  }
+  for (let i = 1; i < t.length; i += 1) {
+    if (!Array.isArray(t[i])) continue;
+    const parts = splitPm(t[i]);
+    if (parts.length === 2) return parts.map((p) => t.map((x, k) => (k === i ? p : x)));
+  }
+  return [t];
+}
+
+const FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+
+// What a tree says: { kind, data, letter }. The kinds are those of _Read in the Python module.
+const made = (kind, data, letter = null) => ({ kind, data, letter });
+const valuesOf = (t) => splitPm(t).map(fromTree);
+const oneLetter = (parts) => parts.every((p) => p.kind === 'range' && p.letter === parts[0].letter);
+
+function read(t) {
+  const [kind] = t;
+  switch (kind) {
+    case 'word':
+      return made('word', t[1]);
+    case 'or': {
+      const parts = t.slice(1).map(read);
+      if (oneLetter(parts)) return made('range', merge(parts.flatMap((p) => p.data)), parts[0].letter);
+      if (parts.every((p) => p.kind === 'letters')) {
+        return made(
+          'cases',
+          parts.map((p) => p.data),
+        );
+      }
+      return join(parts);
+    }
+    case 'and': {
+      const parts = t.slice(1).map(read);
+      if (!oneLetter(parts)) return join(parts);
+      return made(
+        'range',
+        parts.slice(1).reduce((out, p) => both(out, p.data), parts[0].data),
+        parts[0].letter,
+      );
+    }
+    case 'seq':
+      return join(t.slice(1).map(read));
+    case 'rel':
+      return relation(t);
+    case 'group': {
+      const [, open, shut, ...inside] = t;
+      if (open === '{') return made('values', inside.flatMap(valuesOf));
+      if (open === '[' && inside.length && inside.every((r) => r[0] === 'group' && r[1] === '[')) {
+        return made(
+          'grid',
+          inside.map((r) => r.slice(3).map(fromTree)),
+        );
+      }
+      const fence = open + shut;
+      return made('point', inside.map(fromTree), inside.length !== 2 && fence === '[]' ? '()' : fence);
+    }
+    default:
+      return made('values', valuesOf(t));
+  }
+}
+
+/** Parts with commas or `or` between them. */
+function join(parts) {
+  if (parts.every((p) => p.kind === 'values')) {
+    const names = [...new Set(parts.map((p) => p.letter).filter(Boolean))].sort();
+    if (names.length < 2) {
+      return made(
+        'values',
+        parts.flatMap((p) => p.data),
+        names[0] || null,
+      );
+    }
+    if (parts.every((p) => p.letter && p.data.length === 1) && names.length === parts.length) {
+      return made('letters', new Map(parts.map((p) => [p.letter, p.data[0]])));
+    }
+  }
+  if (parts.every((p) => p.kind === 'point')) {
+    return made(
+      'points',
+      parts.map((p) => p.data),
+    );
+  }
+  throw new MathSyntaxError("That mix of answers can't be read.", { hint: 'Put commas between numbers, such as 2, -3.' });
+}
+
+function relation(t) {
+  const ops = t[1].split(' ');
+  const sides = t.slice(2);
+  if (ops.length === 1 && ops[0] === '=') {
+    const [a, b] = sides;
+    for (const [one, other] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const name = lone(one);
+      if (!name) continue;
+      const vs = valuesOf(other);
+      if (!vs.some((v) => letters(v).includes(name))) return made('values', vs, name);
+    }
+    return made('equation', sub(fromTree(a), fromTree(b)));
+  }
+  if (ops.includes('=') || ops.includes('!=')) {
+    if (ops.length === 1 && lone(sides[0])) {
+      const v = fromTree(sides[1]);
+      return made(
+        'range',
+        [
+          [NEG_INF, v, false, false],
+          [v, INF, false, false],
+        ],
+        lone(sides[0]),
+      );
+    }
+    throw new MathSyntaxError("That mix of signs can't be read.");
+  }
+  if (ops.length === 2 && lone(sides[1]) && ops[0][0] === ops[1][0]) {
+    let [low, high, a, b] = [fromTree(sides[0]), fromTree(sides[2]), ...ops];
+    if (a[0] === '>') [low, high, a, b] = [high, low, b, a];
+    return made('range', [[low, high, a.length === 2, b.length === 2]], lone(sides[1]));
+  }
+  if (ops.length !== 1) throw new MathSyntaxError("That chain of signs can't be read.", { hint: 'Write it like 1 < x <= 5.' });
+  let [op] = ops;
+  let [a, b] = sides;
+  if (!lone(a) && lone(b)) [a, b, op] = [b, a, FLIP[op]];
+  const name = lone(a);
+  const right = fromTree(b);
+  if (name && !letters(right).length) return made('range', [op[0] === '<' ? [NEG_INF, right, false, op === '<='] : [right, INF, op === '>=', false]], name);
+  const f = sub(fromTree(a), right);
+  return made('side', [op[0] === '<' ? f : neg(f), op.length === 2]);
+}
+
+const gapOf = (a, b) => (a.key === b.key ? 0 : evalf(a) - evalf(b));
+
+/** Ranges in order, with the ones that touch joined. */
+function merge(rs) {
+  const out = [];
+  for (const r of sortBy(rs, (v) => [evalf(v[0]), !v[2]])) {
+    const a = out.at(-1);
+    const gap = a ? gapOf(r[0], a[1]) : 1;
+    if (gap < 0 || (gap === 0 && (a[3] || r[2]))) {
+      const later = gapOf(r[1], a[1]);
+      if (later > 0 || (later === 0 && r[3])) out[out.length - 1] = [a[0], r[1], a[2], r[3]];
+    } else out.push(r);
+  }
+  return out;
+}
+
+function both(a, b) {
+  const out = [];
+  for (const p of a) {
+    for (const q of b) {
+      const [dl, dh] = [gapOf(p[0], q[0]), gapOf(p[1], q[1])];
+      const low = dl > 0 ? p : q;
+      const high = dh < 0 ? p : q;
+      const lowIn = dl === 0 ? p[2] && q[2] : low[2];
+      const highIn = dh === 0 ? p[3] && q[3] : high[3];
+      const gap = gapOf(high[1], low[0]);
+      if (gap > 0 || (gap === 0 && lowIn && highIn)) out.push([low[0], high[1], lowIn, highIn]);
+    }
+  }
+  return out;
+}
+
+// --- comparing --------------------------------------------------------------
+
+function close(a, b, tolerance) {
+  if (sameValue(a, b)) return true;
+  if (!tolerance || [a, b].some((v) => letters(v).length || has(v, '#i'))) return false;
+  try {
+    return Math.abs(evalf(a) - evalf(b)) <= tolerance * (1 + 1e-9);
+  } catch (err) {
+    onlyThese(err, MathError);
+    return false;
+  }
+}
+
+/** The same values in any order. A repeated one counts once. */
+function sameGroup(a, b, tolerance) {
+  const once = (vs) => vs.reduce((out, v) => (out.some((w) => sameValue(v, w)) ? out : [...out, v]), []);
+  const rest = once(b);
+  const typed = once(a);
+  if (typed.length !== rest.length) return false;
+  return typed.every((v) => {
+    const at = rest.findIndex((w) => close(v, w, tolerance));
+    if (at >= 0) rest.splice(at, 1);
+    return at >= 0;
+  });
+}
+
+const sameRow = (a, b, tolerance) => a.length === b.length && a.every((v, i) => close(v, b[i], tolerance));
+/** Every item of one list has a partner in the other, both ways. */
+const paired = (a, b, test) => a.length === b.length && a.every((p) => b.some((q) => test(p, q))) && b.every((q) => a.some((p) => test(p, q)));
+
+/** `k` with `a = k*b` for a plain number k that isn't 0. */
+function timesOf(a, b) {
+  a = expand(a);
+  b = expand(b);
+  const [c, rest] = splitCoef(a.kind === '+' ? a.args.at(-1) : a);
+  for (const t of b.kind === '+' ? b.args : [b]) {
+    const [d, other] = splitCoef(t);
+    if (other.key === rest.key && d.sign && c.sign) {
+      const k = c.div(d);
+      return sameValue(a, expand(mul(num(k), b))) ? k : null;
+    }
+  }
+  return null;
+}
+
+const sameEnd = (a, b, tolerance) => (has(a, '#inf') || has(b, '#inf') ? a.key === b.key : close(a, b, tolerance));
+const sameRanges = (a, b, tolerance) =>
+  a.length === b.length &&
+  a.every((p, i) => {
+    const q = b[i];
+    return p[2] === q[2] && p[3] === q[3] && sameEnd(p[0], q[0], tolerance) && sameEnd(p[1], q[1], tolerance);
+  });
+
+function asRange(r) {
+  if (r.kind === 'range') return r.data;
+  if (r.kind === 'point' && r.data.length === 2 && r.letter) return [[...r.data, r.letter[0] === '[', r.letter[1] === ']']];
+  return null;
+}
+
+function sameLetters(a, b, tolerance) {
+  return a.size === b.size && [...b].every(([name, v]) => a.has(name) && close(a.get(name), v, tolerance));
+}
+
+const inOrder = (map) => [...map.keys()].sort().map((n) => map.get(n));
+
+function matches(a, b, tolerance) {
+  const kinds = [a.kind, b.kind];
+  if (kinds.includes('word')) {
+    if (a.kind === b.kind) return a.data === b.data;
+    const [word, other] = b.kind === 'word' ? [b.data, a] : [a.data, b];
+    const r = asRange(other);
+    return word === 'all real numbers' && r !== null && r.length === 1 && r[0][0].key === NEG_INF.key && r[0][1].key === '#inf';
+  }
+  if (a.kind === 'point' && b.kind === 'point' && a.letter === b.letter) return sameRow(a.data, b.data, tolerance);
+  if (a.kind === 'points' && b.kind === 'points') return paired(a.data, b.data, (p, q) => sameRow(p, q, tolerance));
+  if (kinds.includes('range')) {
+    const [x, y] = [asRange(a), asRange(b)];
+    if (a.letter && b.letter && a.kind === b.kind && a.letter !== b.letter) return false;
+    return x !== null && y !== null && sameRanges(x, y, tolerance);
+  }
+  if (a.kind === 'values' && b.kind === 'values') {
+    if (a.letter && b.letter && a.letter !== b.letter) return sameEquation(a, b);
+    return sameGroup(a.data, b.data, tolerance) || sameEquation(a, b);
+  }
+  if (b.kind === 'letters') {
+    if (a.kind === 'letters') return sameLetters(a.data, b.data, tolerance);
+    return a.kind === 'point' && a.letter === '()' && sameRow(a.data, inOrder(b.data), tolerance);
+  }
+  if (a.kind === 'letters' && b.kind === 'point' && b.letter === '()') return sameRow(inOrder(a.data), b.data, tolerance);
+  if (kinds.includes('cases')) return a.kind === b.kind && paired(a.data, b.data, (p, q) => sameLetters(p, q, tolerance));
+  if (a.kind === 'side' && b.kind === 'side') {
+    const k = timesOf(a.data[0], b.data[0]);
+    return k !== null && k.sign > 0 && a.data[1] === b.data[1];
+  }
+  if (a.kind === 'grid' && b.kind === 'grid') return a.data.length === b.data.length && a.data.every((r, i) => sameRow(r, b.data[i], tolerance));
+  return sameEquation(a, b);
+}
+
+/** Equations in several letters. One in a single letter has to be solved, so `2x = 10` is not `x = 5`. */
+function sameEquation(a, b) {
+  const flat = (r) => {
+    if (r.kind === 'equation') return r.data;
+    return r.kind === 'values' && r.letter && r.data.length === 1 ? sub(sym(r.letter), r.data[0]) : null;
+  };
+  const [x, y] = [flat(a), flat(b)];
+  if (!x || !y) return false;
+  if (a.kind === 'values' && b.kind === 'values' && a.letter === b.letter) return false;
+  if (letters(y).length < 2 && b.kind === 'values') return false;
+  return timesOf(x, y) !== null;
+}
+
+// --- the way it is written --------------------------------------------------
+
+function wholeOf(t) {
+  if (t[0] === 'neg') {
+    const v = wholeOf(t[1]);
+    return v === null ? null : -v;
+  }
+  return t[0] === 'num' && !t[1].includes('.') ? BigInt(t[1]) : null;
+}
+
+/** Nothing left to work out: like terms collected, fractions reduced, no square factors under a root. */
+function isSimplest(t) {
+  const [kind] = t;
+  const parts = kids(t);
+  switch (kind) {
+    case 'num':
+    case 'sym':
+    case 'const':
+    case 'word':
+      return true;
+    case 'mixed': {
+      const [n, d] = [BigInt(t[2]), BigInt(t[3])];
+      return n > 0n && n < d && gcdBig(n, d) === 1n;
+    }
+    case 'add': {
+      const vs = parts.map(fromTree);
+      const rests = new Set(vs.map((v) => splitCoef(v)[1].key));
+      return rests.size === vs.length && !vs.some((v) => v.key === '0') && parts.every(isSimplest);
+    }
+    case 'neg':
+      return t[1][0] !== 'neg' && isSimplest(t[1]);
+    case 'mul': {
+      const vs = parts.map(fromTree);
+      if (vs.filter(isNum).length > 1 || vs.some((v) => ['0', '1', '-1'].includes(v.key))) return false;
+      const bases = [];
+      for (const v of vs) {
+        if (v.kind === '^' && isNum(v.args[1]) && !v.args[1].q.isInt && isNum(v.args[0]))
+          bases.push('root'); // two number roots belong under one
+        else if (letters(v).length) bases.push(v.kind === '^' ? v.args[0].key : v.key);
+      }
+      return new Set(bases).size === bases.length && parts.every(isSimplest);
+    }
+    case 'div':
+      return isReduced(t);
+    case 'pow':
+      return !isNum(fromTree(t)) && isSimplest(t[1]) && t[1][0] !== 'pow' && !['0', '1'].includes(fromTree(t[2]).key);
+    case 'call': {
+      const v = fromTree(t);
+      if (['sqrt', 'cbrt', 'root'].includes(t[1])) {
+        if (v.kind !== '^' && !(v.kind === '*' && !v.args.some(isNum))) return false;
+        return isSimplest(t[2]);
+      }
+      return (v.kind === 'f' || v.kind === '*') && parts.every(isSimplest);
+    }
+    case 'pm':
+      return parts.every((x) => same(x, ['num', '0']) || isSimplest(x));
+    case 'rel':
+    case 'seq':
+    case 'or':
+    case 'and':
+    case 'group':
+      return parts.every(isSimplest);
+    default:
+      return false;
+  }
+}
+
+function isReduced(t) {
+  const [a, b] = [fromTree(t[1]), fromTree(t[2])];
+  if (b.key === '1' || b.key === '-1' || a.key === '0' || (wholeOf(t[2]) ?? 0n) < 0n) return false;
+  const [ca, cb] = [content(a), content(b)];
+  if (!ca.isInt || !cb.isInt || gcdBig(ca.n, cb.n) !== 1n) return false;
+  const names = letters(b);
+  if (!names.length && !isNum(b)) return false; // a root below the line
+  if (names.length === 1 && same(letters(a), names)) {
+    const [p, q] = [polyOf(a, names[0]), polyOf(b, names[0])];
+    if (p && q && polyGcd(p, q).length > 1) return false;
+  } else if (letters(a).length) {
+    const shared = (n) => [a, b].every((v) => (coefficients(v, n) || [])[0]?.key === '0');
+    if (names.some(shared)) return false;
+  }
+  return isSimplest(t[1]) && isSimplest(t[2]);
+}
+
+function isExpanded(t) {
+  const [kind] = t;
+  const isSum = (x) => fromTree(x).kind === '+';
+  if (kind === 'pow' && isSum(t[1])) return false;
+  if (kind === 'mul' && t.slice(1).some(isSum)) return false;
+  if (kind === 'div' && isSum(t[1]) && isExpanded(t[1])) return isSimplest(t);
+  if (['rel', 'add', 'neg', 'mul', 'seq', 'or', 'group'].includes(kind)) return isSimplest(t) && kids(t).every(isExpanded);
+  return isSimplest(t);
+}
+
+function factorsOf(t) {
+  if (t[0] === 'mul') return t.slice(1).flatMap(factorsOf);
+  if (t[0] === 'neg') return [['num', '-1'], ...factorsOf(t[1])];
+  if (t[0] === 'pow' && (wholeOf(t[2]) ?? 0n) > 0n) return factorsOf(t[1]);
+  return [t];
+}
+
+/** A product of factors that can't be split further, with every common number in front. */
+function isFactored(t) {
+  if (t[0] === 'rel') return t.slice(2).every(isFactored);
+  if (t[0] === 'div') return isFactored(t[1]) && isFactored(t[2]);
+  return factorsOf(t).every((f) => {
+    if (f[1] === '-1') return true;
+    const v = fromTree(f);
+    if (v.kind !== '+') return true;
+    if (!content(v).is(1)) return false;
+    const names = letters(v);
+    if (names.length !== 1) return !names.some((n) => (coefficients(v, n) || [])[0]?.key === '0') && factor(v).kind === '+';
+    const p = polyOf(v, names[0]);
+    if (!p) return true;
+    const [, fs] = factorPoly(p);
+    return fs.length === 1 && fs[0][1] === 1;
+  });
+}
+
+/** Whether a tree is written in `form` (one of FORMS in ../matching.js). */
+export function inForm(t, form) {
+  if (form === 'simplest') return isSimplest(t);
+  if (form === 'expanded') return isExpanded(t);
+  return form !== 'factored' || isFactored(t);
+}
+
+const lower = (t) => (t[0] === 'sym' ? ['sym', t[1].toLowerCase()] : t.map((x) => (Array.isArray(x) ? lower(x) : x)));
+const hasCapital = (t) => (t[0] === 'sym' ? t[1] !== t[1].toLowerCase() : kids(t).some(hasCapital));
+const wantsList = (t) => ['seq', 'group', 'or'].includes(t[0]) || (t[0] === 'rel' && t.slice(2).some(wantsList));
+
+/** `right`, `form` or `wrong`. Throws a MathSyntaxError when `typed` can't be read. */
+export function checkAnswer(typed, accepted, form = 'any', tolerance = 0) {
+  const want = parse(accepted);
+  let got = parse(typed, undefined, { thousands: !wantsList(want) });
+  if (!hasCapital(want)) got = lower(got);
+  try {
+    if (!matches(read(got), read(want), tolerance)) return 'wrong';
+    return inForm(got, form) ? 'right' : 'form';
+  } catch (err) {
+    onlyThese(err, MathDomainError); // such as 1/0: readable, and never the answer
+    return 'wrong';
+  }
+}
+
+/** The best of `checkAnswer` over several accepted answers. */
+export function bestCheck(typed, accept, form = 'any', tolerance = 0) {
+  let best = 'wrong';
+  let trouble = null;
+  for (const a of accept) {
+    try {
+      const found = checkAnswer(typed, a, form, tolerance);
+      if (found === 'right') return found;
+      if (found === 'form') best = found;
+    } catch (err) {
+      onlyThese(err, MathError);
+      trouble = err;
+    }
+  }
+  if (trouble && best === 'wrong') throw trouble;
+  return best;
+}
+
+const NOT_YET = { simplest: 'is not in its simplest form', expanded: 'is not multiplied out', factored: 'is not fully factored' };
+
+/** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */
+export function answerProblem(accepted, form = 'any') {
+  try {
+    const t = parse(accepted);
+    read(t);
+    return inForm(t, form) ? null : NOT_YET[form];
+  } catch (err) {
+    onlyThese(err, MathError);
+    return `can't be read as math: ${err.message}`;
+  }
+}

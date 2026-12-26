@@ -5,13 +5,14 @@
  *   builder.html?from=<id>     → remix a built-in deck into a new custom deck
  */
 import { boot } from '../ui/shell.js';
-import { h, mount, $, param, download, DIFFICULTY_LABEL } from '../ui/dom.js';
+import '../core/math/kit.js';
+import { h, mount, $, param, download, typedMath, DIFFICULTY_LABEL } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
 import { bindText as bindField, field } from '../ui/form.js';
 import { makeSortable } from '../ui/reorder.js';
 import { openShareDialog } from '../ui/share.js';
 import { checkQuestion, validateDeck, slugify, DIFFICULTIES, LANGUAGES, LIMITS, DECK_SCHEMA } from '../core/schema.js';
-import { MATCH_MODES, isMatch, regexProblem } from '../core/matching.js';
+import { FORMS, FORM_NOTES, MATH_MODE, QUESTION_MODES, isMatch, judge, regexProblem } from '../core/matching.js';
 import { loadCustomDecks, saveCustomDeck, loadDeck, parseDeckText, deckToJson } from '../core/decks.js';
 import { joinAnswers, splitAnswers } from '../core/labdraft.js';
 import { createHistory } from '../core/history.js';
@@ -33,7 +34,17 @@ const MATCH_LABEL = {
   code: 'Code (loose spacing)',
   exact: 'Exact text',
   regex: 'Regular expression',
+  math: 'Math (1/2 = 0.5)',
 };
+const GRAPH_EXAMPLE = `alt: The line y = mx + b, with a slope and a starting height you can change.
+x: -5..5
+y: -5..5
+slider m = 1 (-3..3 step 0.5)
+slider b = 0 (-4..4 step 0.5)
+y = m*x + b
+point (0, b)
+show "Slope" = m`;
+const FORM_LABEL = { any: 'Any way', simplest: 'Simplest form', expanded: 'Multiplied out', factored: 'Factored' };
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',
   bash: 'Bash',
@@ -47,7 +58,7 @@ const LANGUAGE_LABEL = {
   kql: 'KQL',
   text: 'Plain text',
 };
-const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '', multiline: '', example: '' };
+const COMMAND_DEFAULTS = { shell: '', acceptText: '', match: 'command', caseMode: '', language: '', multiline: '', example: '', form: 'any', tolerance: '' };
 
 const CHOICES_LEGEND = {
   'multi-select': 'Choices (tick every correct one)',
@@ -115,7 +126,8 @@ function draftChoices(q) {
 }
 
 /** The accepted answers in the text box: one per line, or several lines each and parted by ---. */
-const acceptedIn = (q) => (q.multiline ? splitAnswers(`${q.acceptText || ''}\n---`) : (q.acceptText || '').split('\n').filter((line) => line.trim()));
+const isTall = (q) => Boolean(q.multiline) && q.match !== MATH_MODE;
+const acceptedIn = (q) => (isTall(q) ? splitAnswers(`${q.acceptText || ''}\n---`) : (q.acceptText || '').split('\n').filter((line) => line.trim()));
 
 /** Deck → editable draft. */
 function toDraft(deck, { asCopy = false } = {}) {
@@ -138,6 +150,7 @@ function toDraft(deck, { asCopy = false } = {}) {
       code: q.code || '',
       imageFile: q.image?.file || '',
       imageAlt: q.image?.alt || '',
+      graph: q.graph || '',
       category: q.category || '',
       difficulty: q.difficulty || '',
       explanation: q.explanation || '',
@@ -153,6 +166,8 @@ function toDraft(deck, { asCopy = false } = {}) {
       match: q.match || 'command',
       caseMode: q.caseSensitive === true ? 'yes' : q.caseSensitive === false ? 'no' : '',
       language: q.language || '',
+      form: q.form || 'any',
+      tolerance: q.tolerance ? String(q.tolerance) : '',
     })),
   };
 }
@@ -164,9 +179,15 @@ function toQuestion(q, fallbackId) {
     if ((q.shell || '').trim()) out.shell = q.shell;
     out.accept = acceptedIn(q);
     if (q.match && q.match !== 'command') out.match = q.match;
-    if (q.caseMode) out.caseSensitive = q.caseMode === 'yes';
-    if (q.language) out.language = q.language;
-    if (q.multiline) out.multiline = true;
+    if (q.match === MATH_MODE) {
+      if (q.form && q.form !== 'any') out.form = q.form;
+      const tolerance = String(q.tolerance ?? '').trim();
+      if (tolerance) out.tolerance = Number.isFinite(Number(tolerance)) ? Number(tolerance) : tolerance;
+    } else {
+      if (q.caseMode) out.caseSensitive = q.caseMode === 'yes';
+      if (q.language) out.language = q.language;
+      if (q.multiline) out.multiline = true;
+    }
     if ((q.example || '').trim()) out.example = q.example;
   } else if (q.type === 'matching') {
     out.choices = q.choices.map((c) => ({ id: c.id, text: c.text, pair: c.pair || '' }));
@@ -181,6 +202,7 @@ function toQuestion(q, fallbackId) {
   }
   if (q.code.trim()) out.code = q.code;
   if ((q.imageFile || '').trim() || (q.imageAlt || '').trim()) out.image = { file: q.imageFile.trim(), alt: q.imageAlt };
+  if ((q.graph || '').trim()) out.graph = q.graph;
   if (q.category.trim()) out.category = q.category;
   if (q.difficulty) out.difficulty = q.difficulty;
   if (q.explanation.trim()) out.explanation = q.explanation;
@@ -500,6 +522,42 @@ boot(async ({ store }) => {
     );
   }
 
+  /** The lines of a graph, and the graph they make. */
+  function graphEditor(q) {
+    const preview = h('div', { class: 'graph-box', 'aria-live': 'polite' });
+    const draw = () => {
+      if ((q.graph || '').trim()) import('../ui/graph.js').then(({ previewGraph }) => previewGraph(preview, q.graph), toastError);
+      else mount(preview);
+    };
+    const lines = bindText(
+      q,
+      'graph',
+      { rows: 6, maxlength: LIMITS.maxGraph, class: 'mono', spellcheck: 'false', placeholder: GRAPH_EXAMPLE },
+      'textarea',
+      draw,
+    );
+    draw();
+    const example = h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn--ghost btn--small',
+        onclick: () => {
+          lines.value = GRAPH_EXAMPLE;
+          lines.dispatchEvent(new Event('input', { bubbles: true }));
+        },
+      },
+      'Start from an example',
+    );
+    return h(
+      'div',
+      {},
+      field('Graph', lines, 'One thing to draw per line. The line "alt:" says in words what it shows. The Math guide on the Docs page lists every line.'),
+      (q.graph || '').trim() ? null : example,
+      preview,
+    );
+  }
+
   /** Fields for a typed-answer question, with a box to try answers against them. */
   function commandEditor(q) {
     const select = (key, options, labels, blank) => {
@@ -517,8 +575,10 @@ boot(async ({ store }) => {
       });
       return el;
     };
-    const tryInput = h(q.multiline ? 'textarea' : 'input', {
-      ...(q.multiline ? { rows: '3' } : { type: 'text' }),
+    const isMath = q.match === MATH_MODE;
+    const tall = isTall(q);
+    const tryInput = h(tall ? 'textarea' : 'input', {
+      ...(tall ? { rows: '3' } : { type: 'text' }),
       class: 'mono',
       spellcheck: 'false',
       autocomplete: 'off',
@@ -535,6 +595,8 @@ boot(async ({ store }) => {
       } else if (bad) {
         tryOut.textContent = `Pattern ${bad}`;
         tryOut.className = 'try__out is-bad';
+      } else if (isMath) {
+        tryMath(accept);
       } else {
         const caseSensitive = q.caseMode ? q.caseMode === 'yes' : null;
         const ok = isMatch(tryInput.value, accept, q.match || 'command', caseSensitive, { multiline: Boolean(q.multiline), language: q.language });
@@ -542,15 +604,30 @@ boot(async ({ store }) => {
         tryOut.className = `try__out ${ok ? 'is-ok' : 'is-bad'}`;
       }
     }
+    function tryMath(accept) {
+      const show = (isOk, ...words) => {
+        mount(tryOut, words);
+        tryOut.className = `try__out ${isOk ? 'is-ok' : 'is-bad'}`;
+      };
+      try {
+        const found = judge(tryInput.value, accept, q.form || 'any', Number(q.tolerance) || 0);
+        const read = [' It is read as ', typedMath(tryInput.value), '.'];
+        if (found === 'form') show(false, FORM_NOTES[q.form], read);
+        else show(found === 'right', found === 'right' ? '✓ accepted.' : '✕ not accepted.', read);
+      } catch (err) {
+        if (!isSparkQuillError(err)) throw err;
+        show(false, err.message);
+      }
+    }
     tryInput.addEventListener('input', tryIt);
     const acceptIn = bindText(
       q,
       'acceptText',
       {
-        rows: q.multiline ? 6 : 3,
+        rows: tall ? 6 : 3,
         class: 'mono',
         spellcheck: 'false',
-        placeholder: q.multiline ? 'interface g0/1\nno shutdown\n---' : 'show ip route\nsh ip ro',
+        placeholder: tall ? 'interface g0/1\nno shutdown\n---' : isMath ? 'x = 5' : 'show ip route\nsh ip ro',
       },
       'textarea',
     );
@@ -581,17 +658,30 @@ boot(async ({ store }) => {
           bindText(q, 'shell', { maxlength: LIMITS.maxShell, class: 'mono', spellcheck: 'false', placeholder: 'R1#, $, >>>' }),
           'Shown before the input.',
         ),
-        field('Language', select('language', LANGUAGES, LANGUAGE_LABEL, 'Not set')),
-        field('Matching', select('match', MATCH_MODES, MATCH_LABEL)),
-        field('Lines', linesSel, 'Several lines suit a config block or a short script.'),
-        field('Case', select('caseMode', ['yes', 'no'], { yes: 'Must match', no: 'Ignored' }, 'Mode default')),
+        field('Matching', select('match', QUESTION_MODES, MATCH_LABEL)),
+        isMath
+          ? [
+              field('Written', select('form', FORMS, FORM_LABEL), 'What the question asks for, such as "simplify" or "factor".'),
+              field(
+                'May be off by',
+                bindText(q, 'tolerance', { inputmode: 'decimal', maxlength: 12, placeholder: '0.01' }),
+                'For rounded answers. Blank: exact.',
+              ),
+            ]
+          : [
+              field('Language', select('language', LANGUAGES, LANGUAGE_LABEL, 'Not set')),
+              field('Lines', linesSel, 'Several lines suit a config block or a short script.'),
+              field('Case', select('caseMode', ['yes', 'no'], { yes: 'Must match', no: 'Ignored' }, 'Mode default')),
+            ],
       ),
       field(
         'Accepted answers',
         acceptIn,
-        q.multiline
+        tall
           ? `Up to ${LIMITS.maxAccept}. End each one with a line that says ---. Any one counts as correct.`
-          : `One per line, up to ${LIMITS.maxAccept}. Any one counts as correct.`,
+          : isMath
+            ? 'One is enough: anything equal to it counts. Several solutions go on one line, such as 2, -3.'
+            : `One per line, up to ${LIMITS.maxAccept}. Any one counts as correct.`,
       ),
       q.match === 'regex' || q.example
         ? field(
@@ -834,7 +924,7 @@ boot(async ({ store }) => {
             field(
               'Question',
               bindText(q, 'prompt', { name: 'prompt', rows: 3, maxlength: LIMITS.maxPrompt, required: true }, 'textarea'),
-              'Wrap `commands` in backticks for inline code.',
+              'Wrap `commands` in backticks for inline code, and math in $`x^2`$.',
             ),
             field(
               'Exhibit (optional)',
@@ -857,6 +947,7 @@ boot(async ({ store }) => {
                   ),
                 )
               : null,
+            h('details', { class: 'graph-editor', open: Boolean(q.graph) }, h('summary', {}, 'Graph or shape (optional)'), graphEditor(q)),
             q.type === 'command' ? commandEditor(q) : null,
             q.type === 'command'
               ? null

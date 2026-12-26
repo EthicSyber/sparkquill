@@ -133,6 +133,23 @@ test('a speed run, an SQL answer and an open data file are accessible', async ({
   await audit(page, 'data file');
 });
 
+test('math is accessible: the tools, a graph to move and a typed answer', async ({ page }) => {
+  await open(page, 'math.html#solve(x^2 = 2)');
+  await page.getByRole('button', { name: 'Draw the graph' }).click();
+  await expect(page.locator('.graph__svg')).toBeVisible();
+  await audit(page, 'math tools');
+  await open(page, 'docs/math.html');
+  await expect(page.getByRole('slider').first()).toBeVisible();
+  await audit(page, 'math guide');
+  await open(page, 'play.html?deck=generate:equations');
+  await page.getByLabel('Answers').selectOption('typed');
+  await page.getByRole('button', { name: 'Start run' }).click();
+  await page.locator('#typed-answer').fill('x = 1/2');
+  await audit(page, 'math question');
+  await page.keyboard.press('Enter');
+  await audit(page, 'math answer');
+});
+
 test('an error message is accessible', async ({ page, expectedProblems }) => {
   expectedProblems.push(/404/, /\[SparkQuill\] SQ_/);
   await open(page, 'play.html?deck=no-such-deck');

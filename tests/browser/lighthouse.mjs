@@ -27,6 +27,7 @@ const PAGES = [
   'docs.html',
   'docs/build-a-deck.html',
   'data.html',
+  'math.html#x^2 = 2',
 ];
 const PORT = 8098;
 const BASE = `http://127.0.0.1:${PORT}/sparkquill/`;

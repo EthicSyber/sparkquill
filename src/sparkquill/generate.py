@@ -1,4 +1,4 @@
-"""Questions made on the fly: subnetting, wildcard masks, number bases and routing.
+"""Questions made on the fly: subnetting, wildcard masks, number bases, routing and math.
 
 Mirrors ``web/assets/js/core/generate.js``. ``tests/fixtures/generate.json`` (written by
 ``scripts/make_fixtures.py``) is checked by both test suites, so the same id gives the
@@ -31,6 +31,7 @@ class Topic:
     id: str
     title: str
     about: str
+    tag: str = "networking"
 
 
 TOPICS = (
@@ -38,6 +39,9 @@ TOPICS = (
     Topic("wildcard", "Endless wildcard masks", "Wildcard masks and the ACL and OSPF lines that use them."),
     Topic("numbers", "Endless binary and hex", "Binary, decimal and hexadecimal, both ways, and powers of two."),
     Topic("routing", "Endless route selection", "Administrative distance, longest match, OSPF cost and the EIGRP metric."),
+    Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
+    Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
+    Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
 )
 
 
@@ -522,6 +526,410 @@ def _eigrp_metric(rng: Rng) -> Made:
                     f"fraction dropped, and {delay} ÷ 10 is {delay // 10}. 256 × {bandwidth + delay // 10} = {metric}.")
 
 
+# --- math ---------------------------------------------------------------------
+# Prompts and explanations hold formulas ($`...`$), typed answers are read as math.
+
+DOT, PM, ROOT, Y = "\\cdot", "\\pm", "\\sqrt", "y"
+
+
+def _f(tex: str) -> str:
+    """A formula in a sentence."""
+    return f"$`{tex}`$"
+
+
+def _poly(*coefs: int, letter: str = "x") -> str:
+    """``3x^2 - x + 5`` from 3, -1, 5."""
+    out = ""
+    for i, c in enumerate(coefs):
+        power = len(coefs) - 1 - i
+        if c == 0:
+            continue
+        x = "" if power == 0 else letter if power == 1 else f"{letter}^{power}"
+        size = "" if abs(c) == 1 and x else str(abs(c))
+        sign = (" - " if c < 0 else " + ") if out else "-" if c < 0 else ""
+        out += sign + size + x
+    return out or "0"
+
+
+def _nonzero(rng: Rng, low: int, high: int) -> int:
+    """A whole number from ``low`` to ``high`` that isn't 0."""
+    n = rng.int(low, high - 1)
+    return n if n < 0 else n + 1
+
+
+def _lowest(top: int, bottom: int) -> tuple[int, int]:
+    d = math.gcd(top, bottom) * (-1 if bottom < 0 else 1)
+    return top // d, bottom // d
+
+
+def _frac(top: int, bottom: int) -> str:
+    """A fraction in lowest terms, as TeX."""
+    n, d = _lowest(top, bottom)
+    if d == 1:
+        return str(n)
+    return f"{'-' if n < 0 else ''}\\frac{{{abs(n)}}}{{{d}}}"
+
+
+def _slash(top: int, bottom: int) -> str:
+    n, d = _lowest(top, bottom)
+    return str(n) if d == 1 else f"{n}/{d}"
+
+
+def _undo(b: int) -> str:
+    """How to move ``b`` to the other side."""
+    return f"Subtract {_f(str(b))} from" if b > 0 else f"Add {_f(str(-b))} to"
+
+
+def _math(ask: str, tex: str, right: str, accept: str, wrong: list[str], why: str, form: str = "") -> Made:
+    """A math question: an instruction, a formula in the middle, and formulas to choose from."""
+    made = {"prompt": f"{ask}\n\n{_f(tex)}", "right": _f(right), "accept": [accept], "match": "math", "wrong": [_f(w) for w in wrong], "why": why}
+    return {**made, "form": form} if form else made
+
+
+def _whole(ask: str, tex: str, right: int, wrong: list[int], why: str) -> Made:
+    """The same for an answer that is a whole number."""
+    return _math(ask, tex, str(right), str(right), [str(w) for w in [*wrong, right + 1, right - 1, right + 10]], why)
+
+
+def _x_is(ask: str, tex: str, n: int, d: int, wrong: list[tuple[int, int]], why: str) -> Made:
+    """An equation with the solution n/d."""
+    near = [*wrong, (n + d, d), (n - d, d), (n + 2 * d, d)]
+    return _math(ask, tex, f"x = {_frac(n, d)}", f"x = {_slash(n, d)}", [f"x = {_frac(*w)}" for w in near], why)
+
+
+def _order_ops(rng: Rng) -> Made:
+    a, b, c, d = rng.int(2, 12), rng.int(2, 9), rng.int(2, 9), rng.int(1, 12)
+    if rng.int(0, 1):
+        return _whole("Work this out.", f"{a} + {b} {DOT} {c} - {d}", a + b * c - d, [(a + b) * c - d, a + b * (c - d)],
+                      f"Multiplication comes before addition and subtraction: {_f(f'{b} {DOT} {c} = {b * c}')}. "
+                      f"Then go from left to right: {_f(f'{a} + {b * c} - {d} = {a + b * c - d}')}.")
+    return _whole("Work this out.", f"({a} + {b}) {DOT} {c} - {d}", (a + b) * c - d, [a + b * c - d, (a + b) * (c - d)],
+                  f"Parentheses come first: {_f(f'{a} + {b} = {a + b}')}. Then multiply, {_f(f'{a + b} {DOT} {c} = {(a + b) * c}')}, "
+                  f"and subtract last: {_f(f'{(a + b) * c} - {d} = {(a + b) * c - d}')}.")
+
+
+def _negatives(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -12, 12), rng.int(2, 12), rng.int(2, 12)
+    if rng.int(0, 1):
+        return _whole("Work this out.", f"{a} - (-{b}) - {c}", a + b - c, [a - b - c, a + b + c, -a + b - c],
+                      f"Subtracting a negative number is adding: {_f(f'{a} - (-{b}) = {a} + {b} = {a + b}')}. "
+                      f"Then {_f(f'{a + b} - {c} = {a + b - c}')}.")
+    return _whole("Work this out.", f"{a} + {b} {DOT} (-{c})", a - b * c, [a + b * c, (a + b) * -c, -a - b * c],
+                  f"A positive times a negative number is negative: {_f(f'{b} {DOT} (-{c}) = -{b * c}')}. "
+                  f"Then {_f(f'{a} - {b * c} = {a - b * c}')}.")
+
+
+def _percent_of(rng: Rng) -> Made:
+    p, n = rng.pick((5, 10, 15, 20, 25, 30, 40, 60, 75, 80)), 20 * rng.int(2, 30)
+    right = p * n // 100
+    return _whole(f"What is {p} percent of {n}?", f"{p}\\% {DOT} {n}", right, [n - right, right * 10, n + right],
+                  f"Percent means out of a hundred: {_f(f'{_over(p, 100)} {DOT} {n} = {right}')}.")
+
+
+def _percent_change(rng: Rng) -> Made:
+    p, old = rng.pick((5, 10, 15, 20, 25, 30, 40, 50)), 20 * rng.int(2, 30)
+    part = p * old // 100
+    if rng.int(0, 1):
+        return _whole(f"A price of {old} dollars goes up by {p} percent. What is the new price, in dollars?", f"{old} + {p}\\% {DOT} {old}",
+                      old + part, [old + p, part, old - part],
+                      f"{p} percent of {old} is {_f(str(part))}, and {_f(f'{old} + {part} = {old + part}')}. "
+                      f"In one step: {_f(f'{old} {DOT} {_over(100 + p, 100)}')}.")
+    return _whole(f"A price of {old} dollars goes down by {p} percent. What is the new price, in dollars?", f"{old} - {p}\\% {DOT} {old}",
+                  old - part, [old - p, part, old + part],
+                  f"{p} percent of {old} is {_f(str(part))}, and {_f(f'{old} - {part} = {old - part}')}. "
+                  f"In one step: {_f(f'{old} {DOT} {_over(100 - p, 100)}')}.")
+
+
+def _proper(rng: Rng) -> tuple[int, int]:
+    """A fraction between 0 and 1 in lowest terms."""
+    d = rng.int(2, 9)
+    n = rng.int(1, d - 1)
+    return _lowest(n, d)
+
+
+def _fraction_answer(ask: str, tex: str, n: int, d: int, wrong: list[tuple[int, int]], why: str) -> Made:
+    near = [*wrong, (n + 1, d), (n + 2, d), (n + 3, d), (n + 4, d)]
+    return _math(ask, tex, _frac(n, d), _slash(n, d), [_frac(*w) for w in near if w[1]], why, "simplest")
+
+
+def _fraction_add(rng: Rng) -> Made:
+    (a, b), (c, d) = _proper(rng), _proper(rng)
+    minus = rng.int(0, 1) == 1
+    common = b * d // math.gcd(b, d)
+    left, other = a * common // b, c * common // d
+    top = left - other if minus else left + other
+    sign = "-" if minus else "+"
+    why = (f"Give both the same bottom, {_f(str(common))}: "
+           f"{_f(f'{_over(left, common)} {sign} {_over(other, common)} = {_over(top, common)}')}.")
+    if _lowest(top, common)[1] != common:
+        why += f" In simplest form that is {_f(_frac(top, common))}."
+    return _fraction_answer("Work this out. Give a fraction in simplest form.", f"{_frac(a, b)} {sign} {_frac(c, d)}", top, common,
+                            [(a - c if minus else a + c, b + d), (a - c if minus else a + c, common), (a * c, b * d)], why)
+
+
+def _over(top: int, bottom: int) -> str:
+    """The fraction as it is, not in lowest terms."""
+    return f"{'-' if top < 0 else ''}\\frac{{{abs(top)}}}{{{bottom}}}"
+
+
+def _fraction_times(rng: Rng) -> Made:
+    (a, b), (c, d) = _proper(rng), _proper(rng)
+    ask = "Work this out. Give a fraction in simplest form."
+    if rng.int(0, 1):
+        why = f"Multiply the tops and the bottoms: {_f(_over(a * c, b * d))}."
+        if _lowest(a * c, b * d)[1] != b * d:
+            why += f" In simplest form that is {_f(_frac(a * c, b * d))}."
+        return _fraction_answer(ask, f"{_frac(a, b)} {DOT} {_frac(c, d)}", a * c, b * d, [(a * d, b * c), (a + c, b + d), (a * c, b + d)], why)
+    why = f"Dividing by a fraction is multiplying by it upside down: {_f(f'{_frac(a, b)} {DOT} {_over(d, c)} = {_over(a * d, b * c)}')}."
+    if _lowest(a * d, b * c)[1] != b * c:
+        why += f" In simplest form that is {_f(_frac(a * d, b * c))}."
+    return _fraction_answer(ask, f"{_frac(a, b)} \\div {_frac(c, d)}", a * d, b * c, [(a * c, b * d), (b * c, a * d), (a + d, b + c)], why)
+
+
+def _signed_power(rng: Rng) -> Made:
+    base, power = rng.int(2, 5), rng.int(2, 4)
+    value = base ** power
+    if rng.int(0, 1):
+        right = value if power % 2 == 0 else -value
+        return _whole("Work this out.", f"(-{base})^{power}", right, [-right, -base * power, base * power],
+                      f"The minus sign is inside the parentheses, so it is multiplied {power} times too. "
+                      f"An {'even' if power % 2 == 0 else 'odd'} number of minus signs gives a {'positive' if power % 2 == 0 else 'negative'} number: "
+                      f"{_f(str(right))}.")
+    return _whole("Work this out.", f"-{base}^{power}", -value, [value, -base * power, base * power],
+                  f"Without parentheses the power belongs to {_f(str(base))} alone: {_f(f'{base}^{power} = {value}')}. The minus sign comes after that: "
+                  f"{_f(str(-value))}.")
+
+
+def _power_rules(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 6)
+    ask = "Write this as one power of x."
+    if rng.int(0, 1):
+        c = rng.int(2, a + b - 2)
+        n = a + b - c
+        return _math(ask, f"\\frac{{x^{a} {DOT} x^{b}}}{{x^{c}}}", f"x^{{{n}}}", f"x^{n}",
+                     [f"x^{{{k}}}" for k in (a * b - c, a + b + c, a * b, n + 1, n + 2, n + 3) if k > 1],
+                     f"Multiplying powers of the same number adds the exponents, and dividing subtracts them: {_f(f'{a} + {b} - {c} = {n}')}.", "simplest")
+    return _math(ask, f"(x^{a})^{b}", f"x^{{{a * b}}}", f"x^{a * b}", [f"x^{{{k}}}" for k in (a + b, a ** b if a ** b < 100 else a * b + a, a * b + b, a * b + 1, a * b + 3)],
+                 f"A power of a power multiplies the exponents: {_f(f'{a} {DOT} {b} = {a * b}')}.", "simplest")
+
+
+SOLVE = "Solve for x."
+
+
+def _eq_one(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        x, b = _nonzero(rng, -15, 15), _nonzero(rng, -15, 15)
+        return _x_is(SOLVE, f"{_poly(1, b)} = {x + b}", x, 1, [(x + 2 * b, 1), (-x, 1)],
+                     f"{_undo(b)} both sides: {_f(f'x = {x}')}.")
+    x, a = _nonzero(rng, -12, 12), rng.int(2, 9)
+    return _x_is(SOLVE, f"{_poly(a, 0)} = {a * x}", x, 1, [(a * x - a, 1), (-x, 1), (a * x + a, 1)],
+                 f"Divide both sides by {_f(str(a))}: {_f(f'x = {x}')}.")
+
+
+def _eq_two(rng: Rng) -> Made:
+    a, b, x = _nonzero(rng, -9, 9), _nonzero(rng, -15, 15), _nonzero(rng, -12, 12)
+    a = 2 if a in (1, -1) else a
+    c = a * x + b
+    return _x_is(SOLVE, f"{_poly(a, b)} = {c}", x, 1, [(c + b, a), (-x, 1), (c - b - a, 1)],
+                 f"{_undo(b)} both sides: {_f(f'{_poly(a, 0)} = {c - b}')}. Then divide both sides by {_f(str(a))}: {_f(f'x = {x}')}.")
+
+
+def _eq_paren(rng: Rng) -> Made:
+    a, b, x = rng.int(2, 9), _nonzero(rng, -9, 9), _nonzero(rng, -12, 12)
+    c = a * (x + b)
+    return _x_is(SOLVE, f"{a}({_poly(1, b)}) = {c}", x, 1, [(c - b, a), (x + 2 * b, 1), (-x, 1)],
+                 f"Divide both sides by {_f(str(a))}: {_f(f'{_poly(1, b)} = {x + b}')}. {_undo(b)} both sides: {_f(f'x = {x}')}. "
+                 f"Multiplying out first, {_f(f'{_poly(a, a * b)} = {c}')}, works too.")
+
+
+def _two_sides(a: int, b: int, c: int, d: int) -> str:
+    """The steps for ax + b = cx + d."""
+    move = f"Subtract {_f(_poly(c, 0))} from" if c > 0 else f"Add {_f(_poly(-c, 0))} to"
+    divide = f" Divide both sides by {_f(str(a - c))}: {_f(f'x = {_frac(d - b, a - c)}')}." if a - c != 1 else ""
+    return (f"{move} both sides: {_f(f'{_poly(a - c, b)} = {d}')}. "
+            f"{_undo(b)} both sides: {_f(f'{_poly(a - c, 0)} = {d - b}')}.{divide}")
+
+
+def _eq_both(rng: Rng) -> Made:
+    c, more, b, x = _nonzero(rng, -6, 6), rng.int(1, 7), _nonzero(rng, -12, 12), _nonzero(rng, -9, 9)
+    a = c + more if c + more else c + more + 1
+    d = (a - c) * x + b
+    return _x_is(SOLVE, f"{_poly(a, b)} = {_poly(c, d)}", x, 1, [(d + b, a - c), (-x, 1), (d - b, a + c or 1)], _two_sides(a, b, c, d))
+
+
+def _eq_ratio(rng: Rng) -> Made:
+    c, b, d = _nonzero(rng, -5, 5), _nonzero(rng, -12, 12), _nonzero(rng, -12, 12)
+    a = c + rng.int(2, 9) or 7
+    if (d - b) % (a - c) == 0:
+        d += 1
+    d = d or a - c + 1
+    ask = "Solve for x. Give a fraction or an exact decimal."
+    return _x_is(ask, f"{_poly(a, b)} = {_poly(c, d)}", d - b, a - c, [(a - c, d - b or 1), (b - d, a - c), (d + b, a - c)], _two_sides(a, b, c, d))
+
+
+def _eq_fraction(rng: Rng) -> Made:
+    a, b, q = rng.int(2, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    c = q + b
+    over = f"\\frac{{x}}{{{a}}}"
+    return _x_is(SOLVE, f"{over} {_poly_next_number(b)} = {c}", a * q, 1, [(a * c - b, 1), (q, a), (a * (c + b), 1), (q, 1)],
+                 f"{_undo(b)} both sides: {_f(f'{over} = {q}')}. Multiply both sides by {_f(str(a))}: {_f(f'x = {a * q}')}.")
+
+
+SIGNS = ("<", ">", "<=", ">=")
+SIGN_TEX = {"<": "<", ">": ">", "<=": "\\le", ">=": "\\ge"}
+TURNED = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+
+
+def _inequality(rng: Rng) -> Made:
+    a, b, x, sign = _nonzero(rng, -9, 9), _nonzero(rng, -12, 12), _nonzero(rng, -9, 9), rng.pick(SIGNS)
+    a = -2 if a in (1, -1) else a
+    c = a * x + b
+    way = sign if a > 0 else TURNED[sign]
+    strict = {"<": "<=", ">": ">=", "<=": "<", ">=": ">"}[way]
+    turn = f"divide both sides by {_f(str(a))}, a negative number, so the sign turns around" if a < 0 else f"divide both sides by {_f(str(a))}"
+    return _math("Solve the inequality.", f"{_poly(a, b)} {SIGN_TEX[sign]} {c}", f"x {SIGN_TEX[way]} {x}", f"x {way} {x}",
+                 [f"x {SIGN_TEX[TURNED[way]]} {x}", f"x {SIGN_TEX[way]} {-x}", f"x {SIGN_TEX[strict]} {x}"],
+                 f"{_undo(b)} both sides: {_f(f'{_poly(a, 0)} {SIGN_TEX[sign]} {c - b}')}. Then {turn}: {_f(f'x {SIGN_TEX[way]} {x}')}.")
+
+
+def _two_letters(a: int, b: int) -> str:
+    """``3x - y`` from 3, -1."""
+    size = "" if abs(b) == 1 else str(abs(b))
+    return f"{_poly(a, 0)} {'-' if b < 0 else '+'} {size}y"
+
+
+def _system(rng: Rng) -> Made:
+    x, y = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    a, c, b = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    e, f = a * x + b * y, c * x - b * y
+    tex = f"\\begin{{cases}} {_two_letters(a, b)} = {e} \\\\ {_two_letters(c, -b)} = {f} \\end{{cases}}"
+    share = f" Divide by {_f(str(a + c))}: {_f(f'x = {x}')}."
+    near = [(y, x), (-x, y), (x, -y), (-x, -y), (x + 1, y), (x, y + 1), (x + 1, y + 1)]
+    right = f"x = {x},\\ y = {y}"
+    return _math("Solve for x and y. Type the answer like x = 1, y = 2.", tex, right, f"x = {x}, y = {y}", [f"x = {p},\\ y = {q}" for p, q in near],
+                 f"Add the two equations, and y falls out: {_f(f'{_poly(a + c, 0)} = {e + f}')}.{share} "
+                 f"Put it into the first equation: {_f(f'{a * x} + {_poly(b, 0, letter=Y)} = {e}')}, so {_f(f'y = {y}')}.")
+
+
+def _pair_of(rng: Rng, low: int, high: int) -> tuple[int, int]:
+    """Two different numbers, neither 0, that don't add up to 0."""
+    a, b = _nonzero(rng, low, high), _nonzero(rng, low, high)
+    while a == b or a == -b:
+        b = b + 1 if b + 1 else 1
+    return a, b
+
+
+def _bracket(*coefs: int) -> str:
+    return f"({_poly(*coefs)})"
+
+
+def _expand_two(rng: Rng) -> Made:
+    a, b = _pair_of(rng, -9, 9)
+    right = _poly(1, a + b, a * b)
+    return _math("Multiply out.", f"{_bracket(1, a)}{_bracket(1, b)}", right, right,
+                 [_poly(1, 0, a * b), _poly(1, a * b, a + b), _poly(1, -a - b, a * b), _poly(1, a + b, -a * b)],
+                 f"Multiply each part of one by each part of the other: {_f(f'{_poly(1, b, 0)} {_poly_next(a)} {_poly_next_number(a * b)}')}. "
+                 f"The two middle parts add up to {_f(_poly(a + b, 0))}.", "expanded")
+
+
+def _poly_next(a: int) -> str:
+    """The x term that follows another term: ``+ 3x``."""
+    return f"{'-' if a < 0 else '+'} {_poly(abs(a), 0)}"
+
+
+def _poly_next_number(n: int) -> str:
+    return f"{'-' if n < 0 else '+'} {abs(n)}"
+
+
+def _factor_common(rng: Rng) -> Made:
+    k, a, b = rng.int(2, 9), rng.int(1, 7), _nonzero(rng, -9, 9)
+    d = math.gcd(a, b)
+    a, b = a // d, b // d
+    right = f"{k}{_bracket(a, b)}"
+    return _math("Factor out the greatest common factor.", _poly(k * a, k * b), right, right,
+                 [f"{k}{_bracket(a, k * b)}", f"{k}{_bracket(a, -b)}", f"{k}{_bracket(k * a, b)}", f"{k}{_bracket(a + 1, b)}", f"{k + 1}{_bracket(a, b)}"],
+                 f"{_f(str(k))} is the largest number that goes into both {_f(str(k * a))} and {_f(str(abs(k * b)))}. "
+                 f"Divide each part by it and write the rest in parentheses.", "factored")
+
+
+def _find_pair(a: int, b: int) -> str:
+    return (f"Look for two numbers with the product {_f(str(a * b))} and the sum {_f(str(a + b))}: "
+            f"{_f(str(a))} and {_f(str(b))}.")
+
+
+def _factor_quad(rng: Rng) -> Made:
+    a, b = _pair_of(rng, -9, 9)
+    right = _bracket(1, a) + _bracket(1, b)
+    return _math("Factor.", _poly(1, a + b, a * b), right, right,
+                 [_bracket(1, -a) + _bracket(1, -b), _bracket(1, a) + _bracket(1, -b), _bracket(1, -a) + _bracket(1, b)],
+                 f"{_find_pair(a, b)} So it is {_f(right)}. Multiply it out to check.", "factored")
+
+
+def _factor_squares(rng: Rng) -> Made:
+    a, b = rng.pick((1, 1, 2, 2, 3, 5)), rng.int(1, 11)
+    d = math.gcd(a, b)
+    a, b = a // d, b // d
+    right = _bracket(a, b) + _bracket(a, -b)
+    return _math("Factor.", _poly(a * a, 0, -b * b), right, right,
+                 [_bracket(a, -b) + "^2", _bracket(a, b) + "^2", _bracket(a * a, b) + _bracket(1, -b) if a > 1 else _bracket(1, b * b) + _bracket(1, -1),
+                  _bracket(a, b + 1) + _bracket(a, -b - 1)],
+                 f"A difference of two squares: {_f('A^2 - B^2 = (A + B)(A - B)')}. Here {_f(f'A = {_poly(a, 0)}')} and {_f(f'B = {b}')}.", "factored")
+
+
+def _roots(ask: str, tex: str, first: tuple[int, int], second: tuple[int, int], wrong: list, why: str) -> Made:
+    """An equation with two solutions, the smaller one first."""
+    def show(pair, make, word) -> str:
+        low, high = sorted(pair, key=lambda r: r[0] / r[1])
+        return f"x = {make(*low)}{word}x = {make(*high)}"
+    word = "\\text{ or }"
+    return _math(ask, tex, show((first, second), _frac, word), show((first, second), _slash, " or "), [show(w, _frac, word) for w in wrong], why)
+
+
+FIND_ALL = "Solve for x. Give every solution, like x = 1 or x = 2."
+
+
+def _quad_factor(rng: Rng) -> Made:
+    r, s = _pair_of(rng, -9, 9)
+    return _roots(FIND_ALL, f"{_poly(1, -r - s, r * s)} = 0", (r, 1), (s, 1),
+                  [((-r, 1), (-s, 1)), ((r, 1), (-s, 1)), ((-r, 1), (s, 1))],
+                  f"{_find_pair(-r, -s)} So {_f(f'{_bracket(1, -r)}{_bracket(1, -s)} = 0')}, "
+                  f"and a product is 0 when one of its parts is: {_f(f'x = {r}')} or {_f(f'x = {s}')}.")
+
+
+def _quad_square(rng: Rng) -> Made:
+    h, k = _nonzero(rng, -9, 9), rng.int(1, 9)
+    return _roots(FIND_ALL, f"{_bracket(1, -h)}^2 = {k * k}", (h + k, 1), (h - k, 1),
+                  [((-h + k, 1), (-h - k, 1)), ((h + k * k, 1), (h - k * k, 1)), ((k, 1), (-k, 1)), ((h + k + 1, 1), (h - k - 1, 1)),
+                   ((h + k + 2, 1), (h - k - 2, 1))],
+                  f"Take the root of both sides, with both signs: {_f(f'{_poly(1, -h)} = {PM} {k}')}. "
+                  f"That gives {_f(f'x = {h + k}')} and {_f(f'x = {h - k}')}.")
+
+
+def _quad_lead(rng: Rng) -> Made:
+    a, r, b = rng.pick((2, 3, 5)), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    b = b + 1 if b % a == 0 else b
+    b = b or 1
+    # (ax - b)(x - r) = 0
+    left, right = _bracket(a, -b), _bracket(1, -r)
+    return _roots(FIND_ALL, f"{_poly(a, -a * r - b, b * r)} = 0", (b, a), (r, 1),
+                  [((-b, a), (-r, 1)), ((b, 1), (r, 1)), ((-b, a), (r, 1)), ((b, a), (-r, 1))],
+                  f"It factors into {_f(f'{left}{right} = 0')}. "
+                  f"The first part is 0 at {_f(f'x = {_frac(b, a)}')}, the second at {_f(f'x = {r}')}. The quadratic formula gives the same.")
+
+
+def _quad_formula(rng: Rng) -> Made:
+    p, d = _nonzero(rng, -6, 6), rng.pick((2, 3, 5, 6, 7, 10, 11, 13))
+    q = p * p - d
+
+    def pair(m: int, n: int) -> str:
+        return f"x = {m} - \\sqrt{{{n}}}\\text{{ or }}x = {m} + \\sqrt{{{n}}}"
+
+    return _math("Solve for x. Give every solution, with exact roots such as sqrt(2).", f"{_poly(1, 2 * p, q)} = 0", pair(-p, d),
+                 f"x = {-p} - sqrt({d}) or x = {-p} + sqrt({d})", [pair(p, d), pair(-2 * p, 4 * d), pair(-p, p * p + d), pair(-p, d + 1)],
+                 f"Two whole numbers don't work here, so complete the square: {_f(f'{_bracket(1, p)}^2 = {d}')}. "
+                 f"Then {_f(f'{_poly(1, p)} = {PM} {ROOT}{{{d}}}')}. The quadratic formula gives the same.")
+
+
 @dataclass(frozen=True)
 class Kind:
     topic: str
@@ -570,6 +978,30 @@ KINDS: dict[str, Kind] = {
     "longest-match": Kind("routing", "Reading the routing table", "advanced", _longest_match),
     "ospf-path": Kind("routing", "OSPF cost", "advanced", _ospf_path),
     "eigrp-metric": Kind("routing", "EIGRP metric", "expert", _eigrp_metric),
+    "order-ops": Kind("arithmetic", "Order of operations", "entry", _order_ops),
+    "negatives": Kind("arithmetic", "Negative numbers", "entry", _negatives),
+    "percent-of": Kind("arithmetic", "Percentages", "entry", _percent_of),
+    "percent-change": Kind("arithmetic", "Percentages", "intermediate", _percent_change),
+    "fraction-add": Kind("arithmetic", "Fractions", "intermediate", _fraction_add),
+    "fraction-times": Kind("arithmetic", "Fractions", "intermediate", _fraction_times),
+    "signed-power": Kind("arithmetic", "Powers", "intermediate", _signed_power),
+    "power-rules": Kind("arithmetic", "Powers", "advanced", _power_rules),
+    "eq-one": Kind("equations", "One and two steps", "entry", _eq_one),
+    "eq-two": Kind("equations", "One and two steps", "entry", _eq_two),
+    "eq-paren": Kind("equations", "Parentheses and fractions", "intermediate", _eq_paren),
+    "eq-fraction": Kind("equations", "Parentheses and fractions", "intermediate", _eq_fraction),
+    "eq-both": Kind("equations", "Letters on both sides", "intermediate", _eq_both),
+    "eq-ratio": Kind("equations", "Letters on both sides", "advanced", _eq_ratio),
+    "inequality": Kind("equations", "Inequalities", "advanced", _inequality),
+    "system": Kind("equations", "Two equations", "expert", _system),
+    "expand-two": Kind("quadratics", "Multiplying out", "entry", _expand_two),
+    "factor-common": Kind("quadratics", "Factoring", "entry", _factor_common),
+    "factor-quad": Kind("quadratics", "Factoring", "intermediate", _factor_quad),
+    "factor-squares": Kind("quadratics", "Factoring", "intermediate", _factor_squares),
+    "quad-factor": Kind("quadratics", "Quadratic equations", "intermediate", _quad_factor),
+    "quad-square": Kind("quadratics", "Quadratic equations", "intermediate", _quad_square),
+    "quad-lead": Kind("quadratics", "Quadratic equations", "advanced", _quad_lead),
+    "quad-formula": Kind("quadratics", "Quadratic equations", "expert", _quad_formula),
 }
 
 _ID = re.compile(r"^([a-z0-9-]+)-([tc])-([0-9a-f]{8})$")
@@ -594,7 +1026,7 @@ def build_question(question_id: str) -> dict[str, Any]:
     question: dict[str, Any] = {"id": question_id, "type": "multiple-choice", "prompt": made["prompt"]}
     if m.group(2) == "t":
         question.update(type="command", accept=made.get("accept", [made["right"]]), shell=made.get("shell", "answer>"))
-        for key in ("match", "language"):
+        for key in ("match", "form", "language"):
             if key in made:
                 question[key] = made[key]
     else:
@@ -652,5 +1084,5 @@ def generate_deck(topic: str, count: int = 20, **options: Any) -> Deck:
     """A deck of new questions (the options of :func:`generate_questions`), ready to play or save."""
     about = _topic(topic)
     questions = tuple(Question._from_valid(q) for q in generate_questions(topic, count, **options))
-    return Deck(id=f"generated-{about.id}", title=about.title, description=about.about, tags=("generated", "networking"),
+    return Deck(id=f"generated-{about.id}", title=about.title, description=about.about, tags=("generated", about.tag),
                 questions=questions)

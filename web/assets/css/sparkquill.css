@@ -1238,6 +1238,374 @@ input[type='radio'] {
   height: auto;
 }
 
+/* Math (MathML from core/math/tex.js) */
+math {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math, serif;
+  font-size: 1.12em;
+}
+
+math .fn {
+  font-style: normal;
+}
+
+math .bold {
+  font-weight: 700;
+}
+
+math .math-aligned mtd {
+  padding: 0.25em 0;
+}
+
+/* What is in a cell counts as a block, and only the -webkit- values move a block. */
+math .math-aligned mtd:nth-child(odd) {
+  text-align: right;
+  text-align: -webkit-right;
+}
+
+math .math-aligned mtd:nth-child(even),
+math .math-cases mtd {
+  text-align: left;
+  text-align: -webkit-left;
+}
+
+math .math-aligned mtd:nth-child(2n + 3) {
+  padding-inline-start: 1.6em;
+}
+
+math .math-cases mtd {
+  padding: 0.15em 0.6em 0.15em 0;
+}
+
+.math-block {
+  margin: 1rem 0;
+  padding: 0.4rem 0;
+  overflow-x: auto;
+  font-size: 1.15em;
+}
+
+@media (max-width: 40rem) {
+  .math-block {
+    font-size: 1em;
+  }
+
+  math .math-aligned mtd:nth-child(2n + 3) {
+    padding-inline-start: 1em;
+  }
+}
+
+.math-read {
+  min-height: 1.9rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+.math-read__label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.math-note {
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid var(--red);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+
+.math-note.is-close {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+}
+
+.mathpad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+}
+
+.mathpad__key {
+  min-width: 2.75rem;
+  min-height: 2.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-hot);
+  background: var(--panel-solid);
+  color: var(--text);
+  font: 1rem/1.2 var(--font-mono);
+  cursor: pointer;
+}
+
+.mathpad__key:hover {
+  border-color: var(--cyan);
+}
+
+/* The math page */
+.math-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.math-line {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: 1.15rem/1.5 var(--font-mono);
+}
+
+.math-results {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.math-result {
+  min-width: 0;
+}
+
+.math-result__typed,
+.math-result__answer,
+.math-result__step {
+  overflow-x: auto;
+}
+
+.math-result__typed {
+  color: var(--muted);
+}
+
+.math-result__answer {
+  padding: 0.3rem 0;
+  font-size: 1.35rem;
+}
+
+.math-result__decimal {
+  margin: 0;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+.math-result__note {
+  margin: 0.5rem 0 0;
+}
+
+.math-result__steps {
+  margin: 0.8rem 0;
+}
+
+.math-result__steps li {
+  margin: 0.5rem 0;
+}
+
+.math-result summary,
+.math-topic > summary {
+  cursor: pointer;
+}
+
+.math-table {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+}
+
+.math-table th,
+.math-table td {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line-hot);
+  text-align: right;
+}
+
+.math-topic {
+  margin: 0.6rem 0;
+}
+
+.math-topic > summary {
+  font-weight: 600;
+}
+
+.math-topic__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.8rem 1.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.math-topic__list p {
+  margin: 0 0 0.3rem;
+}
+
+.math-topic__list .chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* Graphs and shapes (ui/graph.js) */
+.graph {
+  margin: 1rem 0;
+  border: 1px solid var(--line-hot);
+  background: var(--well);
+}
+
+.graph__title {
+  padding: 0.5rem 0.8rem;
+  font-weight: 600;
+}
+
+.graph__alt {
+  margin: 0;
+  padding: 0.8rem 1rem;
+}
+
+.graph__board {
+  overflow: hidden;
+}
+
+.graph__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.graph__grid {
+  stroke: var(--line);
+}
+
+.graph__axis {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.graph__tick {
+  font: 11px var(--font-mono);
+  fill: var(--muted);
+}
+
+.graph__line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.graph__line--open {
+  stroke-dasharray: 7 6;
+}
+
+.graph__fill {
+  fill: var(--series);
+  opacity: 0.18;
+}
+
+.graph__angle {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.graph__label {
+  font: 600 14px var(--font-mono);
+  fill: var(--text);
+  stroke: var(--well);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.graph__point {
+  fill: var(--text);
+}
+
+.graph__handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.graph__handle:active {
+  cursor: grabbing;
+}
+
+.graph__grip {
+  fill: transparent;
+}
+
+.graph__ring {
+  fill: color-mix(in srgb, var(--cyan) 20%, transparent);
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+.graph__dot {
+  fill: var(--text);
+}
+
+.graph__handle:focus-visible .graph__ring {
+  fill: color-mix(in srgb, var(--cyan) 45%, transparent);
+  stroke-width: 4;
+}
+
+.graph__shows,
+.graph__hint {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+}
+
+.graph__shows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+}
+
+.graph__value {
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.5rem 0.8rem;
+}
+
+.graph__slider {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.graph__slider input {
+  flex: 1;
+  min-width: 6rem;
+  min-height: 1.75rem;
+  padding: 0;
+  accent-color: var(--cyan);
+}
+
+.graph__slider .graph__value {
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.graph__name {
+  font: italic 1.1rem/1 serif;
+}
+
+.graph__hint {
+  font-size: 0.85rem;
+}
+
+.graph__problem {
+  margin: 0.5rem 0;
+  color: var(--amber);
+}
+
+.graph-editor > summary {
+  cursor: pointer;
+}
+
 /* Rich text */
 .rich p {
   margin: 0 0 0.7em;

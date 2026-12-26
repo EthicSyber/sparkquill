@@ -198,7 +198,7 @@
     },
     {
       "path": "questions[0].match",
-      "message": "must be one of command, abbrev, code, exact, regex"
+      "message": "must be one of command, abbrev, code, exact, regex, math"
     },
     {
       "path": "questions[0].accept[1]",
@@ -219,6 +219,66 @@
     {
       "path": "questions[0].language",
       "message": "must be one of cisco-ios, bash, powershell, python, csharp, javascript, html, css, sql, kql, text"
+    }
+  ],
+  "invalid/math-bad-answers": [
+    {
+      "path": "questions[0].caseSensitive",
+      "message": "is not used with match \"math\""
+    },
+    {
+      "path": "questions[0].tolerance",
+      "message": "must be a number above 0 and at most 1000000"
+    },
+    {
+      "path": "questions[0].accept[0]",
+      "message": "can't be read as math: Something is missing at the end."
+    },
+    {
+      "path": "questions[0].accept[2]",
+      "message": "is not multiplied out"
+    },
+    {
+      "path": "questions[1].form",
+      "message": "must be one of any, simplest, expanded, factored"
+    }
+  ],
+  "invalid/math-fields-elsewhere": [
+    {
+      "path": "questions[0].form",
+      "message": "is only used with match \"math\""
+    },
+    {
+      "path": "questions[0].tolerance",
+      "message": "is only used with match \"math\""
+    },
+    {
+      "path": "questions[1].form",
+      "message": "is only used by command questions"
+    }
+  ],
+  "invalid/math-bad-notation": [
+    {
+      "path": "questions[0].prompt",
+      "message": "has a formula that can't be shown: Something is missing at the end of the formula."
+    },
+    {
+      "path": "questions[0].explanation",
+      "message": "has a formula that can't be shown: \\href is not known."
+    },
+    {
+      "path": "questions[0].lesson",
+      "message": "has a formula that can't be shown: } is missing at the end of the formula."
+    }
+  ],
+  "invalid/bad-graph": [
+    {
+      "path": "questions[0].graph",
+      "message": "line 1: \"q\" is not known here.; alt: is missing: say in words what the graph shows; graph: has nothing to draw"
+    },
+    {
+      "path": "questions[1].graph",
+      "message": "must be a string"
     }
   ],
   "invalid/command-bad-regex": [
@@ -798,6 +858,65 @@
         ],
         "match": "regex",
         "example": "nmap -p- 192.0.2.5"
+      }
+    ]
+  },
+  "valid/math": {
+    "schema": "sparkquill.deck/1",
+    "id": "fixture-math",
+    "title": "Fixture deck",
+    "questions": [
+      {
+        "id": "m1",
+        "type": "command",
+        "prompt": "Solve $`2x + 3 = 11`$.",
+        "accept": [
+          "x = 4"
+        ],
+        "match": "math"
+      },
+      {
+        "id": "m2",
+        "type": "command",
+        "prompt": "Simplify $`\\frac{2}{4}`$.",
+        "accept": [
+          "1/2"
+        ],
+        "match": "math",
+        "form": "simplest",
+        "graph": "alt: The line y = x.\ny = x"
+      },
+      {
+        "id": "m3",
+        "type": "command",
+        "prompt": "Pi?",
+        "accept": [
+          "pi"
+        ],
+        "match": "math",
+        "tolerance": 0.01,
+        "explanation": "$`\\pi \\approx 3.14`$"
+      },
+      {
+        "id": "m4",
+        "type": "multiple-choice",
+        "prompt": "Which layer routes packets?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Network"
+          },
+          {
+            "id": "B",
+            "text": "Transport"
+          },
+          {
+            "id": "C",
+            "text": "Session"
+          }
+        ],
+        "answer": "A",
+        "graph": "alt: The line y = x.\ny = x"
       }
     ]
   }

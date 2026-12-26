@@ -1,0 +1,303 @@
+/**
+ * Graphs and shapes, written as a few lines of text. Mirrors
+ * src/sparkquill/mathkit/graph.py, where the lines are described. This file only
+ * reads them; ui/graph.js draws.
+ */
+import { GraphError, MathError, MathSyntaxError } from '../errors.js';
+import { onlyThese } from './algebra.js';
+import { Expr, HALF, PI, add, div, evalf, fn, fromTree, letters, mul, num, power, sub, sym } from './expr.js';
+import { parse } from './syntax.js';
+
+const MAX_GRAPH = 3000;
+const MAX_LINES = 40;
+const MAX_SLIDERS = 6;
+const HELPERS = new Set(['dist', 'angle', 'area']);
+const NAME = /^[A-Z][0-9]?$/;
+const SLIDER = /^([a-z]) *= *(.+?) *\((.+?)\.\.(.+?)(?: +step +(.+?))?\)$/s;
+const NAMED = /^([A-Z][0-9]?) *= *(\(.*\))$/s;
+const LABEL = /^(.*?) *"([^"]*)"$/s;
+const FOR = /^(.*?) +for +(?:([a-z]) +in +)?(.+?)\.\.(.+)$/s;
+const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size'];
+const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3] };
+
+const len = (s) => [...s].length;
+const strip = (s) => s.replace(/^ +| +$/g, '');
+const wrong = (message) => new MathSyntaxError(message);
+
+/** `text` at the first `mark`: what is before it, whether it is there, and what is after it. */
+function partition(text, mark) {
+  const at = text.indexOf(mark);
+  return at < 0 ? [text, false, ''] : [text.slice(0, at), true, text.slice(at + mark.length)];
+}
+
+class Reader {
+  constructor() {
+    this.points = [];
+    this.sliders = [];
+  }
+
+  expr(text, more = []) {
+    const e = fromTree(this.plain(parse(text, HELPERS)));
+    const known = new Set([...more, ...this.sliders.map((s) => s.name), ...this.points.flatMap((p) => [`${p}_x`, `${p}_y`])]);
+    for (const name of letters(e)) if (!known.has(name)) throw wrong(`"${name}" is not known here.`);
+    return e;
+  }
+
+  plain(t) {
+    if (t[0] !== 'call' || !HELPERS.has(t[1])) return t.map((x) => (Array.isArray(x) ? this.plain(x) : x));
+    const ps = t.slice(2).map((a) => {
+      if (a[0] !== 'sym' || !this.points.includes(a[1])) throw wrong(`${t[1]} needs the names of points.`);
+      return [sym(`${a[1]}_x`), sym(`${a[1]}_y`)];
+    });
+    return ['value', measure(t[1], ps)];
+  }
+
+  number(text) {
+    const e = fromTree(parse(text));
+    if (letters(e).length) throw wrong('This needs a plain number.');
+    const v = evalf(e);
+    if (!(Math.abs(v) <= 1e6)) throw wrong('Numbers in a graph go up to 1000000.');
+    return v;
+  }
+
+  span(text) {
+    const [a, dots, b] = partition(text, '..');
+    if (!dots) throw wrong('A range is written like -5..5.');
+    const out = [this.number(a), this.number(b)];
+    if (out[0] >= out[1]) throw wrong('The first number of a range must be the smaller one.');
+    return out;
+  }
+
+  /** A name or `(a, b)`. */
+  point(raw) {
+    const text = strip(raw);
+    if (NAME.test(text)) {
+      if (!this.points.includes(text)) throw wrong(`There is no point called "${text}" above this line.`);
+      return [sym(`${text}_x`), sym(`${text}_y`)];
+    }
+    if (text.startsWith('(') && text.endsWith(')')) {
+      const parts = splitTop(text.slice(1, -1));
+      if (parts.length === 2) return parts.map((p) => this.expr(p));
+    }
+    throw wrong('A point is a name such as A, or two numbers such as (1, 2).');
+  }
+}
+
+function measure(name, ps) {
+  const gap = (p, q) => [sub(q[0], p[0]), sub(q[1], p[1])];
+  const size = ([x, y]) => power(add(mul(x, x), mul(y, y)), HALF);
+  if (ps.length !== (name === 'dist' ? 2 : 3) && !(name === 'area' && ps.length >= 3 && ps.length <= 12)) {
+    throw wrong(`${name} needs ${name === 'dist' ? '2 points' : '3 points'}.`);
+  }
+  if (name === 'dist') return size(gap(...ps));
+  if (name === 'area') {
+    const turns = ps.map((p, i) => {
+      const q = ps[(i + 1) % ps.length];
+      return sub(mul(p[0], q[1]), mul(q[0], p[1]));
+    });
+    return fn('abs', mul(HALF, add(...turns)));
+  }
+  const [u, v] = [gap(ps[1], ps[0]), gap(ps[1], ps[2])];
+  const cos = div(add(mul(u[0], v[0]), mul(u[1], v[1])), mul(size(u), size(v)));
+  return mul(num(180), power(PI, num(-1)), fn('acos', cos));
+}
+
+/** `text` at the commas that are outside every bracket. */
+export function splitTop(text) {
+  const out = [];
+  let cur = '';
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(' || ch === '[') depth += 1;
+    if (ch === ')' || ch === ']') depth -= 1;
+    if (ch === ',' && depth === 0) {
+      out.push(cur);
+      cur = '';
+    } else cur += ch;
+  }
+  return [...out, cur];
+}
+
+/** `A (1, 2) B` as three pieces. */
+function operands(text) {
+  const out = [];
+  let cur = '';
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === ' ' && depth === 0) {
+      if (cur) out.push(cur);
+      cur = '';
+      continue;
+    }
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth -= 1;
+    cur += ch;
+  }
+  return cur ? [...out, cur] : out;
+}
+
+function slider(r, rest) {
+  const m = SLIDER.exec(rest);
+  if (!m || 'xytei'.includes(m[1])) {
+    throw wrong("A slider is written like: slider m = 1 (-3..3 step 0.5), with one small letter that isn't x, y, t, e or i.");
+  }
+  if (r.sliders.length >= MAX_SLIDERS) throw wrong(`At most ${MAX_SLIDERS} sliders fit in one graph.`);
+  if (r.sliders.some((s) => s.name === m[1])) throw wrong(`There are two sliders called "${m[1]}".`);
+  const [low, high] = r.span(`${m[3]}..${m[4]}`);
+  const step = m[5] ? r.number(m[5]) : (high - low) / 100;
+  const value = r.number(m[2]);
+  if (value < low || value > high || step <= 0 || (high - low) / step > 10000) {
+    throw wrong('A slider starts inside its range, and its step is above zero.');
+  }
+  r.sliders.push({ name: m[1], value, min: low, max: high, step });
+  return { kind: 'slider', name: m[1] };
+}
+
+function pointLine(r, word, rest, label) {
+  let step = null;
+  const cut = rest.lastIndexOf(' step ');
+  if (word === 'drag' && cut >= 0) {
+    step = r.number(rest.slice(cut + 6));
+    rest = rest.slice(0, cut);
+    if (step <= 0) throw wrong('A step must be above zero.');
+  }
+  const m = NAMED.exec(strip(rest));
+  if (word === 'drag' && !m) throw wrong('A point to drag needs a name: drag A = (1, 2).');
+  const at = r.point(m ? m[2] : rest);
+  const name = m ? m[1] : '';
+  if (name) {
+    if (r.points.includes(name)) throw wrong(`There are two points called "${name}".`);
+    r.points.push(name);
+  }
+  if (word === 'drag' && at.some((c) => letters(c).length)) throw wrong('A point to drag starts at plain numbers.');
+  return { kind: word, name, at, label, ...(step ? { step } : {}) };
+}
+
+/** A line that starts with a formula, or with `curve` or `area`. */
+function formula(r, word, whole, label) {
+  const m = FOR.exec(whole);
+  const line = m ? m[1] : whole;
+  const letter = m?.[2] || 'x';
+  const span = m ? [r.expr(m[3]), r.expr(m[4])] : null;
+  if (word === 'curve') {
+    const rest = strip(line.slice(5));
+    const parts = rest.startsWith('(') ? splitTop(rest.slice(1, -1)) : [];
+    if (parts.length !== 2 || !span || !'tx'.includes(letter)) throw wrong('A curve is written like: curve (cos(t), sin(t)) for t in 0..2pi.');
+    return { kind: 'curve', letter, at: parts.map((p) => r.expr(p, [letter])), span, label };
+  }
+  if (word === 'area') {
+    if (!span) throw wrong('An area is written like: area x^2 for 0..2.');
+    return { kind: 'area', value: r.expr(line.slice(5), ['x']), span, label };
+  }
+  const f = /^([xy]) *(<=|>=|=|<|>) *(.+)$/s.exec(line);
+  if (!f) throw wrong(`"${word}" does not start any line of a graph.`);
+  const value = r.expr(f[3], f[1] === 'y' ? ['x'] : []);
+  if (f[2] === '=') return { kind: f[1] === 'y' ? 'function' : 'vertical', value, label, ...(span ? { span } : {}) };
+  return { kind: 'shade', axis: f[1], op: f[2], value, label };
+}
+
+function item(r, line) {
+  let label = '';
+  const named = LABEL.exec(line);
+  if (named && !line.startsWith('show ')) {
+    [, line, label] = named;
+    if (len(label) > 60) throw wrong('A label can have at most 60 characters.');
+  }
+  const [word, , after] = partition(line, ' ');
+  const rest = strip(after);
+  if (word === 'slider') return slider(r, rest);
+  if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
+  if (Object.hasOwn(SHAPES, word)) {
+    const points = operands(rest).map((p) => r.point(p));
+    const [low, high] = SHAPES[word];
+    if (points.length < low || points.length > high) {
+      throw wrong(`${word} needs ${low === high ? low : `${low} to ${high}`} points, with spaces between them.`);
+    }
+    return { kind: word, points, label };
+  }
+  if (word === 'circle') {
+    const parts = operands(rest);
+    if (parts.length < 2) throw wrong('A circle is written like: circle (0, 0) 2.');
+    return { kind: 'circle', at: r.point(parts[0]), radius: r.expr(parts.slice(1).join(' ')), label };
+  }
+  if (word === 'text') {
+    if (!label) throw wrong('Text is written like: text (1, 2) "words".');
+    return { kind: 'text', at: r.point(rest), label };
+  }
+  if (word === 'show') {
+    const m = /^"([^"]{1,60})" *= *(.+)$/su.exec(rest);
+    if (!m) throw wrong('A value to show is written like: show "Slope" = m.');
+    return { kind: 'show', label: m[1], value: r.expr(m[2]) };
+  }
+  return formula(r, word, line, label);
+}
+
+function setting(r, out, key, value) {
+  if (key === 'alt' || key === 'title') {
+    if (len(value) > (key === 'alt' ? 500 : 80)) throw wrong('That is too long.');
+    out[key] = value;
+  } else if (key === 'x' || key === 'y') out[key] = r.span(value);
+  else if (key === 'size') {
+    if (value !== 'equal') throw wrong('The only size is equal, for the same scale on both axes.');
+    out.equal = true;
+  } else {
+    const step = r.expr(value);
+    if (letters(step).length || evalf(step) <= 0) throw wrong('A step must be a number above zero.');
+    out[key] = step;
+  }
+}
+
+/** The graph as data. Throws a GraphError with every line that has a problem. */
+export function parseGraph(text) {
+  if (typeof text !== 'string' || len(text) > MAX_GRAPH) throw new GraphError(`A graph is text of at most ${MAX_GRAPH} characters.`);
+  const issues = [];
+  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, xstep: null, ystep: null, items: [] };
+  const r = new Reader();
+  let count = 0;
+  for (const [n, raw] of text.replaceAll('\r\n', '\n').split('\n').entries()) {
+    const line = strip(raw.replace(/[ \t]+/g, ' '));
+    if (!line || line[0] === '#') continue;
+    count += 1;
+    if (count > MAX_LINES) {
+      issues.push({ path: `line ${n + 1}`, message: `a graph has at most ${MAX_LINES} lines` });
+      break;
+    }
+    try {
+      const [key, colon, value] = partition(line, ':');
+      if (colon && KEYS.includes(key)) setting(r, out, key, strip(value));
+      else {
+        const made = item(r, line);
+        if (made.kind !== 'slider') out.items.push(made);
+      }
+    } catch (err) {
+      onlyThese(err, MathError);
+      issues.push({ path: `line ${n + 1}`, message: err.message });
+    }
+  }
+  if (!out.alt) issues.push({ path: 'alt', message: 'is missing: say in words what the graph shows' });
+  if (!out.items.length) issues.push({ path: 'graph', message: 'has nothing to draw' });
+  if (issues.length) throw new GraphError("This graph can't be drawn.", issues);
+  return { ...out, sliders: r.sliders, points: r.points };
+}
+
+/** Why a graph can't be drawn, or null. The same words in Python and JavaScript. */
+export function graphProblem(text) {
+  try {
+    parseGraph(text);
+    return null;
+  } catch (err) {
+    onlyThese(err, GraphError);
+    if (!err.issues.length) return err.message;
+    return err.issues
+      .slice(0, 3)
+      .map((i) => `${i.path}: ${i.message}`)
+      .join('; ');
+  }
+}
+
+/** The graph with its expressions as text, for tests. */
+export function graphData(v) {
+  if (v instanceof Expr) return String(v);
+  if (Array.isArray(v)) return v.map(graphData);
+  return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, graphData(x)])) : v;
+}

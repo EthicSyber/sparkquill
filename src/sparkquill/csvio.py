@@ -2,8 +2,8 @@
 
 Columns (header row required, order free, extra columns rejected)::
 
-    id, type, prompt, code, image, image_alt, choice_a … choice_h, pair_a … pair_h, decoys, answer,
-    shell, accept, match, case_sensitive, language, multiline, example,
+    id, type, prompt, code, image, image_alt, graph, choice_a … choice_h, pair_a … pair_h, decoys, answer,
+    shell, accept, match, form, tolerance, case_sensitive, language, multiline, example,
     category, difficulty, lesson, time_limit, explanation
 
 * ``answer`` is a letter (``B``) or, for multi-select, letters joined by ``|`` (``A|C``).
@@ -16,6 +16,7 @@ Columns (header row required, order free, extra columns rejected)::
   With ``multiline`` set to ``true`` an answer takes several lines: a line that says ``---`` parts one
   answer from the next. ``example`` is a readable answer to show for a ``regex`` question.
 * ``image`` names a picture in ``decks/images`` and ``image_alt`` says in words what it shows.
+* ``graph`` holds a graph as lines of text (docs/MATH.md). ``form`` and ``tolerance`` go with ``match`` set to ``math``.
 * ``type`` may be left blank: it becomes ``command`` when ``accept`` is filled,
   ``multi-select`` when ``answer`` has several letters, else ``multiple-choice``.
 * ``lesson`` is an optional briefing shown before the question; ``time_limit``
@@ -27,6 +28,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import os
 import re
 from pathlib import Path
@@ -40,8 +42,8 @@ from .schema import DECK_SCHEMA, slugify
 LETTERS = "ABCDEFGH"
 CHOICE_COLUMNS = [f"choice_{c.lower()}" for c in LETTERS]
 PAIR_COLUMNS = [f"pair_{c.lower()}" for c in LETTERS]
-COMMAND_COLUMNS = ["shell", "accept", "match", "case_sensitive", "language", "multiline", "example"]
-COLUMNS = ["id", "type", "prompt", "code", "image", "image_alt", *CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer", *COMMAND_COLUMNS,
+COMMAND_COLUMNS = ["shell", "accept", "match", "form", "tolerance", "case_sensitive", "language", "multiline", "example"]
+COLUMNS = ["id", "type", "prompt", "code", "image", "image_alt", "graph", *CHOICE_COLUMNS, *PAIR_COLUMNS, "decoys", "answer", *COMMAND_COLUMNS,
            "category", "difficulty", "lesson", "time_limit", "explanation"]
 REQUIRED = {"prompt"}
 _BOOL = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False}
@@ -76,7 +78,7 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
     questions: list[dict[str, Any]] = []
     row_of: list[int] = []
     for n, row in enumerate(reader, start=2):
-        row = {k: (v or "").strip() if k != "code" else (v or "") for k, v in row.items() if k}
+        row = {k: (v or "").strip() if k not in ("code", "graph") else (v or "") for k, v in row.items() if k}
         if not any(row.values()):
             continue
         accept = [a for a in row.get("accept", "").splitlines() if a.strip()]
@@ -87,9 +89,11 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
         if row.get("type") == "command" or (not row.get("type") and accept):
             q: dict[str, Any] = {"id": row.get("id") or f"q{len(questions) + 1}", "type": "command",
                  "prompt": row.get("prompt", ""), "accept": accept}
-            for key in ("shell", "match", "language", "example"):
+            for key in ("shell", "match", "form", "language", "example"):
                 if row.get(key, ""):
                     q[key] = row[key]
+            if row.get("tolerance", ""):
+                q["tolerance"] = _number(row["tolerance"])
             cs = row.get("case_sensitive", "")
             if cs:
                 q["caseSensitive"] = _BOOL.get(cs.lower(), cs)  # anything else is reported by the validator
@@ -138,9 +142,18 @@ def deck_from_csv_text(text: str, *, title: str, deck_id: str, description: str 
         raise
 
 
+def _number(text: str) -> float | str:
+    """A number, or the text as it is, so the validator reports it."""
+    try:
+        value = float(text)
+    except ValueError:
+        return text
+    return value if math.isfinite(value) else text
+
+
 def _common(q: dict[str, Any], row: dict[str, str]) -> None:
     """Columns shared by every question type."""
-    for key in ("code", "category", "difficulty", "lesson", "explanation"):
+    for key in ("code", "graph", "category", "difficulty", "lesson", "explanation"):
         if row.get(key, "").strip():
             q[key] = row[key]
     if row.get("image", "") or row.get("image_alt", ""):
@@ -155,11 +168,13 @@ def deck_to_csv_text(deck: Deck) -> str:
     writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
     for q in deck.questions:
-        row = {"id": q.id, "type": q.type, "prompt": q.prompt, "code": q.code, "image": q.image, "image_alt": q.image_alt, "answer": "|".join(q.answer),
+        row = {"id": q.id, "type": q.type, "prompt": q.prompt, "code": q.code, "image": q.image, "image_alt": q.image_alt, "graph": q.graph,
+               "answer": "|".join(q.answer),
                "category": q.category, "difficulty": q.difficulty, "lesson": q.lesson,
                "time_limit": str(q.time_limit or ""), "explanation": q.explanation}
         if q.is_command:
             row.update(shell=q.shell, accept=("\n---\n" if q.multiline else "\n").join(q.accept), match=q.match,
+                       form="" if q.form == "any" else q.form, tolerance=str(q.tolerance or ""),
                        language=q.language, multiline="true" if q.multiline else "", example=q.example,
                        case_sensitive="" if q.case_sensitive is None else str(q.case_sensitive).lower())
             writer.writerow(row)

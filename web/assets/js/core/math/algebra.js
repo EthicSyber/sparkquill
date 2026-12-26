@@ -1,0 +1,1011 @@
+/**
+ * Polynomials, factoring, simplifying and solving, with the steps written out.
+ * Mirrors src/sparkquill/mathkit/algebra.py. A polynomial is a list of
+ * fractions, lowest power first. A step is [what was done, tree or null].
+ */
+import { MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
+import { Q, absBig, gcdBig, sortBy } from './rational.js';
+// prettier-ignore
+import { E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, cdiv, compileReal, content, decimal, div, evalf, expand, fn, has, isInt, isNum, isZero,
+  letters, mul, neg, num, partsOf, power, rebuild, sameValue, splitCoef, sub, subs, sym, treeOf, walk } from './expr.js';
+import { toText } from './syntax.js';
+
+const MAX_DEGREE = 12;
+const MAX_COEF = new Q(10n ** 12n);
+const Q0 = new Q(0);
+const Q1 = new Q(1);
+
+/** Whether an error is one of these classes; anything else is a bug and goes on. */
+export function onlyThese(err, ...classes) {
+  if (!classes.some((c) => err instanceof c)) throw err;
+}
+
+const termsOf = (e) => (e.kind === '+' ? e.args : [e]);
+const factorsOf = (e) => (e.kind === '*' ? e.args : [e]);
+
+// --- polynomials ------------------------------------------------------------
+
+const isNil = (c) => (c instanceof Q ? !c.sign : c.key === '0');
+
+export function trim(p) {
+  let n = p.length;
+  while (n > 1 && isNil(p[n - 1])) n -= 1;
+  return p.slice(0, n);
+}
+
+const isNilPoly = (p) => p.length === 1 && isNil(p[0]);
+
+/** `[c0, c1, ...]` with `e = c0 + c1*x + ...`, or null when `e` is not a polynomial in `x`. */
+export function coefficients(e, x) {
+  const out = [];
+  for (const t of termsOf(expand(e))) {
+    let n = 0n;
+    const rest = [];
+    for (const f of factorsOf(t)) {
+      if (f.key === x) n += 1n;
+      else if (f.kind === '^' && f.args[0].key === x && isInt(f.args[1]) && f.args[1].q.sign > 0) n += f.args[1].q.n;
+      else if (has(f, x)) return null;
+      else rest.push(f);
+    }
+    if (n > 200n) throw new MathLimitError('That power is too large.');
+    (out[Number(n)] ||= []).push(mul(...rest));
+  }
+  return trim(Array.from(out, (list) => add(...(list || [ZERO]))));
+}
+
+/** The coefficients as fractions, or null. */
+export function polyOf(e, x) {
+  const cs = coefficients(e, x);
+  return cs && cs.every(isNum) ? cs.map((c) => c.q) : null;
+}
+
+export function polyExpr(p, x) {
+  const s = sym(x);
+  return add(...p.map((c, k) => (k ? mul(num(c), power(s, num(k))) : num(c))));
+}
+
+export function polyMul(a, b) {
+  const out = Array.from({ length: a.length + b.length - 1 }, () => Q0);
+  a.forEach((x, i) =>
+    b.forEach((y, j) => {
+      out[i + j] = out[i + j].add(x.mul(y));
+    }),
+  );
+  return trim(out);
+}
+
+/** Quotient and remainder. */
+export function polyDiv(a, b) {
+  if (isNilPoly(b)) throw new MathDomainError("You can't divide by zero.");
+  let rest = [...a];
+  const out = Array.from({ length: Math.max(1, a.length - b.length + 1) }, () => Q0);
+  while (rest.length >= b.length && !isNilPoly(rest)) {
+    const k = rest.length - b.length;
+    const c = rest.at(-1).div(b.at(-1));
+    out[k] = c;
+    b.forEach((y, i) => {
+      rest[i + k] = rest[i + k].sub(c.mul(y));
+    });
+    rest = trim(rest.length > 1 ? rest.slice(0, -1) : [Q0]);
+  }
+  return [trim(out), rest];
+}
+
+export function polyGcd(a, b) {
+  while (!isNilPoly(b)) [a, b] = [b, polyDiv(a, b)[1]];
+  return isNilPoly(a) ? a : a.map((c) => c.div(a.at(-1)));
+}
+
+export function polyDiff(p) {
+  const out = p.map((c, k) => c.mul(new Q(k))).slice(1);
+  return out.length ? out : [Q0];
+}
+
+/** The content, with the sign of the first term, and the polynomial with whole coefficients that is left. */
+export function primitive(p) {
+  let top = 0n;
+  let below = 1n;
+  for (const c of p) {
+    top = gcdBig(top, c.n);
+    below = (below * c.d) / gcdBig(below, c.d);
+  }
+  if (!top) return [Q1, p];
+  const c = new Q(p.at(-1).sign < 0 ? -top : top, below);
+  return [c, p.map((x) => x.div(c))];
+}
+
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const roundTo8 = (x) => Math.round(x * 1e8) / 1e8;
+
+/** Every root as [real, imaginary], for a polynomial without repeated roots (Durand and Kerner's method). */
+export function polyRoots(p) {
+  const n = p.length - 1;
+  if (n < 1) return [];
+  const cs = p.map((c) => c.div(p.at(-1)).toNumber());
+  const low = cs.slice(0, -1);
+  const size = Math.min(1 + Math.max(...low.map(Math.abs)), 2 * Math.max(...low.map((c, k) => Math.abs(c) ** (1 / (n - k))))) || 1;
+  const roots = [];
+  let z = [size * 0.4, size * 0.9];
+  const turn = [Math.cos(2.4), Math.sin(2.4)];
+  for (let k = 0; k < n; k += 1) {
+    const s = 1 - (0.3 * k) / n;
+    roots.push([z[0] * s, z[1] * s]);
+    z = cmul(z, turn);
+  }
+  const at = (v) => cs.reduceRight((out, c) => [out[0] * v[0] - out[1] * v[1] + c, out[0] * v[1] + out[1] * v[0]], [0, 0]);
+  for (let round = 0; round < 800; round += 1) {
+    let moved = 0;
+    for (let i = 0; i < n; i += 1) {
+      let d = [1, 0];
+      for (let j = 0; j < n; j += 1) if (j !== i) d = cmul(d, csub(roots[i], roots[j]));
+      if (d[0] === 0 && d[1] === 0) d = [1e-12, 0];
+      const step = cdiv(at(roots[i]), d);
+      roots[i] = csub(roots[i], step);
+      moved = Math.max(moved, Math.hypot(...step) / (1e-9 + Math.hypot(...roots[i])));
+    }
+    if (moved < 1e-15) break;
+  }
+  const tidy = roots.map((r) => [r[0], Math.abs(r[1]) < 1e-9 * (1 + Math.hypot(...r)) ? 0 : r[1]]);
+  return sortBy(tidy, (r) => r.map(roundTo8));
+}
+
+function* choose(n, d) {
+  const pick = Array.from({ length: d }, (_, i) => i);
+  for (;;) {
+    yield [...pick];
+    let i = d - 1;
+    while (i >= 0 && pick[i] === n - d + i) i -= 1;
+    if (i < 0) return;
+    pick[i] += 1;
+    for (let j = i + 1; j < d; j += 1) pick[j] = pick[j - 1] + 1;
+  }
+}
+
+/** A factor with whole coefficients that divides `p` evenly, built from groups of its roots, or null. */
+function findFactor(p) {
+  const n = p.length - 1;
+  const roots = polyRoots(p);
+  for (let d = 1; d <= Math.floor(n / 2); d += 1) {
+    for (const pick of choose(n, d)) {
+      let cand = [[p.at(-1).toNumber(), 0]];
+      for (const i of pick) {
+        const next = Array.from({ length: cand.length + 1 }, () => [0, 0]);
+        cand.forEach((c, k) => {
+          next[k + 1] = [next[k + 1][0] + c[0], next[k + 1][1] + c[1]];
+          next[k] = csub(next[k], cmul(c, roots[i]));
+        });
+        cand = next;
+      }
+      if (cand.some((c) => Math.abs(c[1]) > 0.01 || Math.abs(c[0] - Math.floor(c[0] + 0.5)) > 0.01)) continue;
+      const whole = primitive(cand.map((c) => new Q(BigInt(Math.floor(c[0] + 0.5)))))[1];
+      if (whole.length - 1 === d && isNilPoly(polyDiv(p, whole)[1])) return whole;
+    }
+  }
+  return null;
+}
+
+/** The irreducible factors of a whole, primitive polynomial without repeated ones. */
+function split(p) {
+  const out = [];
+  while (p.length - 1 > 1) {
+    if (p.length - 1 > MAX_DEGREE || p.some((c) => c.abs().cmp(MAX_COEF) > 0)) throw new MathLimitError('That polynomial is too large to factor.');
+    const found = findFactor(p);
+    if (!found) break;
+    out.push(found);
+    [, p] = primitive(polyDiv(p, found)[0]);
+  }
+  if (p.length > 1) out.push(p);
+  return out;
+}
+
+/** The number in front, and each irreducible factor with how often it comes. */
+export function factorPoly(poly) {
+  let [c, p] = primitive(poly);
+  if (p.length === 1) return [c.mul(p[0]), []];
+  const out = [];
+  let k = 0;
+  while (!p[0].sign) {
+    p = p.slice(1);
+    k += 1;
+  }
+  if (k) out.push([[Q0, Q1], k]);
+  if (p.length > 1) {
+    let g = polyGcd(p, polyDiff(p));
+    let [flat] = polyDiv(p, g);
+    for (let n = 1; flat.length > 1; n += 1) {
+      // Yun: pull the factors out by how often they come
+      const shared = polyGcd(flat, g);
+      const [alone] = polyDiv(flat, shared);
+      if (alone.length > 1) out.push(...split(primitive(alone)[1]).map((f) => [f, n]));
+      flat = shared;
+      [g] = polyDiv(g, shared);
+    }
+  }
+  return [c, sortBy(out, (f) => [f[0].length, [...f[0]].reverse().map((x) => x.abs()), f[0]])];
+}
+
+/** `e` as one numerator over one denominator. */
+export function asFraction(e) {
+  if (e.kind === 'n') return [num(e.q.n), num(e.q.d)];
+  if (e.kind === '^' && splitCoef(e.args[1])[0].sign < 0) {
+    const [top, low] = asFraction(power(e.args[0], neg(e.args[1])));
+    return [low, top];
+  }
+  if (e.kind === '^' && isInt(e.args[1])) return asFraction(e.args[0]).map((v) => power(v, e.args[1]));
+  if (e.kind === '*') {
+    const pairs = e.args.map(asFraction);
+    return [mul(...pairs.map((p) => p[0])), mul(...pairs.map((p) => p[1]))];
+  }
+  if (e.kind === '+') {
+    let [top, low] = [ZERO, ONE];
+    for (const t of e.args) {
+      const [a, b] = asFraction(t);
+      if (a.key === '0') continue;
+      if (b.key === low.key) {
+        top = add(top, a);
+        continue;
+      }
+      const extra = div(b, low); // what b has that low lacks, when it is that simple
+      const [up, under] = extra.kind === '+' ? [b, low] : asFraction(extra);
+      top = add(mul(top, up), mul(a, under));
+      low = mul(low, up);
+    }
+    return [top, low];
+  }
+  return [e, ONE];
+}
+
+/** One fraction, with what the top and bottom share divided out. */
+export function together(e) {
+  const [top, low] = asFraction(e).map(expand);
+  const names = [...new Set([...letters(top), ...letters(low)])];
+  if (names.length === 1 && low.kind !== 'n') {
+    const [x] = names;
+    let [a, b] = [polyOf(top, x), polyOf(low, x)];
+    if (a && b && !isNilPoly(b)) {
+      const g = polyGcd(a, b);
+      if (g.length > 1) [a, b] = [polyDiv(a, g)[0], polyDiv(b, g)[0]];
+      const [ca, pa] = primitive(a);
+      const [cb, pb] = primitive(b);
+      const c = ca.div(cb);
+      return div(mul(num(c.n), polyExpr(pa, x)), mul(num(c.d), polyExpr(pb, x)));
+    }
+  }
+  return div(top, low);
+}
+
+/** `e` as a product of factors that can't be split further, with whole numbers. */
+export function factor(e) {
+  const names = letters(e);
+  const [, low] = asFraction(e);
+  if (low.kind !== 'n' && letters(low).length) {
+    const [a, b] = asFraction(together(e));
+    return div(factor(a), factor(b));
+  }
+  if (names.length === 1) {
+    const p = polyOf(e, names[0]);
+    if (p) {
+      const [c, fs] = factorPoly(p);
+      return mul(num(c), ...fs.map(([f, k]) => power(polyExpr(f, names[0]), num(k))));
+    }
+  }
+  return factorMany(expand(e));
+}
+
+/** Several letters: the common factor, then a square or a quadratic form in one of them. */
+function factorMany(e) {
+  if (e.kind !== '+') return e;
+  const shared = [];
+  for (const name of letters(e)) {
+    let low = null;
+    for (const t of e.args) {
+      let k = new Q(0);
+      for (const f of factorsOf(t)) {
+        if (f.key === name) k = Q1;
+        else if (f.kind === '^' && f.args[0].key === name && isInt(f.args[1])) k = f.args[1].q;
+      }
+      low = low === null || k.cmp(low) < 0 ? k : low;
+    }
+    if (low.sign) shared.push(power(sym(name), num(low)));
+  }
+  const out = mul(num(content(e)), ...shared);
+  const rest = expand(div(e, out));
+  if (rest.kind === '+' && [...walk(rest)].every((k) => 'ns+*^'.includes(k.kind))) {
+    for (const name of letters(rest)) {
+      const cs = coefficients(rest, name);
+      if (!cs || cs.length !== 3) continue;
+      const d = exactRoot(expand(sub(mul(cs[1], cs[1]), mul(num(4), cs[2], cs[0]))));
+      if (!d || !isNum(cs[2])) continue;
+      const lead = mul(num(2), cs[2], sym(name));
+      const [l1, l2] = [expand(add(lead, cs[1], neg(d))), expand(add(lead, cs[1], d))];
+      const [k1, k2] = [content(l1), content(l2)];
+      const k = k1.mul(k2).div(cs[2].q.mul(new Q(4)));
+      return mul(out, num(k), expand(mul(num(Q1.div(k1)), l1)), expand(mul(num(Q1.div(k2)), l2)));
+    }
+  }
+  return mul(out, rest);
+}
+
+/** `s` with `s^2 = e`, when it is a polynomial. */
+function exactRoot(e) {
+  if (e.key === '0') return ZERO;
+  if (e.kind !== '+') {
+    const parts = factorsOf(power(e, HALF)).map((f) => (f.kind === 'f' && f.name === 'abs' ? f.args[0] : f));
+    return parts.some((f) => f.kind === 'f' || (f.kind === '^' && !isInt(f.args[1])) || f.key === '#i') ? null : mul(...parts);
+  }
+  const [name] = letters(e);
+  const cs = name ? coefficients(e, name) : null;
+  if (cs && cs.length === 3) {
+    const [a, c] = [exactRoot(cs[2]), exactRoot(cs[0])];
+    if (a && c) {
+      for (const sign of [c, neg(c)]) {
+        const s = add(mul(a, sym(name)), sign);
+        if (expand(sub(mul(s, s), e)).key === '0') return s;
+      }
+    }
+  }
+  return null;
+}
+
+// --- simplify ---------------------------------------------------------------
+
+const size = (e) => toText(treeOf(e)).length;
+
+function mapParts(e, change) {
+  return change(
+    e.kind === 'n' || e.kind === 's' || e.kind === 'c'
+      ? e
+      : rebuild(
+          e,
+          e.args.map((a) => mapParts(a, change)),
+        ),
+  );
+}
+
+/** sin^2 as 1 - cos^2, or the other way around. */
+const squares = (e, one, other) =>
+  expand(
+    mapParts(expand(e), (x) => {
+      const [f, n] = x.kind === '^' ? x.args : [];
+      if (!f || f.kind !== 'f' || f.name !== one || !isInt(n) || n.q.n < 2n) return x;
+      return mul(power(f, num(n.q.n % 2n)), power(sub(ONE, power(fn(other, f.args[0]), num(2))), num(n.q.n / 2n)));
+    }),
+  );
+
+function quotient(x) {
+  if (x.kind !== '*') return x;
+  for (const f of x.args) {
+    if (f.kind !== 'f' || f.name !== 'sin') continue;
+    const cos = power(fn('cos', f.args[0]), MINUS);
+    if (x.args.some((g) => g.key === cos.key)) return mul(...x.args.filter((g) => g.key !== f.key && g.key !== cos.key), fn('tan', f.args[0]));
+  }
+  return x;
+}
+
+/** `1/(1 + sqrt(2))` without the root below the line. */
+function clearRoot(e) {
+  const [top, raw] = asFraction(e);
+  const low = expand(raw);
+  if (low.kind === '+' && low.args.length === 2) {
+    const other = add(low.args[0], neg(low.args[1]));
+    const flat = expand(mul(low, other));
+    if (flat.kind === 'n' && flat.key !== '0') return expand(div(expand(mul(top, other)), flat));
+  }
+  return e;
+}
+
+function joinLogs(x) {
+  if (x.kind !== '+') return x;
+  const inside = [];
+  const rest = [];
+  for (const t of x.args) {
+    const [c, f] = splitCoef(t);
+    if (f.kind === 'f' && f.name === 'ln') inside.push(power(f.args[0], num(c)));
+    else rest.push(t);
+  }
+  return inside.length > 1 ? add(...rest, fn('ln', mul(...inside))) : x;
+}
+
+const tanAsRatio = (x) => (x.kind === 'f' && x.name === 'tan' ? div(fn('sin', x.args[0]), fn('cos', x.args[0])) : x);
+
+/** The shortest of the forms SparkQuill knows how to write `e` in. */
+export function simplify(e) {
+  if (has(e, '#i')) {
+    try {
+      const [re, im] = partsOf(e);
+      return add(re, mul(im, power(num(-1), HALF)));
+    } catch (err) {
+      onlyThese(err, MathDomainError, MathLimitError);
+    }
+  }
+  const forms = [() => expand(e), () => together(e)];
+  const names = new Set([...walk(e)].filter((f) => f.kind === 'f').map((f) => f.name));
+  if (e.kind !== 'n' && !letters(e).length) forms.push(() => clearRoot(e));
+  if (names.has('sin') || names.has('cos')) {
+    forms.push(
+      () => squares(e, 'sin', 'cos'),
+      () => squares(e, 'cos', 'sin'),
+      () => mapParts(e, quotient),
+    );
+  }
+  if (names.has('tan')) forms.push(() => expand(mapParts(e, tanAsRatio)));
+  if (names.has('ln')) forms.push(() => mapParts(expand(e), joinLogs));
+  if (letters(e).length === 1 && !names.size) forms.push(() => factor(e));
+  let best = e;
+  for (const make of forms) {
+    try {
+      const f = make();
+      if (size(f) < size(best)) best = f;
+    } catch (err) {
+      onlyThese(err, MathDomainError, MathLimitError);
+    }
+  }
+  return best;
+}
+
+// --- solving ----------------------------------------------------------------
+
+export const NEG_INF = neg(INF);
+export const equation = (left, right, op = '=') => ['rel', op, treeOf(left), treeOf(right)];
+const by = (c) => toText(treeOf(c));
+const WORD_NONE = ['word', 'no solution'];
+const PM_ZERO = ['num', '0'];
+
+/** What solves an equation or inequality in one letter; the fields are those of the Python class. */
+export class Solutions {
+  constructor(letter, ranges = null) {
+    this.letter = letter;
+    this.exact = [];
+    this.rounded = [];
+    this.ranges = ranges;
+    this.everything = false;
+    this.periodic = false;
+    this.steps = [];
+  }
+
+  tree() {
+    const x = ['sym', this.letter];
+    if (this.everything) return ['word', 'all real numbers'];
+    const out = this.ranges
+      ? this.ranges.map((r) => rangeTree(x, ...r))
+      : [...this.exact.map((e) => ['rel', '=', x, treeOf(e)]), ...this.rounded.map((v) => ['rel', '=', x, numberTree(decimal(v))])];
+    if (!out.length) return WORD_NONE;
+    return out.length === 1 ? out[0] : ['or', ...out];
+  }
+}
+
+/** A decimal such as `-1.5` or `2e-7` as a tree. */
+export function numberTree(text) {
+  if (text === 'undefined') return ['word', text];
+  if (text[0] === '-') return ['neg', numberTree(text.slice(1))];
+  if (text.includes('e')) {
+    const [a, b] = text.split('e');
+    return ['mul', ['num', a], ['pow', ['num', '10'], numberTree(b)]];
+  }
+  return text === 'inf' ? ['const', 'inf'] : ['num', text];
+}
+
+function rangeTree(x, low, high, lowIn, highIn) {
+  const [a, b] = [treeOf(low), treeOf(high)];
+  if (low.key === high.key) return ['rel', '=', x, a];
+  if (low.key === NEG_INF.key) return ['rel', highIn ? '<=' : '<', x, b];
+  if (high.key === '#inf') return ['rel', lowIn ? '>=' : '>', x, a];
+  return ['rel', `${lowIn ? '<=' : '<'} ${highIn ? '<=' : '<'}`, a, x, b];
+}
+
+const FLIP = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+
+/** The school way to solve an equation or inequality of the first degree with plain numbers, or null. */
+export function linearSteps(left, right, x, op = '=') {
+  let a = polyOf(left, x);
+  let b = polyOf(right, x);
+  if (!a || !b || a.length > 2 || b.length > 2) return null;
+  const steps = [];
+  const put = (text) => steps.push([text, equation(polyExpr(a, x), polyExpr(b, x), op)]);
+  a = [...a, Q0].slice(0, 2);
+  b = [...b, Q0].slice(0, 2);
+  if (polyExpr(a, x).key !== left.key || polyExpr(b, x).key !== right.key) put('Multiply out the brackets and collect like terms.');
+  const low = new Q([...a, ...b].reduce((m, c) => (m * c.d) / gcdBig(m, c.d), 1n));
+  if (!low.is(1) && (!a[1].isInt || !b[1].isInt) && (a[0].sign || b[1].sign)) {
+    a = a.map((c) => c.mul(low));
+    b = b.map((c) => c.mul(low));
+    put(`Multiply both sides by ${low} to clear the fractions.`);
+  }
+  const move = (c, what) => put(`${c.sign > 0 ? 'Subtract' : 'Add'} ${what} ${c.sign > 0 ? 'from' : 'to'} both sides.`);
+  if (b[1].sign) {
+    if (!a[1].sign && !a[0].sign) {
+      [a, b] = [b, a];
+      op = FLIP[op] || op;
+      put('Swap the sides.');
+    } else {
+      const c = b[1];
+      [a, b] = [
+        [a[0], a[1].sub(c)],
+        [b[0], Q0],
+      ];
+      move(c, by(mul(num(c.abs()), sym(x))));
+    }
+  }
+  if (!a[1].sign) return steps;
+  if (a[0].sign) {
+    const c = a[0];
+    [a, b] = [
+      [Q0, a[1]],
+      [b[0].sub(c), Q0],
+    ];
+    move(c, by(num(c.abs())));
+  }
+  const c = a[1];
+  if (!c.is(1)) {
+    const turned = c.sign < 0 && Object.hasOwn(FLIP, op);
+    [a, b] = [
+      [Q0, Q1],
+      [b[0].div(c), Q0],
+    ];
+    if (turned) op = FLIP[op];
+    const more = turned ? ' A negative number turns the sign around.' : '';
+    if (absBig(c.n) === 1n && !c.isInt) put(`Multiply both sides by ${by(num(Q1.div(c)))}.${more}`);
+    else put(`Divide both sides by ${by(num(c))}.${more}`);
+  }
+  return steps;
+}
+
+export function pickLetter(e, wanted = null) {
+  if (wanted) return wanted;
+  const names = letters(e);
+  if (names.length === 1) return names[0];
+  if (!names.length || names.includes('x')) return 'x';
+  throw new MathSyntaxError('There are several letters.', { hint: 'Say which one to solve for, such as solve(a*b = c, b).' });
+}
+
+/** Every real solution of `left = right`, exactly where that is possible. */
+export function solve(left, right, wanted = null) {
+  const f = sub(left, right);
+  const x = pickLetter(f, wanted);
+  const out = new Solutions(x);
+  const d = expand(f);
+  if (!has(d, x)) {
+    out.everything = isZero(d);
+    if (has(f, x) && !out.everything) out.steps.push([`Every ${x} cancels out.`, equation(d, ZERO)]);
+    out.steps.push([out.everything ? 'Both sides are always equal.' : 'What is left is never true.', null]);
+    return out;
+  }
+  const lines = linearSteps(left, right, x);
+  if (lines) {
+    const p = polyOf(d, x);
+    out.exact = [num(p[0].div(p[1]).neg())];
+    out.steps = lines;
+    return out;
+  }
+  let [top, low] = asFraction(f);
+  if (has(low, x)) {
+    if (letters(f).length === 1) [top, low] = asFraction(together(f));
+    out.steps.push(['Bring everything to one side, over one denominator.', equation(div(top, low), ZERO)]);
+    out.steps.push(['A fraction is zero when its top is zero.', equation(expand(top), ZERO)]);
+  }
+  for (const e of solveZero(top, x, out, 0)) {
+    if (!fits(left, right, x, e)) out.steps.push([`${x} = ${by(e)} does not work in the original equation, so it is left out.`, null]);
+    else if (out.exact.every((k) => k.key !== e.key)) out.exact.push(e);
+  }
+  out.exact = sortBy(out.exact, (e) => [letters(e).length ? Infinity : evalf(e), e.key]);
+  out.rounded = out.rounded.filter((v) => fitsFloat(left, right, x, v)).sort((a, b) => a - b);
+  return out;
+}
+
+function fits(left, right, x, e) {
+  if (has(e, '#i')) return false;
+  try {
+    const [a, b] = [subs(left, { [x]: e }), subs(right, { [x]: e })];
+    const names = letters(e);
+    if (names.length) return names.length !== 1 || names[0] !== 'n' || sameValue(subs(a, { n: num(2) }), subs(b, { n: num(2) }));
+    return sameValue(a, b) && !has(a, '#i');
+  } catch (err) {
+    onlyThese(err, MathDomainError);
+    return false;
+  }
+}
+
+function fitsFloat(left, right, x, v) {
+  try {
+    const [a, b] = [evalf(left, { [x]: v }), evalf(right, { [x]: v })];
+    return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+  } catch (err) {
+    onlyThese(err, MathDomainError);
+    return false;
+  }
+}
+
+const unsolved = () => new MathUnsolvedError('SparkQuill has no exact method for this equation.', { hint: 'Try nsolve, or draw it.' });
+
+/** The exponent of `e` over the exponent of `t` when they are powers of the same base. */
+function ratio(e, t) {
+  if (e.args[0].key !== t.args[0].key) return null;
+  const [a, b] = [splitCoef(e.args[1]), splitCoef(t.args[1])];
+  return a[1].key === b[1].key ? a[0].div(b[0]) : null;
+}
+
+/** What makes `f` zero. Decimals go into `out.rounded`. */
+function solveZero(f, x, out, depth) {
+  if (depth > 6) throw unsolved();
+  const p = polyOf(f, x);
+  if (p) return solvePoly(p, x, out);
+  const cs = coefficients(f, x);
+  if (cs && cs.length === 2) {
+    const e = simplify(div(expand(neg(cs[0])), cs[1]));
+    out.steps.push([`Get ${x} on its own.`, equation(sym(x), e)]);
+    return [e];
+  }
+  if (cs && cs.length === 3) return quadratic(cs[2], cs[1], cs[0], x, out);
+  if (f.kind === '*') {
+    out.steps.push(['A product is zero when one of its factors is zero.', null]);
+    return f.args.filter((g) => has(g, x)).flatMap((g) => solveZero(g.kind === '^' && isNum(g.args[1]) ? g.args[0] : g, x, out, depth + 1));
+  }
+  const pieces = [...walk(f)];
+  // x in one place only: undo what is done to it, from the outside in
+  if (pieces.filter((t) => t.key === x).length === 1) return undo(f, ZERO, x, out, depth);
+  // the same piece everywhere: solve for the piece first
+  const found = new Map(pieces.filter((t) => (t.kind === 'f' || t.kind === '^') && has(t, x)).map((t) => [t.key, t]));
+  for (let t of sortBy([...found.values()], (v) => [-v.key.length, v.key])) {
+    const u = sym('u');
+    let g = subs(f, { [t.key]: u });
+    const isPower = t.kind === '^';
+    if (isPower && !isNum(t.args[1])) {
+      // e^(2x) is (e^x)^2
+      const shared = t;
+      if (pieces.some((e) => e.kind === '^' && !(ratio(e, shared) || Q1).isInt)) continue;
+      g = mapParts(f, (e) => {
+        const k = e.kind === '^' ? ratio(e, shared) : null;
+        return k && k.sign ? power(u, num(k)) : e;
+      });
+    } else if (isPower && !t.args[1].q.isInt) {
+      if (t.args[0].key === x) {
+        const { d } = t.args[1].q;
+        g = expand(subs(f, { [x]: power(u, num(d)) }));
+        g = mapParts(g, (e) => (e.kind === 'f' && e.name === 'abs' && e.args[0].key === 'u' ? e.args[0] : e));
+        t = power(sym(x), num(1n, d));
+      } else {
+        g = t.args[1].key === '1/2' ? isolateRoot(f, t, x, out) : null;
+        if (g) return solveZero(g, x, out, depth + 1);
+        if (t.args[1].key === '1/2') continue;
+        g = subs(f, { [t.key]: u });
+      }
+    }
+    if (has(g, x) || !has(g, 'u')) continue;
+    out.steps.push([`Write u for ${by(t)}.`, equation(g, ZERO)]);
+    const inner = new Solutions('u');
+    const values = [];
+    for (const v of solveZero(expand(g), 'u', inner, depth + 1)) {
+      if (has(v, '#i')) continue;
+      out.steps.push([`u = ${by(v)}, so:`, equation(t, v)]);
+      values.push(...undo(t, v, x, out, depth + 1));
+    }
+    if (inner.rounded.length) throw unsolved();
+    return values;
+  }
+  const [top, low] = asFraction(together(f));
+  if (has(low, x) && top.key !== f.key) return solveZero(expand(top), x, out, depth + 1);
+  throw unsolved();
+}
+
+/** `a*sqrt(u) + b = 0` squared: `a^2*u - b^2`. */
+function isolateRoot(f, root, x, out) {
+  const cs = coefficients(subs(f, { [root.key]: sym('u') }), 'u');
+  if (!cs || cs.length !== 2) return null;
+  if (isNum(cs[1])) out.steps.push(['Get the root on its own.', equation(root, expand(div(neg(cs[0]), cs[1])))]);
+  let g = expand(sub(expand(mul(cs[1], cs[1], root.args[0])), expand(mul(cs[0], cs[0]))));
+  const p = polyOf(g, x);
+  if (p && p.at(-1).sign < 0) g = neg(g);
+  out.steps.push(["Square both sides. This can add answers that don't work, so check at the end.", equation(expand(g), ZERO)]);
+  return expand(g);
+}
+
+function solvePoly(p, x, out) {
+  if (p.length === 1) return [];
+  if (p.length === 2) {
+    const e = num(p[0].div(p[1]).neg());
+    out.steps.push([`Get ${x} on its own.`, equation(sym(x), e)]);
+    return [e];
+  }
+  const [c, fs] = factorPoly(p);
+  if (fs.length === 1 && fs[0][1] === 1 && p.length === 3) return quadratic(num(p[2]), num(p[1]), num(p[0]), x, out);
+  if (fs.length > 1 || fs[0][1] > 1) {
+    const zeros = fs.map(([f]) => equation(polyExpr(f, x), ZERO));
+    out.steps.push(['Factor it.', equation(mul(num(c), ...fs.map(([f, k]) => power(polyExpr(f, x), num(k)))), ZERO)]);
+    out.steps.push(['A product is zero when one of its factors is zero.', zeros.length > 1 ? ['or', ...zeros] : zeros[0]]);
+  }
+  return fs.flatMap(([f]) => {
+    if (f.length === 2) return [num(f[0].div(f[1]).neg())];
+    return f.length === 3 ? quadratic(num(f[2]), num(f[1]), num(f[0]), x, out) : solveHigh(f, x, out);
+  });
+}
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+
+/** An irreducible factor of degree 3 or more. */
+function solveHigh(f, x, out) {
+  const n = f.length - 1;
+  const step = f.reduce((g, c, k) => (c.sign && k ? gcd(g, k) : g), 0);
+  if (step === n) {
+    // a*x^n + c
+    const v = f[0].div(f.at(-1)).neg();
+    if (n % 2 === 0 && v.sign < 0) return [];
+    const r = power(num(v), num(1, n));
+    out.steps.push([`Take the ${ordinal(n)} root of both sides.`, equation(power(sym(x), num(n)), num(v))]);
+    return n % 2 ? [r] : [neg(r), r];
+  }
+  if (step > 1 && n / step === 2) {
+    out.steps.push([`This is a quadratic in ${x}^${step}.`, equation(polyExpr(f, x), ZERO)]);
+    return quadratic(num(f[2 * step]), num(f[step]), num(f[0]), `${x}^${step}`, out).flatMap((v) => {
+      if (has(v, '#i') || (step % 2 === 0 && evalf(v) < 0)) return [];
+      const r = power(v, num(1, step));
+      return step % 2 ? [r] : [neg(r), r];
+    });
+  }
+  out.steps.push(['There is no short exact answer, so the solutions are found as decimals.', null]);
+  out.rounded.push(
+    ...polyRoots(f)
+      .filter((r) => r[1] === 0)
+      .map((r) => r[0]),
+  );
+  return [];
+}
+
+const ORDINALS = { 2: 'square', 3: 'cube', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth' };
+const ordinal = (n) => ORDINALS[n] || `${n}th`;
+
+const FORMULA = [
+  'div',
+  ['pm', ['neg', ['sym', 'b']], ['call', 'sqrt', ['add', ['pow', ['sym', 'b'], ['num', '2']], ['neg', ['mul', ['num', '4'], ['sym', 'a'], ['sym', 'c']]]]]],
+  ['mul', ['num', '2'], ['sym', 'a']],
+];
+
+function quadratic(a, b, c, x, out) {
+  const d = expand(sub(mul(b, b), mul(num(4), a, c)));
+  const [name, up] = x.split('^');
+  const left = up ? ['pow', ['sym', name], ['num', up]] : ['sym', x];
+  if (b.key === '0') {
+    const r = simplify(div(neg(c), a));
+    out.steps.push(['Get the square on its own.', ['rel', '=', ['pow', left, ['num', '2']], treeOf(r)]]);
+    if (isNum(r) && r.q.sign < 0) out.steps.push(['A square is never negative, so no real number works.', null]);
+    const root = power(r, HALF);
+    if (!has(root, '#i')) {
+      out.steps.push(['Take the square root of both sides. There are two: plus and minus.', ['rel', '=', left, ['pm', PM_ZERO, treeOf(root)]]]);
+    }
+    return [neg(root), root];
+  }
+  out.steps.push(['Use the quadratic formula.', ['rel', '=', left, FORMULA]]);
+  out.steps.push([`Here a = ${by(a)}, b = ${by(b)} and c = ${by(c)}, so b^2 - 4ac = ${by(d)}.`, null]);
+  if (isNum(d) && d.q.sign < 0) {
+    out.steps.push(['That is negative, and a negative number has no real square root, so no real number works.', null]);
+  }
+  const root = power(d, HALF);
+  const two = mul(num(2), a);
+  return [simplify(div(sub(neg(b), root), two)), simplify(div(add(neg(b), root), two))];
+}
+
+/** Solve `f = v` where `x` is in one place, by undoing one thing after another. */
+function undo(f, v, x, out, depth) {
+  const say = (text, tree = null) => out.steps.push([text, tree]);
+  const both = (a, values) => values.flatMap((w) => undo(a, w, x, out, depth + 1));
+  for (let round = 0; round < 40; round += 1) {
+    if (f.key === x) return [simplify(v)];
+    if (f.kind === '+' || f.kind === '*') {
+      const sum = f.kind === '+';
+      const others = f.args.filter((t) => !has(t, x));
+      const rest = sum ? add(...others) : mul(...others);
+      f = f.args.find((t) => has(t, x));
+      if (sum) {
+        v = expand(sub(v, rest));
+        const plus = splitCoef(rest)[0].sign > 0;
+        const words = `${plus ? 'Subtract' : 'Add'} ${by(plus ? rest : neg(rest))} ${plus ? 'from' : 'to'} both sides.`;
+        say(rest.kind === '+' ? 'Move the rest to the other side.' : words, equation(f, v));
+      } else {
+        v = simplify(div(v, rest));
+        say(`Divide both sides by ${by(rest)}.`, equation(f, v));
+      }
+      continue;
+    }
+    const real = !letters(v).length;
+    if (f.kind === '^' && !has(f.args[1], x)) {
+      const [b, e] = f.args;
+      if (!isNum(e)) {
+        f = b;
+        v = power(v, power(e, MINUS));
+        say('Undo the power.', equation(f, v));
+        continue;
+      }
+      const { q } = e;
+      if (v.key === '0' && q.sign < 0) return [];
+      const nth = ordinal(Number(absBig(q.n)));
+      if (q.n % 2n === 0n) {
+        if (real && evalf(v) < 0) {
+          say('An even power is never negative, so no real number works.');
+          return [];
+        }
+        const r = power(v, num(Q1.div(q)));
+        const words = q.isInt ? `Take the ${nth} root of both sides. There are two: plus and minus.` : 'Undo the power.';
+        say(words, ['rel', '=', treeOf(b), ['pm', PM_ZERO, treeOf(r)]]);
+        return both(b, r.key === '0' ? [r] : [neg(r), r]);
+      }
+      if (q.d % 2n === 0n && real && evalf(v) < 0) {
+        say(`${q.d === 2n ? 'A square root' : 'An even root'} is never negative, so no real number works.`);
+        return [];
+      }
+      f = b;
+      v = expand(power(v, num(Q1.div(q))));
+      const root = q.isInt ? `Take the ${nth} root of both sides.` : 'Undo the power.';
+      say(q.n === 1n ? `Raise both sides to the power ${by(num(Q1.div(q)))}.` : root, equation(f, v));
+    } else if (f.kind === '^') {
+      const [b, e] = f.args;
+      if (real && evalf(v) <= 0) {
+        say('A power of a positive number is never zero or negative, so no real number works.');
+        return [];
+      }
+      f = e;
+      v = b.key === '#e' ? fn('ln', v) : fn('log', v, b);
+      say('Take the logarithm of both sides.', equation(f, v));
+    } else {
+      const { name } = f;
+      const [a, base] = f.args;
+      if (name === 'ln') {
+        f = a;
+        v = power(E, v);
+        say('Raise e to both sides.', equation(f, v));
+      } else if (name === 'log' && !has(base, x)) {
+        f = a;
+        v = power(base, v);
+        say('Raise the base to both sides.', equation(f, v));
+      } else if (name === 'abs') {
+        if (real && evalf(v) < 0) {
+          say('An absolute value is never negative, so no real number works.');
+          return [];
+        }
+        const nil = v.key === '0';
+        say('What is inside is either the number or its opposite.', nil ? equation(a, v) : ['or', equation(a, v), equation(a, neg(v))]);
+        return both(a, nil ? [v] : [neg(v), v]);
+      } else if (['asin', 'acos', 'atan'].includes(name)) {
+        f = a;
+        v = fn(name.slice(1), v);
+        say(`Take the ${name.slice(1)} of both sides.`, equation(f, v));
+      } else if (['sin', 'cos', 'tan'].includes(name) && real) {
+        if (name !== 'tan' && Math.abs(evalf(v)) > 1) {
+          say(`${name} is never outside -1 to 1, so no real number works.`);
+          return [];
+        }
+        out.periodic = true;
+        const start = fn(`a${name}`, v);
+        const turn = mul(num(name === 'tan' || v.key === '0' ? 1 : 2), PI, sym('n'));
+        const single = name === 'tan' || ['0', '1', '-1'].includes(v.key);
+        const values = (single ? [start] : [start, name === 'sin' ? sub(PI, start) : neg(start)]).map((w) => add(w, turn));
+        const lines = values.map((w) => equation(a, w));
+        say(`${name} repeats, so n can be any whole number.`, lines.length > 1 ? ['or', ...lines] : lines[0]);
+        return both(a, values);
+      } else throw unsolved();
+    }
+  }
+  throw new MathUnsolvedError('SparkQuill has no exact method for this equation.');
+}
+
+/** The ranges where `left op right` holds. */
+export function solveInequality(left, right, op, wanted = null) {
+  const f = sub(left, right);
+  const x = pickLetter(f, wanted);
+  const out = new Solutions(x, []);
+  if (letters(f).some((n) => n !== x)) throw new MathUnsolvedError('An inequality can only have one letter here.');
+  const run = compileReal(f);
+  const holds = (v) => {
+    let y;
+    try {
+      y = run({ [x]: v });
+    } catch (err) {
+      onlyThese(err, MathDomainError);
+      return false;
+    }
+    if (Number.isNaN(y)) return false;
+    if (op[0] === '<') return y < 0;
+    return op[0] === '>' ? y > 0 : y !== 0;
+  };
+  const closed = op === '<=' || op === '>=';
+  const lines = linearSteps(left, right, x, op);
+  if (lines) out.steps = lines;
+  const marks = new Map();
+  if (has(expand(f), x)) {
+    const inner = solve(f, ZERO, x);
+    if (inner.periodic) {
+      throw new MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", { hint: 'Draw it to see where it holds.' });
+    }
+    for (const e of [...inner.exact, ...inner.rounded.map((v) => num(Q.parse(decimal(v))))]) marks.set(e.key, [e, closed]);
+    if (!lines && marks.size) {
+      out.steps.push(...inner.steps, ['The two sides are equal there. Between those points, one side stays larger, so test one number in each part.', null]);
+    }
+  }
+  // points where f stops being defined count as borders too
+  for (const e of borders(f, x)) if (!marks.has(e.key)) marks.set(e.key, [e, holds(evalf(e))]);
+  const points = sortBy([...marks.values()], (m) => evalf(m[0]));
+  const ends = points.map((m) => evalf(m[0]));
+  const tests = ends.length ? [ends[0] - 1, ...ends.slice(1).map((b, i) => (ends[i] + b) / 2), ends.at(-1) + 1] : [0.7310585786];
+  tests.forEach((t, k) => {
+    const low = k ? points[k - 1] : [NEG_INF, false];
+    const high = points[k] || [INF, false];
+    if (holds(t)) {
+      const last = out.ranges.at(-1);
+      if (last && last[1].key === low[0].key && (last[3] || low[1])) out.ranges[out.ranges.length - 1] = [last[0], high[0], last[2], high[1]];
+      else out.ranges.push([low[0], high[0], low[1], high[1]]);
+    } else if (high[1] && points[k] && !holds(tests[k + 1])) out.ranges.push([high[0], high[0], true, true]);
+  });
+  const [only] = out.ranges;
+  if (out.ranges.length === 1 && only[0].key === NEG_INF.key && only[1].key === '#inf') out.everything = true;
+  return out;
+}
+
+function borders(f, x) {
+  const out = [];
+  for (const t of walk(f)) {
+    const [a, n] = t.args;
+    const power1 = t.kind === '^' && isNum(n) && has(a, x) && (n.q.sign < 0 || n.q.d % 2n === 0n);
+    if (!power1 && !(t.kind === 'f' && t.name === 'ln' && has(t, x))) continue;
+    const found = solve(a, ZERO, x);
+    out.push(...found.exact, ...found.rounded.map((v) => num(Q.parse(decimal(v)))));
+  }
+  return out;
+}
+
+/** Values for several letters: [answers, steps, free letters]. `equations` are [left, right] pairs. */
+export function solveSystem(equations, wanted = null) {
+  const start = equations.map(([a, b]) => expand(sub(a, b)));
+  const names = wanted || [...new Set(start.flatMap(letters))].sort();
+  if (names.length > 8 || start.length > 12) throw new MathLimitError('That is too many letters or equations.');
+  const steps = [];
+
+  const easiest = (fs) => {
+    // a letter to get on its own: first degree, with a plain number in front if possible
+    let best = null;
+    fs.forEach((f, i) =>
+      names.forEach((n, k) => {
+        if (!has(f, n)) return;
+        const cs = coefficients(f, n);
+        if (!cs || cs.length !== 2) return;
+        const c = cs[1];
+        if (!isNum(c) && names.some((m) => has(c, m))) return;
+        const cost = [!isNum(c), !(isNum(c) && c.q.abs().is(1)), i, k];
+        if (!best || sortBy([best.cost, cost], (v) => v)[0] === cost) best = { cost, i, n, values: [expand(div(neg(cs[0]), c))] };
+      }),
+    );
+    if (best) return best;
+    for (const [i, f] of fs.entries()) {
+      const inside = names.filter((n) => has(f, n));
+      if (inside.length !== 1) continue;
+      const s = solve(f, ZERO, inside[0]);
+      return s.periodic || s.rounded.length ? null : { i, n: inside[0], values: s.exact };
+    }
+    return null;
+  };
+
+  const go = (all, known, depth) => {
+    const fs = all.filter((f) => !isZero(f));
+    if (fs.some((f) => !names.some((n) => has(f, n)))) return [];
+    if (!fs.length) return [known];
+    const best = easiest(fs);
+    if (!best || depth > 8) throw new MathUnsolvedError('SparkQuill has no exact method for this system.');
+    const { i, n, values } = best;
+    const others = fs.filter((_, k) => k !== i);
+    return values.flatMap((v) => {
+      steps.push([fs.length > 1 ? `Equation ${i + 1} gives ${n}.` : `The last equation gives ${n}.`, equation(sym(n), v)]);
+      const rest = others.map((f) => simplify(expand(subs(f, { [n]: v }))));
+      if (rest.length && others.some((f) => has(f, n))) {
+        const lines = rest.map((f) => equation(f, ZERO));
+        steps.push([`Put that in place of ${n} in the rest.`, lines.length > 1 ? ['seq', ...lines] : lines[0]]);
+      }
+      const changed = Object.fromEntries(Object.entries(known).map(([k, e]) => [k, expand(subs(e, { [n]: v }))]));
+      return go(rest, { ...changed, [n]: v }, depth + 1);
+    });
+  };
+
+  const answers = go(start, {}, 0);
+  const free = answers.length ? names.filter((n) => !Object.hasOwn(answers[0], n)) : [];
+  if (!answers.length) steps.push(['What is left is never true, so there is no solution.', null]);
+  return [answers, steps, free];
+}
+
+export { Expr };

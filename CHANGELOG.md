@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-26
+
+SparkQuill does math now: it shows it, marks it, draws it and works it out.
+
+### Added
+
+- **Math tools**, a new page behind Labs: type a line of math and get the exact answer, the steps, the decimal and the graph. It has 108 tools, from fractions, equations and factoring to geometry, trigonometry, calculus, matrices, statistics, number theory, logic, sets and a little abstract algebra. When there is no exact method for a problem, it says so. You can link to a problem.
+- **`sparkquill math "2x + 3 = 11"`** does the same in the terminal, and `sparkquill.mathkit` in Python. It needs nothing installed.
+- **Formulas** in questions, choices, explanations, lessons and docs, in the notation GitHub uses: `` $`\frac{1}{2}`$ ``. The terminal shows them as plain text.
+- **Answers marked as math** (`"match": "math"`): `1/2`, `0.5` and `2/4` are the same, and so are `x + 3` and `3 + x`. A question can ask for the simplest, multiplied out or factored form, and can allow for rounding. The page shows how your text is read while you type, and has buttons for signs that are hard to type. Something that can't be read doesn't count against you.
+- **Graphs and shapes** in questions and lessons: functions, areas, points, polygons, circles, vectors and angles, with sliders and with points you can drag or move with the arrow keys. Each has a description in words.
+- **Three kinds of endless practice**: arithmetic, equations, and factoring and quadratics. That is 24 kinds of question, each with its working.
+- The deck builder has fields for math answers and graphs, with a preview, and spreadsheets have the columns `form`, `tolerance` and `graph`.
+- **Write math**, a guide on the Docs page.
+- Eight error classes for math. `MathError` catches them all, and it is a `SparkQuillError` like every other.
+
+### Changed
+
+- "Data and databases" on the Labs page is called "Data and math".
+
 ## [2.17.0] - 2026-12-26
 
 ### Added

@@ -5860,6 +5860,3874 @@
       "category": "EIGRP metric",
       "difficulty": "expert",
       "explanation": "256 × (10^7 ÷ the lowest bandwidth + the total delay in tens of microseconds). 10^7 ÷ 1544 is 6476, fraction dropped, and 22000 ÷ 10 is 2200. 256 × 8676 = 2221056."
+    },
+    {
+      "id": "order-ops-t-9e378817",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`(4 + 8) \\cdot 7 - 9`$",
+      "shell": "answer>",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Parentheses come first: $`4 + 8 = 12`$. Then multiply, $`12 \\cdot 7 = 84`$, and subtract last: $`84 - 9 = 75`$."
+    },
+    {
+      "id": "order-ops-t-3c6f01c8",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`7 + 2 \\cdot 8 - 2`$",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Multiplication comes before addition and subtraction: $`2 \\cdot 8 = 16`$. Then go from left to right: $`7 + 16 - 2 = 21`$."
+    },
+    {
+      "id": "order-ops-t-daa67b79",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`11 + 3 \\cdot 9 - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Multiplication comes before addition and subtraction: $`3 \\cdot 9 = 27`$. Then go from left to right: $`11 + 27 - 8 = 30`$."
+    },
+    {
+      "id": "order-ops-t-78ddf52a",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`(11 + 4) \\cdot 2 - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Parentheses come first: $`11 + 4 = 15`$. Then multiply, $`15 \\cdot 2 = 30`$, and subtract last: $`30 - 5 = 25`$."
+    },
+    {
+      "id": "order-ops-c-9e378817",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`(4 + 8) \\cdot 7 - 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`76`$"
+        },
+        {
+          "id": "B",
+          "text": "$`75`$"
+        },
+        {
+          "id": "C",
+          "text": "$`74`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Parentheses come first: $`4 + 8 = 12`$. Then multiply, $`12 \\cdot 7 = 84`$, and subtract last: $`84 - 9 = 75`$."
+    },
+    {
+      "id": "order-ops-c-3c6f01c8",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`7 + 2 \\cdot 8 - 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Multiplication comes before addition and subtraction: $`2 \\cdot 8 = 16`$. Then go from left to right: $`7 + 16 - 2 = 21`$."
+    },
+    {
+      "id": "order-ops-c-daa67b79",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`11 + 3 \\cdot 9 - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`118`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Multiplication comes before addition and subtraction: $`3 \\cdot 9 = 27`$. Then go from left to right: $`11 + 27 - 8 = 30`$."
+    },
+    {
+      "id": "order-ops-c-78ddf52a",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`(11 + 4) \\cdot 2 - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Order of operations",
+      "difficulty": "entry",
+      "explanation": "Parentheses come first: $`11 + 4 = 15`$. Then multiply, $`15 \\cdot 2 = 30`$, and subtract last: $`30 - 5 = 25`$."
+    },
+    {
+      "id": "negatives-t-9e378878",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`1 + 3 \\cdot (-4)`$",
+      "shell": "answer>",
+      "accept": [
+        "-11"
+      ],
+      "match": "math",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`3 \\cdot (-4) = -12`$. Then $`1 - 12 = -11`$."
+    },
+    {
+      "id": "negatives-t-3c6f0229",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`11 + 5 \\cdot (-8)`$",
+      "shell": "answer>",
+      "accept": [
+        "-29"
+      ],
+      "match": "math",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`5 \\cdot (-8) = -40`$. Then $`11 - 40 = -29`$."
+    },
+    {
+      "id": "negatives-t-daa67bda",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`-6 - (-5) - 12`$",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "Subtracting a negative number is adding: $`-6 - (-5) = -6 + 5 = -1`$. Then $`-1 - 12 = -13`$."
+    },
+    {
+      "id": "negatives-t-78ddf58b",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`-8 + 11 \\cdot (-5)`$",
+      "shell": "answer>",
+      "accept": [
+        "-63"
+      ],
+      "match": "math",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`11 \\cdot (-5) = -55`$. Then $`-8 - 55 = -63`$."
+    },
+    {
+      "id": "negatives-c-9e378878",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`1 + 3 \\cdot (-4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`3 \\cdot (-4) = -12`$. Then $`1 - 12 = -11`$."
+    },
+    {
+      "id": "negatives-c-3c6f0229",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`11 + 5 \\cdot (-8)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-128`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`5 \\cdot (-8) = -40`$. Then $`11 - 40 = -29`$."
+    },
+    {
+      "id": "negatives-c-daa67bda",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`-6 - (-5) - 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "Subtracting a negative number is adding: $`-6 - (-5) = -6 + 5 = -1`$. Then $`-1 - 12 = -13`$."
+    },
+    {
+      "id": "negatives-c-78ddf58b",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`-8 + 11 \\cdot (-5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-63`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Negative numbers",
+      "difficulty": "entry",
+      "explanation": "A positive times a negative number is negative: $`11 \\cdot (-5) = -55`$. Then $`-8 - 55 = -63`$."
+    },
+    {
+      "id": "percent-of-t-9e3788d9",
+      "type": "command",
+      "prompt": "What is 40 percent of 560?\n\n$`40\\% \\cdot 560`$",
+      "shell": "answer>",
+      "accept": [
+        "224"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{40}{100} \\cdot 560 = 224`$."
+    },
+    {
+      "id": "percent-of-t-3c6f028a",
+      "type": "command",
+      "prompt": "What is 30 percent of 520?\n\n$`30\\% \\cdot 520`$",
+      "shell": "answer>",
+      "accept": [
+        "156"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{30}{100} \\cdot 520 = 156`$."
+    },
+    {
+      "id": "percent-of-t-daa67c3b",
+      "type": "command",
+      "prompt": "What is 60 percent of 320?\n\n$`60\\% \\cdot 320`$",
+      "shell": "answer>",
+      "accept": [
+        "192"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{60}{100} \\cdot 320 = 192`$."
+    },
+    {
+      "id": "percent-of-t-78ddf5ec",
+      "type": "command",
+      "prompt": "What is 10 percent of 420?\n\n$`10\\% \\cdot 420`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{10}{100} \\cdot 420 = 42`$."
+    },
+    {
+      "id": "percent-of-c-9e3788d9",
+      "type": "multiple-choice",
+      "prompt": "What is 40 percent of 560?\n\n$`40\\% \\cdot 560`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`336`$"
+        },
+        {
+          "id": "B",
+          "text": "$`224`$"
+        },
+        {
+          "id": "C",
+          "text": "$`225`$"
+        },
+        {
+          "id": "D",
+          "text": "$`784`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{40}{100} \\cdot 560 = 224`$."
+    },
+    {
+      "id": "percent-of-c-3c6f028a",
+      "type": "multiple-choice",
+      "prompt": "What is 30 percent of 520?\n\n$`30\\% \\cdot 520`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`156`$"
+        },
+        {
+          "id": "B",
+          "text": "$`676`$"
+        },
+        {
+          "id": "C",
+          "text": "$`364`$"
+        },
+        {
+          "id": "D",
+          "text": "$`155`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{30}{100} \\cdot 520 = 156`$."
+    },
+    {
+      "id": "percent-of-c-daa67c3b",
+      "type": "multiple-choice",
+      "prompt": "What is 60 percent of 320?\n\n$`60\\% \\cdot 320`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`192`$"
+        },
+        {
+          "id": "B",
+          "text": "$`512`$"
+        },
+        {
+          "id": "C",
+          "text": "$`191`$"
+        },
+        {
+          "id": "D",
+          "text": "$`202`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{60}{100} \\cdot 320 = 192`$."
+    },
+    {
+      "id": "percent-of-c-78ddf5ec",
+      "type": "multiple-choice",
+      "prompt": "What is 10 percent of 420?\n\n$`10\\% \\cdot 420`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`420`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`378`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Percentages",
+      "difficulty": "entry",
+      "explanation": "Percent means out of a hundred: $`\\frac{10}{100} \\cdot 420 = 42`$."
+    },
+    {
+      "id": "percent-change-t-9e37893a",
+      "type": "command",
+      "prompt": "A price of 420 dollars goes down by 20 percent. What is the new price, in dollars?\n\n$`420 - 20\\% \\cdot 420`$",
+      "shell": "answer>",
+      "accept": [
+        "336"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "20 percent of 420 is $`84`$, and $`420 - 84 = 336`$. In one step: $`420 \\cdot \\frac{80}{100}`$."
+    },
+    {
+      "id": "percent-change-t-3c6f02eb",
+      "type": "command",
+      "prompt": "A price of 360 dollars goes up by 10 percent. What is the new price, in dollars?\n\n$`360 + 10\\% \\cdot 360`$",
+      "shell": "answer>",
+      "accept": [
+        "396"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "10 percent of 360 is $`36`$, and $`360 + 36 = 396`$. In one step: $`360 \\cdot \\frac{110}{100}`$."
+    },
+    {
+      "id": "percent-change-t-daa67c9c",
+      "type": "command",
+      "prompt": "A price of 420 dollars goes up by 5 percent. What is the new price, in dollars?\n\n$`420 + 5\\% \\cdot 420`$",
+      "shell": "answer>",
+      "accept": [
+        "441"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "5 percent of 420 is $`21`$, and $`420 + 21 = 441`$. In one step: $`420 \\cdot \\frac{105}{100}`$."
+    },
+    {
+      "id": "percent-change-t-78ddf64d",
+      "type": "command",
+      "prompt": "A price of 280 dollars goes up by 10 percent. What is the new price, in dollars?\n\n$`280 + 10\\% \\cdot 280`$",
+      "shell": "answer>",
+      "accept": [
+        "308"
+      ],
+      "match": "math",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "10 percent of 280 is $`28`$, and $`280 + 28 = 308`$. In one step: $`280 \\cdot \\frac{110}{100}`$."
+    },
+    {
+      "id": "percent-change-c-9e37893a",
+      "type": "multiple-choice",
+      "prompt": "A price of 420 dollars goes down by 20 percent. What is the new price, in dollars?\n\n$`420 - 20\\% \\cdot 420`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`346`$"
+        },
+        {
+          "id": "B",
+          "text": "$`400`$"
+        },
+        {
+          "id": "C",
+          "text": "$`336`$"
+        },
+        {
+          "id": "D",
+          "text": "$`337`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "20 percent of 420 is $`84`$, and $`420 - 84 = 336`$. In one step: $`420 \\cdot \\frac{80}{100}`$."
+    },
+    {
+      "id": "percent-change-c-3c6f02eb",
+      "type": "multiple-choice",
+      "prompt": "A price of 360 dollars goes up by 10 percent. What is the new price, in dollars?\n\n$`360 + 10\\% \\cdot 360`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`396`$"
+        },
+        {
+          "id": "C",
+          "text": "$`370`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "10 percent of 360 is $`36`$, and $`360 + 36 = 396`$. In one step: $`360 \\cdot \\frac{110}{100}`$."
+    },
+    {
+      "id": "percent-change-c-daa67c9c",
+      "type": "multiple-choice",
+      "prompt": "A price of 420 dollars goes up by 5 percent. What is the new price, in dollars?\n\n$`420 + 5\\% \\cdot 420`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`441`$"
+        },
+        {
+          "id": "B",
+          "text": "$`425`$"
+        },
+        {
+          "id": "C",
+          "text": "$`399`$"
+        },
+        {
+          "id": "D",
+          "text": "$`442`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "5 percent of 420 is $`21`$, and $`420 + 21 = 441`$. In one step: $`420 \\cdot \\frac{105}{100}`$."
+    },
+    {
+      "id": "percent-change-c-78ddf64d",
+      "type": "multiple-choice",
+      "prompt": "A price of 280 dollars goes up by 10 percent. What is the new price, in dollars?\n\n$`280 + 10\\% \\cdot 280`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`252`$"
+        },
+        {
+          "id": "C",
+          "text": "$`307`$"
+        },
+        {
+          "id": "D",
+          "text": "$`308`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Percentages",
+      "difficulty": "intermediate",
+      "explanation": "10 percent of 280 is $`28`$, and $`280 + 28 = 308`$. In one step: $`280 \\cdot \\frac{110}{100}`$."
+    },
+    {
+      "id": "fraction-add-t-9e37899b",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{5}{9} + \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`9`$: $`\\frac{5}{9} + \\frac{3}{9} = \\frac{8}{9}`$."
+    },
+    {
+      "id": "fraction-add-t-3c6f034c",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{2} - \\frac{4}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/14"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`14`$: $`\\frac{7}{14} - \\frac{8}{14} = -\\frac{1}{14}`$."
+    },
+    {
+      "id": "fraction-add-t-daa67cfd",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{5}{7} + \\frac{6}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "11/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`7`$: $`\\frac{5}{7} + \\frac{6}{7} = \\frac{11}{7}`$."
+    },
+    {
+      "id": "fraction-add-t-78ddf6ae",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{3}{4} + \\frac{6}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "45/28"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`28`$: $`\\frac{21}{28} + \\frac{24}{28} = \\frac{45}{28}`$."
+    },
+    {
+      "id": "fraction-add-c-9e37899b",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{5}{9} + \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{27}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`9`$: $`\\frac{5}{9} + \\frac{3}{9} = \\frac{8}{9}`$."
+    },
+    {
+      "id": "fraction-add-c-3c6f034c",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{2} - \\frac{4}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{14}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`14`$: $`\\frac{7}{14} - \\frac{8}{14} = -\\frac{1}{14}`$."
+    },
+    {
+      "id": "fraction-add-c-daa67cfd",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{5}{7} + \\frac{6}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{12}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`7`$: $`\\frac{5}{7} + \\frac{6}{7} = \\frac{11}{7}`$."
+    },
+    {
+      "id": "fraction-add-c-78ddf6ae",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{3}{4} + \\frac{6}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{23}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{45}{28}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Give both the same bottom, $`28`$: $`\\frac{21}{28} + \\frac{24}{28} = \\frac{45}{28}`$."
+    },
+    {
+      "id": "fraction-times-t-9e3789fc",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{3} \\cdot \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{1}{12}`$."
+    },
+    {
+      "id": "fraction-times-t-3c6f03ad",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{6} \\cdot \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{1}{12}`$."
+    },
+    {
+      "id": "fraction-times-t-daa67d5e",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{4} \\cdot \\frac{3}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{3}{16}`$."
+    },
+    {
+      "id": "fraction-times-t-78ddf70f",
+      "type": "command",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{3} \\cdot \\frac{5}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/27"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{5}{27}`$."
+    },
+    {
+      "id": "fraction-times-c-9e3789fc",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{3} \\cdot \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{1}{12}`$."
+    },
+    {
+      "id": "fraction-times-c-3c6f03ad",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{6} \\cdot \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{1}{12}`$."
+    },
+    {
+      "id": "fraction-times-c-daa67d5e",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{4} \\cdot \\frac{3}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{3}{16}`$."
+    },
+    {
+      "id": "fraction-times-c-78ddf70f",
+      "type": "multiple-choice",
+      "prompt": "Work this out. Give a fraction in simplest form.\n\n$`\\frac{1}{3} \\cdot \\frac{5}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{27}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{27}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{27}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the tops and the bottoms: $`\\frac{5}{27}`$."
+    },
+    {
+      "id": "signed-power-t-9e378a5d",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`-5^3`$",
+      "shell": "answer>",
+      "accept": [
+        "-125"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`5`$ alone: $`5^3 = 125`$. The minus sign comes after that: $`-125`$."
+    },
+    {
+      "id": "signed-power-t-3c6f040e",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`-4^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`4`$ alone: $`4^2 = 16`$. The minus sign comes after that: $`-16`$."
+    },
+    {
+      "id": "signed-power-t-daa67dbf",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`(-2)^3`$",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The minus sign is inside the parentheses, so it is multiplied 3 times too. An odd number of minus signs gives a negative number: $`-8`$."
+    },
+    {
+      "id": "signed-power-t-78ddf770",
+      "type": "command",
+      "prompt": "Work this out.\n\n$`-5^3`$",
+      "shell": "answer>",
+      "accept": [
+        "-125"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`5`$ alone: $`5^3 = 125`$. The minus sign comes after that: $`-125`$."
+    },
+    {
+      "id": "signed-power-c-9e378a5d",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`-5^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-124`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-125`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`5`$ alone: $`5^3 = 125`$. The minus sign comes after that: $`-125`$."
+    },
+    {
+      "id": "signed-power-c-3c6f040e",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`-4^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`4`$ alone: $`4^2 = 16`$. The minus sign comes after that: $`-16`$."
+    },
+    {
+      "id": "signed-power-c-daa67dbf",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`(-2)^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The minus sign is inside the parentheses, so it is multiplied 3 times too. An odd number of minus signs gives a negative number: $`-8`$."
+    },
+    {
+      "id": "signed-power-c-78ddf770",
+      "type": "multiple-choice",
+      "prompt": "Work this out.\n\n$`-5^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-115`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-125`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-126`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "Without parentheses the power belongs to $`5`$ alone: $`5^3 = 125`$. The minus sign comes after that: $`-125`$."
+    },
+    {
+      "id": "power-rules-t-9e378abe",
+      "type": "command",
+      "prompt": "Write this as one power of x.\n\n$`(x^5)^3`$",
+      "shell": "answer>",
+      "accept": [
+        "x^15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "A power of a power multiplies the exponents: $`5 \\cdot 3 = 15`$."
+    },
+    {
+      "id": "power-rules-t-3c6f046f",
+      "type": "command",
+      "prompt": "Write this as one power of x.\n\n$`(x^4)^6`$",
+      "shell": "answer>",
+      "accept": [
+        "x^24"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "A power of a power multiplies the exponents: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "power-rules-t-daa67e20",
+      "type": "command",
+      "prompt": "Write this as one power of x.\n\n$`\\frac{x^4 \\cdot x^3}{x^5}`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "Multiplying powers of the same number adds the exponents, and dividing subtracts them: $`4 + 3 - 5 = 2`$."
+    },
+    {
+      "id": "power-rules-t-78ddf7d1",
+      "type": "command",
+      "prompt": "Write this as one power of x.\n\n$`\\frac{x^5 \\cdot x^4}{x^4}`$",
+      "shell": "answer>",
+      "accept": [
+        "x^5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "Multiplying powers of the same number adds the exponents, and dividing subtracts them: $`5 + 4 - 4 = 5`$."
+    },
+    {
+      "id": "power-rules-c-9e378abe",
+      "type": "multiple-choice",
+      "prompt": "Write this as one power of x.\n\n$`(x^5)^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{15}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "A power of a power multiplies the exponents: $`5 \\cdot 3 = 15`$."
+    },
+    {
+      "id": "power-rules-c-3c6f046f",
+      "type": "multiple-choice",
+      "prompt": "Write this as one power of x.\n\n$`(x^4)^6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{28}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{25}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "A power of a power multiplies the exponents: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "power-rules-c-daa67e20",
+      "type": "multiple-choice",
+      "prompt": "Write this as one power of x.\n\n$`\\frac{x^4 \\cdot x^3}{x^5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "Multiplying powers of the same number adds the exponents, and dividing subtracts them: $`4 + 3 - 5 = 2`$."
+    },
+    {
+      "id": "power-rules-c-78ddf7d1",
+      "type": "multiple-choice",
+      "prompt": "Write this as one power of x.\n\n$`\\frac{x^5 \\cdot x^4}{x^4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{20}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{13}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "advanced",
+      "explanation": "Multiplying powers of the same number adds the exponents, and dividing subtracts them: $`5 + 4 - 4 = 5`$."
+    },
+    {
+      "id": "eq-one-t-9e378b1f",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`x + 10 = 15`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`10`$ from both sides: $`x = 5`$."
+    },
+    {
+      "id": "eq-one-t-3c6f04d0",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`x + 4 = -3`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -7"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`4`$ from both sides: $`x = -7`$."
+    },
+    {
+      "id": "eq-one-t-daa67e81",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`x + 2 = 16`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`2`$ from both sides: $`x = 14`$."
+    },
+    {
+      "id": "eq-one-t-78ddf832",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`5x = 60`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Divide both sides by $`5`$: $`x = 12`$."
+    },
+    {
+      "id": "eq-one-c-9e378b1f",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`x + 10 = 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`10`$ from both sides: $`x = 5`$."
+    },
+    {
+      "id": "eq-one-c-3c6f04d0",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`x + 4 = -3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`4`$ from both sides: $`x = -7`$."
+    },
+    {
+      "id": "eq-one-c-daa67e81",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`x + 2 = 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`2`$ from both sides: $`x = 14`$."
+    },
+    {
+      "id": "eq-one-c-78ddf832",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`5x = 60`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 65`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Divide both sides by $`5`$: $`x = 12`$."
+    },
+    {
+      "id": "eq-two-t-9e378b80",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`2x - 2 = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`2`$ to both sides: $`2x = 10`$. Then divide both sides by $`2`$: $`x = 5`$."
+    },
+    {
+      "id": "eq-two-t-3c6f0531",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`2x + 15 = 21`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 3"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`15`$ from both sides: $`2x = 6`$. Then divide both sides by $`2`$: $`x = 3`$."
+    },
+    {
+      "id": "eq-two-t-daa67ee2",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`-9x - 15 = 21`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -4"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`15`$ to both sides: $`-9x = 36`$. Then divide both sides by $`-9`$: $`x = -4`$."
+    },
+    {
+      "id": "eq-two-t-78ddf893",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`6x - 8 = -14`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -1"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`8`$ to both sides: $`6x = -6`$. Then divide both sides by $`6`$: $`x = -1`$."
+    },
+    {
+      "id": "eq-two-c-9e378b80",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`2x - 2 = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`2`$ to both sides: $`2x = 10`$. Then divide both sides by $`2`$: $`x = 5`$."
+    },
+    {
+      "id": "eq-two-c-3c6f0531",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`2x + 15 = 21`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract $`15`$ from both sides: $`2x = 6`$. Then divide both sides by $`2`$: $`x = 3`$."
+    },
+    {
+      "id": "eq-two-c-daa67ee2",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`-9x - 15 = 21`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`15`$ to both sides: $`-9x = 36`$. Then divide both sides by $`-9`$: $`x = -4`$."
+    },
+    {
+      "id": "eq-two-c-78ddf893",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`6x - 8 = -14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add $`8`$ to both sides: $`6x = -6`$. Then divide both sides by $`6`$: $`x = -1`$."
+    },
+    {
+      "id": "eq-paren-t-9e378be1",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`3(x - 3) = -36`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -9"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`3`$: $`x - 3 = -12`$. Add $`3`$ to both sides: $`x = -9`$. Multiplying out first, $`3x - 9 = -36`$, works too."
+    },
+    {
+      "id": "eq-paren-t-3c6f0592",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`3(x - 2) = -42`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -12"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`3`$: $`x - 2 = -14`$. Add $`2`$ to both sides: $`x = -12`$. Multiplying out first, $`3x - 6 = -42`$, works too."
+    },
+    {
+      "id": "eq-paren-t-daa67f43",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`5(x + 4) = 15`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -1"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`5`$: $`x + 4 = 3`$. Subtract $`4`$ from both sides: $`x = -1`$. Multiplying out first, $`5x + 20 = 15`$, works too."
+    },
+    {
+      "id": "eq-paren-t-78ddf8f4",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`2(x + 1) = -10`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -6"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`2`$: $`x + 1 = -5`$. Subtract $`1`$ from both sides: $`x = -6`$. Multiplying out first, $`2x + 2 = -10`$, works too."
+    },
+    {
+      "id": "eq-paren-c-9e378be1",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`3(x - 3) = -36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`3`$: $`x - 3 = -12`$. Add $`3`$ to both sides: $`x = -9`$. Multiplying out first, $`3x - 9 = -36`$, works too."
+    },
+    {
+      "id": "eq-paren-c-3c6f0592",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`3(x - 2) = -42`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{40}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`3`$: $`x - 2 = -14`$. Add $`2`$ to both sides: $`x = -12`$. Multiplying out first, $`3x - 6 = -42`$, works too."
+    },
+    {
+      "id": "eq-paren-c-daa67f43",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`5(x + 4) = 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`5`$: $`x + 4 = 3`$. Subtract $`4`$ from both sides: $`x = -1`$. Multiplying out first, $`5x + 20 = 15`$, works too."
+    },
+    {
+      "id": "eq-paren-c-78ddf8f4",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`2(x + 1) = -10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{11}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`2`$: $`x + 1 = -5`$. Subtract $`1`$ from both sides: $`x = -6`$. Multiplying out first, $`2x + 2 = -10`$, works too."
+    },
+    {
+      "id": "eq-fraction-t-9e378c42",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{6} + 7 = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -18"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`7`$ from both sides: $`\\frac{x}{6} = -3`$. Multiply both sides by $`6`$: $`x = -18`$."
+    },
+    {
+      "id": "eq-fraction-t-3c6f05f3",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{5} + 3 = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 30"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`3`$ from both sides: $`\\frac{x}{5} = 6`$. Multiply both sides by $`5`$: $`x = 30`$."
+    },
+    {
+      "id": "eq-fraction-t-daa67fa4",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{5} + 4 = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4`$ from both sides: $`\\frac{x}{5} = 5`$. Multiply both sides by $`5`$: $`x = 25`$."
+    },
+    {
+      "id": "eq-fraction-t-78ddf955",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{7} - 8 = -13`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -35"
+      ],
+      "match": "math",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Add $`8`$ to both sides: $`\\frac{x}{7} = -5`$. Multiply both sides by $`7`$: $`x = -35`$."
+    },
+    {
+      "id": "eq-fraction-c-9e378c42",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{6} + 7 = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`7`$ from both sides: $`\\frac{x}{6} = -3`$. Multiply both sides by $`6`$: $`x = -18`$."
+    },
+    {
+      "id": "eq-fraction-c-3c6f05f3",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{5} + 3 = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{6}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`3`$ from both sides: $`\\frac{x}{5} = 6`$. Multiply both sides by $`5`$: $`x = 30`$."
+    },
+    {
+      "id": "eq-fraction-c-daa67fa4",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{5} + 4 = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 26`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4`$ from both sides: $`\\frac{x}{5} = 5`$. Multiply both sides by $`5`$: $`x = 25`$."
+    },
+    {
+      "id": "eq-fraction-c-78ddf955",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`\\frac{x}{7} - 8 = -13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -147`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -34`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Parentheses and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Add $`8`$ to both sides: $`\\frac{x}{7} = -5`$. Multiply both sides by $`7`$: $`x = -35`$."
+    },
+    {
+      "id": "eq-both-t-9e378ca3",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`9x - 8 = 4x + 27`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 7"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4x`$ from both sides: $`5x - 8 = 27`$. Add $`8`$ to both sides: $`5x = 35`$. Divide both sides by $`5`$: $`x = 7`$."
+    },
+    {
+      "id": "eq-both-t-3c6f0654",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`13x + 5 = 6x - 16`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -3"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`6x`$ from both sides: $`7x + 5 = -16`$. Subtract $`5`$ from both sides: $`7x = -21`$. Divide both sides by $`7`$: $`x = -3`$."
+    },
+    {
+      "id": "eq-both-t-daa68005",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`x + 10 = -4x + 35`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Add $`4x`$ to both sides: $`5x + 10 = 35`$. Subtract $`10`$ from both sides: $`5x = 25`$. Divide both sides by $`5`$: $`x = 5`$."
+    },
+    {
+      "id": "eq-both-t-78ddf9b6",
+      "type": "command",
+      "prompt": "Solve for x.\n\n$`5x - 7 = 4x - 15`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -8"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4x`$ from both sides: $`x - 7 = -15`$. Add $`7`$ to both sides: $`x = -8`$."
+    },
+    {
+      "id": "eq-both-c-9e378ca3",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`9x - 8 = 4x + 27`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4x`$ from both sides: $`5x - 8 = 27`$. Add $`8`$ to both sides: $`5x = 35`$. Divide both sides by $`5`$: $`x = 7`$."
+    },
+    {
+      "id": "eq-both-c-3c6f0654",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`13x + 5 = 6x - 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{11}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{21}{19}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`6x`$ from both sides: $`7x + 5 = -16`$. Subtract $`5`$ from both sides: $`7x = -21`$. Divide both sides by $`7`$: $`x = -3`$."
+    },
+    {
+      "id": "eq-both-c-daa68005",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`x + 10 = -4x + 35`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{25}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Add $`4x`$ to both sides: $`5x + 10 = 35`$. Subtract $`10`$ from both sides: $`5x = 25`$. Divide both sides by $`5`$: $`x = 5`$."
+    },
+    {
+      "id": "eq-both-c-78ddf9b6",
+      "type": "multiple-choice",
+      "prompt": "Solve for x.\n\n$`5x - 7 = 4x - 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -22`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`4x`$ from both sides: $`x - 7 = -15`$. Add $`7`$ to both sides: $`x = -8`$."
+    },
+    {
+      "id": "eq-ratio-t-9e378d04",
+      "type": "command",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`3x - 11 = -3x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13/6"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Add $`3x`$ to both sides: $`6x - 11 = 2`$. Add $`11`$ to both sides: $`6x = 13`$. Divide both sides by $`6`$: $`x = \\frac{13}{6}`$."
+    },
+    {
+      "id": "eq-ratio-t-3c6f06b5",
+      "type": "command",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`12x - 9 = 3x - 10`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -1/9"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`3x`$ from both sides: $`9x - 9 = -10`$. Add $`9`$ to both sides: $`9x = -1`$. Divide both sides by $`9`$: $`x = -\\frac{1}{9}`$."
+    },
+    {
+      "id": "eq-ratio-t-daa68066",
+      "type": "command",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`3x - 2 = -5x + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 9/8"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Add $`5x`$ to both sides: $`8x - 2 = 7`$. Add $`2`$ to both sides: $`8x = 9`$. Divide both sides by $`8`$: $`x = \\frac{9}{8}`$."
+    },
+    {
+      "id": "eq-ratio-t-78ddfa17",
+      "type": "command",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`10x + 11 = 5x - 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -22/5"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`5x`$ from both sides: $`5x + 11 = -11`$. Subtract $`11`$ from both sides: $`5x = -22`$. Divide both sides by $`5`$: $`x = -\\frac{22}{5}`$."
+    },
+    {
+      "id": "eq-ratio-c-9e378d04",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`3x - 11 = -3x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{7}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{13}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{25}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Add $`3x`$ to both sides: $`6x - 11 = 2`$. Add $`11`$ to both sides: $`6x = 13`$. Divide both sides by $`6`$: $`x = \\frac{13}{6}`$."
+    },
+    {
+      "id": "eq-ratio-c-3c6f06b5",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`12x - 9 = 3x - 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{8}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{10}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`3x`$ from both sides: $`9x - 9 = -10`$. Add $`9`$ to both sides: $`9x = -1`$. Divide both sides by $`9`$: $`x = -\\frac{1}{9}`$."
+    },
+    {
+      "id": "eq-ratio-c-daa68066",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`3x - 2 = -5x + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{9}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{5}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{17}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{1}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Add $`5x`$ to both sides: $`8x - 2 = 7`$. Add $`2`$ to both sides: $`8x = 9`$. Divide both sides by $`8`$: $`x = \\frac{9}{8}`$."
+    },
+    {
+      "id": "eq-ratio-c-78ddfa17",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give a fraction or an exact decimal.\n\n$`10x + 11 = 5x - 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{5}{22}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{22}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{27}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{22}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`5x`$ from both sides: $`5x + 11 = -11`$. Subtract $`11`$ from both sides: $`5x = -22`$. Divide both sides by $`5`$: $`x = -\\frac{22}{5}`$."
+    },
+    {
+      "id": "inequality-t-9e378d65",
+      "type": "command",
+      "prompt": "Solve the inequality.\n\n$`-6x - 12 \\ge 30`$",
+      "shell": "answer>",
+      "accept": [
+        "x <= -7"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Add $`12`$ to both sides: $`-6x \\ge 42`$. Then divide both sides by $`-6`$, a negative number, so the sign turns around: $`x \\le -7`$."
+    },
+    {
+      "id": "inequality-t-3c6f0716",
+      "type": "command",
+      "prompt": "Solve the inequality.\n\n$`4x + 7 < 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x < 1"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`7`$ from both sides: $`4x < 4`$. Then divide both sides by $`4`$: $`x < 1`$."
+    },
+    {
+      "id": "inequality-t-daa680c7",
+      "type": "command",
+      "prompt": "Solve the inequality.\n\n$`-9x - 7 \\ge -79`$",
+      "shell": "answer>",
+      "accept": [
+        "x <= 8"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Add $`7`$ to both sides: $`-9x \\ge -72`$. Then divide both sides by $`-9`$, a negative number, so the sign turns around: $`x \\le 8`$."
+    },
+    {
+      "id": "inequality-t-78ddfa78",
+      "type": "command",
+      "prompt": "Solve the inequality.\n\n$`7x + 4 \\le -45`$",
+      "shell": "answer>",
+      "accept": [
+        "x <= -7"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`4`$ from both sides: $`7x \\le -49`$. Then divide both sides by $`7`$: $`x \\le -7`$."
+    },
+    {
+      "id": "inequality-c-9e378d65",
+      "type": "multiple-choice",
+      "prompt": "Solve the inequality.\n\n$`-6x - 12 \\ge 30`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\le 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\ge -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le -7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Add $`12`$ to both sides: $`-6x \\ge 42`$. Then divide both sides by $`-6`$, a negative number, so the sign turns around: $`x \\le -7`$."
+    },
+    {
+      "id": "inequality-c-3c6f0716",
+      "type": "multiple-choice",
+      "prompt": "Solve the inequality.\n\n$`4x + 7 < 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x < -1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`7`$ from both sides: $`4x < 4`$. Then divide both sides by $`4`$: $`x < 1`$."
+    },
+    {
+      "id": "inequality-c-daa680c7",
+      "type": "multiple-choice",
+      "prompt": "Solve the inequality.\n\n$`-9x - 7 \\ge -79`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\le -8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\ge 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le 8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Add $`7`$ to both sides: $`-9x \\ge -72`$. Then divide both sides by $`-9`$, a negative number, so the sign turns around: $`x \\le 8`$."
+    },
+    {
+      "id": "inequality-c-78ddfa78",
+      "type": "multiple-choice",
+      "prompt": "Solve the inequality.\n\n$`7x + 4 \\le -45`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\ge -7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le 7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`4`$ from both sides: $`7x \\le -49`$. Then divide both sides by $`7`$: $`x \\le -7`$."
+    },
+    {
+      "id": "system-t-9e378dc6",
+      "type": "command",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} x + y = -8 \\\\ 5x - y = 2 \\end{cases}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -1, y = -7"
+      ],
+      "match": "math",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`6x = -6`$. Divide by $`6`$: $`x = -1`$. Put it into the first equation: $`-1 + y = -8`$, so $`y = -7`$."
+    },
+    {
+      "id": "system-t-3c6f0777",
+      "type": "command",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} x + 2y = 3 \\\\ 5x - 2y = 39 \\end{cases}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 7, y = -2"
+      ],
+      "match": "math",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`6x = 42`$. Divide by $`6`$: $`x = 7`$. Put it into the first equation: $`7 + 2y = 3`$, so $`y = -2`$."
+    },
+    {
+      "id": "system-t-daa68128",
+      "type": "command",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} 3x + 2y = 15 \\\\ 5x - 2y = 57 \\end{cases}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 9, y = -6"
+      ],
+      "match": "math",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`8x = 72`$. Divide by $`8`$: $`x = 9`$. Put it into the first equation: $`27 + 2y = 15`$, so $`y = -6`$."
+    },
+    {
+      "id": "system-t-78ddfad9",
+      "type": "command",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} 3x + 2y = 28 \\\\ 5x - 2y = 20 \\end{cases}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 6, y = 5"
+      ],
+      "match": "math",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`8x = 48`$. Divide by $`8`$: $`x = 6`$. Put it into the first equation: $`18 + 2y = 28`$, so $`y = 5`$."
+    },
+    {
+      "id": "system-c-9e378dc6",
+      "type": "multiple-choice",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} x + y = -8 \\\\ 5x - y = 2 \\end{cases}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1,\\ y = 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 1,\\ y = 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -1,\\ y = -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0,\\ y = -7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`6x = -6`$. Divide by $`6`$: $`x = -1`$. Put it into the first equation: $`-1 + y = -8`$, so $`y = -7`$."
+    },
+    {
+      "id": "system-c-3c6f0777",
+      "type": "multiple-choice",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} x + 2y = 3 \\\\ 5x - 2y = 39 \\end{cases}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 8,\\ y = -1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 7,\\ y = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 7,\\ y = -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -7,\\ y = 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`6x = 42`$. Divide by $`6`$: $`x = 7`$. Put it into the first equation: $`7 + 2y = 3`$, so $`y = -2`$."
+    },
+    {
+      "id": "system-c-daa68128",
+      "type": "multiple-choice",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} 3x + 2y = 15 \\\\ 5x - 2y = 57 \\end{cases}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -9,\\ y = -6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 10,\\ y = -6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 9,\\ y = -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -6,\\ y = 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`8x = 72`$. Divide by $`8`$: $`x = 9`$. Put it into the first equation: $`27 + 2y = 15`$, so $`y = -6`$."
+    },
+    {
+      "id": "system-c-78ddfad9",
+      "type": "multiple-choice",
+      "prompt": "Solve for x and y. Type the answer like x = 1, y = 2.\n\n$`\\begin{cases} 3x + 2y = 28 \\\\ 5x - 2y = 20 \\end{cases}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 6,\\ y = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 6,\\ y = -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 5,\\ y = 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7,\\ y = 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two equations",
+      "difficulty": "expert",
+      "explanation": "Add the two equations, and y falls out: $`8x = 48`$. Divide by $`8`$: $`x = 6`$. Put it into the first equation: $`18 + 2y = 28`$, so $`y = 5`$."
+    },
+    {
+      "id": "expand-two-t-9e378e27",
+      "type": "command",
+      "prompt": "Multiply out.\n\n$`(x + 6)(x - 7)`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2 - x - 42"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 - 7x + 6x - 42`$. The two middle parts add up to $`-x`$."
+    },
+    {
+      "id": "expand-two-t-3c6f07d8",
+      "type": "command",
+      "prompt": "Multiply out.\n\n$`(x + 9)(x - 8)`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2 + x - 72"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 - 8x + 9x - 72`$. The two middle parts add up to $`x`$."
+    },
+    {
+      "id": "expand-two-t-daa68189",
+      "type": "command",
+      "prompt": "Multiply out.\n\n$`(x + 3)(x + 9)`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2 + 12x + 27"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 + 9x + 3x + 27`$. The two middle parts add up to $`12x`$."
+    },
+    {
+      "id": "expand-two-t-78ddfb3a",
+      "type": "command",
+      "prompt": "Multiply out.\n\n$`(x + 4)(x + 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2 + 6x + 8"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 + 2x + 4x + 8`$. The two middle parts add up to $`6x`$."
+    },
+    {
+      "id": "expand-two-c-9e378e27",
+      "type": "multiple-choice",
+      "prompt": "Multiply out.\n\n$`(x + 6)(x - 7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - x - 42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 - 42x - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - x + 42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - 42`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 - 7x + 6x - 42`$. The two middle parts add up to $`-x`$."
+    },
+    {
+      "id": "expand-two-c-3c6f07d8",
+      "type": "multiple-choice",
+      "prompt": "Multiply out.\n\n$`(x + 9)(x - 8)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + x + 72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + x - 72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - x - 72`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 - 8x + 9x - 72`$. The two middle parts add up to $`x`$."
+    },
+    {
+      "id": "expand-two-c-daa68189",
+      "type": "multiple-choice",
+      "prompt": "Multiply out.\n\n$`(x + 3)(x + 9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 27x + 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 12x - 27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 12x + 27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 + 9x + 3x + 27`$. The two middle parts add up to $`12x`$."
+    },
+    {
+      "id": "expand-two-c-78ddfb3a",
+      "type": "multiple-choice",
+      "prompt": "Multiply out.\n\n$`(x + 4)(x + 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 8x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 - 6x + 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 6x + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 6x - 8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying out",
+      "difficulty": "entry",
+      "explanation": "Multiply each part of one by each part of the other: $`x^2 + 2x + 4x + 8`$. The two middle parts add up to $`6x`$."
+    },
+    {
+      "id": "factor-common-t-9e378e88",
+      "type": "command",
+      "prompt": "Factor out the greatest common factor.\n\n$`9x - 54`$",
+      "shell": "answer>",
+      "accept": [
+        "9(x - 6)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`9`$ is the largest number that goes into both $`9`$ and $`54`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-t-3c6f0839",
+      "type": "command",
+      "prompt": "Factor out the greatest common factor.\n\n$`28x - 35`$",
+      "shell": "answer>",
+      "accept": [
+        "7(4x - 5)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`7`$ is the largest number that goes into both $`28`$ and $`35`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-t-daa681ea",
+      "type": "command",
+      "prompt": "Factor out the greatest common factor.\n\n$`10x + 15`$",
+      "shell": "answer>",
+      "accept": [
+        "5(2x + 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`5`$ is the largest number that goes into both $`10`$ and $`15`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-t-78ddfb9b",
+      "type": "command",
+      "prompt": "Factor out the greatest common factor.\n\n$`9x - 54`$",
+      "shell": "answer>",
+      "accept": [
+        "9(x - 6)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`9`$ is the largest number that goes into both $`9`$ and $`54`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-c-9e378e88",
+      "type": "multiple-choice",
+      "prompt": "Factor out the greatest common factor.\n\n$`9x - 54`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9(x - 54)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9(x - 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10(x - 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9(9x - 6)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`9`$ is the largest number that goes into both $`9`$ and $`54`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-c-3c6f0839",
+      "type": "multiple-choice",
+      "prompt": "Factor out the greatest common factor.\n\n$`28x - 35`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7(4x - 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8(4x - 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7(4x + 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7(28x - 5)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`7`$ is the largest number that goes into both $`28`$ and $`35`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-c-daa681ea",
+      "type": "multiple-choice",
+      "prompt": "Factor out the greatest common factor.\n\n$`10x + 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5(2x + 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5(2x + 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5(3x + 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6(2x + 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`5`$ is the largest number that goes into both $`10`$ and $`15`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-common-c-78ddfb9b",
+      "type": "multiple-choice",
+      "prompt": "Factor out the greatest common factor.\n\n$`9x - 54`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9(2x - 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10(x - 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9(x - 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9(9x - 6)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Factoring",
+      "difficulty": "entry",
+      "explanation": "$`9`$ is the largest number that goes into both $`9`$ and $`54`$. Divide each part by it and write the rest in parentheses."
+    },
+    {
+      "id": "factor-quad-t-9e378ee9",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 + 5x - 14`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 2)(x + 7)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-14`$ and the sum $`5`$: $`-2`$ and $`7`$. So it is $`(x - 2)(x + 7)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-t-3c6f089a",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 + 6x + 8`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 4)(x + 2)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`8`$ and the sum $`6`$: $`4`$ and $`2`$. So it is $`(x + 4)(x + 2)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-t-daa6824b",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 - 9x + 14`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 2)(x - 7)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`14`$ and the sum $`-9`$: $`-2`$ and $`-7`$. So it is $`(x - 2)(x - 7)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-t-78ddfbfc",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 + 3x - 18`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 6)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-18`$ and the sum $`3`$: $`6`$ and $`-3`$. So it is $`(x + 6)(x - 3)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-c-9e378ee9",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 + 5x - 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 2)(x + 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 2)(x - 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 2)(x - 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 2)(x + 7)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-14`$ and the sum $`5`$: $`-2`$ and $`7`$. So it is $`(x - 2)(x + 7)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-c-3c6f089a",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 + 6x + 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 4)(x + 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 4)(x - 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 4)(x - 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 4)(x + 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`8`$ and the sum $`6`$: $`4`$ and $`2`$. So it is $`(x + 4)(x + 2)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-c-daa6824b",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 - 9x + 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 2)(x + 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 2)(x - 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 2)(x + 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 2)(x - 7)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`14`$ and the sum $`-9`$: $`-2`$ and $`-7`$. So it is $`(x - 2)(x - 7)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-quad-c-78ddfbfc",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 + 3x - 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 6)(x + 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 6)(x + 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 6)(x - 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 6)(x - 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-18`$ and the sum $`3`$: $`6`$ and $`-3`$. So it is $`(x + 6)(x - 3)`$. Multiply it out to check."
+    },
+    {
+      "id": "factor-squares-t-9e378f4a",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 - 16`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 4)(x - 4)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 4`$."
+    },
+    {
+      "id": "factor-squares-t-3c6f08fb",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 - 64`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 8)(x - 8)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 8`$."
+    },
+    {
+      "id": "factor-squares-t-daa682ac",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 - 9`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 3)(x - 3)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 3`$."
+    },
+    {
+      "id": "factor-squares-t-78ddfc5d",
+      "type": "command",
+      "prompt": "Factor.\n\n$`x^2 - 16`$",
+      "shell": "answer>",
+      "accept": [
+        "(x + 4)(x - 4)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 4`$."
+    },
+    {
+      "id": "factor-squares-c-9e378f4a",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 - 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 4)(x - 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 16)(x - 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x + 4)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 4)^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 4`$."
+    },
+    {
+      "id": "factor-squares-c-3c6f08fb",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 - 64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 64)(x - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 9)(x - 9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x + 8)(x - 8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 8)^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 8`$."
+    },
+    {
+      "id": "factor-squares-c-daa682ac",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 - 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 9)(x - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 4)(x - 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x + 3)(x - 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 3)^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 3`$."
+    },
+    {
+      "id": "factor-squares-c-78ddfc5d",
+      "type": "multiple-choice",
+      "prompt": "Factor.\n\n$`x^2 - 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x + 4)(x - 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 5)(x - 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - 4)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x + 4)^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Factoring",
+      "difficulty": "intermediate",
+      "explanation": "A difference of two squares: $`A^2 - B^2 = (A + B)(A - B)`$. Here $`A = x`$ and $`B = 4`$."
+    },
+    {
+      "id": "quad-factor-t-9e378fab",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + x - 56 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -8 or x = 7"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-56`$ and the sum $`1`$: $`8`$ and $`-7`$. So $`(x + 8)(x - 7) = 0`$, and a product is 0 when one of its parts is: $`x = -8`$ or $`x = 7`$."
+    },
+    {
+      "id": "quad-factor-t-3c6f095c",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 7x + 10 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -5 or x = -2"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`10`$ and the sum $`7`$: $`5`$ and $`2`$. So $`(x + 5)(x + 2) = 0`$, and a product is 0 when one of its parts is: $`x = -5`$ or $`x = -2`$."
+    },
+    {
+      "id": "quad-factor-t-daa6830d",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 7x - 18 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -9 or x = 2"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-18`$ and the sum $`7`$: $`-2`$ and $`9`$. So $`(x - 2)(x + 9) = 0`$, and a product is 0 when one of its parts is: $`x = 2`$ or $`x = -9`$."
+    },
+    {
+      "id": "quad-factor-t-78ddfcbe",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 12x + 35 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -7 or x = -5"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`35`$ and the sum $`12`$: $`5`$ and $`7`$. So $`(x + 5)(x + 7) = 0`$, and a product is 0 when one of its parts is: $`x = -5`$ or $`x = -7`$."
+    },
+    {
+      "id": "quad-factor-c-9e378fab",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + x - 56 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -7\\text{ or }x = 8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -8\\text{ or }x = 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -8\\text{ or }x = -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7\\text{ or }x = 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-56`$ and the sum $`1`$: $`8`$ and $`-7`$. So $`(x + 8)(x - 7) = 0`$, and a product is 0 when one of its parts is: $`x = -8`$ or $`x = 7`$."
+    },
+    {
+      "id": "quad-factor-c-3c6f095c",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 7x + 10 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 2\\text{ or }x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5\\text{ or }x = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -2\\text{ or }x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -5\\text{ or }x = -2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`10`$ and the sum $`7`$: $`5`$ and $`2`$. So $`(x + 5)(x + 2) = 0`$, and a product is 0 when one of its parts is: $`x = -5`$ or $`x = -2`$."
+    },
+    {
+      "id": "quad-factor-c-daa6830d",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 7x - 18 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 2\\text{ or }x = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -9\\text{ or }x = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -9\\text{ or }x = -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -2\\text{ or }x = 9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`-18`$ and the sum $`7`$: $`-2`$ and $`9`$. So $`(x - 2)(x + 9) = 0`$, and a product is 0 when one of its parts is: $`x = 2`$ or $`x = -9`$."
+    },
+    {
+      "id": "quad-factor-c-78ddfcbe",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`x^2 + 12x + 35 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -7\\text{ or }x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 5\\text{ or }x = 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -5\\text{ or }x = 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -7\\text{ or }x = -5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Look for two numbers with the product $`35`$ and the sum $`12`$: $`5`$ and $`7`$. So $`(x + 5)(x + 7) = 0`$, and a product is 0 when one of its parts is: $`x = -5`$ or $`x = -7`$."
+    },
+    {
+      "id": "quad-square-t-9e37900c",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x - 3)^2 = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -2 or x = 8"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x - 3 = \\pm 5`$. That gives $`x = 8`$ and $`x = -2`$."
+    },
+    {
+      "id": "quad-square-t-3c6f09bd",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 3)^2 = 81`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -12 or x = 6"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 3 = \\pm 9`$. That gives $`x = 6`$ and $`x = -12`$."
+    },
+    {
+      "id": "quad-square-t-daa6836e",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 7)^2 = 36`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -13 or x = -1"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 7 = \\pm 6`$. That gives $`x = -1`$ and $`x = -13`$."
+    },
+    {
+      "id": "quad-square-t-78ddfd1f",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 5)^2 = 16`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -9 or x = -1"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 5 = \\pm 4`$. That gives $`x = -1`$ and $`x = -9`$."
+    },
+    {
+      "id": "quad-square-c-9e37900c",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x - 3)^2 = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -3\\text{ or }x = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -2\\text{ or }x = 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -5\\text{ or }x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -4\\text{ or }x = 10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x - 3 = \\pm 5`$. That gives $`x = 8`$ and $`x = -2`$."
+    },
+    {
+      "id": "quad-square-c-3c6f09bd",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 3)^2 = 81`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -13\\text{ or }x = 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -12\\text{ or }x = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -14\\text{ or }x = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -6\\text{ or }x = 12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 3 = \\pm 9`$. That gives $`x = 6`$ and $`x = -12`$."
+    },
+    {
+      "id": "quad-square-c-daa6836e",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 7)^2 = 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -43\\text{ or }x = 29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -15\\text{ or }x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -13\\text{ or }x = -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -6\\text{ or }x = 6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 7 = \\pm 6`$. That gives $`x = -1`$ and $`x = -13`$."
+    },
+    {
+      "id": "quad-square-c-78ddfd1f",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`(x + 5)^2 = 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -11\\text{ or }x = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -9\\text{ or }x = -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -21\\text{ or }x = 11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -4\\text{ or }x = 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "Take the root of both sides, with both signs: $`x + 5 = \\pm 4`$. That gives $`x = -1`$ and $`x = -9`$."
+    },
+    {
+      "id": "quad-lead-t-9e37906d",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`3x^2 + 25x + 42 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -6 or x = -7/3"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(3x + 7)(x + 6) = 0`$. The first part is 0 at $`x = -\\frac{7}{3}`$, the second at $`x = -6`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-t-3c6f0a1e",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`3x^2 + 8x + 5 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -5/3 or x = -1"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(3x + 5)(x + 1) = 0`$. The first part is 0 at $`x = -\\frac{5}{3}`$, the second at $`x = -1`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-t-daa683cf",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`2x^2 + 3x - 14 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -7/2 or x = 2"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(2x + 7)(x - 2) = 0`$. The first part is 0 at $`x = -\\frac{7}{2}`$, the second at $`x = 2`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-t-78ddfd80",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`2x^2 - 5x - 7 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -1 or x = 7/2"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(2x - 7)(x + 1) = 0`$. The first part is 0 at $`x = \\frac{7}{2}`$, the second at $`x = -1`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-c-9e37906d",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`3x^2 + 25x + 42 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{7}{3}\\text{ or }x = 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{7}{3}\\text{ or }x = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -6\\text{ or }x = \\frac{7}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -6\\text{ or }x = -\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(3x + 7)(x + 6) = 0`$. The first part is 0 at $`x = -\\frac{7}{3}`$, the second at $`x = -6`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-c-3c6f0a1e",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`3x^2 + 8x + 5 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1\\text{ or }x = \\frac{5}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{5}{3}\\text{ or }x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -5\\text{ or }x = -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{5}{3}\\text{ or }x = -1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(3x + 5)(x + 1) = 0`$. The first part is 0 at $`x = -\\frac{5}{3}`$, the second at $`x = -1`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-c-daa683cf",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`2x^2 + 3x - 14 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{7}{2}\\text{ or }x = -2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -2\\text{ or }x = \\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -7\\text{ or }x = 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{7}{2}\\text{ or }x = 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(2x + 7)(x - 2) = 0`$. The first part is 0 at $`x = -\\frac{7}{2}`$, the second at $`x = 2`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-lead-c-78ddfd80",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, like x = 1 or x = 2.\n\n$`2x^2 - 5x - 7 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{7}{2}\\text{ or }x = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -1\\text{ or }x = \\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{7}{2}\\text{ or }x = -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 1\\text{ or }x = \\frac{7}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "It factors into $`(2x - 7)(x + 1) = 0`$. The first part is 0 at $`x = \\frac{7}{2}`$, the second at $`x = -1`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-t-9e3790ce",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 2x - 12 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 1 - sqrt(13) or x = 1 + sqrt(13)"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 1)^2 = 13`$. Then $`x - 1 = \\pm \\sqrt{13}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-t-3c6f0a7f",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 10x + 19 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5 - sqrt(6) or x = 5 + sqrt(6)"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 5)^2 = 6`$. Then $`x - 5 = \\pm \\sqrt{6}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-t-daa68430",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 8x + 11 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 4 - sqrt(5) or x = 4 + sqrt(5)"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 4)^2 = 5`$. Then $`x - 4 = \\pm \\sqrt{5}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-t-78ddfde1",
+      "type": "command",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 8x + 9 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 4 - sqrt(7) or x = 4 + sqrt(7)"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 4)^2 = 7`$. Then $`x - 4 = \\pm \\sqrt{7}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-c-9e3790ce",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 2x - 12 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 1 - \\sqrt{14}\\text{ or }x = 1 + \\sqrt{14}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 1 - \\sqrt{13}\\text{ or }x = 1 + \\sqrt{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -1 - \\sqrt{13}\\text{ or }x = -1 + \\sqrt{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 2 - \\sqrt{52}\\text{ or }x = 2 + \\sqrt{52}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 1)^2 = 13`$. Then $`x - 1 = \\pm \\sqrt{13}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-c-3c6f0a7f",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 10x + 19 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5 - \\sqrt{7}\\text{ or }x = 5 + \\sqrt{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5 - \\sqrt{6}\\text{ or }x = -5 + \\sqrt{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 5 - \\sqrt{6}\\text{ or }x = 5 + \\sqrt{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 10 - \\sqrt{24}\\text{ or }x = 10 + \\sqrt{24}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 5)^2 = 6`$. Then $`x - 5 = \\pm \\sqrt{6}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-c-daa68430",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 8x + 11 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4 - \\sqrt{6}\\text{ or }x = 4 + \\sqrt{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 4 - \\sqrt{21}\\text{ or }x = 4 + \\sqrt{21}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -4 - \\sqrt{5}\\text{ or }x = -4 + \\sqrt{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 4 - \\sqrt{5}\\text{ or }x = 4 + \\sqrt{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 4)^2 = 5`$. Then $`x - 4 = \\pm \\sqrt{5}`$. The quadratic formula gives the same."
+    },
+    {
+      "id": "quad-formula-c-78ddfde1",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Give every solution, with exact roots such as sqrt(2).\n\n$`x^2 - 8x + 9 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4 - \\sqrt{7}\\text{ or }x = 4 + \\sqrt{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 4 - \\sqrt{8}\\text{ or }x = 4 + \\sqrt{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 4 - \\sqrt{23}\\text{ or }x = 4 + \\sqrt{23}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 8 - \\sqrt{28}\\text{ or }x = 8 + \\sqrt{28}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Quadratic equations",
+      "difficulty": "expert",
+      "explanation": "Two whole numbers don't work here, so complete the square: $`(x - 4)^2 = 7`$. Then $`x - 4 = \\pm \\sqrt{7}`$. The quadratic formula gives the same."
     }
   ],
   "runs": [
@@ -5955,6 +9823,71 @@
         "distance-source-c-82c7169c",
         "distance-c-f19d91bb",
         "distance-source-c-268f8bb5"
+      ]
+    },
+    {
+      "topic": "arithmetic",
+      "options": {
+        "count": 12,
+        "seed": 11
+      },
+      "ids": [
+        "fraction-add-t-9b949ff0",
+        "percent-change-c-7ae41035",
+        "signed-power-t-6b8387e3",
+        "percent-of-t-ae78a851",
+        "fraction-times-c-2db3218e",
+        "negatives-c-655adadc",
+        "order-ops-c-951f50b1",
+        "power-rules-c-98da5cff",
+        "fraction-add-c-0e655232",
+        "percent-of-t-fa489243",
+        "fraction-times-c-25833661",
+        "power-rules-t-58e305f1"
+      ]
+    },
+    {
+      "topic": "equations",
+      "options": {
+        "count": 12,
+        "seed": 12,
+        "style": "typed"
+      },
+      "ids": [
+        "eq-paren-t-a3df948b",
+        "eq-one-t-8e07fa4a",
+        "eq-fraction-t-bc893cc3",
+        "eq-both-t-07cae815",
+        "inequality-t-ed961858",
+        "eq-ratio-t-5391a1c2",
+        "eq-two-t-83e992e5",
+        "system-t-bfedb38a",
+        "eq-ratio-t-6342cce3",
+        "eq-fraction-t-6dc71311",
+        "eq-both-t-3c3d3187",
+        "system-t-21c63e74"
+      ]
+    },
+    {
+      "topic": "quadratics",
+      "options": {
+        "count": 12,
+        "seed": 13,
+        "difficulty": "intermediate"
+      },
+      "ids": [
+        "quad-factor-c-0969d0cc",
+        "factor-squares-c-17595f1b",
+        "factor-quad-c-8eeb254f",
+        "quad-square-t-a7d33ae0",
+        "quad-square-t-5d81a775",
+        "factor-quad-t-9d915343",
+        "quad-factor-c-a57f741e",
+        "factor-squares-c-a7e36f7a",
+        "factor-squares-c-16ec1e52",
+        "factor-quad-c-0a50cc0d",
+        "quad-square-c-4a1d28fc",
+        "quad-factor-t-5d7f9dca"
       ]
     }
   ]

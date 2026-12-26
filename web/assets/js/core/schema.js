@@ -1,6 +1,9 @@
 /**
  * SparkQuill deck schema: validation and normalisation.
  *
+ * On a page without the math core (core/mathkit.js) formulas, graphs and math
+ * answers are not looked at; the pages that show questions all have it.
+ *
  * A deck is plain JSON:
  * {
  *   "schema": "sparkquill.deck/1",
@@ -17,6 +20,7 @@
  *   "type": "multiple-choice" | "true-false" | "multi-select" | "command" | "ordering" | "matching",
  *   "prompt": "…",
  *   "code": "Router# show ip route …",   // optional, shown monospace
+ *   "graph": "alt: …\ny = m*x",          // optional, see core/math/graph.js
  *   "choices": [{ "id": "A", "text": "…" }, …],
  *   "answer": "A",                       // id of the correct choice
  *                                        // multi-select: ["B", "C"] (2 or more ids)
@@ -37,7 +41,8 @@
  * (as DeckValidationError.issues) and returns a fresh, normalised copy.
  */
 import { DeckValidationError, QuestionValidationError, ErrorCode } from './errors.js';
-import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, MATCH_MODES, isMatch, regexProblem } from './matching.js';
+import { CASE_SENSITIVE_DEFAULT, DEFAULT_MODE, FORMS, MATH_MODE, QUESTION_MODES, isMatch, isMathMatch, regexProblem } from './matching.js';
+import { mathKit } from './mathkit.js';
 
 export const DECK_SCHEMA = 'sparkquill.deck/1';
 export const QUESTION_TYPES = Object.freeze(['multiple-choice', 'true-false', 'multi-select', 'command', 'ordering', 'matching']);
@@ -58,6 +63,7 @@ export const LIMITS = Object.freeze({
   maxDescription: 600,
   maxPrompt: 4000,
   maxCode: 8000,
+  maxGraph: 3000,
   maxChoiceText: 1000,
   maxExplanation: 4000,
   maxCategory: 80,
@@ -84,12 +90,15 @@ export const QUESTION_KEYS = Object.freeze([
   'prompt',
   'code',
   'image',
+  'graph',
   'choices',
   'decoys',
   'answer',
   'shell',
   'accept',
   'match',
+  'form',
+  'tolerance',
   'caseSensitive',
   'language',
   'multiline',
@@ -99,7 +108,7 @@ export const QUESTION_KEYS = Object.freeze([
   'timeLimit',
   'explanation',
 ]);
-export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'caseSensitive', 'language', 'multiline', 'example']);
+export const COMMAND_KEYS = Object.freeze(['shell', 'accept', 'match', 'form', 'tolerance', 'caseSensitive', 'language', 'multiline', 'example']);
 export const CHOICE_KEYS = Object.freeze(['id', 'text', 'pair']);
 
 export const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
@@ -138,12 +147,13 @@ export function checkQuestion(raw, path = 'question') {
   const type = raw.type;
   if (!QUESTION_TYPES.includes(type)) add(`${path}.type`, `must be one of ${QUESTION_TYPES.join(', ')}`);
 
-  const prompt = text(raw.prompt, `${path}.prompt`, LIMITS.maxPrompt, add, true);
+  const prompt = mathText(text(raw.prompt, `${path}.prompt`, LIMITS.maxPrompt, add, true), `${path}.prompt`, add);
   const code = text(raw.code, `${path}.code`, LIMITS.maxCode, add, false, { keepWhitespace: true });
   const image = raw.image === undefined ? null : checkImage(raw.image, `${path}.image`, add);
-  const explanation = text(raw.explanation, `${path}.explanation`, LIMITS.maxExplanation, add, false);
+  const graph = checkGraph(raw.graph, `${path}.graph`, add);
+  const explanation = mathText(text(raw.explanation, `${path}.explanation`, LIMITS.maxExplanation, add, false), `${path}.explanation`, add);
   const category = text(raw.category, `${path}.category`, LIMITS.maxCategory, add, false);
-  const lesson = text(raw.lesson, `${path}.lesson`, LIMITS.maxLesson, add, false);
+  const lesson = mathText(text(raw.lesson, `${path}.lesson`, LIMITS.maxLesson, add, false), `${path}.lesson`, add);
   const timeLimit = checkTimeLimit(raw.timeLimit, `${path}.timeLimit`, add);
 
   let difficulty;
@@ -180,7 +190,7 @@ export function checkQuestion(raw, path = 'question') {
         const cid = typeof c.id === 'string' ? c.id.trim() : '';
         if (!ITEM_ID.test(cid)) add(`${cp}.id`, 'must be 1-40 letters, digits, "-" or "_"');
         else if (seenIds.has(cid)) add(`${cp}.id`, `duplicate choice id "${cid}"`);
-        const ctext = text(c.text, `${cp}.text`, LIMITS.maxChoiceText, add, true);
+        const ctext = mathText(text(c.text, `${cp}.text`, LIMITS.maxChoiceText, add, true), `${cp}.text`, add);
         if (ctext) {
           const key = ctext.toLowerCase();
           if (seenText.has(key)) add(`${cp}.text`, 'duplicate choice text');
@@ -188,7 +198,7 @@ export function checkQuestion(raw, path = 'question') {
         }
         seenIds.add(cid);
         const item = { id: cid, text: ctext };
-        if (type === 'matching') item.pair = text(c.pair, `${cp}.pair`, LIMITS.maxChoiceText, add, true);
+        if (type === 'matching') item.pair = mathText(text(c.pair, `${cp}.pair`, LIMITS.maxChoiceText, add, true), `${cp}.pair`, add);
         else if ('pair' in c) add(`${cp}.pair`, 'is only used by matching questions');
         choices.push(item);
       });
@@ -246,6 +256,7 @@ export function checkQuestion(raw, path = 'question') {
   }
   if (code) question.code = code;
   if (image) question.image = image;
+  if (graph) question.graph = graph;
   if (category) question.category = category;
   if (difficulty) question.difficulty = difficulty;
   if (timeLimit) question.timeLimit = timeLimit;
@@ -288,6 +299,38 @@ export function checkTimeLimit(value, path, add) {
   return value;
 }
 
+/** The `form` and `tolerance` of a `math` answer. */
+function checkMath(raw, path, add, isMath) {
+  const isSet = (key) => raw[key] !== undefined && raw[key] !== null;
+  const unused = isMath ? ['caseSensitive', 'language', 'multiline'] : ['form', 'tolerance'];
+  for (const key of unused.filter(isSet)) add(`${path}.${key}`, isMath ? 'is not used with match "math"' : 'is only used with match "math"');
+  if (!isMath) return ['any', 0];
+  let { form = null, tolerance = null } = raw;
+  if (form !== null && !FORMS.includes(form)) {
+    add(`${path}.form`, `must be one of ${FORMS.join(', ')}`);
+    form = null;
+  }
+  if (tolerance !== null && !(typeof tolerance === 'number' && tolerance > 0 && tolerance <= 1e6)) {
+    add(`${path}.tolerance`, 'must be a number above 0 and at most 1000000');
+    tolerance = null;
+  }
+  return [form ?? 'any', tolerance ?? 0];
+}
+
+/** Text people read, which may have formulas between $` and `$. */
+function mathText(value, path, add) {
+  const problem = value.includes('$`') ? mathKit()?.mathProblem(value) : null;
+  if (problem) add(path, problem);
+  return value;
+}
+
+function checkGraph(raw, path, add) {
+  const graph = text(raw, path, LIMITS.maxGraph, add, false, { keepWhitespace: true });
+  const problem = graph ? mathKit()?.graphProblem(graph) : null;
+  if (problem) add(path, problem);
+  return graph;
+}
+
 /** Validate the fields of a typed-answer question, returning them normalised in canonical order. */
 function checkCommand(raw, path, add) {
   const out = {};
@@ -297,10 +340,12 @@ function checkCommand(raw, path, add) {
     else if (raw.shell.trim()) out.shell = raw.shell.trim();
   }
   let mode = raw.match === undefined ? DEFAULT_MODE : raw.match;
-  if (!MATCH_MODES.includes(mode)) {
-    add(`${path}.match`, `must be one of ${MATCH_MODES.join(', ')}`);
+  if (!QUESTION_MODES.includes(mode)) {
+    add(`${path}.match`, `must be one of ${QUESTION_MODES.join(', ')}`);
     mode = DEFAULT_MODE;
   }
+  const isMath = mode === MATH_MODE;
+  const [form, tolerance] = checkMath(raw, path, add, isMath);
   const accept = [];
   if (!Array.isArray(raw.accept) || raw.accept.length === 0) {
     add(`${path}.accept`, 'must be a non-empty array of accepted answers');
@@ -318,11 +363,15 @@ function checkCommand(raw, path, add) {
         const problem = regexProblem(t);
         if (problem) add(ap, problem);
       }
+      const unread = isMath ? mathKit()?.answerProblem(t, form) : null;
+      if (unread) add(ap, unread);
       accept.push(t);
     });
   }
   out.accept = accept;
   if (mode !== DEFAULT_MODE) out.match = mode;
+  if (form !== 'any') out.form = form;
+  if (tolerance) out.tolerance = tolerance;
   if (raw.caseSensitive !== undefined && raw.caseSensitive !== null) {
     if (typeof raw.caseSensitive !== 'boolean') add(`${path}.caseSensitive`, 'must be true or false');
     else if (raw.caseSensitive !== CASE_SENSITIVE_DEFAULT[mode]) out.caseSensitive = raw.caseSensitive;
@@ -339,7 +388,8 @@ function checkCommand(raw, path, add) {
   if (example) {
     out.example = example;
     const isUsable = accept.length && (mode !== 'regex' || !accept.some(regexProblem));
-    if (isUsable && !isMatch(example, accept, mode, out.caseSensitive, out)) add(`${path}.example`, 'is not one of the accepted answers');
+    const fits = () => (isMath ? !mathKit() || isMathMatch(example, accept, form, tolerance) : isMatch(example, accept, mode, out.caseSensitive, out));
+    if (isUsable && !fits()) add(`${path}.example`, 'is not one of the accepted answers');
   }
   return out;
 }
@@ -595,7 +645,7 @@ const choicesText = (question, ids) =>
 
 /** The right answer as text (a regex question shows its example when it has one). */
 export function rightText(question) {
-  if (question.type === 'command') return question.example ?? question.accept.join('  |  ');
+  if (question.type === 'command') return question.example ?? (question.match === MATH_MODE ? question.accept[0] : question.accept.join('  |  '));
   if (question.type === 'matching') return pairsText(question, Object.fromEntries(question.choices.map((c) => [c.id, c.pair])));
   return choicesText(question, answerIds(question));
 }
