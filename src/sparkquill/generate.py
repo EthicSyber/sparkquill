@@ -44,6 +44,7 @@ TOPICS = (
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
     Topic("angles", "Endless angles", "Pairs of angles, lines that cross, parallel lines, and the angles of a triangle.", "math"),
     Topic("right-triangles", "Endless right triangles", "Pythagoras, distances, the altitude, special triangles, and sine, cosine and tangent.", "math"),
+    Topic("circles", "Endless circles", "Chords, tangents, arcs, inscribed angles, and lengths around a circle.", "math"),
 )
 
 
@@ -1074,6 +1075,64 @@ def _right_ratio(rng: Rng) -> Made:
             "why": f"The {name} is {rule}."}
 
 
+def _circle_chord(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 40)
+    if rng.int(0, 1):
+        return _length(f"A circle has a radius of {c}. A chord is {a} away from its center. How long is the chord?", 2 * b, [b, 2 * c, c - a],
+                       f"Half the chord is {_f(f'{ROOT}{{{c}^2 - {a}^2}} = {b}')}, and the whole chord is twice as long.")
+    return _length(f"A chord is {2 * b} long, and it is {a} away from the center of the circle. How long is the radius?", c, [2 * b + a, abs(2 * b - a), c + 1],
+                   f"Half the chord is {b}, and {_f(f'{ROOT}{{{a}^2 + {b}^2}} = {c}')}.")
+
+
+def _circle_tangent(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 40)
+    return _length(f"A circle has a radius of {a}. A point is {c} away from its center. How long is a tangent from the point to the circle?", b, [c - a, c + a, b + 1],
+                   f"The tangent and the radius make a right angle: {_f(f'{ROOT}{{{c}^2 - {a}^2}} = {b}')}.")
+
+
+def _circle_inscribed(rng: Rng) -> Made:
+    half = rng.int(15, 85)
+    if rng.int(0, 1):
+        return _degrees(f"An arc of a circle has {2 * half}°. How large is an inscribed angle that cuts it off?", half, [2 * half, 180 - half, 180 - 2 * half],
+                        f"It's half as large as the arc: {_f(f'{2 * half} {OVER} 2 = {half}')}.")
+    return _degrees(f"An inscribed angle is {half}°. How large is the central angle over the same arc?", 2 * half, [half, 180 - half, 180 - 2 * half],
+                    f"It's twice as large: {_f(f'2 {DOT} {half} = {2 * half}')}.")
+
+
+def _circle_four(rng: Rng) -> Made:
+    a = rng.pick((rng.int(55, 85), rng.int(95, 125)))
+    return _degrees(f"The corners of a quadrilateral lie on a circle. One of its angles is {a}°. How large is the angle opposite it?", 180 - a, [a, 360 - 2 * a, abs(90 - a)],
+                    f"Opposite angles make 180° together: {_f(f'180 - {a} = {180 - a}')}.")
+
+
+def _circle_cross(rng: Rng) -> Made:
+    near = 2 * rng.int(10, 35)
+    far = near + 2 * rng.int(15, 50)
+    if rng.int(0, 1):
+        return _degrees(f"Two chords cross inside a circle and cut off arcs of {far}° and {near}°. How large is the angle between them?", (far + near) // 2,
+                        [(far - near) // 2, far + near, far // 2], f"It's half the sum: {_f(f'({far} + {near}) {OVER} 2 = {(far + near) // 2}')}.")
+    return _degrees(f"Two secants from a point outside a circle cut off arcs of {far}° and {near}°. How large is the angle between them?", (far - near) // 2,
+                    [(far + near) // 2, far - near, far // 2], f"It's half the difference: {_f(f'({far} - {near}) {OVER} 2 = {(far - near) // 2}')}.")
+
+
+def _circle_products(rng: Rng) -> Made:
+    a, b, k = rng.int(2, 9), rng.int(2, 9), rng.int(2, 4)
+    c, d = a * k, b
+    e = b * k
+    return _length(f"Two chords of a circle cross. The pieces of the first are {c} and {d} long. One piece of the second is {a} long. How long is its other piece?",
+                   e, [c + d - a, c * d, e + a], f"The products are equal: {_f(f'{c} {DOT} {d} = {c * d}')}, and {_f(f'{c * d} {OVER} {a} = {e}')}.")
+
+
+def _circle_arc(rng: Rng) -> Made:
+    part = rng.pick((2, 3, 4, 6, 8, 9))
+    n = rng.int(1, 6)
+    r, size = part * n, 360 // part  # the arc is 2n pi long
+    said = "a half circle" if part == 2 else f"an arc of {size}°"
+    return {"prompt": f"A circle has a radius of {r}. How long is {said}? Leave pi in your answer.", "right": _f(f"{2 * n}\\pi"), "accept": [f"{2 * n}pi"], "match": "math",
+            "wrong": [_f(f"{w}\\pi") for w in (2 * r, n, 4 * n)], "more": [_f(f"{2 * n + w}\\pi") for w in (1, 3, 5, 7)],
+            "why": f"The whole circle is {_f(f'2 {DOT} {r} {DOT} {chr(92)}pi = {2 * r}{chr(92)}pi')} long, and the arc is one part in {part} of it."}
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1176,6 +1235,13 @@ KINDS: dict[str, Kind] = {
     "right-altitude": Kind("right-triangles", "The altitude", "advanced", _right_altitude),
     "right-special": Kind("right-triangles", "Special triangles", "intermediate", _right_special),
     "right-ratio": Kind("right-triangles", "Sine, cosine and tangent", "intermediate", _right_ratio),
+    "circle-chord": Kind("circles", "Chords", "intermediate", _circle_chord),
+    "circle-tangent": Kind("circles", "Tangents", "intermediate", _circle_tangent),
+    "circle-inscribed": Kind("circles", "Angles on a circle", "entry", _circle_inscribed),
+    "circle-four": Kind("circles", "Angles on a circle", "entry", _circle_four),
+    "circle-cross": Kind("circles", "Lines that cross", "advanced", _circle_cross),
+    "circle-products": Kind("circles", "Lines that cross", "advanced", _circle_products),
+    "circle-arc": Kind("circles", "Lengths with pi", "intermediate", _circle_arc),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.31.0] - 2026-12-26
+
+### Added
+
+- **Geometry, unit 6: circles**, 9 lessons, GE41 to GE49: chords, arcs and central angles, inscribed angles, four points on a circle, tangents, the angles and the products where lines cross, pi and the length of an arc, and the circles of a triangle.
+- **Endless circles**: seven kinds of questions with new numbers on every run, on the site and with `sparkquill generate circles`.
+- **Circles**, a deck of 34 questions with typed answers, 36 more questions in the geometry lesson quiz, and seven achievements.
+
 ## [2.30.0] - 2026-12-26
 
 ### Added
@@ -2468,7 +2476,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.30.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.31.0...HEAD
+[2.31.0]: https://github.com/EthicSyber/sparkquill/compare/v2.30.0...v2.31.0
 [2.30.0]: https://github.com/EthicSyber/sparkquill/compare/v2.29.0...v2.30.0
 [2.29.0]: https://github.com/EthicSyber/sparkquill/compare/v2.28.0...v2.29.0
 [2.28.0]: https://github.com/EthicSyber/sparkquill/compare/v2.27.0...v2.28.0

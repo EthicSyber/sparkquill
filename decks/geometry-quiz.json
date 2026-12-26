@@ -4273,6 +4273,942 @@
       "answer": "C",
       "category": "GE40: Find an angle",
       "explanation": "No angle is needed."
+    },
+    {
+      "id": "ge41-q1",
+      "type": "multiple-choice",
+      "prompt": "What do all points of a circle have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their distance from each other"
+        },
+        {
+          "id": "B",
+          "text": "Their distance from the center"
+        },
+        {
+          "id": "C",
+          "text": "They lie inside the disk"
+        },
+        {
+          "id": "D",
+          "text": "They're all on one diameter"
+        }
+      ],
+      "answer": "B",
+      "category": "GE41: Circles and their chords",
+      "explanation": "That distance is the radius."
+    },
+    {
+      "id": "ge41-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the perpendicular from the center do to a chord?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It touches it at one end"
+        },
+        {
+          "id": "B",
+          "text": "It makes it a diameter"
+        },
+        {
+          "id": "C",
+          "text": "It cuts it in the ratio 2 to 1"
+        },
+        {
+          "id": "D",
+          "text": "It cuts it in half"
+        }
+      ],
+      "answer": "D",
+      "category": "GE41: Circles and their chords",
+      "explanation": "The two radii to its ends make an isosceles triangle."
+    },
+    {
+      "id": "ge41-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the center of a circle that's already drawn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the longest radius you can draw"
+        },
+        {
+          "id": "B",
+          "text": "By joining the ends of two chords"
+        },
+        {
+          "id": "C",
+          "text": "With the perpendicular bisectors of two chords"
+        },
+        {
+          "id": "D",
+          "text": "With two chords of the same length"
+        }
+      ],
+      "answer": "C",
+      "category": "GE41: Circles and their chords",
+      "explanation": "Both go through the center, so it's where they cross."
+    },
+    {
+      "id": "ge41-q4",
+      "type": "multiple-choice",
+      "prompt": "A chord is 5 away from the center, and the radius is 13. What's half as long as the chord?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{13^2 + 5^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13 - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{13^2 - 5^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13 + 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE41: Circles and their chords",
+      "explanation": "The radius is the hypotenuse of a right triangle."
+    },
+    {
+      "id": "ge42-q1",
+      "type": "multiple-choice",
+      "prompt": "An arc has 50°. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its length in centimeters"
+        },
+        {
+          "id": "B",
+          "text": "The radius of its circle"
+        },
+        {
+          "id": "C",
+          "text": "The length of its chord"
+        },
+        {
+          "id": "D",
+          "text": "Its central angle"
+        }
+      ],
+      "answer": "D",
+      "category": "GE42: Arcs and angles at the center",
+      "explanation": "Degrees measure the share of the circle, not a length."
+    },
+    {
+      "id": "ge42-q2",
+      "type": "multiple-choice",
+      "prompt": "The minor arc $`AB`$ has 95°. How large is the major arc?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "85°"
+        },
+        {
+          "id": "B",
+          "text": "190°"
+        },
+        {
+          "id": "C",
+          "text": "265°"
+        },
+        {
+          "id": "D",
+          "text": "275°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE42: Arcs and angles at the center",
+      "explanation": "$`360 - 95 = 265`$"
+    },
+    {
+      "id": "ge42-q3",
+      "type": "multiple-choice",
+      "prompt": "Two chords of one circle are equally long. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their central angles are equal"
+        },
+        {
+          "id": "B",
+          "text": "They're parallel"
+        },
+        {
+          "id": "C",
+          "text": "They cross at the center"
+        },
+        {
+          "id": "D",
+          "text": "Their arcs add up to 180°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE42: Arcs and angles at the center",
+      "explanation": "By SSS, with the four radii."
+    },
+    {
+      "id": "ge42-q4",
+      "type": "multiple-choice",
+      "prompt": "Which angle do the hands of a clock make at 2 o'clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "30°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "72°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE42: Arcs and angles at the center",
+      "explanation": "Each hour is 30° of the circle."
+    },
+    {
+      "id": "ge43-q1",
+      "type": "multiple-choice",
+      "prompt": "How large is an inscribed angle over an arc of 96°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "96°"
+        },
+        {
+          "id": "B",
+          "text": "48°"
+        },
+        {
+          "id": "C",
+          "text": "192°"
+        },
+        {
+          "id": "D",
+          "text": "84°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE43: Inscribed angles",
+      "explanation": "Half of the arc."
+    },
+    {
+      "id": "ge43-q2",
+      "type": "multiple-choice",
+      "prompt": "You move the corner of an inscribed angle along its arc. What happens to the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows toward the middle"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It shrinks toward the middle"
+        },
+        {
+          "id": "D",
+          "text": "It becomes a right angle"
+        }
+      ],
+      "answer": "B",
+      "category": "GE43: Inscribed angles",
+      "explanation": "It's always half of the same arc."
+    },
+    {
+      "id": "ge43-q3",
+      "type": "multiple-choice",
+      "prompt": "$`AB`$ is a diameter, and $`P`$ lies on the circle. What do you know about $`\\angle APB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a right angle"
+        },
+        {
+          "id": "B",
+          "text": "It's half a right angle"
+        },
+        {
+          "id": "C",
+          "text": "It's 180°"
+        },
+        {
+          "id": "D",
+          "text": "It depends on where $`P`$ lies"
+        }
+      ],
+      "answer": "A",
+      "category": "GE43: Inscribed angles",
+      "explanation": "The arc is 180°, and half of it is 90°. That's Thales' theorem."
+    },
+    {
+      "id": "ge43-q4",
+      "type": "multiple-choice",
+      "prompt": "Which triangle does the proof for inscribed angles start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An equilateral one"
+        },
+        {
+          "id": "B",
+          "text": "An isosceles one with two radii"
+        },
+        {
+          "id": "C",
+          "text": "A right one with a tangent"
+        },
+        {
+          "id": "D",
+          "text": "One with three chords"
+        }
+      ],
+      "answer": "B",
+      "category": "GE43: Inscribed angles",
+      "explanation": "Its exterior angle at the center is twice its base angle."
+    },
+    {
+      "id": "ge44-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you know about opposite angles of a quadrilateral in a circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equal"
+        },
+        {
+          "id": "B",
+          "text": "They add up to 90°"
+        },
+        {
+          "id": "C",
+          "text": "They add up to 180°"
+        },
+        {
+          "id": "D",
+          "text": "They're both right angles"
+        }
+      ],
+      "answer": "C",
+      "category": "GE44: Four points on a circle",
+      "explanation": "Together, they cut off the whole circle."
+    },
+    {
+      "id": "ge44-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these always has its corners on one circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rhombus"
+        },
+        {
+          "id": "B",
+          "text": "A rectangle"
+        },
+        {
+          "id": "C",
+          "text": "A parallelogram"
+        },
+        {
+          "id": "D",
+          "text": "A kite"
+        }
+      ],
+      "answer": "B",
+      "category": "GE44: Four points on a circle",
+      "explanation": "Its opposite angles are 90° and 90°."
+    },
+    {
+      "id": "ge44-q3",
+      "type": "multiple-choice",
+      "prompt": "A quadrilateral in a circle has angles of 70° and 85° next to each other. How large are the other two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110° and 95°"
+        },
+        {
+          "id": "B",
+          "text": "70° and 85°"
+        },
+        {
+          "id": "C",
+          "text": "95° and 95°"
+        },
+        {
+          "id": "D",
+          "text": "20° and 5°"
+        }
+      ],
+      "answer": "A",
+      "category": "GE44: Four points on a circle",
+      "explanation": "Each is what's missing from 180° opposite."
+    },
+    {
+      "id": "ge44-q4",
+      "type": "multiple-choice",
+      "prompt": "Two points on the same side of $`AB`$ see it at the same angle. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both points are equally far from $`AB`$"
+        },
+        {
+          "id": "B",
+          "text": "$`AB`$ is a diameter"
+        },
+        {
+          "id": "C",
+          "text": "The four points make a rectangle"
+        },
+        {
+          "id": "D",
+          "text": "All four points lie on one circle"
+        }
+      ],
+      "answer": "D",
+      "category": "GE44: Four points on a circle",
+      "explanation": "The angles are inscribed angles over the same arc."
+    },
+    {
+      "id": "ge45-q1",
+      "type": "multiple-choice",
+      "prompt": "Which angle does a tangent make with the radius at the point where it touches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "180°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE45: Tangents",
+      "explanation": "The radius is the shortest way from the center to the line."
+    },
+    {
+      "id": "ge45-q2",
+      "type": "multiple-choice",
+      "prompt": "Two tangents go from $`P`$ to a circle. What do you know about them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equally long"
+        },
+        {
+          "id": "B",
+          "text": "They're perpendicular"
+        },
+        {
+          "id": "C",
+          "text": "They're parallel"
+        },
+        {
+          "id": "D",
+          "text": "They're as long as the radius"
+        }
+      ],
+      "answer": "A",
+      "category": "GE45: Tangents",
+      "explanation": "The two right triangles with the center are congruent by HL."
+    },
+    {
+      "id": "ge45-q3",
+      "type": "multiple-choice",
+      "prompt": "The radius is 3, and $`P`$ is 5 away from the center. How long is a tangent from $`P`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{34}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "GE45: Tangents",
+      "explanation": "$`\\sqrt{5^2 - 3^2} = 4`$"
+    },
+    {
+      "id": "ge45-q4",
+      "type": "multiple-choice",
+      "prompt": "Two tangents from $`P`$ make an angle of 40°. How large is the angle between the radii to where they touch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40°"
+        },
+        {
+          "id": "B",
+          "text": "80°"
+        },
+        {
+          "id": "C",
+          "text": "140°"
+        },
+        {
+          "id": "D",
+          "text": "50°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE45: Tangents",
+      "explanation": "Two right angles leave 180° for the other two."
+    },
+    {
+      "id": "ge46-q1",
+      "type": "multiple-choice",
+      "prompt": "Two chords cross inside a circle. How do you get the angle from the two arcs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half their difference"
+        },
+        {
+          "id": "B",
+          "text": "Their sum"
+        },
+        {
+          "id": "C",
+          "text": "Half their sum"
+        },
+        {
+          "id": "D",
+          "text": "Their difference"
+        }
+      ],
+      "answer": "C",
+      "category": "GE46: Where two lines cross",
+      "explanation": "It's an exterior angle of a triangle with two inscribed angles."
+    },
+    {
+      "id": "ge46-q2",
+      "type": "multiple-choice",
+      "prompt": "Two secants meet outside a circle and cut off arcs of 100° and 40°. How large is the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "70°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "140°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "D",
+      "category": "GE46: Where two lines cross",
+      "explanation": "$`(100 - 40) \\div 2 = 30`$"
+    },
+    {
+      "id": "ge46-q3",
+      "type": "multiple-choice",
+      "prompt": "A chord and a tangent start at the same point. The arc between them has 120°. How large is the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "30°"
+        },
+        {
+          "id": "D",
+          "text": "240°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE46: Where two lines cross",
+      "explanation": "Half of the arc, as with an inscribed angle."
+    },
+    {
+      "id": "ge46-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the angle outside smaller than the inscribed one over the same arc?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The arc gets shorter"
+        },
+        {
+          "id": "B",
+          "text": "The radius gets longer"
+        },
+        {
+          "id": "C",
+          "text": "You see the arc from farther away"
+        },
+        {
+          "id": "D",
+          "text": "It isn't, it's larger"
+        }
+      ],
+      "answer": "C",
+      "category": "GE46: Where two lines cross",
+      "explanation": "That's why you subtract the near arc."
+    },
+    {
+      "id": "ge47-q1",
+      "type": "multiple-choice",
+      "prompt": "Two chords cross at $`P`$. Which is always equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`PA + PB`$ and $`PC + PD`$"
+        },
+        {
+          "id": "B",
+          "text": "$`PA - PB`$ and $`PC - PD`$"
+        },
+        {
+          "id": "C",
+          "text": "$`PA \\cdot PB`$ and $`PC \\cdot PD`$"
+        },
+        {
+          "id": "D",
+          "text": "$`PA`$ and $`PC`$"
+        }
+      ],
+      "answer": "C",
+      "category": "GE47: Products of pieces",
+      "explanation": "It comes from two similar triangles."
+    },
+    {
+      "id": "ge47-q2",
+      "type": "multiple-choice",
+      "prompt": "A secant from $`P`$ meets a circle after 3 and after 10. Which product do you use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 \\cdot 10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3 \\cdot 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7 \\cdot 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 + 10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "GE47: Products of pieces",
+      "explanation": "Both distances start at $`P`$."
+    },
+    {
+      "id": "ge47-q3",
+      "type": "multiple-choice",
+      "prompt": "A secant from $`P`$ meets a circle after 2 and after 18. How long is a tangent from $`P`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "36"
+        }
+      ],
+      "answer": "C",
+      "category": "GE47: Products of pieces",
+      "explanation": "$`\\sqrt{2 \\cdot 18} = 6`$"
+    },
+    {
+      "id": "ge47-q4",
+      "type": "multiple-choice",
+      "prompt": "How can you find the radius of an arch with a tape measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From its width alone"
+        },
+        {
+          "id": "B",
+          "text": "From its width and its height"
+        },
+        {
+          "id": "C",
+          "text": "From its height alone"
+        },
+        {
+          "id": "D",
+          "text": "Only with a protractor"
+        }
+      ],
+      "answer": "B",
+      "category": "GE47: Products of pieces",
+      "explanation": "The line through its middle is a diameter, and the chord cuts it in two pieces."
+    },
+    {
+      "id": "ge48-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Circumference divided by diameter"
+        },
+        {
+          "id": "B",
+          "text": "Circumference divided by radius"
+        },
+        {
+          "id": "C",
+          "text": "Diameter divided by circumference"
+        },
+        {
+          "id": "D",
+          "text": "The length of a half circle"
+        }
+      ],
+      "answer": "A",
+      "category": "GE48: The way around: pi",
+      "explanation": "All circles are similar, so that ratio is always the same."
+    },
+    {
+      "id": "ge48-q2",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 5. How long is its circumference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "GE48: The way around: pi",
+      "explanation": "$`2 \\cdot \\pi \\cdot 5`$"
+    },
+    {
+      "id": "ge48-q3",
+      "type": "multiple-choice",
+      "prompt": "An arc of 45° belongs to a circle with a circumference of 24. How long is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "A",
+      "category": "GE48: The way around: pi",
+      "explanation": "45° is an eighth of the full turn."
+    },
+    {
+      "id": "ge48-q4",
+      "type": "multiple-choice",
+      "prompt": "You lengthen a rope around the earth by 1 m. How far does it lift off, all around?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Less than a hair"
+        },
+        {
+          "id": "B",
+          "text": "About 16 cm"
+        },
+        {
+          "id": "C",
+          "text": "About 16 m"
+        },
+        {
+          "id": "D",
+          "text": "About 1 m"
+        }
+      ],
+      "answer": "B",
+      "category": "GE48: The way around: pi",
+      "explanation": "The radius grows by $`\\frac{1}{2\\pi}`$ m, whatever its size."
+    },
+    {
+      "id": "ge49-q1",
+      "type": "multiple-choice",
+      "prompt": "Which lines lead to the center of the circle through all three corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bisectors of the angles"
+        },
+        {
+          "id": "B",
+          "text": "The medians"
+        },
+        {
+          "id": "C",
+          "text": "The perpendicular bisectors of the sides"
+        },
+        {
+          "id": "D",
+          "text": "The altitudes"
+        }
+      ],
+      "answer": "C",
+      "category": "GE49: The circles of a triangle",
+      "explanation": "A point on them is equally far from two corners."
+    },
+    {
+      "id": "ge49-q2",
+      "type": "multiple-choice",
+      "prompt": "Which lines lead to the center of the circle that touches all three sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The perpendicular bisectors of the sides"
+        },
+        {
+          "id": "B",
+          "text": "The medians"
+        },
+        {
+          "id": "C",
+          "text": "The bisectors of the angles"
+        },
+        {
+          "id": "D",
+          "text": "The altitudes"
+        }
+      ],
+      "answer": "C",
+      "category": "GE49: The circles of a triangle",
+      "explanation": "A point on them is equally far from two sides."
+    },
+    {
+      "id": "ge49-q3",
+      "type": "multiple-choice",
+      "prompt": "Where is the center of the circle through the corners of a right triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the right angle"
+        },
+        {
+          "id": "B",
+          "text": "In the middle of a leg"
+        },
+        {
+          "id": "C",
+          "text": "Outside the triangle"
+        },
+        {
+          "id": "D",
+          "text": "In the middle of the hypotenuse"
+        }
+      ],
+      "answer": "D",
+      "category": "GE49: The circles of a triangle",
+      "explanation": "By Thales, the hypotenuse is a diameter."
+    },
+    {
+      "id": "ge49-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does a cardboard triangle balance on a pencil?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the altitudes meet"
+        },
+        {
+          "id": "B",
+          "text": "Where the medians meet"
+        },
+        {
+          "id": "C",
+          "text": "In the middle of the longest side"
+        },
+        {
+          "id": "D",
+          "text": "At the center of the inscribed circle"
+        }
+      ],
+      "answer": "B",
+      "category": "GE49: The circles of a triangle",
+      "explanation": "That point cuts each median in the ratio 2 to 1."
     }
   ]
 }

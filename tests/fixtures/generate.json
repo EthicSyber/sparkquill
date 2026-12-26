@@ -12002,48 +12002,1167 @@
       "explanation": "The tangent is opposite over adjacent."
     },
     {
-      "id": "angle-letter-t-9e37967d",
+      "id": "circle-chord-t-9e37967d",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 19) = 180`$",
+      "prompt": "A circle has a radius of 25. A chord is 24 away from its center. How long is the chord?",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "14"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is $`\\sqrt{25^2 - 24^2} = 7`$, and the whole chord is twice as long."
+    },
+    {
+      "id": "circle-chord-t-3c6f102e",
+      "type": "command",
+      "prompt": "A chord is 42 long, and it is 20 away from the center of the circle. How long is the radius?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is 21, and $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "circle-chord-t-daa689df",
+      "type": "command",
+      "prompt": "A circle has a radius of 25. A chord is 7 away from its center. How long is the chord?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is $`\\sqrt{25^2 - 7^2} = 24`$, and the whole chord is twice as long."
+    },
+    {
+      "id": "circle-chord-t-78de0390",
+      "type": "command",
+      "prompt": "A chord is 14 long, and it is 24 away from the center of the circle. How long is the radius?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is 7, and $`\\sqrt{24^2 + 7^2} = 25`$."
+    },
+    {
+      "id": "circle-chord-c-9e37967d",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 25. A chord is 24 away from its center. How long is the chord?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is $`\\sqrt{25^2 - 24^2} = 7`$, and the whole chord is twice as long."
+    },
+    {
+      "id": "circle-chord-c-3c6f102e",
+      "type": "multiple-choice",
+      "prompt": "A chord is 42 long, and it is 20 away from the center of the circle. How long is the radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`62`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is 21, and $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "circle-chord-c-daa689df",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 25. A chord is 7 away from its center. How long is the chord?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is $`\\sqrt{25^2 - 7^2} = 24`$, and the whole chord is twice as long."
+    },
+    {
+      "id": "circle-chord-c-78de0390",
+      "type": "multiple-choice",
+      "prompt": "A chord is 14 long, and it is 24 away from the center of the circle. How long is the radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is 7, and $`\\sqrt{24^2 + 7^2} = 25`$."
+    },
+    {
+      "id": "circle-tangent-t-9e3796de",
+      "type": "command",
+      "prompt": "A circle has a radius of 21. A point is 29 away from its center. How long is a tangent from the point to the circle?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{29^2 - 21^2} = 20`$."
+    },
+    {
+      "id": "circle-tangent-t-3c6f108f",
+      "type": "command",
+      "prompt": "A circle has a radius of 24. A point is 40 away from its center. How long is a tangent from the point to the circle?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{40^2 - 24^2} = 32`$."
+    },
+    {
+      "id": "circle-tangent-t-daa68a40",
+      "type": "command",
+      "prompt": "A circle has a radius of 12. A point is 13 away from its center. How long is a tangent from the point to the circle?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{13^2 - 12^2} = 5`$."
+    },
+    {
+      "id": "circle-tangent-t-78de03f1",
+      "type": "command",
+      "prompt": "A circle has a radius of 12. A point is 20 away from its center. How long is a tangent from the point to the circle?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{20^2 - 12^2} = 16`$."
+    },
+    {
+      "id": "circle-tangent-c-9e3796de",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 21. A point is 29 away from its center. How long is a tangent from the point to the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{29^2 - 21^2} = 20`$."
+    },
+    {
+      "id": "circle-tangent-c-3c6f108f",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 24. A point is 40 away from its center. How long is a tangent from the point to the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{40^2 - 24^2} = 32`$."
+    },
+    {
+      "id": "circle-tangent-c-daa68a40",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 12. A point is 13 away from its center. How long is a tangent from the point to the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{13^2 - 12^2} = 5`$."
+    },
+    {
+      "id": "circle-tangent-c-78de03f1",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 12. A point is 20 away from its center. How long is a tangent from the point to the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The tangent and the radius make a right angle: $`\\sqrt{20^2 - 12^2} = 16`$."
+    },
+    {
+      "id": "circle-inscribed-t-9e37973f",
+      "type": "command",
+      "prompt": "An arc of a circle has 136°. How large is an inscribed angle that cuts it off? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "68",
+        "68°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's half as large as the arc: $`136 \\div 2 = 68`$."
+    },
+    {
+      "id": "circle-inscribed-t-3c6f10f0",
+      "type": "command",
+      "prompt": "An inscribed angle is 16°. How large is the central angle over the same arc? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "32",
+        "32°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 16 = 32`$."
+    },
+    {
+      "id": "circle-inscribed-t-daa68aa1",
+      "type": "command",
+      "prompt": "An inscribed angle is 38°. How large is the central angle over the same arc? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "76",
+        "76°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 38 = 76`$."
+    },
+    {
+      "id": "circle-inscribed-t-78de0452",
+      "type": "command",
+      "prompt": "An inscribed angle is 57°. How large is the central angle over the same arc? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "114",
+        "114°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 57 = 114`$."
+    },
+    {
+      "id": "circle-inscribed-c-9e37973f",
+      "type": "multiple-choice",
+      "prompt": "An arc of a circle has 136°. How large is an inscribed angle that cuts it off? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "68°"
+        },
+        {
+          "id": "B",
+          "text": "136°"
+        },
+        {
+          "id": "C",
+          "text": "44°"
+        },
+        {
+          "id": "D",
+          "text": "112°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's half as large as the arc: $`136 \\div 2 = 68`$."
+    },
+    {
+      "id": "circle-inscribed-c-3c6f10f0",
+      "type": "multiple-choice",
+      "prompt": "An inscribed angle is 16°. How large is the central angle over the same arc? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "148°"
+        },
+        {
+          "id": "B",
+          "text": "32°"
+        },
+        {
+          "id": "C",
+          "text": "164°"
+        },
+        {
+          "id": "D",
+          "text": "16°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 16 = 32`$."
+    },
+    {
+      "id": "circle-inscribed-c-daa68aa1",
+      "type": "multiple-choice",
+      "prompt": "An inscribed angle is 38°. How large is the central angle over the same arc? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "104°"
+        },
+        {
+          "id": "B",
+          "text": "38°"
+        },
+        {
+          "id": "C",
+          "text": "142°"
+        },
+        {
+          "id": "D",
+          "text": "76°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 38 = 76`$."
+    },
+    {
+      "id": "circle-inscribed-c-78de0452",
+      "type": "multiple-choice",
+      "prompt": "An inscribed angle is 57°. How large is the central angle over the same arc? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "123°"
+        },
+        {
+          "id": "B",
+          "text": "66°"
+        },
+        {
+          "id": "C",
+          "text": "57°"
+        },
+        {
+          "id": "D",
+          "text": "114°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "It's twice as large: $`2 \\cdot 57 = 114`$."
+    },
+    {
+      "id": "circle-four-t-9e3797a0",
+      "type": "command",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 100°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "80",
+        "80°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 100 = 80`$."
+    },
+    {
+      "id": "circle-four-t-3c6f1151",
+      "type": "command",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 79°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "101",
+        "101°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 79 = 101`$."
+    },
+    {
+      "id": "circle-four-t-daa68b02",
+      "type": "command",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 109°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "71",
+        "71°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 109 = 71`$."
+    },
+    {
+      "id": "circle-four-t-78de04b3",
+      "type": "command",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 71°. How large is the angle opposite it? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "109",
+        "109°"
+      ],
+      "match": "math",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 71 = 109`$."
+    },
+    {
+      "id": "circle-four-c-9e3797a0",
+      "type": "multiple-choice",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 100°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100°"
+        },
+        {
+          "id": "B",
+          "text": "160°"
+        },
+        {
+          "id": "C",
+          "text": "10°"
+        },
+        {
+          "id": "D",
+          "text": "80°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 100 = 80`$."
+    },
+    {
+      "id": "circle-four-c-3c6f1151",
+      "type": "multiple-choice",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 79°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "79°"
+        },
+        {
+          "id": "B",
+          "text": "202°"
+        },
+        {
+          "id": "C",
+          "text": "11°"
+        },
+        {
+          "id": "D",
+          "text": "101°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 79 = 101`$."
+    },
+    {
+      "id": "circle-four-c-daa68b02",
+      "type": "multiple-choice",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 109°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "109°"
+        },
+        {
+          "id": "B",
+          "text": "142°"
+        },
+        {
+          "id": "C",
+          "text": "19°"
+        },
+        {
+          "id": "D",
+          "text": "71°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 109 = 71`$."
+    },
+    {
+      "id": "circle-four-c-78de04b3",
+      "type": "multiple-choice",
+      "prompt": "The corners of a quadrilateral lie on a circle. One of its angles is 71°. How large is the angle opposite it? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "109°"
+        },
+        {
+          "id": "B",
+          "text": "19°"
+        },
+        {
+          "id": "C",
+          "text": "218°"
+        },
+        {
+          "id": "D",
+          "text": "71°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles on a circle",
+      "difficulty": "entry",
+      "explanation": "Opposite angles make 180° together: $`180 - 71 = 109`$."
+    },
+    {
+      "id": "circle-cross-t-9e379801",
+      "type": "command",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 136° and 40°. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "48",
+        "48°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(136 - 40) \\div 2 = 48`$."
+    },
+    {
+      "id": "circle-cross-t-3c6f11b2",
+      "type": "command",
+      "prompt": "Two chords cross inside a circle and cut off arcs of 84° and 40°. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "62",
+        "62°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the sum: $`(84 + 40) \\div 2 = 62`$."
+    },
+    {
+      "id": "circle-cross-t-daa68b63",
+      "type": "command",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 110° and 54°. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "28",
+        "28°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(110 - 54) \\div 2 = 28`$."
+    },
+    {
+      "id": "circle-cross-t-78de0514",
+      "type": "command",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 98° and 68°. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "15",
+        "15°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(98 - 68) \\div 2 = 15`$."
+    },
+    {
+      "id": "circle-cross-c-9e379801",
+      "type": "multiple-choice",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 136° and 40°. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "96°"
+        },
+        {
+          "id": "B",
+          "text": "88°"
+        },
+        {
+          "id": "C",
+          "text": "48°"
+        },
+        {
+          "id": "D",
+          "text": "68°"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(136 - 40) \\div 2 = 48`$."
+    },
+    {
+      "id": "circle-cross-c-3c6f11b2",
+      "type": "multiple-choice",
+      "prompt": "Two chords cross inside a circle and cut off arcs of 84° and 40°. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "22°"
+        },
+        {
+          "id": "B",
+          "text": "42°"
+        },
+        {
+          "id": "C",
+          "text": "124°"
+        },
+        {
+          "id": "D",
+          "text": "62°"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the sum: $`(84 + 40) \\div 2 = 62`$."
+    },
+    {
+      "id": "circle-cross-c-daa68b63",
+      "type": "multiple-choice",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 110° and 54°. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "82°"
+        },
+        {
+          "id": "B",
+          "text": "28°"
+        },
+        {
+          "id": "C",
+          "text": "55°"
+        },
+        {
+          "id": "D",
+          "text": "56°"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(110 - 54) \\div 2 = 28`$."
+    },
+    {
+      "id": "circle-cross-c-78de0514",
+      "type": "multiple-choice",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 98° and 68°. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "83°"
+        },
+        {
+          "id": "B",
+          "text": "49°"
+        },
+        {
+          "id": "C",
+          "text": "30°"
+        },
+        {
+          "id": "D",
+          "text": "15°"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "It's half the difference: $`(98 - 68) \\div 2 = 15`$."
+    },
+    {
+      "id": "circle-products-t-9e379862",
+      "type": "command",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 18 and 9 long. One piece of the second is 6 long. How long is its other piece?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`18 \\cdot 9 = 162`$, and $`162 \\div 6 = 27`$."
+    },
+    {
+      "id": "circle-products-t-3c6f1213",
+      "type": "command",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 24 and 9 long. One piece of the second is 8 long. How long is its other piece?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`24 \\cdot 9 = 216`$, and $`216 \\div 8 = 27`$."
+    },
+    {
+      "id": "circle-products-t-daa68bc4",
+      "type": "command",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 15 and 5 long. One piece of the second is 5 long. How long is its other piece?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`15 \\cdot 5 = 75`$, and $`75 \\div 5 = 15`$."
+    },
+    {
+      "id": "circle-products-t-78de0575",
+      "type": "command",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 18 and 2 long. One piece of the second is 9 long. How long is its other piece?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`18 \\cdot 2 = 36`$, and $`36 \\div 9 = 4`$."
+    },
+    {
+      "id": "circle-products-c-9e379862",
+      "type": "multiple-choice",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 18 and 9 long. One piece of the second is 6 long. How long is its other piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`162`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`18 \\cdot 9 = 162`$, and $`162 \\div 6 = 27`$."
+    },
+    {
+      "id": "circle-products-c-3c6f1213",
+      "type": "multiple-choice",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 24 and 9 long. One piece of the second is 8 long. How long is its other piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`216`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`24 \\cdot 9 = 216`$, and $`216 \\div 8 = 27`$."
+    },
+    {
+      "id": "circle-products-c-daa68bc4",
+      "type": "multiple-choice",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 15 and 5 long. One piece of the second is 5 long. How long is its other piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`15 \\cdot 5 = 75`$, and $`75 \\div 5 = 15`$."
+    },
+    {
+      "id": "circle-products-c-78de0575",
+      "type": "multiple-choice",
+      "prompt": "Two chords of a circle cross. The pieces of the first are 18 and 2 long. One piece of the second is 9 long. How long is its other piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "The products are equal: $`18 \\cdot 2 = 36`$, and $`36 \\div 9 = 4`$."
+    },
+    {
+      "id": "circle-arc-t-9e3798c3",
+      "type": "command",
+      "prompt": "A circle has a radius of 8. How long is an arc of 90°? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 8 \\cdot \\pi = 16\\pi`$ long, and the arc is one part in 4 of it."
+    },
+    {
+      "id": "circle-arc-t-3c6f1274",
+      "type": "command",
+      "prompt": "A circle has a radius of 18. How long is an arc of 40°? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 18 \\cdot \\pi = 36\\pi`$ long, and the arc is one part in 9 of it."
+    },
+    {
+      "id": "circle-arc-t-daa68c25",
+      "type": "command",
+      "prompt": "A circle has a radius of 8. How long is an arc of 90°? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 8 \\cdot \\pi = 16\\pi`$ long, and the arc is one part in 4 of it."
+    },
+    {
+      "id": "circle-arc-t-78de05d6",
+      "type": "command",
+      "prompt": "A circle has a radius of 54. How long is an arc of 40°? Leave pi in your answer.",
+      "shell": "answer>",
+      "accept": [
+        "12pi"
+      ],
+      "match": "math",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 54 \\cdot \\pi = 108\\pi`$ long, and the arc is one part in 9 of it."
+    },
+    {
+      "id": "circle-arc-c-9e3798c3",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 8. How long is an arc of 90°? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 8 \\cdot \\pi = 16\\pi`$ long, and the arc is one part in 4 of it."
+    },
+    {
+      "id": "circle-arc-c-3c6f1274",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 18. How long is an arc of 40°? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 18 \\cdot \\pi = 36\\pi`$ long, and the arc is one part in 9 of it."
+    },
+    {
+      "id": "circle-arc-c-daa68c25",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 8. How long is an arc of 90°? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 8 \\cdot \\pi = 16\\pi`$ long, and the arc is one part in 4 of it."
+    },
+    {
+      "id": "circle-arc-c-78de05d6",
+      "type": "multiple-choice",
+      "prompt": "A circle has a radius of 54. How long is an arc of 40°? Leave pi in your answer.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths with pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`2 \\cdot 54 \\cdot \\pi = 108\\pi`$ long, and the arc is one part in 9 of it."
+    },
+    {
+      "id": "angle-letter-t-9e379924",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 3x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = x - 6`$. Add $`6`$ to both sides: $`14 = x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-t-3c6f102e",
+      "id": "angle-letter-t-3c6f12d5",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 37`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 5x - 22`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "x = 12"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 37`$. Add $`37`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 3x - 22`$. Add $`22`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
     },
     {
-      "id": "angle-letter-t-daa689df",
+      "id": "angle-letter-t-daa68c86",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (3x + 6) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 20"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
-    },
-    {
-      "id": "angle-letter-t-78de0390",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 4x - 6`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 12`$",
       "shell": "answer>",
       "accept": [
         "x = 18"
@@ -12051,115 +13170,128 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = x - 6`$. Add $`6`$ to both sides: $`18 = x`$. So $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 12`$. Add $`12`$ to both sides: $`18 = x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-c-9e37967d",
+      "id": "angle-letter-t-78de0637",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 34`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 34`$. Add $`34`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-9e379924",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 19) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 3x - 6`$",
       "choices": [
         {
           "id": "A",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{178}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = x - 6`$. Add $`6`$ to both sides: $`14 = x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f12d5",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 5x - 22`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{188}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{8}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 3x - 22`$. Add $`22`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-daa68c86",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 4x - 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = 19`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 39`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = -10`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
-    },
-    {
-      "id": "angle-letter-c-3c6f102e",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 37`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{106}{3}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 37`$. Add $`37`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-daa689df",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (3x + 6) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -\\frac{5}{2}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 45`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
-    },
-    {
-      "id": "angle-letter-c-78de0390",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 4x - 6`$",
-      "choices": [
-        {
-          "id": "A",
           "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = x - 12`$. Add $`12`$ to both sides: $`18 = x`$. So $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-c-78de0637",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 34`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 16`$"
         },
         {
           "id": "B",
-          "text": "$`x = 20`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "C",
-          "text": "$`x = 30`$"
+          "text": "$`x = \\frac{52}{3}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 6`$"
+          "text": "$`x = 9`$"
         }
       ],
-      "answer": "A",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = x - 6`$. Add $`6`$ to both sides: $`18 = x`$. So $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 34`$. Add $`34`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
     }
   ],
   "runs": [

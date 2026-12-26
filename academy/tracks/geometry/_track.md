@@ -4,7 +4,7 @@ summary: "Learn geometry one idea at a time, from a single point to proofs you w
 project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons, similar-shapes, right-triangles, circles]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -27,7 +27,7 @@ Draw along. A sketch by hand, with the names of the points and everything you kn
 
 Where a picture has a slider or a ringed point, move it and watch what changes and what doesn't. The things that **don't** change are the ones worth a rule.
 
-After each lesson, take its quiz. [Endless angles](/decks/generate:angles) and [Endless right triangles](/decks/generate:right-triangles) have new numbers on every run.
+After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [Endless right triangles](/decks/generate:right-triangles) and [Endless circles](/decks/generate:circles) have new numbers on every run.
 
 ## The path
 
@@ -97,6 +97,20 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles) and [
 | GE39 | An angle and a side give you all the others |
 | GE40 | Two sides give you the angles |
 
+### Unit 6: Circles
+
+| Lesson | The new idea |
+|---|---|
+| GE41 | The center lies over the middle of every chord |
+| GE42 | An arc has as many degrees as its angle at the center |
+| GE43 | An angle on the circle is half of its arc, wherever its corner sits |
+| GE44 | Four points on a circle: opposite angles make 180° |
+| GE45 | A tangent stands at a right angle to the radius |
+| GE46 | Where lines cross: half the sum inside, half the difference outside |
+| GE47 | The pieces of crossing chords have equal products |
+| GE48 | The way around is pi times the diameter |
+| GE49 | Every triangle has a circle through its corners and one that touches its sides |
+
 ### What comes next
 
-The roundest shape there is. What does a tangent do, and why is every angle in a half circle a right angle? After circles it's about area and volume, and shapes on a grid.
+How much paint does a wall need, and how much water fits into a tank? That's about area and volume. The last unit puts shapes on a grid and moves them.

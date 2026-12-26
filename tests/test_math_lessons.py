@@ -49,7 +49,7 @@ def typed(tex: str) -> str:
         before = tex
         for pattern, plain in steps:
             tex = re.sub(pattern, plain, tex)
-    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=").replace(r"\approx", "≈")
+    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\le", "<=").replace(r"\ge", ">=").replace(r"\vert", "|").replace(r"\ne", "!=").replace(r"\approx", "≈").replace(r"\pi", " pi ")
     tex = tex.replace(r"\cdot", "*").replace(r"\div", "/").replace("{", "(").replace("}", ")").replace("&", "").strip()
     if "\\pm" in tex and tex != "\\pm":  # both signs, written out
         tex = f"{tex.replace(chr(92) + 'pm', '+')} or {tex.replace(chr(92) + 'pm', '-')}" if "=" in tex else tex.replace("\\pm", "±")
@@ -58,7 +58,7 @@ def typed(tex: str) -> str:
 
 
 def letters(math: str) -> set[str]:
-    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or) |sqrt|sin|cos|tan", " ", math)))
+    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or|pi) |sqrt|sin|cos|tan", " ", math)))
 
 
 def value(math: str) -> float:

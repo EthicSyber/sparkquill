@@ -1,0 +1,437 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "circles",
+  "title": "Circles",
+  "description": "Find chords, arcs, angles, tangents and lengths with pi. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "chord-length",
+      "type": "command",
+      "prompt": "A circle has a radius of 20. A chord is 12 away from the center. How long is the chord?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "entry",
+      "explanation": "Half of it is $`\\sqrt{20^2 - 12^2} = 16`$."
+    },
+    {
+      "id": "chord-radius",
+      "type": "command",
+      "prompt": "A chord of 48 is 7 away from the center. How long is the radius?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "intermediate",
+      "explanation": "Half the chord is 24, and $`\\sqrt{24^2 + 7^2} = 25`$."
+    },
+    {
+      "id": "chord-angle",
+      "type": "command",
+      "prompt": "$`OA`$ and $`OB`$ are radii, and $`\\angle OAB`$ is 34°. How large is $`\\angle AOB`$? Answer in degrees.",
+      "accept": [
+        "112",
+        "112°"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "entry",
+      "explanation": "The triangle is isosceles: $`180 - 34 - 34 = 112`$."
+    },
+    {
+      "id": "chord-two",
+      "type": "command",
+      "prompt": "Two parallel chords of 6 and 8 lie on different sides of the center of a circle with a radius of 5. How far apart are they?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Chords",
+      "difficulty": "advanced",
+      "explanation": "They're 4 and 3 away from the center."
+    },
+    {
+      "id": "arc-major",
+      "type": "command",
+      "prompt": "A central angle is 118°. How many degrees does the major arc have? Answer in degrees.",
+      "accept": [
+        "242",
+        "242°"
+      ],
+      "match": "math",
+      "category": "Arcs",
+      "difficulty": "entry",
+      "explanation": "$`360 - 118 = 242`$"
+    },
+    {
+      "id": "arc-ratio",
+      "type": "command",
+      "prompt": "Four arcs make up a circle and are in the ratio 1 to 2 to 3 to 4. How large is the largest one? Answer in degrees.",
+      "accept": [
+        "144",
+        "144°"
+      ],
+      "match": "math",
+      "category": "Arcs",
+      "difficulty": "intermediate",
+      "explanation": "10 shares are 360°, so one is 36°."
+    },
+    {
+      "id": "arc-chord",
+      "type": "command",
+      "prompt": "An arc of 60° belongs to a chord of 9. How long is the radius?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Arcs",
+      "difficulty": "advanced",
+      "explanation": "With 60° at the center, the triangle is equilateral."
+    },
+    {
+      "id": "insc-half",
+      "type": "command",
+      "prompt": "An inscribed angle cuts off an arc of 154°. How large is it? Answer in degrees.",
+      "accept": [
+        "77",
+        "77°"
+      ],
+      "match": "math",
+      "category": "Inscribed angles",
+      "difficulty": "entry",
+      "explanation": "$`154 \\div 2 = 77`$"
+    },
+    {
+      "id": "insc-thales",
+      "type": "command",
+      "prompt": "$`AB`$ is a diameter, $`C`$ lies on the circle, and $`\\angle CAB`$ is 41°. How large is $`\\angle CBA`$? Answer in degrees.",
+      "accept": [
+        "49",
+        "49°"
+      ],
+      "match": "math",
+      "category": "Inscribed angles",
+      "difficulty": "entry",
+      "explanation": "The angle at $`C`$ is a right angle: $`90 - 41 = 49`$."
+    },
+    {
+      "id": "insc-side",
+      "type": "command",
+      "prompt": "$`AB`$ is a diameter of 34, $`C`$ lies on the circle, and $`AC`$ is 16 long. How long is $`BC`$?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Inscribed angles",
+      "difficulty": "intermediate",
+      "explanation": "The angle at $`C`$ is a right angle: $`\\sqrt{34^2 - 16^2} = 30`$."
+    },
+    {
+      "id": "insc-letter",
+      "type": "command",
+      "prompt": "An inscribed angle is $`2x + 3`$, and the central angle over the same arc is $`6x - 18`$. How large is the inscribed angle? Answer in degrees.",
+      "accept": [
+        "27",
+        "27°"
+      ],
+      "match": "math",
+      "category": "Inscribed angles",
+      "difficulty": "intermediate",
+      "explanation": "$`2(2x + 3) = 6x - 18`$, so $`x = 12`$."
+    },
+    {
+      "id": "insc-minor",
+      "type": "command",
+      "prompt": "$`\\angle AOB`$ is 144° at the center $`O`$, and $`P`$ lies on the minor arc $`AB`$. How large is $`\\angle APB`$? Answer in degrees.",
+      "accept": [
+        "108",
+        "108°"
+      ],
+      "match": "math",
+      "category": "Inscribed angles",
+      "difficulty": "advanced",
+      "explanation": "It's half of the major arc: $`(360 - 144) \\div 2 = 108`$."
+    },
+    {
+      "id": "four-opposite",
+      "type": "command",
+      "prompt": "The corners of $`ABCD`$ lie on a circle, and $`\\angle B`$ is 107°. How large is $`\\angle D`$? Answer in degrees.",
+      "accept": [
+        "73",
+        "73°"
+      ],
+      "match": "math",
+      "category": "Four points",
+      "difficulty": "entry",
+      "explanation": "$`180 - 107 = 73`$"
+    },
+    {
+      "id": "four-letter",
+      "type": "command",
+      "prompt": "The corners of $`ABCD`$ lie on a circle. $`\\angle A`$ is $`4x - 5`$, and $`\\angle C`$ is $`x + 30`$. How large is $`\\angle A`$? Answer in degrees.",
+      "accept": [
+        "119",
+        "119°"
+      ],
+      "match": "math",
+      "category": "Four points",
+      "difficulty": "intermediate",
+      "explanation": "$`5x + 25 = 180`$, so $`x = 31`$."
+    },
+    {
+      "id": "four-same-side",
+      "type": "command",
+      "prompt": "The corners of $`ABCD`$ lie on a circle. $`\\angle BAC`$ is 38°, and $`\\angle CBD`$ is 45°. How large is $`\\angle BCD`$? Answer in degrees.",
+      "accept": [
+        "97",
+        "97°"
+      ],
+      "match": "math",
+      "category": "Four points",
+      "difficulty": "advanced",
+      "explanation": "$`\\angle CAD`$ is 45° as well, over the same arc. So $`\\angle BAD`$ is 83°, and $`180 - 83 = 97`$."
+    },
+    {
+      "id": "tan-length",
+      "type": "command",
+      "prompt": "The radius is 20, and a point is 29 away from the center. How long is a tangent from it?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{29^2 - 20^2} = 21`$"
+    },
+    {
+      "id": "tan-two",
+      "type": "command",
+      "prompt": "Two tangents from $`P`$ touch a circle at $`A`$ and $`B`$. $`PA`$ is $`4x + 1`$ long, and $`PB`$ is $`6x - 9`$. How long is $`PA`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "entry",
+      "explanation": "They're equal, so $`x = 5`$."
+    },
+    {
+      "id": "tan-angle",
+      "type": "command",
+      "prompt": "Two tangents from $`P`$ touch a circle with the center $`O`$ at $`A`$ and $`B`$. $`\\angle APB`$ is 76°. How large is $`\\angle AOB`$? Answer in degrees.",
+      "accept": [
+        "104",
+        "104°"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "intermediate",
+      "explanation": "The two right angles leave 180° for both: $`180 - 76 = 104`$."
+    },
+    {
+      "id": "tan-triangle",
+      "type": "command",
+      "prompt": "All sides of a triangle touch a circle. The sides are 9, 10 and 13 long. How long is the tangent from the corner between 9 and 10?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Tangents",
+      "difficulty": "advanced",
+      "explanation": "Half of all sides is 16, and $`16 - 13 = 3`$."
+    },
+    {
+      "id": "cross-inside",
+      "type": "command",
+      "prompt": "Two chords cross inside a circle and cut off arcs of 94° and 36°. How large is the angle between them? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "entry",
+      "explanation": "$`(94 + 36) \\div 2 = 65`$"
+    },
+    {
+      "id": "cross-outside",
+      "type": "command",
+      "prompt": "Two secants from a point outside a circle cut off arcs of 128° and 50°. How large is the angle between them? Answer in degrees.",
+      "accept": [
+        "39",
+        "39°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "intermediate",
+      "explanation": "$`(128 - 50) \\div 2 = 39`$"
+    },
+    {
+      "id": "cross-tangent",
+      "type": "command",
+      "prompt": "A tangent and a chord make an angle of 73°. How large is the arc inside it? Answer in degrees.",
+      "accept": [
+        "146",
+        "146°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "intermediate",
+      "explanation": "It's twice the angle."
+    },
+    {
+      "id": "cross-back",
+      "type": "command",
+      "prompt": "Two secants from a point outside a circle make an angle of 22°. The far arc is 101°. How large is the near arc? Answer in degrees.",
+      "accept": [
+        "57",
+        "57°"
+      ],
+      "match": "math",
+      "category": "Lines that cross",
+      "difficulty": "advanced",
+      "explanation": "$`101 - 2 \\cdot 22 = 57`$"
+    },
+    {
+      "id": "prod-chords",
+      "type": "command",
+      "prompt": "Two chords cross. The pieces of the first are 15 and 4, and one piece of the second is 6. How long is its other piece?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Products",
+      "difficulty": "entry",
+      "explanation": "$`15 \\cdot 4 \\div 6 = 10`$"
+    },
+    {
+      "id": "prod-tangent",
+      "type": "command",
+      "prompt": "A secant from $`P`$ meets a circle after 9 and after 16. How long is a tangent from $`P`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Products",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{9 \\cdot 16} = 12`$"
+    },
+    {
+      "id": "prod-secant",
+      "type": "command",
+      "prompt": "A secant from $`P`$ meets a circle after 6, and the chord on it is 14 long. Another secant from $`P`$ meets the circle after 8. How long is the chord on that one?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Products",
+      "difficulty": "advanced",
+      "explanation": "The first distances are 6 and 20, so the other one is $`120 \\div 8 = 15`$, and $`15 - 8 = 7`$."
+    },
+    {
+      "id": "prod-arch",
+      "type": "command",
+      "prompt": "An arch is 30 m wide and 9 m high in the middle. How many meters long is the radius of its circle?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Products",
+      "difficulty": "advanced",
+      "explanation": "The rest of the diameter is $`15 \\cdot 15 \\div 9 = 25`$, and half of 34 is 17."
+    },
+    {
+      "id": "pi-circumference",
+      "type": "command",
+      "prompt": "A circle has a radius of 11. How long is its circumference? Leave pi in your answer.",
+      "accept": [
+        "22pi"
+      ],
+      "match": "math",
+      "category": "Pi",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\pi \\cdot 11 = 22\\pi`$"
+    },
+    {
+      "id": "pi-arc",
+      "type": "command",
+      "prompt": "An arc has 80°, and the radius is 18. How long is it? Leave pi in your answer.",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Pi",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{80}{360} \\cdot 36\\pi = 8\\pi`$"
+    },
+    {
+      "id": "pi-degrees",
+      "type": "command",
+      "prompt": "An arc is $`5\\pi`$ long, and the radius is 15. How many degrees does it have? Answer in degrees.",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Pi",
+      "difficulty": "intermediate",
+      "explanation": "The whole circle is $`30\\pi`$ long, so it's a sixth."
+    },
+    {
+      "id": "pi-wheel",
+      "type": "command",
+      "prompt": "A wheel has a diameter of 50 cm. How many meters does it roll in 100 turns? Round to a whole number.",
+      "accept": [
+        "157"
+      ],
+      "match": "math",
+      "tolerance": 0.6,
+      "category": "Pi",
+      "difficulty": "intermediate",
+      "explanation": "$`100 \\cdot 0.5 \\cdot \\pi`$, about 157.08."
+    },
+    {
+      "id": "tri-outer",
+      "type": "command",
+      "prompt": "A right triangle has legs of 10 and 24. How long is the radius of the circle through its corners?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Circles of a triangle",
+      "difficulty": "entry",
+      "explanation": "The hypotenuse is a diameter of 26."
+    },
+    {
+      "id": "tri-inner",
+      "type": "command",
+      "prompt": "A right triangle has sides of 8, 15 and 17. How long is the radius of the circle that touches all three sides?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Circles of a triangle",
+      "difficulty": "advanced",
+      "explanation": "$`(8 - r) + (15 - r) = 17`$"
+    },
+    {
+      "id": "tri-median",
+      "type": "command",
+      "prompt": "The medians of a triangle meet at $`G`$. One of them goes from $`C`$ to $`M`$ and is 21 long. How long is $`CG`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Circles of a triangle",
+      "difficulty": "intermediate",
+      "explanation": "$`G`$ cuts it in the ratio 2 to 1."
+    }
+  ]
+}

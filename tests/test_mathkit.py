@@ -121,7 +121,7 @@ MATH_KINDS = [k for k, v in KINDS.items() if v.topic in {t.id for t in TOPICS if
 def typed(text):
     """A choice or prompt formula the way someone would type it."""
     tex = re.search(r"\$`(.*?)`\$", text, re.S)[1]
-    for a, b in ((r"\text{ or }", " or "), (r"\\", ","), ("\\ ", " "), (r"\le", "<="), (r"\ge", ">="), (r"\cdot", "*"), (r"\div", "/"), (r"\%", "%"),
+    for a, b in ((r"\text{ or }", " or "), (r"\\", ","), ("\\ ", " "), (r"\le", "<="), (r"\ge", ">="), (r"\cdot", "*"), (r"\div", "/"), (r"\pi", "pi"), (r"\%", "%"),
                  (r"\begin{cases}", ""), (r"\end{cases}", "")):
         tex = tex.replace(a, b)
     tex = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", tex)
@@ -133,6 +133,12 @@ def angle_of(prompt: str) -> int:
     sizes = [int(n) for n in re.findall(r"(\d+)°", prompt)]
     if sides := re.search(r"regular polygon with (\d+) sides", prompt):
         return 360 // int(sides[1]) if "exterior" in prompt else 180 - 360 // int(sides[1])
+    if "inscribed" in prompt:
+        return sizes[0] // 2 if prompt.startswith("An arc") else 2 * sizes[0]
+    if "cut off arcs" in prompt:
+        return (sizes[0] + sizes[1] * (1 if "inside" in prompt else -1)) // 2
+    if "lie on a circle" in prompt:
+        return 180 - sizes[0]
     if "isosceles" in prompt:
         return 180 - 2 * sizes[0] if "base angle of" in prompt else (180 - sizes[0]) // 2
     if "exterior angle of" in prompt:
@@ -148,6 +154,17 @@ def angle_of(prompt: str) -> int:
 def length_of(prompt: str) -> str:
     """The length or ratio asked for in a right triangle, worked out from the words of the question alone."""
     n = [int(x) for x in re.findall(r"-?\d+(?!°|\d)", prompt)]
+    if "Leave pi" in prompt:
+        turn = re.search(r"(\d+)°", prompt)
+        return f"2 * pi * {n[0]} * {turn[1] if turn else 180}/360"
+    if "tangent from" in prompt:
+        return f"sqrt({n[1]}^2 - {n[0]}^2)"
+    if "chords of a circle cross" in prompt:
+        return f"{n[0]} * {n[1]} / {n[2]}"
+    if "How long is the chord" in prompt:
+        return f"2 * sqrt({n[0]}^2 - {n[1]}^2)"
+    if "How long is the radius" in prompt:
+        return f"sqrt(({n[0]}/2)^2 + {n[1]}^2)"
     if "How far" in prompt:
         return f"sqrt(({n[2]} - ({n[0]}))^2 + ({n[3]} - ({n[1]}))^2)"
     if "How long is the hypotenuse" in prompt:
@@ -170,7 +187,7 @@ def test_generated_math_is_right(kind):
         seed = n * 2654435761 % 2 ** 32
         q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
         assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
-        if kind.startswith("right-"):
+        if kind.startswith("right-") or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
             solved = run(length_of(q["prompt"])).text
             assert len({typed(c["text"]) for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:

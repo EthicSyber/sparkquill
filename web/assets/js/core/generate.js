@@ -1473,6 +1473,109 @@ function rightRatio(rng) {
   };
 }
 
+function circleChord(rng) {
+  const [a, b, c] = triple(rng, 40);
+  if (rng.int(0, 1)) {
+    return length(
+      `A circle has a radius of ${c}. A chord is ${a} away from its center. How long is the chord?`,
+      2 * b,
+      [b, 2 * c, c - a],
+      `Half the chord is ${f(`${ROOT}{${c}^2 - ${a}^2} = ${b}`)}, and the whole chord is twice as long.`,
+    );
+  }
+  return length(
+    `A chord is ${2 * b} long, and it is ${a} away from the center of the circle. How long is the radius?`,
+    c,
+    [2 * b + a, Math.abs(2 * b - a), c + 1],
+    `Half the chord is ${b}, and ${f(`${ROOT}{${a}^2 + ${b}^2} = ${c}`)}.`,
+  );
+}
+
+function circleTangent(rng) {
+  const [a, b, c] = triple(rng, 40);
+  return length(
+    `A circle has a radius of ${a}. A point is ${c} away from its center. How long is a tangent from the point to the circle?`,
+    b,
+    [c - a, c + a, b + 1],
+    `The tangent and the radius make a right angle: ${f(`${ROOT}{${c}^2 - ${a}^2} = ${b}`)}.`,
+  );
+}
+
+function circleInscribed(rng) {
+  const half = rng.int(15, 85);
+  if (rng.int(0, 1)) {
+    return degrees(
+      `An arc of a circle has ${2 * half}°. How large is an inscribed angle that cuts it off?`,
+      half,
+      [2 * half, 180 - half, 180 - 2 * half],
+      `It's half as large as the arc: ${f(`${2 * half} \\div 2 = ${half}`)}.`,
+    );
+  }
+  return degrees(
+    `An inscribed angle is ${half}°. How large is the central angle over the same arc?`,
+    2 * half,
+    [half, 180 - half, 180 - 2 * half],
+    `It's twice as large: ${f(`2 ${DOT} ${half} = ${2 * half}`)}.`,
+  );
+}
+
+function circleFour(rng) {
+  const a = rng.pick([rng.int(55, 85), rng.int(95, 125)]);
+  return degrees(
+    `The corners of a quadrilateral lie on a circle. One of its angles is ${a}°. How large is the angle opposite it?`,
+    180 - a,
+    [a, 360 - 2 * a, Math.abs(90 - a)],
+    `Opposite angles make 180° together: ${f(`180 - ${a} = ${180 - a}`)}.`,
+  );
+}
+
+function circleCross(rng) {
+  const near = 2 * rng.int(10, 35);
+  const far = near + 2 * rng.int(15, 50);
+  const [sum, difference] = [(far + near) / 2, (far - near) / 2];
+  if (rng.int(0, 1)) {
+    return degrees(
+      `Two chords cross inside a circle and cut off arcs of ${far}° and ${near}°. How large is the angle between them?`,
+      sum,
+      [difference, far + near, far / 2],
+      `It's half the sum: ${f(`(${far} + ${near}) \\div 2 = ${sum}`)}.`,
+    );
+  }
+  return degrees(
+    `Two secants from a point outside a circle cut off arcs of ${far}° and ${near}°. How large is the angle between them?`,
+    difference,
+    [sum, far - near, far / 2],
+    `It's half the difference: ${f(`(${far} - ${near}) \\div 2 = ${difference}`)}.`,
+  );
+}
+
+function circleProducts(rng) {
+  const [a, b, k] = [rng.int(2, 9), rng.int(2, 9), rng.int(2, 4)];
+  const [c, d, e] = [a * k, b, b * k];
+  return length(
+    `Two chords of a circle cross. The pieces of the first are ${c} and ${d} long. One piece of the second is ${a} long. How long is its other piece?`,
+    e,
+    [c + d - a, c * d, e + a],
+    `The products are equal: ${f(`${c} ${DOT} ${d} = ${c * d}`)}, and ${f(`${c * d} \\div ${a} = ${e}`)}.`,
+  );
+}
+
+function circleArc(rng) {
+  const part = rng.pick([2, 3, 4, 6, 8, 9]);
+  const n = rng.int(1, 6);
+  const r = part * n; // the arc is 2n pi long
+  const said = part === 2 ? 'a half circle' : `an arc of ${360 / part}°`;
+  return {
+    prompt: `A circle has a radius of ${r}. How long is ${said}? Leave pi in your answer.`,
+    right: f(`${2 * n}\\pi`),
+    accept: [`${2 * n}pi`],
+    match: 'math',
+    wrong: [2 * r, n, 4 * n].map((w) => f(`${w}\\pi`)),
+    more: [1, 3, 5, 7].map((w) => f(`${2 * n + w}\\pi`)),
+    why: `The whole circle is ${f(`2 ${DOT} ${r} ${DOT} \\pi = ${2 * r}\\pi`)} long, and the arc is one part in ${part} of it.`,
+  };
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -1587,6 +1690,13 @@ export const KINDS = Object.freeze({
   'right-altitude': kind('right-triangles', 'The altitude', 'advanced', rightAltitude),
   'right-special': kind('right-triangles', 'Special triangles', 'intermediate', rightSpecial),
   'right-ratio': kind('right-triangles', 'Sine, cosine and tangent', 'intermediate', rightRatio),
+  'circle-chord': kind('circles', 'Chords', 'intermediate', circleChord),
+  'circle-tangent': kind('circles', 'Tangents', 'intermediate', circleTangent),
+  'circle-inscribed': kind('circles', 'Angles on a circle', 'entry', circleInscribed),
+  'circle-four': kind('circles', 'Angles on a circle', 'entry', circleFour),
+  'circle-cross': kind('circles', 'Lines that cross', 'advanced', circleCross),
+  'circle-products': kind('circles', 'Lines that cross', 'advanced', circleProducts),
+  'circle-arc': kind('circles', 'Lengths with pi', 'intermediate', circleArc),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

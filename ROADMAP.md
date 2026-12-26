@@ -300,7 +300,8 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Geometry, unit 3: four sides and more** (v2.28.0): 7 lessons, from the angles of a polygon to tilings, and a deck with typed answers
 - ✅ **Geometry, unit 4: similar shapes** (v2.29.0): 7 lessons, from ratios to areas and volumes, and a deck with typed answers
 - ✅ **Geometry, unit 5: right triangles** (v2.30.0): 8 lessons, from the theorem of Pythagoras to sine, cosine and tangent, a deck with typed answers and endless practice
-- ⬜ **Geometry, the other units**: circles, area and volume, coordinates and moving shapes
+- ✅ **Geometry, unit 6: circles** (v2.31.0): 9 lessons, from chords to the circles of a triangle, a deck with typed answers and endless practice
+- ⬜ **Geometry, the other units**: area and volume, coordinates and moving shapes
 - ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
 - ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
