@@ -1,10 +1,10 @@
 ---
 title: "Geometry from the ground up"
 summary: "Learn geometry one idea at a time, from a single point to proofs you write yourself. Every rule comes with the reason it's true, and most pictures can be moved."
-project: angles, parallel lines and congruent triangles, measured, calculated and proved
+project: angles, congruent triangles and polygons, measured, calculated and proved
 school: Mathematics
 order: 101
-decks: [lines-and-angles, congruent-triangles]
+decks: [lines-and-angles, congruent-triangles, quadrilaterals-and-polygons]
 quiz: geometry-quiz
 tags: [geometry]
 ---
@@ -60,6 +60,18 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles) has n
 | GE17 | With a right angle, two sides are always enough |
 | GE18 | The longest side lies opposite the largest angle |
 
+### Unit 3: Four sides and more
+
+| Lesson | The new idea |
+|---|---|
+| GE19 | Any polygon can be cut into triangles, so you know its angles |
+| GE20 | Two pairs of parallel sides make everything opposite equal |
+| GE21 | Four tests show that a shape is a parallelogram |
+| GE22 | The diagonals tell a rectangle from a rhombus |
+| GE23 | One pair of parallel sides, or equal sides next to each other |
+| GE24 | Join two midpoints, and you get half of the third side |
+| GE25 | Around a point it's 360°, and that decides which tiles fit |
+
 ### What comes next
 
-Shapes with four sides and more: what's special about a parallelogram, and how large are the angles of a polygon? After that come similar shapes, right triangles, circles, area and volume, and shapes on a grid.
+Shapes that look the same and have a different size, as on a map. What stays the same, and what grows? That's about similar shapes, right triangles, circles, area and volume, and shapes on a grid.

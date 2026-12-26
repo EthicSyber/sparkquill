@@ -1985,6 +1985,734 @@
       "answer": "D",
       "category": "GE18: Which side is the longest?",
       "explanation": "No angle in a right triangle can be larger than the right one."
+    },
+    {
+      "id": "ge19-q1",
+      "type": "multiple-choice",
+      "prompt": "Into how many triangles can you cut a hexagon from one corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "GE19: The angles of a polygon",
+      "explanation": "Always two fewer than sides. So its angles add up to $`4 \\cdot 180 = 720`$ degrees."
+    },
+    {
+      "id": "ge19-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the exterior angles of a convex polygon add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "180° for each side"
+        },
+        {
+          "id": "B",
+          "text": "$`(n - 2) \\cdot 180^\\circ`$"
+        },
+        {
+          "id": "C",
+          "text": "It depends on whether it's regular"
+        },
+        {
+          "id": "D",
+          "text": "360°, whatever the number of sides"
+        }
+      ],
+      "answer": "D",
+      "category": "GE19: The angles of a polygon",
+      "explanation": "Walking along the edge, you turn once all the way around."
+    },
+    {
+      "id": "ge19-q3",
+      "type": "multiple-choice",
+      "prompt": "When is a polygon regular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When all sides and all angles are equal"
+        },
+        {
+          "id": "B",
+          "text": "When all sides are equal"
+        },
+        {
+          "id": "C",
+          "text": "When all angles are equal"
+        },
+        {
+          "id": "D",
+          "text": "When it has an even number of sides"
+        }
+      ],
+      "answer": "A",
+      "category": "GE19: The angles of a polygon",
+      "explanation": "A square pushed over has equal sides, and a long rectangle has equal angles. Neither is regular."
+    },
+    {
+      "id": "ge19-q4",
+      "type": "multiple-choice",
+      "prompt": "Each exterior angle of a regular polygon is 45°. How many sides does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "A",
+      "category": "GE19: The angles of a polygon",
+      "explanation": "$`360 \\div 45 = 8`$"
+    },
+    {
+      "id": "ge20-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the definition of a parallelogram ask for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both pairs of opposite sides are parallel"
+        },
+        {
+          "id": "B",
+          "text": "Opposite sides are equally long"
+        },
+        {
+          "id": "C",
+          "text": "Opposite angles are equal"
+        },
+        {
+          "id": "D",
+          "text": "The diagonals are equally long"
+        }
+      ],
+      "answer": "A",
+      "category": "GE20: Parallelograms",
+      "explanation": "The rest follows from that, and has to be proved."
+    },
+    {
+      "id": "ge20-q2",
+      "type": "multiple-choice",
+      "prompt": "One angle of a parallelogram is 50°. Which sizes do its angles have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50°, 50°, 130°, 130°"
+        },
+        {
+          "id": "B",
+          "text": "50°, 140°, 50°, 120°"
+        },
+        {
+          "id": "C",
+          "text": "50°, 130°, 50°, 130°"
+        },
+        {
+          "id": "D",
+          "text": "50°, 40°, 50°, 40°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE20: Parallelograms",
+      "explanation": "Opposite angles are equal, and neighbors add up to 180°."
+    },
+    {
+      "id": "ge20-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you draw to prove that opposite sides of a parallelogram are equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "The midpoint of a side"
+        },
+        {
+          "id": "C",
+          "text": "A diagonal"
+        },
+        {
+          "id": "D",
+          "text": "A line outside the shape"
+        }
+      ],
+      "answer": "C",
+      "category": "GE20: Parallelograms",
+      "explanation": "It makes two congruent triangles by ASA."
+    },
+    {
+      "id": "ge20-q4",
+      "type": "multiple-choice",
+      "prompt": "What is always true for the diagonals of a parallelogram?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They cut each other in half"
+        },
+        {
+          "id": "B",
+          "text": "They're equally long"
+        },
+        {
+          "id": "C",
+          "text": "They're perpendicular"
+        },
+        {
+          "id": "D",
+          "text": "They cut the angles in half"
+        }
+      ],
+      "answer": "A",
+      "category": "GE20: Parallelograms",
+      "explanation": "The others need a rectangle or a rhombus."
+    },
+    {
+      "id": "ge21-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these isn't enough to know that it's a parallelogram?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both pairs of opposite sides are equal"
+        },
+        {
+          "id": "B",
+          "text": "One pair of sides is equal and parallel"
+        },
+        {
+          "id": "C",
+          "text": "The diagonals cut each other in half"
+        },
+        {
+          "id": "D",
+          "text": "One pair of sides is parallel, the other pair is equal"
+        }
+      ],
+      "answer": "D",
+      "category": "GE21: Is it a parallelogram?",
+      "explanation": "The two equal sides can lean toward each other."
+    },
+    {
+      "id": "ge21-q2",
+      "type": "multiple-choice",
+      "prompt": "The legs of an ironing board are joined in the middle of both. Why is the board always level?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The legs are perpendicular"
+        },
+        {
+          "id": "B",
+          "text": "The legs are always equally steep"
+        },
+        {
+          "id": "C",
+          "text": "The board is heavy"
+        },
+        {
+          "id": "D",
+          "text": "Their ends make a parallelogram"
+        }
+      ],
+      "answer": "D",
+      "category": "GE21: Is it a parallelogram?",
+      "explanation": "Diagonals that cut each other in half belong to a parallelogram, and its opposite sides are parallel."
+    },
+    {
+      "id": "ge21-q3",
+      "type": "multiple-choice",
+      "prompt": "The angles of a quadrilateral are 80°, 100°, 100° and 80°, in this order. Is it a parallelogram?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, there are two pairs of equal angles"
+        },
+        {
+          "id": "B",
+          "text": "Yes, they add up to 360°"
+        },
+        {
+          "id": "C",
+          "text": "No, they don't add up to 360°"
+        },
+        {
+          "id": "D",
+          "text": "No, the equal angles aren't opposite"
+        }
+      ],
+      "answer": "D",
+      "category": "GE21: Is it a parallelogram?",
+      "explanation": "In a parallelogram, the first and the third would be equal."
+    },
+    {
+      "id": "ge21-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the quickest test for four points on a grid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare the midpoints of the diagonals"
+        },
+        {
+          "id": "B",
+          "text": "Measure all four angles"
+        },
+        {
+          "id": "C",
+          "text": "Compare the lengths of the diagonals"
+        },
+        {
+          "id": "D",
+          "text": "Add up the coordinates"
+        }
+      ],
+      "answer": "A",
+      "category": "GE21: Is it a parallelogram?",
+      "explanation": "If both diagonals have the same midpoint, they cut each other in half."
+    },
+    {
+      "id": "ge22-q1",
+      "type": "multiple-choice",
+      "prompt": "Which sentence about these shapes is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every rhombus is a square"
+        },
+        {
+          "id": "B",
+          "text": "Every rectangle is a square"
+        },
+        {
+          "id": "C",
+          "text": "No square is a rectangle"
+        },
+        {
+          "id": "D",
+          "text": "Every square is a rhombus"
+        }
+      ],
+      "answer": "D",
+      "category": "GE22: Rectangles, rhombuses and squares",
+      "explanation": "A rhombus needs four equal sides, and a square has them."
+    },
+    {
+      "id": "ge22-q2",
+      "type": "multiple-choice",
+      "prompt": "A builder checks a frame with equal opposite sides. What shows that its corners are right angles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The diagonals cross in the middle"
+        },
+        {
+          "id": "B",
+          "text": "Both diagonals are equally long"
+        },
+        {
+          "id": "C",
+          "text": "The diagonals are perpendicular"
+        },
+        {
+          "id": "D",
+          "text": "All four sides are equal"
+        }
+      ],
+      "answer": "B",
+      "category": "GE22: Rectangles, rhombuses and squares",
+      "explanation": "A parallelogram with equal diagonals is a rectangle."
+    },
+    {
+      "id": "ge22-q3",
+      "type": "multiple-choice",
+      "prompt": "The diagonals of a rhombus cross. How large is the angle between them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the rhombus"
+        }
+      ],
+      "answer": "A",
+      "category": "GE22: Rectangles, rhombuses and squares",
+      "explanation": "Each diagonal is the perpendicular bisector of the other one."
+    },
+    {
+      "id": "ge22-q4",
+      "type": "multiple-choice",
+      "prompt": "The diagonals of a parallelogram are equally long and perpendicular. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rectangle that isn't a square"
+        },
+        {
+          "id": "B",
+          "text": "A rhombus that isn't a square"
+        },
+        {
+          "id": "C",
+          "text": "A kite that isn't a rhombus"
+        },
+        {
+          "id": "D",
+          "text": "A square"
+        }
+      ],
+      "answer": "D",
+      "category": "GE22: Rectangles, rhombuses and squares",
+      "explanation": "Equal makes it a rectangle, perpendicular makes it a rhombus."
+    },
+    {
+      "id": "ge23-q1",
+      "type": "multiple-choice",
+      "prompt": "Which angles of a trapezoid always add up to 180°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two along the same leg"
+        },
+        {
+          "id": "B",
+          "text": "The two at the same base"
+        },
+        {
+          "id": "C",
+          "text": "The two opposite each other"
+        },
+        {
+          "id": "D",
+          "text": "All four"
+        }
+      ],
+      "answer": "A",
+      "category": "GE23: Trapezoids and kites",
+      "explanation": "The leg is a transversal between the parallel bases."
+    },
+    {
+      "id": "ge23-q2",
+      "type": "multiple-choice",
+      "prompt": "One base angle of an isosceles trapezoid is 65°. How large are the other three?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "115°, 115° and 115°"
+        },
+        {
+          "id": "B",
+          "text": "65°, 115° and 115°"
+        },
+        {
+          "id": "C",
+          "text": "65°, 65° and 115°"
+        },
+        {
+          "id": "D",
+          "text": "65°, 100° and 130°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE23: Trapezoids and kites",
+      "explanation": "The angles at the same base are equal, and along a leg they add up to 180°."
+    },
+    {
+      "id": "ge23-q3",
+      "type": "multiple-choice",
+      "prompt": "Where are the equal sides of a kite?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opposite each other"
+        },
+        {
+          "id": "B",
+          "text": "All four are equal"
+        },
+        {
+          "id": "C",
+          "text": "Next to each other"
+        },
+        {
+          "id": "D",
+          "text": "At the top and the bottom"
+        }
+      ],
+      "answer": "C",
+      "category": "GE23: Trapezoids and kites",
+      "explanation": "If the opposite ones were equal, it would be a parallelogram."
+    },
+    {
+      "id": "ge23-q4",
+      "type": "multiple-choice",
+      "prompt": "The angles at the tips of a kite are 110° and 50°. How large is each of the other two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "70°"
+        },
+        {
+          "id": "B",
+          "text": "130°"
+        },
+        {
+          "id": "C",
+          "text": "100°"
+        },
+        {
+          "id": "D",
+          "text": "200°"
+        }
+      ],
+      "answer": "C",
+      "category": "GE23: Trapezoids and kites",
+      "explanation": "$`360 - 110 - 50 = 200`$, and the two are equal."
+    },
+    {
+      "id": "ge24-q1",
+      "type": "multiple-choice",
+      "prompt": "$`M`$ and $`N`$ are the midpoints of $`AC`$ and $`BC`$. $`MN`$ is 6 long. How long is $`AB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "18"
+        }
+      ],
+      "answer": "B",
+      "category": "GE24: The midsegment",
+      "explanation": "The midsegment is half as long as the third side."
+    },
+    {
+      "id": "ge24-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you know about the direction of a midsegment in a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's perpendicular to the third side"
+        },
+        {
+          "id": "B",
+          "text": "It goes through a corner"
+        },
+        {
+          "id": "C",
+          "text": "It's parallel to the third side"
+        },
+        {
+          "id": "D",
+          "text": "It bisects an angle"
+        }
+      ],
+      "answer": "C",
+      "category": "GE24: The midsegment",
+      "explanation": "The proof finds a parallelogram in the drawing."
+    },
+    {
+      "id": "ge24-q3",
+      "type": "multiple-choice",
+      "prompt": "The bases of a trapezoid are 4 and 10 long. How long is the midsegment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "14"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "D",
+      "category": "GE24: The midsegment",
+      "explanation": "Half as long as both bases together."
+    },
+    {
+      "id": "ge24-q4",
+      "type": "multiple-choice",
+      "prompt": "The three midsegments cut a triangle into four. What do you know about those?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the one in the middle is smaller"
+        },
+        {
+          "id": "B",
+          "text": "They're all congruent"
+        },
+        {
+          "id": "C",
+          "text": "Two are larger than the others"
+        },
+        {
+          "id": "D",
+          "text": "They're all equilateral"
+        }
+      ],
+      "answer": "B",
+      "category": "GE24: The midsegment",
+      "explanation": "All have sides half as long as the large one, so SSS fits."
+    },
+    {
+      "id": "ge25-q1",
+      "type": "multiple-choice",
+      "prompt": "What must be true for the angles of the tiles around a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're all equal"
+        },
+        {
+          "id": "B",
+          "text": "They add up to 360°"
+        },
+        {
+          "id": "C",
+          "text": "They add up to 180°"
+        },
+        {
+          "id": "D",
+          "text": "They're all smaller than 90°"
+        }
+      ],
+      "answer": "B",
+      "category": "GE25: Which shapes fill a floor?",
+      "explanation": "They fill a full turn, without a gap or an overlap."
+    },
+    {
+      "id": "ge25-q2",
+      "type": "multiple-choice",
+      "prompt": "Which regular polygon can cover a floor alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pentagon"
+        },
+        {
+          "id": "B",
+          "text": "The octagon"
+        },
+        {
+          "id": "C",
+          "text": "The decagon"
+        },
+        {
+          "id": "D",
+          "text": "The hexagon"
+        }
+      ],
+      "answer": "D",
+      "category": "GE25: Which shapes fill a floor?",
+      "explanation": "$`360 \\div 120 = 3`$. For the others, the division doesn't come out even."
+    },
+    {
+      "id": "ge25-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't regular polygons with 7 or more sides cover a floor alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have too many corners"
+        },
+        {
+          "id": "B",
+          "text": "They aren't convex"
+        },
+        {
+          "id": "C",
+          "text": "Their sides are too short"
+        },
+        {
+          "id": "D",
+          "text": "Three don't fit around a point, and two don't fill it"
+        }
+      ],
+      "answer": "D",
+      "category": "GE25: Which shapes fill a floor?",
+      "explanation": "Each angle is larger than 120°, but smaller than 180°."
+    },
+    {
+      "id": "ge25-q4",
+      "type": "multiple-choice",
+      "prompt": "Which triangles can cover a floor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only equilateral ones"
+        },
+        {
+          "id": "B",
+          "text": "All of them"
+        },
+        {
+          "id": "C",
+          "text": "Only right ones"
+        },
+        {
+          "id": "D",
+          "text": "Only isosceles ones"
+        }
+      ],
+      "answer": "B",
+      "category": "GE25: Which shapes fill a floor?",
+      "explanation": "Two copies make a parallelogram, and parallelograms fill strips."
     }
   ]
 }

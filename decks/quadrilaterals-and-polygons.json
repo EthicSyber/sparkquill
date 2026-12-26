@@ -1,0 +1,388 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "quadrilaterals-and-polygons",
+  "title": "Quadrilaterals and polygons",
+  "description": "Find angles and lengths in polygons, parallelograms, rectangles, rhombuses, trapezoids and kites. You type every answer, and it's compared as math.",
+  "tags": [
+    "geometry"
+  ],
+  "questions": [
+    {
+      "id": "poly-sum-seven",
+      "type": "command",
+      "prompt": "What do the angles of a polygon with 7 sides add up to? Answer in degrees.",
+      "accept": [
+        "900",
+        "900°"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "entry",
+      "explanation": "Five triangles: $`5 \\cdot 180 = 900`$."
+    },
+    {
+      "id": "poly-fourth",
+      "type": "command",
+      "prompt": "Three angles of a quadrilateral are 75°, 120° and 88°. How large is the fourth? Answer in degrees.",
+      "accept": [
+        "77",
+        "77°"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "entry",
+      "explanation": "$`360 - 75 - 120 - 88 = 77`$"
+    },
+    {
+      "id": "poly-regular-nine",
+      "type": "command",
+      "prompt": "How large is each angle of a regular polygon with 9 sides? Answer in degrees.",
+      "accept": [
+        "140",
+        "140°"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "intermediate",
+      "explanation": "Each exterior angle is $`360 \\div 9 = 40`$, and $`180 - 40 = 140`$."
+    },
+    {
+      "id": "poly-sides-from-angle",
+      "type": "command",
+      "prompt": "Each angle of a regular polygon is 162°. How many sides does it have?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "intermediate",
+      "explanation": "Each exterior angle is 18°, and $`360 \\div 18 = 20`$."
+    },
+    {
+      "id": "poly-diagonals",
+      "type": "command",
+      "prompt": "How many diagonals can you draw from one corner of a polygon with 12 sides?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "To every corner except itself and its two neighbors: $`12 - 3 = 9`$."
+    },
+    {
+      "id": "poly-letter",
+      "type": "command",
+      "prompt": "The angles of a pentagon are $`x`$, $`x`$, $`2x`$, $`2x`$ and 90. How large is the largest one? Answer in degrees.",
+      "accept": [
+        "150",
+        "150°"
+      ],
+      "match": "math",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "$`6x + 90 = 540`$, so $`x = 75`$."
+    },
+    {
+      "id": "par-next",
+      "type": "command",
+      "prompt": "One angle of a parallelogram is 73°. How large is the angle next to it? Answer in degrees.",
+      "accept": [
+        "107",
+        "107°"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "entry",
+      "explanation": "$`180 - 73 = 107`$"
+    },
+    {
+      "id": "par-around",
+      "type": "command",
+      "prompt": "Two sides of a parallelogram are 8 and 13 long. How long are all four together?",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "entry",
+      "explanation": "Opposite sides are equal: $`2 \\cdot 8 + 2 \\cdot 13 = 42`$."
+    },
+    {
+      "id": "par-letter-sides",
+      "type": "command",
+      "prompt": "$`ABCD`$ is a parallelogram. $`AD`$ is $`7x - 4`$ long, and $`BC`$ is $`3x + 16`$. How long is $`BC`$?",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "intermediate",
+      "explanation": "$`7x - 4 = 3x + 16`$, so $`x = 5`$."
+    },
+    {
+      "id": "par-letter-angles",
+      "type": "command",
+      "prompt": "Two angles next to each other in a parallelogram are $`5x + 6`$ and $`3x - 2`$. How large is the larger one? Answer in degrees.",
+      "accept": [
+        "116",
+        "116°"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "intermediate",
+      "explanation": "$`8x + 4 = 180`$, so $`x = 22`$."
+    },
+    {
+      "id": "par-diagonal",
+      "type": "command",
+      "prompt": "The diagonals of a parallelogram cross at $`M`$. $`AM`$ is $`3x - 1`$ long, and $`MC`$ is $`x + 9`$. How long is $`AC`$?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "intermediate",
+      "explanation": "$`3x - 1 = x + 9`$, so $`x = 5`$. Each half is 14 long."
+    },
+    {
+      "id": "par-corner",
+      "type": "command",
+      "prompt": "Three corners of a parallelogram $`ABCD`$ are $`A(1, 2)`$, $`B(6, 3)`$ and $`C(8, 7)`$. Where is $`D`$? Type a point.",
+      "accept": [
+        "(3, 6)"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "advanced",
+      "explanation": "From $`B`$ to $`C`$ it's 2 to the right and 4 up. Take the same step from $`A`$."
+    },
+    {
+      "id": "par-test",
+      "type": "command",
+      "prompt": "In the quadrilateral $`ABCD`$, $`AB`$ and $`CD`$ are parallel. $`AB`$ is $`2x + 13`$ long, and $`CD`$ is $`5x - 8`$. For which $`x`$ is it a parallelogram?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Parallelograms",
+      "difficulty": "advanced",
+      "explanation": "The parallel pair has to be equal, too: $`2x + 13 = 5x - 8`$."
+    },
+    {
+      "id": "rect-diagonal",
+      "type": "command",
+      "prompt": "The diagonals of a rectangle cross at $`M`$, and $`BM`$ is 8.5 long. How long is $`AC`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "entry",
+      "explanation": "Both diagonals are $`2 \\cdot 8.5 = 17`$ long."
+    },
+    {
+      "id": "rect-angle",
+      "type": "command",
+      "prompt": "The diagonals of a rectangle $`ABCD`$ cross at $`M`$, and $`\\angle MAB`$ is 28°. How large is $`\\angle MAD`$? Answer in degrees.",
+      "accept": [
+        "62",
+        "62°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "intermediate",
+      "explanation": "The angle at $`A`$ is a right angle: $`90 - 28 = 62`$."
+    },
+    {
+      "id": "rhombus-half",
+      "type": "command",
+      "prompt": "An angle of a rhombus is 74°. How large is the angle between a side and the longer diagonal? Answer in degrees.",
+      "accept": [
+        "37",
+        "37°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "intermediate",
+      "explanation": "The longer diagonal runs through the sharp angles and cuts them in half."
+    },
+    {
+      "id": "rhombus-angles",
+      "type": "command",
+      "prompt": "In a rhombus, a side makes an angle of 25° with one diagonal. How large is its angle with the other diagonal? Answer in degrees.",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "advanced",
+      "explanation": "The diagonals are perpendicular, so half a side triangle has 25°, 90° and $`180 - 90 - 25 = 65`$."
+    },
+    {
+      "id": "rhombus-side",
+      "type": "command",
+      "prompt": "All sides of a rhombus are 46 long together. How long is one side?",
+      "accept": [
+        "11.5"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "entry",
+      "explanation": "$`46 \\div 4 = 11.5`$"
+    },
+    {
+      "id": "trapezoid-leg",
+      "type": "command",
+      "prompt": "In a trapezoid, the angles along one leg are 58° and one you don't know. How large is it? Answer in degrees.",
+      "accept": [
+        "122",
+        "122°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "entry",
+      "explanation": "They make 180° together: $`180 - 58 = 122`$."
+    },
+    {
+      "id": "trapezoid-picture",
+      "type": "command",
+      "prompt": "The trapezoid has two equally long legs. How large is the angle with the question mark? Answer in degrees.",
+      "accept": [
+        "110",
+        "110°"
+      ],
+      "match": "math",
+      "graph": "alt: A trapezoid A B C D. The level sides A B and D C are parallel, and the legs A D and B C have the same stroke. The angle at A is 70 degrees, and the angle at C is unknown.\ngrid: none\nx: -1..8.5\ny: -0.9..4\npoint A = (0, 0)\npoint B = (7.5, 0)\npoint C = (7.5 - 3/tan(70°), 3)\npoint D = (3/tan(70°), 3)\npolygon A B C D\nparallel A B\nparallel D C\nequal A D\nequal B C\nangle B A D \"70°\"\nangle 2 B C D \"?\"",
+      "category": "Special ones",
+      "difficulty": "intermediate",
+      "explanation": "The base angles are both 70°, and along a leg $`180 - 70 = 110`$."
+    },
+    {
+      "id": "kite-side-angle",
+      "type": "command",
+      "prompt": "The angles at the two tips of a kite are 118° and 52°. How large is each of the other two? Answer in degrees.",
+      "accept": [
+        "95",
+        "95°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "intermediate",
+      "explanation": "$`360 - 118 - 52 = 190`$, and the two are equal."
+    },
+    {
+      "id": "kite-triangle",
+      "type": "command",
+      "prompt": "$`ABCD`$ is a kite with $`AB = AD`$. $`\\angle BAD`$ is 64°, and $`\\angle BCD`$ is 100°. How large is $`\\angle ABC`$? Answer in degrees.",
+      "accept": [
+        "98",
+        "98°"
+      ],
+      "match": "math",
+      "category": "Special ones",
+      "difficulty": "advanced",
+      "explanation": "$`360 - 64 - 100 = 196`$, shared by two equal angles."
+    },
+    {
+      "id": "mid-side",
+      "type": "command",
+      "prompt": "The midsegment of a triangle is 23 long. How long is the side parallel to it?",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Midsegments",
+      "difficulty": "entry",
+      "explanation": "The side is twice as long."
+    },
+    {
+      "id": "mid-letter",
+      "type": "command",
+      "prompt": "A midsegment of a triangle is $`x + 5`$ long, and the side parallel to it is $`5x - 8`$. How long is the side?",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Midsegments",
+      "difficulty": "intermediate",
+      "explanation": "$`5x - 8 = 2(x + 5)`$, so $`x = 6`$."
+    },
+    {
+      "id": "mid-around",
+      "type": "command",
+      "prompt": "The three midsegments of a triangle are 27 long together. How long are its three sides together?",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Midsegments",
+      "difficulty": "intermediate",
+      "explanation": "Each side is twice as long as its midsegment."
+    },
+    {
+      "id": "mid-trapezoid",
+      "type": "command",
+      "prompt": "The bases of a trapezoid are 9 and 20 long. How long is its midsegment?",
+      "accept": [
+        "14.5"
+      ],
+      "match": "math",
+      "category": "Midsegments",
+      "difficulty": "entry",
+      "explanation": "$`(9 + 20) \\div 2 = 14.5`$"
+    },
+    {
+      "id": "mid-trapezoid-back",
+      "type": "command",
+      "prompt": "The midsegment of a trapezoid is 16 long, and one base is 5 longer than the other. How long is the longer base?",
+      "accept": [
+        "18.5"
+      ],
+      "match": "math",
+      "category": "Midsegments",
+      "difficulty": "advanced",
+      "explanation": "Both bases together are 32, so $`x + x + 5 = 32`$ and $`x = 13.5`$."
+    },
+    {
+      "id": "tile-square-mix",
+      "type": "command",
+      "prompt": "Around a point lie an equilateral triangle, two squares and one other regular polygon, without a gap. How large is its angle? Answer in degrees.",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Tilings",
+      "difficulty": "intermediate",
+      "explanation": "$`360 - 60 - 2 \\cdot 90 = 120`$. It's a hexagon."
+    },
+    {
+      "id": "tile-count",
+      "type": "command",
+      "prompt": "Each corner of a tile has 45°. How many of these corners fit around a point?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Tilings",
+      "difficulty": "entry",
+      "explanation": "$`360 \\div 45 = 8`$"
+    },
+    {
+      "id": "tile-gap",
+      "type": "command",
+      "prompt": "Three regular pentagons meet at a point. How large is the gap that's left? Answer in degrees.",
+      "accept": [
+        "36",
+        "36°"
+      ],
+      "match": "math",
+      "category": "Tilings",
+      "difficulty": "intermediate",
+      "explanation": "Each angle is 108°: $`360 - 3 \\cdot 108 = 36`$."
+    }
+  ]
+}

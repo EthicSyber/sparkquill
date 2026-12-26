@@ -10878,61 +10878,225 @@
       "explanation": "The two far angles make the exterior angle together: $`104 - 68 = 36`$."
     },
     {
-      "id": "angle-letter-t-9e3793d6",
+      "id": "angle-polygon-t-9e3793d6",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (3x + 2) = 180`$",
+      "prompt": "How large is each angle of a regular polygon with 18 sides? Answer in degrees.",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "160",
+        "160°"
       ],
       "match": "math",
-      "category": "Angles with a letter",
+      "category": "Polygons",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
+      "explanation": "Each exterior angle is $`360 \\div 18 = 20`$ degrees, and $`180 - 20 = 160`$."
     },
     {
-      "id": "angle-letter-t-3c6f0d87",
+      "id": "angle-polygon-t-3c6f0d87",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 53`$",
+      "prompt": "How large is each exterior angle of a regular polygon with 8 sides? Answer in degrees.",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "45",
+        "45°"
       ],
       "match": "math",
-      "category": "Angles with a letter",
+      "category": "Polygons",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 53`$. Add $`53`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 8 = 45`$."
     },
     {
-      "id": "angle-letter-t-daa68738",
+      "id": "angle-polygon-t-daa68738",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 13) = 180`$",
+      "prompt": "How large is each exterior angle of a regular polygon with 5 sides? Answer in degrees.",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "72",
+        "72°"
       ],
       "match": "math",
-      "category": "Angles with a letter",
+      "category": "Polygons",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 5 = 72`$."
     },
     {
-      "id": "angle-letter-t-78de00e9",
+      "id": "angle-polygon-t-78de00e9",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (2x + 11) = 180`$",
+      "prompt": "How large is each exterior angle of a regular polygon with 9 sides? Answer in degrees.",
       "shell": "answer>",
       "accept": [
-        "x = 16"
+        "40",
+        "40°"
       ],
       "match": "math",
-      "category": "Angles with a letter",
+      "category": "Polygons",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 9 = 40`$."
     },
     {
-      "id": "angle-letter-c-9e3793d6",
+      "id": "angle-polygon-c-9e3793d6",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (3x + 2) = 180`$",
+      "prompt": "How large is each angle of a regular polygon with 18 sides? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "170°"
+        },
+        {
+          "id": "B",
+          "text": "320°"
+        },
+        {
+          "id": "C",
+          "text": "160°"
+        },
+        {
+          "id": "D",
+          "text": "20°"
+        }
+      ],
+      "answer": "C",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "Each exterior angle is $`360 \\div 18 = 20`$ degrees, and $`180 - 20 = 160`$."
+    },
+    {
+      "id": "angle-polygon-c-3c6f0d87",
+      "type": "multiple-choice",
+      "prompt": "How large is each exterior angle of a regular polygon with 8 sides? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "51°"
+        },
+        {
+          "id": "D",
+          "text": "135°"
+        }
+      ],
+      "answer": "A",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 8 = 45`$."
+    },
+    {
+      "id": "angle-polygon-c-daa68738",
+      "type": "multiple-choice",
+      "prompt": "How large is each exterior angle of a regular polygon with 5 sides? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "72°"
+        },
+        {
+          "id": "B",
+          "text": "78°"
+        },
+        {
+          "id": "C",
+          "text": "144°"
+        },
+        {
+          "id": "D",
+          "text": "108°"
+        }
+      ],
+      "answer": "A",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 5 = 72`$."
+    },
+    {
+      "id": "angle-polygon-c-78de00e9",
+      "type": "multiple-choice",
+      "prompt": "How large is each exterior angle of a regular polygon with 9 sides? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "46°"
+        },
+        {
+          "id": "B",
+          "text": "40°"
+        },
+        {
+          "id": "C",
+          "text": "80°"
+        },
+        {
+          "id": "D",
+          "text": "140°"
+        }
+      ],
+      "answer": "B",
+      "category": "Polygons",
+      "difficulty": "advanced",
+      "explanation": "The exterior angles add up to 360°: $`360 \\div 9 = 40`$."
+    },
+    {
+      "id": "angle-letter-t-9e379437",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 97) + (2x + 20) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f0de8",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-daa68799",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 2 = 3x - 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`2 = x - 11`$. Add $`11`$ to both sides: $`13 = x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-t-78de014a",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 3x - 10`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = x - 10`$. Add $`10`$ to both sides: $`17 = x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-9e379437",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 97) + (2x + 20) = 180`$",
       "choices": [
         {
           "id": "A",
@@ -10940,88 +11104,61 @@
         },
         {
           "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f0de8",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 19) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
           "text": "$`x = 25`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = \\frac{1}{2}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
-    },
-    {
-      "id": "angle-letter-c-3c6f0d87",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 53`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -\\frac{25}{2}`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 53`$. Add $`53`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
-    },
-    {
-      "id": "angle-letter-c-daa68738",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 13) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 11`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 60`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-78de00e9",
+      "id": "angle-letter-c-daa68799",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (2x + 11) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 2 = 3x - 11`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 27`$"
+          "text": "$`x = \\frac{189}{5}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 18`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "C",
@@ -11029,13 +11166,40 @@
         },
         {
           "id": "D",
-          "text": "$`x = 16`$"
+          "text": "$`x = 13`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`2 = x - 11`$. Add $`11`$ to both sides: $`13 = x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-78de014a",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 3x - 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{183}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = x - 10`$. Add $`10`$ to both sides: $`17 = x`$. So $`x = 17`$."
     }
   ],
   "runs": [
@@ -11205,20 +11369,20 @@
         "seed": 14
       },
       "ids": [
-        "angle-parallel-c-ef68a725",
-        "angle-crossing-t-5c782d81",
-        "angle-letter-c-c265cec0",
-        "angle-around-c-29a5a145",
-        "angle-pair-c-6ce9bd11",
-        "angle-triangle-t-11675895",
-        "angle-outside-t-415f28f0",
-        "angle-isosceles-t-6469ee88",
-        "angle-letter-c-2785652a",
-        "angle-triangle-t-4a8f0b29",
-        "angle-isosceles-c-f2af4912",
+        "angle-triangle-t-e035ef41",
+        "angle-parallel-c-10039f12",
+        "angle-polygon-t-02bcb53a",
+        "angle-crossing-c-5639fa83",
+        "angle-pair-c-ee8f6c98",
+        "angle-around-c-a4f44acf",
+        "angle-isosceles-c-c5c1b6e8",
+        "angle-letter-c-f3b8f23b",
+        "angle-outside-t-e9a2b963",
+        "angle-crossing-c-f2af4912",
         "angle-around-t-c76238a4",
         "angle-pair-t-a9c790e8",
-        "angle-parallel-c-7a46e87a"
+        "angle-parallel-c-7a46e87a",
+        "angle-polygon-t-000db642"
       ]
     }
   ]

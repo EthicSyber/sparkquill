@@ -1331,6 +1331,25 @@ function angleOutside(rng) {
   );
 }
 
+function anglePolygon(rng) {
+  const sides = rng.pick([5, 6, 8, 9, 10, 12, 15, 18, 20]);
+  const turn = 360 / sides;
+  if (rng.int(0, 1)) {
+    return degrees(
+      `How large is each angle of a regular polygon with ${sides} sides?`,
+      180 - turn,
+      [turn, 180 - Math.floor(turn / 2), 360 - 2 * turn],
+      `Each exterior angle is ${f(`360 \\div ${sides} = ${turn}`)} degrees, and ${f(`180 - ${turn} = ${180 - turn}`)}.`,
+    );
+  }
+  return degrees(
+    `How large is each exterior angle of a regular polygon with ${sides} sides?`,
+    turn,
+    [180 - turn, 2 * turn, turn + 6],
+    `The exterior angles add up to 360°: ${f(`360 \\div ${sides} = ${turn}`)}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -1438,6 +1457,7 @@ export const KINDS = Object.freeze({
   'angle-triangle': kind('angles', 'Triangles', 'entry', angleTriangle),
   'angle-isosceles': kind('angles', 'Triangles', 'intermediate', angleIsosceles),
   'angle-outside': kind('angles', 'Triangles', 'advanced', angleOutside),
+  'angle-polygon': kind('angles', 'Polygons', 'advanced', anglePolygon),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

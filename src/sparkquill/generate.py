@@ -530,7 +530,7 @@ def _eigrp_metric(rng: Rng) -> Made:
 # --- math ---------------------------------------------------------------------
 # Prompts and explanations hold formulas ($`...`$), typed answers are read as math.
 
-DOT, PM, ROOT, Y = "\\cdot", "\\pm", "\\sqrt", "y"
+DOT, PM, ROOT, OVER, Y = "\\cdot", "\\pm", "\\sqrt", "\\div", "y"
 
 
 def _f(tex: str) -> str:
@@ -999,6 +999,16 @@ def _angle_outside(rng: Rng) -> Made:
                  [180 - a - b, 180 - a, a], f"The two far angles make the exterior angle together: {_f(f'{a + b} - {a} = {b}')}.")
 
 
+def _angle_polygon(rng: Rng) -> Made:
+    sides = rng.pick((5, 6, 8, 9, 10, 12, 15, 18, 20))
+    turn = 360 // sides
+    if rng.int(0, 1):
+        return _degrees(f"How large is each angle of a regular polygon with {sides} sides?", 180 - turn, [turn, 180 - turn // 2, 360 - 2 * turn],
+                        f"Each exterior angle is {_f(f'360 {OVER} {sides} = {turn}')} degrees, and {_f(f'180 - {turn} = {180 - turn}')}.")
+    return _degrees(f"How large is each exterior angle of a regular polygon with {sides} sides?", turn, [180 - turn, 2 * turn, turn + 6],
+                    f"The exterior angles add up to 360°: {_f(f'360 {OVER} {sides} = {turn}')}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1094,6 +1104,7 @@ KINDS: dict[str, Kind] = {
     "angle-triangle": Kind("angles", "Triangles", "entry", _angle_triangle),
     "angle-isosceles": Kind("angles", "Triangles", "intermediate", _angle_isosceles),
     "angle-outside": Kind("angles", "Triangles", "advanced", _angle_outside),
+    "angle-polygon": Kind("angles", "Polygons", "advanced", _angle_polygon),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

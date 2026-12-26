@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.28.0] - 2026-12-26
+
+### Added
+
+- **Geometry, unit 3: four sides and more**, 7 lessons, GE19 to GE25: the angles of a polygon, parallelograms and four ways to recognize one, rectangles, rhombuses and squares, trapezoids and kites, the midsegment, and which shapes can cover a floor.
+- **Quadrilaterals and polygons**, a deck of 30 questions with typed answers, 28 more questions in the geometry lesson quiz, and six achievements.
+- **Endless angles** asks about polygons, too.
+
 ## [2.27.0] - 2026-12-26
 
 ### Added
@@ -2445,7 +2453,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.27.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.28.0...HEAD
+[2.28.0]: https://github.com/EthicSyber/sparkquill/compare/v2.27.0...v2.28.0
 [2.27.0]: https://github.com/EthicSyber/sparkquill/compare/v2.26.0...v2.27.0
 [2.26.0]: https://github.com/EthicSyber/sparkquill/compare/v2.25.1...v2.26.0
 [2.25.1]: https://github.com/EthicSyber/sparkquill/compare/v2.25.0...v2.25.1
