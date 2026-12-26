@@ -305,6 +305,77 @@
       }
     },
     {
+      "line": "domain(sqrt(x - 2)/(x - 5))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{\\sqrt{x - 2}}{x - 5}\\right)",
+        "text": "2 <= x < 5 or x > 5",
+        "tex": "2 \\le x < 5 \\text{ or } x > 5",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x - 2 >= 0",
+            "tex": "x - 2 \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x >= 2",
+            "tex": "x \\ge 2"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "x - 5 != 0",
+            "tex": "x - 5 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 5",
+            "tex": "x \\ne 5"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "2 <= x < 5 or x > 5",
+            "tex": "2 \\le x < 5 \\text{ or } x > 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "parity(x^3 - 4x)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(x^{3} - 4x\\right)",
+        "text": "odd",
+        "tex": "\\text{odd}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "4x - x^3",
+            "tex": "4x - x^{3}"
+          }
+        ],
+        "note": "Only the sign changed, so the graph looks the same after half a turn around the origin."
+      }
+    },
+    {
+      "line": "rate(x^2, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{rate}\\left(x^{2}, 1, 4\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Work out the value at both places.",
+            "text": "1, 16",
+            "tex": "1,\\; 16"
+          },
+          {
+            "say": "Divide the change of the value by the change of the letter.",
+            "text": "15/3",
+            "tex": "\\frac{15}{3}"
+          }
+        ]
+      }
+    },
+    {
       "line": "table(x^2, -3, 3)",
       "result": {
         "typed": "\\operatorname{table}\\left(x^{2}, -3, 3\\right)",
@@ -5449,6 +5520,1486 @@
       }
     },
     {
+      "line": "f(x) = 2x + 1, f(3)",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1,\\; f\\left(3\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "2*3 + 1",
+            "tex": "2 \\cdot 3 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x) = 2x + 1",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1",
+        "text": "2x + 1",
+        "tex": "2x + 1",
+        "note": "Say what you want to know about it: f(3), f(x) = 5, or domain(f(x))."
+      }
+    },
+    {
+      "line": "f(x)=x^2, g(x)=x+1, f(g(x))",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; g\\left(x\\right) = x + 1,\\; f\\left(g\\left(x\\right)\\right)",
+        "text": "(x + 1)^2",
+        "tex": "\\left(x + 1\\right)^{2}",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(x + 1)^2",
+            "tex": "\\left(x + 1\\right)^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, g(x)=x+1; g(f(3))",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; g\\left(x\\right) = x + 1,\\; g\\left(f\\left(3\\right)\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3^2 + 1",
+            "tex": "3^{2} + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=2x+1, f(x)=7",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1,\\; f\\left(x\\right) = 7",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "2x + 1 = 7",
+            "tex": "2x + 1 = 7"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "2x = 6",
+            "tex": "2x = 6"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=2x+1, f^-1(7)",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1,\\; f^{-1}\\left(7\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(7 - 1)/2",
+            "tex": "\\frac{7 - 1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=2x+1, f⁻¹(x)",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1,\\; f^{-1}\\left(x\\right)",
+        "text": "(x - 1)/2",
+        "tex": "\\frac{x - 1}{2}",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(x - 1)/2",
+            "tex": "\\frac{x - 1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, f^-1(4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "f has no inverse function: it takes different numbers to the same place.",
+        "hint": "Two numbers that go to the same place have no single way back."
+      }
+    },
+    {
+      "line": "f(x)=2x+1, g(2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Nothing says what g does.",
+        "hint": "Define it first, such as g(x) = x + 1."
+      }
+    },
+    {
+      "line": "f(x)=f(x)+1",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "f can't be defined by itself.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)=sqrt(x-2), domain(f(x))",
+      "result": {
+        "typed": "f\\left(x\\right) = \\sqrt{x - 2},\\; \\operatorname{domain}\\left(f\\left(x\\right)\\right)",
+        "text": "x >= 2",
+        "tex": "x \\ge 2",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x - 2 >= 0",
+            "tex": "x - 2 \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x >= 2",
+            "tex": "x \\ge 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=1/x, g(x)=x-3, domain(f(g(x)))",
+      "result": {
+        "typed": "f\\left(x\\right) = \\frac{1}{x},\\; g\\left(x\\right) = x - 3,\\; \\operatorname{domain}\\left(f\\left(g\\left(x\\right)\\right)\\right)",
+        "text": "x != 3",
+        "tex": "x \\ne 3",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x - 3 != 0",
+            "tex": "x - 3 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 3",
+            "tex": "x \\ne 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(sqrt(x-2)/(x-5))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{\\sqrt{x - 2}}{x - 5}\\right)",
+        "text": "2 <= x < 5 or x > 5",
+        "tex": "2 \\le x < 5 \\text{ or } x > 5",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x - 2 >= 0",
+            "tex": "x - 2 \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x >= 2",
+            "tex": "x \\ge 2"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "x - 5 != 0",
+            "tex": "x - 5 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 5",
+            "tex": "x \\ne 5"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "2 <= x < 5 or x > 5",
+            "tex": "2 \\le x < 5 \\text{ or } x > 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain((x^2-4)/(x-2))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{x^{2} - 4}{x - 2}\\right)",
+        "text": "x != 2",
+        "tex": "x \\ne 2",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x - 2 != 0",
+            "tex": "x - 2 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 2",
+            "tex": "x \\ne 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(1/(x^2-9))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{1}{x^{2} - 9}\\right)",
+        "text": "x != -3 and x != 3",
+        "tex": "x \\ne -3 \\land x \\ne 3",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x^2 - 9 != 0",
+            "tex": "x^{2} - 9 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != -3 and x != 3",
+            "tex": "x \\ne -3 \\land x \\ne 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(ln(x)/x)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{\\ln\\left(x\\right)}{x}\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "A logarithm needs a number above 0.",
+            "text": "x > 0",
+            "tex": "x > 0"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "x > 0",
+            "tex": "x > 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(3x+1)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(3x + 1\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "note": "Every number can be put in."
+      }
+    },
+    {
+      "line": "domain(tan(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find the domain of tan.",
+        "hint": "Draw it to see where it has a value."
+      }
+    },
+    {
+      "line": "domain(sqrt(x^2-9))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sqrt{x^{2} - 9}\\right)",
+        "text": "x <= -3 or x >= 3",
+        "tex": "x \\le -3 \\text{ or } x \\ge 3",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x^2 - 9 >= 0",
+            "tex": "x^{2} - 9 \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x <= -3 or x >= 3",
+            "tex": "x \\le -3 \\text{ or } x \\ge 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(sqrt(-1-x^2))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sqrt{-1 - x^{2}}\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "-1 - x^2 >= 0",
+            "tex": "-1 - x^{2} \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "no solution",
+            "tex": "\\text{no solution}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(1/(x^2+1))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{1}{x^{2} + 1}\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x^2 + 1 != 0",
+            "tex": "x^{2} + 1 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "all real numbers",
+            "tex": "\\text{all real numbers}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(sqrt(5-2x))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sqrt{5 - 2x}\\right)",
+        "text": "x <= 5/2",
+        "tex": "x \\le \\frac{5}{2}",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "5 - 2x >= 0",
+            "tex": "5 - 2x \\ge 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x <= 5/2",
+            "tex": "x \\le \\frac{5}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(1/sqrt(x))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{1}{\\sqrt{x}}\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x >= 0",
+            "tex": "x \\ge 0"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "sqrt(x) != 0",
+            "tex": "\\sqrt{x} \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x > 0",
+            "tex": "x > 0"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "x > 0",
+            "tex": "x > 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(x^(-2))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(x^{-2}\\right)",
+        "text": "x != 0",
+        "tex": "x \\ne 0",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(1/0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "domain(sqrt(x)-sqrt(x))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sqrt{x} - \\sqrt{x}\\right)",
+        "text": "x >= 0",
+        "tex": "x \\ge 0",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x >= 0",
+            "tex": "x \\ge 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(x/x)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{x}{x}\\right)",
+        "text": "x != 0",
+        "tex": "x \\ne 0",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(sqrt(x+y))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "A domain is found for one letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "domain(asin(2x))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sin^{-1}\\left(2x\\right)\\right)",
+        "text": "-1/2 <= x <= 1/2",
+        "tex": "-\\frac{1}{2} \\le x \\le \\frac{1}{2}",
+        "steps": [
+          {
+            "say": "asin needs a number from -1 to 1.",
+            "text": "-1 <= 2x <= 1",
+            "tex": "-1 \\le 2x \\le 1"
+          },
+          {
+            "say": "This gives:",
+            "text": "-1/2 <= x <= 1/2",
+            "tex": "-\\frac{1}{2} \\le x \\le \\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(1/(1/x-1))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{1}{\\frac{1}{x} - 1}\\right)",
+        "text": "x != 0 and x != 1",
+        "tex": "x \\ne 0 \\land x \\ne 1",
+        "steps": [
+          {
+            "say": "You can't divide by 0.",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "1/x - 1 != 0",
+            "tex": "\\frac{1}{x} - 1 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0 and x != 1",
+            "tex": "x \\ne 0 \\land x \\ne 1"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "x != 0 and x != 1",
+            "tex": "x \\ne 0 \\land x \\ne 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "parity(x^3-4x)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(x^{3} - 4x\\right)",
+        "text": "odd",
+        "tex": "\\text{odd}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "4x - x^3",
+            "tex": "4x - x^{3}"
+          }
+        ],
+        "note": "Only the sign changed, so the graph looks the same after half a turn around the origin."
+      }
+    },
+    {
+      "line": "parity(x^2+1)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(x^{2} + 1\\right)",
+        "text": "even",
+        "tex": "\\text{even}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "x^2 + 1",
+            "tex": "x^{2} + 1"
+          }
+        ],
+        "note": "Nothing changed, so the graph is the same on both sides of the y-axis."
+      }
+    },
+    {
+      "line": "parity(x^2+x)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(x^{2} + x\\right)",
+        "text": "neither",
+        "tex": "\\text{neither}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "x^2 - x",
+            "tex": "x^{2} - x"
+          }
+        ],
+        "note": "That is neither what you started with nor its opposite, -x^2 - x."
+      }
+    },
+    {
+      "line": "parity(1/x)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(\\frac{1}{x}\\right)",
+        "text": "odd",
+        "tex": "\\text{odd}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "-1/x",
+            "tex": "-\\frac{1}{x}"
+          }
+        ],
+        "note": "Only the sign changed, so the graph looks the same after half a turn around the origin."
+      }
+    },
+    {
+      "line": "parity(sqrt(x))",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(\\sqrt{x}\\right)",
+        "text": "neither",
+        "tex": "\\text{neither}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "sqrt(-x)",
+            "tex": "\\sqrt{-x}"
+          }
+        ],
+        "note": "That is neither what you started with nor its opposite, -sqrt(x)."
+      }
+    },
+    {
+      "line": "parity(0)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(0\\right)",
+        "text": "even and odd",
+        "tex": "\\text{even and odd}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "Only the function that is 0 everywhere is both."
+      }
+    },
+    {
+      "line": "parity(5)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(5\\right)",
+        "text": "even",
+        "tex": "\\text{even}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "5",
+            "tex": "5"
+          }
+        ],
+        "note": "Nothing changed, so the graph is the same on both sides of the y-axis."
+      }
+    },
+    {
+      "line": "rate(x^2,1,4)",
+      "result": {
+        "typed": "\\operatorname{rate}\\left(x^{2}, 1, 4\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Work out the value at both places.",
+            "text": "1, 16",
+            "tex": "1,\\; 16"
+          },
+          {
+            "say": "Divide the change of the value by the change of the letter.",
+            "text": "15/3",
+            "tex": "\\frac{15}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rate(x^2,x,x+h)",
+      "result": {
+        "typed": "\\operatorname{rate}\\left(x^{2}, x, x + h\\right)",
+        "text": "h + 2x",
+        "tex": "h + 2x",
+        "steps": [
+          {
+            "say": "Work out the value at both places.",
+            "text": "x^2, (h + x)^2",
+            "tex": "x^{2},\\; \\left(h + x\\right)^{2}"
+          },
+          {
+            "say": "Divide the change of the value by the change of the letter.",
+            "text": "(h^2 + 2h*x)/h",
+            "tex": "\\frac{h^{2} + 2h x}{h}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2+x,rate(f(x),x,x+h)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2} + x,\\; \\operatorname{rate}\\left(f\\left(x\\right), x, x + h\\right)",
+        "text": "h + 2x + 1",
+        "tex": "h + 2x + 1",
+        "steps": [
+          {
+            "say": "Work out the value at both places.",
+            "text": "x^2 + x, h + x + (h + x)^2",
+            "tex": "x^{2} + x,\\; h + x + \\left(h + x\\right)^{2}"
+          },
+          {
+            "say": "Divide the change of the value by the change of the letter.",
+            "text": "(h^2 + 2h*x + h)/h",
+            "tex": "\\frac{h^{2} + 2h x + h}{h}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rate(1/x,0,1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rate(x,2,2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two places have to be different.",
+        "hint": "Between a place and itself, nothing changes."
+      }
+    },
+    {
+      "line": "inverse(sqrt(x-1))",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\sqrt{x - 1}\\right)",
+        "text": "x^2 + 1",
+        "tex": "x^{2} + 1",
+        "steps": [
+          {
+            "say": "Raise both sides to the power 2.",
+            "text": "x - 1 = y^2",
+            "tex": "x - 1 = y^{2}"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "x = y^2 + 1",
+            "tex": "x = y^{2} + 1"
+          }
+        ],
+        "note": "Only for x >= 0: the function never gives anything less."
+      }
+    },
+    {
+      "line": "inverse(3-sqrt(x))",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(3 - \\sqrt{x}\\right)",
+        "text": "(x - 3)^2",
+        "tex": "\\left(x - 3\\right)^{2}",
+        "steps": [
+          {
+            "say": "Subtract 3 from both sides.",
+            "text": "-sqrt(x) = y - 3",
+            "tex": "-\\sqrt{x} = y - 3"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "sqrt(x) = 3 - y",
+            "tex": "\\sqrt{x} = 3 - y"
+          },
+          {
+            "say": "Raise both sides to the power 2.",
+            "text": "x = y^2 - 6y + 9",
+            "tex": "x = y^{2} - 6y + 9"
+          }
+        ],
+        "note": "Only for x <= 3: the function never gives anything more."
+      }
+    },
+    {
+      "line": "inverse((x+1)/(x-2))",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\frac{x + 1}{x - 2}\\right)",
+        "text": "(2x + 1)/(x - 1)",
+        "tex": "\\frac{2x + 1}{x - 1}",
+        "steps": [
+          {
+            "say": "Bring everything to one side, over one denominator.",
+            "text": "(-y*(x - 2) + x + 1)/(x - 2) = 0",
+            "tex": "\\frac{-y \\left(x - 2\\right) + x + 1}{x - 2} = 0"
+          },
+          {
+            "say": "A fraction is zero when its top is zero.",
+            "text": "-x*y + x + 2y + 1 = 0",
+            "tex": "-x y + x + 2y + 1 = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = (2y + 1)/(y - 1)",
+            "tex": "x = \\frac{2y + 1}{y - 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse(x^3+1)",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(x^{3} + 1\\right)",
+        "text": "cbrt(x - 1)",
+        "tex": "\\sqrt[3]{x - 1}",
+        "steps": [
+          {
+            "say": "Move the rest to the other side.",
+            "text": "x^3 = y - 1",
+            "tex": "x^{3} = y - 1"
+          },
+          {
+            "say": "Take the cube root of both sides.",
+            "text": "x = cbrt(y - 1)",
+            "tex": "x = \\sqrt[3]{y - 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse(x^2)",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(x^{2}\\right)",
+        "text": "[-sqrt(x), sqrt(x)]",
+        "tex": "\\left[-\\sqrt{x}, \\sqrt{x}\\right]",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = y",
+            "tex": "x^{2} = y"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±sqrt(y)",
+            "tex": "x = \\pm \\sqrt{y}"
+          }
+        ],
+        "note": "It is not one-to-one, so each part has its own inverse."
+      }
+    },
+    {
+      "line": "inverse(5)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't undo this function.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)=x^2,(f(x+h)-f(x))/h",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; \\frac{f\\left(x + h\\right) - f\\left(x\\right)}{h}",
+        "text": "h + 2x",
+        "tex": "h + 2x",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "((x + h)^2 - x^2)/h",
+            "tex": "\\frac{\\left(x + h\\right)^{2} - x^{2}}{h}"
+          },
+          {
+            "say": "Factor above and below the line.",
+            "text": "h*(h + 2x)/h",
+            "tex": "\\frac{h \\left(h + 2x\\right)}{h}"
+          },
+          {
+            "say": "Divide above and below by h.",
+            "text": "(h^2 + 2h*x)/h",
+            "tex": "\\frac{h^{2} + 2h x}{h}"
+          },
+          {
+            "say": "Write it as short as possible.",
+            "text": "h + 2x",
+            "tex": "h + 2x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=1/x, f(f(x))",
+      "result": {
+        "typed": "f\\left(x\\right) = \\frac{1}{x},\\; f\\left(f\\left(x\\right)\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "1/(1/x)",
+            "tex": "\\frac{1}{\\frac{1}{x}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x+1, f(f(f(x)))",
+      "result": {
+        "typed": "f\\left(x\\right) = x + 1,\\; f\\left(f\\left(f\\left(x\\right)\\right)\\right)",
+        "text": "x + 3",
+        "tex": "x + 3",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "((x + 1) + 1) + 1",
+            "tex": "\\left(\\left(x + 1\\right) + 1\\right) + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x) = x^2, f(2) + f(3)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f\\left(2\\right) + f\\left(3\\right)",
+        "text": "13",
+        "tex": "13",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "2^2 + 3^2",
+            "tex": "2^{2} + 3^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, [f(1), f(2)]",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; \\left[f\\left(1\\right), f\\left(2\\right)\\right]",
+        "text": "[1, 4]",
+        "tex": "\\left[1, 4\\right]",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "[1^2, 2^2]",
+            "tex": "\\left[1^{2}, 2^{2}\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, 2f(3)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; 2f\\left(3\\right)",
+        "text": "18",
+        "tex": "18",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "2*3^2",
+            "tex": "2 \\cdot 3^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, f(3)^2",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f\\left(3\\right)^{2}",
+        "text": "81",
+        "tex": "81",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(3^2)^2",
+            "tex": "\\left(3^{2}\\right)^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, f 3",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "f needs brackets.",
+        "hint": "Write f(...)."
+      }
+    },
+    {
+      "line": "f(x)=x, f(1,2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A function takes one value here, such as f(3).",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)=x^2, f(x) > 4",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f\\left(x\\right) > 4",
+        "text": "x < -2 or x > 2",
+        "tex": "x < -2 \\text{ or } x > 2",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "x^2 > 4",
+            "tex": "x^{2} > 4"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, table(f(x),0,3)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; \\operatorname{table}\\left(f\\left(x\\right), 0, 3\\right)",
+        "text": "x^2",
+        "tex": "x^{2}",
+        "table": {
+          "head": [
+            "x",
+            "x^2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "f(t)=3t, f(x)",
+      "result": {
+        "typed": "f\\left(t\\right) = 3t,\\; f\\left(x\\right)",
+        "text": "3x",
+        "tex": "3x",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3x",
+            "tex": "3x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, diff(f(x))",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; \\operatorname{diff}\\left(f\\left(x\\right)\\right)",
+        "text": "2x",
+        "tex": "2x"
+      }
+    },
+    {
+      "line": "f(x)=3, f(7)",
+      "result": {
+        "typed": "f\\left(x\\right) = 3,\\; f\\left(7\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3",
+            "tex": "3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)==3",
+      "result": {
+        "typed": "f x = 3",
+        "text": "x = 3/f",
+        "tex": "x = \\frac{3}{f}",
+        "steps": [
+          {
+            "say": "Get x on its own.",
+            "text": "x = 3/f",
+            "tex": "x = \\frac{3}{f}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=3-2sqrt(x), f^-1(1)",
+      "result": {
+        "typed": "f\\left(x\\right) = 3 - 2 \\sqrt{x},\\; f^{-1}\\left(1\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(1 - 3)^2/4",
+            "tex": "\\frac{\\left(1 - 3\\right)^{2}}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=2x+1, f^-1(x)",
+      "result": {
+        "typed": "f\\left(x\\right) = 2x + 1,\\; f^{-1}\\left(x\\right)",
+        "text": "(x - 1)/2",
+        "tex": "\\frac{x - 1}{2}",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(x - 1)/2",
+            "tex": "\\frac{x - 1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x+1, f(f^-1(5))",
+      "result": {
+        "typed": "f\\left(x\\right) = x + 1,\\; f\\left(f^{-1}\\left(5\\right)\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(5 - 1) + 1",
+            "tex": "\\left(5 - 1\\right) + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=2,",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is nothing to read.",
+        "hint": "Type a number or an expression, such as 2x + 3."
+      }
+    },
+    {
+      "line": "domain(root(x,4)+cbrt(x))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\sqrt[4]{x} + \\sqrt[3]{x}\\right)",
+        "text": "x >= 0",
+        "tex": "x \\ge 0",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x >= 0",
+            "tex": "x \\ge 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse(2sqrt(x+1)-5)",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(2 \\sqrt{x + 1} - 5\\right)",
+        "text": "(x + 3)(x + 7)/4",
+        "tex": "\\frac{\\left(x + 3\\right) \\left(x + 7\\right)}{4}",
+        "steps": [
+          {
+            "say": "Add 5 to both sides.",
+            "text": "2sqrt(x + 1) = y + 5",
+            "tex": "2 \\sqrt{x + 1} = y + 5"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sqrt(x + 1) = (y + 5)/2",
+            "tex": "\\sqrt{x + 1} = \\frac{y + 5}{2}"
+          },
+          {
+            "say": "Raise both sides to the power 2.",
+            "text": "x + 1 = y^2/4 + 5y/2 + 25/4",
+            "tex": "x + 1 = \\frac{y^{2}}{4} + \\frac{5y}{2} + \\frac{25}{4}"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "x = y^2/4 + 5y/2 + 21/4",
+            "tex": "x = \\frac{y^{2}}{4} + \\frac{5y}{2} + \\frac{21}{4}"
+          }
+        ],
+        "note": "Only for x >= -5: the function never gives anything less."
+      }
+    },
+    {
+      "line": "f(x)=x^2+x+x^2+x, g(x)=f(x)*f(x)*f(x)*f(x), h(x)=g(x)*g(x)*g(x)*g(x), F(x)=h(x)*h(x)*h(x)*h(x)*h(x)*h(x)*h(x)*h(x), F(2)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2} + x + x^{2} + x,\\; g\\left(x\\right) = \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right),\\; h\\left(x\\right) = \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right),\\; F\\left(x\\right) = \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right) \\left(x^{2} + x + x^{2} + x\\right),\\; F\\left(2\\right)",
+        "text": "1365210104749935188661229533709701721249511737885146321670698635579350978186664116487286492188065715081609508117276650596643981892041834496",
+        "tex": "1365210104749935188661229533709701721249511737885146321670698635579350978186664116487286492188065715081609508117276650596643981892041834496",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2))((2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)(2^2 + 2 + 2^2 + 2)))",
+            "tex": "\\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right) \\left(2^{2} + 2 + 2^{2} + 2\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "F(x)=x, F(3)",
+      "result": {
+        "typed": "F\\left(x\\right) = x,\\; F\\left(3\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3",
+            "tex": "3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(x^x)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(x^{x}\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "With a letter in the exponent, what is raised has to be above 0.",
+            "text": "x > 0",
+            "tex": "x > 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(2^x)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(2^{x}\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "note": "Every number can be put in."
+      }
+    },
+    {
+      "line": "domain(x^(1/2)/x)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{x^{\\frac{1}{2}}}{x}\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x >= 0",
+            "tex": "x \\ge 0"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 0",
+            "tex": "x \\ne 0"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "x > 0",
+            "tex": "x > 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, g(t)=t-1, f(g(t))=9",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; g\\left(t\\right) = t - 1,\\; f\\left(g\\left(t\\right)\\right) = 9",
+        "text": "t = -2 or t = 4",
+        "tex": "t = -2 \\text{ or } t = 4",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "(t - 1)^2 = 9",
+            "tex": "\\left(t - 1\\right)^{2} = 9"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "t - 1 = ±3",
+            "tex": "t - 1 = \\pm 3"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "t = 1 ± 3",
+            "tex": "t = 1 \\pm 3"
+          },
+          {
+            "say": "Work out both.",
+            "text": "t = -2 or t = 4",
+            "tex": "t = -2 \\text{ or } t = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x) = x^2, f(1,000)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f\\left(1000\\right)",
+        "text": "1000000",
+        "tex": "1000000",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "1000^2",
+            "tex": "1000^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "domain(x!)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find the domain of factorial.",
+        "hint": "Draw it to see where it has a value."
+      }
+    },
+    {
+      "line": "domain(5)",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(5\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "note": "Every number can be put in."
+      }
+    },
+    {
+      "line": "f(x)=sqrt(x), f^-1(-3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "f never gives -3, so there is no way back from it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)=sqrt(x), f^-1(3)",
+      "result": {
+        "typed": "f\\left(x\\right) = \\sqrt{x},\\; f^{-1}\\left(3\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3^2",
+            "tex": "3^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=1/x, f^-1(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "f(x)=x^3, f^-1(8)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{3},\\; f^{-1}\\left(8\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "cbrt(8)",
+            "tex": "\\sqrt[3]{8}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^3, f^-1(y+1)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{3},\\; f^{-1}\\left(y + 1\\right)",
+        "text": "cbrt(y + 1)",
+        "tex": "\\sqrt[3]{y + 1}",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "cbrt(y + 1)",
+            "tex": "\\sqrt[3]{y + 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "parity(|x|)",
+      "result": {
+        "typed": "\\operatorname{parity}\\left(\\left|x\\right|\\right)",
+        "text": "even",
+        "tex": "\\text{even}",
+        "steps": [
+          {
+            "say": "Put -x in place of x and simplify.",
+            "text": "abs(x)",
+            "tex": "\\left|x\\right|"
+          }
+        ],
+        "note": "Nothing changed, so the graph is the same on both sides of the y-axis."
+      }
+    },
+    {
+      "line": "inverse(-sqrt(x + 4) + 1)",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(-\\sqrt{x + 4} + 1\\right)",
+        "text": "x^2 - 2x - 3",
+        "tex": "x^{2} - 2x - 3",
+        "steps": [
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "-sqrt(x + 4) = y - 1",
+            "tex": "-\\sqrt{x + 4} = y - 1"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "sqrt(x + 4) = 1 - y",
+            "tex": "\\sqrt{x + 4} = 1 - y"
+          },
+          {
+            "say": "Raise both sides to the power 2.",
+            "text": "x + 4 = y^2 - 2y + 1",
+            "tex": "x + 4 = y^{2} - 2y + 1"
+          },
+          {
+            "say": "Subtract 4 from both sides.",
+            "text": "x = y^2 - 2y - 3",
+            "tex": "x = y^{2} - 2y - 3"
+          }
+        ],
+        "note": "Only for x <= 1: the function never gives anything more."
+      }
+    },
+    {
+      "line": "domain(sqrt(x)/(x^2 - 5x + 6))",
+      "result": {
+        "typed": "\\operatorname{domain}\\left(\\frac{\\sqrt{x}}{x^{2} - 5x + 6}\\right)",
+        "text": "0 <= x < 2 or 2 < x < 3 or x > 3",
+        "tex": "0 \\le x < 2 \\text{ or } 2 < x < 3 \\text{ or } x > 3",
+        "steps": [
+          {
+            "say": "An even root needs a number that isn't negative.",
+            "text": "x >= 0",
+            "tex": "x \\ge 0"
+          },
+          {
+            "say": "You can't divide by 0.",
+            "text": "x^2 - 5x + 6 != 0",
+            "tex": "x^{2} - 5x + 6 \\ne 0"
+          },
+          {
+            "say": "This gives:",
+            "text": "x != 2 and x != 3",
+            "tex": "x \\ne 2 \\land x \\ne 3"
+          },
+          {
+            "say": "All of that has to be true at once.",
+            "text": "0 <= x < 2 or 2 < x < 3 or x > 3",
+            "tex": "0 \\le x < 2 \\text{ or } 2 < x < 3 \\text{ or } x > 3"
+          }
+        ]
+      }
+    },
+    {
       "line": "2 +",
       "result": {
         "error": "SQ_MATH_SYNTAX",
@@ -5958,6 +7509,217 @@
         0
       ],
       "result": "right"
+    },
+    {
+      "call": [
+        "f(x) = 2x + 1",
+        "2x + 1",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "g^-1(x) = (x - 1)/2",
+        "x/2 - 1/2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f⁻¹(x) = x + 1",
+        "f(x) = x + 1",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f(g(x)) = x^2",
+        "x^2",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f(x) = 2x + 1",
+        "2x + 2",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "2x + 1",
+        "f(x) = 2x + 1",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f(x) =",
+        "3",
+        "any",
+        0
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is nothing to read.",
+        "hint": "Type a number or an expression, such as 2x + 3."
+      }
+    },
+    {
+      "call": [
+        "x != 3 and x != -3",
+        "x != -3 and x != 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x < 3 or x > 3",
+        "x != 3",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x != 3",
+        "x > 3",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "f(3) = 7",
+        "7",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f(g(-2)) = 1/2",
+        "0.5",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "f(3) = 8",
+        "7",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "8 != x",
+        "x != 8",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "8 ≠ x",
+        "x != 7",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "|x - 7| + 6",
+        "|x - 6| + 7",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "|x - 7| + |x - 6|",
+        "2x - 13",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "|7 - x|",
+        "|x - 7|",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sqrt(9x - 90)",
+        "3sqrt(x - 10)",
+        "any",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "|x - 40|",
+        "40 - x",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "sqrt(x^2 - 100)",
+        "x - 10",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "|x^2 - 900|",
+        "900 - x^2",
+        "any",
+        0
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "|a - 12| + b",
+        "b + 12 - a",
+        "any",
+        0
+      ],
+      "result": "wrong"
     }
   ],
   "tex": [
@@ -6110,6 +7872,27 @@
       "result": [
         "<math><mrow><mo stretchy=\"false\">|</mo></mrow></math>",
         "|"
+      ]
+    },
+    {
+      "tex": "\\begin{cases} x + 1 & \\text{for } x < 0 \\\\ 2 & \\text{for } x \\ge 0 \\end{cases}",
+      "result": [
+        "<math><mrow><mrow><mo stretchy=\"true\">{</mo><mtable class=\"math-cases\" displaystyle=\"true\"><mtr><mtd><mi>x</mi><mo>+</mo><mn>1</mn></mtd><mtd><mtext>for </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mtext>for </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr></mtable></mrow></mrow></math>",
+        "{x + 1, for x < 0; 2, for x ≥ 0"
+      ]
+    },
+    {
+      "tex": "f^{-1}(x)",
+      "result": [
+        "<math><mrow><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "f⁻¹(x)"
+      ]
+    },
+    {
+      "tex": "(f \\circ g)(x)",
+      "result": [
+        "<math><mrow><mo stretchy=\"false\">(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "(f∘g)(x)"
       ]
     },
     {
@@ -6724,6 +8507,71 @@
         ],
         "sliders": [],
         "points": []
+      }
+    },
+    {
+      "lines": "alt: A jump.\ny = 1 for -3..0\nhollow point (0, 1)\nhollow point A = (0, 2) \"open\"",
+      "problem": null,
+      "result": {
+        "alt": "A jump.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "function",
+            "value": "1",
+            "label": "",
+            "span": [
+              "-3",
+              "0"
+            ]
+          },
+          {
+            "kind": "point",
+            "name": "",
+            "at": [
+              "0",
+              "1"
+            ],
+            "label": "",
+            "hollow": true
+          },
+          {
+            "kind": "point",
+            "name": "A",
+            "at": [
+              "0",
+              "2"
+            ],
+            "label": "open",
+            "hollow": true
+          }
+        ],
+        "sliders": [],
+        "points": [
+          "A"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\nhollow line (0, 0) (1, 1)\nhollow\nhollow point 3",
+      "problem": "line 2: Only a point can be hollow.; line 3: Only a point can be hollow.; line 4: A point is a name such as A, or two numbers such as (1, 2).",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
       }
     },
     {

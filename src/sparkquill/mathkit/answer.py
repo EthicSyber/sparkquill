@@ -14,6 +14,7 @@ says ``right``, ``form`` (the right value, not written the way the question asks
 from __future__ import annotations
 
 import math
+import re
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
@@ -121,9 +122,10 @@ def _relation(t) -> _Read:
                     return _Read("values", vs, name)
         return _Read("equation", sub(from_tree(a), from_tree(b)))
     if "=" in ops or "!=" in ops:
-        if ops == ["!="] and _lone(sides[0]):
-            v = from_tree(sides[1])
-            return _Read("range", [(NEG_INF, v, False, False), (v, INF, False, False)], _lone(sides[0]))
+        a, b = sides[:2] if _lone(sides[0]) else sides[1::-1]
+        if ops == ["!="] and _lone(a):
+            v = from_tree(b)
+            return _Read("range", [(NEG_INF, v, False, False), (v, INF, False, False)], _lone(a))
         raise MathSyntaxError("That mix of signs can't be read.")
     if len(ops) == 2 and _lone(sides[1]) and ops[0][0] == ops[1][0]:
         low, high, a, b = from_tree(sides[0]), from_tree(sides[2]), ops[0], ops[1]
@@ -462,8 +464,13 @@ def _wants_list(t) -> bool:
     return t[0] in ("seq", "group", "or") or t[0] == "rel" and any(_wants_list(x) for x in t[2:])
 
 
+#: ``f(x) =``, ``f(3) =``, ``f(g(x)) =`` or ``f^-1(x) =`` in front of an answer.
+_NAMED = re.compile(r"^\s*[fghFGH]\s*(?:\^\s*\(?\s*-\s*1\s*\)?|\u207b\u00b9)?\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:/[0-9]+)?|[fgh]\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:/[0-9]+)?)\s*\))\s*\)\s*=(?!=)")
+
+
 def check_answer(typed: str, accepted: str, form: str = "any", tolerance: float = 0) -> str:
     """``right``, ``form`` or ``wrong``. Raises :class:`MathSyntaxError` when ``typed`` can't be read."""
+    typed, accepted = _NAMED.sub("", typed), _NAMED.sub("", accepted)
     want = parse(accepted)
     got = parse(typed, thousands=not _wants_list(want))
     if not _has_capital(want):
@@ -498,7 +505,7 @@ def best_check(typed: str, accept: list[str], form: str = "any", tolerance: floa
 def answer_problem(accepted: str, form: str = "any") -> str | None:
     """Why an accepted answer can't be used in a question, or None. The same words in Python and JavaScript."""
     try:
-        t = parse(accepted)
+        t = parse(_NAMED.sub("", accepted))
         _read(t)
         if form != "any" and not in_form(t, form):
             return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",

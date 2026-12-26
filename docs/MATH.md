@@ -67,6 +67,7 @@ One accepted answer is enough. These all count as the same:
 | `1/2` | `0.5`, `2/4`, `50%` |
 | `x + 3` | `3 + x`, `(2x + 6)/2` |
 | `x = 4` | `4` |
+| `2x + 1` | `f(x) = 2x + 1` |
 | `x = 2 or x = 3` | `3, 2` |
 | `x > 3` | `3 < x` |
 | `x = 2, y = 3` | `(2, 3)`, `y = 3, x = 2` |
@@ -145,6 +146,7 @@ show "Slope" = m
 | `area x^2 for 0..2` | The area between a function and the x-axis |
 | `curve (cos(t), sin(t)) for t in 0..2pi` | A curve given by two functions |
 | `point C = (A_x, 3)` | A point. The name is optional |
+| `hollow point (2, 1)` | A point that doesn't belong to the graph, such as the end of a piece |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
@@ -184,12 +186,23 @@ $ sparkquill math
 
 The last one lists every tool, by subject:
 
-- **Numbers and algebra**: fractions, roots, factoring, equations, absolute values, inequalities such as `-3 <= 2x + 1 < 7` and `x < 1 or x > 4`, systems
+- **Numbers and algebra**: fractions, roots, factoring, equations, functions, absolute values, inequalities such as `-3 <= 2x + 1 < 7` and `x < 1 or x > 4`, systems
 - **Geometry and trigonometry**: distances, lines, triangles, polygons, complex numbers
 - **Calculus**: derivatives, integrals, limits, series, differential equations
 - **Linear algebra**: determinants, inverses, eigenvalues, vectors
 - **Statistics and probability**: averages, spread, regression, distributions
 - **Number theory, logic, sets and abstract algebra**
+
+A line can define functions first. Give them the names f, g or h, and put a comma before the question:
+
+```console
+$ sparkquill math "f(x) = 2x + 1, f(3)"
+$ sparkquill math "f(x) = x^2, g(x) = x + 1, f(g(x))"
+$ sparkquill math "f(x) = 2x + 1, f(x) = 7"
+$ sparkquill math "f(x) = 2x + 1, f^-1(7)"
+```
+
+`domain(sqrt(x - 2)/(x - 5))` finds the numbers you can put in, `parity(x^3 - 4x)` says whether a function is even or odd, `rate(x^2, 1, 4)` is the average rate of change, and `inverse(2x + 3)` undoes a function.
 
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
 

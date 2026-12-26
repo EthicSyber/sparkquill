@@ -303,7 +303,8 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Geometry, unit 6: circles** (v2.31.0): 9 lessons, from chords to the circles of a triangle, a deck with typed answers and endless practice
 - ✅ **Geometry, unit 7: area and volume** (v2.32.0): 12 lessons, from rectangles to spheres, a deck with typed answers and endless practice
 - ✅ **Geometry, unit 8: coordinates and moving shapes** (v2.33.0): 13 lessons, from slope to the shortest way, a deck with typed answers and endless practice. The geometry track is complete
-- ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
+- ✅ **Algebra 2, unit 1: functions** (v2.34.0): 13 lessons, from f(x) to inverse functions, a deck with typed answers, endless practice, and functions in the math tools
+- ⬜ **Algebra 2, the other units**: complex numbers, polynomials and rational expressions, exponentials and logarithms, sequences and series
 - ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
 - ⬜ **Statistics and probability**

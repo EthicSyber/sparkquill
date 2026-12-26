@@ -1,0 +1,1366 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "algebra-2-quiz",
+  "title": "Algebra 2 from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Algebra 2 from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "at00-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a rule a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each result comes from exactly one number"
+        },
+        {
+          "id": "B",
+          "text": "It has to be written with a letter and an equals sign"
+        },
+        {
+          "id": "C",
+          "text": "Each number you put in gives exactly one result"
+        },
+        {
+          "id": "D",
+          "text": "Its results are never negative"
+        }
+      ],
+      "answer": "C",
+      "category": "AT0: What a function is",
+      "explanation": "Two numbers may well give the same result. One number with two results is what's forbidden."
+    },
+    {
+      "id": "at00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`f(5)`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ times 5"
+        },
+        {
+          "id": "B",
+          "text": "What comes out when 5 goes in"
+        },
+        {
+          "id": "C",
+          "text": "What has to go in so that 5 comes out"
+        },
+        {
+          "id": "D",
+          "text": "The fifth function"
+        }
+      ],
+      "answer": "B",
+      "category": "AT0: What a function is",
+      "explanation": "$`f`$ is the name of a rule, so nothing is multiplied."
+    },
+    {
+      "id": "at00-q3",
+      "type": "multiple-choice",
+      "prompt": "Let $`f(x) = x^2 + 1`$. What is $`f(a + 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a^2 + 1 + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(a + 1)(x^2 + 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(a + 1)^2 + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^2 + 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT0: What a function is",
+      "explanation": "The whole expression goes in, with parentheses."
+    },
+    {
+      "id": "at00-q4",
+      "type": "multiple-choice",
+      "prompt": "Which question do you answer by solving an equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For which $`x`$ is $`f(x) = 8`$?"
+        },
+        {
+          "id": "B",
+          "text": "What is $`f(8)`$?"
+        },
+        {
+          "id": "C",
+          "text": "What is $`f(0) + f(8)`$?"
+        },
+        {
+          "id": "D",
+          "text": "What is $`f(a + 8)`$, multiplied out?"
+        }
+      ],
+      "answer": "A",
+      "category": "AT0: What a function is",
+      "explanation": "There, you know what comes out and look for what went in."
+    },
+    {
+      "id": "at01-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you read $`f(2)`$ off a graph?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Go to 2 on the y-axis and read where the curve is"
+        },
+        {
+          "id": "B",
+          "text": "Count how often the curve crosses the height 2"
+        },
+        {
+          "id": "C",
+          "text": "Go to 2 on the x-axis and read the height of the curve"
+        },
+        {
+          "id": "D",
+          "text": "Read the slope at 2"
+        }
+      ],
+      "answer": "C",
+      "category": "AT1: Read it off a graph",
+      "explanation": "Across is what goes in, up is what comes out."
+    },
+    {
+      "id": "at01-q2",
+      "type": "multiple-choice",
+      "prompt": "An upright line meets a curve twice. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The curve isn't the graph of a function"
+        },
+        {
+          "id": "B",
+          "text": "The function has two zeros"
+        },
+        {
+          "id": "C",
+          "text": "The function has a maximum there"
+        },
+        {
+          "id": "D",
+          "text": "The curve is a parabola"
+        }
+      ],
+      "answer": "A",
+      "category": "AT1: Read it off a graph",
+      "explanation": "One number would have two results."
+    },
+    {
+      "id": "at01-q3",
+      "type": "multiple-choice",
+      "prompt": "A graph goes down until $`x = 4`$ and up after that. Its lowest point is $`(4, -6)`$. Where is the function increasing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For $`x > -6`$"
+        },
+        {
+          "id": "B",
+          "text": "For $`x > 4`$"
+        },
+        {
+          "id": "C",
+          "text": "For $`y > -6`$"
+        },
+        {
+          "id": "D",
+          "text": "For $`x < 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT1: Read it off a graph",
+      "explanation": "You say with $`x`$ where something happens."
+    },
+    {
+      "id": "at01-q4",
+      "type": "multiple-choice",
+      "prompt": "What is a zero of a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height at which it crosses the y-axis"
+        },
+        {
+          "id": "B",
+          "text": "A place where its graph meets the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "Its lowest point"
+        },
+        {
+          "id": "D",
+          "text": "A number that may not go in"
+        }
+      ],
+      "answer": "B",
+      "category": "AT1: Read it off a graph",
+      "explanation": "There, $`f(x) = 0`$."
+    },
+    {
+      "id": "at02-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the domain of a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All numbers that can come out"
+        },
+        {
+          "id": "B",
+          "text": "The largest number that comes out"
+        },
+        {
+          "id": "C",
+          "text": "The numbers for which the result is 0"
+        },
+        {
+          "id": "D",
+          "text": "All numbers that may go in"
+        }
+      ],
+      "answer": "D",
+      "category": "AT2: What may go in",
+      "explanation": "What can come out is the range."
+    },
+    {
+      "id": "at02-q2",
+      "type": "multiple-choice",
+      "prompt": "Which function takes all real numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{x^2 - 3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x + 3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{x^2 + 3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT2: What may go in",
+      "explanation": "$`x^2 + 3`$ is never 0, so nothing can go wrong."
+    },
+    {
+      "id": "at02-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the domain of $`\\sqrt{x - 4}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\ne 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\ge 4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT2: What may go in",
+      "explanation": "The part under the root has to be 0 or more."
+    },
+    {
+      "id": "at02-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{x^2 - 25}{x - 5}`$ shortens to $`x + 5`$. May 5 go in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, and 10 comes out"
+        },
+        {
+          "id": "B",
+          "text": "No, the function still has a gap there"
+        },
+        {
+          "id": "C",
+          "text": "Yes, and 0 comes out"
+        },
+        {
+          "id": "D",
+          "text": "Only if you shorten first"
+        }
+      ],
+      "answer": "B",
+      "category": "AT2: What may go in",
+      "explanation": "The domain belongs to the rule as it was given. The graph is a line with a hole at 5."
+    },
+    {
+      "id": "at03-q1",
+      "type": "multiple-choice",
+      "prompt": "Where do you see the range on a graph?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the places it covers on the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "In its slope"
+        },
+        {
+          "id": "C",
+          "text": "In its zeros"
+        },
+        {
+          "id": "D",
+          "text": "In the heights that the curve reaches"
+        }
+      ],
+      "answer": "D",
+      "category": "AT3: What can come out",
+      "explanation": "Press the curve flat against the y-axis."
+    },
+    {
+      "id": "at03-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the range of $`f(x) = (x - 3)^2 + 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\ge 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\le 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\ge 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\ge 3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT3: What can come out",
+      "explanation": "A square is 0 or more, and then 2 is added."
+    },
+    {
+      "id": "at03-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether 10 is in the range of $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calculate $`f(10)`$"
+        },
+        {
+          "id": "B",
+          "text": "Look whether 10 is in the domain"
+        },
+        {
+          "id": "C",
+          "text": "Compare 10 with $`f(0)`$"
+        },
+        {
+          "id": "D",
+          "text": "Try to solve $`f(x) = 10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT3: What can come out",
+      "explanation": "It is exactly when some $`x`$ gives 10."
+    },
+    {
+      "id": "at03-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the range of $`f(x) = x^2`$, if only $`-3 \\le x \\le 2`$ may go in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4 \\le y \\le 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3 \\le y \\le 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9 \\le y \\le 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0 \\le y \\le 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT3: What can come out",
+      "explanation": "The ends give 9 and 4, but 0 goes in as well."
+    },
+    {
+      "id": "at04-q1",
+      "type": "multiple-choice",
+      "prompt": "A function has three rules. How do you calculate $`f(7)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use all three rules and add the results"
+        },
+        {
+          "id": "B",
+          "text": "Find the row that 7 belongs to, and use only its rule"
+        },
+        {
+          "id": "C",
+          "text": "Use the first rule, because it comes first"
+        },
+        {
+          "id": "D",
+          "text": "Use the rule with the largest result"
+        }
+      ],
+      "answer": "B",
+      "category": "AT4: In pieces",
+      "explanation": "Each number has exactly one rule."
+    },
+    {
+      "id": "at04-q2",
+      "type": "multiple-choice",
+      "prompt": "One rule is for $`x < 3`$, the next one for $`x \\ge 3`$. Which end is filled at 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one of the first rule"
+        },
+        {
+          "id": "B",
+          "text": "Both"
+        },
+        {
+          "id": "C",
+          "text": "Neither"
+        },
+        {
+          "id": "D",
+          "text": "The one of the second rule"
+        }
+      ],
+      "answer": "D",
+      "category": "AT4: In pieces",
+      "explanation": "The sign with the line under it takes 3 in."
+    },
+    {
+      "id": "at04-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you check whether the pieces meet at the border?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare the slopes of the pieces"
+        },
+        {
+          "id": "B",
+          "text": "Look whether both rules have an $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Put 0 into both rules"
+        },
+        {
+          "id": "D",
+          "text": "Put the border into both rules and compare"
+        }
+      ],
+      "answer": "D",
+      "category": "AT4: In pieces",
+      "explanation": "If both give the same height, there's no jump."
+    },
+    {
+      "id": "at04-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`|x|`$ for a negative $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-|x|`$"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`-x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT4: In pieces",
+      "explanation": "For -4, that's $`-(-4) = 4`$."
+    },
+    {
+      "id": "at05-q1",
+      "type": "multiple-choice",
+      "prompt": "How does the graph of $`f(x) + 4`$ come from the graph of $`f(x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves 4 up"
+        },
+        {
+          "id": "B",
+          "text": "It moves 4 to the right"
+        },
+        {
+          "id": "C",
+          "text": "It moves 4 to the left"
+        },
+        {
+          "id": "D",
+          "text": "It gets 4 times as high"
+        }
+      ],
+      "answer": "A",
+      "category": "AT5: Slide a graph",
+      "explanation": "4 is added to what comes out, so to the height."
+    },
+    {
+      "id": "at05-q2",
+      "type": "multiple-choice",
+      "prompt": "Now the 4 is added inside, as in $`f(x + 4)`$. Where does the graph go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 to the right"
+        },
+        {
+          "id": "B",
+          "text": "4 to the left"
+        },
+        {
+          "id": "C",
+          "text": "4 up"
+        },
+        {
+          "id": "D",
+          "text": "4 down"
+        }
+      ],
+      "answer": "B",
+      "category": "AT5: Slide a graph",
+      "explanation": "The machine gets its 0 already at -4."
+    },
+    {
+      "id": "at05-q3",
+      "type": "multiple-choice",
+      "prompt": "Which rule is $`\\sqrt{x}`$, moved 2 to the right and 5 down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{x + 2} - 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{x - 2} - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x - 5} - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{x - 5} + 2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT5: Slide a graph",
+      "explanation": "Inside for the side, outside for the height."
+    },
+    {
+      "id": "at05-q4",
+      "type": "multiple-choice",
+      "prompt": "A graph moves 6 to the right. What stays the same?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The domain, always"
+        },
+        {
+          "id": "B",
+          "text": "The range"
+        },
+        {
+          "id": "C",
+          "text": "The zeros"
+        },
+        {
+          "id": "D",
+          "text": "The value at 0"
+        }
+      ],
+      "answer": "B",
+      "category": "AT5: Slide a graph",
+      "explanation": "No height changes when every point moves to the side."
+    },
+    {
+      "id": "at06-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`-f(x)`$ do to the graph of $`f(x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It flips it over the y-axis"
+        },
+        {
+          "id": "B",
+          "text": "It flips it over the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "It turns it by 90°"
+        },
+        {
+          "id": "D",
+          "text": "It moves it down by 1"
+        }
+      ],
+      "answer": "B",
+      "category": "AT6: Flip and stretch",
+      "explanation": "Every height changes its sign."
+    },
+    {
+      "id": "at06-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`f(3x)`$ do to the graph of $`f(x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It multiplies every height by 3"
+        },
+        {
+          "id": "B",
+          "text": "It multiplies every place on the x-axis by 3"
+        },
+        {
+          "id": "C",
+          "text": "It moves the graph 3 to the left"
+        },
+        {
+          "id": "D",
+          "text": "It divides every place on the x-axis by 3"
+        }
+      ],
+      "answer": "D",
+      "category": "AT6: Flip and stretch",
+      "explanation": "With three times as much going in, everything happens at a third of the place."
+    },
+    {
+      "id": "at06-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ has a zero at 4. Where does $`5f(x)`$ have one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 20"
+        },
+        {
+          "id": "B",
+          "text": "At 4"
+        },
+        {
+          "id": "C",
+          "text": "At $`\\frac{4}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "At 9"
+        }
+      ],
+      "answer": "B",
+      "category": "AT6: Flip and stretch",
+      "explanation": "$`5 \\cdot 0`$ is still 0."
+    },
+    {
+      "id": "at06-q4",
+      "type": "multiple-choice",
+      "prompt": "You stretch $`x^2`$ by the factor 3 first, and then move it 2 up. Which rule is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3(x^2 + 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 + 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x^2 + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3x)^2 + 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT6: Flip and stretch",
+      "explanation": "The 2 comes after the stretch, so it isn't multiplied."
+    },
+    {
+      "id": "at07-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you recognize the graph of an even function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The y-axis is its mirror"
+        },
+        {
+          "id": "B",
+          "text": "The x-axis is its mirror"
+        },
+        {
+          "id": "C",
+          "text": "It goes through the origin"
+        },
+        {
+          "id": "D",
+          "text": "It lies above the x-axis"
+        }
+      ],
+      "answer": "A",
+      "category": "AT7: Even and odd",
+      "explanation": "$`f(-x)`$ and $`f(x)`$ are the same height."
+    },
+    {
+      "id": "at07-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f(-x)`$ turns out to be $`-f(x)`$. What is $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Odd"
+        },
+        {
+          "id": "B",
+          "text": "Even"
+        },
+        {
+          "id": "C",
+          "text": "Neither"
+        },
+        {
+          "id": "D",
+          "text": "Both"
+        }
+      ],
+      "answer": "A",
+      "category": "AT7: Even and odd",
+      "explanation": "The opposite number gives the opposite result."
+    },
+    {
+      "id": "at07-q3",
+      "type": "multiple-choice",
+      "prompt": "Which function is neither even nor odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^3 + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 - 2x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^4 + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT7: Even and odd",
+      "explanation": "It mixes an odd exponent with a constant, which counts as even."
+    },
+    {
+      "id": "at07-q4",
+      "type": "multiple-choice",
+      "prompt": "You know that $`h(1) = 4`$ and $`h(-1) = 1`$. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`h`$ is neither even nor odd"
+        },
+        {
+          "id": "B",
+          "text": "$`h`$ is even"
+        },
+        {
+          "id": "C",
+          "text": "$`h`$ is odd"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, one pair is never enough"
+        }
+      ],
+      "answer": "A",
+      "category": "AT7: Even and odd",
+      "explanation": "One pair can't prove that a function is even or odd, but it can disprove it."
+    },
+    {
+      "id": "at08-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the average rate of change on a graph?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope of the line through two of its points"
+        },
+        {
+          "id": "B",
+          "text": "The height halfway between two points"
+        },
+        {
+          "id": "C",
+          "text": "The area under the curve"
+        },
+        {
+          "id": "D",
+          "text": "The distance between two points"
+        }
+      ],
+      "answer": "A",
+      "category": "AT8: How fast it changes",
+      "explanation": "Change of the height, divided by the change of $`x`$."
+    },
+    {
+      "id": "at08-q2",
+      "type": "multiple-choice",
+      "prompt": "The average rate of change from 0 to 10 is 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ is 0 everywhere"
+        },
+        {
+          "id": "B",
+          "text": "$`f(0)`$ and $`f(10)`$ are equal"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ never changes in between"
+        },
+        {
+          "id": "D",
+          "text": "$`f(0)`$ and $`f(10)`$ are both 0"
+        }
+      ],
+      "answer": "B",
+      "category": "AT8: How fast it changes",
+      "explanation": "A lot can have happened in between."
+    },
+    {
+      "id": "at08-q3",
+      "type": "multiple-choice",
+      "prompt": "A graph shows liters over minutes. What's the unit of its rate of change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Minutes per liter"
+        },
+        {
+          "id": "B",
+          "text": "Liters times minutes"
+        },
+        {
+          "id": "C",
+          "text": "Liters"
+        },
+        {
+          "id": "D",
+          "text": "Liters per minute"
+        }
+      ],
+      "answer": "D",
+      "category": "AT8: How fast it changes",
+      "explanation": "The unit of the result, per unit of what goes in."
+    },
+    {
+      "id": "at08-q4",
+      "type": "multiple-choice",
+      "prompt": "What cancels in the difference quotient of $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`x`$ in the result"
+        },
+        {
+          "id": "B",
+          "text": "Everything, so it's 0"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "The $`h`$ below the line"
+        }
+      ],
+      "answer": "D",
+      "category": "AT8: How fast it changes",
+      "explanation": "$`\\frac{2xh + h^2}{h} = 2x + h`$"
+    },
+    {
+      "id": "at09-q1",
+      "type": "multiple-choice",
+      "prompt": "In $`f(g(x))`$, which function works first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$, because it comes first"
+        },
+        {
+          "id": "B",
+          "text": "The one with the simpler rule"
+        },
+        {
+          "id": "C",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "D",
+          "text": "$`g`$, because it's next to $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT9: One after another",
+      "explanation": "From the inside to the outside."
+    },
+    {
+      "id": "at09-q2",
+      "type": "multiple-choice",
+      "prompt": "Let $`f(x) = x + 1`$ and $`g(x) = 2x`$. What is $`f(g(x))`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x(x + 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x + 1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT9: One after another",
+      "explanation": "First double, then add 1."
+    },
+    {
+      "id": "at09-q3",
+      "type": "multiple-choice",
+      "prompt": "Is $`f(g(x))`$ the same as $`g(f(x))`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "Never"
+        },
+        {
+          "id": "C",
+          "text": "Only if both are lines"
+        },
+        {
+          "id": "D",
+          "text": "In general not"
+        }
+      ],
+      "answer": "D",
+      "category": "AT9: One after another",
+      "explanation": "Sometimes it happens, for example with a function and its inverse. But you can't rely on it."
+    },
+    {
+      "id": "at09-q4",
+      "type": "multiple-choice",
+      "prompt": "You take $`\\sqrt{3x + 1}`$ apart. What's the inner function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x + 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT9: One after another",
+      "explanation": "The root comes last, so it's the outer one."
+    },
+    {
+      "id": "at10-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f(2) = 9`$. What is $`f^{-1}(9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "-9"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "category": "AT10: The way back",
+      "explanation": "The inverse leads the result back to where it came from."
+    },
+    {
+      "id": "at10-q2",
+      "type": "multiple-choice",
+      "prompt": "A function multiplies by 3 and then adds 8. What does its inverse do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by 3, then subtract 8"
+        },
+        {
+          "id": "B",
+          "text": "Subtract 3, then divide by 8"
+        },
+        {
+          "id": "C",
+          "text": "Subtract 8, then divide by 3"
+        },
+        {
+          "id": "D",
+          "text": "Add 8, then multiply by 3"
+        }
+      ],
+      "answer": "C",
+      "category": "AT10: The way back",
+      "explanation": "Undo the last step first."
+    },
+    {
+      "id": "at10-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get the graph of the inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reflect the graph over the line $`y = x`$"
+        },
+        {
+          "id": "B",
+          "text": "Reflect the graph over the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "Turn the graph by 180°"
+        },
+        {
+          "id": "D",
+          "text": "Move the graph 1 down"
+        }
+      ],
+      "answer": "A",
+      "category": "AT10: The way back",
+      "explanation": "In every point, the two numbers change places."
+    },
+    {
+      "id": "at10-q4",
+      "type": "multiple-choice",
+      "prompt": "What is always true for a function and its inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f(x) \\cdot f^{-1}(x) = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f(x) = -f^{-1}(x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f(f^{-1}(x)) = x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f(x) + f^{-1}(x) = 0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT10: The way back",
+      "explanation": "There and back brings you to where you started."
+    },
+    {
+      "id": "at11-q1",
+      "type": "multiple-choice",
+      "prompt": "Why has $`x^2`$ no inverse, if all numbers may go in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no result for negative numbers"
+        },
+        {
+          "id": "B",
+          "text": "It isn't a function"
+        },
+        {
+          "id": "C",
+          "text": "3 and -3 give the same result"
+        },
+        {
+          "id": "D",
+          "text": "Its graph isn't a line"
+        }
+      ],
+      "answer": "C",
+      "category": "AT11: When there's no way back",
+      "explanation": "Nobody could say where 9 came from."
+    },
+    {
+      "id": "at11-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a level line that meets a graph twice tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The curve isn't the graph of a function"
+        },
+        {
+          "id": "B",
+          "text": "The function is odd"
+        },
+        {
+          "id": "C",
+          "text": "The function has two maxima"
+        },
+        {
+          "id": "D",
+          "text": "The function has no inverse"
+        }
+      ],
+      "answer": "D",
+      "category": "AT11: When there's no way back",
+      "explanation": "One height belongs to two places."
+    },
+    {
+      "id": "at11-q3",
+      "type": "multiple-choice",
+      "prompt": "What helps when a function isn't one-to-one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply it by -1"
+        },
+        {
+          "id": "B",
+          "text": "Allow only a part of its domain"
+        },
+        {
+          "id": "C",
+          "text": "Move its graph up"
+        },
+        {
+          "id": "D",
+          "text": "Take its square root"
+        }
+      ],
+      "answer": "B",
+      "category": "AT11: When there's no way back",
+      "explanation": "Half a parabola has an inverse."
+    },
+    {
+      "id": "at11-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse of $`x^2`$ for $`x \\ge 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\pm\\sqrt{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\sqrt{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{x}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT11: When there's no way back",
+      "explanation": "Only numbers from 0 up went in, so only they come back out."
+    },
+    {
+      "id": "at12-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first thing to decide when you build a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which graph looks best"
+        },
+        {
+          "id": "B",
+          "text": "What the vertex is"
+        },
+        {
+          "id": "C",
+          "text": "Which numbers to leave out"
+        },
+        {
+          "id": "D",
+          "text": "What goes in"
+        }
+      ],
+      "answer": "D",
+      "category": "AT12: A function for a question",
+      "explanation": "Name it with a letter and its unit."
+    },
+    {
+      "id": "at12-q2",
+      "type": "multiple-choice",
+      "prompt": "In a table, $`x`$ goes up by 1 and the results go up by 4 each time. Which kind of function fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line"
+        },
+        {
+          "id": "B",
+          "text": "A parabola"
+        },
+        {
+          "id": "C",
+          "text": "A square root"
+        },
+        {
+          "id": "D",
+          "text": "An absolute value"
+        }
+      ],
+      "answer": "A",
+      "category": "AT12: A function for a question",
+      "explanation": "Equal steps mean a slope that's always the same."
+    },
+    {
+      "id": "at12-q3",
+      "type": "multiple-choice",
+      "prompt": "In a table, the steps are 2, 6, 10, 14. What does that point to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line"
+        },
+        {
+          "id": "B",
+          "text": "A function that isn't one-to-one"
+        },
+        {
+          "id": "C",
+          "text": "A parabola"
+        },
+        {
+          "id": "D",
+          "text": "A mistake in the table"
+        }
+      ],
+      "answer": "C",
+      "category": "AT12: A function for a question",
+      "explanation": "The steps of the steps are all 4."
+    },
+    {
+      "id": "at12-q4",
+      "type": "multiple-choice",
+      "prompt": "The area of a pen is $`x(30 - 2x)`$. For which width is it largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "15"
+        },
+        {
+          "id": "B",
+          "text": "7.5"
+        },
+        {
+          "id": "C",
+          "text": "30"
+        },
+        {
+          "id": "D",
+          "text": "112.5"
+        }
+      ],
+      "answer": "B",
+      "category": "AT12: A function for a question",
+      "explanation": "Halfway between the zeros 0 and 15. The area there is 112.5."
+    }
+  ]
+}

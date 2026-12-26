@@ -1,0 +1,124 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "algebra-2",
+  "title": "Algebra 2 from the ground up",
+  "mark": "ƒ",
+  "group": "academy",
+  "order": 102,
+  "achievements": [
+    {
+      "id": "fully-functional",
+      "name": "Fully functional",
+      "tier": "foothold",
+      "about": "You learned to read f(x), and to find both the way in and the way out on a graph.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at00-what-a-function-is",
+          "algebra-2/at01-read-it-off-a-graph"
+        ]
+      }
+    },
+    {
+      "id": "no-entry",
+      "name": "No entry",
+      "tier": "foothold",
+      "about": "You found the numbers a function can't take, and the ones it never gives.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at02-what-may-go-in",
+          "algebra-2/at03-what-can-come-out"
+        ]
+      }
+    },
+    {
+      "id": "in-pieces",
+      "name": "Peace in pieces",
+      "tier": "foothold",
+      "about": "You worked with a function that changes its rule on the way.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at04-in-pieces"
+        ]
+      }
+    },
+    {
+      "id": "shape-shifter",
+      "name": "Shape shifter",
+      "tier": "escalation",
+      "about": "You slid, flipped and stretched graphs without calculating a single new point.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at05-slide-a-graph",
+          "algebra-2/at06-flip-and-stretch"
+        ]
+      }
+    },
+    {
+      "id": "even-the-odds",
+      "name": "Even the odds",
+      "tier": "escalation",
+      "about": "You told even functions from odd ones, and both from all the others.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at07-even-and-odd"
+        ]
+      }
+    },
+    {
+      "id": "rate-expectations",
+      "name": "Rate expectations",
+      "tier": "escalation",
+      "about": "You measured how fast a curve changes, and met the first idea of calculus.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at08-how-fast-it-changes"
+        ]
+      }
+    },
+    {
+      "id": "chain-of-command",
+      "name": "Chain of command",
+      "tier": "escalation",
+      "about": "You sent the result of one function straight into the next, and took such chains apart.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at09-one-after-another"
+        ]
+      }
+    },
+    {
+      "id": "there-and-back-again",
+      "name": "There and back again",
+      "tier": "escalation",
+      "about": "You found the way back through a function, and showed when there is none.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at10-the-way-back",
+          "algebra-2/at11-no-way-back"
+        ]
+      }
+    },
+    {
+      "id": "custom-built",
+      "name": "Custom built",
+      "tier": "escalation",
+      "about": "You turned a question into a function, and found the largest pen for a fence.",
+      "needs": {
+        "lessons": [
+          "algebra-2/at12-a-function-for-a-question"
+        ]
+      }
+    },
+    {
+      "id": "form-and-function",
+      "name": "Form and function",
+      "tier": "escalation",
+      "about": "You typed your way through functions, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "functions": 80
+        }
+      }
+    }
+  ]
+}

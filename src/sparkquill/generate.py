@@ -47,6 +47,7 @@ TOPICS = (
     Topic("circles", "Endless circles", "Chords, tangents, arcs, inscribed angles, and lengths around a circle.", "math"),
     Topic("area", "Endless area and volume", "Triangles, trapezoids, circles, and the surface and volume of solids.", "math"),
     Topic("coordinates", "Endless coordinates", "Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.", "math"),
+    Topic("functions", "Endless functions", "Values, domain and range, graphs that move, one function after another, and the way back.", "math"),
 )
 
 
@@ -1267,6 +1268,79 @@ def _move_scale(rng: Rng) -> Made:
                   f"Multiply both numbers by {k}.")
 
 
+def _fn_value(rng: Rng) -> Made:
+    a, b, c, x = _nonzero(rng, -3, 3), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), -rng.int(2, 5)
+    right = a * x * x + b * x + c
+    return _whole(f"What is {_f(f'f({x})')}?", f"f(x) = {_poly(a, b, c)}", right, [-a * x * x + b * x + c, a * x * x - b * x + c],
+                  f"Put {x} in parentheses for every {_f('x')}: {_f(f'({x})^2 = {x * x}')}, so the terms are {a * x * x}, {b * x} and {c}. Together they make {_f(str(right))}.")
+
+
+def _fn_solve(rng: Rng) -> Made:
+    a, b, x = _nonzero(rng, -7, 7), _nonzero(rng, -12, 12), _nonzero(rng, -9, 9)
+    a = 8 if abs(a) == 1 else a
+    y = a * x + b
+    return _x_is(f"For which {_f('x')} is {_f(f'f(x) = {y}')}?", f"f(x) = {_poly(a, b)}", x, 1, [(-x, 1), (a * y + b, 1)],
+                 f"You know what comes out, so solve {_f(f'{_poly(a, b)} = {y}')}: {_f(f'{_poly(a, 0)} = {y - b}')}, and {_f(f'x = {x}')}.")
+
+
+def _fn_domain(rng: Rng) -> Made:
+    a, x = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9)
+    inside = _poly(a, -a * x)
+    way, other = (">=", "<=") if a > 0 else ("<=", ">=")
+    turn = " Dividing by a negative number turns the sign around." if a < 0 else ""
+    bound = f"{inside} {SIGN_TEX['>=']} 0"
+    tex = lambda sign, n: f"x {SIGN_TEX[sign]} {n}"  # noqa: E731
+    return _math("What's the domain? Write it as an inequality.", f"f(x) = {ROOT}{{{inside}}}", tex(way, x), f"x {way} {x}", [tex(other, x), tex(way, -x), tex(other, -x)],
+                 f"The part under the root has to be 0 or more: {_f(bound)}.{turn}")
+
+
+def _fn_range(rng: Rng) -> Made:
+    h, k, down = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(0, 1)
+    way, other = ("<=", ">=") if down else (">=", "<=")
+    tex = lambda sign, n: f"y {SIGN_TEX[sign]} {n}"  # noqa: E731
+    return _math(f"What's the range? Write it as an inequality with {_f('y')}.", f"f(x) = {'-' if down else ''}({_poly(1, -h)})^2 {'-' if k < 0 else '+'} {abs(k)}",
+                 tex(way, k), f"y {way} {k}", [tex(other, k), tex(way, -k), tex(way, h if h != k else h + 1), tex(other, -k)],
+                 f"The parabola opens {'downward' if down else 'upward'}, and its vertex is {_f(f'({h}, {k})')}. So {k} is the {'largest' if down else 'smallest'} result.")
+
+
+def _fn_slide(rng: Rng) -> Made:
+    shape = rng.pick(("({})^2", "|{}|", ROOT + "{{{}}}"))
+    side, height = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    side = side + 1 if abs(side) == abs(height) and side > 0 else side - 1 if abs(side) == abs(height) else side
+    tex = lambda s, k: f"y = {shape.format(_poly(1, -s))} {'-' if k < 0 else '+'} {abs(k)}"  # noqa: E731
+    plain = tex(side, height).replace(ROOT + "{", "sqrt(").replace("}", ")")
+    start = "x^2" if shape.startswith("(") else shape.format("x")
+    return _math(f"The graph is moved {abs(side)} to the {'right' if side > 0 else 'left'} and {abs(height)} {'up' if height > 0 else 'down'}. What's the new equation? Write it as y = ...", f"y = {start}",
+                 tex(side, height), plain, [tex(-side, height), tex(height, side), tex(side, -height)],
+                 f"The move to the side goes inside, with the other sign: {_f(_poly(1, -side))}. The move up or down is added at the end.")
+
+
+def _fn_chain(rng: Rng) -> Made:
+    a, b, c, x = rng.int(2, 5), _nonzero(rng, -9, 9), _nonzero(rng, -5, 5), _nonzero(rng, -4, 4)
+    inner = x + c
+    first = inner * inner
+    right = a * first + b
+    return _whole(f"What is {_f(f'f(g({x}))')}?", f"f(x) = {_poly(a, b)}, \\quad g(x) = ({_poly(1, c)})^2", right, [(a * x + b + c) ** 2, (a * x + b) * first, a * inner + b],
+                  f"From the inside to the outside: {_f(f'g({x}) = {first}')}, and {_f(f'f({first}) = {right}')}.")
+
+
+def _fn_rate(rng: Rng) -> Made:
+    a, c = rng.int(-4, 6), rng.int(1, 9)
+    b = a + rng.int(2, 5)
+    p, q = a * a + c, b * b + c
+    return _length(f"What's the average rate of change of {_f(f'f(x) = x^2 + {c}')} from {a} to {b}?", a + b, [q - p, b - a, -a - b],
+                   f"The height changes from {p} to {q}, so by {q - p}, and {_f('x')} changes by {b - a}: {_f(f'{q - p} {OVER} {b - a} = {a + b}')}.")
+
+
+def _fn_inverse(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), _nonzero(rng, -12, 12)
+    name = "f^{-1}(x)"
+    top = _poly(1, -b)
+    return _math("What's the inverse function?", f"f(x) = {_poly(a, b)}", f"{name} = \\frac{{{top}}}{{{a}}}", f"({top})/{a}",
+                 [f"{name} = \\frac{{x}}{{{a}}} {'-' if b > 0 else '+'} {abs(b)}", f"{name} = \\frac{{{_poly(1, b)}}}{{{a}}}", f"{name} = \\frac{{1}}{{{_poly(a, b)}}}"],
+                 f"Undo the last step first: {'subtract' if b > 0 else 'add'} {abs(b)}, then divide by {a}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1391,6 +1465,14 @@ KINDS: dict[str, Kind] = {
     "move-mirror": Kind("coordinates", "Reflections", "entry", _move_mirror),
     "move-turn": Kind("coordinates", "Turns", "intermediate", _move_turn),
     "move-scale": Kind("coordinates", "Larger and smaller", "entry", _move_scale),
+    "fn-value": Kind("functions", "Values", "entry", _fn_value),
+    "fn-solve": Kind("functions", "Values", "entry", _fn_solve),
+    "fn-domain": Kind("functions", "Domain and range", "intermediate", _fn_domain),
+    "fn-range": Kind("functions", "Domain and range", "intermediate", _fn_range),
+    "fn-slide": Kind("functions", "Moving graphs", "intermediate", _fn_slide),
+    "fn-chain": Kind("functions", "One after another", "entry", _fn_chain),
+    "fn-rate": Kind("functions", "Average rate of change", "entry", _fn_rate),
+    "fn-inverse": Kind("functions", "Inverse functions", "intermediate", _fn_inverse),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

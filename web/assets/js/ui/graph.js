@@ -504,7 +504,9 @@ class Drawing {
   point(item) {
     const at = this.of(item.at);
     if (!allFinite(at)) return;
-    this.front.append(s('circle', { class: 'graph__point', cx: this.scale.px(at[0]), cy: this.scale.py(at[1]), r: 4.5 }));
+    this.front.append(
+      s('circle', { class: `graph__point${item.hollow ? ' graph__point--hollow' : ''}`, cx: this.scale.px(at[0]), cy: this.scale.py(at[1]), r: 4.5 }),
+    );
     this.spot(at, item.label || item.name);
   }
 

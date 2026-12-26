@@ -122,15 +122,16 @@ function relation(t) {
     return made('equation', sub(fromTree(a), fromTree(b)));
   }
   if (ops.includes('=') || ops.includes('!=')) {
-    if (ops.length === 1 && lone(sides[0])) {
-      const v = fromTree(sides[1]);
+    const [a, b] = lone(sides[0]) ? sides : [sides[1], sides[0]];
+    if (ops.length === 1 && lone(a)) {
+      const v = fromTree(b);
       return made(
         'range',
         [
           [NEG_INF, v, false, false],
           [v, INF, false, false],
         ],
-        lone(sides[0]),
+        lone(a),
       );
     }
     throw new MathSyntaxError("That mix of signs can't be read.");
@@ -409,10 +410,15 @@ const lower = (t) => (t[0] === 'sym' ? ['sym', t[1].toLowerCase()] : t.map((x) =
 const hasCapital = (t) => (t[0] === 'sym' ? t[1] !== t[1].toLowerCase() : kids(t).some(hasCapital));
 const wantsList = (t) => ['seq', 'group', 'or'].includes(t[0]) || (t[0] === 'rel' && t.slice(2).some(wantsList));
 
+/** `f(x) =`, `f(3) =`, `f(g(x)) =` or `f^-1(x) =` in front of an answer. */
+const NAMED =
+  /^\s*[fghFGH]\s*(?:\^\s*\(?\s*-\s*1\s*\)?|\u207b\u00b9)?\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:\/[0-9]+)?|[fgh]\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:\/[0-9]+)?)\s*\))\s*\)\s*=(?!=)/;
+const unnamed = (text) => (typeof text === 'string' ? text.replace(NAMED, '') : text);
+
 /** `right`, `form` or `wrong`. Throws a MathSyntaxError when `typed` can't be read. */
 export function checkAnswer(typed, accepted, form = 'any', tolerance = 0) {
-  const want = parse(accepted);
-  let got = parse(typed, undefined, { thousands: !wantsList(want) });
+  const want = parse(unnamed(accepted));
+  let got = parse(unnamed(typed), undefined, { thousands: !wantsList(want) });
   if (!hasCapital(want)) got = lower(got);
   try {
     if (!matches(read(got), read(want), tolerance)) return 'wrong';
@@ -451,7 +457,7 @@ const NOT_YET = {
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */
 export function answerProblem(accepted, form = 'any') {
   try {
-    const t = parse(accepted);
+    const t = parse(unnamed(accepted));
     read(t);
     return inForm(t, form) ? null : NOT_YET[form];
   } catch (err) {

@@ -169,6 +169,10 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         if rest.partition(" ")[0] not in _DASHED:
             raise MathSyntaxError("Only a segment, a line, a ray or a curve can be dashed.")
         return {**_item(r, rest), "label": label, "dashed": True}
+    if word == "hollow":
+        if rest.partition(" ")[0] != "point":
+            raise MathSyntaxError("Only a point can be hollow.")
+        return {**_item(r, rest), "label": label, "hollow": True}
     if word == "slider":
         m = _SLIDER.match(rest)
         if not m or m.group(1) in "xyte" or m.group(1) == "i":

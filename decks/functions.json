@@ -1,0 +1,518 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "functions",
+  "title": "Functions",
+  "description": "Values, domain and range, graphs that move, one function after another, and the way back. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "value-plain",
+      "type": "command",
+      "prompt": "Let $`f(x) = 7 - 3x`$. What is $`f(-2)`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "$`7 - 3 \\cdot (-2) = 7 + 6`$"
+    },
+    {
+      "id": "value-square",
+      "type": "command",
+      "prompt": "Let $`g(x) = 2x^2 - x`$. What is $`g(-3)`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 9 + 3 = 21`$"
+    },
+    {
+      "id": "value-letter",
+      "type": "command",
+      "prompt": "Let $`f(x) = x^2 - x`$. What is $`f(a + 2)`$, multiplied out?",
+      "accept": [
+        "a^2 + 3a + 2"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Values",
+      "difficulty": "intermediate",
+      "explanation": "$`(a + 2)^2 - (a + 2) = a^2 + 4a + 4 - a - 2`$"
+    },
+    {
+      "id": "value-back",
+      "type": "command",
+      "prompt": "Let $`f(x) = 6x + 5`$. For which $`x`$ is $`f(x) = -7`$? Write it as x = ...",
+      "accept": [
+        "x = -2"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Solve $`6x + 5 = -7`$."
+    },
+    {
+      "id": "value-back-two",
+      "type": "command",
+      "prompt": "Let $`f(x) = x^2 - 4x`$. For which $`x`$ is $`f(x) = 12`$? Write it as x = ... or x = ...",
+      "accept": [
+        "x = 6 or x = -2"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - 4x - 12 = (x - 6)(x + 2)`$"
+    },
+    {
+      "id": "domain-fraction",
+      "type": "command",
+      "prompt": "What's the domain of $`\\frac{5}{x - 8}`$? Write it like x != 1.",
+      "accept": [
+        "x != 8"
+      ],
+      "match": "math",
+      "category": "Domain",
+      "difficulty": "entry",
+      "explanation": "At 8, you'd divide by 0."
+    },
+    {
+      "id": "domain-root",
+      "type": "command",
+      "prompt": "What's the domain of $`\\sqrt{x + 6}`$? Write it like x >= 1.",
+      "accept": [
+        "x >= -6"
+      ],
+      "match": "math",
+      "category": "Domain",
+      "difficulty": "entry",
+      "explanation": "The part under the root has to be 0 or more."
+    },
+    {
+      "id": "domain-root-turn",
+      "type": "command",
+      "prompt": "What's the domain of $`\\sqrt{12 - 4x}`$? Write it like x >= 1.",
+      "accept": [
+        "x <= 3"
+      ],
+      "match": "math",
+      "category": "Domain",
+      "difficulty": "intermediate",
+      "explanation": "$`12 - 4x \\ge 0`$, and dividing by -4 turns the sign around."
+    },
+    {
+      "id": "domain-two",
+      "type": "command",
+      "prompt": "What's the domain of $`\\frac{x + 5}{x^2 - 36}`$? Write it like x != 1 and x != 2.",
+      "accept": [
+        "x != 6 and x != -6"
+      ],
+      "match": "math",
+      "category": "Domain",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - 36`$ is 0 for 6 and for -6."
+    },
+    {
+      "id": "domain-below",
+      "type": "command",
+      "prompt": "What's the domain of $`\\frac{3}{\\sqrt{x - 2}}`$? Write it like x >= 1.",
+      "accept": [
+        "x > 2"
+      ],
+      "match": "math",
+      "category": "Domain",
+      "difficulty": "advanced",
+      "explanation": "The root stands below the line, so it may not be 0 either."
+    },
+    {
+      "id": "range-square",
+      "type": "command",
+      "prompt": "What's the range of $`f(x) = x^2 - 9`$? Write it like y >= 1.",
+      "accept": [
+        "y >= -9"
+      ],
+      "match": "math",
+      "category": "Range",
+      "difficulty": "entry",
+      "explanation": "A square is never less than 0."
+    },
+    {
+      "id": "range-down",
+      "type": "command",
+      "prompt": "What's the range of $`f(x) = 5 - (x + 2)^2`$? Write it like y >= 1.",
+      "accept": [
+        "y <= 5"
+      ],
+      "match": "math",
+      "category": "Range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward, and its vertex is $`(-2, 5)`$."
+    },
+    {
+      "id": "range-complete",
+      "type": "command",
+      "prompt": "What's the range of $`f(x) = x^2 + 8x + 3`$? Write it like y >= 1.",
+      "accept": [
+        "y >= -13"
+      ],
+      "match": "math",
+      "category": "Range",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 + 8x + 3 = (x + 4)^2 - 13`$"
+    },
+    {
+      "id": "range-abs",
+      "type": "command",
+      "prompt": "What's the range of $`f(x) = -|x| - 4`$? Write it like y >= 1.",
+      "accept": [
+        "y <= -4"
+      ],
+      "match": "math",
+      "category": "Range",
+      "difficulty": "intermediate",
+      "explanation": "$`-|x|`$ is 0 or less."
+    },
+    {
+      "id": "pieces-border",
+      "type": "command",
+      "prompt": "Let $`f(x) = \\begin{cases} 4 - x & \\text{for } x < 2 \\\\ x^2 & \\text{for } x \\ge 2 \\end{cases}`$. What is $`f(2)`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "In pieces",
+      "difficulty": "entry",
+      "explanation": "The second row has the line under its sign, so it counts at 2."
+    },
+    {
+      "id": "pieces-left",
+      "type": "command",
+      "prompt": "Let $`f(x) = \\begin{cases} 4 - x & \\text{for } x < 2 \\\\ x^2 & \\text{for } x \\ge 2 \\end{cases}`$. What is $`f(-5)`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "In pieces",
+      "difficulty": "entry",
+      "explanation": "-5 is less than 2, so it's $`4 - (-5)`$."
+    },
+    {
+      "id": "pieces-back",
+      "type": "command",
+      "prompt": "Let $`f(x) = \\begin{cases} 4 - x & \\text{for } x < 2 \\\\ x^2 & \\text{for } x \\ge 2 \\end{cases}`$. For which $`x`$ is $`f(x) = 25`$? Write all of them as x = ... or x = ...",
+      "accept": [
+        "x = 5 or x = -21"
+      ],
+      "match": "math",
+      "category": "In pieces",
+      "difficulty": "advanced",
+      "explanation": "$`4 - x = 25`$ gives -21, which is less than 2. $`x^2 = 25`$ gives 5 and -5, but -5 doesn't belong to the second row."
+    },
+    {
+      "id": "move-up",
+      "type": "command",
+      "prompt": "The graph of $`y = |x|`$ is moved 6 down. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = |x| - 6"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "entry",
+      "explanation": "Subtract 6 from every height."
+    },
+    {
+      "id": "move-side",
+      "type": "command",
+      "prompt": "The graph of $`y = \\sqrt{x}`$ is moved 3 to the left. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = sqrt(x + 3)"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "entry",
+      "explanation": "What happened at 0 now happens at -3."
+    },
+    {
+      "id": "move-both",
+      "type": "command",
+      "prompt": "The graph of $`y = x^2`$ is moved 4 to the right and 9 up. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = (x - 4)^2 + 9"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "Inside for the side, outside for the height."
+    },
+    {
+      "id": "move-flip",
+      "type": "command",
+      "prompt": "The graph of $`y = \\sqrt{x}`$ is flipped over the y-axis. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = sqrt(-x)"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The machine gets the opposite number."
+    },
+    {
+      "id": "move-stretch",
+      "type": "command",
+      "prompt": "The heights of $`y = x^2`$ are multiplied by 3, and then the graph is moved 5 down. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = 3x^2 - 5"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "First times 3, then minus 5."
+    },
+    {
+      "id": "move-point",
+      "type": "command",
+      "prompt": "The point $`(8, 2)`$ lies on the graph of $`f`$. Which point lies on the graph of $`f(4x) + 1`$? Write it as (x, y).",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The machine gets its 8 when $`x`$ is 2, and the height goes up by 1."
+    },
+    {
+      "id": "odd-value",
+      "type": "command",
+      "prompt": "$`f`$ is odd, and $`f(-4) = 15`$. What is $`f(4)`$?",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "entry",
+      "explanation": "In an odd function, the opposite number gives the opposite result."
+    },
+    {
+      "id": "even-value",
+      "type": "command",
+      "prompt": "$`f`$ is even, and $`f(-4) = 15`$. What is $`f(4)`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "entry",
+      "explanation": "In an even function, the opposite number gives the same result."
+    },
+    {
+      "id": "even-missing",
+      "type": "command",
+      "prompt": "For which number $`a`$ is $`f(x) = x^4 + ax^3 - 2`$ an even function?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "advanced",
+      "explanation": "An even polynomial has only even exponents, so the term with $`x^3`$ has to go."
+    },
+    {
+      "id": "rate-square",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 1`$ from 3 to 5?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{26 - 10}{5 - 3} = 8`$"
+    },
+    {
+      "id": "rate-fraction",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = \\frac{6}{x}`$ from 1 to 3?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2 - 6}{3 - 1} = -2`$"
+    },
+    {
+      "id": "rate-story",
+      "type": "command",
+      "prompt": "A candle is 20 cm tall when you light it, and 14 cm tall 4 hours later. By how many cm per hour does its height change, on average?",
+      "accept": [
+        "-3/2"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{14 - 20}{4} = -1.5`$. It gets shorter, so the rate is negative."
+    },
+    {
+      "id": "rate-quotient",
+      "type": "command",
+      "prompt": "What's the difference quotient of $`f(x) = x^2 - 3x`$, simplified?",
+      "accept": [
+        "2x + h - 3"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{(x + h)^2 - 3(x + h) - x^2 + 3x}{h} = \\frac{2xh + h^2 - 3h}{h}`$"
+    },
+    {
+      "id": "chain-value",
+      "type": "command",
+      "prompt": "Let $`f(x) = 2x + 3`$ and $`g(x) = x^2`$. What is $`f(g(4))`$?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "$`g(4) = 16`$, and $`f(16) = 35`$."
+    },
+    {
+      "id": "chain-other-way",
+      "type": "command",
+      "prompt": "Let $`f(x) = 2x + 3`$ and $`g(x) = x^2`$. What is $`g(f(4))`$?",
+      "accept": [
+        "121"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "$`f(4) = 11`$, and $`g(11) = 121`$."
+    },
+    {
+      "id": "chain-rule",
+      "type": "command",
+      "prompt": "Let $`f(x) = x^2 - 5`$ and $`g(x) = x + 3`$. What is $`f(g(x))`$, multiplied out?",
+      "accept": [
+        "x^2 + 6x + 4"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "One after another",
+      "difficulty": "intermediate",
+      "explanation": "$`(x + 3)^2 - 5 = x^2 + 6x + 9 - 5`$"
+    },
+    {
+      "id": "chain-apart",
+      "type": "command",
+      "prompt": "$`h(x) = \\frac{1}{(x + 7)^2}`$ is $`f(g(x))`$ with $`g(x) = x + 7`$. What is $`f(x)`$?",
+      "accept": [
+        "1/x^2"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "advanced",
+      "explanation": "After the inner part, square it and take 1 divided by the result."
+    },
+    {
+      "id": "inverse-line",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = 4x + 9`$?",
+      "accept": [
+        "(x - 9)/4"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "First subtract 9, then divide by 4."
+    },
+    {
+      "id": "inverse-value",
+      "type": "command",
+      "prompt": "$`f`$ has an inverse, and $`f(6) = -1`$. What is $`f^{-1}(-1)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "The inverse leads every result back."
+    },
+    {
+      "id": "inverse-cube",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = \\sqrt[3]{x} + 5`$?",
+      "accept": [
+        "(x - 5)^3"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "First subtract 5, then take the third power."
+    },
+    {
+      "id": "inverse-fraction",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = \\frac{x}{x + 1}`$?",
+      "accept": [
+        "x/(1 - x)"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "advanced",
+      "explanation": "From $`y(x + 1) = x`$ follows $`y = x - xy = x(1 - y)`$."
+    },
+    {
+      "id": "inverse-half",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = x^2 + 7`$ for $`x \\ge 0`$?",
+      "accept": [
+        "sqrt(x - 7)"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "advanced",
+      "explanation": "With the right half of the parabola, only the plus of the root is left."
+    },
+    {
+      "id": "build-price",
+      "type": "command",
+      "prompt": "A gym costs 30 dollars once and 25 dollars per month. What do $`x`$ months cost, as a rule with $`x`$?",
+      "accept": [
+        "25x + 30"
+      ],
+      "match": "math",
+      "category": "Functions for questions",
+      "difficulty": "entry",
+      "explanation": "25 for every month, and the 30 only once."
+    },
+    {
+      "id": "build-table",
+      "type": "command",
+      "prompt": "A table has 4, 5, 8, 13, 20 at 0, 1, 2, 3, 4. What's the rule, with $`x`$?",
+      "accept": [
+        "x^2 + 4"
+      ],
+      "match": "math",
+      "category": "Functions for questions",
+      "difficulty": "intermediate",
+      "explanation": "The steps are 1, 3, 5, 7, and their steps are all 2. So it starts with $`x^2`$."
+    },
+    {
+      "id": "build-largest",
+      "type": "command",
+      "prompt": "You have 60 m of fence for a rectangular pen, and a wall is one of the long sides. How large can its area be, in square meters?",
+      "accept": [
+        "450"
+      ],
+      "match": "math",
+      "category": "Functions for questions",
+      "difficulty": "advanced",
+      "explanation": "$`x(60 - 2x)`$ has the zeros 0 and 30, so its vertex lies at 15: $`15 \\cdot 30 = 450`$."
+    }
+  ]
+}

@@ -29,4 +29,5 @@ export const TOPICS = Object.freeze([
   { id: 'circles', title: 'Endless circles', about: 'Chords, tangents, arcs, inscribed angles, and lengths around a circle.' },
   { id: 'area', title: 'Endless area and volume', about: 'Triangles, trapezoids, circles, and the surface and volume of solids.' },
   { id: 'coordinates', title: 'Endless coordinates', about: 'Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.' },
+  { id: 'functions', title: 'Endless functions', about: 'Values, domain and range, graphs that move, one function after another, and the way back.' },
 ]);

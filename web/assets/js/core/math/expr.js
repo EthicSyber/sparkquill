@@ -516,7 +516,7 @@ export function subs(e, changes) {
   return args.every((a, i) => a === e.args[i]) ? e : rebuild(e, args);
 }
 
-const termsOf = (e) => (e.kind === '+' ? e.args : [e]);
+export const termsOf = (e) => (e.kind === '+' ? e.args : [e]);
 const factorsOf = (e) => (e.kind === '*' ? e.args : [e]);
 
 /** The real and the imaginary part, with every letter taken as real. */
@@ -751,6 +751,45 @@ export function decimal(x, digits = 10) {
 
 const SAMPLES = [0.7310585786, 1.6487212707, -0.5772156649, 2.2360679775, -1.3247179572, 3.3598856662, 0.2614972128, -2.685452001];
 
+/** Functions that change their rule somewhere, or don't take every number. */
+const BENDS = new Set(['abs', 'sign', 'floor', 'ceil', 'round', 'ln']);
+
+/** Where a corner lies or a root begins, for parts with one letter: `|x - 7|` gives ['x', 7]. */
+function bendsOf(...parts) {
+  const out = [];
+  let seen = false;
+  for (const e of parts.flatMap((p) => [...walk(p)])) {
+    if (!(e.kind === 'f' && BENDS.has(e.name)) && !(e.kind === '^' && e.args[1].kind === 'n' && !e.args[1].q.isInt)) continue;
+    seen = true;
+    const [name, ...others] = letters(e.args[0]);
+    if (!name || others.length) continue;
+    let values;
+    try {
+      values = [0, 1, 3].map((v) => evalf(e.args[0], { [name]: v }));
+    } catch (err) {
+      if (err instanceof MathDomainError || err instanceof MathLimitError) continue;
+      throw err;
+    }
+    const [p, q, s] = values;
+    const place = -p / (q - p);
+    if (q === p || !(Math.abs(p + 3 * (q - p) - s) <= 1e-9 * (Math.abs(p) + Math.abs(q)))) continue;
+    if (!out.some((o) => o[0] === name && o[1] === place)) out.push([name, place]);
+  }
+  return seen ? [...out.slice(0, 12), ['', 0]] : [];
+}
+
+/** The points at which two expressions are compared: eight fixed ones, then both sides of every corner, and far outside. */
+function* samplePoints(names, bends) {
+  const fixed = (n, k) => SAMPLES[(n + 3 * k) % SAMPLES.length];
+  for (let n = 0; n < (names.length ? SAMPLES.length : 1); n += 1) yield Object.fromEntries(names.map((name, k) => [name, fixed(n, k)]));
+  if (!names.length) return;
+  for (const [n, [letter, place]] of bends.entries()) {
+    for (const step of letter ? [0.3719, -0.3719, 2.9173, -2.9173] : [41.3127, -41.3127, 977.3581, -977.3581]) {
+      yield Object.fromEntries(names.map((name, k) => [name, letter ? (name === letter ? place + step : fixed(n, k)) : step * (k + 1)]));
+    }
+  }
+}
+
 /** Whether two expressions are equal for every value of their letters; see the Python module. */
 export function sameValue(a, b) {
   if (a.key === b.key) return true;
@@ -764,11 +803,7 @@ export function sameValue(a, b) {
   const names = [...new Set([...letters(a), ...letters(b)])].sort();
   const imaginary = has(a, '#i') || has(b, '#i');
   let good = 0;
-  for (let n = 0; n < (names.length ? SAMPLES.length : 1); n += 1) {
-    const env = {};
-    names.forEach((name, k) => {
-      env[name] = SAMPLES[(n + 3 * k) % SAMPLES.length];
-    });
+  for (const env of samplePoints(names, imaginary ? [] : bendsOf(a, b))) {
     let x;
     let y;
     let gap;

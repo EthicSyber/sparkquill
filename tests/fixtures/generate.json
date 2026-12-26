@@ -15534,150 +15534,1430 @@
       "explanation": "Multiply both numbers by 2."
     },
     {
-      "id": "angle-letter-t-9e379ed3",
+      "id": "fn-value-t-9e379ed3",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 10) = 180`$",
+      "prompt": "What is $`f(-5)`$?\n\n$`f(x) = -3x^2 + 5x - 1`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "-101"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -5 in parentheses for every $`x`$: $`(-5)^2 = 25`$, so the terms are -75, -25 and -1. Together they make $`-101`$."
     },
     {
-      "id": "angle-letter-t-3c6f1884",
+      "id": "fn-value-t-3c6f1884",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (3x + 15) = 180`$",
+      "prompt": "What is $`f(-4)`$?\n\n$`f(x) = x^2 - 2x + 5`$",
       "shell": "answer>",
       "accept": [
-        "x = 19"
+        "29"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -4 in parentheses for every $`x`$: $`(-4)^2 = 16`$, so the terms are 16, 8 and 5. Together they make $`29`$."
     },
     {
-      "id": "angle-letter-t-daa69235",
+      "id": "fn-value-t-daa69235",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 59`$",
+      "prompt": "What is $`f(-2)`$?\n\n$`f(x) = 2x^2 - 2x - 7`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "5"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 59`$. Add $`59`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -2 in parentheses for every $`x`$: $`(-2)^2 = 4`$, so the terms are 8, 4 and -7. Together they make $`5`$."
     },
     {
-      "id": "angle-letter-t-78de0be6",
+      "id": "fn-value-t-78de0be6",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 135) + (2x + 12) = 180`$",
+      "prompt": "What is $`f(-5)`$?\n\n$`f(x) = -3x^2 - 3x + 1`$",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "-59"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -5 in parentheses for every $`x`$: $`(-5)^2 = 25`$, so the terms are -75, 15 and 1. Together they make $`-59`$."
     },
     {
-      "id": "angle-letter-c-9e379ed3",
+      "id": "fn-value-c-9e379ed3",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 10) = 180`$",
+      "prompt": "What is $`f(-5)`$?\n\n$`f(x) = -3x^2 + 5x - 1`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 14`$"
+          "text": "$`-51`$"
         },
         {
           "id": "B",
-          "text": "$`x = 11`$"
+          "text": "$`49`$"
         },
         {
           "id": "C",
-          "text": "$`x = 12`$"
+          "text": "$`-102`$"
         },
         {
           "id": "D",
+          "text": "$`-101`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -5 in parentheses for every $`x`$: $`(-5)^2 = 25`$, so the terms are -75, -25 and -1. Together they make $`-101`$."
+    },
+    {
+      "id": "fn-value-c-3c6f1884",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(-4)`$?\n\n$`f(x) = x^2 - 2x + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -4 in parentheses for every $`x`$: $`(-4)^2 = 16`$, so the terms are 16, 8 and 5. Together they make $`29`$."
+    },
+    {
+      "id": "fn-value-c-daa69235",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(-2)`$?\n\n$`f(x) = 2x^2 - 2x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -2 in parentheses for every $`x`$: $`(-2)^2 = 4`$, so the terms are 8, 4 and -7. Together they make $`5`$."
+    },
+    {
+      "id": "fn-value-c-78de0be6",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(-5)`$?\n\n$`f(x) = -3x^2 - 3x + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-89`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`91`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Put -5 in parentheses for every $`x`$: $`(-5)^2 = 25`$, so the terms are -75, 15 and 1. Together they make $`-59`$."
+    },
+    {
+      "id": "fn-solve-t-9e379f34",
+      "type": "command",
+      "prompt": "For which $`x`$ is $`f(x) = -7`$?\n\n$`f(x) = -2x + 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 9"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`-2x + 11 = -7`$: $`-2x = -18`$, and $`x = 9`$."
+    },
+    {
+      "id": "fn-solve-t-3c6f18e5",
+      "type": "command",
+      "prompt": "For which $`x`$ is $`f(x) = 3`$?\n\n$`f(x) = -6x - 9`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -2"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`-6x - 9 = 3`$: $`-6x = 12`$, and $`x = -2`$."
+    },
+    {
+      "id": "fn-solve-t-daa69296",
+      "type": "command",
+      "prompt": "For which $`x`$ is $`f(x) = 23`$?\n\n$`f(x) = 2x + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 8"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`2x + 7 = 23`$: $`2x = 16`$, and $`x = 8`$."
+    },
+    {
+      "id": "fn-solve-t-78de0c47",
+      "type": "command",
+      "prompt": "For which $`x`$ is $`f(x) = -44`$?\n\n$`f(x) = 6x - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -6"
+      ],
+      "match": "math",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`6x - 8 = -44`$: $`6x = -36`$, and $`x = -6`$."
+    },
+    {
+      "id": "fn-solve-c-9e379f34",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ is $`f(x) = -7`$?\n\n$`f(x) = -2x + 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`-2x + 11 = -7`$: $`-2x = -18`$, and $`x = 9`$."
+    },
+    {
+      "id": "fn-solve-c-3c6f18e5",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ is $`f(x) = 3`$?\n\n$`f(x) = -6x - 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`-6x - 9 = 3`$: $`-6x = 12`$, and $`x = -2`$."
+    },
+    {
+      "id": "fn-solve-c-daa69296",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ is $`f(x) = 23`$?\n\n$`f(x) = 2x + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 53`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`2x + 7 = 23`$: $`2x = 16`$, and $`x = 8`$."
+    },
+    {
+      "id": "fn-solve-c-78de0c47",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ is $`f(x) = -44`$?\n\n$`f(x) = 6x - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -272`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "You know what comes out, so solve $`6x - 8 = -44`$: $`6x = -36`$, and $`x = -6`$."
+    },
+    {
+      "id": "fn-domain-t-9e379f95",
+      "type": "command",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{-2x + 12}`$",
+      "shell": "answer>",
+      "accept": [
+        "x <= 6"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`-2x + 12 \\ge 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "fn-domain-t-3c6f1946",
+      "type": "command",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{2x + 2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x >= -1"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`2x + 2 \\ge 0`$."
+    },
+    {
+      "id": "fn-domain-t-daa692f7",
+      "type": "command",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{4x + 36}`$",
+      "shell": "answer>",
+      "accept": [
+        "x >= -9"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`4x + 36 \\ge 0`$."
+    },
+    {
+      "id": "fn-domain-t-78de0ca8",
+      "type": "command",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{-2x + 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "x <= 2"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`-2x + 4 \\ge 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "fn-domain-c-9e379f95",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{-2x + 12}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\ge 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\le 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\ge -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le -6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`-2x + 12 \\ge 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "fn-domain-c-3c6f1946",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{2x + 2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\ge 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\ge -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`2x + 2 \\ge 0`$."
+    },
+    {
+      "id": "fn-domain-c-daa692f7",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{4x + 36}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\ge -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\ge 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le -9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\le 9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`4x + 36 \\ge 0`$."
+    },
+    {
+      "id": "fn-domain-c-78de0ca8",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it as an inequality.\n\n$`f(x) = \\sqrt{-2x + 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\le 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x \\ge 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\le -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x \\ge -2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The part under the root has to be 0 or more: $`-2x + 4 \\ge 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "fn-range-t-9e379ff6",
+      "type": "command",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = -(x + 7)^2 - 4`$",
+      "shell": "answer>",
+      "accept": [
+        "y <= -4"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward, and its vertex is $`(-7, -4)`$. So -4 is the largest result."
+    },
+    {
+      "id": "fn-range-t-3c6f19a7",
+      "type": "command",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = (x - 3)^2 - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "y >= -5"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens upward, and its vertex is $`(3, -5)`$. So -5 is the smallest result."
+    },
+    {
+      "id": "fn-range-t-daa69358",
+      "type": "command",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = (x - 2)^2 + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "y >= 2"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens upward, and its vertex is $`(2, 2)`$. So 2 is the smallest result."
+    },
+    {
+      "id": "fn-range-t-78de0d09",
+      "type": "command",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = -(x + 4)^2 + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "y <= 2"
+      ],
+      "match": "math",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward, and its vertex is $`(-4, 2)`$. So 2 is the largest result."
+    },
+    {
+      "id": "fn-range-c-9e379ff6",
+      "type": "multiple-choice",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = -(x + 7)^2 - 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\le -4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\le 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\le -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y \\ge 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward, and its vertex is $`(-7, -4)`$. So -4 is the largest result."
+    },
+    {
+      "id": "fn-range-c-3c6f19a7",
+      "type": "multiple-choice",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = (x - 3)^2 - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\ge 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\ge -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\ge 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y \\le 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens upward, and its vertex is $`(3, -5)`$. So -5 is the smallest result."
+    },
+    {
+      "id": "fn-range-c-daa69358",
+      "type": "multiple-choice",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = (x - 2)^2 + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\ge -2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\ge 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\le -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y \\ge 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens upward, and its vertex is $`(2, 2)`$. So 2 is the smallest result."
+    },
+    {
+      "id": "fn-range-c-78de0d09",
+      "type": "multiple-choice",
+      "prompt": "What's the range? Write it as an inequality with $`y`$.\n\n$`f(x) = -(x + 4)^2 + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\ge -2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\le 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y \\le -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y \\le -4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Domain and range",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward, and its vertex is $`(-4, 2)`$. So 2 is the largest result."
+    },
+    {
+      "id": "fn-slide-t-9e37a057",
+      "type": "command",
+      "prompt": "The graph is moved 8 to the right and 7 down. What's the new equation? Write it as y = ...\n\n$`y = |x|`$",
+      "shell": "answer>",
+      "accept": [
+        "y = |x - 8| - 7"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x - 8`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-t-3c6f1a08",
+      "type": "command",
+      "prompt": "The graph is moved 8 to the right and 3 down. What's the new equation? Write it as y = ...\n\n$`y = \\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(x - 8) - 3"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x - 8`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-t-daa693b9",
+      "type": "command",
+      "prompt": "The graph is moved 5 to the left and 8 down. What's the new equation? Write it as y = ...\n\n$`y = \\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(x + 5) - 8"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x + 5`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-t-78de0d6a",
+      "type": "command",
+      "prompt": "The graph is moved 4 to the left and 5 up. What's the new equation? Write it as y = ...\n\n$`y = x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "y = (x + 4)^2 + 5"
+      ],
+      "match": "math",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x + 4`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-c-9e37a057",
+      "type": "multiple-choice",
+      "prompt": "The graph is moved 8 to the right and 7 down. What's the new equation? Write it as y = ...\n\n$`y = |x|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = |x + 8| - 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = |x - 8| + 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = |x + 7| + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = |x - 8| - 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x - 8`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-c-3c6f1a08",
+      "type": "multiple-choice",
+      "prompt": "The graph is moved 8 to the right and 3 down. What's the new equation? Write it as y = ...\n\n$`y = \\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sqrt{x - 8} - 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\sqrt{x - 8} + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\sqrt{x + 3} + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{x + 8} - 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x - 8`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-c-daa693b9",
+      "type": "multiple-choice",
+      "prompt": "The graph is moved 5 to the left and 8 down. What's the new equation? Write it as y = ...\n\n$`y = \\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sqrt{x + 5} - 8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\sqrt{x + 8} - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\sqrt{x + 5} + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{x - 5} - 8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x + 5`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-slide-c-78de0d6a",
+      "type": "multiple-choice",
+      "prompt": "The graph is moved 4 to the left and 5 up. What's the new equation? Write it as y = ...\n\n$`y = x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = (x - 5)^2 - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = (x - 4)^2 + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = (x + 4)^2 - 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = (x + 4)^2 + 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Moving graphs",
+      "difficulty": "intermediate",
+      "explanation": "The move to the side goes inside, with the other sign: $`x + 4`$. The move up or down is added at the end."
+    },
+    {
+      "id": "fn-chain-t-9e37a0b8",
+      "type": "command",
+      "prompt": "What is $`f(g(-4))`$?\n\n$`f(x) = 4x - 6, \\quad g(x) = (x + 5)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(-4) = 1`$, and $`f(1) = -2`$."
+    },
+    {
+      "id": "fn-chain-t-3c6f1a69",
+      "type": "command",
+      "prompt": "What is $`f(g(2))`$?\n\n$`f(x) = 5x - 6, \\quad g(x) = (x - 5)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(2) = 9`$, and $`f(9) = 39`$."
+    },
+    {
+      "id": "fn-chain-t-daa6941a",
+      "type": "command",
+      "prompt": "What is $`f(g(4))`$?\n\n$`f(x) = 4x + 5, \\quad g(x) = (x + 5)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "329"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(4) = 81`$, and $`f(81) = 329`$."
+    },
+    {
+      "id": "fn-chain-t-78de0dcb",
+      "type": "command",
+      "prompt": "What is $`f(g(2))`$?\n\n$`f(x) = 5x - 2, \\quad g(x) = (x + 2)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(2) = 16`$, and $`f(16) = 78`$."
+    },
+    {
+      "id": "fn-chain-c-9e37a0b8",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(g(-4))`$?\n\n$`f(x) = 4x - 6, \\quad g(x) = (x + 5)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`289`$"
+        }
+      ],
+      "answer": "C",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(-4) = 1`$, and $`f(1) = -2`$."
+    },
+    {
+      "id": "fn-chain-c-3c6f1a69",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(g(2))`$?\n\n$`f(x) = 5x - 6, \\quad g(x) = (x - 5)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "D",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(2) = 9`$, and $`f(9) = 39`$."
+    },
+    {
+      "id": "fn-chain-c-daa6941a",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(g(4))`$?\n\n$`f(x) = 4x + 5, \\quad g(x) = (x + 5)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`339`$"
+        },
+        {
+          "id": "B",
+          "text": "$`328`$"
+        },
+        {
+          "id": "C",
+          "text": "$`676`$"
+        },
+        {
+          "id": "D",
+          "text": "$`329`$"
+        }
+      ],
+      "answer": "D",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(4) = 81`$, and $`f(81) = 329`$."
+    },
+    {
+      "id": "fn-chain-c-78de0dcb",
+      "type": "multiple-choice",
+      "prompt": "What is $`f(g(2))`$?\n\n$`f(x) = 5x - 2, \\quad g(x) = (x + 2)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`78`$"
+        },
+        {
+          "id": "C",
+          "text": "$`77`$"
+        },
+        {
+          "id": "D",
+          "text": "$`79`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One after another",
+      "difficulty": "entry",
+      "explanation": "From the inside to the outside: $`g(2) = 16`$, and $`f(16) = 78`$."
+    },
+    {
+      "id": "fn-rate-t-9e37a119",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 8`$ from 1 to 5?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 9 to 33, so by 24, and $`x`$ changes by 4: $`24 \\div 4 = 6`$."
+    },
+    {
+      "id": "fn-rate-t-3c6f1aca",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 7`$ from 2 to 5?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 11 to 32, so by 21, and $`x`$ changes by 3: $`21 \\div 3 = 7`$."
+    },
+    {
+      "id": "fn-rate-t-daa6947b",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 3`$ from 2 to 7?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 7 to 52, so by 45, and $`x`$ changes by 5: $`45 \\div 5 = 9`$."
+    },
+    {
+      "id": "fn-rate-t-78de0e2c",
+      "type": "command",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 4`$ from -3 to 0?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 13 to 4, so by -9, and $`x`$ changes by 3: $`-9 \\div 3 = -3`$."
+    },
+    {
+      "id": "fn-rate-c-9e37a119",
+      "type": "multiple-choice",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 8`$ from 1 to 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 9 to 33, so by 24, and $`x`$ changes by 4: $`24 \\div 4 = 6`$."
+    },
+    {
+      "id": "fn-rate-c-3c6f1aca",
+      "type": "multiple-choice",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 7`$ from 2 to 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 11 to 32, so by 21, and $`x`$ changes by 3: $`21 \\div 3 = 7`$."
+    },
+    {
+      "id": "fn-rate-c-daa6947b",
+      "type": "multiple-choice",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 3`$ from 2 to 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 7 to 52, so by 45, and $`x`$ changes by 5: $`45 \\div 5 = 9`$."
+    },
+    {
+      "id": "fn-rate-c-78de0e2c",
+      "type": "multiple-choice",
+      "prompt": "What's the average rate of change of $`f(x) = x^2 + 4`$ from -3 to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Average rate of change",
+      "difficulty": "entry",
+      "explanation": "The height changes from 13 to 4, so by -9, and $`x`$ changes by 3: $`-9 \\div 3 = -3`$."
+    },
+    {
+      "id": "fn-inverse-t-9e37a17a",
+      "type": "command",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 9x + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 5)/9"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 5, then divide by 9."
+    },
+    {
+      "id": "fn-inverse-t-3c6f1b2b",
+      "type": "command",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 5x + 11`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 11)/5"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 11, then divide by 5."
+    },
+    {
+      "id": "fn-inverse-t-daa694dc",
+      "type": "command",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 4x + 12`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 12)/4"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 12, then divide by 4."
+    },
+    {
+      "id": "fn-inverse-t-78de0e8d",
+      "type": "command",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 9x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "(x - 3)/9"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 3, then divide by 9."
+    },
+    {
+      "id": "fn-inverse-c-9e37a17a",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 9x + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f^{-1}(x) = \\frac{x + 5}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f^{-1}(x) = \\frac{1}{9x + 5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f^{-1}(x) = \\frac{x}{9} - 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f^{-1}(x) = \\frac{x - 5}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 5, then divide by 9."
+    },
+    {
+      "id": "fn-inverse-c-3c6f1b2b",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 5x + 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f^{-1}(x) = \\frac{x}{5} - 11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f^{-1}(x) = \\frac{x + 11}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f^{-1}(x) = \\frac{x - 11}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f^{-1}(x) = \\frac{1}{5x + 11}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 11, then divide by 5."
+    },
+    {
+      "id": "fn-inverse-c-daa694dc",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 4x + 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f^{-1}(x) = \\frac{x - 12}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f^{-1}(x) = \\frac{x + 12}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f^{-1}(x) = \\frac{1}{4x + 12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f^{-1}(x) = \\frac{x}{4} - 12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 12, then divide by 4."
+    },
+    {
+      "id": "fn-inverse-c-78de0e8d",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse function?\n\n$`f(x) = 9x + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f^{-1}(x) = \\frac{x}{9} - 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f^{-1}(x) = \\frac{x + 3}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f^{-1}(x) = \\frac{x - 3}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f^{-1}(x) = \\frac{1}{9x + 3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Undo the last step first: subtract 3, then divide by 9."
+    },
+    {
+      "id": "angle-letter-t-9e37a1db",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 5x - 39`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 3x - 39`$. Add $`39`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f1b8c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-daa6953d",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 7) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-78de0eee",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 146) + (2x + 4) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-9e37a1db",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 5x - 39`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{207}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 3x - 39`$. Add $`39`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f1b8c",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 21`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-3c6f1884",
+      "id": "angle-letter-c-daa6953d",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (3x + 15) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 7) = 180`$",
       "choices": [
         {
           "id": "A",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 45`$"
         },
         {
-          "id": "B",
-          "text": "$`x = -\\frac{7}{2}`$"
-        },
-        {
           "id": "C",
-          "text": "$`x = 21`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "D",
-          "text": "$`x = 19`$"
+          "text": "$`x = 26`$"
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-daa69235",
+      "id": "angle-letter-c-78de0eee",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 59`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 146) + (2x + 4) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "B",
-          "text": "$`x = \\frac{235}{9}`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -\\frac{55}{3}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 21`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 59`$. Add $`59`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-78de0be6",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 135) + (2x + 12) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = 9`$"
         },
         {
           "id": "C",
@@ -15685,13 +16965,13 @@
         },
         {
           "id": "D",
-          "text": "$`x = 11`$"
+          "text": "$`x = -20`$"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
     }
   ],
   "runs": [

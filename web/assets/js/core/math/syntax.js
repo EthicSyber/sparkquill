@@ -13,6 +13,10 @@ export const FUNCTIONS = Object.freeze(
 );
 const ALIASES = { arcsin: 'asin', arccos: 'acos', arctan: 'atan', cosec: 'csc', sgn: 'sign', lg: 'log', ceiling: 'ceil' };
 const INVERSE = { sin: 'asin', cos: 'acos', tan: 'atan', sinh: 'asinh', cosh: 'acosh', tanh: 'atanh' };
+/** `f(x) = `, `g(t) = `: the names a function can have in a line of math, and `f^-1` for the way back. */
+export const DEFINES = /^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)([^]+)$/;
+export const BACK = /(?<![A-Za-z])([fghFGH]) ?(?:\^ ?\(? ?-1 ?\)?|\u207b\u00b9)(?= ?\()/g;
+const FUNCTION_NAME = /^[fghFGH](?:inverse)?$/;
 const CONSTANTS = { pi: 'pi', e: 'e', i: 'i', inf: 'inf', infinity: 'inf' };
 export const GREEK = Object.freeze('alpha beta gamma delta epsilon theta lambda mu rho sigma tau phi omega'.split(' '));
 
@@ -427,6 +431,14 @@ export function parse(text, names = NO_NAMES, { thousands = true } = {}) {
   return word ? ['word', word] : new Parser(clean, names).top();
 }
 
+/** What a line with functions of its own means, for people: `f(x) = 2x` is about f, not about f times x. */
+export function parseShown(text, names = NO_NAMES) {
+  if (typeof text !== 'string' || !DEFINES.test(text)) return parse(text, names);
+  const line = text.replace(BACK, '$1inverse');
+  const used = [...line.matchAll(/(?<![A-Za-z])([fghFGH](?:inverse)?) ?\(/g)].map((m) => m[1]);
+  return parse(line, new Set([...names, ...used]));
+}
+
 // --- writing a tree ---------------------------------------------------------
 
 // prettier-ignore
@@ -481,7 +493,8 @@ export function toText(t) {
     case 'deg':
       return `${wrap(a, 10)}°`;
     case 'call':
-      return a === 'factorial' ? `${wrap(b, 11)}!` : `${a}(${t.slice(2).map(toText).join(', ')})`;
+      if (a === 'factorial') return `${wrap(b, 11)}!`;
+      return `${FUNCTION_NAME.test(a) && a.length > 1 ? `${a[0]}^-1` : a}(${t.slice(2).map(toText).join(', ')})`;
     case 'rel':
       return a.split(' ').reduce((out, op, i) => `${out} ${op} ${wrap(t[i + 3], 6)}`, wrap(b, 6));
     case 'not':
@@ -526,6 +539,7 @@ function texCall(name, args) {
   if (name === 'ceil') return `\\left\\lceil ${toTex(a)}\\right\\rceil`;
   if (name === 'factorial') return `${texWrap(a, 11)}!`;
   if (name === 'log' && args.length === 2) return `\\log_{${toTex(b)}}\\left(${toTex(a)}\\right)`;
+  if (FUNCTION_NAME.test(name)) return `${name[0]}${name.length > 1 ? '^{-1}' : ''}\\left(${args.map(toTex).join(', ')}\\right)`; // a line of math defines it
   const head =
     { asin: '\\sin^{-1}', acos: '\\cos^{-1}', atan: '\\tan^{-1}' }[name] ||
     (TEX_FN.includes(name) ? `\\${name}` : `\\operatorname{${name.replaceAll('_', '')}}`);

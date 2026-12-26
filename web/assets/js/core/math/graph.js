@@ -229,6 +229,10 @@ function item(r, line) {
     if (!DASHED.includes(partition(rest, ' ')[0])) throw wrong('Only a segment, a line, a ray or a curve can be dashed.');
     return { ...item(r, rest), label, dashed: true };
   }
+  if (word === 'hollow') {
+    if (partition(rest, ' ')[0] !== 'point') throw wrong('Only a point can be hollow.');
+    return { ...item(r, rest), label, hollow: true };
+  }
   if (word === 'slider') return slider(r, rest);
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
   if (word === 'mark') return { kind: 'mark', parts: rest.split(' or ').map((p) => markPart(r, p)), label };

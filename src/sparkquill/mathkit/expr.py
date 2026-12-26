@@ -10,7 +10,7 @@ import cmath
 import math
 from decimal import ROUND_HALF_UP, Context
 from fractions import Fraction
-from typing import Callable, Iterable
+from typing import Callable, Iterable, Iterator
 
 from ..errors import MathDomainError, MathLimitError, MathSyntaxError
 from .syntax import FUNCTIONS, parse, to_tex, to_text
@@ -842,11 +842,46 @@ def decimal(x: float, digits: int = 10) -> str:
 SAMPLES = (0.7310585786, 1.6487212707, -0.5772156649, 2.2360679775, -1.3247179572, 3.3598856662, 0.2614972128, -2.6854520010)
 
 
+#: Functions that change their rule somewhere, or don't take every number.
+BENDS = frozenset(("abs", "sign", "floor", "ceil", "round", "ln"))
+
+
+def _bends(*parts: Expr) -> list[tuple[str, float]]:
+    """Where a corner lies or a root begins, for parts with one letter: ``|x - 7|`` gives ("x", 7.0)."""
+    out: list[tuple[str, float]] = []
+    seen = False
+    for e in (x for p in parts for x in walk(p)):
+        if not (e.kind == "f" and e.name in BENDS or e.kind == "^" and e.args[1].kind == "n" and e.args[1].args[0].denominator > 1):
+            continue
+        seen, inside = True, e.args[0]
+        names = sorted(letters(inside))
+        if len(names) != 1:
+            continue
+        try:
+            p, q, s = (evalf(inside, {names[0]: v}) for v in (0.0, 1.0, 3.0))
+        except (MathDomainError, MathLimitError, OverflowError, ZeroDivisionError):
+            continue
+        if q != p and abs(p + 3 * (q - p) - s) <= 1e-9 * (abs(p) + abs(q)):
+            place = (names[0], -p / (q - p))
+            if place not in out:
+                out.append(place)
+    return [*out[:12], ("", 0.0)] if seen else []
+
+
+def _samples(names: list[str], bends: list[tuple[str, float]]) -> Iterator[dict[str, float]]:
+    """The points at which two expressions are compared: eight fixed ones, then both sides of every corner, and far outside."""
+    for n in range(len(SAMPLES) if names else 1):
+        yield {name: SAMPLES[(n + 3 * k) % len(SAMPLES)] for k, name in enumerate(names)}
+    for n, (letter, place) in enumerate(bends if names else ()):
+        for step in (0.3719, -0.3719, 2.9173, -2.9173) if letter else (41.3127, -41.3127, 977.3581, -977.3581):
+            yield {name: place + step if name == letter else step * (k + 1) if not letter else SAMPLES[(n + 3 * k) % len(SAMPLES)] for k, name in enumerate(names)}
+
+
 def same_value(a: Expr, b: Expr) -> bool:
     """Whether two expressions are equal for every value of their letters.
 
     Fractions are compared exactly. The rest is multiplied out first, and what still looks different is
-    compared at eight points.
+    compared at eight points, and near every corner, such as the one of ``|x - 7|``.
     """
     if a.key == b.key:
         return True
@@ -861,8 +896,7 @@ def same_value(a: Expr, b: Expr) -> bool:
     names = sorted({*letters(a), *letters(b)})
     imaginary = has(a, "#i") or has(b, "#i")
     good = 0
-    for n in range(len(SAMPLES) if names else 1):
-        env = {name: SAMPLES[(n + 3 * k) % len(SAMPLES)] for k, name in enumerate(names)}
+    for env in _samples(names, [] if imaginary else _bends(a, b)):
         try:
             if imaginary:
                 x, y = eval_complex(a, env), eval_complex(b, env)

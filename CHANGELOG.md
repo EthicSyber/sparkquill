@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.34.0] - 2026-12-26
+
+### Added
+
+- **Algebra 2 from the ground up**, a new track in the Mathematics school. Unit 1, functions, has 13 lessons, AT0 to AT12: what a function is, reading graphs, domain, range, functions in pieces, sliding, flipping and stretching graphs, even and odd, rates of change, composition, inverse functions, one-to-one, and building a function for a question.
+- **Functions**, a deck of 42 questions with typed answers, an algebra 2 lesson quiz with 52 questions, and ten achievements.
+- **Endless functions**: eight kinds of questions with new numbers on every run, on the site and with `sparkquill generate functions`.
+- **Functions in the math tools**: write `f(x) = 2x + 1, f(3)` and ask for a value, for `f(x) = 7`, for `f(g(x))` or for the inverse `f^-1(x)`. New tools: `domain`, `parity` and `rate`.
+- Hollow points in graphs: `hollow point (1, 4)` marks an end that doesn't belong to the curve.
+- Typed answers may start with a name, such as `f(x) = ...` or `f^-1(x) = ...`, and `8 != x` counts the same as `x != 8`.
+
+### Fixed
+
+- Two expressions with absolute values, such as `|x - 7| + 6` and `|x - 6| + 7`, could count as equal when they differ only far from 0. They're now compared on both sides of every corner, and far outside.
+- Equal expressions with roots that need large numbers, such as `sqrt(9x - 90)` and `3sqrt(x - 10)`, are now recognized as equal.
+
 ## [2.33.0] - 2026-12-26
 
 ### Added
@@ -2493,7 +2509,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...HEAD
+[2.34.0]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...v2.34.0
 [2.33.0]: https://github.com/EthicSyber/sparkquill/compare/v2.32.0...v2.33.0
 [2.32.0]: https://github.com/EthicSyber/sparkquill/compare/v2.31.0...v2.32.0
 [2.31.0]: https://github.com/EthicSyber/sparkquill/compare/v2.30.0...v2.31.0

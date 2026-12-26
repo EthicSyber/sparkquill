@@ -54,6 +54,10 @@ _TIMES_TEN = re.compile(r"(?<=[0-9]) ?x ?10 ?\^")  # 4.2x10^-4
 _THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])")
 _TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
 _RELS = ("=", "<", ">", "<=", ">=", "!=")
+#: ``f(x) = ``, ``g(t) = ``: the names a function can have in a line of math.
+DEFINES = re.compile(r"^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)(.+)$", re.S)
+BACK = re.compile(r"(?<![A-Za-z])([fghFGH]) ?(?:\^ ?\(? ?-1 ?\)?|\u207b\u00b9)(?= ?\()")
+_FUNCTION_NAME = re.compile(r"^[fghFGH](?:inverse)?$")
 _CLOSE = {"(": ")]", "[": "])", "{": "}"}
 
 
@@ -463,6 +467,8 @@ def to_text(t) -> str:
     if kind == "call":
         if t[1] == "factorial":
             return _wrap(t[2], 11) + "!"
+        if _FUNCTION_NAME.match(t[1]):
+            return f"{t[1][0]}{'^-1' if len(t[1]) > 1 else ''}({', '.join(to_text(x) for x in t[2:])})"
         return f"{t[1]}({', '.join(to_text(x) for x in t[2:])})"
     if kind == "rel":
         ops = t[1].split(" ")
@@ -556,6 +562,8 @@ def to_tex(t) -> str:
             return _tex_wrap(args[0], 11) + "!"
         if name == "log" and len(args) == 2:
             return rf"\log_{{{to_tex(args[1])}}}\left({to_tex(args[0])}\right)"
+        if _FUNCTION_NAME.match(name):  # one that a line of math defines
+            return rf"{name[0]}{'^{-1}' if len(name) > 1 else ''}\left({', '.join(to_tex(x) for x in args)}\right)"
         head = {"asin": r"\sin^{-1}", "acos": r"\cos^{-1}", "atan": r"\tan^{-1}"}.get(name)
         head = head or (f"\\{name}" if name in _TEX_FN else rf"\operatorname{{{name.replace('_', '')}}}")
         return rf"{head}\left({', '.join(to_tex(x) for x in args)}\right)"

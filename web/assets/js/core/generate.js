@@ -1837,6 +1837,124 @@ function moveScale(rng) {
   );
 }
 
+function fnValue(rng) {
+  const [a, b, c, x] = [nonzero(rng, -3, 3), nonzero(rng, -6, 6), nonzero(rng, -9, 9), -rng.int(2, 5)];
+  const right = a * x * x + b * x + c;
+  return whole(
+    `What is ${f(`f(${x})`)}?`,
+    `f(x) = ${poly([a, b, c])}`,
+    right,
+    [-a * x * x + b * x + c, a * x * x - b * x + c],
+    `Put ${x} in parentheses for every ${f('x')}: ${f(`(${x})^2 = ${x * x}`)}, so the terms are ${a * x * x}, ${b * x} and ${c}. Together they make ${f(right)}.`,
+  );
+}
+
+function fnSolve(rng) {
+  const [first, b, x] = [nonzero(rng, -7, 7), nonzero(rng, -12, 12), nonzero(rng, -9, 9)];
+  const a = abs(first) === 1 ? 8 : first;
+  const y = a * x + b;
+  return xIs(
+    `For which ${f('x')} is ${f(`f(x) = ${y}`)}?`,
+    `f(x) = ${poly([a, b])}`,
+    x,
+    1,
+    [
+      [-x, 1],
+      [a * y + b, 1],
+    ],
+    `You know what comes out, so solve ${f(`${poly([a, b])} = ${y}`)}: ${f(`${poly([a, 0])} = ${y - b}`)}, and ${f(`x = ${x}`)}.`,
+  );
+}
+
+function fnDomain(rng) {
+  const [a, x] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9)];
+  const inside = poly([a, -a * x]);
+  const [way, other] = a > 0 ? ['>=', '<='] : ['<=', '>='];
+  const tex = (sign, n) => `x ${SIGN_TEX[sign]} ${n}`;
+  return math(
+    "What's the domain? Write it as an inequality.",
+    `f(x) = ${ROOT}{${inside}}`,
+    tex(way, x),
+    `x ${way} ${x}`,
+    [tex(other, x), tex(way, -x), tex(other, -x)],
+    `The part under the root has to be 0 or more: ${f(`${inside} ${SIGN_TEX['>=']} 0`)}.${a < 0 ? ' Dividing by a negative number turns the sign around.' : ''}`,
+  );
+}
+
+function fnRange(rng) {
+  const [h, k, down] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const [way, other] = down ? ['<=', '>='] : ['>=', '<='];
+  const tex = (sign, n) => `y ${SIGN_TEX[sign]} ${n}`;
+  return math(
+    `What's the range? Write it as an inequality with ${f('y')}.`,
+    `f(x) = ${down ? '-' : ''}(${poly([1, -h])})^2 ${k < 0 ? '-' : '+'} ${abs(k)}`,
+    tex(way, k),
+    `y ${way} ${k}`,
+    [tex(other, k), tex(way, -k), tex(way, h === k ? h + 1 : h), tex(other, -k)],
+    `The parabola opens ${down ? 'downward' : 'upward'}, and its vertex is ${f(`(${h}, ${k})`)}. So ${k} is the ${down ? 'largest' : 'smallest'} result.`,
+  );
+}
+
+function fnSlide(rng) {
+  const [start, shape] = rng.pick([
+    ['x^2', (x) => `(${x})^2`],
+    ['|x|', (x) => `|${x}|`],
+    [`${ROOT}{x}`, (x) => `${ROOT}{${x}}`],
+  ]);
+  let side = nonzero(rng, -9, 9);
+  const height = nonzero(rng, -9, 9);
+  if (abs(side) === abs(height)) side += side > 0 ? 1 : -1;
+  const tex = (s, k) => `y = ${shape(poly([1, -s]))} ${k < 0 ? '-' : '+'} ${abs(k)}`;
+  return math(
+    `The graph is moved ${abs(side)} to the ${side > 0 ? 'right' : 'left'} and ${abs(height)} ${height > 0 ? 'up' : 'down'}. What's the new equation? Write it as y = ...`,
+    `y = ${start}`,
+    tex(side, height),
+    tex(side, height).replace(`${ROOT}{`, 'sqrt(').replace('}', ')'),
+    [tex(-side, height), tex(height, side), tex(side, -height)],
+    `The move to the side goes inside, with the other sign: ${f(poly([1, -side]))}. The move up or down is added at the end.`,
+  );
+}
+
+function fnChain(rng) {
+  const [a, b, c, x] = [rng.int(2, 5), nonzero(rng, -9, 9), nonzero(rng, -5, 5), nonzero(rng, -4, 4)];
+  const inner = x + c;
+  const first = inner * inner;
+  const right = a * first + b;
+  return whole(
+    `What is ${f(`f(g(${x}))`)}?`,
+    `f(x) = ${poly([a, b])}, \\quad g(x) = (${poly([1, c])})^2`,
+    right,
+    [(a * x + b + c) ** 2, (a * x + b) * first, a * inner + b],
+    `From the inside to the outside: ${f(`g(${x}) = ${first}`)}, and ${f(`f(${first}) = ${right}`)}.`,
+  );
+}
+
+function fnRate(rng) {
+  const [a, c] = [rng.int(-4, 6), rng.int(1, 9)];
+  const b = a + rng.int(2, 5);
+  const [p, q] = [a * a + c, b * b + c];
+  return length(
+    `What's the average rate of change of ${f(`f(x) = x^2 + ${c}`)} from ${a} to ${b}?`,
+    a + b,
+    [q - p, b - a, 0 - a - b],
+    `The height changes from ${p} to ${q}, so by ${q - p}, and ${f('x')} changes by ${b - a}: ${f(`${q - p} ${OVER} ${b - a} = ${a + b}`)}.`,
+  );
+}
+
+function fnInverse(rng) {
+  const [a, b] = [rng.int(2, 9), nonzero(rng, -12, 12)];
+  const name = 'f^{-1}(x)';
+  const top = poly([1, -b]);
+  return math(
+    "What's the inverse function?",
+    `f(x) = ${poly([a, b])}`,
+    `${name} = \\frac{${top}}{${a}}`,
+    `(${top})/${a}`,
+    [`${name} = \\frac{x}{${a}} ${b > 0 ? '-' : '+'} ${abs(b)}`, `${name} = \\frac{${poly([1, b])}}{${a}}`, `${name} = \\frac{1}{${poly([a, b])}}`],
+    `Undo the last step first: ${b > 0 ? 'subtract' : 'add'} ${abs(b)}, then divide by ${a}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -1973,6 +2091,14 @@ export const KINDS = Object.freeze({
   'move-mirror': kind('coordinates', 'Reflections', 'entry', moveMirror),
   'move-turn': kind('coordinates', 'Turns', 'intermediate', moveTurn),
   'move-scale': kind('coordinates', 'Larger and smaller', 'entry', moveScale),
+  'fn-value': kind('functions', 'Values', 'entry', fnValue),
+  'fn-solve': kind('functions', 'Values', 'entry', fnSolve),
+  'fn-domain': kind('functions', 'Domain and range', 'intermediate', fnDomain),
+  'fn-range': kind('functions', 'Domain and range', 'intermediate', fnRange),
+  'fn-slide': kind('functions', 'Moving graphs', 'intermediate', fnSlide),
+  'fn-chain': kind('functions', 'One after another', 'entry', fnChain),
+  'fn-rate': kind('functions', 'Average rate of change', 'entry', fnRate),
+  'fn-inverse': kind('functions', 'Inverse functions', 'intermediate', fnInverse),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

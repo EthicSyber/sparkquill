@@ -922,6 +922,16 @@ factor(x^2+4) | factor(x^2+3x+1) | factor(a*x+a*y+b*x+b*y) | factor(x^2-y^2) | f
 factor(x^3*y-x*y^3) | factor(x*y+2x+3y+6) | factor(x^2-2) | factor(x^6-1) | simplify((x^2-9)/(x^2+5x+6)) | simplify((x^2-x)/(x-1)) | together(1/(x-1)-1/(x+1)) | simplify((2x^2-8)/(x^2+4x+4)) | simplify((3-x)/(x-3))
 simplify((x^2-y^2)/(x-y)) | (x^2-1)/(x-1) | solve(2x^2=8x) | x^2+x-12=0 | 6x^2+x-2=0 | x^3+3x^2-4x-12=0 | (x^2-4)/(x-2)=5 | x^2-6x+9=0 | (x+1)(x-2)=x+1 | x^2-y^2=0
 integrate(x^4, x, 0, 43) | integrate(7x^4 - 5x^3, x, 27, 43) | integrate(x^9, x, -430, 43) | integrate(e^x, x, 0, 30) | integrate(1/x, x, 1, 10^6) | integrate(1/x, x, -1, 1)
+f(x) = 2x + 1, f(3) | f(x) = 2x + 1 | f(x)=x^2, g(x)=x+1, f(g(x)) | f(x)=x^2, g(x)=x+1; g(f(3)) | f(x)=2x+1, f(x)=7 | f(x)=2x+1, f^-1(7) | f(x)=2x+1, f⁻¹(x) | f(x)=x^2, f^-1(4) | f(x)=2x+1, g(2) | f(x)=f(x)+1
+f(x)=sqrt(x-2), domain(f(x)) | f(x)=1/x, g(x)=x-3, domain(f(g(x))) | domain(sqrt(x-2)/(x-5)) | domain((x^2-4)/(x-2)) | domain(1/(x^2-9)) | domain(ln(x)/x) | domain(3x+1) | domain(tan(x)) | domain(sqrt(x^2-9)) | domain(sqrt(-1-x^2))
+domain(1/(x^2+1)) | domain(sqrt(5-2x)) | domain(1/sqrt(x)) | domain(x^(-2)) | domain(1/0) | domain(sqrt(x)-sqrt(x)) | domain(x/x) | domain(sqrt(x+y)) | domain(asin(2x)) | domain(1/(1/x-1))
+parity(x^3-4x) | parity(x^2+1) | parity(x^2+x) | parity(1/x) | parity(sqrt(x)) | parity(0) | parity(5) | rate(x^2,1,4) | rate(x^2,x,x+h) | f(x)=x^2+x,rate(f(x),x,x+h)
+rate(1/x,0,1) | rate(x,2,2) | inverse(sqrt(x-1)) | inverse(3-sqrt(x)) | inverse((x+1)/(x-2)) | inverse(x^3+1) | inverse(x^2) | inverse(5) | f(x)=x^2,(f(x+h)-f(x))/h | f(x)=1/x, f(f(x))
+f(x)=x+1, f(f(f(x))) | f(x) = x^2, f(2) + f(3) | f(x)=x^2, [f(1), f(2)] | f(x)=x^2, 2f(3) | f(x)=x^2, f(3)^2 | f(x)=x^2, f 3 | f(x)=x, f(1,2) | f(x)=x^2, f(x) > 4 | f(x)=x^2, table(f(x),0,3) | f(t)=3t, f(x)
+f(x)=x^2, diff(f(x)) | f(x)=3, f(7) | f(x)= | f(x)==3 | f(x)=3-2sqrt(x), f^-1(1) | f(x)=2x+1, f^-1(x) | f(x)=x+1, f(f^-1(5)) | f(x)=2,  | domain(root(x,4)+cbrt(x)) | inverse(2sqrt(x+1)-5)
+f(x)=x^2+x+x^2+x, g(x)=f(x)*f(x)*f(x)*f(x), h(x)=g(x)*g(x)*g(x)*g(x), F(x)=h(x)*h(x)*h(x)*h(x)*h(x)*h(x)*h(x)*h(x), F(2) | F(x)=x, F(3) | domain(x^x) | domain(2^x) | domain(x^(1/2)/x) | f(x)=x^2, g(t)=t-1, f(g(t))=9 | f(x) = x^2, f(1,000) | domain(x!) | domain(5) | f(x)=sqrt(x), f^-1(-3)
+f(x)=sqrt(x), f^-1(3) | f(x)=1/x, f^-1(0) | f(x)=x^3, f^-1(8) | f(x)=x^3, f^-1(y+1)
+parity(|x|) | inverse(-sqrt(x + 4) + 1) | domain(sqrt(x)/(x^2 - 5x + 6))
 2 + | (1 + 2 | foo(3) | solve() | 5 5 | x + "a" | 2x = | gcd(1.5, 2) | [1, 2] + 3 | det([[1, 2, 3]]) | 10^10^10 | 999999!
 """
 
@@ -939,11 +949,17 @@ MATH_ANSWERS = [
     ("4.2*10^-4", "0.00042", "scientific", 0), ("4.2 x 10^-4", "0.00042", "scientific", 0), ("4.2 × 10⁻⁴", "0.00042", "scientific", 0),
     ("42*10^-5", "0.00042", "scientific", 0), ("0.00042", "0.00042", "scientific", 0), ("10^5", "100000", "scientific", 0), ("-3*10^2", "-300", "scientific", 0),
     ("[1, 2]", "[1, 2]", "any", 0),
+    ("f(x) = 2x + 1", "2x + 1", "any", 0), ("g^-1(x) = (x - 1)/2", "x/2 - 1/2", "any", 0), ("f⁻¹(x) = x + 1", "f(x) = x + 1", "any", 0), ("f(g(x)) = x^2", "x^2", "any", 0),
+    ("f(x) = 2x + 1", "2x + 2", "any", 0), ("2x + 1", "f(x) = 2x + 1", "simplest", 0), ("f(x) =", "3", "any", 0), ("x != 3 and x != -3", "x != -3 and x != 3", "any", 0),
+    ("x < 3 or x > 3", "x != 3", "any", 0), ("x != 3", "x > 3", "any", 0), ("f(3) = 7", "7", "any", 0), ("f(g(-2)) = 1/2", "0.5", "any", 0), ("f(3) = 8", "7", "any", 0), ("8 != x", "x != 8", "any", 0), ("8 ≠ x", "x != 7", "any", 0),
+    ("|x - 7| + 6", "|x - 6| + 7", "any", 0), ("|x - 7| + |x - 6|", "2x - 13", "any", 0), ("|7 - x|", "|x - 7|", "any", 0), ("sqrt(9x - 90)", "3sqrt(x - 10)", "any", 0),
+    ("|x - 40|", "40 - x", "any", 0), ("sqrt(x^2 - 100)", "x - 10", "any", 0), ("|x^2 - 900|", "900 - x^2", "any", 0), ("|a - 12| + b", "b + 12 - a", "any", 0),
 ]
 
 MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
             "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", "",
             "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|",
+            "\\begin{cases} x + 1 & \\text{for } x < 0 \\\\ 2 & \\text{for } x \\ge 0 \\end{cases}", "f^{-1}(x)", "(f \\circ g)(x)",
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
@@ -956,6 +972,7 @@ MATH_GRAPHS = [
     "alt: x\ngrid: some\nequal 4 (0, 0) (1, 1)\nray (0, 0)\nsegment 2 (0, 0) (1, 1)",
     "alt: x\nmark x > 2", "alt: x\nnumber line: 0..5\nmark x\nmark 1 > x > 0\nmark x != 2",
     "alt: A cylinder.\ngrid: none\nsegment (0, 0) (0, 3)\ndashed segment (0, 0) (4, 0) \"r\"\ndashed curve (4cos(t), sin(t)) for t in 0..pi",
+    "alt: A jump.\ny = 1 for -3..0\nhollow point (0, 1)\nhollow point A = (0, 2) \"open\"", "alt: x\nhollow line (0, 0) (1, 1)\nhollow\nhollow point 3",
     "alt: x\ndashed point (0, 0)\ndashed\ndashed dashed line (0, 0) (1, 1)\ndashed segment (0, 0)",
 ]
 

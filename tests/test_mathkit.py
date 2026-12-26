@@ -33,6 +33,9 @@ FACTS = [
     ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
     ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
     ("extremes(x^4 - x^2 + x)", "[-0.8846461771]"),
+    ("f(x) = 2x + 1, f(3)", "7"), ("f(x) = x^2, g(x) = x + 1; f(g(2))", "9"), ("f(x) = x^2, g(x) = x + 1, g(f(2))", "5"), ("f(x) = 2x + 1, f(x) = 7", "x = 3"), ("f(x) = 2x + 1, f^-1(7)", "3"),
+    ("domain((x^2 - 4)/(x - 2))", "x != 2"), ("domain(sqrt(x - 2)/(x - 5))", "2 <= x < 5 or x > 5"), ("domain(1/(x^2 + 1))", "all real numbers"), ("domain(sqrt(-1 - x^2))", "no solution"),
+    ("parity(x^3 - 4x)", "odd"), ("parity(|x| + 1)", "even"), ("parity(x^2 + x)", "neither"), ("rate(x^2, 1, 4)", "5"), ("f(x) = x^2, (f(x + h) - f(x))/h", "h + 2x"), ("inverse(sqrt(x - 1))", "x^2 + 1"),
     ("scientific(-320000)", "-3.2*10^5"), ("4.2x10^3", "4200"),
 ]
 
@@ -79,6 +82,35 @@ def test_a_line_can_be_dashed():
     assert [(i["kind"], i["label"], i.get("dashed", False)) for i in items] == [("segment", "r", True), ("curve", "", True), ("segment", "", False)]
     with pytest.raises(GraphError, match="can't be drawn"):
         parse_graph("alt: x\ndashed point (0, 0)")
+
+
+def test_a_point_can_be_hollow():
+    items = parse_graph('alt: A jump.\nhollow point (0, 1)\npoint (0, 2)\nhollow point A = (1, 1) "end"')["items"]
+    assert [(i["kind"], i["label"], i.get("hollow", False)) for i in items] == [("point", "", True), ("point", "", False), ("point", "end", True)]
+    with pytest.raises(GraphError, match="can't be drawn"):
+        parse_graph("alt: x\nhollow line (0, 0) (1, 1)")
+
+
+@pytest.mark.parametrize("line,words", [
+    ("f(x) = 2x, g(3)", "Nothing says what g does"), ("f(x) = f(x) + 1", "by itself"), ("f(x) = x^2, f^-1(4)", "no inverse function"), ("f(x) = sqrt(x), f^-1(-3)", "never gives -3"),
+    ("f(x) = x, f(1, 2)", "one value"), ("rate(x, 2, 2)", "different"), ("domain(x + y)", "one letter"), ("domain(tan(x))", "domain of tan"),
+    ("f(x) = " + "+".join(["x"] * 60) + ", g(x) = " + "+".join(["f(x)"] * 60) + ", h(x) = " + "+".join(["g(x)"] * 60) + ", h(1)", "too long"),
+])
+def test_functions_say_what_is_wrong(line, words):
+    with pytest.raises(MathError, match=words):
+        run(line)
+
+
+def test_a_function_shows_what_was_put_in():
+    result = run("f(x) = x^2 + 1, f(3)")
+    assert result.steps[0][0] == "Put in what the function does." and result.to_dict()["steps"][0]["text"] == "3^2 + 1"
+    assert result.to_dict()["typed"] == "f\\left(x\\right) = x^{2} + 1,\\; f\\left(3\\right)"
+    assert "x >= 0" in run("inverse(sqrt(x))").note and "f(3)" in run("f(x) = 2x").note
+
+
+def test_the_name_of_a_function_is_not_part_of_an_answer():
+    assert check_answer("f(x) = 2x + 1", "2x + 1") == "right" and check_answer("f^-1(x) = 2x", "2x") == "right"
+    assert check_answer("f(x) = 2x + 1", "2x") == "wrong"
 
 
 def test_a_graph_says_what_is_wrong_and_where():
@@ -134,7 +166,7 @@ def typed(text):
                  (r"\begin{cases}", ""), (r"\end{cases}", "")):
         tex = tex.replace(a, b)
     tex = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", tex)
-    return re.sub(r"\^\{(\d+)\}", r"^\1", re.sub(r"\\sqrt\{(\w+)\}", r"sqrt(\1)", tex)).strip()
+    return re.sub(r"\^\{(-?\d+)\}", r"^\1", re.sub(r"\\sqrt\{([^{}]+)\}", r"sqrt(\1)", tex)).strip()
 
 
 def angle_of(prompt: str) -> int:
@@ -206,6 +238,31 @@ def length_of(prompt: str) -> str:
     return f"{a}/{c}" if "sine" in prompt and "cosine" not in prompt else f"{b}/{c}" if "cosine" in prompt else f"{a}/{b}"
 
 
+def function_answer(prompt: str) -> str:
+    """The answer to a question about a function, worked out by the math tools from the words of the question alone."""
+    ask, _, rule = prompt.rpartition("\n\n")
+    words = [typed(f"$`{f}`$") for f in re.findall(r"\$`(.*?)`\$", ask or prompt)]
+    if "average rate" in prompt:
+        a, b = re.search(r"from (-?\d+) to (-?\d+)", prompt).groups()
+        return run(f"rate({words[0].split(' = ')[1]}, {a}, {b})").text
+    defs = typed(rule).replace(r"\quad", "")
+    body = defs.split(" = ", 1)[1]
+    if "For which" in ask:
+        return run(f"{defs}, {words[1]}").text
+    if "domain" in ask:
+        return run(f"domain({body})").text
+    if "range" in ask:  # the height of the vertex, and whether it's a top or a bottom
+        height = re.findall(r"-?\d+", run(f"vertex({body})").text)[1]
+        return f"y {'<=' if run(f'{defs}, f(1000)').text.startswith('-') else '>='} {height}"
+    if "inverse" in ask:
+        return run(f"{defs}, f^-1(x)").text
+    if "moved" in ask:
+        size, side, up, way = re.search(r"moved (\d+) to the (\w+) and (\d+) (\w+)", ask).groups()
+        inside = f"x {'-' if side == 'right' else '+'} {size}"
+        return f"y = {run(f'subs({body}, x = {inside})').text} {'+' if way == 'up' else '-'} {up}"
+    return run(f"{defs}, {words[0]}").text
+
+
 @pytest.mark.parametrize("kind", MATH_KINDS)
 def test_generated_math_is_right(kind):
     """The solver gets the right answer from the prompt alone, and no wrong choice is equal to it."""
@@ -216,6 +273,12 @@ def test_generated_math_is_right(kind):
         if kind.startswith(("right-", "area-", "solid-")) or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
             solved = run(length_of(q["prompt"])).text
             assert len({typed(c["text"]) for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("fn-"):
+            solved = function_answer(q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue

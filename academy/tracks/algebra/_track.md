@@ -134,4 +134,4 @@ After each lesson, take its quiz. Then play [Endless equations](/decks/generate:
 
 ### What comes next
 
-You've reached the end of this track. Next is [Geometry from the ground up](/tracks/geometry), which uses the equations from unit 1. Later come algebra 2, trigonometry and calculus, each built on the one before.
+You've reached the end of this track. Next is [Geometry from the ground up](/tracks/geometry), which uses the equations from unit 1. [Algebra 2 from the ground up](/tracks/algebra-2) goes on right where this track ends. Later come trigonometry and calculus, each built on the one before.

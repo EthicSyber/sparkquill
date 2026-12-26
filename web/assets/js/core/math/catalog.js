@@ -181,6 +181,33 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "domain",
+    "call": "domain(function)",
+    "topic": "Algebra",
+    "about": "The numbers you can put in.",
+    "example": "domain(sqrt(x - 2)/(x - 5))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "parity",
+    "call": "parity(function)",
+    "topic": "Algebra",
+    "about": "Whether a function is even, odd or neither.",
+    "example": "parity(x^3 - 4x)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rate",
+    "call": "rate(function, from, to)",
+    "topic": "Algebra",
+    "about": "The average rate of change between two places.",
+    "example": "rate(x^2, 1, 4)",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "table",
     "call": "table(expression, from, to, step)",
     "topic": "Algebra",

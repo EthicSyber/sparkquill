@@ -25,6 +25,9 @@ from sparkquill.mathkit.graph import parse_graph
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = [p.parent for p in sorted((ROOT / "academy" / "tracks").glob("*/_track.md")) if parse_front_matter(p.read_text(encoding="utf-8"))[0]["school"] == "Mathematics"]
 LESSONS = [page for track in TRACKS for page in sorted(track.glob("[0-9]*.md"))]
+#: The lessons about functions have checks of their own in test_function_lessons.py.
+FUNCTIONS = [p for p in LESSONS if p.parent.name == "algebra-2" and int(p.name[:2]) <= 12]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
@@ -448,39 +451,42 @@ def test_a_system_is_solved_by_the_pair_after_it(path):
         assert any(all(fits(e, p, names) for e in equations) for p in [*pairs, tuple(in_words[:2])] if len(p) == 2), f"{path.name}: {system}"
 
 
-@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", SOLVED, ids=lambda p: p.stem)
 def test_every_line_of_a_worked_example_follows(path):
     text = path.read_text(encoding="utf-8")
     for match in BLOCK.finditer(text):
-        if r"\approx" in match.group(1):
-            assert_close(match.group(1), path.name)
-            continue
-        if r"\text" in match.group(1).split("&&")[0] or r"\begin{cases}" in match.group(1):
-            continue  # words, or a system: see below
-        if NAMED.search(match.group(1)):
-            continue
-        found = rows(match.group(1))
-        if len(found) == 1 or found[1].startswith("&="):  # a chain: a = b = c
-            parts = [typed(p) for p in " ".join(found).split("=")]
-            if len(found) == 1 and len(parts) <= 2 and letters(typed(found[0])) and ("±" in parts[-1] or len(parts) == 2 and not is_same(*parts)):
-                continue  # an equation to solve, or a formula, shown on its own
-            if len(parts) > 2 and re.fullmatch("[a-z]", parts[0].strip()):  # m = ..., the name of a value
-                del parts[0]
-            if len(parts) > 1 and letters(parts[0]) and not letters(parts[1]):  # "For x = -2:", and then the number is put in
-                name, value = typed(INLINE.findall(text[: match.start()])[-1]).split("=")
-                parts[0] = run(f"subs({parts[0]}, {name} = {value})").text
-            for a, b in zip(parts, parts[1:]):
-                assert_same_value(a, b, path.name)
-        elif not letters(typed(" ".join(found))):  # a list of facts
-            for row in found:
-                assert run(typed(row)).text == "true", f"{path.name}: {row}"
-        elif is_inequality(typed(" ".join(found))):
-            assert_same_inequalities([typed(row) for row in found], path.name)
-        else:
-            assert_same_solutions([typed(row) for row in found], path.name)
+        check_worked(match.group(1), text[: match.start()], path.name)
 
 
-@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+def check_worked(block: str, before: str, where: str) -> None:
+    """The rows of a ``math`` block follow from each other. ``before`` is the text above it."""
+    if r"\approx" in block:
+        assert_close(block, where)
+        return
+    if r"\text" in block.split("&&")[0] or r"\begin{cases}" in block or NAMED.search(block):
+        return  # words, a system (see below), or the names of angles
+    found = rows(block)
+    if len(found) == 1 or found[1].startswith("&="):  # a chain: a = b = c
+        parts = [typed(p) for p in " ".join(found).split("=")]
+        if len(found) == 1 and len(parts) <= 2 and letters(typed(found[0])) and ("±" in parts[-1] or len(parts) == 2 and not is_same(*parts)):
+            return  # an equation to solve, or a formula, shown on its own
+        if len(parts) > 2 and re.fullmatch("[a-z]", parts[0].strip()):  # m = ..., the name of a value
+            del parts[0]
+        if len(parts) > 1 and letters(parts[0]) and not letters(parts[1]):  # "For x = -2:", and then the number is put in
+            name, value = typed(INLINE.findall(before)[-1]).split("=")
+            parts[0] = run(f"subs({parts[0]}, {name} = {value})").text
+        for a, b in zip(parts, parts[1:]):
+            assert_same_value(a, b, where)
+    elif not letters(typed(" ".join(found))):  # a list of facts
+        for row in found:
+            assert run(typed(row)).text == "true", f"{where}: {row}"
+    elif is_inequality(typed(" ".join(found))):
+        assert_same_inequalities([typed(row) for row in found], where)
+    else:
+        assert_same_solutions([typed(row) for row in found], where)
+
+
+@pytest.mark.parametrize("path", SOLVED, ids=lambda p: p.stem)
 def test_every_answer_solves_its_problem(path):
     _, text = parse_front_matter(path.read_text(encoding="utf-8"))
     lists = ANSWERS.findall(text)
@@ -545,7 +551,7 @@ def test_formulas_with_numbers_are_true(path):
 def test_a_graph_shows_what_its_title_says(path):
     for block in re.findall(r"^```graph\n(.*?)\n```$", path.read_text(encoding="utf-8"), re.S | re.M):
         title = re.search(r"^title: (.+)$", block, re.M)
-        if title and is_inequality(title[1]):
+        if title and is_inequality(title[1]) and "=" not in re.sub("[<>]=", "", title[1]):
             drawn = re.search(r"^(?:mark )?([-xy0-9].*[<>=].*)$", re.sub(r"^\w[\w ]*:.*$", "", block, flags=re.M), re.M)
             assert_same_inequalities([title[1], drawn[1]], f"{path.name}: {title[1]}")
 

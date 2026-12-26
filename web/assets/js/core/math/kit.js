@@ -2,7 +2,7 @@
 import { provideMathKit } from '../mathkit.js';
 import { answerProblem, bestCheck } from './answer.js';
 import { graphProblem } from './graph.js';
-import { parse, toTex } from './syntax.js';
+import { parseShown, toTex } from './syntax.js';
 import { mathProblem, parseTex, plainText } from './tex.js';
 
-provideMathKit(Object.freeze({ answerProblem, bestCheck, graphProblem, mathProblem, parse, parseTex, plainText, toTex }));
+provideMathKit(Object.freeze({ answerProblem, bestCheck, graphProblem, mathProblem, parse: parseShown, parseTex, plainText, toTex }));

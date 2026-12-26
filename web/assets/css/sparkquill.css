@@ -1530,6 +1530,12 @@ math .math-cases mtd {
   fill: var(--text);
 }
 
+.graph__point--hollow {
+  fill: var(--well);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
 .graph__handle {
   cursor: grab;
   touch-action: none;

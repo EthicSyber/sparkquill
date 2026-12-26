@@ -2,12 +2,12 @@
 import { MathError } from '../errors.js';
 import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
-import { NAMES, solutionsOf } from './tools.js';
+import { NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
 
 /** Tools whose first value is worth a graph. */
 const DRAWN = new Set(
-  'simplify expand factor together solve nsolve square inverse table diff integrate nint limit taylor extremes tangent subs ode'.split(' '),
+  'simplify expand factor together solve nsolve square inverse domain parity rate table diff integrate nint limit taylor extremes tangent subs ode'.split(' '),
 );
 const REACH = 10;
 
@@ -61,7 +61,7 @@ function inequalityOf(t) {
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
-    let t = parse(text, NAMES);
+    let t = withFunctions(text)?.t ?? parse(text, NAMES);
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
     if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];

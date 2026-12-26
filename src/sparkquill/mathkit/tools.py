@@ -7,6 +7,7 @@ signatures, summaries and examples) is generated from :data:`TOOLS` by ``scripts
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from fractions import Fraction as Q
 from typing import Any, Callable
@@ -20,7 +21,7 @@ from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
                    tree_of)
-from .syntax import parse, to_tex, to_text
+from .syntax import BACK, DEFINES, MAX_MATH, parse, plain_input, to_tex, to_text
 
 
 @dataclass(frozen=True)
@@ -520,8 +521,130 @@ def t_inverse(e):
     s = al.solve(e, sym("y"), x)
     if not s.exact:
         raise MathUnsolvedError("SparkQuill can't undo this function.")
-    out = [subs(v, {"y": sym(x)}) for v in s.exact]
-    return Answer(out[0] if len(out) == 1 else out, s.steps, "" if len(out) == 1 else "It is not one-to-one, so each part has its own inverse.")
+    out = [simplify(subs(v, {"y": sym(x)})) for v in s.exact]
+    if len(out) > 1:
+        return Answer(out, s.steps, "It is not one-to-one, so each part has its own inverse.")
+    return Answer(out[0], s.steps, _inverse_note(e, x))
+
+
+def _inverse_note(e: Expr, x: str) -> str:
+    """The inverse of an even root only takes what the root can give."""
+    p = coef = None
+    if letters(e) == [x] and has(e, x):
+        parts = [t for t in terms_of(e) if has(t, x)]
+        if len(parts) == 1:
+            factors = parts[0].args if parts[0].kind == "*" else (parts[0],)
+            fs = [f for f in factors if has(f, x)]
+            coef = mul(*(f for f in factors if not has(f, x)))
+            p = fs[0] if len(fs) == 1 and fs[0].kind == "^" and is_num(fs[0].args[1]) and fs[0].args[1].args[0].denominator % 2 == 0 else None
+    if p is None or not is_num(coef) or p.args[1].args[0] < 0:
+        return ""
+    end = simplify(sub(e, parts[0]))
+    return f"Only for {x} {'>=' if coef.args[0] > 0 else '<='} {to_text(tree_of(end))}: the function never gives anything {'less' if coef.args[0] > 0 else 'more'}."
+
+
+def _needs(t, out: list) -> None:
+    """What has to be true so that every part of a tree has a value: (words, relation)."""
+    kind = t[0]
+    for x in t[1:]:
+        if isinstance(x, tuple):
+            _needs(x, out)
+    zero = ("num", "0")
+    if kind == "div":
+        out.append(("You can't divide by 0.", ("rel", "!=", t[2], zero)))
+    elif kind == "pow":
+        p = _number(t[2])
+        if letters(p):
+            if letters(_number(t[1])):
+                out.append(("With a letter in the exponent, what is raised has to be above 0.", ("rel", ">", t[1], zero)))
+        elif is_num(p):
+            q = p.args[0]
+            if q.denominator % 2 == 0:
+                out.append(("An even root needs a number that isn't negative" + (", and you can't divide by 0." if q < 0 else "."), ("rel", ">" if q < 0 else ">=", t[1], zero)))
+            elif q < 0:
+                out.append(("You can't divide by 0.", ("rel", "!=", t[1], zero)))
+    elif kind == "call":
+        name, a = t[1], t[2]
+        if name == "sqrt" or name == "root" and is_int(_number(t[3])) and _int(_number(t[3])) % 2 == 0:
+            out.append(("An even root needs a number that isn't negative.", ("rel", ">=", a, zero)))
+        elif name in ("ln", "log"):
+            out.append(("A logarithm needs a number above 0.", ("rel", ">", a, zero)))
+        elif name in ("asin", "acos"):
+            out.append((f"{name} needs a number from -1 to 1.", ("rel", "<= <=", ("neg", ("num", "1")), a, ("num", "1"))))
+        elif name not in ("abs", "cbrt", "root", "exp", "sin", "cos", "atan", "sinh", "tanh", "cosh", "asinh", "floor", "ceil", "sign"):
+            raise MathUnsolvedError(f"SparkQuill can't find the domain of {name}.", hint="Draw it to see where it has a value.")
+
+
+def t_domain(t):
+    """The domain, from what was typed: a fraction that cancels still has no value where its denominator is 0."""
+    if t[0] == "call" and t[1] in BY_NAME:
+        t = tree(_call(t).value)
+    e = _number(t)
+    x = al.pick_letter(e) if letters(e) else (sorted(_letters_in(t)) or ["x"])[0]
+    if len(_letters_in(t)) > 1:
+        raise MathUnsolvedError("A domain is found for one letter.")
+    needs: list = []
+    _needs(t, needs)
+    steps, found, seen = [], [], set()
+    for words, rel in needs:
+        if to_text(rel) in seen:
+            continue
+        seen.add(to_text(rel))
+        if not _unknowns(rel):
+            if _holds(rel):
+                continue
+            return Answer(("word", "no solution"), [(words, rel)], "It has no value for any number.")
+        s = _solve_parts(rel, x)
+        steps.append((words, rel))
+        if to_text(s.tree()) != to_text(rel):
+            steps.append(("This gives:", _without_points(s)))
+        found.append(s)
+    if not found:
+        return Answer(("word", "all real numbers"), note="Every number can be put in.")
+    out = al.combine("and", found, x) if len(found) > 1 else found[0]
+    if len(found) > 1:
+        steps.append(("All of that has to be true at once.", _without_points(out)))
+    return Answer(_without_points(out), steps)
+
+
+def _letters_in(t) -> set[str]:
+    return {t[1]} if t[0] == "sym" else set().union(*(_letters_in(x) for x in t if isinstance(x, tuple)))
+
+
+def _without_points(s):
+    """All numbers but a few are shown as ``x != 2 and x != 5``."""
+    rs = s.ranges
+    if s.everything or not rs or len(rs) < 2 or rs[0][0].key != al.NEG_INF.key or rs[-1][1].key != "#inf" or any(a[1].key != b[0].key for a, b in zip(rs, rs[1:])):
+        return s.tree()
+    out = [("rel", "!=", ("sym", s.letter), tree_of(r[1])) for r in rs[:-1]]
+    return out[0] if len(out) == 1 else ("and", *out)
+
+
+def t_parity(e):
+    e = _expr(e)
+    x = al.pick_letter(e)
+    turned = simplify(subs(e, {x: neg(sym(x))}))
+    same, opposite = is_zero(simplify(sub(turned, e))), is_zero(simplify(add(turned, e)))
+    steps = [(f"Put -{x} in place of {x} and simplify.", tree_of(turned))]
+    if same and opposite:
+        return Answer("even and odd", steps, "Only the function that is 0 everywhere is both.")
+    if same:
+        return Answer("even", steps, "Nothing changed, so the graph is the same on both sides of the y-axis.")
+    if opposite:
+        return Answer("odd", steps, "Only the sign changed, so the graph looks the same after half a turn around the origin.")
+    return Answer("neither", steps, f"That is neither what you started with nor its opposite, {to_text(tree_of(simplify(neg(e))))}.")
+
+
+def t_rate(e, a, b):
+    e, a, b = _expr(e), _expr(a), _expr(b)
+    if same_value(a, b):
+        raise MathDomainError("The two places have to be different.", hint="Between a place and itself, nothing changes.")
+    x = al.pick_letter(e)
+    low, high = simplify(subs(e, {x: a})), simplify(subs(e, {x: b}))
+    up, along = simplify(sub(high, low)), simplify(sub(b, a))
+    steps = [("Work out the value at both places.", ("seq", tree_of(low), tree_of(high))),
+             ("Divide the change of the value by the change of the letter.", ("div", tree_of(up), tree_of(along)))]
+    return Answer(simplify(div(up, along)), steps)
 
 
 def t_table(e, low, high, step=ONE):
@@ -1320,6 +1443,9 @@ TOOLS = (
     _t(1, "coefficients(polynomial, letter)", "The numbers in front of the powers, highest first.", "coefficients(4x^3 - x + 7)", t_coefficients, 1, 2),
     _t(1, "polydiv(a, b)", "One polynomial divided by another: quotient and remainder.", "polydiv(x^3 - 1, x - 2)", t_polydiv, 2),
     _t(1, "inverse(function)", "The function that undoes another.", "inverse(2x + 3)", t_inverse, 1),
+    _t(1, "domain(function)", "The numbers you can put in.", "domain(sqrt(x - 2)/(x - 5))", t_domain, 1),
+    _t(1, "parity(function)", "Whether a function is even, odd or neither.", "parity(x^3 - 4x)", t_parity, 1),
+    _t(1, "rate(function, from, to)", "The average rate of change between two places.", "rate(x^2, 1, 4)", t_rate, 3),
     _t(1, "table(expression, from, to, step)", "A table of values.", "table(x^2, -3, 3)", t_table, 3, 4),
     _t(2, "dist(point, point)", "The distance between two points.", "dist((1, 2), (4, 6))", t_dist, 2),
     _t(2, "midpoint(point, point)", "The point halfway.", "midpoint((1, 2), (4, 6))", t_midpoint, 2),
@@ -1423,7 +1549,7 @@ def _call(t) -> Answer:
     count = len(t) - 2
     if not tool.least <= count <= tool.most:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
-    if tool.name in ("truth", "equiv"):
+    if tool.name in ("truth", "equiv", "domain"):
         out = tool.run(*t[2:])
     else:
         out = tool.run(*(value_of(x) for x in t[2:]))
@@ -1447,9 +1573,110 @@ def _compare(rel: Rel) -> bool:
     return gap < 0 if rel.op == "<" else gap > 0 if rel.op == ">" else gap <= 0 if rel.op == "<=" else gap >= 0
 
 
+MAX_PARTS = 4000
+
+
+class _Functions:
+    """The functions a line defines, such as f(x) = 2x + 1, and their use in the rest of it."""
+
+    def __init__(self) -> None:
+        self.known: dict[str, tuple] = {}   # name: letter, tree
+        self.parts = 0
+
+    @property
+    def names(self) -> frozenset[str]:
+        return NAMES | set(self.known) | {f"{n}inverse" for n in self.known}
+
+    def read(self, text: str):
+        for name in sorted(set("fghFGH") - set(self.known)):
+            if re.search(rf"(?<![A-Za-z]){name} ?\(", text) and self.known:
+                raise MathDomainError(f"Nothing says what {name} does.", hint=f"Define it first, such as {name}(x) = x + 1.")
+        return parse(BACK.sub(r"\1inverse", text), self.names)
+
+    def define(self, name: str, letter: str, body: str) -> None:
+        self.known[name] = (letter, ("word", "undefined"))
+        t = self.read(body)
+        if self._uses(t, name):
+            raise MathDomainError(f"{name} can't be defined by itself.")
+        self.known[name] = (letter, self.put_in(t))
+
+    def _uses(self, t, name: str) -> bool:
+        return t[0] == "call" and t[1] in (name, f"{name}inverse") or any(self._uses(x, name) for x in t if isinstance(x, tuple))
+
+    def put_in(self, t):
+        """The tree with every f(...) replaced by what f does."""
+        self.parts += 1
+        if self.parts > MAX_PARTS:
+            raise MathLimitError("With the functions put in, that is too long.")
+        name = t[1] if t[0] == "call" else ""
+        if name.removesuffix("inverse") not in self.known:
+            return tuple(self.put_in(x) if isinstance(x, tuple) else x for x in t)
+        if len(t) != 3:
+            raise MathSyntaxError("A function takes one value here, such as f(3).")
+        letter, body = self.known[name.removesuffix("inverse")]
+        if len(name) > 1:
+            found = t_inverse(_number(body)).value
+            if not isinstance(found, Expr):
+                raise MathDomainError(f"{name[0]} has no inverse function: it takes different numbers to the same place.", hint="Two numbers that go to the same place have no single way back.")
+            place = _number(self.put_in(t[2]))
+            back = simplify(subs(found, {letter: place}))
+            if not letters(place) and not same_value(subs(_number(body), {letter: back}), place):
+                raise MathDomainError(f"{name[0]} never gives {to_text(tree_of(place))}, so there is no way back from it.")
+            body = tree_of(found)
+        return self._replace(body, letter, self.put_in(t[2]))
+
+    def _replace(self, t, letter: str, value):
+        self.parts += 1
+        if self.parts > MAX_PARTS:
+            raise MathLimitError("With the functions put in, that is too long.")
+        if t == ("sym", letter):
+            return value
+        return tuple(self._replace(x, letter, value) if isinstance(x, tuple) else x for x in t)
+
+
+def _pieces_of(text: str) -> list[str]:
+    """``text`` at the commas and semicolons that are outside every bracket."""
+    out, depth = [""], 0
+    for ch in text:
+        depth += (ch in "([{") - (ch in ")]}")
+        if ch in ",;" and depth == 0:
+            out.append("")
+        else:
+            out[-1] += ch
+    return out
+
+
+def _with_functions(text: str) -> Result | None:
+    """A line such as ``f(x) = 2x + 1, f(3)``. None when it defines no function."""
+    if len(text) > MAX_MATH or not DEFINES.match(text):
+        return None
+    fs, pieces, typed = _Functions(), _pieces_of(plain_input(text)), []
+    while pieces and (m := DEFINES.match(pieces[0])) and m[1] not in fs.known:
+        fs.define(*m.groups())
+        typed.append(("rel", "=", ("call", m[1], ("sym", m[2])), fs.known[m[1]][1]))
+        pieces.pop(0)
+    if not pieces:
+        name, letter = typed[-1][2][1], typed[-1][2][2][1]
+        a = _work(typed[-1][3])
+        return Result(("seq", *typed) if len(typed) > 1 else typed[0], a.value, a.steps, a.note or f"Say what you want to know about it: {name}(3), {name}({letter}) = 5, or domain({name}({letter})).", a.table)
+    asked = fs.read(",".join(pieces))
+    t = fs.put_in(asked)
+    a = _work(t)
+    steps = [("Put in what the function does.", t), *a.steps] if t != asked and t[0] != "word" and not (t[0] == "call" and t[1] in BY_NAME) else a.steps
+    return Result(("seq", *typed, asked), a.value, steps, a.note, a.table)
+
+
 def run(text: str) -> Result:
-    """Work out one line: a tool, an equation to solve, or an expression to simplify."""
+    """Work out one line: a tool, an equation to solve, or an expression to simplify. A line can define functions first: ``f(x) = 2x + 1, f(3)``."""
+    if isinstance(text, str) and (found := _with_functions(text)):
+        return found
     t = parse(text, NAMES)
+    a = _work(t)
+    return Result(t, a.value, a.steps, a.note, a.table)
+
+
+def _work(t) -> Answer:
+    """What a tree comes to."""
     kind = t[0]
     if kind == "call" and t[1] in BY_NAME:
         a = _call(t)
@@ -1475,7 +1702,7 @@ def run(text: str) -> Result:
             raise MathDomainError("Infinity is not a number you can calculate with.", hint="Use it in limit, integrate or sum.")
         a = t_simplify(v)
         a = a if isinstance(a, Answer) else Answer(a)
-    return Result(t, a.value, a.steps, a.note, a.table)
+    return a
 
 
 __all__ = ["Answer", "NAMES", "Rel", "Result", "SetOf", "TOOLS", "TOPICS", "Tool", "run"]

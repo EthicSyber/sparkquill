@@ -15,9 +15,9 @@ import * as nt from './numbers.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
-  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, treeOf, writtenTerms } from './expr.js';
+  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, termsOf, treeOf, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
-import { parse, same, toTex, toText } from './syntax.js';
+import { BACK, DEFINES, MAX_MATH, parse, plainInput, same, toTex, toText } from './syntax.js';
 
 export { TOOLS };
 
@@ -456,9 +456,119 @@ function undoFunction(e) {
   const x = al.pickLetter(expression(e));
   const s = al.solve(e, sym('y'), x);
   if (!s.exact.length) throw new MathUnsolvedError("SparkQuill can't undo this function.");
-  const out = s.exact.map((v) => subs(v, { y: sym(x) }));
-  const one = out.length === 1;
-  return new Answer(one ? out[0] : out, { steps: s.steps, note: one ? '' : 'It is not one-to-one, so each part has its own inverse.' });
+  const out = s.exact.map((v) => simplify(subs(v, { y: sym(x) })));
+  if (out.length > 1) return new Answer(out, { steps: s.steps, note: 'It is not one-to-one, so each part has its own inverse.' });
+  return new Answer(out[0], { steps: s.steps, note: inverseNote(e, x) });
+}
+
+/** The inverse of an even root only takes what the root can give. */
+function inverseNote(e, x) {
+  const parts = termsOf(e).filter((t) => has(t, x));
+  if (letters(e).join() !== x || parts.length !== 1) return '';
+  const factors = parts[0].kind === '*' ? parts[0].args : [parts[0]];
+  const fs = factors.filter((f) => has(f, x));
+  const front = mul(...factors.filter((f) => !has(f, x)));
+  const isRoot = fs.length === 1 && fs[0].kind === '^' && isNum(fs[0].args[1]) && fs[0].args[1].q.d % 2n === 0n && fs[0].args[1].q.n > 0n;
+  if (!isRoot || !isNum(front)) return '';
+  const up = front.q.n > 0n;
+  const end = say(simplify(sub(e, parts[0])));
+  return `Only for ${x} ${up ? '>=' : '<='} ${end}: the function never gives anything ${up ? 'less' : 'more'}.`;
+}
+
+const ZERO_TREE = ['num', '0'];
+const HAS_NO_GAPS = new Set('abs cbrt root exp sin cos atan sinh tanh cosh asinh floor ceil sign'.split(' '));
+
+/** What has to be true so that every part of a tree has a value: [words, relation]. */
+function needsOf(t, out = []) {
+  const [kind, a, b] = t;
+  t.slice(1)
+    .filter(Array.isArray)
+    .forEach((x) => needsOf(x, out));
+  if (kind === 'div') out.push(["You can't divide by 0.", ['rel', '!=', b, ZERO_TREE]]);
+  else if (kind === 'pow') {
+    const p = numberOf(b);
+    if (letters(p).length) {
+      if (letters(numberOf(a)).length) out.push(['With a letter in the exponent, what is raised has to be above 0.', ['rel', '>', a, ZERO_TREE]]);
+    } else if (isNum(p)) {
+      const below = p.q.n < 0n;
+      if (p.q.d % 2n === 0n) {
+        out.push([`An even root needs a number that isn't negative${below ? ", and you can't divide by 0." : '.'}`, ['rel', below ? '>' : '>=', a, ZERO_TREE]]);
+      } else if (below) out.push(["You can't divide by 0.", ['rel', '!=', a, ZERO_TREE]]);
+    }
+  } else if (kind === 'call') {
+    const n = a === 'root' ? numberOf(t[3]) : null;
+    if (a === 'sqrt' || (n && isInt(n) && int(n) % 2n === 0n)) out.push(["An even root needs a number that isn't negative.", ['rel', '>=', b, ZERO_TREE]]);
+    else if (a === 'ln' || a === 'log') out.push(['A logarithm needs a number above 0.', ['rel', '>', b, ZERO_TREE]]);
+    else if (a === 'asin' || a === 'acos') out.push([`${a} needs a number from -1 to 1.`, ['rel', '<= <=', ['neg', ['num', '1']], b, ['num', '1']]]);
+    else if (!HAS_NO_GAPS.has(a)) throw new MathUnsolvedError(`SparkQuill can't find the domain of ${a}.`, { hint: 'Draw it to see where it has a value.' });
+  }
+  return out;
+}
+
+const lettersIn = (t) => (t[0] === 'sym' ? [t[1]] : t.filter(Array.isArray).flatMap(lettersIn));
+
+/** The domain, from what was typed: a fraction that cancels still has no value where its denominator is 0. */
+function domainOf(typed) {
+  const t = isTool(typed) ? tree(call(typed).value) : typed;
+  const e = numberOf(t);
+  const names = [...new Set(lettersIn(t))].sort();
+  const x = letters(e).length ? al.pickLetter(e) : (names[0] ?? 'x');
+  if (names.length > 1) throw new MathUnsolvedError('A domain is found for one letter.');
+  const [steps, found, seen] = [[], [], new Set()];
+  for (const [words, rel] of needsOf(t)) {
+    if (seen.has(toText(rel))) continue;
+    seen.add(toText(rel));
+    if (!unknowns(rel).length) {
+      if (isTrue(rel)) continue;
+      return new Answer(['word', 'no solution'], { steps: [[words, rel]], note: 'It has no value for any number.' });
+    }
+    const s = solveParts(rel, x);
+    steps.push([words, rel]);
+    if (toText(s.tree()) !== toText(rel)) steps.push(['This gives:', withoutPoints(s)]);
+    found.push(s);
+  }
+  if (!found.length) return new Answer(['word', 'all real numbers'], { note: 'Every number can be put in.' });
+  const out = found.length > 1 ? al.combine('and', found, x) : found[0];
+  if (found.length > 1) steps.push(['All of that has to be true at once.', withoutPoints(out)]);
+  return new Answer(withoutPoints(out), { steps });
+}
+
+/** All numbers but a few are shown as `x != 2 and x != 5`. */
+function withoutPoints(s) {
+  const rs = s.ranges;
+  const isWhole = !s.everything && rs?.length > 1 && rs[0][0].key === al.NEG_INF.key && rs.at(-1)[1].key === '#inf';
+  if (!isWhole || rs.some((r, i) => i && rs[i - 1][1].key !== r[0].key)) return s.tree();
+  const out = rs.slice(0, -1).map((r) => ['rel', '!=', ['sym', s.letter], treeOf(r[1])]);
+  return out.length === 1 ? out[0] : ['and', ...out];
+}
+
+function parity(v) {
+  const e = expression(v);
+  const x = al.pickLetter(e);
+  const turned = simplify(subs(e, { [x]: neg(sym(x)) }));
+  const isSame = isZero(simplify(sub(turned, e)));
+  const isOpposite = isZero(simplify(add(turned, e)));
+  const steps = [[`Put -${x} in place of ${x} and simplify.`, treeOf(turned)]];
+  if (isSame && isOpposite) return new Answer('even and odd', { steps, note: 'Only the function that is 0 everywhere is both.' });
+  if (isSame) return new Answer('even', { steps, note: 'Nothing changed, so the graph is the same on both sides of the y-axis.' });
+  if (isOpposite) {
+    return new Answer('odd', { steps, note: 'Only the sign changed, so the graph looks the same after half a turn around the origin.' });
+  }
+  return new Answer('neither', { steps, note: `That is neither what you started with nor its opposite, ${say(simplify(neg(e)))}.` });
+}
+
+function averageRate(...values) {
+  const [e, a, b] = values.map((v) => expression(v));
+  if (sameValue(a, b)) throw new MathDomainError('The two places have to be different.', { hint: 'Between a place and itself, nothing changes.' });
+  const x = al.pickLetter(e);
+  const [low, high] = [a, b].map((at) => simplify(subs(e, { [x]: at })));
+  const [up, along] = [simplify(sub(high, low)), simplify(sub(b, a))];
+  return new Answer(simplify(div(up, along)), {
+    steps: [
+      ['Work out the value at both places.', ['seq', treeOf(low), treeOf(high)]],
+      ['Divide the change of the value by the change of the letter.', ['div', treeOf(up), treeOf(along)]],
+    ],
+  });
 }
 
 function valueTable(e, low, high, step = ONE) {
@@ -1047,6 +1157,9 @@ const RUN = {
   coefficients: (e, v = null) => new Answer(coefficientsOf(e, v).reverse(), { note: 'The highest power comes first. A 0 stands for a power that is missing.' }),
   polydiv: polyDivide,
   inverse: undoFunction,
+  domain: domainOf,
+  parity,
+  rate: averageRate,
   table: valueTable,
   dist: distance,
   midpoint,
@@ -1163,6 +1276,8 @@ const RUN = {
 export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 export const NAMES = new Set(Object.keys(RUN));
 
+const TAKES_TREES = new Set(['truth', 'equiv', 'domain']);
+
 function call(t) {
   const [, name, ...args] = t;
   const tool = BY_NAME.get(name);
@@ -1170,7 +1285,7 @@ function call(t) {
   if (n < tool.least || n > tool.most) {
     throw new MathSyntaxError(`${name} got ${n} value${n === 1 ? '' : 's'}.`, { hint: `Write ${tool.call}, for example ${tool.example}.` });
   }
-  const out = RUN[name](...(name === 'truth' || name === 'equiv' ? args : args.map(valueOf)));
+  const out = RUN[name](...(TAKES_TREES.has(name) ? args : args.map(valueOf)));
   return out instanceof Answer ? out : new Answer(out);
 }
 
@@ -1209,8 +1324,115 @@ function work(t) {
   return out instanceof Answer ? out : new Answer(out);
 }
 
-/** Work out one line: a tool, an equation to solve, or an expression to simplify. */
+const MAX_PARTS = 4000;
+
+/** The functions a line defines, such as f(x) = 2x + 1, and their use in the rest of it. */
+class Functions {
+  constructor() {
+    this.known = new Map(); // name: [letter, tree]
+    this.parts = 0;
+  }
+
+  read(text) {
+    for (const name of 'FGHfgh') {
+      if (this.known.size && !this.known.has(name) && new RegExp(`(?<![A-Za-z])${name} ?\\(`).test(text)) {
+        throw new MathDomainError(`Nothing says what ${name} does.`, { hint: `Define it first, such as ${name}(x) = x + 1.` });
+      }
+    }
+    const names = [...this.known.keys()].flatMap((n) => [n, `${n}inverse`]);
+    return parse(text.replace(BACK, '$1inverse'), new Set([...NAMES, ...names]));
+  }
+
+  define(name, x, body) {
+    this.known.set(name, [x, ['word', 'undefined']]);
+    const t = this.read(body);
+    const isUsed = (u) => (u[0] === 'call' && (u[1] === name || u[1] === `${name}inverse`)) || u.some((v) => Array.isArray(v) && isUsed(v));
+    if (isUsed(t)) throw new MathDomainError(`${name} can't be defined by itself.`);
+    this.known.set(name, [x, this.putIn(t)]);
+  }
+
+  count() {
+    this.parts += 1;
+    if (this.parts > MAX_PARTS) throw new MathLimitError('With the functions put in, that is too long.');
+  }
+
+  /** The tree with every f(...) replaced by what f does. */
+  putIn(t) {
+    this.count();
+    const name = t[0] === 'call' ? t[1] : '';
+    const isBack = name.length > 1;
+    const found = this.known.get(isBack ? name.replace(/inverse$/, '') : name);
+    if (!found) return t.map((x) => (Array.isArray(x) ? this.putIn(x) : x));
+    if (t.length !== 3) throw new MathSyntaxError('A function takes one value here, such as f(3).');
+    let [x, body] = found;
+    if (isBack) {
+      const back = undoFunction(numberOf(body)).value;
+      if (!isExpr(back)) {
+        throw new MathDomainError(`${name[0]} has no inverse function: it takes different numbers to the same place.`, {
+          hint: 'Two numbers that go to the same place have no single way back.',
+        });
+      }
+      const place = numberOf(this.putIn(t[2]));
+      const from = simplify(subs(back, { [x]: place }));
+      if (!letters(place).length && !sameValue(subs(numberOf(body), { [x]: from }), place)) {
+        throw new MathDomainError(`${name[0]} never gives ${say(place)}, so there is no way back from it.`);
+      }
+      body = treeOf(back);
+    }
+    return this.replace(body, x, this.putIn(t[2]));
+  }
+
+  replace(t, x, value) {
+    this.count();
+    if (t[0] === 'sym' && t[1] === x) return value;
+    return t.map((y) => (Array.isArray(y) ? this.replace(y, x, value) : y));
+  }
+}
+
+/** `text` at the commas and semicolons that are outside every bracket. */
+function piecesOf(text) {
+  const out = [''];
+  let depth = 0;
+  for (const ch of text) {
+    depth += Number('([{'.includes(ch)) - Number(')]}'.includes(ch));
+    if ((ch === ',' || ch === ';') && depth === 0) out.push('');
+    else out[out.length - 1] += ch;
+  }
+  return out;
+}
+
+/** A line such as `f(x) = 2x + 1, f(3)`: what was typed, and what is asked with the functions put in. Null when it defines none. */
+export function withFunctions(text) {
+  if (typeof text !== 'string' || text.length > MAX_MATH || !DEFINES.test(text)) return null;
+  const fs = new Functions();
+  const pieces = piecesOf(plainInput(text));
+  const typed = [];
+  for (let m = DEFINES.exec(pieces[0]); m && !fs.known.has(m[1]); m = pieces.length ? DEFINES.exec(pieces[0]) : null) {
+    fs.define(m[1], m[2], m[3]);
+    typed.push(['rel', '=', ['call', m[1], ['sym', m[2]]], fs.known.get(m[1])[1]]);
+    pieces.shift();
+  }
+  if (!pieces.length) return { typed: typed.length > 1 ? ['seq', ...typed] : typed[0], asked: null, t: typed.at(-1)[3], last: typed.at(-1)[2] };
+  const asked = fs.read(pieces.join(','));
+  return { typed: ['seq', ...typed, asked], asked, t: fs.putIn(asked) };
+}
+
+function workWithFunctions({ typed, asked, t, last }) {
+  const a = work(t);
+  if (!asked) {
+    const [, name, [, x]] = last;
+    a.note ||= `Say what you want to know about it: ${name}(3), ${name}(${x}) = 5, or domain(${name}(${x})).`;
+  } else if (!same(t, asked) && t[0] !== 'word' && !isTool(t)) a.steps = [['Put in what the function does.', t], ...a.steps];
+  return result(typed, a);
+}
+
+/**
+ * Work out one line: a tool, an equation to solve, or an expression to simplify.
+ * A line can define functions first: `f(x) = 2x + 1, f(3)`.
+ */
 export function run(text) {
+  const found = withFunctions(text);
+  if (found) return workWithFunctions(found);
   const t = parse(text, NAMES);
   return result(t, work(t));
 }

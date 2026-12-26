@@ -490,7 +490,7 @@ Numbers are exact fractions and roots, so `1/3 + 1/6` is `1/2` and not `0.49999â
 
 | Name | Meaning |
 |---|---|
-| `run(line)` | Works out one line, like `sparkquill math`. Returns a `Result` with `text`, `tex`, `decimal`, `steps`, `note` and `table`, and `to_dict()` for all of it |
+| `run(line)` | Works out one line, like `sparkquill math`. A line can define functions first: `f(x) = 2x + 1, f(3)`. Returns a `Result` with `text`, `tex`, `decimal`, `steps`, `note` and `table`, and `to_dict()` for all of it |
 | `expr(text)` | An `Expr` to calculate with: `+`, `-`, `*`, `/`, `**` and comparing with `same_value(a, b)` |
 | `check_answer(typed, accepted, form="any", tolerance=0)` | `"right"`, `"form"` or `"wrong"` |
 | `FORMS`, `TOOLS` | The five forms, and every tool with its `name`, `call`, `topic`, `about` and `example` |
