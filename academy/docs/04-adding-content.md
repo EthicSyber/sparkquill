@@ -78,6 +78,7 @@ A reference shelf is a folder named `reference` or `<lang>-reference` (such as `
 - tables with `|` (write `\|` for a literal pipe inside a cell)
 - fenced code blocks with a language (`csharp`, `js`, `ts`, `html`, `css`, `bash`, `python`, `rust`, `java`, `c`, `cpp`, `asm`, `flint`, `sql`, `kql`, `json`, `powershell`) are highlighted when the site is built, and get a Copy button
 - `>` block quotes and callouts: `> [!TIP]`, `[!NOTE]`, `[!PITFALL]`, `[!INTERVIEW]`, `[!CHALLENGE]`, `[!CHECK]`, `[!PROJECT]`, `[!HINT]`
+- formulas: `` $`x^2`$ `` in a line, or a block with the label `math`; a block with the label `graph` draws a graph people can move. The guide **Write math** on the site's Docs page has the whole notation
 - `---` for a horizontal rule
 - click-to-reveal blocks for hints and solutions:
 
@@ -105,6 +106,8 @@ Raw HTML in a lesson is shown as text, never run. That keeps every page safe und
 | `[the C# deck](/decks/csharp)` | a quiz deck, ready to play |
 | `[the LINQ lab](/labs/csharp-linq-drills)` | a Terminal Lab |
 | `[the SSH log](/data-dashboard#ssh-attack)` | a practice file in the data dashboard |
+| `[endless equations](/decks/generate:equations)` | practice with new questions on every run |
+| `[this equation](/math#2x%2B3=11)` | the math tools, with the line worked out |
 | `[your notes](/academy#notes)` | the Academy home |
 
 A link to a page that doesn't exist stops the build, so links can't rot quietly.

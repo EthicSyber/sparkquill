@@ -1,0 +1,1158 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "algebra-quiz",
+  "title": "Algebra from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Algebra from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "al00-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`12 \\div 3 \\cdot 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL0: The arithmetic you need",
+      "explanation": "Multiplying and dividing are equally strong, so go from left to right: $`12 \\div 3 = 4`$, then $`4 \\cdot 2 = 8`$."
+    },
+    {
+      "id": "al00-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`-3^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL0: The arithmetic you need",
+      "explanation": "The power belongs only to the 3 in front of it, not to the minus sign. With parentheses, $`(-3)^2 = 9`$."
+    },
+    {
+      "id": "al00-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`-8 - (-3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL0: The arithmetic you need",
+      "explanation": "Subtracting a negative number is adding its opposite: $`-8 + 3 = -5`$."
+    },
+    {
+      "id": "al00-q4",
+      "type": "multiple-choice",
+      "prompt": "A number was multiplied by $`\\frac{2}{3}`$. What brings it back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract $`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by $`-\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by $`\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide by $`\\frac{3}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL0: The arithmetic you need",
+      "explanation": "A number and its reciprocal multiply to 1: $`\\frac{2}{3} \\cdot \\frac{3}{2} = 1`$. Dividing by $`\\frac{2}{3}`$ is the same thing."
+    },
+    {
+      "id": "al01-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`x^2 + x`$ for $`x = -3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL1: What an equation says",
+      "explanation": "Put the number in parentheses: $`(-3)^2 + (-3) = 9 - 3 = 6`$."
+    },
+    {
+      "id": "al01-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these is an equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + 3 = 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5(x - 1) + 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x}{2} - 9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL1: What an equation says",
+      "explanation": "An equation claims that two expressions are equal. Without an equals sign it's an expression, which has a value but claims nothing."
+    },
+    {
+      "id": "al01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that 4 is a solution of an equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The right side of the equation is 4"
+        },
+        {
+          "id": "B",
+          "text": "The equation has 4 terms or fewer"
+        },
+        {
+          "id": "C",
+          "text": "Both sides are the same number when the letter is 4"
+        },
+        {
+          "id": "D",
+          "text": "The letter stands for 4 in every other equation too"
+        }
+      ],
+      "answer": "C",
+      "category": "AL1: What an equation says",
+      "explanation": "A solution makes the equation true. Put it in, work out both sides, and compare."
+    },
+    {
+      "id": "al01-q4",
+      "type": "multiple-choice",
+      "prompt": "You solved an equation in six lines. Where do you put your answer to test it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the last line, right before the answer"
+        },
+        {
+          "id": "B",
+          "text": "In the longest line, since it has the most terms"
+        },
+        {
+          "id": "C",
+          "text": "In the first equation"
+        },
+        {
+          "id": "D",
+          "text": "In any line, because they all say the same"
+        }
+      ],
+      "answer": "C",
+      "category": "AL1: What an equation says",
+      "explanation": "If a mistake happened on the way, the lines after it are different equations. Only the first one is the question."
+    },
+    {
+      "id": "al02-q1",
+      "type": "multiple-choice",
+      "prompt": "Which expression can't be made shorter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x + 3x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x - x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5 + 3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL2: Like terms and parentheses",
+      "explanation": "$`5x`$ and $`3`$ aren't like terms: one is a number of $`x`$, the other is a plain number."
+    },
+    {
+      "id": "al02-q2",
+      "type": "multiple-choice",
+      "prompt": "Multiply out $`-2(4x - 5)`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8x - 10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8x - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8x + 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8x + 10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL2: Like terms and parentheses",
+      "explanation": "The $`-2`$ multiplies both terms: $`(-2) \\cdot 4x = -8x`$ and $`(-2) \\cdot (-5) = 10`$."
+    },
+    {
+      "id": "al02-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`8 - (x + 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11 - x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5 + x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8 - 3x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5 - x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL2: Like terms and parentheses",
+      "explanation": "The minus sign turns both signs around: $`8 - x - 3 = 5 - x`$."
+    },
+    {
+      "id": "al02-q4",
+      "type": "multiple-choice",
+      "prompt": "Somebody says that $`5x + 3`$ is the same as $`8x`$, because both are 8 for $`x = 1`$. What's the best reply?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true, because one number that fits is enough"
+        },
+        {
+          "id": "B",
+          "text": "It's true, but only for positive values of $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Try $`x = 0`$: both are 0, so it's true there too"
+        },
+        {
+          "id": "D",
+          "text": "Try $`x = 2`$: one is 13 and the other 16"
+        }
+      ],
+      "answer": "D",
+      "category": "AL2: Like terms and parentheses",
+      "explanation": "Two expressions are the same only if they agree for every number. A single number that doesn't fit proves they're different."
+    },
+    {
+      "id": "al03-q1",
+      "type": "multiple-choice",
+      "prompt": "Which step solves $`x - 5 = -2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract 5 from both sides"
+        },
+        {
+          "id": "B",
+          "text": "Add 5 to both sides"
+        },
+        {
+          "id": "C",
+          "text": "Add 2 to both sides"
+        },
+        {
+          "id": "D",
+          "text": "Divide both sides by -5"
+        }
+      ],
+      "answer": "B",
+      "category": "AL3: Keep the balance",
+      "explanation": "5 was subtracted from $`x`$, and adding 5 undoes it: $`x = 3`$."
+    },
+    {
+      "id": "al03-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`-3x = 21`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL3: Keep the balance",
+      "explanation": "$`x`$ is multiplied by $`-3`$, so divide both sides by $`-3`$."
+    },
+    {
+      "id": "al03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why may you not multiply both sides of an equation by 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It always gives $`0 = 0`$, so what the equation said is lost"
+        },
+        {
+          "id": "B",
+          "text": "The two sides would no longer be equal"
+        },
+        {
+          "id": "C",
+          "text": "The solution would turn into its opposite"
+        },
+        {
+          "id": "D",
+          "text": "It's allowed, and gives the solution in one step"
+        }
+      ],
+      "answer": "A",
+      "category": "AL3: Keep the balance",
+      "explanation": "The new equation is true, but for every number. A step that can't be undone may change the solutions."
+    },
+    {
+      "id": "al03-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the quickest way to solve $`\\frac{2}{3}x = 10`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply both sides by $`\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "Subtract $`\\frac{2}{3}`$ from both sides"
+        },
+        {
+          "id": "C",
+          "text": "Multiply both sides by $`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide both sides by 10"
+        }
+      ],
+      "answer": "A",
+      "category": "AL3: Keep the balance",
+      "explanation": "$`\\frac{3}{2} \\cdot \\frac{2}{3} = 1`$, so $`x`$ stands alone: $`x = 15`$."
+    },
+    {
+      "id": "al04-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the best first step for $`2x + 3 = 11`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide only $`2x`$ and $`11`$ by 2"
+        },
+        {
+          "id": "B",
+          "text": "Subtract 2 from both sides"
+        },
+        {
+          "id": "C",
+          "text": "Subtract 3 from both sides"
+        },
+        {
+          "id": "D",
+          "text": "Add 3 to both sides"
+        }
+      ],
+      "answer": "C",
+      "category": "AL4: Two steps, in the right order",
+      "explanation": "The 3 was added last, so it's undone first. Dividing first is possible, but then the 3 has to be divided too."
+    },
+    {
+      "id": "al04-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`10 - 3x = 25`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{35}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL4: Two steps, in the right order",
+      "explanation": "Subtract 10: $`-3x = 15`$. The minus sign stays with the 3. Divide by $`-3`$."
+    },
+    {
+      "id": "al04-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the first step for $`\\frac{x + 7}{3} = 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract 7 from both sides"
+        },
+        {
+          "id": "B",
+          "text": "Divide both sides by 3"
+        },
+        {
+          "id": "C",
+          "text": "Subtract 3 from both sides"
+        },
+        {
+          "id": "D",
+          "text": "Multiply both sides by 3"
+        }
+      ],
+      "answer": "D",
+      "category": "AL4: Two steps, in the right order",
+      "explanation": "First 7 was added, then everything was divided by 3. Undo the last thing first: $`x + 7 = 15`$."
+    },
+    {
+      "id": "al04-q4",
+      "type": "multiple-choice",
+      "prompt": "Solve $`6x + 1 = 5`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL4: Two steps, in the right order",
+      "explanation": "$`6x = 4`$, so $`x = \\frac{4}{6} = \\frac{2}{3}`$. An answer doesn't have to be a whole number."
+    },
+    {
+      "id": "al05-q1",
+      "type": "multiple-choice",
+      "prompt": "Which line comes after $`8x - 2(3x - 5) = 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8x - 6x - 10 = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8x - 6x + 10 = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8x - 6x - 5 = 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6x(3x - 5) = 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL5: Tidy up first",
+      "explanation": "The $`-2`$ multiplies both terms: $`(-2) \\cdot 3x = -6x`$ and $`(-2) \\cdot (-5) = 10`$."
+    },
+    {
+      "id": "al05-q2",
+      "type": "multiple-choice",
+      "prompt": "When may you divide by 5 as the very first step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5(x + 3) = 40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5(x + 3) + 2 = 42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x + 3 = 40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + 5(x + 3) = 40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL5: Tidy up first",
+      "explanation": "Dividing first helps only if the whole side is 5 times something. In the others you'd have to divide the other terms as well."
+    },
+    {
+      "id": "al05-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`2(x - 3) + 3(x + 2) = 35`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL5: Tidy up first",
+      "explanation": "Multiplied out it's $`2x - 6 + 3x + 6 = 35`$. The numbers cancel, and $`5x = 35`$ is left."
+    },
+    {
+      "id": "al05-q4",
+      "type": "multiple-choice",
+      "prompt": "Collecting like terms on the left side: why don't you do anything to the right side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You have to, but it can be done later"
+        },
+        {
+          "id": "B",
+          "text": "The right side has no letters, so rules don't apply to it"
+        },
+        {
+          "id": "C",
+          "text": "The left side keeps its value and is only written differently"
+        },
+        {
+          "id": "D",
+          "text": "It's a shortcut that works only with whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "AL5: Tidy up first",
+      "explanation": "Only a step that changes the value of one side has to be done to the other one too."
+    },
+    {
+      "id": "al06-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a good first step for $`5x - 7 = 2x + 8`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add $`5x`$ and $`2x`$ to get $`7x`$"
+        },
+        {
+          "id": "B",
+          "text": "Divide both sides by 5"
+        },
+        {
+          "id": "C",
+          "text": "Subtract $`2x`$ from both sides"
+        },
+        {
+          "id": "D",
+          "text": "Subtract $`7x`$ from both sides"
+        }
+      ],
+      "answer": "C",
+      "category": "AL6: Letters on both sides",
+      "explanation": "It leaves $`3x - 7 = 8`$, which you know how to solve. Terms on different sides can't simply be added."
+    },
+    {
+      "id": "al06-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`4 - 5x = 2x + 18`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{22}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{14}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL6: Letters on both sides",
+      "explanation": "Add $`5x`$: $`4 = 7x + 18`$. Subtract 18: $`-14 = 7x`$."
+    },
+    {
+      "id": "al06-q3",
+      "type": "multiple-choice",
+      "prompt": "Two plans cost $`5x + 20`$ and $`9x`$ dollars after $`x`$ months. What does the solution of $`5x + 20 = 9x`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The price of the cheaper plan"
+        },
+        {
+          "id": "B",
+          "text": "The month in which both have cost the same"
+        },
+        {
+          "id": "C",
+          "text": "The month in which both are free"
+        },
+        {
+          "id": "D",
+          "text": "How much more plan A costs each month"
+        }
+      ],
+      "answer": "B",
+      "category": "AL6: Letters on both sides",
+      "explanation": "Both sides are the same amount there. On the graph, that's where the two lines meet."
+    },
+    {
+      "id": "al06-q4",
+      "type": "multiple-choice",
+      "prompt": "Solve $`2(4x + 1) = 5(x - 2)`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{8}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL6: Letters on both sides",
+      "explanation": "$`8x + 2 = 5x - 10`$. Subtract $`5x`$ and 2: $`3x = -12`$."
+    },
+    {
+      "id": "al07-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest number that clears all fractions in $`\\frac{x}{4} + \\frac{1}{6} = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "C",
+      "category": "AL7: Clear fractions and decimals",
+      "explanation": "12 is the smallest number that both 4 and 6 go into. 24 works too, but it leaves bigger numbers."
+    },
+    {
+      "id": "al07-q2",
+      "type": "multiple-choice",
+      "prompt": "Multiply both sides of $`\\frac{x}{4} + 2 = 5`$ by 4. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + 2 = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x + 8 = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 2 = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x + 8 = 20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL7: Clear fractions and decimals",
+      "explanation": "Every term is multiplied, also the 2, which isn't a fraction."
+    },
+    {
+      "id": "al07-q3",
+      "type": "multiple-choice",
+      "prompt": "Which line follows from $`\\frac{x + 1}{2} - \\frac{x - 3}{4} = 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2(x + 1) - (x - 3) = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2(x + 1) - x - 3 = 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2(x + 1) - (x - 3) = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 1 - x - 3 = 12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL7: Clear fractions and decimals",
+      "explanation": "Multiply every term by 4. The bar worked like parentheses, so write them, or the minus sign misses the $`-3`$."
+    },
+    {
+      "id": "al07-q4",
+      "type": "multiple-choice",
+      "prompt": "When does cross multiplying work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With any equation that has a fraction"
+        },
+        {
+          "id": "B",
+          "text": "Only when both bottoms are equal"
+        },
+        {
+          "id": "C",
+          "text": "With exactly one fraction on each side"
+        },
+        {
+          "id": "D",
+          "text": "With two fractions on the same side"
+        }
+      ],
+      "answer": "C",
+      "category": "AL7: Clear fractions and decimals",
+      "explanation": "It clears both bottoms in one step. If there's another term, multiply every term by a common multiple instead."
+    },
+    {
+      "id": "al08-q1",
+      "type": "multiple-choice",
+      "prompt": "The last line of your work is $`6 = 5`$, with no mistakes. What's the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every number is a solution"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 6`$ or $`x = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "There is no solution"
+        }
+      ],
+      "answer": "D",
+      "category": "AL8: None, one or all",
+      "explanation": "The steps kept the solutions the same, and $`6 = 5`$ is never true."
+    },
+    {
+      "id": "al08-q2",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`4(x - 2) = 4x - 8`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every number is one"
+        },
+        {
+          "id": "B",
+          "text": "None"
+        },
+        {
+          "id": "C",
+          "text": "Exactly one, $`x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one, $`x = 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL8: None, one or all",
+      "explanation": "Multiplied out, both sides are the same expression. That's an identity."
+    },
+    {
+      "id": "al08-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`5x + 3 = 2x + 3`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No solution"
+        },
+        {
+          "id": "B",
+          "text": "Every number"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL8: None, one or all",
+      "explanation": "Subtract $`2x`$ and 3: $`3x = 0`$, so $`x`$ is 0. That's a number like any other."
+    },
+    {
+      "id": "al08-q4",
+      "type": "multiple-choice",
+      "prompt": "The graphs of both sides are two lines side by side that never meet. What does the equation have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One solution"
+        },
+        {
+          "id": "B",
+          "text": "Two solutions"
+        },
+        {
+          "id": "C",
+          "text": "Every number as a solution"
+        },
+        {
+          "id": "D",
+          "text": "No solution"
+        }
+      ],
+      "answer": "D",
+      "category": "AL8: None, one or all",
+      "explanation": "A solution is a place where the lines meet. With the same slope and different heights, they never do."
+    },
+    {
+      "id": "al09-q1",
+      "type": "multiple-choice",
+      "prompt": "Solve $`ax + b = c`$ for $`x`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = c - \\frac{b}{a}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{c + b}{a}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{c - b}{a}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = c - b - a`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL9: Solve a formula for a letter",
+      "explanation": "Subtract $`b`$, then divide everything by $`a`$. The same steps as for $`2x + 3 = 11`$."
+    },
+    {
+      "id": "al09-q2",
+      "type": "multiple-choice",
+      "prompt": "Solve $`A = \\frac{1}{2}bh`$ for $`h`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`h = \\frac{A}{2b}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`h = \\frac{Ab}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`h = 2A - b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`h = \\frac{2A}{b}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL9: Solve a formula for a letter",
+      "explanation": "Multiply both sides by 2, then divide both sides by $`b`$."
+    },
+    {
+      "id": "al09-q3",
+      "type": "multiple-choice",
+      "prompt": "Solve $`P = 2l + 2w`$ for $`w`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`w = \\frac{P - 2l}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`w = P - l`$"
+        },
+        {
+          "id": "C",
+          "text": "$`w = \\frac{P}{2} - 2l`$"
+        },
+        {
+          "id": "D",
+          "text": "$`w = \\frac{P + 2l}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AL9: Solve a formula for a letter",
+      "explanation": "Subtract $`2l`$, then divide all of the other side by 2."
+    },
+    {
+      "id": "al09-q4",
+      "type": "multiple-choice",
+      "prompt": "You want $`x`$ from $`ax = bx + c`$, where it appears twice. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`x`$, so that it cancels everywhere"
+        },
+        {
+          "id": "B",
+          "text": "Solve for $`c`$ first, then for $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "Nothing: a letter that appears twice can't be solved for"
+        },
+        {
+          "id": "D",
+          "text": "Get both terms on one side and pull out the $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AL9: Solve a formula for a letter",
+      "explanation": "$`ax - bx = x(a - b)`$, and dividing by $`a - b`$ leaves $`x`$ alone, as long as $`a`$ and $`b`$ are different."
+    },
+    {
+      "id": "al10-q1",
+      "type": "multiple-choice",
+      "prompt": "Which expression is \"5 less than a number\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5 - x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AL10: From words to an equation",
+      "explanation": "5 less than 12 is 7, which is $`12 - 5`$. The number comes first."
+    },
+    {
+      "id": "al10-q2",
+      "type": "multiple-choice",
+      "prompt": "90 tickets were sold, and $`x`$ of them were for adults. The rest were for children. How many is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x - 90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90 - x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90 + x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL10: From words to an equation",
+      "explanation": "The total minus one part is the other part."
+    },
+    {
+      "id": "al10-q3",
+      "type": "multiple-choice",
+      "prompt": "A jacket costs $60 after 25% off. Which equation finds the old price $`p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.25p = 60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p = 60 + 0.25 \\cdot 60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.75p = 60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p - 25 = 60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AL10: From words to an equation",
+      "explanation": "75% of the old price is left. The 25% was taken from the old price, not from 60. The answer is $80."
+    },
+    {
+      "id": "al10-q4",
+      "type": "multiple-choice",
+      "prompt": "Your equation gives 17.5 as the number of people on a bus. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bus carries 17 people and a child"
+        },
+        {
+          "id": "B",
+          "text": "Something is wrong in the equation or the work"
+        },
+        {
+          "id": "C",
+          "text": "The answer has to be rounded up to 18"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because the equation is always right"
+        }
+      ],
+      "answer": "B",
+      "category": "AL10: From words to an equation",
+      "explanation": "People come in whole numbers. Go back to the words: the equation doesn't know what it's about, but you do."
+    }
+  ]
+}

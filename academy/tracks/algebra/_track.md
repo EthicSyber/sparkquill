@@ -1,0 +1,49 @@
+---
+title: "Algebra from the ground up"
+summary: "Learn algebra one idea at a time, each lesson resting on the one before: what an equation says, how to solve it with steps you can explain, and how to turn a real question into one."
+project: every kind of linear equation, solved and checked
+school: Mathematics
+order: 100
+decks: [solving-equations]
+quiz: algebra-quiz
+tags: [algebra]
+---
+## How this track works
+
+Algebra is arithmetic with a number you don't know yet. Everything in it comes from a few ideas, so this track goes in order: each lesson uses only what the lessons before it taught. AL0 repeats the arithmetic you need, and nothing else is assumed.
+
+Every lesson has:
+
+- **one new idea**, with the reason it works, not only the rule
+- examples worked out line by line, with what was done in every line
+- a graph or a model you can move, when a picture helps
+- the mistake most people make, and how to catch it yourself
+- practice with full answers, and a self-check
+
+## How to use it
+
+Have paper and a pen next to you. Cover the worked example, try the next line yourself, then look. When you're stuck, open the [math tools](/math) and type the equation in: they show every step. Use them to find **the line where you went wrong**, not to skip the work.
+
+After each lesson, take its quiz. Then play [Endless equations](/decks/generate:equations), which has new numbers on every run, until the steps feel boring. That's the point where you're ready for the next lesson.
+
+## The path
+
+### Unit 1: Solving equations
+
+| Lesson | The new idea |
+|---|---|
+| AL0 | The arithmetic you need: order, negative numbers, fractions |
+| AL1 | A letter stands for a number, and an equation is a claim you can test |
+| AL2 | Like terms add up, and parentheses can be multiplied out |
+| AL3 | Do the same to both sides, and an equation stays true |
+| AL4 | Undo two steps in the right order |
+| AL5 | Tidy up first: parentheses and like terms in an equation |
+| AL6 | Letters on both sides, and what the answer looks like on a graph |
+| AL7 | Clear fractions and decimals with one multiplication |
+| AL8 | Some equations have no solution, and some are always true |
+| AL9 | Solve a formula for the letter you need |
+| AL10 | Turn a question in words into an equation |
+
+### What comes next
+
+Lines and graphs, systems of equations, inequalities, powers, polynomials, factoring and quadratic equations. After algebra come geometry, algebra 2, trigonometry and calculus, each built on the one before.

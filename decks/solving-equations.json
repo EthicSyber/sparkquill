@@ -1,0 +1,448 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "solving-equations",
+  "title": "Solving Equations",
+  "description": "Linear equations from one step to word problems. You type every answer, and it's compared as math: 2/3, 4/6 and x = 2/3 are all the same solution.",
+  "tags": [
+    "algebra"
+  ],
+  "questions": [
+    {
+      "id": "one-add",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`x + 14 = 5`$",
+      "accept": [
+        "x = -9"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract 14 from both sides."
+    },
+    {
+      "id": "one-times",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`-8x = 56`$",
+      "accept": [
+        "x = -7"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Divide both sides by $`-8`$."
+    },
+    {
+      "id": "one-fraction",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{3}{5}x = 12`$",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Multiply both sides by $`\\frac{5}{3}`$."
+    },
+    {
+      "id": "two-basic",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`7x - 4 = 31`$",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Add 4: $`7x = 35`$. Divide by 7."
+    },
+    {
+      "id": "two-minus",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`6 - x = 15`$",
+      "accept": [
+        "x = -9"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "entry",
+      "explanation": "Subtract 6: $`-x = 9`$. Divide by $`-1`$."
+    },
+    {
+      "id": "two-over",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{x - 8}{3} = -6`$",
+      "accept": [
+        "x = -10"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 3: $`x - 8 = -18`$. Add 8."
+    },
+    {
+      "id": "two-rest",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`9x + 2 = 8`$",
+      "accept": [
+        "x = 2/3"
+      ],
+      "match": "math",
+      "category": "One and two steps",
+      "difficulty": "intermediate",
+      "explanation": "$`9x = 6`$, so $`x = \\frac{6}{9} = \\frac{2}{3}`$."
+    },
+    {
+      "id": "tidy-terms",
+      "type": "command",
+      "prompt": "Make it as short as you can.\n\n$`9x - 4 - 3x + 11`$",
+      "accept": [
+        "6x + 7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Parentheses and like terms",
+      "difficulty": "entry",
+      "explanation": "Collect the terms with $`x`$ and the plain numbers: $`9x - 3x = 6x`$ and $`-4 + 11 = 7`$."
+    },
+    {
+      "id": "tidy-minus",
+      "type": "command",
+      "prompt": "Multiply out and collect like terms.\n\n$`4(2x - 3) - (5x - 7)`$",
+      "accept": [
+        "3x - 5"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Parentheses and like terms",
+      "difficulty": "intermediate",
+      "explanation": "$`8x - 12 - 5x + 7`$. The minus sign turns around both signs in the second parentheses."
+    },
+    {
+      "id": "paren-divide",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`6(x - 4) = 18`$",
+      "accept": [
+        "x = 7"
+      ],
+      "match": "math",
+      "category": "Parentheses and like terms",
+      "difficulty": "entry",
+      "explanation": "Divide by 6: $`x - 4 = 3`$. Add 4."
+    },
+    {
+      "id": "paren-minus",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`12 - 3(x + 2) = 0`$",
+      "accept": [
+        "x = 2"
+      ],
+      "match": "math",
+      "category": "Parentheses and like terms",
+      "difficulty": "intermediate",
+      "explanation": "$`12 - 3x - 6 = 0`$, so $`6 = 3x`$."
+    },
+    {
+      "id": "paren-two",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`5(x + 1) - 2(x - 4) = 1`$",
+      "accept": [
+        "x = -4"
+      ],
+      "match": "math",
+      "category": "Parentheses and like terms",
+      "difficulty": "intermediate",
+      "explanation": "Multiply out: $`5x + 5 - 2x + 8 = 1`$, so $`3x + 13 = 1`$."
+    },
+    {
+      "id": "paren-area",
+      "type": "command",
+      "prompt": "The whole rectangle has an area of 45. It isn't drawn to scale. What is $`x`$?",
+      "accept": [
+        "x = 7"
+      ],
+      "match": "math",
+      "graph": "alt: A rectangle 5 high. Its width is split into two parts, x and 2. It is not drawn to scale.\nx: -1..11\ny: -1..6\nxstep: 100\nystep: 100\npolygon (0, 0) (6, 0) (6, 5) (0, 5)\npolygon (6, 0) (10, 0) (10, 5) (6, 5)\ntext (3, -0.5) \"x\"\ntext (8, -0.5) \"2\"\ntext (-0.5, 2.5) \"5\"",
+      "category": "Parentheses and like terms",
+      "difficulty": "intermediate",
+      "explanation": "The width is $`x + 2`$, so $`5(x + 2) = 45`$. Divide by 5: $`x + 2 = 9`$."
+    },
+    {
+      "id": "both-basic",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`8x - 5 = 3x + 20`$",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "entry",
+      "explanation": "Subtract $`3x`$: $`5x - 5 = 20`$. Add 5 and divide by 5."
+    },
+    {
+      "id": "both-negative",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`2 - 7x = x + 26`$",
+      "accept": [
+        "x = -3"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "Add $`7x`$: $`2 = 8x + 26`$. Subtract 26: $`-24 = 8x`$."
+    },
+    {
+      "id": "both-paren",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`3(2x + 1) = 4(x - 2) + 1`$",
+      "accept": [
+        "x = -5"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "$`6x + 3 = 4x - 7`$. Subtract $`4x`$ and 3: $`2x = -10`$."
+    },
+    {
+      "id": "both-hard",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`7 - 2(3 - x) = 5(x + 2) - 3`$",
+      "accept": [
+        "x = -2"
+      ],
+      "match": "math",
+      "category": "Letters on both sides",
+      "difficulty": "advanced",
+      "explanation": "$`1 + 2x = 5x + 7`$. Subtract $`2x`$ and 7: $`-6 = 3x`$."
+    },
+    {
+      "id": "both-graph",
+      "type": "command",
+      "prompt": "The graph shows the two sides of an equation. What is the solution of the equation?",
+      "accept": [
+        "x = 3"
+      ],
+      "match": "math",
+      "graph": "alt: Two lines. One is y = 2x + 1. The other is y = 10 - x.\nx: -2..8\ny: -2..12\nxstep: 1\nystep: 1\ny = 2x + 1 \"left side\"\ny = 10 - x \"right side\"",
+      "category": "Letters on both sides",
+      "difficulty": "intermediate",
+      "explanation": "The solution is the $`x`$ of the place where the lines meet, $`(3, 7)`$. There both sides are 7."
+    },
+    {
+      "id": "frac-two",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{x}{4} + \\frac{x}{6} = 5`$",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 12: $`3x + 2x = 60`$."
+    },
+    {
+      "id": "frac-both",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{x}{3} - 2 = \\frac{x}{5}`$",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 15: $`5x - 30 = 3x`$."
+    },
+    {
+      "id": "frac-top",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{x + 3}{2} - \\frac{x - 1}{5} = 4`$",
+      "accept": [
+        "x = 23/3"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Multiply by 10: $`5(x + 3) - 2(x - 1) = 40`$, so $`3x + 17 = 40`$."
+    },
+    {
+      "id": "decimal",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`0.3x + 0.25 = 1.75`$",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 100: $`30x + 25 = 175`$."
+    },
+    {
+      "id": "proportion",
+      "type": "command",
+      "prompt": "Solve for $`x`$.\n\n$`\\frac{9}{x} = \\frac{6}{14}`$",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Cross multiply: $`126 = 6x`$."
+    },
+    {
+      "id": "none",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number works, type \"all real numbers\".\n\n$`3(x + 2) = 3x + 2`$",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "None, one or all",
+      "difficulty": "intermediate",
+      "explanation": "$`3x + 6 = 3x + 2`$. Subtract $`3x`$, and $`6 = 2`$ is left, which is never true."
+    },
+    {
+      "id": "all",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number works, type \"all real numbers\".\n\n$`5x - (x - 8) = 4(x + 2)`$",
+      "accept": [
+        "all real numbers"
+      ],
+      "match": "math",
+      "category": "None, one or all",
+      "difficulty": "intermediate",
+      "explanation": "Both sides are $`4x + 8`$, so every number is a solution."
+    },
+    {
+      "id": "zero",
+      "type": "command",
+      "prompt": "Solve for $`x`$. If there is no solution, type \"no solution\". If every number works, type \"all real numbers\".\n\n$`2(x - 6) = 5x - 12`$",
+      "accept": [
+        "x = 0"
+      ],
+      "match": "math",
+      "category": "None, one or all",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 12 = 5x - 12`$, so $`0 = 3x`$. The solution is the number 0."
+    },
+    {
+      "id": "formula-time",
+      "type": "command",
+      "prompt": "Solve $`d = v t`$ for $`t`$.",
+      "accept": [
+        "t = d/v"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "Divide both sides by $`v`$."
+    },
+    {
+      "id": "formula-width",
+      "type": "command",
+      "prompt": "Solve $`P = 2l + 2w`$ for $`l`$.",
+      "accept": [
+        "l = (P - 2w)/2"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`2w`$, then divide everything by 2."
+    },
+    {
+      "id": "formula-line",
+      "type": "command",
+      "prompt": "Solve $`y = mx + b`$ for $`m`$.",
+      "accept": [
+        "m = (y - b)/x"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "Subtract $`b`$, then divide by $`x`$."
+    },
+    {
+      "id": "formula-twice",
+      "type": "command",
+      "prompt": "Solve $`ax - 6 = 4x`$ for $`x`$.",
+      "accept": [
+        "x = 6/(a - 4)"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "Subtract $`4x`$ and add 6: $`ax - 4x = 6`$. Pull out the $`x`$: $`x(a - 4) = 6`$."
+    },
+    {
+      "id": "word-number",
+      "type": "command",
+      "prompt": "Three times a number, less 8, is 19. Which number is it?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "entry",
+      "explanation": "$`3x - 8 = 19`$, so $`3x = 27`$."
+    },
+    {
+      "id": "word-row",
+      "type": "command",
+      "prompt": "Three whole numbers in a row add up to 114. What is the smallest one?",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`n + (n + 1) + (n + 2) = 114`$, so $`3n + 3 = 114`$."
+    },
+    {
+      "id": "word-discount",
+      "type": "command",
+      "prompt": "A monitor costs $238 after 15% off. What did it cost before, in dollars?",
+      "accept": [
+        "280"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "85% is left: $`0.85p = 238`$."
+    },
+    {
+      "id": "word-coins",
+      "type": "command",
+      "prompt": "A jar holds 30 coins, only nickels (5 cents) and dimes (10 cents). They're worth 215 cents. How many dimes are there?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "With $`d`$ dimes there are $`30 - d`$ nickels: $`10d + 5(30 - d) = 215`$, so $`5d = 65`$."
+    },
+    {
+      "id": "word-plans",
+      "type": "command",
+      "prompt": "Hosting plan A costs $36 to set up and $7 a month. Plan B costs $10 a month and nothing to set up. After how many months have both cost the same?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "intermediate",
+      "explanation": "$`36 + 7x = 10x`$, so $`36 = 3x`$."
+    },
+    {
+      "id": "word-chase",
+      "type": "command",
+      "prompt": "One download runs at 40 MB a minute. 3 minutes later a second one starts, at 55 MB a minute. How many minutes after its start has the second one loaded as much as the first?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "In words",
+      "difficulty": "advanced",
+      "explanation": "The first one has a head start of 3 minutes: $`40(t + 3) = 55t`$, so $`120 = 15t`$."
+    }
+  ]
+}

@@ -23,6 +23,7 @@ const PAGES = [
   'terminal.html?lab=bash-basics',
   'academy.html',
   'academy/javascript/j02-values-and-types.html',
+  'academy/algebra/al06-letters-on-both-sides.html',
   'api.html',
   'docs.html',
   'docs/build-a-deck.html',

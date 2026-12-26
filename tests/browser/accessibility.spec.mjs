@@ -37,6 +37,7 @@ for (const path of [
   'html-css/h02-text-and-meaning',
   'web-templates/b03-colour-and-a-landing-page',
   'web-templates/b08-find-it-fast-a-documentation-page',
+  'algebra/al06-letters-on-both-sides',
   'python-reference/',
   'kql-reference/joins-lookup-and-union',
   'networking-reference/',

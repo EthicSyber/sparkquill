@@ -1,0 +1,122 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "algebra",
+  "title": "Algebra from the ground up",
+  "mark": "x=?",
+  "group": "academy",
+  "order": 100,
+  "achievements": [
+    {
+      "id": "known-plaintext",
+      "name": "Known plaintext",
+      "tier": "foothold",
+      "about": "You tested a number in an equation and proved that it's the solution.",
+      "needs": {
+        "lessons": [
+          "algebra/al00-numbers-first",
+          "algebra/al01-what-an-equation-says"
+        ]
+      }
+    },
+    {
+      "id": "deobfuscator",
+      "name": "Deobfuscator",
+      "tier": "foothold",
+      "about": "You turned long expressions into short ones that mean exactly the same.",
+      "needs": {
+        "lessons": [
+          "algebra/al02-like-terms-and-parentheses"
+        ]
+      }
+    },
+    {
+      "id": "both-sides-verified",
+      "name": "Both sides verified",
+      "tier": "foothold",
+      "about": "You kept an equation in balance while you took it apart step by step.",
+      "needs": {
+        "lessons": [
+          "algebra/al03-keep-the-balance",
+          "algebra/al04-two-steps"
+        ]
+      }
+    },
+    {
+      "id": "unwrapped-payload",
+      "name": "Payload unwrapped",
+      "tier": "foothold",
+      "about": "You opened every layer of parentheses, and found the line where a solution went wrong.",
+      "needs": {
+        "lessons": [
+          "algebra/al05-tidy-up-first"
+        ]
+      }
+    },
+    {
+      "id": "rendezvous-point",
+      "name": "Rendezvous point",
+      "tier": "foothold",
+      "about": "You found the place where two lines meet, with a pen before the graph.",
+      "needs": {
+        "lessons": [
+          "algebra/al06-letters-on-both-sides"
+        ]
+      }
+    },
+    {
+      "id": "noise-filtered",
+      "name": "Noise filtered",
+      "tier": "foothold",
+      "about": "You cleared every fraction and decimal out of an equation with one multiplication.",
+      "needs": {
+        "lessons": [
+          "algebra/al07-fractions-and-decimals"
+        ]
+      }
+    },
+    {
+      "id": "null-result",
+      "name": "Null result",
+      "tier": "foothold",
+      "about": "You told an equation that can't be solved from one that's always true.",
+      "needs": {
+        "lessons": [
+          "algebra/al08-none-one-or-all"
+        ]
+      }
+    },
+    {
+      "id": "reverse-engineer-x",
+      "name": "Formula reversed",
+      "tier": "foothold",
+      "about": "You turned formulas around to get the letter you needed.",
+      "needs": {
+        "lessons": [
+          "algebra/al09-solve-a-formula"
+        ]
+      }
+    },
+    {
+      "id": "plaintext-to-cipher",
+      "name": "Signal from words",
+      "tier": "escalation",
+      "about": "You turned questions in plain words into equations, and tested the answers against the words.",
+      "needs": {
+        "lessons": [
+          "algebra/al10-from-words-to-equations"
+        ]
+      }
+    },
+    {
+      "id": "unknown-recovered",
+      "name": "Unknown recovered",
+      "tier": "escalation",
+      "about": "You typed the solutions of equations from one step to word problems, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "solving-equations": 80
+        }
+      }
+    }
+  ]
+}

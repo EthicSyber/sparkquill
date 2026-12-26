@@ -287,9 +287,9 @@ Longer tracks that end in full-scale projects, released in stages next to the mi
 Your ask: a full set of math tools, then all of math from the basics to the most advanced, with each topic building on the one before.
 
 - ✅ **Math tools and objects** (v2.18.0): exact numbers, equations with steps, calculus, matrices, statistics and more, the same in Python and in the browser; formulas, answers marked as math, graphs you can move, endless practice, and every math error on `SparkQuillError`
-- ⬜ **Algebra, unit 1: solving equations**: the first unit of the Mathematics school in the Academy
+- ✅ **Algebra, unit 1: solving equations** (v2.19.0): 11 lessons, a lesson quiz and a deck with typed answers, the first unit of the Mathematics school in the Academy
 - ⬜ **Before algebra**: whole numbers, fractions, decimals, negative numbers, ratios and percentages
-- ⬜ **Algebra**: lines and graphs, systems, inequalities, powers, polynomials, factoring, quadratics
+- ⬜ **Algebra, units 2 and up**: lines and graphs, systems, inequalities, powers, polynomials, factoring, quadratics
 - ⬜ **Geometry**: angles, triangles, proofs, circles, area and volume, coordinates
 - ⬜ **Algebra 2**: functions, complex numbers, rational expressions, exponentials and logarithms, sequences
 - ⬜ **Trigonometry and precalculus**: the unit circle, identities, vectors, polar form, conic sections, limits

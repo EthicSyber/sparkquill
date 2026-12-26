@@ -38,6 +38,7 @@ AREAS: dict[str, tuple[str, dict[str, str]]] = {
         "web": "Web development", "games": "Games", "assembly": "Assembly", "compilers": "Compilers",
     }),
     "databases": ("Databases", {"sql": "SQL", "nosql": "NoSQL", "kql": "KQL"}),
+    "math": ("Math", {"arithmetic": "Arithmetic", "algebra": "Algebra"}),
 }
 
 SYSTEMS: dict[str, str] = {

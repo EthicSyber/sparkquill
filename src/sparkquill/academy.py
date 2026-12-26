@@ -34,9 +34,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from .errors import LessonValidationError, SearchIndexError, SparkQuillError, wrap_error
+from .generate import TOPICS
 from .mdhtml import Heading, render_markdown
 from .tags import describe_tag, sort_tags
 
@@ -412,6 +413,7 @@ def link_resolver(academy: Academy, deck_ids: Iterable[str], lab_ids: Iterable[s
     tracks = {t.id for t in academy.tracks}
     sections = {*SECTIONS, *(s.id for s in academy.shelves)}
     decks, labs = set(deck_ids), set(lab_ids)
+    endless = {f"generate:{topic.id}" for topic in TOPICS}
 
     def resolve(target: str) -> str | None:
         path, _, frag = target.partition("#")
@@ -429,12 +431,16 @@ def link_resolver(academy: Academy, deck_ids: Iterable[str], lab_ids: Iterable[s
             return f"../../academy.html{frag}"
         if parts[0] == "decks" and len(parts) == 2 and parts[1] in decks:
             return f"../../play.html?deck={parts[1]}"
+        if parts[0] == "decks" and len(parts) == 2 and parts[1] in endless:
+            return f"../../play.html?deck={parts[1]}"  # new questions on every run
         if parts[0] == "labs" and len(parts) == 2 and parts[1] in labs:
             return f"../../terminal.html?lab={parts[1]}"
         if parts == ["sql-console"]:  # /sql-console or /sql-console#<exercise id>
             return f"../../sql.html{frag}"
         if parts == ["data-dashboard"]:  # /data-dashboard or /data-dashboard#<practice file id>
             return f"../../data.html{frag}"
+        if parts == ["math"]:  # /math or /math#<a line of math>
+            return f"../../math.html#{quote(unquote(frag[1:]), safe='')}" if frag else "../../math.html"
         return None
 
     return resolve

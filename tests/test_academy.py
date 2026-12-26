@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "cpp-full-scale", "java-foundations", "java-full-scale", "sql-foundations", "sql-full-scale",
-                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers"]
+                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers", "algebra"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -122,6 +122,8 @@ def test_the_real_academy_loads_cleanly():
     compilers = next(t for t in academy.tracks if t.id == "compilers")
     assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 13
     assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 12 and asm.decks == ["assembly"]
+    algebra = next(t for t in academy.tracks if t.id == "algebra")
+    assert algebra.school == "Mathematics" and algebra.written == len(algebra.lessons) >= 11 and algebra.decks == ["solving-equations"]
     assert sum(len(t.lessons) for t in academy.tracks) >= 150
     assert sum(t.written for t in academy.tracks) >= 35
     keys = [p.key for p in academy.pages()]
@@ -314,6 +316,8 @@ def test_root_links_resolve_or_are_reported():
     assert resolve("/tracks/sentinel") == "../sentinel/index.html"
     assert resolve("/docs/lab-setup#2-git") == "../docs/lab-setup.html#2-git"
     assert resolve("/reference") == "../reference/index.html"
+    assert resolve("/decks/generate:equations") == "../../play.html?deck=generate:equations" and resolve("/decks/generate:nothing") is None
+    assert resolve("/math") == "../../math.html" and resolve("/math#2x%2B3 = (11)") == "../../math.html#2x%2B3%20%3D%20%2811%29"
     assert resolve("/reference/linq") == "../reference/linq.html"
     assert resolve("/reference/glossary") == "../reference/glossary.html"
     assert resolve("/web-reference/css-grid") == "../web-reference/css-grid.html"
@@ -354,7 +358,7 @@ def test_build_writes_the_academy(site):
     home = (out / "academy.html").read_text(encoding="utf-8")
     assert 'href="academy/sentinel/index.html" data-section="sentinel"' in home and "is filled in when" not in home
     index = json.loads((out / "academy" / "index.json").read_text(encoding="utf-8"))
-    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "C++", "Java", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers"]
+    assert index["schema"] == "sparkquill.academy/1" and index["schools"] == ["C# and .NET", "Web: JavaScript, HTML and CSS", "Python", "Rust", "C", "C++", "Java", "SQL", "NoSQL", "KQL", "Databases", "Linux", "Assembly and compilers", "Mathematics"]
     assert index == build_academy_catalog(load_academy(ACADEMY).academy)
     search = json.loads((out / "academy" / "search.json").read_text(encoding="utf-8"))
     assert search == build_academy_search(load_academy(ACADEMY).academy)

@@ -17,6 +17,7 @@ summary: The tracks, the lesson format, the callout boxes, notes, and how lesson
 | [JavaScript](/tracks/javascript) | full tutorial, runnable examples | the language of the browser, from zero |
 | [HTML & CSS](/tracks/html-css) | full tutorial, live resizable previews | page structure, styling, layout and accessibility |
 | [Java from the ground up](/tracks/java-foundations) | full tutorial, a program per module that you attack and repair | learning Java from zero, with secure coding in every lesson |
+| [Algebra from the ground up](/tracks/algebra) | one idea per lesson, worked examples, graphs you can move | learning algebra from the start, or repairing the part that never made sense |
 | [Beautiful pages](/tracks/web-templates) | a finished page template in every lesson | design with HTML and CSS: space, type, colour and motion, after HTML & CSS H15 |
 
 Each tutorial track starts with a **Module 0: Lab setup** (M0, A0, J0, H0) that checks the tools that track needs. Do the shared [Lab setup](/docs/lab-setup) once first.

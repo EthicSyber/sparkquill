@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.19.0] - 2026-12-26
+
+### Added
+
+- **Mathematics**, a new school in the Academy, and its first track: **Algebra from the ground up**. Unit 1 has 11 lessons on solving equations, AL0 to AL10. It starts with the arithmetic you need and ends with turning a question in words into an equation. Each lesson has one new idea, worked examples with every step named, the mistake most people make, and practice with full answers. Graphs you can move show why the rules work.
+- **Solving Equations**, a deck of 36 questions where you type the answer and it's compared as math, and a lesson quiz with 44 questions.
+- Ten achievements for the unit.
+- Lessons can link to a problem in the math tools (`/math#2x + 3 = 11`, encoded as in any link) and to endless practice (`/decks/generate:equations`).
+- The tests solve every worked line and every practice answer of the Mathematics school again, so a wrong step can't be published.
+
 ## [2.18.0] - 2026-12-26
 
 SparkQuill does math now: it shows it, marks it, draws it and works it out.
