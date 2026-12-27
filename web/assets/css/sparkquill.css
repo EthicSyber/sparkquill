@@ -1263,6 +1263,36 @@ math .bold {
   math .overline > mo:last-child {
     font-size: 0;
   }
+
+  /* The brackets of a matrix would stay small, too. */
+  math :is(.math-bmatrix, .math-pmatrix, .math-vmatrix) > mo {
+    font-size: 0;
+  }
+
+  math :is(.math-bmatrix, .math-pmatrix, .math-vmatrix) > mtable {
+    margin: 0.12em 0.15em;
+    padding-inline: 0.1em;
+    border-inline: 0.07em solid currentcolor;
+  }
+
+  math .math-pmatrix > mtable {
+    border-radius: 0.7em;
+  }
+
+  math .math-bmatrix > mtable {
+    --tick: linear-gradient(currentcolor 0 0) no-repeat;
+
+    background:
+      var(--tick) 0 0 / 0.3em 0.07em,
+      var(--tick) 100% 0 / 0.3em 0.07em,
+      var(--tick) 0 100% / 0.3em 0.07em,
+      var(--tick) 100% 100% / 0.3em 0.07em;
+  }
+}
+
+/* Large fractions in a list would touch the ones above and below. */
+li > math > mrow > mfrac[displaystyle='true'] {
+  padding-block: 0.2em;
 }
 
 math .math-aligned mtd {

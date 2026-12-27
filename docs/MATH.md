@@ -82,7 +82,7 @@ When the point of the question is how the answer is written, add `form`:
 | `expanded` | multiplied out |
 | `factored` | factored all the way |
 | `scientific` | in scientific notation, such as `4.2*10^-4` |
-| `split` | taken apart. For logarithms, `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is. For sines and cosines, `sin(x)^2` isn't finished, and `(1 - cos(2x))/2` is |
+| `split` | taken apart. For logarithms, `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is. For sines and cosines, `sin(x)^2` isn't finished, and `(1 - cos(2x))/2` is. For fractions, `(5x - 1)/(x^2 - 1)` isn't finished, and `2/(x - 1) + 3/(x + 1)` is |
 | `joined` | a single logarithm, or a single function of an angle with a number in front: `3sin(2x)`, not `6sin(x)*cos(x)` |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
@@ -229,6 +229,10 @@ An equation with sines, cosines or tangents has either no solution or one again 
 `eliminate(x = 2t + 1, y = t^2)` gets rid of the clock in a moving point and leaves one equation in x and y. It says so when only a part of that curve is drawn.
 
 Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `area` of three points work as in the plane, `line((1, 2, 3), (3, 2, 7))` gives a line in space, and `cross([1, 2, 3], [4, 5, 6])` shows its steps. `plane((1, 0, 0), (0, 2, 0), (0, 0, 3))` finds the plane through three points, and `plane((2, 1, 3), [4, 5, 2])` the one with a normal. `sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)` finds the center and the radius, and `dist((5, 4, 6), 2x + 2y + z = 9)` measures how far a point is from a plane.
+
+`gauss(x + y + z = 6, x - y = 1, y + 2z = 8)` solves a system with row moves and shows the table after each one. `augmented` only writes down the table, and `cramer` uses determinants. `matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])` shows how each entry of a product comes about, and `det` and `inv` show their steps, too.
+
+`apart((5x - 1)/(x^2 - 1))` takes a fraction apart into partial fractions, and `together` goes back.
 
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 

@@ -316,7 +316,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Trigonometry, unit 6: vectors and polar form** (v2.44.0): 14 lessons, from an arrow to all the roots of a number, a deck with typed answers, endless practice, and polar graphs and polar form in the math tools. The trigonometry track is complete
 - ✅ **Precalculus, unit 1: conic sections** (v2.45.0): 14 lessons, from a cut cone to turned curves, a deck with typed answers, endless practice, and conic sections in the math tools
 - ✅ **Precalculus, unit 2: curves that move and points in space** (v2.46.0): 13 lessons, from a point with a clock to planes and distances, a deck with typed answers, endless practice, and planes and spheres in the math tools
-- ⬜ **Precalculus, unit 3**: systems and matrices
+- ✅ **Precalculus, unit 3: systems and matrices** (v2.47.0): 12 lessons, from three unknowns to partial fractions, a deck with typed answers, endless practice, and row moves, determinants and partial fractions with steps in the math tools
 - ⬜ **Precalculus, unit 4**: limits and rates of change
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
 - ⬜ **Statistics and probability**

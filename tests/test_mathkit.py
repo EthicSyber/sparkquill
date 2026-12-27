@@ -1,6 +1,6 @@
 """The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
-import json
 import cmath
+import json
 import math
 import re
 
@@ -64,6 +64,10 @@ FACTS = [
     ("roots(8i, 3)", "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i"), ("roots(3 + 4i, 2)", "z = 2 + i or z = -2 - i"), ("solve(z^2 = 3 + 4i)", "z = 2 + i or z = -2 - i"), ("2i*w = 4", "w = -2i"), ("zeros(z^2 - 2i)", "z = 1 + i or z = -1 - i"),
     ("|[3, 4]|", "5"), ("dot([2, 3], [-3, 2])", "0"), ("unit([3, 4])", "[3/5, 4/5]"), ("proj([3, 4], [1, 1])", "[7/2, 7/2]"),
     ("circle(x^2 + y^2 - 6x + 4y = 12)", "(x - 3)^2 + (y + 2)^2 = 25"), ("conic(4x^2 + 9y^2 = 36)", "x^2/9 + y^2/4 = 1"), ("conic((0, 3), y = -3, 1)", "x^2 = 12y"), ("conic((1, 0), x = 4, 1/2)", "x^2/4 + y^2/3 = 1"),
+    ("det([[1, 2, 3], [0, 1, 4], [5, 6, 0]])", "1"), ("inv([[2, 1], [5, 3]])", "[[3, -1], [-5, 2]]"), ("inverse([[1, 0, 2], [0, 1, 0], [1, 0, 3]])", "[[3, 0, -2], [0, 1, 0], [-1, 0, 1]]"), ("matmul([[1, 2], [3, 4]], [[2, 0], [1, 5]])", "[[4, 10], [10, 20]]"),
+    ("matmul([[1, 2], [3, 4]], [5, 6])", "[17, 39]"), ("augmented(y - 2x = 1, x = 4)", "[[-2, 1, 1], [1, 0, 4]]"), ("gauss(x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2)", "x = 1, y = 2, z = 3"), ("gauss(x + y = 1, x + y = 2)", "no solution"),
+    ("cramer(2x + y = 5, x - 3y = -1)", "x = 2, y = 1"), ("apart((x + 7)/(x^2 - x - 6))", "2/(x - 3) - 1/(x + 2)"), ("apart((2x + 3)/(x + 1)^2)", "2/(x + 1) + 1/(x + 1)^2"),
+    ("apart((3x^2 + 2x - 1)/((x - 1)(x^2 + 1)))", "2/(x - 1) + (x + 3)/(x^2 + 1)"), ("apart(x^3/(x^2 - 4))", "x + 2/(x - 2) + 2/(x + 2)"), ("apart((x + 1)/(x^2 + x))", "1/x"),
     ("eliminate(x = 2t + 1, y = t^2)", "y = (x - 1)^2/4"), ("eliminate(x = 2 + 3cos(t), y = 3sin(t) - 1)", "(x - 2)^2 + (y + 1)^2 = 9"), ("eliminate(x = t^2, y = 2t)", "x = y^2/4"), ("eliminate(x = cos(t), y = cos(2t))", "y = 2x^2 - 1"),
     ("plane((1, 0, 0), (0, 2, 0), (0, 0, 3))", "6x + 3y + 2z = 6"), ("plane((2, 1, 3), [4, 5, 2])", "4x + 5y + 2z = 19"), ("sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)", "(x - 1)^2 + y^2 + (z + 2)^2 = 9"), ("sphere((0, 0, 1), 2)", "x^2 + y^2 + (z - 1)^2 = 4"),
     ("dist((5, 4, 6), 2x + 2y + z = 9)", "5"), ("dist((3, 5), 3x + 4y = 4)", "5"), ("dist((1, 2), y = 2x)", "0"), ("line((1, 2, 3), (3, 2, 7))", "x = 2t + 1, y = 2, z = 4t + 3"), ("area((1, 0, 0), (0, 2, 0), (0, 0, 2))", "sqrt(6)"),
@@ -108,6 +112,28 @@ def test_every_point_of_an_ellipse_has_the_same_sum_of_distances(line, where):
     points = {name: [tuple(float(run(f"decimal({part})").text) for part in point[1:-1].split(", ")) for point in rows[name].split(" and ")] for name in ("vertices", "co-vertices", "foci")}
     for point in points["vertices"] + points["co-vertices"]:
         assert math.isclose(sum(math.dist(point, focus) for focus in points["foci"]), 2 * where[0], abs_tol=1e-6)
+
+
+def test_a_fraction_is_taken_apart():
+    assert [check_answer(a, "2/(x - 1) + 3/(x + 1)", "split") for a in ("3/(1 + x) + 2/(x - 1)", "(5x - 1)/(x^2 - 1)", "2/(x - 1)")] == ["right", "form", "wrong"]
+    assert [check_answer(a, "1 - 5/(x + 5)", "split") for a in ("-5/(x + 5) + 1", "x/(x + 5)")] == ["right", "form"]
+
+
+def test_row_moves_are_told():
+    said = [s for s, _ in run("gauss(x + y = 3, 2x + y = 4)").steps]
+    assert said == ["One row for each equation. The columns are x, y and the right side.", "Subtract 2 times row 1 from row 2.", "Divide row 2 by -1.", "Subtract row 2 from row 1."]
+    assert run("gauss(x + y = 1, x + y = 3)").steps[-1][0] == "Row 2 says 0 = 2, and that is never true."
+    assert run("gauss(a + b + c = 3)").text == "a = -b - c + 3"
+    assert run("gauss(x + y + z = 1, x = y)").note == "There are endlessly many solutions: z can be any number."
+
+
+@pytest.mark.parametrize("line,words", [("gauss(x^2 = 4)", "first degree"), ("gauss(x*y = 4, x = 1)", "first degree"), ("gauss(3 = 3)", "no letter"), ("gauss(x + 1)", "needs equations"), ("cramer(x + y = 1)", "as many equations as letters"),
+                                        ("cramer(x + y = 1, x + y = 2)", "determinant is 0"), ("inv([[1, 2], [2, 4]])", "no inverse"), ("det([[1, 2, 3]])", "square matrix"), ("matmul([[1, 2]], [[1, 2]])", "can't be multiplied"), ("apart(x/y)", "one letter"),
+                                        ("apart(sin(x)/x)", "polynomials"), ("apart(1/(x + 1)^11)", "at most degree 10")])
+def test_what_is_wrong_with_a_system(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value)
 
 
 def test_only_a_part_of_the_curve_is_drawn():
@@ -532,6 +558,54 @@ def triangle_answer(kind: str, prompt: str) -> str:
     return found.text.strip("[]").split(", ")["abc".index(re.search(r"How long is ([abc])", prompt)[1])]
 
 
+def value_text(tex: str) -> str:
+    """A choice as a typed answer."""
+    text = tex.strip("$`")
+    if "matrix" in text:
+        from .texmath import value
+        return str([[round(v) for v in r] for r in value(text)])
+    return re.sub(r"\\frac\{(.+?)\}\{(.+?)\}", r"(\1)/(\2)", text)
+
+
+def matrix_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about systems and matrices, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    from .texmath import value
+    maths = re.findall(r"`(.+?)`", prompt)
+    grids = [str([[round(v) for v in r] for r in value(m)]) for m in re.findall(r"\\begin\{bmatrix\}.*?\\end\{bmatrix\}", prompt)]
+    ending = lambda text: f"({', '.join(e.split(' = ')[1] for e in text.split(', '))})"  # noqa: E731
+    if kind == "mat-stairs":
+        rows = [", ".join(map(str, r)) for r in json.loads(grids[0])]
+        return ending(run("gauss(" + ", ".join("{}x + {}y + {}z = {}".format(*r.split(", ")) for r in rows) + ")").text)
+    if kind == "mat-three":
+        return ending(run(f"gauss({', '.join(map(plain, maths))})").text)
+    if kind == "mat-free":
+        times = value(maths[2].split("=")[1]) / value(maths[1].split("=")[1])
+        return f"{times * (value(maths[1].split('=')[0], {'x': 0, 'y': 1})):g}"
+    if kind == "mat-add":
+        return run(f"{maths[0][0]}*{grids[0]} + {grids[1]}").text
+    if kind == "mat-times":
+        return run(f"matmul({grids[0]}, {grids[1]})").text
+    if kind == "mat-move":
+        return run(f"matmul({grids[0]}, {plain(maths[1]).replace('(', '[').replace(')', ']')})").text.replace("[", "(").replace("]", ")")
+    if kind == "mat-build":
+        moves = {"x-axis": lambda x, y: (x, -y), "y-axis": lambda x, y: (-x, y), "y = x": lambda x, y: (y, x), "90° counter": lambda x, y: (-y, x), "90° clock": lambda x, y: (y, -x), "180°": lambda x, y: (-x, -y)}
+        move, k = next(m for name, m in moves.items() if name in prompt), int(re.search(r"by (\d+) in all", prompt)[1])
+        (a, c), (b, d) = move(1, 0), move(0, 1)
+        return str([[k * a, k * b], [k * c, k * d]])
+    if kind in ("mat-det", "mat-det-three"):
+        return run(f"det({[[round(v) for v in r] for r in value(maths[0].replace('vmatrix', 'bmatrix'))]})").text
+    if kind == "mat-area":
+        return run(f"abs(det({grids[0]}))*{re.search(r'the area (.+?)[.]', prompt)[1]}").text
+    if kind == "mat-inverse":
+        return run(f"inv({grids[0]})").text
+    if kind == "mat-steady":
+        leave, come = re.findall(r"(\d+)%", prompt)
+        return run(f"gauss({leave}s = {come}r, r + s = 1)").text.split("s = ")[1]
+    top, bottom = re.fullmatch(r"\\frac\{(.+?)\}\{(.+)\}", maths[0]).groups()
+    return run(f"apart(({top})/({bottom.replace('x(', 'x*(')}))").text
+
+
 def space_answer(kind: str, prompt: str) -> str:
     """The answer to a question about curves with a clock and about space, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -709,6 +783,15 @@ def test_generated_math_is_right(kind):
                 text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } "))
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
+            continue
+        if kind.startswith("mat-"):
+            from .texmath import is_near, value
+            solved = matrix_answer(kind, q["prompt"])
+            assert judge(solved, asked["accept"], asked.get("form", "any")) == "right", (q["prompt"], solved)
+            right = next(c["text"] for c in q["choices"] if c["id"] == q["answer"])
+            sizes = [value(c["text"].strip("$`"), {"x": 0.37}) for c in q["choices"]]
+            assert sum(is_near(v, value(right.strip("$`"), {"x": 0.37})) for v in sizes) == 1, q
+            assert judge(value_text(right), asked["accept"], "any") == "right", q
             continue
         if kind.startswith(("conic-", "space-")):
             from .test_trigonometry_lessons import plain

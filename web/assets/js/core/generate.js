@@ -3852,6 +3852,226 @@ function spaceHit(rng) {
   return spot(ask, after(t), [after(-t), after(1), after(t + 1), after(t + 2)], why);
 }
 
+/** A matrix in TeX. */
+const gridTex = (m, kind = 'b') => `\\begin{${kind}matrix}${m.map((r) => r.join(' & ')).join(' \\\\ ')}\\end{${kind}matrix}`;
+const gridText = (m) => `[${m.map((r) => `[${r.join(', ')}]`).join(', ')}]`;
+
+/** A question whose answer is a matrix with 2 rows and 2 columns. */
+function tables(ask, right, wrong, why) {
+  const [[a, b], [c, d]] = right;
+  const near = [
+    [a + 1, b, c, d],
+    [a, b, c, d + 1],
+    [a, b + 1, c, d],
+    [a, b, c + 1, d],
+  ];
+  const others = without(
+    wrong.map((m) => gridTex(m)),
+    gridTex(right),
+  );
+  const more = near.map(([p, q, r, s]) => gridTex([[p, q], [r, s]])).filter((t) => !others.includes(t)); // prettier-ignore
+  return {
+    prompt: `${ask} Answer with [[a, b], [c, d]], row by row.`,
+    right: f(gridTex(right)),
+    accept: [gridText(right)],
+    match: 'math',
+    wrong: others.map(f),
+    more: more.map(f),
+    why,
+  };
+}
+
+const grid = (rng, size) => {
+  const row = () => [rng.int(-size, size), rng.int(-size, size)];
+  return [row(), row()];
+};
+const gridTimes = (a, b) => a.map((r) => [0, 1].map((j) => r[0] * b[0][j] + r[1] * b[1][j] + 0));
+const eachOf = (a, b, change) => a.map((r, i) => r.map((v, j) => change(v, b[i][j]) + 0));
+const scaled = (m, k) => m.map((r) => r.map((v) => k * v + 0));
+
+/** The left side of an equation. The first number isn't 0. */
+const leftSide = ([first, ...rest], names) =>
+  `${first < 0 ? '-' : ''}${inFront(Math.abs(first))}${names[0]}${rest.map((k, i) => tailTerm(k, names[i + 1])).join('')}`;
+
+function matStairs(rng) {
+  const [x, y, z] = anyThree(rng, 6);
+  const [a, b, c, d, e] = [nonzero(rng, -4, 4), nonzero(rng, -4, 4), rng.int(2, 5), nonzero(rng, -4, 4), rng.int(1, 3)];
+  const ends = [x + a * y + b * z + 0, e * y + d * z + 0, c * z + 0];
+  const rows = [
+    [1, a, b, '\\mid', ends[0]],
+    [0, e, d, '\\mid', ends[1]],
+    [0, 0, c, '\\mid', ends[2]],
+  ];
+  const why = `From the bottom up: ${f(`z = ${z}`)}, then ${f(`y = ${y}`)} and ${f(`x = ${x}`)}.`;
+  return spot(`What is the solution of ${f(gridTex(rows))}?`, [x, y, z], [[z, y, x], ends, [0 - x, y, z], [x, 0 - y, z]], why);
+}
+
+function matThree(rng) {
+  const [x, y, z] = anyThree(rng, 5);
+  const [a, b, c] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  // the second and the third equation are the first one with steps added, so the answer is the only one
+  const rows = [
+    [1, 1, 1],
+    [1, 1 + a, 1],
+    [b, b, b + c],
+  ];
+  const [first, second, third] = rows.map((r) => f(`${leftSide(r, 'xyz')} = ${dotOf(r, [x, y, z])}`));
+  const why = `Subtract the first equation from the second one, and ${f(`y = ${y}`)}. Subtract ${f(b)} times the first one from the third one, and ${f(`z = ${z}`)}.`;
+  const wrong = [
+    [z, y, x],
+    [y, x, z],
+    [0 - x, 0 - y, 0 - z],
+    [x, z, y],
+  ];
+  return spot(`Solve ${first}, ${second}, ${third}.`, [x, y, z], wrong, why);
+}
+
+function matFree(rng) {
+  const [a, b, k, c] = [rng.int(1, 6), nonzero(rng, -7, 7), rng.int(2, 6), nonzero(rng, -9, 9)];
+  const right = k * b;
+  const first = f(`${inFront(a)}x${tailTerm(b, 'y')} = ${c}`);
+  const second = f(`${k * a}x + ky = ${k * c}`);
+  const why = `The second equation has to be ${k} times the first one: ${f(`${k} ${DOT} ${inBrackets(b)} = ${right}`)}.`;
+  const ask = `For which number ${f('k')} do ${first} and ${second} have endlessly many solutions?`;
+  return length(ask, right, without([b, -right, k, b + k], right), why);
+}
+
+function matAdd(rng) {
+  const [a, b, k] = [grid(rng, 9), grid(rng, 9), rng.int(2, 4)];
+  const right = eachOf(a, b, (p, q) => k * p + q);
+  const wrong = [eachOf(a, b, (p, q) => p + q), eachOf(a, b, (p, q) => k * (p + q)), eachOf(a, b, (p, q) => k * p - q)];
+  const why = `Multiply every entry of the first matrix by ${k}, and then add place by place.`;
+  return tables(`What is ${f(`${k}${gridTex(a)} + ${gridTex(b)}`)}?`, right, wrong, why);
+}
+
+function matTimes(rng) {
+  const [a, b] = [grid(rng, 5), grid(rng, 5)];
+  const right = gridTimes(a, b);
+  const [[p, q]] = a;
+  const sum = `${inBrackets(p)} ${DOT} ${inBrackets(b[0][0])} + ${inBrackets(q)} ${DOT} ${inBrackets(b[1][0])} = ${right[0][0]}`;
+  const turned = [0, 1].map((j) => right.map((r) => r[j]));
+  const wrong = [gridTimes(b, a), eachOf(a, b, (v, w) => v * w), turned];
+  return tables(`What is ${f(gridTex(a) + gridTex(b))}?`, right, wrong, `Rows times columns. The first entry is ${f(sum)}.`);
+}
+
+function matMove(rng) {
+  const [m, x, y] = [grid(rng, 5), nonzero(rng, -6, 6), nonzero(rng, -6, 6)];
+  const [[a, b], [c, d]] = m;
+  const right = [a * x + b * y + 0, c * x + d * y + 0];
+  const wrong = [
+    [a * x + c * y + 0, b * x + d * y + 0],
+    [right[1], right[0]],
+    [a * x + 0, d * y + 0],
+  ];
+  const sum = `${inBrackets(a)} ${DOT} ${inBrackets(x)} + ${inBrackets(b)} ${DOT} ${inBrackets(y)} = ${right[0]}`;
+  const others = wrong.filter((p, i) => spelled(p) !== spelled(right) && wrong.findIndex((q) => spelled(q) === spelled(p)) === i);
+  const why = `The first row gives ${f(sum)}, and the second row the other coordinate.`;
+  return point(`Where does ${f(gridTex(m))} send the point ${f(`(${x}, ${y})`)}?`, right, others, why);
+}
+
+/** Moves of a picture, in words and as a matrix. */
+// prettier-ignore
+const MOVES = [
+  ['Mirror a picture in the x-axis.', [[1, 0], [0, -1]]],
+  ['Mirror a picture in the y-axis.', [[-1, 0], [0, 1]]],
+  ['Mirror a picture in the line y = x.', [[0, 1], [1, 0]]],
+  ['Turn a picture by 90° counterclockwise.', [[0, -1], [1, 0]]],
+  ['Turn a picture by 90° clockwise.', [[0, 1], [-1, 0]]],
+  ['Turn a picture by 180°.', [[-1, 0], [0, -1]]],
+];
+
+function matBuild(rng) {
+  const [words, base] = rng.pick(MOVES);
+  const k = rng.int(2, 9);
+  const right = scaled(base, k);
+  const [[a, b], [c, d]] = right;
+  const why = `The columns are the places where ${f('(1, 0)')} and ${f('(0, 1)')} go: ${f(`(${a}, ${c})`)} and ${f(`(${b}, ${d})`)}.`;
+  const wrong = MOVES.filter(([w]) => w !== words).map(([, m]) => scaled(m, k));
+  return tables(`${words} Then stretch it by ${k} in all directions. Which matrix does both?`, right, wrong, why);
+}
+
+function matDet(rng) {
+  const m = grid(rng, 9);
+  const [[a, b], [c, d]] = m;
+  const right = a * d - b * c + 0;
+  const why = `${f(`${inBrackets(a)} ${DOT} ${inBrackets(d)} - ${inBrackets(b)} ${DOT} ${inBrackets(c)} = ${right}`)}.`;
+  const wrong = without([a * d + b * c + 0, 0 - right, a * c - b * d + 0, a + d - b - c], right);
+  return whole('What is this determinant?', gridTex(m, 'v'), right, wrong, why);
+}
+
+function matDetThree(rng) {
+  const m = [anyThree(rng, 4), anyThree(rng, 4), anyThree(rng, 4)];
+  const [[a, b, c], [d, e, g], [h, i, j]] = m;
+  const [p, q, r] = [e * j - g * i + 0, d * j - g * h + 0, d * i - e * h + 0];
+  const right = a * p - b * q + c * r + 0;
+  const parts = [
+    [a, p],
+    [b, q],
+    [c, r],
+  ].map(([v, w]) => `${inBrackets(v)} ${DOT} ${inBrackets(w)}`);
+  const why = `Go along the first row, with plus, minus, plus: ${f(`${parts[0]} - ${parts[1]} + ${parts[2]} = ${right}`)}.`;
+  const wrong = [a * p + b * q + c * r + 0, 0 - right, a * e * j + 0, a * p - b * q - c * r + 0];
+  return whole('What is this determinant?', gridTex(m, 'v'), right, without(wrong, right), why);
+}
+
+function matArea(rng) {
+  const [a, b, high, area, c] = [rng.int(2, 6), rng.int(1, 4), rng.int(2, 6), rng.int(2, 12), rng.int(1, 3)];
+  const d = a * high === b * c ? high + 1 : high;
+  const size = Math.abs(a * d - b * c);
+  const sum = f(`${a} ${DOT} ${d} - ${b} ${DOT} ${c} = ${a * d - b * c}`);
+  const why = `The determinant is ${sum}, and every area gets ${size} times as large.`;
+  const m = [
+    [a, b],
+    [c, d],
+  ];
+  const ask = `A shape has the area ${area}. How large is its area after the matrix ${f(gridTex(m))} moved it?`;
+  return length(ask, size * area, without([(a * d + b * c) * area, size + area, area, size], size * area), why);
+}
+
+function matInverse(rng) {
+  // row moves on the identity keep the determinant 1, so the inverse has whole numbers
+  const [p, q, r] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3), rng.int(-2, 2)];
+  const [a, b, c, d] = [1 + p * q + r * q, p + r, q, 1];
+  const two = (s, t, u, v) => [
+    [s + 0, t + 0],
+    [u + 0, v + 0],
+  ];
+  const sum = f(`${inBrackets(a)} ${DOT} ${inBrackets(d)} - ${inBrackets(b)} ${DOT} ${inBrackets(c)} = 1`);
+  const why = `The determinant is ${sum}. So swap the two numbers on the diagonal, and change the sign of the other two.`;
+  const wrong = [two(a, -b, -c, d), two(-d, b, c, -a), two(d, b, c, a), two(d, -c, -b, a)];
+  return tables(`What is the inverse of ${f(gridTex(two(a, b, c, d)))}?`, two(d, -b, -c, a), wrong, why);
+}
+
+function matSteady(rng) {
+  const [leave, come] = [rng.int(1, 9) * 5, rng.int(1, 9) * 5];
+  const ask = `After a sunny day, it rains with a chance of ${leave}%. After a rainy day, the sun comes back with a chance of ${come}%. What share of days is sunny in the long run?`;
+  const wrong = [
+    [leave, leave + come],
+    [come, 100],
+    [100 - leave, 100],
+    [1, 2],
+  ];
+  const why = `In the steady state, as many sunny days end as begin: ${f(`${leave}s = ${come}r`)}, and ${f('s + r = 1')}.`;
+  return fractionOf(ask, '', come, leave + come, wrong, why);
+}
+
+function matApart(rng) {
+  const p = rng.int(-6, 5);
+  const q = rng.int(p + 1, 7);
+  const [a, b] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6)];
+  const over = (k, z) => `\\frac{${Math.abs(k)}}{x${tailTerm(-z, '')}}`;
+  const text = (k, z) => `${Math.abs(k)}/(x${tailTerm(-z, '')})`;
+  const both = (m, n, one) => `${m < 0 ? '-' : ''}${one(m, p)} ${n < 0 ? '-' : '+'} ${one(n, q)}`;
+  const last = 0 - a * q - b * p;
+  const top = a + b ? `${a + b < 0 ? '-' : ''}${inFront(Math.abs(a + b))}x${tailTerm(last, '')}` : `${last}`;
+  const bottom = (z) => (z ? `(x${tailTerm(-z, '')})` : 'x');
+  const [first, second] = q === 0 ? [q, p] : [p, q];
+  const why = `Put in ${f(`x = ${p}`)} and ${f(`x = ${q}`)} after multiplying by the bottom. Each time, only one number is left: ${a} and ${b}.`;
+  const right = both(a, b, over);
+  const wrong = without([both(b, a, over), both(-a, -b, over), both(a, -b, over), both(-a, b, over)], right);
+  return math('Take this fraction apart.', `\\frac{${top}}{${bottom(first)}${bottom(second)}}`, right, both(a, b, text), wrong, why, 'split');
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -4340,6 +4560,19 @@ export const KINDS = Object.freeze({
   'space-plane': kind('space', 'Planes', 'intermediate', spacePlane),
   'space-gap': kind('space', 'Planes', 'intermediate', spaceGap),
   'space-hit': kind('space', 'Planes', 'advanced', spaceHit),
+  'mat-stairs': kind('matrices', 'Systems', 'entry', matStairs),
+  'mat-three': kind('matrices', 'Systems', 'intermediate', matThree),
+  'mat-free': kind('matrices', 'Systems', 'intermediate', matFree),
+  'mat-add': kind('matrices', 'Matrices', 'entry', matAdd),
+  'mat-times': kind('matrices', 'Matrices', 'intermediate', matTimes),
+  'mat-move': kind('matrices', 'Matrices', 'entry', matMove),
+  'mat-build': kind('matrices', 'Matrices', 'intermediate', matBuild),
+  'mat-det': kind('matrices', 'Determinants and inverses', 'entry', matDet),
+  'mat-det-three': kind('matrices', 'Determinants and inverses', 'intermediate', matDetThree),
+  'mat-area': kind('matrices', 'Determinants and inverses', 'intermediate', matArea),
+  'mat-inverse': kind('matrices', 'Determinants and inverses', 'intermediate', matInverse),
+  'mat-steady': kind('matrices', 'Chances and fractions', 'advanced', matSteady),
+  'mat-apart': kind('matrices', 'Chances and fractions', 'intermediate', matApart),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

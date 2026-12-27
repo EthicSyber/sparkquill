@@ -115,6 +115,10 @@ def _minors(m: Matrix) -> Expr:
     return expand(add(*out))
 
 
+def _times(c: Expr) -> str:
+    return "" if c.key == "1" else f"{c} times "
+
+
 def rref(m: Matrix) -> tuple[Matrix, list[int], list[tuple[str, Matrix]]]:
     """Reduced row echelon form, the pivot columns, and every step."""
     check(m)
@@ -138,7 +142,7 @@ def rref(m: Matrix) -> tuple[Matrix, list[int], list[tuple[str, Matrix]]]:
             if r != row and not is_zero(c):
                 m[r] = [tidy(sub(v, mul(c, w))) for v, w in zip(m[r], m[row])]
                 minus = c.kind != "n" or c.args[0] > 0
-                steps.append((f"{'Subtract' if minus else 'Add'} {c if minus else neg(c)} times row {row + 1} {'from' if minus else 'to'} row {r + 1}.", [list(q) for q in m]))
+                steps.append((f"{'Subtract' if minus else 'Add'} {_times(c if minus else neg(c))}row {row + 1} {'from' if minus else 'to'} row {r + 1}.", [list(q) for q in m]))
         pivots.append(col)
         row += 1
         if row == len(m):

@@ -20,6 +20,7 @@ from . import matrix as mx
 from . import numbers as nt
 from . import series as se
 from . import space as sp
+from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
@@ -630,6 +631,8 @@ def t_nsolve(eq, low, high):
 
 
 def t_inverse(e):
+    if isinstance(e, list):
+        return t_inv(e)
     e = _expr(e)
     x = al.pick_letter(e)
     s = al.solve(e, sym("y"), x)
@@ -1590,11 +1593,11 @@ def t_jacobian(fs, names):
 
 
 def t_det(m):
-    return mx.det(m)
+    return Answer(*sy.determinant(mx.check(m, True)))
 
 
 def t_inv(m):
-    return mx.inverse(m)
+    return Answer(*sy.inverse(mx.check(m, True)))
 
 
 def t_transpose(m):
@@ -1604,6 +1607,33 @@ def t_transpose(m):
 def t_rref(m):
     done, _, steps = mx.rref(m)
     return Answer(done, [(s, tree(g)) for s, g in steps])
+
+
+def t_matmul(a, b):
+    return Answer(*sy.matmul(a, b))
+
+
+def _sides(rels) -> list[tuple[Expr, Expr]]:
+    rels = rels[0] if len(rels) == 1 and isinstance(rels[0], list) else rels
+    if not rels or not all(isinstance(r, Rel) and r.op == "=" for r in rels):
+        raise MathSyntaxError("This needs equations.", hint=sy.HOW_SYSTEM)
+    return [(r.left, r.right) for r in rels]
+
+
+def t_augmented(*rels):
+    return Answer(*sy.augmented(_sides(rels)))
+
+
+def t_gauss(*rels):
+    return Answer(*sy.gauss(_sides(rels)))
+
+
+def t_cramer(*rels):
+    return Answer(*sy.cramer(_sides(rels)))
+
+
+def t_apart(e):
+    return Answer(*sy.apart(_expr(e)))
 
 
 def t_rank(m):
@@ -2086,6 +2116,7 @@ TOOLS = (
     _t(1, "joinlogs(expression)", "A sum of logarithms as one logarithm.", "joinlogs(2ln(x) - ln(y))", t_joinlogs, 1),
     _t(1, "factor(expression)", "A product of factors that can't be split further.", "factor(6x^2 + 5x - 6)", t_factor, 1),
     _t(1, "together(expression)", "One fraction, with common factors divided out.", "together(1/x + 1/(x + 1))", lambda e: al.together(_expr(e)), 1),
+    _t(1, "apart(fraction)", "A fraction taken apart into simpler ones.", "apart((5x - 1)/(x^2 - 1))", t_apart, 1),
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
     _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
     _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
@@ -2159,6 +2190,10 @@ TOOLS = (
     _t(4, "jacobian(expressions, letters)", "All first derivatives, as a matrix.", "jacobian([x*y, x + y], [x, y])", t_jacobian, 2),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
+    _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),
+    _t(5, "augmented(equation, ...)", "A system of equations as a table of numbers.", "augmented(x + y + z = 6, x - y = 1, y + 2z = 8)", t_augmented, 1, 8),
+    _t(5, "gauss(equation, ...)", "A system solved with row operations, step by step.", "gauss(x + y + z = 6, x - y = 1, y + 2z = 8)", t_gauss, 1, 8),
+    _t(5, "cramer(equation, ...)", "A system solved with determinants.", "cramer(2x + y = 5, x - 3y = -1)", t_cramer, 1, 8),
     _t(5, "transpose(matrix)", "Rows and columns swapped.", "transpose([[1, 2, 3], [4, 5, 6]])", t_transpose, 1),
     _t(5, "rref(matrix)", "Reduced row echelon form, with every step.", "rref([[1, 2, 3], [4, 5, 6]])", t_rref, 1),
     _t(5, "rank(matrix)", "How many rows are independent.", "rank([[1, 2], [2, 4]])", t_rank, 1),

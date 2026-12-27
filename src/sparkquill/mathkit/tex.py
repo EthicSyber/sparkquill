@@ -327,7 +327,7 @@ class _Tex:
         opened, closed = TABLES[kind]
         if not opened:
             return out
-        return ("mrow", {}, [_mo(opened, stretchy="true"), out, *([_mo(closed, stretchy="true", form="postfix")] if closed else [])])
+        return ("mrow", {"class": f"math-{kind}"} if closed else {}, [_mo(opened, stretchy="true"), out, *([_mo(closed, stretchy="true", form="postfix")] if closed else [])])
 
 
 def parse_tex(text: str) -> tuple:
@@ -368,7 +368,7 @@ def _small(s: str, table: dict, mark: str) -> str:
 
 def _tight(node: tuple) -> str:
     s = _plain(node)
-    return s if re.fullmatch(r"[\w.√′]+|\(.*\)|.", s) else f"({s})"
+    return s if re.fullmatch(r"[\w.√′]+|\((?:[^()]|\([^()]*\))*\)|.", s) else f"({s})"
 
 
 def _plain(node: tuple) -> str:

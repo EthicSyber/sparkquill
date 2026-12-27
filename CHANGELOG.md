@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.47.0] - 2026-12-27
+
+### Added
+
+- **Precalculus, unit 3: systems and matrices**, 12 lessons, PC27 to PC38: three unknowns, a system as a table, no solution or endlessly many, matrices as tables that add, rows times columns, turning and mirroring a picture, determinants, inverses and a secret message, Cramer's rule, powers of a matrix and the weather in the long run, and partial fractions.
+- **Systems and Matrices**, a deck of 49 questions with typed answers, 48 more questions in the precalculus lesson quiz, and 13 achievements.
+- **Endless matrices**: thirteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate matrices`.
+- **Systems and matrices in the math tools**: `gauss` solves a system with row moves and shows each table, `cramer` uses determinants, `augmented` writes a system as a table, and `matmul` multiplies two matrices entry by entry. `det` and `inv` show their steps.
+- `apart` takes a fraction apart into partial fractions, with all steps. Typed answers with the form `split` check that a fraction is taken apart.
+
+### Changed
+
+- The brackets of a matrix always reach from top to bottom, also on devices without a math font.
+
+### Fixed
+
+- A fraction with two brackets below, such as 5/((x - 2)(x + 3)), lost the brackets around its bottom in plain text, for example in the terminal.
+
 ## [2.46.0] - 2026-12-27
 
 ### Added
@@ -2705,7 +2723,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.46.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.47.0...HEAD
+[2.47.0]: https://github.com/EthicSyber/sparkquill/compare/v2.46.0...v2.47.0
 [2.46.0]: https://github.com/EthicSyber/sparkquill/compare/v2.45.0...v2.46.0
 [2.45.0]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...v2.45.0
 [2.44.0]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...v2.44.0

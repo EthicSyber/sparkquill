@@ -2817,6 +2817,1254 @@
       "answer": "A",
       "category": "PC26: How far is it?",
       "explanation": "At exactly the radius, it would be one point."
+    },
+    {
+      "id": "pc27-q1",
+      "type": "multiple-choice",
+      "prompt": "You have three equations with $`x`$, $`y`$ and $`z`$. What's the first goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One equation with three letters"
+        },
+        {
+          "id": "B",
+          "text": "The value of $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Two equations with the same two letters"
+        },
+        {
+          "id": "D",
+          "text": "Three equations with two different letters each"
+        }
+      ],
+      "answer": "C",
+      "category": "PC27: Three unknowns",
+      "explanation": "Get rid of the same letter twice. Then it's a system you know."
+    },
+    {
+      "id": "pc27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does one equation such as $`x + 2y - z = 4`$ look like in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A plane"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "A point"
+        },
+        {
+          "id": "D",
+          "text": "A sphere"
+        }
+      ],
+      "answer": "A",
+      "category": "PC27: Three unknowns",
+      "explanation": "So three equations are three planes, and the solution is the point where they meet."
+    },
+    {
+      "id": "pc27-q3",
+      "type": "multiple-choice",
+      "prompt": "How many points fix a curve $`y = ax^2 + bx + c`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "Four"
+        }
+      ],
+      "answer": "C",
+      "category": "PC27: Three unknowns",
+      "explanation": "There are three unknown numbers, and each point gives one equation."
+    },
+    {
+      "id": "pc27-q4",
+      "type": "multiple-choice",
+      "prompt": "You found numbers that fit the first two of three equations. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, two are enough"
+        },
+        {
+          "id": "B",
+          "text": "Add the first two equations"
+        },
+        {
+          "id": "C",
+          "text": "Start again with another letter"
+        },
+        {
+          "id": "D",
+          "text": "Check them in the third one, too"
+        }
+      ],
+      "answer": "D",
+      "category": "PC27: Three unknowns",
+      "explanation": "The solution has to make all of them true."
+    },
+    {
+      "id": "pc28-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you write into an augmented matrix if an equation has no $`y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 0 in the column of $`y`$"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, the row gets shorter"
+        },
+        {
+          "id": "C",
+          "text": "A 1 in the column of $`y`$"
+        },
+        {
+          "id": "D",
+          "text": "The row is left out"
+        }
+      ],
+      "answer": "A",
+      "category": "PC28: Only the numbers",
+      "explanation": "No $`y`$ is the same as $`0y`$."
+    },
+    {
+      "id": "pc28-q2",
+      "type": "multiple-choice",
+      "prompt": "Which move is not allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Swap two rows"
+        },
+        {
+          "id": "B",
+          "text": "Add twice a row to another one"
+        },
+        {
+          "id": "C",
+          "text": "Multiply a row by 0"
+        },
+        {
+          "id": "D",
+          "text": "Divide a row by -3"
+        }
+      ],
+      "answer": "C",
+      "category": "PC28: Only the numbers",
+      "explanation": "That can't be undone. The equation would be lost."
+    },
+    {
+      "id": "pc28-q3",
+      "type": "multiple-choice",
+      "prompt": "In which order do you read a finished staircase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the bottom up"
+        },
+        {
+          "id": "B",
+          "text": "From the top down"
+        },
+        {
+          "id": "C",
+          "text": "From left to right"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter"
+        }
+      ],
+      "answer": "A",
+      "category": "PC28: Only the numbers",
+      "explanation": "The last row has only one letter. Each row above needs what you've found below."
+    },
+    {
+      "id": "pc28-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do the row moves keep the solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They only change zeros"
+        },
+        {
+          "id": "B",
+          "text": "Each move can be undone"
+        },
+        {
+          "id": "C",
+          "text": "The right side stays the same"
+        },
+        {
+          "id": "D",
+          "text": "They make the numbers smaller"
+        }
+      ],
+      "answer": "B",
+      "category": "PC28: Only the numbers",
+      "explanation": "Whatever solves the new rows also solves the old ones, and the other way around."
+    },
+    {
+      "id": "pc29-q1",
+      "type": "multiple-choice",
+      "prompt": "A row ends up as $`0 \\; 0 \\; 0 \\mid 0`$. What does it tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no solution"
+        },
+        {
+          "id": "B",
+          "text": "All letters are 0"
+        },
+        {
+          "id": "C",
+          "text": "Nothing new, one equation was superfluous"
+        },
+        {
+          "id": "D",
+          "text": "You made a mistake"
+        }
+      ],
+      "answer": "C",
+      "category": "PC29: None or endless",
+      "explanation": "$`0 = 0`$ is always true. It follows from the other rows."
+    },
+    {
+      "id": "pc29-q2",
+      "type": "multiple-choice",
+      "prompt": "Three letters, two equations. What is impossible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No solution"
+        },
+        {
+          "id": "B",
+          "text": "Endlessly many solutions"
+        },
+        {
+          "id": "C",
+          "text": "Exactly one solution"
+        },
+        {
+          "id": "D",
+          "text": "Both of the others"
+        }
+      ],
+      "answer": "C",
+      "category": "PC29: None or endless",
+      "explanation": "One letter always stays free, unless the equations contradict each other."
+    },
+    {
+      "id": "pc29-q3",
+      "type": "multiple-choice",
+      "prompt": "The solution is $`x = 1 + 2z`$ and $`y = 5`$, and $`z`$ is free. What does it look like in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A point"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "Two lines"
+        },
+        {
+          "id": "D",
+          "text": "A line"
+        }
+      ],
+      "answer": "D",
+      "category": "PC29: None or endless",
+      "explanation": "Every $`z`$ gives one point, and all of them together make a line."
+    },
+    {
+      "id": "pc29-q4",
+      "type": "multiple-choice",
+      "prompt": "Two planes are parallel. What does elimination give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A row such as $`0 = 7`$"
+        },
+        {
+          "id": "B",
+          "text": "A row such as $`0 = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "One solution"
+        },
+        {
+          "id": "D",
+          "text": "A free letter"
+        }
+      ],
+      "answer": "A",
+      "category": "PC29: None or endless",
+      "explanation": "The left sides cancel completely, but the right sides don't."
+    },
+    {
+      "id": "pc30-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a 4 × 2 matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with 4 columns and 2 rows"
+        },
+        {
+          "id": "B",
+          "text": "One with 6 entries"
+        },
+        {
+          "id": "C",
+          "text": "One with 4 rows and 2 columns"
+        },
+        {
+          "id": "D",
+          "text": "One that is 4 times a 2 × 2 matrix"
+        }
+      ],
+      "answer": "C",
+      "category": "PC30: Tables that add",
+      "explanation": "Rows come first."
+    },
+    {
+      "id": "pc30-q2",
+      "type": "multiple-choice",
+      "prompt": "Where in the matrix do you find $`a_{31}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Row 1, column 3"
+        },
+        {
+          "id": "B",
+          "text": "The 31st entry"
+        },
+        {
+          "id": "C",
+          "text": "Row 3, column 1"
+        },
+        {
+          "id": "D",
+          "text": "Row 3 and row 1"
+        }
+      ],
+      "answer": "C",
+      "category": "PC30: Tables that add",
+      "explanation": "First the row, then the column."
+    },
+    {
+      "id": "pc30-q3",
+      "type": "multiple-choice",
+      "prompt": "You multiply every entry of a gray photo by 0.5. What happens to the photo?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets half as wide"
+        },
+        {
+          "id": "B",
+          "text": "It gets brighter"
+        },
+        {
+          "id": "C",
+          "text": "It's turned"
+        },
+        {
+          "id": "D",
+          "text": "It gets darker"
+        }
+      ],
+      "answer": "D",
+      "category": "PC30: Tables that add",
+      "explanation": "0 is black and 255 is white, so all dots move toward black."
+    },
+    {
+      "id": "pc30-q4",
+      "type": "multiple-choice",
+      "prompt": "Which matrices can you add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any two"
+        },
+        {
+          "id": "B",
+          "text": "Two with equally many entries"
+        },
+        {
+          "id": "C",
+          "text": "Two square ones of any size"
+        },
+        {
+          "id": "D",
+          "text": "Two of the same size"
+        }
+      ],
+      "answer": "D",
+      "category": "PC30: Tables that add",
+      "explanation": "Each entry needs a partner in the same place."
+    },
+    {
+      "id": "pc31-q1",
+      "type": "multiple-choice",
+      "prompt": "Which product exists?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 2 × 5 matrix times a 5 × 3 matrix"
+        },
+        {
+          "id": "B",
+          "text": "A 2 × 5 matrix times a 2 × 5 matrix"
+        },
+        {
+          "id": "C",
+          "text": "A 5 × 2 matrix times a 5 × 3 matrix"
+        },
+        {
+          "id": "D",
+          "text": "A 3 × 5 matrix times a 3 × 2 matrix"
+        }
+      ],
+      "answer": "A",
+      "category": "PC31: Rows times columns",
+      "explanation": "The two numbers inside have to be the same."
+    },
+    {
+      "id": "pc31-q2",
+      "type": "multiple-choice",
+      "prompt": "Which two do you need for the entry in row 1 and column 2 of $`AB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Column 1 of $`A`$ and row 2 of $`B`$"
+        },
+        {
+          "id": "B",
+          "text": "Row 1 of $`A`$ and column 2 of $`B`$"
+        },
+        {
+          "id": "C",
+          "text": "Row 1 of $`B`$ and column 2 of $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "Row 1 of $`A`$ and row 2 of $`B`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC31: Rows times columns",
+      "explanation": "Rows from the left one, columns from the right one."
+    },
+    {
+      "id": "pc31-q3",
+      "type": "multiple-choice",
+      "prompt": "$`AB = C`$. What's true about $`BA`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's also $`C`$"
+        },
+        {
+          "id": "B",
+          "text": "It's $`-C`$"
+        },
+        {
+          "id": "C",
+          "text": "It may be something else, or not even exist"
+        },
+        {
+          "id": "D",
+          "text": "It's the inverse of $`C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC31: Rows times columns",
+      "explanation": "For matrices, the order matters."
+    },
+    {
+      "id": "pc31-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the identity matrix do when you multiply by it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It makes everything 0"
+        },
+        {
+          "id": "C",
+          "text": "It swaps rows and columns"
+        },
+        {
+          "id": "D",
+          "text": "It doubles every entry"
+        }
+      ],
+      "answer": "A",
+      "category": "PC31: Rows times columns",
+      "explanation": "It plays the role of the number 1."
+    },
+    {
+      "id": "pc32-q1",
+      "type": "multiple-choice",
+      "prompt": "What's in the first column of a matrix that moves pictures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place where $`(1, 0)`$ goes"
+        },
+        {
+          "id": "B",
+          "text": "The place where the origin goes"
+        },
+        {
+          "id": "C",
+          "text": "The angle of the turn"
+        },
+        {
+          "id": "D",
+          "text": "The place where $`(0, 1)`$ goes"
+        }
+      ],
+      "answer": "A",
+      "category": "PC32: Matrices move things",
+      "explanation": "That's how you build such a matrix without a formula."
+    },
+    {
+      "id": "pc32-q2",
+      "type": "multiple-choice",
+      "prompt": "$`AB`$ moves a picture. Which move happens first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A`$"
+        },
+        {
+          "id": "B",
+          "text": "Both at once"
+        },
+        {
+          "id": "C",
+          "text": "$`B`$"
+        },
+        {
+          "id": "D",
+          "text": "The one with the smaller numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "PC32: Matrices move things",
+      "explanation": "The point stands on the right, and it meets $`B`$ first."
+    },
+    {
+      "id": "pc32-q3",
+      "type": "multiple-choice",
+      "prompt": "Which point can't be moved by a 2 × 2 matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "The origin"
+        },
+        {
+          "id": "D",
+          "text": "Every point can be moved"
+        }
+      ],
+      "answer": "C",
+      "category": "PC32: Matrices move things",
+      "explanation": "Any row times two zeros is 0."
+    },
+    {
+      "id": "pc32-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a game multiply its matrices together before it draws?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the picture sharper"
+        },
+        {
+          "id": "B",
+          "text": "Points can't be multiplied twice"
+        },
+        {
+          "id": "C",
+          "text": "The order doesn't matter any more"
+        },
+        {
+          "id": "D",
+          "text": "Then each point needs only one multiplication"
+        }
+      ],
+      "answer": "D",
+      "category": "PC32: Matrices move things",
+      "explanation": "One matrix holds all the moves, and there are millions of points."
+    },
+    {
+      "id": "pc33-q1",
+      "type": "multiple-choice",
+      "prompt": "The determinant of a matrix is -3. What does it do to a picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes areas 3 times as small"
+        },
+        {
+          "id": "B",
+          "text": "It moves the picture down by 3"
+        },
+        {
+          "id": "C",
+          "text": "It makes areas 3 times as large and flips the picture over"
+        },
+        {
+          "id": "D",
+          "text": "It makes areas 9 times as large"
+        }
+      ],
+      "answer": "C",
+      "category": "PC33: How much it stretches",
+      "explanation": "The size says how much, and the minus says that left and right are swapped."
+    },
+    {
+      "id": "pc33-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a determinant of 0 mean for a picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's squashed into a line or a point"
+        },
+        {
+          "id": "B",
+          "text": "It stays as it is"
+        },
+        {
+          "id": "C",
+          "text": "It disappears from the screen"
+        },
+        {
+          "id": "D",
+          "text": "It's turned upside down"
+        }
+      ],
+      "answer": "A",
+      "category": "PC33: How much it stretches",
+      "explanation": "The area is gone."
+    },
+    {
+      "id": "pc33-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the determinant of a pure turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the angle"
+        }
+      ],
+      "answer": "B",
+      "category": "PC33: How much it stretches",
+      "explanation": "A turn changes no area and flips nothing."
+    },
+    {
+      "id": "pc33-q4",
+      "type": "multiple-choice",
+      "prompt": "Which matrix has the determinant 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & 2 \\\\ 3 & 6\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC33: How much it stretches",
+      "explanation": "The second row is 3 times the first one."
+    },
+    {
+      "id": "pc34-q1",
+      "type": "multiple-choice",
+      "prompt": "Which matrix has no inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with a negative entry"
+        },
+        {
+          "id": "B",
+          "text": "One with a negative determinant"
+        },
+        {
+          "id": "C",
+          "text": "One with the determinant 0"
+        },
+        {
+          "id": "D",
+          "text": "One with a 0 in it"
+        }
+      ],
+      "answer": "C",
+      "category": "PC34: Undo a matrix",
+      "explanation": "What's squashed flat can't be unfolded again."
+    },
+    {
+      "id": "pc34-q2",
+      "type": "multiple-choice",
+      "prompt": "$`A\\vec{x} = \\vec{b}`$. How do you get $`\\vec{x}`$ alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide both sides by $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "Multiply both sides by $`A^{-1}`$ from the right"
+        },
+        {
+          "id": "C",
+          "text": "Subtract $`A`$ from both sides"
+        },
+        {
+          "id": "D",
+          "text": "Multiply both sides by $`A^{-1}`$ from the left"
+        }
+      ],
+      "answer": "D",
+      "category": "PC34: Undo a matrix",
+      "explanation": "Then $`A^{-1}A`$ is the identity, and it disappears."
+    },
+    {
+      "id": "pc34-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse of a mirror?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A turn by 180°"
+        },
+        {
+          "id": "B",
+          "text": "The identity"
+        },
+        {
+          "id": "C",
+          "text": "The same mirror"
+        },
+        {
+          "id": "D",
+          "text": "It has none"
+        }
+      ],
+      "answer": "C",
+      "category": "PC34: Undo a matrix",
+      "explanation": "Look into it twice, and everything is back in its place."
+    },
+    {
+      "id": "pc34-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a cipher that only multiplies by a secret matrix weak?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Matrices are too slow"
+        },
+        {
+          "id": "B",
+          "text": "The inverse doesn't exist"
+        },
+        {
+          "id": "C",
+          "text": "The numbers get too large to send"
+        },
+        {
+          "id": "D",
+          "text": "A few known letters give a system for the key"
+        }
+      ],
+      "answer": "D",
+      "category": "PC34: Undo a matrix",
+      "explanation": "The attacker solves linear equations, and that's easy."
+    },
+    {
+      "id": "pc35-q1",
+      "type": "multiple-choice",
+      "prompt": "You want $`y`$ with Cramer's rule. What goes into the column of $`y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The right side"
+        },
+        {
+          "id": "B",
+          "text": "Zeros"
+        },
+        {
+          "id": "C",
+          "text": "The column of $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Ones"
+        }
+      ],
+      "answer": "A",
+      "category": "PC35: One determinant per letter",
+      "explanation": "Then divide this determinant by the one of the system."
+    },
+    {
+      "id": "pc35-q2",
+      "type": "multiple-choice",
+      "prompt": "When is Cramer's rule a good choice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If there are hundreds of equations"
+        },
+        {
+          "id": "B",
+          "text": "If you need one letter, or if there are letters in place of numbers"
+        },
+        {
+          "id": "C",
+          "text": "If the determinant is 0"
+        },
+        {
+          "id": "D",
+          "text": "If there are more letters than equations"
+        }
+      ],
+      "answer": "B",
+      "category": "PC35: One determinant per letter",
+      "explanation": "For large systems, elimination is much faster."
+    },
+    {
+      "id": "pc35-q3",
+      "type": "multiple-choice",
+      "prompt": "The determinant of the system is 0. What does Cramer's rule tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because you can't divide by 0"
+        },
+        {
+          "id": "B",
+          "text": "That all letters are 0"
+        },
+        {
+          "id": "C",
+          "text": "That there's no solution for sure"
+        },
+        {
+          "id": "D",
+          "text": "That there's exactly one solution"
+        }
+      ],
+      "answer": "A",
+      "category": "PC35: One determinant per letter",
+      "explanation": "There may be none or endlessly many. Elimination shows which."
+    },
+    {
+      "id": "pc35-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does Cramer's rule come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the cross product"
+        },
+        {
+          "id": "B",
+          "text": "From the law of cosines"
+        },
+        {
+          "id": "C",
+          "text": "It was found by trying"
+        },
+        {
+          "id": "D",
+          "text": "From elimination, done once with letters"
+        }
+      ],
+      "answer": "D",
+      "category": "PC35: One determinant per letter",
+      "explanation": "Multiply by $`d`$ and $`b`$, subtract, and $`y`$ is gone for all numbers at once."
+    },
+    {
+      "id": "pc36-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does each column of a weather matrix add up to 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Something has to happen tomorrow"
+        },
+        {
+          "id": "B",
+          "text": "The rows do, too"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise it has no inverse"
+        },
+        {
+          "id": "D",
+          "text": "That's only a habit"
+        }
+      ],
+      "answer": "A",
+      "category": "PC36: Again and again",
+      "explanation": "The chances of all possibilities add up to 100%."
+    },
+    {
+      "id": "pc36-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the third power of a matrix of chances tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three times the chances of tomorrow"
+        },
+        {
+          "id": "B",
+          "text": "The chances in three days"
+        },
+        {
+          "id": "C",
+          "text": "The chances for the last three days"
+        },
+        {
+          "id": "D",
+          "text": "The chance of three sunny days in a row"
+        }
+      ],
+      "answer": "B",
+      "category": "PC36: Again and again",
+      "explanation": "One matrix for each step."
+    },
+    {
+      "id": "pc36-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a steady state?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A matrix that is its own inverse"
+        },
+        {
+          "id": "B",
+          "text": "The first column of the matrix"
+        },
+        {
+          "id": "C",
+          "text": "A day without a change of weather"
+        },
+        {
+          "id": "D",
+          "text": "Shares that the matrix doesn't change"
+        }
+      ],
+      "answer": "D",
+      "category": "PC36: Again and again",
+      "explanation": "Single days still change, but the shares stay."
+    },
+    {
+      "id": "pc36-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get a power of a matrix with zeros everywhere but on the diagonal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the power of every row"
+        },
+        {
+          "id": "B",
+          "text": "Multiply each entry by the exponent"
+        },
+        {
+          "id": "C",
+          "text": "Take the power of each number on the diagonal"
+        },
+        {
+          "id": "D",
+          "text": "It has no powers"
+        }
+      ],
+      "answer": "C",
+      "category": "PC36: Again and again",
+      "explanation": "Then no entry mixes with another one."
+    },
+    {
+      "id": "pc37-q1",
+      "type": "multiple-choice",
+      "prompt": "What are partial fractions good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They turn one hard fraction into a sum of easy ones"
+        },
+        {
+          "id": "B",
+          "text": "They make the value smaller"
+        },
+        {
+          "id": "C",
+          "text": "They get rid of $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "They find the zeros of the top"
+        }
+      ],
+      "answer": "A",
+      "category": "PC37: Take a fraction apart",
+      "explanation": "Calculus uses that all the time."
+    },
+    {
+      "id": "pc37-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the first step to take a fraction apart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply out the top"
+        },
+        {
+          "id": "B",
+          "text": "Factor the bottom"
+        },
+        {
+          "id": "C",
+          "text": "Put in $`x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "Find a common denominator"
+        }
+      ],
+      "answer": "B",
+      "category": "PC37: Take a fraction apart",
+      "explanation": "Each factor gets a fraction of its own."
+    },
+    {
+      "id": "pc37-q3",
+      "type": "multiple-choice",
+      "prompt": "After multiplying by the bottom, you have $`x + 1 = A(x - 4) + B(x + 6)`$. Which numbers are clever to put in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-4 and 6"
+        },
+        {
+          "id": "B",
+          "text": "4 and -6"
+        },
+        {
+          "id": "C",
+          "text": "0 and 1"
+        },
+        {
+          "id": "D",
+          "text": "-1 and 1"
+        }
+      ],
+      "answer": "B",
+      "category": "PC37: Take a fraction apart",
+      "explanation": "Each makes one bracket 0, so only one letter is left."
+    },
+    {
+      "id": "pc37-q4",
+      "type": "multiple-choice",
+      "prompt": "Two polynomials are equal for every $`x`$. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are 0"
+        },
+        {
+          "id": "B",
+          "text": "Both have a zero at 0"
+        },
+        {
+          "id": "C",
+          "text": "The numbers in front of each power are equal"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "PC37: Take a fraction apart",
+      "explanation": "That's why you may compare them."
+    },
+    {
+      "id": "pc38-q1",
+      "type": "multiple-choice",
+      "prompt": "The bottom is $`(x - 5)^2`$. Which fractions do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only one above $`(x - 5)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "Two above $`x - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "One above $`x`$ and one above 25"
+        },
+        {
+          "id": "D",
+          "text": "One above $`x - 5`$ and one above $`(x - 5)^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC38: Stubborn bottoms",
+      "explanation": "A power gets one fraction for each power."
+    },
+    {
+      "id": "pc38-q2",
+      "type": "multiple-choice",
+      "prompt": "What stands above a factor such as $`x^2 + 9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only a number $`B`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Bx^2 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "Always 1"
+        },
+        {
+          "id": "D",
+          "text": "$`Bx + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC38: Stubborn bottoms",
+      "explanation": "The top may have one degree less than the factor."
+    },
+    {
+      "id": "pc38-q3",
+      "type": "multiple-choice",
+      "prompt": "The top and the bottom both have the degree 2. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide"
+        },
+        {
+          "id": "B",
+          "text": "Factor the top"
+        },
+        {
+          "id": "C",
+          "text": "Put in clever numbers"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it works right away"
+        }
+      ],
+      "answer": "A",
+      "category": "PC38: Stubborn bottoms",
+      "explanation": "Without that, the letters come out wrong, and nothing warns you."
+    },
+    {
+      "id": "pc38-q4",
+      "type": "multiple-choice",
+      "prompt": "The bottom has the degree 6. How many unknown numbers do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the top"
+        }
+      ],
+      "answer": "B",
+      "category": "PC38: Stubborn bottoms",
+      "explanation": "Always as many as the degree."
     }
   ]
 }

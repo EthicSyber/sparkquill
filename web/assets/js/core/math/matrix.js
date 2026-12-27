@@ -37,7 +37,7 @@ export function identity(n) {
   return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => (i === j ? ONE : ZERO)));
 }
 
-const tidy = (e) => (e.kind === 'n' ? e : simplify(expand(e)));
+export const tidy = (e) => (e.kind === 'n' ? e : simplify(expand(e)));
 
 export const transpose = (m) => m[0].map((_, j) => m.map((r) => r[j]));
 
@@ -109,6 +109,8 @@ function minors(m) {
   return expand(add(...out));
 }
 
+const often = (c) => (c.key === '1' ? '' : `${c} times `);
+
 /** Reduced row echelon form, the pivot columns, and every step. */
 export function rref(m) {
   m = [...check(m)];
@@ -133,7 +135,7 @@ export function rref(m) {
       const base = m[row];
       m[r] = m[r].map((v, j) => tidy(sub(v, mul(c, base[j]))));
       const minus = c.kind !== 'n' || c.q.sign > 0;
-      const words = `${minus ? 'Subtract' : 'Add'} ${minus ? c : neg(c)} times row ${row + 1} ${minus ? 'from' : 'to'} row ${r + 1}.`;
+      const words = `${minus ? 'Subtract' : 'Add'} ${often(minus ? c : neg(c))}row ${row + 1} ${minus ? 'from' : 'to'} row ${r + 1}.`;
       steps.push([words, [...m]]);
     }
     pivots.push(col);

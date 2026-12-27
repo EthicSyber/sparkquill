@@ -1,0 +1,607 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "systems-and-matrices",
+  "title": "Systems and matrices",
+  "description": "Systems with three letters, row moves, products of matrices, turns and mirrors, determinants, inverses, powers and partial fractions. You type every answer, and it's compared as math.",
+  "tags": [
+    "precalculus"
+  ],
+  "questions": [
+    {
+      "id": "sys-stairs",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = 7`$, $`y + z = 5`$, $`z = 1`$. Write it as (x, y, z).",
+      "accept": [
+        "(2, 4, 1)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "Start with the last equation and go up."
+    },
+    {
+      "id": "sys-one",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = 4`$, $`x - y + z = 6`$, $`2x + y - z = 0`$. Write it as (x, y, z).",
+      "accept": [
+        "(2, -1, 3)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The first minus the second gives $`y = -1`$. The rest is a system with two letters."
+    },
+    {
+      "id": "sys-two",
+      "type": "command",
+      "prompt": "Solve $`x + 2y - z = 3`$, $`2x + y + z = 9`$, $`x - y + z = 2`$. Write it as (x, y, z).",
+      "accept": [
+        "(1, 3, 4)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Add the first and the second equation, and then the first and the third."
+    },
+    {
+      "id": "sys-pairs",
+      "type": "command",
+      "prompt": "Solve $`x + y = 9`$, $`y + z = 11`$, $`x + z = 10`$. Write it as (x, y, z).",
+      "accept": [
+        "(4, 5, 6)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "All three together are $`2x + 2y + 2z = 30`$."
+    },
+    {
+      "id": "sys-price",
+      "type": "command",
+      "prompt": "Three pens and a notebook cost 11. A pen, a notebook and a ruler cost 9. Two pens and a ruler cost 6. What does a notebook cost?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "A pen costs 2 and a ruler 2."
+    },
+    {
+      "id": "sys-parabola",
+      "type": "command",
+      "prompt": "Which parabola goes through $`(0, 3)`$, $`(1, 2)`$ and $`(2, 5)`$? Answer with an equation.",
+      "accept": [
+        "y = 2x^2 - 3x + 3"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "advanced",
+      "explanation": "The first point gives $`c = 3`$. The others are $`a + b = -1`$ and $`4a + 2b = 2`$."
+    },
+    {
+      "id": "row-write",
+      "type": "command",
+      "prompt": "Write $`3x - y = 4`$ and $`x + 2y = 6`$ as an augmented matrix, without the bar. Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[3, -1, 4], [1, 2, 6]]"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "entry",
+      "explanation": "One row for each equation, the right side last."
+    },
+    {
+      "id": "row-sub",
+      "type": "command",
+      "prompt": "Row 1 is $`(1, 2, 4)`$ and row 2 is $`(3, 1, 7)`$. What's row 2 after you subtract 3 times row 1? Write it as (x, y, z).",
+      "accept": [
+        "(0, -5, -5)"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "entry",
+      "explanation": "$`3 - 3`$, $`1 - 6`$ and $`7 - 12`$"
+    },
+    {
+      "id": "row-read",
+      "type": "command",
+      "prompt": "What's the solution of $`\\begin{bmatrix}1 & 0 & 0 & \\mid & 4 \\\\ 0 & 1 & 0 & \\mid & -1 \\\\ 0 & 0 & 1 & \\mid & 7\\end{bmatrix}`$? Write it as (x, y, z).",
+      "accept": [
+        "(4, -1, 7)"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "entry",
+      "explanation": "Each letter stands alone already."
+    },
+    {
+      "id": "row-stairs",
+      "type": "command",
+      "prompt": "What's the solution of $`\\begin{bmatrix}1 & 2 & 1 & \\mid & 9 \\\\ 0 & 1 & 3 & \\mid & 11 \\\\ 0 & 0 & 2 & \\mid & 6\\end{bmatrix}`$? Write it as (x, y, z).",
+      "accept": [
+        "(2, 2, 3)"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: $`z = 3`$, $`y = 2`$, $`x = 2`$."
+    },
+    {
+      "id": "row-none",
+      "type": "command",
+      "prompt": "How many solutions does a system with the last row $`\\begin{bmatrix}0 & 0 & 0 & \\mid & 5\\end{bmatrix}`$ have?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "entry",
+      "explanation": "It says $`0 = 5`$."
+    },
+    {
+      "id": "row-free",
+      "type": "command",
+      "prompt": "The reduced form is $`\\begin{bmatrix}1 & 0 & 4 & \\mid & 7 \\\\ 0 & 1 & -2 & \\mid & 1\\end{bmatrix}`$. What's $`x`$ in terms of $`z`$?",
+      "accept": [
+        "7 - 4z"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "intermediate",
+      "explanation": "The first row says $`x + 4z = 7`$."
+    },
+    {
+      "id": "row-endless",
+      "type": "command",
+      "prompt": "For which $`k`$ do $`x - 3y = 2`$ and $`4x + ky = 8`$ have endlessly many solutions?",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 4 times the first."
+    },
+    {
+      "id": "row-chem",
+      "type": "command",
+      "prompt": "$`a`$ of N₂ and $`b`$ of H₂ become $`c`$ of NH₃. What are the smallest whole numbers? Write them as (a, b, c).",
+      "accept": [
+        "(1, 3, 2)"
+      ],
+      "match": "math",
+      "category": "Tables and rows",
+      "difficulty": "advanced",
+      "explanation": "Nitrogen gives $`2a = c`$, and hydrogen $`2b = 3c`$."
+    },
+    {
+      "id": "mat-add",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}3 & -2 \\\\ 1 & 5\\end{bmatrix} + \\begin{bmatrix}4 & 6 \\\\ -1 & 2\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[7, 4], [0, 7]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Place by place."
+    },
+    {
+      "id": "mat-minus",
+      "type": "command",
+      "prompt": "What's $`2\\begin{bmatrix}1 & 4 \\\\ 0 & -3\\end{bmatrix} - \\begin{bmatrix}5 & 2 \\\\ 1 & 1\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[-3, 6], [-1, -7]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry by 2 first."
+    },
+    {
+      "id": "mat-times",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}\\begin{bmatrix}1 & 4 \\\\ 5 & 2\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[7, 10], [15, 6]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows of the first times columns of the second."
+    },
+    {
+      "id": "mat-back",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}1 & 4 \\\\ 5 & 2\\end{bmatrix}\\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[2, 13], [10, 11]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The order matters."
+    },
+    {
+      "id": "mat-point",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}2 & -1 \\\\ 3 & 1\\end{bmatrix}`$ send the point $`(4, 5)`$? Write it as (x, y).",
+      "accept": [
+        "(3, 17)"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 4 - 5`$ and $`3 \\cdot 4 + 5`$"
+    },
+    {
+      "id": "mat-size",
+      "type": "command",
+      "prompt": "A 5 × 2 matrix times a 2 × 7 matrix: how many entries does the result have?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "It's a 5 × 7 matrix."
+    },
+    {
+      "id": "mat-square",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}1 & 3 \\\\ 0 & 1\\end{bmatrix}^2`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[1, 6], [0, 1]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "A tilt, done twice, is a tilt that's twice as large."
+    },
+    {
+      "id": "mat-turn",
+      "type": "command",
+      "prompt": "Which matrix turns by 90° counterclockwise? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[0, -1], [1, 0]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "$`(1, 0)`$ goes to $`(0, 1)`$, and $`(0, 1)`$ to $`(-1, 0)`$."
+    },
+    {
+      "id": "mat-build",
+      "type": "command",
+      "prompt": "Which matrix sends $`(1, 0)`$ to $`(3, 4)`$ and $`(0, 1)`$ to $`(-2, 5)`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[3, -2], [4, 5]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "These two places are its columns."
+    },
+    {
+      "id": "mat-both",
+      "type": "command",
+      "prompt": "First mirror in the line $`y = x`$, then stretch everything by 3. Which matrix does both? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[0, 3], [3, 0]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "advanced",
+      "explanation": "The first move stands on the right."
+    },
+    {
+      "id": "det-two",
+      "type": "command",
+      "prompt": "What's $`\\begin{vmatrix}5 & 3 \\\\ 2 & 4\\end{vmatrix}`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 4 - 3 \\cdot 2`$"
+    },
+    {
+      "id": "det-minus",
+      "type": "command",
+      "prompt": "What's $`\\begin{vmatrix}-2 & 3 \\\\ 4 & 1\\end{vmatrix}`$?",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "entry",
+      "explanation": "$`-2 \\cdot 1 - 3 \\cdot 4`$"
+    },
+    {
+      "id": "det-three",
+      "type": "command",
+      "prompt": "What's $`\\begin{vmatrix}1 & 0 & 2 \\\\ 3 & 1 & 4 \\\\ 2 & 5 & 1\\end{vmatrix}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "intermediate",
+      "explanation": "$`1 \\cdot (1 - 20) - 0 + 2 \\cdot (15 - 2)`$"
+    },
+    {
+      "id": "det-area",
+      "type": "command",
+      "prompt": "A shape has the area 6. How large is it after the matrix $`\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}`$ moved it?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is 10."
+    },
+    {
+      "id": "det-zero",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`\\begin{vmatrix}6 & k \\\\ 4 & 2\\end{vmatrix}`$ zero?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "intermediate",
+      "explanation": "$`12 - 4k = 0`$"
+    },
+    {
+      "id": "det-product",
+      "type": "command",
+      "prompt": "$`\\det A = -2`$ and $`\\det B = 7`$. What's $`\\det(AB)`$?",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "entry",
+      "explanation": "Both moves together multiply every area by both numbers."
+    },
+    {
+      "id": "det-cramer",
+      "type": "command",
+      "prompt": "$`x + 2y + z = 8`$, $`2x - y + 3z = 9`$, $`x + y - z = 0`$. What's $`z`$? Cramer's rule finds it alone.",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Determinants",
+      "difficulty": "advanced",
+      "explanation": "The determinants are 33 and 11."
+    },
+    {
+      "id": "inv-one",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}3 & 2 \\\\ 4 & 3\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[3, -2], [-4, 3]]"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is 1, so only swap and change signs."
+    },
+    {
+      "id": "inv-half",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[1/2, 0], [0, 1/5]]"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "intermediate",
+      "explanation": "Undo a stretch by 2 and by 5."
+    },
+    {
+      "id": "inv-det",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}4 & 2 \\\\ 5 & 3\\end{bmatrix}`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[3/2, -1], [-5/2, 2]]"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the determinant, which is 2."
+    },
+    {
+      "id": "inv-solve",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}3 & 2 \\\\ 4 & 3\\end{bmatrix}\\vec{x} = \\begin{bmatrix}7 \\\\ 10\\end{bmatrix}`$. What's $`\\vec{x}`$? Write it as (x, y).",
+      "accept": [
+        "(1, 2)"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by the inverse from the left."
+    },
+    {
+      "id": "inv-none",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}2 & 6 \\\\ 1 & k\\end{bmatrix}`$ have no inverse?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "entry",
+      "explanation": "Then its determinant $`2k - 6`$ is 0."
+    },
+    {
+      "id": "pow-diagonal",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}2 & 0 \\\\ 0 & -1\\end{bmatrix}^5`$? Type a matrix like [[1, 2], [3, 4]], row by row.",
+      "accept": [
+        "[[32, 0], [0, -1]]"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "entry",
+      "explanation": "With zeros everywhere else, each number gets its own power."
+    },
+    {
+      "id": "pow-turn",
+      "type": "command",
+      "prompt": "How often do you have to turn by 72° until you're back at the start?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "entry",
+      "explanation": "$`360 \\div 72`$"
+    },
+    {
+      "id": "pow-steady",
+      "type": "command",
+      "prompt": "After a sunny day, it's sunny again with 70%, and after a rainy day with 60%. What share of days is sunny in the long run? Give a fraction.",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, $`0.3s = 0.6r`$, so $`s = 2r`$."
+    },
+    {
+      "id": "pow-two-days",
+      "type": "command",
+      "prompt": "After a sunny day, it's sunny again with 70%, and after a rainy day with 60%. Today it's sunny. What's the chance of sun in two days, as a decimal?",
+      "accept": [
+        "0.67"
+      ],
+      "match": "math",
+      "category": "Inverses and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`0.7 \\cdot 0.7 + 0.3 \\cdot 0.6`$"
+    },
+    {
+      "id": "part-two",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{5}{(x - 2)(x + 3)}`$",
+      "accept": [
+        "1/(x - 2) - 1/(x + 3)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "entry",
+      "explanation": "Put in 2 and -3."
+    },
+    {
+      "id": "part-top",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{4x - 2}{x^2 - 1}`$",
+      "accept": [
+        "1/(x - 1) + 3/(x + 1)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - 1 = (x - 1)(x + 1)`$. Put in 1 and -1."
+    },
+    {
+      "id": "part-zero",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{3x + 8}{x^2 + 4x}`$",
+      "accept": [
+        "2/x + 1/(x + 4)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 + 4x = x(x + 4)`$. Put in 0 and -4."
+    },
+    {
+      "id": "part-square",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{4x - 1}{(x - 1)^2}`$",
+      "accept": [
+        "4/(x - 1) + 3/(x - 1)^2"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "intermediate",
+      "explanation": "One fraction for each power. $`x = 1`$ gives the 3."
+    },
+    {
+      "id": "part-divide",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{x}{x + 5}`$",
+      "accept": [
+        "1 - 5/(x + 5)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "intermediate",
+      "explanation": "The top isn't smaller than the bottom, so divide first."
+    },
+    {
+      "id": "part-quadratic",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{3x^2 + 4}{x(x^2 + 2)}`$",
+      "accept": [
+        "2/x + x/(x^2 + 2)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 + 2`$ can't be factored, so its top may have an $`x`$."
+    },
+    {
+      "id": "part-three",
+      "type": "command",
+      "prompt": "Take this fraction apart: $`\\dfrac{2}{x(x + 1)(x + 2)}`$",
+      "accept": [
+        "1/x - 2/(x + 1) + 1/(x + 2)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Partial fractions",
+      "difficulty": "advanced",
+      "explanation": "Put in 0, -1 and -2."
+    },
+    {
+      "id": "part-letters",
+      "type": "command",
+      "prompt": "How many unknown numbers does the bottom $`x^2(x^2 + 1)`$ need?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Partial fractions",
+      "difficulty": "entry",
+      "explanation": "As many as its degree."
+    },
+    {
+      "id": "part-sum",
+      "type": "command",
+      "prompt": "What's $`\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\dots + \\frac{1}{24 \\cdot 25}`$? Give a fraction.",
+      "accept": [
+        "24/25"
+      ],
+      "match": "math",
+      "category": "Partial fractions",
+      "difficulty": "intermediate",
+      "explanation": "Each part is $`\\frac{1}{n} - \\frac{1}{n + 1}`$, and the middle cancels."
+    }
+  ]
+}

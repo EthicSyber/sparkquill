@@ -15,6 +15,7 @@ import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
 import * as sp from './space.js';
+import * as sy from './systems.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
@@ -565,7 +566,17 @@ function system(rels, names) {
   return new Answer(sets.length === 1 ? sets[0] : ['or', ...sets], { steps, note });
 }
 
+/** Both sides of every equation. */
+function sidesOf(given) {
+  const rels = given.length === 1 && Array.isArray(given[0]) ? given[0] : given;
+  if (!rels.length || !rels.every((r) => r instanceof Rel && r.op === '=')) throw new MathSyntaxError('This needs equations.', { hint: sy.HOW_SYSTEM });
+  return rels.map((r) => [r.left, r.right]);
+}
+
+const invert = (m) => explained(sy.inverse(mx.check(m, true)));
+
 function undoFunction(e) {
+  if (Array.isArray(e)) return invert(e);
   const x = al.pickLetter(expression(e));
   const s = al.solve(e, sym('y'), x);
   if (!s.exact.length) throw new MathUnsolvedError("SparkQuill can't undo this function.");
@@ -1845,8 +1856,13 @@ const RUN = {
   ode: odeTool,
   grad: gradient,
   jacobian: (fs, names) => mx.vector(fs).map((f) => gradient(f, names)),
-  det: mx.det,
-  inv: mx.inverse,
+  det: (m) => explained(sy.determinant(mx.check(m, true))),
+  inv: invert,
+  matmul: (a, b) => explained(sy.matmul(a, b)),
+  augmented: (...rels) => explained(sy.augmented(sidesOf(rels))),
+  gauss: (...rels) => explained(sy.gauss(sidesOf(rels))),
+  cramer: (...rels) => explained(sy.cramer(sidesOf(rels))),
+  apart: (e) => explained(sy.apart(expression(e))),
   transpose: (m) => mx.transpose(mx.check(m)),
   rref: (m) => {
     const [done, , steps] = mx.rref(m);

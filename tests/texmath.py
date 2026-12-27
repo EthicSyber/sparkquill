@@ -1,7 +1,7 @@
 r"""Work out the TeX of a lesson with numbers for its letters, without SparkQuill's own math, so that both can be compared.
 
 ``value(r"\frac{|\vec{a} \times \vec{b}|}{2}", {"a>": (1, 2, 3), "b>": (0, 1, 0)})`` is a number. A letter with an arrow has ``>`` at the end
-of its name, an index stands behind it (``x_0`` is ``"x0"``), and a tuple is a point or a vector.
+of its name, an index stands behind it (``x_0`` is ``"x0"``), and a tuple is a point or a vector. A matrix is a :class:`Grid`.
 """
 from __future__ import annotations
 
@@ -11,12 +11,48 @@ import re
 from sparkquill.errors import MathError
 
 _TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z](?:_(?:\w|\{\w+\}))?)|\S")
-_FUNCTIONS = {r"\sin": math.sin, r"\cos": math.cos, r"\tan": math.tan, r"\ln": math.log}
+
+
+class Grid(tuple):
+    """A matrix: a tuple of rows. A vector next to one is a column."""
+
+    def times(self, other) -> Grid:
+        other = other if isinstance(other, Grid) else Grid((v,) for v in other)
+        return Grid(tuple(sum(p * q for p, q in zip(row, column, strict=True)) for column in zip(*other)) for row in self)
+
+    def det(self) -> float:
+        assert all(len(r) == len(self) for r in self), "only a square matrix has a determinant"
+        return self[0][0] if len(self) == 1 else sum((-1) ** j * v * Grid(r[:j] + r[j + 1:] for r in self[1:]).det() for j, v in enumerate(self[0]))
+
+    def inverse(self) -> Grid:
+        size, d = range(len(self)), self.det()
+        small = lambda i, j: Grid(r[:j] + r[j + 1:] for k, r in enumerate(self) if k != i).det() if len(self) > 1 else 1  # noqa: E731
+        return Grid(tuple((-1) ** (i + j) * small(i, j) / d for i in size) for j in size)
+
+    def power(self, n: float) -> Grid:
+        base, out = self if n > 0 else self.inverse(), Grid(tuple(float(i == j) for j in range(len(self))) for i in range(len(self)))
+        for _ in range(round(abs(n))):
+            out = out.times(base)
+        return out
+
+
+_FUNCTIONS = {r"\sin": math.sin, r"\cos": math.cos, r"\tan": math.tan, r"\ln": math.log, r"\det": Grid.det}
 _SKIP = {r"\left", r"\right", r"\;", r"\,", "&"}
-_ENDS = {None, "+", "-", ")", "}", "]", ",", "=", r"\cdot", r"\times", ":"}
+_ENDS = {None, "+", "-", ")", "}", "]", ",", "=", r"\cdot", r"\times", ":", r"\cell", r"\row", r"\close"}
+_TABLE = re.compile(r"\\begin\{(b|v)matrix\}(.*?)\\end\{\1matrix\}", re.S)
+
+
+def _tables(tex: str) -> str:
+    """Tables with signs of their own, so that a & outside of them can be left out. The bar before the right side is no column."""
+    def one(m) -> str:
+        inside = m[2].replace(r"\mid &", "").replace("&", r"\cell ").replace("\\\\", r"\row ")
+        return rf"\{m[1]}table {inside}\close "
+    return _TABLE.sub(one, tex.replace(r"\dfrac", r"\frac"))
 
 
 def _pairs(a, b, change):
+    if isinstance(a, Grid) and isinstance(b, Grid):
+        return Grid(tuple(change(p, q) for p, q in zip(r, s, strict=True)) for r, s in zip(a, b, strict=True))
     if isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b):
         return tuple(change(p, q) for p, q in zip(a, b))
     assert not isinstance(a, tuple) and not isinstance(b, tuple), "a number can't be added to a vector"
@@ -24,6 +60,12 @@ def _pairs(a, b, change):
 
 
 def _times(a, b, sign: str):
+    if isinstance(a, Grid) and isinstance(b, tuple):
+        return a.times(b)
+    if isinstance(b, Grid):
+        return Grid(tuple(a * v for v in r) for r in b)
+    if isinstance(a, Grid):
+        return _times(b, a, sign)
     if isinstance(a, tuple) and isinstance(b, tuple):
         if sign == r"\times":
             return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -36,7 +78,7 @@ def _times(a, b, sign: str):
 
 class _Reader:
     def __init__(self, tex: str, places: dict):
-        self.tokens = [(m[0], m) for m in _TOKEN.finditer(tex.replace("^{\\circ}", "^\\circ")) if m[0] not in _SKIP]
+        self.tokens = [(m[0], m) for m in _TOKEN.finditer(_tables(tex).replace("^{\\circ}", "^\\circ")) if m[0] not in _SKIP]
         self.at, self.places, self.bars = 0, places, 0
 
     def next(self) -> str | None:
@@ -78,9 +120,23 @@ class _Reader:
             if self.next() == r"\circ":
                 self.take()
                 out = math.radians(out)
+            elif isinstance(out, Grid) and self.next() == "T":
+                self.take()
+                out = Grid(zip(*out))
             else:
-                out = out ** self.atom()
+                n = self.atom()
+                out = out.power(n) if isinstance(out, Grid) else out ** n
         return out
+
+    def table(self) -> Grid:
+        rows = [[self.total()]]
+        while self.next() != r"\close":
+            if self.take()[0] == r"\row":
+                rows.append([])
+            rows[-1].append(self.total())
+        self.take()
+        assert len({len(r) for r in rows}) == 1, "the rows aren't equally long"
+        return Grid(map(tuple, rows))
 
     def braces(self):
         self.take("{")
@@ -105,6 +161,11 @@ class _Reader:
         if m["name"]:
             name = re.sub(r"[_{}]", "", m[0])
             return math.e if name == "e" and "e" not in self.places else self.places[name]
+        if m[0] in (r"\btable", r"\vtable"):
+            bars, self.bars = self.bars, 0
+            out = self.table()
+            self.bars = bars
+            return out if m[0] == r"\btable" else out.det()
         if m[0] == r"\frac":
             return self.braces() / self.braces()
         if m[0] == r"\sqrt":
@@ -151,7 +212,7 @@ def value(tex: str, places: dict | None = None):
 def letters(tex: str) -> set[str]:
     """The names of everything that needs a value."""
     found = set()
-    for m in _TOKEN.finditer(tex):
+    for m in _TOKEN.finditer(_tables(tex).replace("^T", "")):
         if m["vec"]:
             found.add(m["vec"] + ">")
         elif m[0] in (r"\alpha", r"\theta"):

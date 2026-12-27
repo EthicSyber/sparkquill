@@ -37589,35 +37589,2136 @@
       "explanation": "Put the line into the plane. That gives $`t = 2`$, and the line says where that is."
     },
     {
-      "id": "angle-letter-t-9e37d2bc",
+      "id": "mat-stairs-t-9e37d2bc",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 19) = 180`$",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 3 & -3 & \\mid & -20 \\\\ 0 & 2 & 4 & \\mid & 18 \\\\ 0 & 0 & 3 & \\mid & 15\\end{bmatrix}`$? Answer as (x, y, z).",
       "shell": "answer>",
       "accept": [
-        "x = 15"
+        "(-2, -1, 5)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = 5`$, then $`y = -1`$ and $`x = -2`$."
+    },
+    {
+      "id": "mat-stairs-t-3c6f4c6d",
+      "type": "command",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 2 & 3 & \\mid & -6 \\\\ 0 & 2 & 4 & \\mid & -14 \\\\ 0 & 0 & 3 & \\mid & -12\\end{bmatrix}`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 1, -4)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = -4`$, then $`y = 1`$ and $`x = 4`$."
+    },
+    {
+      "id": "mat-stairs-t-daa6c61e",
+      "type": "command",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & -4 & 1 & \\mid & -17 \\\\ 0 & 3 & -2 & \\mid & 20 \\\\ 0 & 0 & 2 & \\mid & -8\\end{bmatrix}`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(3, 4, -4)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = -4`$, then $`y = 4`$ and $`x = 3`$."
+    },
+    {
+      "id": "mat-stairs-t-78de3fcf",
+      "type": "command",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 2 & -4 & \\mid & 8 \\\\ 0 & 2 & -4 & \\mid & 8 \\\\ 0 & 0 & 5 & \\mid & 0\\end{bmatrix}`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 4, 0)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = 0`$, then $`y = 4`$ and $`x = 0`$."
+    },
+    {
+      "id": "mat-stairs-c-9e37d2bc",
+      "type": "multiple-choice",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 3 & -3 & \\mid & -20 \\\\ 0 & 2 & 4 & \\mid & 18 \\\\ 0 & 0 & 3 & \\mid & 15\\end{bmatrix}`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -1, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-20, 18, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, 1, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, -1, 5)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = 5`$, then $`y = -1`$ and $`x = -2`$."
+    },
+    {
+      "id": "mat-stairs-c-3c6f4c6d",
+      "type": "multiple-choice",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 2 & 3 & \\mid & -6 \\\\ 0 & 2 & 4 & \\mid & -14 \\\\ 0 & 0 & 3 & \\mid & -12\\end{bmatrix}`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 1, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 1, -4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, 1, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, -1, -4)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = -4`$, then $`y = 1`$ and $`x = 4`$."
+    },
+    {
+      "id": "mat-stairs-c-daa6c61e",
+      "type": "multiple-choice",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & -4 & 1 & \\mid & -17 \\\\ 0 & 3 & -2 & \\mid & 20 \\\\ 0 & 0 & 2 & \\mid & -8\\end{bmatrix}`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 4, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -4, -4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, 4, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-17, 20, -8)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = -4`$, then $`y = 4`$ and $`x = 3`$."
+    },
+    {
+      "id": "mat-stairs-c-78de3fcf",
+      "type": "multiple-choice",
+      "prompt": "What is the solution of $`\\begin{bmatrix}1 & 2 & -4 & \\mid & 8 \\\\ 0 & 2 & -4 & \\mid & 8 \\\\ 0 & 0 & 5 & \\mid & 0\\end{bmatrix}`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(8, 8, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 4, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 4, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -4, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "From the bottom up: $`z = 0`$, then $`y = 4`$ and $`x = 0`$."
+    },
+    {
+      "id": "mat-three-t-9e37d31d",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = 2`$, $`x + 2y + z = 4`$, $`2x + 2y = 6`$. Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(1, 2, -1)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 2`$. Subtract $`2`$ times the first one from the third one, and $`z = -1`$."
+    },
+    {
+      "id": "mat-three-t-3c6f4cce",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = -9`$, $`x - y + z = -11`$, $`-3x - 3y - 6z = 42`$. Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, 1, -5)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 1`$. Subtract $`-3`$ times the first one from the third one, and $`z = -5`$."
+    },
+    {
+      "id": "mat-three-t-daa6c67f",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = -5`$, $`x + 4y + z = -11`$, $`x + y + 2z = -9`$. Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(1, -2, -4)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = -2`$. Subtract $`1`$ times the first one from the third one, and $`z = -4`$."
+    },
+    {
+      "id": "mat-three-t-78de4030",
+      "type": "command",
+      "prompt": "Solve $`x + y + z = -2`$, $`x + z = -2`$, $`3x + 3y = -6`$. Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, 0, 0)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 0`$. Subtract $`3`$ times the first one from the third one, and $`z = 0`$."
+    },
+    {
+      "id": "mat-three-c-9e37d31d",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x + y + z = 2`$, $`x + 2y + z = 4`$, $`2x + 2y = 6`$. Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, 2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 1, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-1, -2, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 2, -1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 2`$. Subtract $`2`$ times the first one from the third one, and $`z = -1`$."
+    },
+    {
+      "id": "mat-three-c-3c6f4cce",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x + y + z = -9`$, $`x - y + z = -11`$, $`-3x - 3y - 6z = 42`$. Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -1, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 1, -5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, -5, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -5, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 1`$. Subtract $`-3`$ times the first one from the third one, and $`z = -5`$."
+    },
+    {
+      "id": "mat-three-c-daa6c67f",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x + y + z = -5`$, $`x + 4y + z = -11`$, $`x + y + 2z = -9`$. Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-2, 1, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 2, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, -2, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, -2, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = -2`$. Subtract $`1`$ times the first one from the third one, and $`z = -4`$."
+    },
+    {
+      "id": "mat-three-c-78de4030",
+      "type": "multiple-choice",
+      "prompt": "Solve $`x + y + z = -2`$, $`x + z = -2`$, $`3x + 3y = -6`$. Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 0, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, -2, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, 0, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 0, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Subtract the first equation from the second one, and $`y = 0`$. Subtract $`3`$ times the first one from the third one, and $`z = 0`$."
+    },
+    {
+      "id": "mat-free-t-9e37d37e",
+      "type": "command",
+      "prompt": "For which number $`k`$ do $`2x - 4y = -2`$ and $`6x + ky = -6`$ have endlessly many solutions?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 3 times the first one: $`3 \\cdot (-4) = -12`$."
+    },
+    {
+      "id": "mat-free-t-3c6f4d2f",
+      "type": "command",
+      "prompt": "For which number $`k`$ do $`5x - 7y = -1`$ and $`25x + ky = -5`$ have endlessly many solutions?",
+      "shell": "answer>",
+      "accept": [
+        "-35"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 5 times the first one: $`5 \\cdot (-7) = -35`$."
+    },
+    {
+      "id": "mat-free-t-daa6c6e0",
+      "type": "command",
+      "prompt": "For which number $`k`$ do $`3x - y = -7`$ and $`18x + ky = -42`$ have endlessly many solutions?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 6 times the first one: $`6 \\cdot (-1) = -6`$."
+    },
+    {
+      "id": "mat-free-t-78de4091",
+      "type": "command",
+      "prompt": "For which number $`k`$ do $`x - 2y = 6`$ and $`3x + ky = 18`$ have endlessly many solutions?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 3 times the first one: $`3 \\cdot (-2) = -6`$."
+    },
+    {
+      "id": "mat-free-c-9e37d37e",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ do $`2x - 4y = -2`$ and $`6x + ky = -6`$ have endlessly many solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 3 times the first one: $`3 \\cdot (-4) = -12`$."
+    },
+    {
+      "id": "mat-free-c-3c6f4d2f",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ do $`5x - 7y = -1`$ and $`25x + ky = -5`$ have endlessly many solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 5 times the first one: $`5 \\cdot (-7) = -35`$."
+    },
+    {
+      "id": "mat-free-c-daa6c6e0",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ do $`3x - y = -7`$ and $`18x + ky = -42`$ have endlessly many solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 6 times the first one: $`6 \\cdot (-1) = -6`$."
+    },
+    {
+      "id": "mat-free-c-78de4091",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ do $`x - 2y = 6`$ and $`3x + ky = 18`$ have endlessly many solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "The second equation has to be 3 times the first one: $`3 \\cdot (-2) = -6`$."
+    },
+    {
+      "id": "mat-add-t-9e37d3df",
+      "type": "command",
+      "prompt": "What is $`4\\begin{bmatrix}3 & -8 \\\\ 7 & 7\\end{bmatrix} + \\begin{bmatrix}7 & 5 \\\\ -7 & 2\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[19, -27], [21, 30]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 4, and then add place by place."
+    },
+    {
+      "id": "mat-add-t-3c6f4d90",
+      "type": "command",
+      "prompt": "What is $`2\\begin{bmatrix}2 & 9 \\\\ -5 & 4\\end{bmatrix} + \\begin{bmatrix}-7 & 8 \\\\ 6 & -4\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-3, 26], [-4, 4]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 2, and then add place by place."
+    },
+    {
+      "id": "mat-add-t-daa6c741",
+      "type": "command",
+      "prompt": "What is $`4\\begin{bmatrix}0 & 8 \\\\ 5 & 2\\end{bmatrix} + \\begin{bmatrix}-8 & 5 \\\\ 3 & -1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-8, 37], [23, 7]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 4, and then add place by place."
+    },
+    {
+      "id": "mat-add-t-78de40f2",
+      "type": "command",
+      "prompt": "What is $`2\\begin{bmatrix}-7 & -5 \\\\ -7 & -9\\end{bmatrix} + \\begin{bmatrix}-8 & -9 \\\\ 5 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-22, -19], [-9, -17]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 2, and then add place by place."
+    },
+    {
+      "id": "mat-add-c-9e37d3df",
+      "type": "multiple-choice",
+      "prompt": "What is $`4\\begin{bmatrix}3 & -8 \\\\ 7 & 7\\end{bmatrix} + \\begin{bmatrix}7 & 5 \\\\ -7 & 2\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}19 & -27 \\\\ 21 & 30\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}5 & -37 \\\\ 35 & 26\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}10 & -3 \\\\ 0 & 9\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}40 & -12 \\\\ 0 & 36\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 4, and then add place by place."
+    },
+    {
+      "id": "mat-add-c-3c6f4d90",
+      "type": "multiple-choice",
+      "prompt": "What is $`2\\begin{bmatrix}2 & 9 \\\\ -5 & 4\\end{bmatrix} + \\begin{bmatrix}-7 & 8 \\\\ 6 & -4\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-10 & 34 \\\\ 2 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-3 & 26 \\\\ -4 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}11 & 10 \\\\ -16 & 12\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-5 & 17 \\\\ 1 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 2, and then add place by place."
+    },
+    {
+      "id": "mat-add-c-daa6c741",
+      "type": "multiple-choice",
+      "prompt": "What is $`4\\begin{bmatrix}0 & 8 \\\\ 5 & 2\\end{bmatrix} + \\begin{bmatrix}-8 & 5 \\\\ 3 & -1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-32 & 52 \\\\ 32 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-8 & 37 \\\\ 23 & 7\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}8 & 27 \\\\ 17 & 9\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-8 & 13 \\\\ 8 & 1\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 4, and then add place by place."
+    },
+    {
+      "id": "mat-add-c-78de40f2",
+      "type": "multiple-choice",
+      "prompt": "What is $`2\\begin{bmatrix}-7 & -5 \\\\ -7 & -9\\end{bmatrix} + \\begin{bmatrix}-8 & -9 \\\\ 5 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-15 & -14 \\\\ -2 & -8\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-6 & -1 \\\\ -19 & -19\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-22 & -19 \\\\ -9 & -17\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-30 & -28 \\\\ -4 & -16\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "Multiply every entry of the first matrix by 2, and then add place by place."
+    },
+    {
+      "id": "mat-times-t-9e37d440",
+      "type": "command",
+      "prompt": "What is $`\\begin{bmatrix}-2 & -4 \\\\ 0 & -5\\end{bmatrix}\\begin{bmatrix}-3 & 5 \\\\ -1 & 3\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[10, -22], [5, -15]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`(-2) \\cdot (-3) + (-4) \\cdot (-1) = 10`$."
+    },
+    {
+      "id": "mat-times-t-3c6f4df1",
+      "type": "command",
+      "prompt": "What is $`\\begin{bmatrix}3 & 0 \\\\ 4 & 3\\end{bmatrix}\\begin{bmatrix}1 & 0 \\\\ 2 & 4\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[3, 0], [10, 12]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`3 \\cdot 1 + 0 \\cdot 2 = 3`$."
+    },
+    {
+      "id": "mat-times-t-daa6c7a2",
+      "type": "command",
+      "prompt": "What is $`\\begin{bmatrix}-1 & 4 \\\\ 0 & -1\\end{bmatrix}\\begin{bmatrix}-2 & 5 \\\\ -1 & 0\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-2, -5], [1, 0]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`(-1) \\cdot (-2) + 4 \\cdot (-1) = -2`$."
+    },
+    {
+      "id": "mat-times-t-78de4153",
+      "type": "command",
+      "prompt": "What is $`\\begin{bmatrix}0 & -5 \\\\ 4 & 2\\end{bmatrix}\\begin{bmatrix}-2 & 2 \\\\ 1 & 5\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-5, -25], [-6, 18]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`0 \\cdot (-2) + (-5) \\cdot 1 = -5`$."
+    },
+    {
+      "id": "mat-times-c-9e37d440",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\begin{bmatrix}-2 & -4 \\\\ 0 & -5\\end{bmatrix}\\begin{bmatrix}-3 & 5 \\\\ -1 & 3\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}10 & -22 \\\\ 5 & -15\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}10 & 5 \\\\ -22 & -15\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}6 & -20 \\\\ 0 & -15\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}6 & -13 \\\\ 2 & -11\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`(-2) \\cdot (-3) + (-4) \\cdot (-1) = 10`$."
+    },
+    {
+      "id": "mat-times-c-3c6f4df1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\begin{bmatrix}3 & 0 \\\\ 4 & 3\\end{bmatrix}\\begin{bmatrix}1 & 0 \\\\ 2 & 4\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}3 & 0 \\\\ 22 & 12\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}3 & 0 \\\\ 10 & 12\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}3 & 0 \\\\ 8 & 12\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}3 & 10 \\\\ 0 & 12\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`3 \\cdot 1 + 0 \\cdot 2 = 3`$."
+    },
+    {
+      "id": "mat-times-c-daa6c7a2",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\begin{bmatrix}-1 & 4 \\\\ 0 & -1\\end{bmatrix}\\begin{bmatrix}-2 & 5 \\\\ -1 & 0\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}2 & -13 \\\\ 1 & -4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}2 & 20 \\\\ 0 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-2 & -5 \\\\ 1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-2 & 1 \\\\ -5 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`(-1) \\cdot (-2) + 4 \\cdot (-1) = -2`$."
+    },
+    {
+      "id": "mat-times-c-78de4153",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\begin{bmatrix}0 & -5 \\\\ 4 & 2\\end{bmatrix}\\begin{bmatrix}-2 & 2 \\\\ 1 & 5\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & -10 \\\\ 4 & 10\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-5 & -6 \\\\ -25 & 18\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}8 & 14 \\\\ 20 & 5\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-5 & -25 \\\\ -6 & 18\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "Rows times columns. The first entry is $`0 \\cdot (-2) + (-5) \\cdot 1 = -5`$."
+    },
+    {
+      "id": "mat-move-t-9e37d4a1",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}-2 & -1 \\\\ -3 & 1\\end{bmatrix}`$ send the point $`(4, 3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-11, -9)"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`(-2) \\cdot 4 + (-1) \\cdot 3 = -11`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-t-3c6f4e52",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}-1 & -5 \\\\ -1 & -2\\end{bmatrix}`$ send the point $`(1, -1)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 1)"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`(-1) \\cdot 1 + (-5) \\cdot (-1) = 4`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-t-daa6c803",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}1 & 5 \\\\ 0 & -5\\end{bmatrix}`$ send the point $`(4, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-11, 15)"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`1 \\cdot 4 + 5 \\cdot (-3) = -11`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-t-78de41b4",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}0 & 1 \\\\ -1 & 2\\end{bmatrix}`$ send the point $`(3, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, -9)"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`0 \\cdot 3 + 1 \\cdot (-3) = -3`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-c-9e37d4a1",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\begin{bmatrix}-2 & -1 \\\\ -3 & 1\\end{bmatrix}`$ send the point $`(4, 3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-11, -9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, -11)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-17, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-8, 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`(-2) \\cdot 4 + (-1) \\cdot 3 = -11`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-c-3c6f4e52",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\begin{bmatrix}-1 & -5 \\\\ -1 & -2\\end{bmatrix}`$ send the point $`(1, -1)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`(-1) \\cdot 1 + (-5) \\cdot (-1) = 4`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-c-daa6c803",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\begin{bmatrix}1 & 5 \\\\ 0 & -5\\end{bmatrix}`$ send the point $`(4, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(15, -11)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 35)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 15)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-11, 15)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`1 \\cdot 4 + 5 \\cdot (-3) = -11`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-move-c-78de41b4",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\begin{bmatrix}0 & 1 \\\\ -1 & 2\\end{bmatrix}`$ send the point $`(3, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, -6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, -3)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "entry",
+      "explanation": "The first row gives $`0 \\cdot 3 + 1 \\cdot (-3) = -3`$, and the second row the other coordinate."
+    },
+    {
+      "id": "mat-build-t-9e37d502",
+      "type": "command",
+      "prompt": "Mirror a picture in the x-axis. Then stretch it by 2 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[2, 0], [0, -2]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(2, 0)`$ and $`(0, -2)`$."
+    },
+    {
+      "id": "mat-build-t-3c6f4eb3",
+      "type": "command",
+      "prompt": "Mirror a picture in the line y = x. Then stretch it by 7 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[0, 7], [7, 0]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(0, 7)`$ and $`(7, 0)`$."
+    },
+    {
+      "id": "mat-build-t-daa6c864",
+      "type": "command",
+      "prompt": "Mirror a picture in the line y = x. Then stretch it by 6 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[0, 6], [6, 0]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(0, 6)`$ and $`(6, 0)`$."
+    },
+    {
+      "id": "mat-build-t-78de4215",
+      "type": "command",
+      "prompt": "Turn a picture by 180°. Then stretch it by 8 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-8, 0], [0, -8]]"
+      ],
+      "match": "math",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(-8, 0)`$ and $`(0, -8)`$."
+    },
+    {
+      "id": "mat-build-c-9e37d502",
+      "type": "multiple-choice",
+      "prompt": "Mirror a picture in the x-axis. Then stretch it by 2 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 2 \\\\ 2 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-2 & 0 \\\\ 0 & -2\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}2 & 0 \\\\ 0 & -2\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -2 \\\\ 2 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(2, 0)`$ and $`(0, -2)`$."
+    },
+    {
+      "id": "mat-build-c-3c6f4eb3",
+      "type": "multiple-choice",
+      "prompt": "Mirror a picture in the line y = x. Then stretch it by 7 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 7 \\\\ -7 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}7 & 0 \\\\ 0 & -7\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}0 & 7 \\\\ 7 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -7 \\\\ 7 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(0, 7)`$ and $`(7, 0)`$."
+    },
+    {
+      "id": "mat-build-c-daa6c864",
+      "type": "multiple-choice",
+      "prompt": "Mirror a picture in the line y = x. Then stretch it by 6 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-6 & 0 \\\\ 0 & -6\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-6 & 0 \\\\ 0 & 6\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}0 & 6 \\\\ 6 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -6 \\\\ 6 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(0, 6)`$ and $`(6, 0)`$."
+    },
+    {
+      "id": "mat-build-c-78de4215",
+      "type": "multiple-choice",
+      "prompt": "Turn a picture by 180°. Then stretch it by 8 in all directions. Which matrix does both? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 8 \\\\ 8 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-8 & 0 \\\\ 0 & -8\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}8 & 0 \\\\ 0 & -8\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -8 \\\\ 8 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Matrices",
+      "difficulty": "intermediate",
+      "explanation": "The columns are the places where $`(1, 0)`$ and $`(0, 1)`$ go: $`(-8, 0)`$ and $`(0, -8)`$."
+    },
+    {
+      "id": "mat-det-t-9e37d563",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-7 & 8 \\\\ 7 & -2\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "-42"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`(-7) \\cdot (-2) - 8 \\cdot 7 = -42`$."
+    },
+    {
+      "id": "mat-det-t-3c6f4f14",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}6 & 1 \\\\ 2 & 1\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 1 - 1 \\cdot 2 = 4`$."
+    },
+    {
+      "id": "mat-det-t-daa6c8c5",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}2 & -1 \\\\ 4 & -7\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot (-7) - (-1) \\cdot 4 = -10`$."
+    },
+    {
+      "id": "mat-det-t-78de4276",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-7 & -6 \\\\ 8 & 1\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`(-7) \\cdot 1 - (-6) \\cdot 8 = 41`$."
+    },
+    {
+      "id": "mat-det-c-9e37d563",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-7 & 8 \\\\ 7 & -2\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-43`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`(-7) \\cdot (-2) - 8 \\cdot 7 = -42`$."
+    },
+    {
+      "id": "mat-det-c-3c6f4f14",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}6 & 1 \\\\ 2 & 1\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 1 - 1 \\cdot 2 = 4`$."
+    },
+    {
+      "id": "mat-det-c-daa6c8c5",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}2 & -1 \\\\ 4 & -7\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot (-7) - (-1) \\cdot 4 = -10`$."
+    },
+    {
+      "id": "mat-det-c-78de4276",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-7 & -6 \\\\ 8 & 1\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "entry",
+      "explanation": "$`(-7) \\cdot 1 - (-6) \\cdot 8 = 41`$."
+    },
+    {
+      "id": "mat-det-three-t-9e37d5c4",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}2 & 4 & -3 \\\\ -4 & -4 & 2 \\\\ -2 & -1 & -1\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`2 \\cdot 6 - 4 \\cdot 8 + (-3) \\cdot (-4) = -8`$."
+    },
+    {
+      "id": "mat-det-three-t-3c6f4f75",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}1 & -3 & 1 \\\\ 1 & -4 & -2 \\\\ 3 & 3 & 4\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`1 \\cdot (-10) - (-3) \\cdot 10 + 1 \\cdot 15 = 35`$."
+    },
+    {
+      "id": "mat-det-three-t-daa6c926",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-2 & 2 & -2 \\\\ 4 & 1 & -3 \\\\ 1 & 3 & 2\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "-66"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`(-2) \\cdot 11 - 2 \\cdot 11 + (-2) \\cdot 11 = -66`$."
+    },
+    {
+      "id": "mat-det-three-t-78de42d7",
+      "type": "command",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-4 & -4 & -2 \\\\ -2 & 1 & -1 \\\\ 1 & -2 & -3\\end{vmatrix}`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`(-4) \\cdot (-5) - (-4) \\cdot 7 + (-2) \\cdot 3 = 42`$."
+    },
+    {
+      "id": "mat-det-three-c-9e37d5c4",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}2 & 4 & -3 \\\\ -4 & -4 & 2 \\\\ -2 & -1 & -1\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`2 \\cdot 6 - 4 \\cdot 8 + (-3) \\cdot (-4) = -8`$."
+    },
+    {
+      "id": "mat-det-three-c-3c6f4f75",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}1 & -3 & 1 \\\\ 1 & -4 & -2 \\\\ 3 & 3 & 4\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`1 \\cdot (-10) - (-3) \\cdot 10 + 1 \\cdot 15 = 35`$."
+    },
+    {
+      "id": "mat-det-three-c-daa6c926",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-2 & 2 & -2 \\\\ 4 & 1 & -3 \\\\ 1 & 3 & 2\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-66`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-67`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`(-2) \\cdot 11 - 2 \\cdot 11 + (-2) \\cdot 11 = -66`$."
+    },
+    {
+      "id": "mat-det-three-c-78de42d7",
+      "type": "multiple-choice",
+      "prompt": "What is this determinant?\n\n$`\\begin{vmatrix}-4 & -4 & -2 \\\\ -2 & 1 & -1 \\\\ 1 & -2 & -3\\end{vmatrix}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-42`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "Go along the first row, with plus, minus, plus: $`(-4) \\cdot (-5) - (-4) \\cdot 7 + (-2) \\cdot 3 = 42`$."
+    },
+    {
+      "id": "mat-area-t-9e37d625",
+      "type": "command",
+      "prompt": "A shape has the area 5. How large is its area after the matrix $`\\begin{bmatrix}4 & 4 \\\\ 3 & 4\\end{bmatrix}`$ moved it?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 4 - 4 \\cdot 3 = 4`$, and every area gets 4 times as large."
+    },
+    {
+      "id": "mat-area-t-3c6f4fd6",
+      "type": "command",
+      "prompt": "A shape has the area 7. How large is its area after the matrix $`\\begin{bmatrix}3 & 2 \\\\ 1 & 5\\end{bmatrix}`$ moved it?",
+      "shell": "answer>",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`3 \\cdot 5 - 2 \\cdot 1 = 13`$, and every area gets 13 times as large."
+    },
+    {
+      "id": "mat-area-t-daa6c987",
+      "type": "command",
+      "prompt": "A shape has the area 10. How large is its area after the matrix $`\\begin{bmatrix}5 & 3 \\\\ 2 & 5\\end{bmatrix}`$ moved it?",
+      "shell": "answer>",
+      "accept": [
+        "190"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`5 \\cdot 5 - 3 \\cdot 2 = 19`$, and every area gets 19 times as large."
+    },
+    {
+      "id": "mat-area-t-78de4338",
+      "type": "command",
+      "prompt": "A shape has the area 12. How large is its area after the matrix $`\\begin{bmatrix}3 & 1 \\\\ 2 & 3\\end{bmatrix}`$ moved it?",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`3 \\cdot 3 - 1 \\cdot 2 = 7`$, and every area gets 7 times as large."
+    },
+    {
+      "id": "mat-area-c-9e37d625",
+      "type": "multiple-choice",
+      "prompt": "A shape has the area 5. How large is its area after the matrix $`\\begin{bmatrix}4 & 4 \\\\ 3 & 4\\end{bmatrix}`$ moved it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`140`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 4 - 4 \\cdot 3 = 4`$, and every area gets 4 times as large."
+    },
+    {
+      "id": "mat-area-c-3c6f4fd6",
+      "type": "multiple-choice",
+      "prompt": "A shape has the area 7. How large is its area after the matrix $`\\begin{bmatrix}3 & 2 \\\\ 1 & 5\\end{bmatrix}`$ moved it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`119`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`3 \\cdot 5 - 2 \\cdot 1 = 13`$, and every area gets 13 times as large."
+    },
+    {
+      "id": "mat-area-c-daa6c987",
+      "type": "multiple-choice",
+      "prompt": "A shape has the area 10. How large is its area after the matrix $`\\begin{bmatrix}5 & 3 \\\\ 2 & 5\\end{bmatrix}`$ moved it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`310`$"
+        },
+        {
+          "id": "B",
+          "text": "$`190`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`5 \\cdot 5 - 3 \\cdot 2 = 19`$, and every area gets 19 times as large."
+    },
+    {
+      "id": "mat-area-c-78de4338",
+      "type": "multiple-choice",
+      "prompt": "A shape has the area 12. How large is its area after the matrix $`\\begin{bmatrix}3 & 1 \\\\ 2 & 3\\end{bmatrix}`$ moved it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`132`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`3 \\cdot 3 - 1 \\cdot 2 = 7`$, and every area gets 7 times as large."
+    },
+    {
+      "id": "mat-inverse-t-9e37d686",
+      "type": "command",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, -1], [-1, 2]]"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`2 \\cdot 1 - 1 \\cdot 1 = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-t-3c6f5037",
+      "type": "command",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}4 & -3 \\\\ -1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, 3], [1, 4]]"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 1 - (-3) \\cdot (-1) = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-t-daa6c9e8",
+      "type": "command",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}-5 & 3 \\\\ -2 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, -3], [2, -5]]"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`(-5) \\cdot 1 - 3 \\cdot (-2) = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-t-78de4399",
+      "type": "command",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}4 & 3 \\\\ 1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, -3], [-1, 4]]"
+      ],
+      "match": "math",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 1 - 3 \\cdot 1 = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-c-9e37d686",
+      "type": "multiple-choice",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-1 & 1 \\\\ 1 & -2\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}2 & -1 \\\\ -1 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & 1 \\\\ 1 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & -1 \\\\ -1 & 2\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`2 \\cdot 1 - 1 \\cdot 1 = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-c-3c6f5037",
+      "type": "multiple-choice",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}4 & -3 \\\\ -1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-1 & -3 \\\\ -1 & -4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}1 & 3 \\\\ 1 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & 1 \\\\ 3 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}4 & 3 \\\\ 1 & 1\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 1 - (-3) \\cdot (-1) = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-c-daa6c9e8",
+      "type": "multiple-choice",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}-5 & 3 \\\\ -2 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}1 & 3 \\\\ -2 & -5\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-5 & -3 \\\\ 2 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & -3 \\\\ 2 & -5\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & 2 \\\\ -3 & -5\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`(-5) \\cdot 1 - 3 \\cdot (-2) = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-inverse-c-78de4399",
+      "type": "multiple-choice",
+      "prompt": "What is the inverse of $`\\begin{bmatrix}4 & 3 \\\\ 1 & 1\\end{bmatrix}`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-1 & 3 \\\\ 1 & -4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}1 & 3 \\\\ 1 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & -3 \\\\ -1 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & -1 \\\\ -3 & 4\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Determinants and inverses",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is $`4 \\cdot 1 - 3 \\cdot 1 = 1`$. So swap the two numbers on the diagonal, and change the sign of the other two."
+    },
+    {
+      "id": "mat-steady-t-9e37d6e7",
+      "type": "command",
+      "prompt": "After a sunny day, it rains with a chance of 25%. After a rainy day, the sun comes back with a chance of 5%. What share of days is sunny in the long run?\n\n$``$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`25s = 5r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-t-3c6f5098",
+      "type": "command",
+      "prompt": "After a sunny day, it rains with a chance of 20%. After a rainy day, the sun comes back with a chance of 25%. What share of days is sunny in the long run?\n\n$``$",
+      "shell": "answer>",
+      "accept": [
+        "5/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`20s = 25r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-t-daa6ca49",
+      "type": "command",
+      "prompt": "After a sunny day, it rains with a chance of 5%. After a rainy day, the sun comes back with a chance of 40%. What share of days is sunny in the long run?\n\n$``$",
+      "shell": "answer>",
+      "accept": [
+        "8/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`5s = 40r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-t-78de43fa",
+      "type": "command",
+      "prompt": "After a sunny day, it rains with a chance of 35%. After a rainy day, the sun comes back with a chance of 45%. What share of days is sunny in the long run?\n\n$``$",
+      "shell": "answer>",
+      "accept": [
+        "9/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`35s = 45r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-c-9e37d6e7",
+      "type": "multiple-choice",
+      "prompt": "After a sunny day, it rains with a chance of 25%. After a rainy day, the sun comes back with a chance of 5%. What share of days is sunny in the long run?\n\n$``$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{15}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`25s = 5r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-c-3c6f5098",
+      "type": "multiple-choice",
+      "prompt": "After a sunny day, it rains with a chance of 20%. After a rainy day, the sun comes back with a chance of 25%. What share of days is sunny in the long run?\n\n$``$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`20s = 25r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-c-daa6ca49",
+      "type": "multiple-choice",
+      "prompt": "After a sunny day, it rains with a chance of 5%. After a rainy day, the sun comes back with a chance of 40%. What share of days is sunny in the long run?\n\n$``$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{19}{20}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{14}{15}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`5s = 40r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-steady-c-78de43fa",
+      "type": "multiple-choice",
+      "prompt": "After a sunny day, it rains with a chance of 35%. After a rainy day, the sun comes back with a chance of 45%. What share of days is sunny in the long run?\n\n$``$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{47}{80}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{49}{80}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "advanced",
+      "explanation": "In the steady state, as many sunny days end as begin: $`35s = 45r`$, and $`s + r = 1`$."
+    },
+    {
+      "id": "mat-apart-t-9e37d748",
+      "type": "command",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-2x - 5}{(x + 3)(x + 2)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/(x + 3) - 1/(x + 2)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = -3`$ and $`x = -2`$ after multiplying by the bottom. Each time, only one number is left: -1 and -1."
+    },
+    {
+      "id": "mat-apart-t-3c6f50f9",
+      "type": "command",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{3x + 3}{(x - 2)(x - 5)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3/(x - 2) + 6/(x - 5)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 2`$ and $`x = 5`$ after multiplying by the bottom. Each time, only one number is left: -3 and 6."
+    },
+    {
+      "id": "mat-apart-t-daa6caaa",
+      "type": "command",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-4x - 2}{(x - 2)(x - 7)}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/(x - 2) - 6/(x - 7)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 2`$ and $`x = 7`$ after multiplying by the bottom. Each time, only one number is left: 2 and -6."
+    },
+    {
+      "id": "mat-apart-t-78de445b",
+      "type": "command",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-8x + 48}{(x - 3)(x - 7)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-6/(x - 3) - 2/(x - 7)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 3`$ and $`x = 7`$ after multiplying by the bottom. Each time, only one number is left: -6 and -2."
+    },
+    {
+      "id": "mat-apart-c-9e37d748",
+      "type": "multiple-choice",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-2x - 5}{(x + 3)(x + 2)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{x + 3} + \\frac{1}{x + 2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{x + 3} + \\frac{1}{x + 2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{x + 3} - \\frac{1}{x + 2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{x + 3} - \\frac{1}{x + 2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = -3`$ and $`x = -2`$ after multiplying by the bottom. Each time, only one number is left: -1 and -1."
+    },
+    {
+      "id": "mat-apart-c-3c6f50f9",
+      "type": "multiple-choice",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{3x + 3}{(x - 2)(x - 5)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{x - 2} - \\frac{6}{x - 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{3}{x - 2} + \\frac{6}{x - 5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{x - 2} - \\frac{3}{x - 5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{x - 2} - \\frac{6}{x - 5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 2`$ and $`x = 5`$ after multiplying by the bottom. Each time, only one number is left: -3 and 6."
+    },
+    {
+      "id": "mat-apart-c-daa6caaa",
+      "type": "multiple-choice",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-4x - 2}{(x - 2)(x - 7)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{6}{x - 2} + \\frac{2}{x - 7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{x - 2} - \\frac{6}{x - 7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{2}{x - 2} - \\frac{6}{x - 7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{x - 2} + \\frac{6}{x - 7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 2`$ and $`x = 7`$ after multiplying by the bottom. Each time, only one number is left: 2 and -6."
+    },
+    {
+      "id": "mat-apart-c-78de445b",
+      "type": "multiple-choice",
+      "prompt": "Take this fraction apart.\n\n$`\\frac{-8x + 48}{(x - 3)(x - 7)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{x - 3} + \\frac{2}{x - 7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{6}{x - 3} - \\frac{2}{x - 7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{6}{x - 3} + \\frac{2}{x - 7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{x - 3} - \\frac{2}{x - 7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x = 3`$ and $`x = 7`$ after multiplying by the bottom. Each time, only one number is left: -6 and -2."
+    },
+    {
+      "id": "angle-letter-t-9e37d7a9",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 3`$. Subtract $`3`$ from both sides: $`11 = x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-t-3c6f4c6d",
+      "id": "angle-letter-t-3c6f515a",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 82) + (3x + 6) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 12) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "x = 22"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-t-daa6c61e",
+      "id": "angle-letter-t-daa6cb0b",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 5 = 7x - 58`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 28`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 28`$. Add $`28`$ to both sides: $`48 = 3x`$. So $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-t-78de44bc",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 15) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 21"
@@ -37625,87 +39726,101 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`5 = 3x - 58`$. Add $`58`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
     },
     {
-      "id": "angle-letter-t-78de3fcf",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 79) + (4x + 11) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 18"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
-    },
-    {
-      "id": "angle-letter-c-9e37d2bc",
+      "id": "angle-letter-c-9e37d7a9",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 19) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 3`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 34`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "B",
-          "text": "$`x = 15`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "C",
-          "text": "$`x = 14`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "D",
-          "text": "$`x = 45`$"
+          "text": "$`x = 10`$"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 3`$. Subtract $`3`$ from both sides: $`11 = x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-3c6f4c6d",
+      "id": "angle-letter-c-3c6f515a",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 82) + (3x + 6) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 12) = 180`$",
       "choices": [
         {
           "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 60`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = 23`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 29`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 45`$"
-        },
-        {
           "id": "D",
           "text": "$`x = 22`$"
         }
       ],
-      "answer": "A",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-daa6c61e",
+      "id": "angle-letter-c-daa6cb0b",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 5 = 7x - 58`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 28`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 22`$"
+          "text": "$`x = 36`$"
         },
         {
           "id": "B",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{8}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 28`$. Add $`28`$ to both sides: $`48 = 3x`$. So $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-78de44bc",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 15) = 180`$",
+      "choices": [
+        {
+          "id": "A",
           "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 60`$"
         },
         {
           "id": "C",
@@ -37719,34 +39834,7 @@
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`5 = 3x - 58`$. Add $`58`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-78de3fcf",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 79) + (4x + 11) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 19`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 18`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 0`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 29`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
     }
   ],
   "runs": [

@@ -189,6 +189,36 @@
       }
     },
     {
+      "line": "apart((5x - 1)/(x^2 - 1))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{5x - 1}{x^{2} - 1}\\right)",
+        "text": "2/(x - 1) + 3/(x + 1)",
+        "tex": "\\frac{2}{x - 1} + \\frac{3}{x + 1}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 1)(x - 1)",
+            "tex": "\\left(x + 1\\right) \\left(x - 1\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own.",
+            "text": "A/(x - 1) + B/(x + 1)",
+            "tex": "\\frac{A}{x - 1} + \\frac{B}{x + 1}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 1. Only A is left.",
+            "text": "A = 2",
+            "tex": "A = 2"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -1. Only B is left.",
+            "text": "B = 3",
+            "tex": "B = 3"
+          }
+        ]
+      }
+    },
+    {
       "line": "subs(x^2 + 1, x = 3)",
       "result": {
         "typed": "\\operatorname{subs}\\left(x^{2} + 1, x = 3\\right)",
@@ -1678,7 +1708,14 @@
       "result": {
         "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
         "text": "-2",
-        "tex": "-2"
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 1*4 - 2*3.",
+            "text": "-2",
+            "tex": "-2"
+          }
+        ]
       }
     },
     {
@@ -1686,7 +1723,137 @@
       "result": {
         "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}2 & 1 \\\\ 5 & 3\\end{bmatrix}\\right)",
         "text": "[[3, -1], [-5, 2]]",
-        "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+        "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is 2*3 - 1*5 = 1."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[3, -1], [-5, 2]]",
+            "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by 1.",
+            "text": "[[3, -1], [-5, 2]]",
+            "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}, \\begin{bmatrix}5 & 6 \\\\ 7 & 8\\end{bmatrix}\\right)",
+        "text": "[[19, 22], [43, 50]]",
+        "tex": "\\begin{bmatrix}19 & 22 \\\\ 43 & 50\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 1*5 + 2*7.",
+            "text": "19",
+            "tex": "19"
+          },
+          {
+            "say": "Row 1 times column 2: 1*6 + 2*8.",
+            "text": "22",
+            "tex": "22"
+          },
+          {
+            "say": "Row 2 times column 1: 3*5 + 4*7.",
+            "text": "43",
+            "tex": "43"
+          },
+          {
+            "say": "Row 2 times column 2: 3*6 + 4*8.",
+            "text": "50",
+            "tex": "50"
+          }
+        ],
+        "note": "2 by 2 times 2 by 2 is 2 by 2."
+      }
+    },
+    {
+      "line": "augmented(x + y + z = 6, x - y = 1, y + 2z = 8)",
+      "result": {
+        "typed": "\\operatorname{augmented}\\left(x + y + z = 6, x - y = 1, y + 2z = 8\\right)",
+        "text": "[[1, 1, 1, 6], [1, -1, 0, 1], [0, 1, 2, 8]]",
+        "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 1 & -1 & 0 & 1 \\\\ 0 & 1 & 2 & 8\\end{bmatrix}",
+        "note": "One row for each equation. The columns are x, y, z and the right side."
+      }
+    },
+    {
+      "line": "gauss(x + y + z = 6, x - y = 1, y + 2z = 8)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(x + y + z = 6, x - y = 1, y + 2z = 8\\right)",
+        "text": "x = 5/3, y = 2/3, z = 11/3",
+        "tex": "x = \\frac{5}{3},\\; y = \\frac{2}{3},\\; z = \\frac{11}{3}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[1, 1, 1, 6], [1, -1, 0, 1], [0, 1, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 1 & -1 & 0 & 1 \\\\ 0 & 1 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 6], [0, -2, -1, -5], [0, 1, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -2 & -1 & -5 \\\\ 0 & 1 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -2.",
+            "text": "[[1, 1, 1, 6], [0, 1, 1/2, 5/2], [0, 1, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & 1 & \\frac{1}{2} & \\frac{5}{2} \\\\ 0 & 1 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, 1/2, 7/2], [0, 1, 1/2, 5/2], [0, 1, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{1}{2} & \\frac{7}{2} \\\\ 0 & 1 & \\frac{1}{2} & \\frac{5}{2} \\\\ 0 & 1 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 3.",
+            "text": "[[1, 0, 1/2, 7/2], [0, 1, 1/2, 5/2], [0, 0, 3/2, 11/2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{1}{2} & \\frac{7}{2} \\\\ 0 & 1 & \\frac{1}{2} & \\frac{5}{2} \\\\ 0 & 0 & \\frac{3}{2} & \\frac{11}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 3/2.",
+            "text": "[[1, 0, 1/2, 7/2], [0, 1, 1/2, 5/2], [0, 0, 1, 11/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{1}{2} & \\frac{7}{2} \\\\ 0 & 1 & \\frac{1}{2} & \\frac{5}{2} \\\\ 0 & 0 & 1 & \\frac{11}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/2 times row 3 from row 1.",
+            "text": "[[1, 0, 0, 5/3], [0, 1, 1/2, 5/2], [0, 0, 1, 11/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{5}{3} \\\\ 0 & 1 & \\frac{1}{2} & \\frac{5}{2} \\\\ 0 & 0 & 1 & \\frac{11}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/2 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 5/3], [0, 1, 0, 2/3], [0, 0, 1, 11/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{5}{3} \\\\ 0 & 1 & 0 & \\frac{2}{3} \\\\ 0 & 0 & 1 & \\frac{11}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cramer(2x + y = 5, x - 3y = -1)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(2x + y = 5, x - 3y = -1\\right)",
+        "text": "x = 2, y = 1",
+        "tex": "x = 2,\\; y = 1",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is -7.",
+            "text": "[[2, 1, 5], [1, -3, -1]]",
+            "tex": "\\begin{bmatrix}2 & 1 & 5 \\\\ 1 & -3 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is -14, and divided by -7 it gives x.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is -7, and divided by -7 it gives y.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ]
       }
     },
     {
@@ -37019,6 +37186,2648 @@
         "message": "SparkQuill can't get rid of the letter here.",
         "hint": "Draw the curve in a graph instead: curve (cos(3t), sin(2t)) for t in 0..2pi"
       }
+    },
+    {
+      "line": "gauss(x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2\\right)",
+        "text": "x = 1, y = 2, z = 3",
+        "tex": "x = 1,\\; y = 2,\\; z = 3",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[1, 1, 1, 6], [2, -1, 1, 3], [1, 2, -1, 2]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 2 & -1 & 1 & 3 \\\\ 1 & 2 & -1 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 1, 1, 6], [0, -3, -1, -9], [1, 2, -1, 2]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -3 & -1 & -9 \\\\ 1 & 2 & -1 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 3.",
+            "text": "[[1, 1, 1, 6], [0, -3, -1, -9], [0, 1, -2, -4]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -3 & -1 & -9 \\\\ 0 & 1 & -2 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -3.",
+            "text": "[[1, 1, 1, 6], [0, 1, 1/3, 3], [0, 1, -2, -4]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & 1 & \\frac{1}{3} & 3 \\\\ 0 & 1 & -2 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, 2/3, 3], [0, 1, 1/3, 3], [0, 1, -2, -4]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{2}{3} & 3 \\\\ 0 & 1 & \\frac{1}{3} & 3 \\\\ 0 & 1 & -2 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 3.",
+            "text": "[[1, 0, 2/3, 3], [0, 1, 1/3, 3], [0, 0, -7/3, -7]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{2}{3} & 3 \\\\ 0 & 1 & \\frac{1}{3} & 3 \\\\ 0 & 0 & -\\frac{7}{3} & -7\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by -7/3.",
+            "text": "[[1, 0, 2/3, 3], [0, 1, 1/3, 3], [0, 0, 1, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{2}{3} & 3 \\\\ 0 & 1 & \\frac{1}{3} & 3 \\\\ 0 & 0 & 1 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2/3 times row 3 from row 1.",
+            "text": "[[1, 0, 0, 1], [0, 1, 1/3, 3], [0, 0, 1, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & \\frac{1}{3} & 3 \\\\ 0 & 0 & 1 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/3 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 1], [0, 1, 0, 2], [0, 0, 1, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 3\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gauss(x + y + z = 6, x - y + z = 2, 2x + 2z = 9)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(x + y + z = 6, x - y + z = 2, 2x + 2z = 9\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[1, 1, 1, 6], [1, -1, 1, 2], [2, 0, 2, 9]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 1 & -1 & 1 & 2 \\\\ 2 & 0 & 2 & 9\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 6], [0, -2, 0, -4], [2, 0, 2, 9]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -2 & 0 & -4 \\\\ 2 & 0 & 2 & 9\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 3.",
+            "text": "[[1, 1, 1, 6], [0, -2, 0, -4], [0, -2, 0, -3]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -2 & 0 & -4 \\\\ 0 & -2 & 0 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -2.",
+            "text": "[[1, 1, 1, 6], [0, 1, 0, 2], [0, -2, 0, -3]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & -2 & 0 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, 1, 4], [0, 1, 0, 2], [0, -2, 0, -3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 4 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & -2 & 0 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2 times row 2 to row 3.",
+            "text": "[[1, 0, 1, 4], [0, 1, 0, 2], [0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 4 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Row 3 says 0 = 1, and that is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gauss(x + y + z = 6, x - y + z = 2, 2x + 2z = 8)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(x + y + z = 6, x - y + z = 2, 2x + 2z = 8\\right)",
+        "text": "x = 4 - z, y = 2",
+        "tex": "x = 4 - z,\\; y = 2",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[1, 1, 1, 6], [1, -1, 1, 2], [2, 0, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 1 & -1 & 1 & 2 \\\\ 2 & 0 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 6], [0, -2, 0, -4], [2, 0, 2, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -2 & 0 & -4 \\\\ 2 & 0 & 2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 3.",
+            "text": "[[1, 1, 1, 6], [0, -2, 0, -4], [0, -2, 0, -4]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & -2 & 0 & -4 \\\\ 0 & -2 & 0 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -2.",
+            "text": "[[1, 1, 1, 6], [0, 1, 0, 2], [0, -2, 0, -4]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 6 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & -2 & 0 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, 1, 4], [0, 1, 0, 2], [0, -2, 0, -4]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 4 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & -2 & 0 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2 times row 2 to row 3.",
+            "text": "[[1, 0, 1, 4], [0, 1, 0, 2], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 4 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          }
+        ],
+        "note": "There are endlessly many solutions: z can be any number."
+      }
+    },
+    {
+      "line": "gauss(3 = 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is no letter to solve for.",
+        "hint": "Write equations such as x + y = 5, x - y = 1, with only numbers in front of the letters."
+      }
+    },
+    {
+      "line": "gauss(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs equations.",
+        "hint": "Write equations such as x + y = 5, x - y = 1, with only numbers in front of the letters."
+      }
+    },
+    {
+      "line": "cramer(x + y = 1)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Cramer's rule needs as many equations as letters, and yours are 1 and 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "apart(x + 1)",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(x + 1\\right)",
+        "text": "x + 1",
+        "tex": "x + 1",
+        "note": "There is no fraction left to take apart."
+      }
+    },
+    {
+      "line": "apart((x + 1)/(x^2 + x))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{x + 1}{x^{2} + x}\\right)",
+        "text": "1/x",
+        "tex": "\\frac{1}{x}",
+        "note": "The bottom has only one factor, so it can't be taken apart any further."
+      }
+    },
+    {
+      "line": "apart(sin(x)/x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The top and the bottom must be polynomials.",
+        "hint": "Write a fraction of two polynomials in one letter, such as apart((5x - 1)/(x^2 - 1))."
+      }
+    },
+    {
+      "line": "apart(x/y)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only a fraction with one letter can be taken apart.",
+        "hint": "Write a fraction of two polynomials in one letter, such as apart((5x - 1)/(x^2 - 1))."
+      }
+    },
+    {
+      "line": "inverse([[2, 1], [5, 3]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}2 & 1 \\\\ 5 & 3\\end{bmatrix}\\right)",
+        "text": "[[3, -1], [-5, 2]]",
+        "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is 2*3 - 1*5 = 1."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[3, -1], [-5, 2]]",
+            "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by 1.",
+            "text": "[[3, -1], [-5, 2]]",
+            "tex": "\\begin{bmatrix}3 & -1 \\\\ -5 & 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inv([[1, 2], [2, 4]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This matrix has no inverse: its determinant is 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "det([[1, 2, 3]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix, and yours is 1 by 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "matmul([[1, 2]], [[1, 2]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A 1 by 2 matrix can't be multiplied by a 1 by 2 one.",
+        "hint": "The columns of the first must match the rows of the second."
+      }
+    },
+    {
+      "line": "det([[1, 6, 1], [0, 3, 0], [1, -5, -1]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 6 & 1 \\\\ 0 & 3 & 0 \\\\ 1 & -5 & -1\\end{bmatrix}\\right)",
+        "text": "-6",
+        "tex": "-6",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are -3, 0 and -3."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: 1*(-3) - 6*0 + 1*(-3).",
+            "text": "-6",
+            "tex": "-6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse([[-6, 6/2, 6], [-1, 1/4, 6], [3, -6, 1]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}-6 & \\frac{6}{2} & 6 \\\\ -1 & \\frac{1}{4} & 6 \\\\ 3 & -6 & 1\\end{bmatrix}\\right)",
+        "text": "[[-145/516, 13/43, -11/86], [-19/129, 8/43, -10/43], [-7/172, 9/43, -1/86]]",
+        "tex": "\\begin{bmatrix}-\\frac{145}{516} & \\frac{13}{43} & -\\frac{11}{86} \\\\ -\\frac{19}{129} & \\frac{8}{43} & -\\frac{10}{43} \\\\ -\\frac{7}{172} & \\frac{9}{43} & -\\frac{1}{86}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[-6, 3, 6, 1, 0, 0], [-1, 1/4, 6, 0, 1, 0], [3, -6, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}-6 & 3 & 6 & 1 & 0 & 0 \\\\ -1 & \\frac{1}{4} & 6 & 0 & 1 & 0 \\\\ 3 & -6 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by -6.",
+            "text": "[[1, -1/2, -1, -1/6, 0, 0], [-1, 1/4, 6, 0, 1, 0], [3, -6, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{2} & -1 & -\\frac{1}{6} & 0 & 0 \\\\ -1 & \\frac{1}{4} & 6 & 0 & 1 & 0 \\\\ 3 & -6 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add row 1 to row 2.",
+            "text": "[[1, -1/2, -1, -1/6, 0, 0], [0, -1/4, 5, -1/6, 1, 0], [3, -6, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{2} & -1 & -\\frac{1}{6} & 0 & 0 \\\\ 0 & -\\frac{1}{4} & 5 & -\\frac{1}{6} & 1 & 0 \\\\ 3 & -6 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 1 from row 3.",
+            "text": "[[1, -1/2, -1, -1/6, 0, 0], [0, -1/4, 5, -1/6, 1, 0], [0, -9/2, 4, 1/2, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{2} & -1 & -\\frac{1}{6} & 0 & 0 \\\\ 0 & -\\frac{1}{4} & 5 & -\\frac{1}{6} & 1 & 0 \\\\ 0 & -\\frac{9}{2} & 4 & \\frac{1}{2} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -1/4.",
+            "text": "[[1, -1/2, -1, -1/6, 0, 0], [0, 1, -20, 2/3, -4, 0], [0, -9/2, 4, 1/2, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{2} & -1 & -\\frac{1}{6} & 0 & 0 \\\\ 0 & 1 & -20 & \\frac{2}{3} & -4 & 0 \\\\ 0 & -\\frac{9}{2} & 4 & \\frac{1}{2} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 1/2 times row 2 to row 1.",
+            "text": "[[1, 0, -11, 1/6, -2, 0], [0, 1, -20, 2/3, -4, 0], [0, -9/2, 4, 1/2, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -11 & \\frac{1}{6} & -2 & 0 \\\\ 0 & 1 & -20 & \\frac{2}{3} & -4 & 0 \\\\ 0 & -\\frac{9}{2} & 4 & \\frac{1}{2} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 9/2 times row 2 to row 3.",
+            "text": "[[1, 0, -11, 1/6, -2, 0], [0, 1, -20, 2/3, -4, 0], [0, 0, -86, 7/2, -18, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -11 & \\frac{1}{6} & -2 & 0 \\\\ 0 & 1 & -20 & \\frac{2}{3} & -4 & 0 \\\\ 0 & 0 & -86 & \\frac{7}{2} & -18 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by -86.",
+            "text": "[[1, 0, -11, 1/6, -2, 0], [0, 1, -20, 2/3, -4, 0], [0, 0, 1, -7/172, 9/43, -1/86]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -11 & \\frac{1}{6} & -2 & 0 \\\\ 0 & 1 & -20 & \\frac{2}{3} & -4 & 0 \\\\ 0 & 0 & 1 & -\\frac{7}{172} & \\frac{9}{43} & -\\frac{1}{86}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 11 times row 3 to row 1.",
+            "text": "[[1, 0, 0, -145/516, 13/43, -11/86], [0, 1, -20, 2/3, -4, 0], [0, 0, 1, -7/172, 9/43, -1/86]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{145}{516} & \\frac{13}{43} & -\\frac{11}{86} \\\\ 0 & 1 & -20 & \\frac{2}{3} & -4 & 0 \\\\ 0 & 0 & 1 & -\\frac{7}{172} & \\frac{9}{43} & -\\frac{1}{86}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 20 times row 3 to row 2.",
+            "text": "[[1, 0, 0, -145/516, 13/43, -11/86], [0, 1, 0, -19/129, 8/43, -10/43], [0, 0, 1, -7/172, 9/43, -1/86]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{145}{516} & \\frac{13}{43} & -\\frac{11}{86} \\\\ 0 & 1 & 0 & -\\frac{19}{129} & \\frac{8}{43} & -\\frac{10}{43} \\\\ 0 & 0 & 1 & -\\frac{7}{172} & \\frac{9}{43} & -\\frac{1}{86}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[-145/516, 13/43, -11/86], [-19/129, 8/43, -10/43], [-7/172, 9/43, -1/86]]",
+            "tex": "\\begin{bmatrix}-\\frac{145}{516} & \\frac{13}{43} & -\\frac{11}{86} \\\\ -\\frac{19}{129} & \\frac{8}{43} & -\\frac{10}{43} \\\\ -\\frac{7}{172} & \\frac{9}{43} & -\\frac{1}{86}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((4)x^0 + (3)x^1)/(x^3*x*(2x - 5)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{4x^{0} + 3x^{1}}{x^{3}x \\left(2x - 5\\right)}\\right)",
+        "text": "184/(625(2x - 5)) - 92/(625x) - 46/(125x^2) - 23/(25x^3) - 4/(5x^4)",
+        "tex": "\\frac{184}{625 \\left(2x - 5\\right)} - \\frac{92}{625x} - \\frac{46}{125x^{2}} - \\frac{23}{25x^{3}} - \\frac{4}{5x^{4}}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "x^4*(2x - 5)",
+            "tex": "x^{4} \\left(2x - 5\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power.",
+            "text": "A/x + B/x^2 + C/x^3 + D/x^4 + E/(2x - 5)",
+            "tex": "\\frac{A}{x} + \\frac{B}{x^{2}} + \\frac{C}{x^{3}} + \\frac{D}{x^{4}} + \\frac{E}{2x - 5}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 0. Only D is left.",
+            "text": "D = -4/5",
+            "tex": "D = -\\frac{4}{5}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 5/2. Only E is left.",
+            "text": "E = 184/625",
+            "tex": "E = \\frac{184}{625}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "A = -92/625, B = -46/125, C = -23/25",
+            "tex": "A = -\\frac{92}{625},\\; B = -\\frac{46}{125},\\; C = -\\frac{23}{25}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse([[3, -6], [0, -6/2]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}3 & -6 \\\\ 0 & -\\frac{6}{2}\\end{bmatrix}\\right)",
+        "text": "[[1/3, -2/3], [0, -1/3]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{3} & -\\frac{2}{3} \\\\ 0 & -\\frac{1}{3}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is 3*(-3) - (-6)*0 = -9."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[-3, 6], [0, 3]]",
+            "tex": "\\begin{bmatrix}-3 & 6 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by -9.",
+            "text": "[[1/3, -2/3], [0, -1/3]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{3} & -\\frac{2}{3} \\\\ 0 & -\\frac{1}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-3], [0]], [-3])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-3 \\\\ 0\\end{bmatrix}, \\left[-3\\right]\\right)",
+        "text": "[9, 0]",
+        "tex": "\\left[9, 0\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-3)*(-3).",
+            "text": "9",
+            "tex": "9"
+          },
+          {
+            "say": "Row 2 times column 1: 0*(-3).",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "2 by 1 times 1 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "det([[-5, 5], [-6, 1/5]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-5 & 5 \\\\ -6 & \\frac{1}{5}\\end{bmatrix}\\right)",
+        "text": "29",
+        "tex": "29",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: (-5)*(1/5) - 5*(-6).",
+            "text": "29",
+            "tex": "29"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-6, 5]], [[x+1, -2, -6], [-5, -4, -5]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-6 & 5\\end{bmatrix}, \\begin{bmatrix}x + 1 & -2 & -6 \\\\ -5 & -4 & -5\\end{bmatrix}\\right)",
+        "text": "[[-6x - 31, -8, 11]]",
+        "tex": "\\begin{bmatrix}-6x - 31 & -8 & 11\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-6)*(x + 1) + 5*(-5).",
+            "text": "-6x - 31",
+            "tex": "-6x - 31"
+          },
+          {
+            "say": "Row 1 times column 2: (-6)*(-2) + 5*(-4).",
+            "text": "-8",
+            "tex": "-8"
+          },
+          {
+            "say": "Row 1 times column 3: (-6)*(-6) + 5*(-5).",
+            "text": "11",
+            "tex": "11"
+          }
+        ],
+        "note": "1 by 2 times 2 by 3 is 1 by 3."
+      }
+    },
+    {
+      "line": "det([[2, -6/3], [3, 5]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}2 & -\\frac{6}{3} \\\\ 3 & 5\\end{bmatrix}\\right)",
+        "text": "16",
+        "tex": "16",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 2*5 - (-2)*3.",
+            "text": "16",
+            "tex": "16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "augmented((5)x + (-2)y = -6, (-6)x + (-6)y = 9)",
+      "result": {
+        "typed": "\\operatorname{augmented}\\left(5x + \\left(-2\\right)y = -6, \\left(-6\\right)x + \\left(-6\\right)y = 9\\right)",
+        "text": "[[5, -2, -6], [-6, -6, 9]]",
+        "tex": "\\begin{bmatrix}5 & -2 & -6 \\\\ -6 & -6 & 9\\end{bmatrix}",
+        "note": "One row for each equation. The columns are x, y and the right side."
+      }
+    },
+    {
+      "line": "matmul([[-5/4, -3, 0, 0], [3, -3, 2, -2]], [-6, 1, -4, -3])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-\\frac{5}{4} & -3 & 0 & 0 \\\\ 3 & -3 & 2 & -2\\end{bmatrix}, \\left[-6, 1, -4, -3\\right]\\right)",
+        "text": "[9/2, -23]",
+        "tex": "\\left[\\frac{9}{2}, -23\\right]",
+        "decimal": "4.5, -23",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-5/4)*(-6) + (-3)*1 + 0*(-4) + 0*(-3).",
+            "text": "9/2",
+            "tex": "\\frac{9}{2}"
+          },
+          {
+            "say": "Row 2 times column 1: 3*(-6) + (-3)*1 + 2*(-4) + (-2)*(-3).",
+            "text": "-23",
+            "tex": "-23"
+          }
+        ],
+        "note": "2 by 4 times 4 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "matmul([[3], [3], [3]], [-1])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}3 \\\\ 3 \\\\ 3\\end{bmatrix}, \\left[-1\\right]\\right)",
+        "text": "[-3, -3, -3]",
+        "tex": "\\left[-3, -3, -3\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 3*(-1).",
+            "text": "-3",
+            "tex": "-3"
+          },
+          {
+            "say": "Row 2 times column 1: 3*(-1).",
+            "text": "-3",
+            "tex": "-3"
+          },
+          {
+            "say": "Row 3 times column 1: 3*(-1).",
+            "text": "-3",
+            "tex": "-3"
+          }
+        ],
+        "note": "3 by 1 times 1 by 1 is 3 by 1."
+      }
+    },
+    {
+      "line": "inv([[1, -5, -4], [-3, 2, -6], [4, 3, 3]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}1 & -5 & -4 \\\\ -3 & 2 & -6 \\\\ 4 & 3 & 3\\end{bmatrix}\\right)",
+        "text": "[[24/167, 3/167, 38/167], [-15/167, 19/167, 18/167], [-17/167, -23/167, -13/167]]",
+        "tex": "\\begin{bmatrix}\\frac{24}{167} & \\frac{3}{167} & \\frac{38}{167} \\\\ -\\frac{15}{167} & \\frac{19}{167} & \\frac{18}{167} \\\\ -\\frac{17}{167} & -\\frac{23}{167} & -\\frac{13}{167}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[1, -5, -4, 1, 0, 0], [-3, 2, -6, 0, 1, 0], [4, 3, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -5 & -4 & 1 & 0 & 0 \\\\ -3 & 2 & -6 & 0 & 1 & 0 \\\\ 4 & 3 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 3 times row 1 to row 2.",
+            "text": "[[1, -5, -4, 1, 0, 0], [0, -13, -18, 3, 1, 0], [4, 3, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -5 & -4 & 1 & 0 & 0 \\\\ 0 & -13 & -18 & 3 & 1 & 0 \\\\ 4 & 3 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4 times row 1 from row 3.",
+            "text": "[[1, -5, -4, 1, 0, 0], [0, -13, -18, 3, 1, 0], [0, 23, 19, -4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -5 & -4 & 1 & 0 & 0 \\\\ 0 & -13 & -18 & 3 & 1 & 0 \\\\ 0 & 23 & 19 & -4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -13.",
+            "text": "[[1, -5, -4, 1, 0, 0], [0, 1, 18/13, -3/13, -1/13, 0], [0, 23, 19, -4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -5 & -4 & 1 & 0 & 0 \\\\ 0 & 1 & \\frac{18}{13} & -\\frac{3}{13} & -\\frac{1}{13} & 0 \\\\ 0 & 23 & 19 & -4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 5 times row 2 to row 1.",
+            "text": "[[1, 0, 38/13, -2/13, -5/13, 0], [0, 1, 18/13, -3/13, -1/13, 0], [0, 23, 19, -4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{38}{13} & -\\frac{2}{13} & -\\frac{5}{13} & 0 \\\\ 0 & 1 & \\frac{18}{13} & -\\frac{3}{13} & -\\frac{1}{13} & 0 \\\\ 0 & 23 & 19 & -4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 23 times row 2 from row 3.",
+            "text": "[[1, 0, 38/13, -2/13, -5/13, 0], [0, 1, 18/13, -3/13, -1/13, 0], [0, 0, -167/13, 17/13, 23/13, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{38}{13} & -\\frac{2}{13} & -\\frac{5}{13} & 0 \\\\ 0 & 1 & \\frac{18}{13} & -\\frac{3}{13} & -\\frac{1}{13} & 0 \\\\ 0 & 0 & -\\frac{167}{13} & \\frac{17}{13} & \\frac{23}{13} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by -167/13.",
+            "text": "[[1, 0, 38/13, -2/13, -5/13, 0], [0, 1, 18/13, -3/13, -1/13, 0], [0, 0, 1, -17/167, -23/167, -13/167]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{38}{13} & -\\frac{2}{13} & -\\frac{5}{13} & 0 \\\\ 0 & 1 & \\frac{18}{13} & -\\frac{3}{13} & -\\frac{1}{13} & 0 \\\\ 0 & 0 & 1 & -\\frac{17}{167} & -\\frac{23}{167} & -\\frac{13}{167}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 38/13 times row 3 from row 1.",
+            "text": "[[1, 0, 0, 24/167, 3/167, 38/167], [0, 1, 18/13, -3/13, -1/13, 0], [0, 0, 1, -17/167, -23/167, -13/167]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{24}{167} & \\frac{3}{167} & \\frac{38}{167} \\\\ 0 & 1 & \\frac{18}{13} & -\\frac{3}{13} & -\\frac{1}{13} & 0 \\\\ 0 & 0 & 1 & -\\frac{17}{167} & -\\frac{23}{167} & -\\frac{13}{167}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 18/13 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 24/167, 3/167, 38/167], [0, 1, 0, -15/167, 19/167, 18/167], [0, 0, 1, -17/167, -23/167, -13/167]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{24}{167} & \\frac{3}{167} & \\frac{38}{167} \\\\ 0 & 1 & 0 & -\\frac{15}{167} & \\frac{19}{167} & \\frac{18}{167} \\\\ 0 & 0 & 1 & -\\frac{17}{167} & -\\frac{23}{167} & -\\frac{13}{167}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[24/167, 3/167, 38/167], [-15/167, 19/167, 18/167], [-17/167, -23/167, -13/167]]",
+            "tex": "\\begin{bmatrix}\\frac{24}{167} & \\frac{3}{167} & \\frac{38}{167} \\\\ -\\frac{15}{167} & \\frac{19}{167} & \\frac{18}{167} \\\\ -\\frac{17}{167} & -\\frac{23}{167} & -\\frac{13}{167}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-4], [-4]], [[3, 6]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-4 \\\\ -4\\end{bmatrix}, \\begin{bmatrix}3 & 6\\end{bmatrix}\\right)",
+        "text": "[[-12, -24], [-12, -24]]",
+        "tex": "\\begin{bmatrix}-12 & -24 \\\\ -12 & -24\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-4)*3.",
+            "text": "-12",
+            "tex": "-12"
+          },
+          {
+            "say": "Row 1 times column 2: (-4)*6.",
+            "text": "-24",
+            "tex": "-24"
+          },
+          {
+            "say": "Row 2 times column 1: (-4)*3.",
+            "text": "-12",
+            "tex": "-12"
+          },
+          {
+            "say": "Row 2 times column 2: (-4)*6.",
+            "text": "-24",
+            "tex": "-24"
+          }
+        ],
+        "note": "2 by 1 times 1 by 2 is 2 by 2."
+      }
+    },
+    {
+      "line": "apart(((-2)x^0 + (5)x^1)/((x + 3)^2*(x^2 + x + 2)^3*(x - 2)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{\\left(-2\\right)x^{0} + 5x^{1}}{\\left(x + 3\\right)^{2} \\left(x^{2} + x + 2\\right)^{3} \\left(x - 2\\right)}\\right)",
+        "text": "(-17x/64 - 3/32)/(x^2 + x + 2)^3 + (31/2048 - 51x/4096)/(x^2 + x + 2) + (7/128 - 17x/256)/(x^2 + x + 2)^2 + 1/(1600(x - 2)) + 1211/(102400(x + 3)) + 17/(2560(x + 3)^2)",
+        "tex": "\\frac{-\\frac{17x}{64} - \\frac{3}{32}}{\\left(x^{2} + x + 2\\right)^{3}} + \\frac{\\frac{31}{2048} - \\frac{51x}{4096}}{x^{2} + x + 2} + \\frac{\\frac{7}{128} - \\frac{17x}{256}}{\\left(x^{2} + x + 2\\right)^{2}} + \\frac{1}{1600 \\left(x - 2\\right)} + \\frac{1211}{102400 \\left(x + 3\\right)} + \\frac{17}{2560 \\left(x + 3\\right)^{2}}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 3)^2*(x - 2)(x^2 + x + 2)^3",
+            "tex": "\\left(x + 3\\right)^{2} \\left(x - 2\\right) \\left(x^{2} + x + 2\\right)^{3}"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power. A quadratic factor needs a letter times x, too.",
+            "text": "A/(x - 2) + B/(x + 3) + C/(x + 3)^2 + (D*x + E)/(x^2 + x + 2) + (F*x + G)/(x^2 + x + 2)^2 + (H*x + K)/(x^2 + x + 2)^3",
+            "tex": "\\frac{A}{x - 2} + \\frac{B}{x + 3} + \\frac{C}{\\left(x + 3\\right)^{2}} + \\frac{D x + E}{x^{2} + x + 2} + \\frac{F x + G}{\\left(x^{2} + x + 2\\right)^{2}} + \\frac{H x + K}{\\left(x^{2} + x + 2\\right)^{3}}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 2. Only A is left.",
+            "text": "A = 1/1600",
+            "tex": "A = \\frac{1}{1600}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -3. Only C is left.",
+            "text": "C = 17/2560",
+            "tex": "C = \\frac{17}{2560}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "B = 1211/102400, D = -51/4096, E = 31/2048, F = -17/256, G = 7/128, H = -17/64, K = -3/32",
+            "tex": "B = \\frac{1211}{102400},\\; D = -\\frac{51}{4096},\\; E = \\frac{31}{2048},\\; F = -\\frac{17}{256},\\; G = \\frac{7}{128},\\; H = -\\frac{17}{64},\\; K = -\\frac{3}{32}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[6]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}6\\end{bmatrix}\\right)",
+        "text": "6",
+        "tex": "6"
+      }
+    },
+    {
+      "line": "det([[-2, -6/3, 5], [2, -6, -2], [-3, -4, 6]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-2 & -\\frac{6}{3} & 5 \\\\ 2 & -6 & -2 \\\\ -3 & -4 & 6\\end{bmatrix}\\right)",
+        "text": "-30",
+        "tex": "-30",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are -44, 6 and -26."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: (-2)*(-44) - (-2)*6 + 5*(-26).",
+            "text": "-30",
+            "tex": "-30"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((-5)t^0 + (-1)t^1 + (6)t^2 + (6)t^3 + (6)t^4)/((t^2 + t + 3)*t^3))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{\\left(-5\\right)t^{0} + \\left(-1\\right)t^{1} + 6t^{2} + 6t^{3} + 6t^{4}}{\\left(t^{2} + t + 3\\right)t^{3}}\\right)",
+        "text": "(95t/27 + 89/27)/(t^2 + t + 3) + 67/(27t) + 2/(9t^2) - 5/(3t^3)",
+        "tex": "\\frac{\\frac{95t}{27} + \\frac{89}{27}}{t^{2} + t + 3} + \\frac{67}{27t} + \\frac{2}{9t^{2}} - \\frac{5}{3t^{3}}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "t^3*(t^2 + t + 3)",
+            "tex": "t^{3} \\left(t^{2} + t + 3\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power. A quadratic factor needs a letter times t, too.",
+            "text": "A/t + B/t^2 + C/t^3 + (D*t + E)/(t^2 + t + 3)",
+            "tex": "\\frac{A}{t} + \\frac{B}{t^{2}} + \\frac{C}{t^{3}} + \\frac{D t + E}{t^{2} + t + 3}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in t = 0. Only C is left.",
+            "text": "C = -5/3",
+            "tex": "C = -\\frac{5}{3}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of t for the rest.",
+            "text": "A = 67/27, B = 2/9, D = 95/27, E = 89/27",
+            "tex": "A = \\frac{67}{27},\\; B = \\frac{2}{9},\\; D = \\frac{95}{27},\\; E = \\frac{89}{27}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[0/3, -3, -6], [6, -5, 3], [4, -3/4, a]], [[1], [-6], [-3]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}\\frac{0}{3} & -3 & -6 \\\\ 6 & -5 & 3 \\\\ 4 & -\\frac{3}{4} & a\\end{bmatrix}, \\begin{bmatrix}1 \\\\ -6 \\\\ -3\\end{bmatrix}\\right)",
+        "text": "[[36], [27], [17/2 - 3a]]",
+        "tex": "\\begin{bmatrix}36 \\\\ 27 \\\\ \\frac{17}{2} - 3a\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 0*1 + (-3)*(-6) + (-6)*(-3).",
+            "text": "36",
+            "tex": "36"
+          },
+          {
+            "say": "Row 2 times column 1: 6*1 + (-5)*(-6) + 3*(-3).",
+            "text": "27",
+            "tex": "27"
+          },
+          {
+            "say": "Row 3 times column 1: 4*1 + (-3/4)*(-6) + a*(-3).",
+            "text": "17/2 - 3a",
+            "tex": "\\frac{17}{2} - 3a"
+          }
+        ],
+        "note": "3 by 3 times 3 by 1 is 3 by 1."
+      }
+    },
+    {
+      "line": "inv([[-5/2, -1/5], [-6, 3]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}-\\frac{5}{2} & -\\frac{1}{5} \\\\ -6 & 3\\end{bmatrix}\\right)",
+        "text": "[[-10/29, -2/87], [-20/29, 25/87]]",
+        "tex": "\\begin{bmatrix}-\\frac{10}{29} & -\\frac{2}{87} \\\\ -\\frac{20}{29} & \\frac{25}{87}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is (-5/2)*3 - (-1/5)*(-6) = -87/10."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[3, 1/5], [6, -5/2]]",
+            "tex": "\\begin{bmatrix}3 & \\frac{1}{5} \\\\ 6 & -\\frac{5}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by -87/10.",
+            "text": "[[-10/29, -2/87], [-20/29, 25/87]]",
+            "tex": "\\begin{bmatrix}-\\frac{10}{29} & -\\frac{2}{87} \\\\ -\\frac{20}{29} & \\frac{25}{87}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[4, 4, 5], [3, -5/3, 0], [-4, -1, 2]], [x+1, 5, 5])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}4 & 4 & 5 \\\\ 3 & -\\frac{5}{3} & 0 \\\\ -4 & -1 & 2\\end{bmatrix}, \\left[x + 1, 5, 5\\right]\\right)",
+        "text": "[4x + 49, 3x - 16/3, 1 - 4x]",
+        "tex": "\\left[4x + 49, 3x - \\frac{16}{3}, 1 - 4x\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 4*(x + 1) + 4*5 + 5*5.",
+            "text": "4x + 49",
+            "tex": "4x + 49"
+          },
+          {
+            "say": "Row 2 times column 1: 3*(x + 1) + (-5/3)*5 + 0*5.",
+            "text": "3x - 16/3",
+            "tex": "3x - \\frac{16}{3}"
+          },
+          {
+            "say": "Row 3 times column 1: (-4)*(x + 1) + (-1)*5 + 2*5.",
+            "text": "1 - 4x",
+            "tex": "1 - 4x"
+          }
+        ],
+        "note": "3 by 3 times 3 by 1 is 3 by 1."
+      }
+    },
+    {
+      "line": "apart(((3)x^0)/((3x + 5)*(x^2 + 6)*(x + 1)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{3x^{0}}{\\left(3x + 5\\right) \\left(x^{2} + 6\\right) \\left(x + 1\\right)}\\right)",
+        "text": "(-24x/553 - 39/553)/(x^2 + 6) + 3/(14(x + 1)) - 81/(158(3x + 5))",
+        "tex": "\\frac{-\\frac{24x}{553} - \\frac{39}{553}}{x^{2} + 6} + \\frac{3}{14 \\left(x + 1\\right)} - \\frac{81}{158 \\left(3x + 5\\right)}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 1)(3x + 5)(x^2 + 6)",
+            "tex": "\\left(x + 1\\right) \\left(3x + 5\\right) \\left(x^{2} + 6\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A quadratic factor needs a letter times x, too.",
+            "text": "A/(x + 1) + B/(3x + 5) + (C*x + D)/(x^2 + 6)",
+            "tex": "\\frac{A}{x + 1} + \\frac{B}{3x + 5} + \\frac{C x + D}{x^{2} + 6}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -1. Only A is left.",
+            "text": "A = 3/14",
+            "tex": "A = \\frac{3}{14}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -5/3. Only B is left.",
+            "text": "B = -81/158",
+            "tex": "B = -\\frac{81}{158}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "C = -24/553, D = -39/553",
+            "tex": "C = -\\frac{24}{553},\\; D = -\\frac{39}{553}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[6, -6, 6], [-6, -2, -1], [-5, -3/3, -6/5]], [[-4], [-3], [-2]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}6 & -6 & 6 \\\\ -6 & -2 & -1 \\\\ -5 & -\\frac{3}{3} & -\\frac{6}{5}\\end{bmatrix}, \\begin{bmatrix}-4 \\\\ -3 \\\\ -2\\end{bmatrix}\\right)",
+        "text": "[[-18], [32], [127/5]]",
+        "tex": "\\begin{bmatrix}-18 \\\\ 32 \\\\ \\frac{127}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 6*(-4) + (-6)*(-3) + 6*(-2).",
+            "text": "-18",
+            "tex": "-18"
+          },
+          {
+            "say": "Row 2 times column 1: (-6)*(-4) + (-2)*(-3) + (-1)*(-2).",
+            "text": "32",
+            "tex": "32"
+          },
+          {
+            "say": "Row 3 times column 1: (-5)*(-4) + (-1)*(-3) + (-6/5)*(-2).",
+            "text": "127/5",
+            "tex": "\\frac{127}{5}"
+          }
+        ],
+        "note": "3 by 3 times 3 by 1 is 3 by 1."
+      }
+    },
+    {
+      "line": "inverse([[0/3, 4], [6, 0]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}\\frac{0}{3} & 4 \\\\ 6 & 0\\end{bmatrix}\\right)",
+        "text": "[[0, 1/6], [1/4, 0]]",
+        "tex": "\\begin{bmatrix}0 & \\frac{1}{6} \\\\ \\frac{1}{4} & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is 0*0 - 4*6 = -24."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[0, -4], [-6, 0]]",
+            "tex": "\\begin{bmatrix}0 & -4 \\\\ -6 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by -24.",
+            "text": "[[0, 1/6], [1/4, 0]]",
+            "tex": "\\begin{bmatrix}0 & \\frac{1}{6} \\\\ \\frac{1}{4} & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inv([[2, -4], [0, 0]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This matrix has no inverse: its determinant is 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "matmul([[3, 6/2, -1], [-1, 0, 5], [1, -2, 5], [-4, -5, 6]], [-1, 1, -3])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}3 & \\frac{6}{2} & -1 \\\\ -1 & 0 & 5 \\\\ 1 & -2 & 5 \\\\ -4 & -5 & 6\\end{bmatrix}, \\left[-1, 1, -3\\right]\\right)",
+        "text": "[3, -14, -18, -19]",
+        "tex": "\\left[3, -14, -18, -19\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 3*(-1) + 3*1 + (-1)*(-3).",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Row 2 times column 1: (-1)*(-1) + 0*1 + 5*(-3).",
+            "text": "-14",
+            "tex": "-14"
+          },
+          {
+            "say": "Row 3 times column 1: 1*(-1) + (-2)*1 + 5*(-3).",
+            "text": "-18",
+            "tex": "-18"
+          },
+          {
+            "say": "Row 4 times column 1: (-4)*(-1) + (-5)*1 + 6*(-3).",
+            "text": "-19",
+            "tex": "-19"
+          }
+        ],
+        "note": "4 by 3 times 3 by 1 is 4 by 1."
+      }
+    },
+    {
+      "line": "apart(((-6)t^0 + (1)t^1)/((t + 3)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{\\left(-6\\right)t^{0} + 1t^{1}}{t + 3}\\right)",
+        "text": "1 - 9/(t + 3)",
+        "tex": "1 - \\frac{9}{t + 3}",
+        "steps": [
+          {
+            "say": "The top isn't smaller than the bottom, so divide first.",
+            "text": "1 + (-9)/(t + 3)",
+            "tex": "1 + \\frac{-9}{t + 3}"
+          }
+        ],
+        "note": "The bottom has only one factor, so it can't be taken apart any further."
+      }
+    },
+    {
+      "line": "inv([[-3, -4, sqrt(2)], [2, 0, 0], [3, 3, 1]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}-3 & -4 & \\sqrt{2} \\\\ 2 & 0 & 0 \\\\ 3 & 3 & 1\\end{bmatrix}\\right)",
+        "text": "[[0, 1/2, 0], [2 - 3sqrt(2)/2, 3sqrt(2)/4 - 3/2, 3 - 2sqrt(2)], [9sqrt(2)/2 - 6, 3 - 9sqrt(2)/4, 6sqrt(2) - 8]]",
+        "tex": "\\begin{bmatrix}0 & \\frac{1}{2} & 0 \\\\ 2 - \\frac{3 \\sqrt{2}}{2} & \\frac{3 \\sqrt{2}}{4} - \\frac{3}{2} & 3 - 2 \\sqrt{2} \\\\ \\frac{9 \\sqrt{2}}{2} - 6 & 3 - \\frac{9 \\sqrt{2}}{4} & 6 \\sqrt{2} - 8\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[-3, -4, sqrt(2), 1, 0, 0], [2, 0, 0, 0, 1, 0], [3, 3, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}-3 & -4 & \\sqrt{2} & 1 & 0 & 0 \\\\ 2 & 0 & 0 & 0 & 1 & 0 \\\\ 3 & 3 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by -3.",
+            "text": "[[1, 4/3, -sqrt(2)/3, -1/3, 0, 0], [2, 0, 0, 0, 1, 0], [3, 3, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{4}{3} & -\\frac{\\sqrt{2}}{3} & -\\frac{1}{3} & 0 & 0 \\\\ 2 & 0 & 0 & 0 & 1 & 0 \\\\ 3 & 3 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 4/3, -sqrt(2)/3, -1/3, 0, 0], [0, -8/3, 2sqrt(2)/3, 2/3, 1, 0], [3, 3, 1, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{4}{3} & -\\frac{\\sqrt{2}}{3} & -\\frac{1}{3} & 0 & 0 \\\\ 0 & -\\frac{8}{3} & \\frac{2 \\sqrt{2}}{3} & \\frac{2}{3} & 1 & 0 \\\\ 3 & 3 & 1 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 1 from row 3.",
+            "text": "[[1, 4/3, -sqrt(2)/3, -1/3, 0, 0], [0, -8/3, 2sqrt(2)/3, 2/3, 1, 0], [0, -1, 1 + sqrt(2), 1, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{4}{3} & -\\frac{\\sqrt{2}}{3} & -\\frac{1}{3} & 0 & 0 \\\\ 0 & -\\frac{8}{3} & \\frac{2 \\sqrt{2}}{3} & \\frac{2}{3} & 1 & 0 \\\\ 0 & -1 & 1 + \\sqrt{2} & 1 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -8/3.",
+            "text": "[[1, 4/3, -sqrt(2)/3, -1/3, 0, 0], [0, 1, -sqrt(2)/4, -1/4, -3/8, 0], [0, -1, 1 + sqrt(2), 1, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{4}{3} & -\\frac{\\sqrt{2}}{3} & -\\frac{1}{3} & 0 & 0 \\\\ 0 & 1 & -\\frac{\\sqrt{2}}{4} & -\\frac{1}{4} & -\\frac{3}{8} & 0 \\\\ 0 & -1 & 1 + \\sqrt{2} & 1 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4/3 times row 2 from row 1.",
+            "text": "[[1, 0, 0, 0, 1/2, 0], [0, 1, -sqrt(2)/4, -1/4, -3/8, 0], [0, -1, 1 + sqrt(2), 1, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 & \\frac{1}{2} & 0 \\\\ 0 & 1 & -\\frac{\\sqrt{2}}{4} & -\\frac{1}{4} & -\\frac{3}{8} & 0 \\\\ 0 & -1 & 1 + \\sqrt{2} & 1 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add row 2 to row 3.",
+            "text": "[[1, 0, 0, 0, 1/2, 0], [0, 1, -sqrt(2)/4, -1/4, -3/8, 0], [0, 0, 1 + 3sqrt(2)/4, 3/4, -3/8, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 & \\frac{1}{2} & 0 \\\\ 0 & 1 & -\\frac{\\sqrt{2}}{4} & -\\frac{1}{4} & -\\frac{3}{8} & 0 \\\\ 0 & 0 & 1 + \\frac{3 \\sqrt{2}}{4} & \\frac{3}{4} & -\\frac{3}{8} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 1 + 3sqrt(2)/4.",
+            "text": "[[1, 0, 0, 0, 1/2, 0], [0, 1, -sqrt(2)/4, -1/4, -3/8, 0], [0, 0, 1, 9sqrt(2)/2 - 6, 3 - 9sqrt(2)/4, 6sqrt(2) - 8]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 & \\frac{1}{2} & 0 \\\\ 0 & 1 & -\\frac{\\sqrt{2}}{4} & -\\frac{1}{4} & -\\frac{3}{8} & 0 \\\\ 0 & 0 & 1 & \\frac{9 \\sqrt{2}}{2} - 6 & 3 - \\frac{9 \\sqrt{2}}{4} & 6 \\sqrt{2} - 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract -sqrt(2)/4 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 0, 1/2, 0], [0, 1, 0, 2 - 3sqrt(2)/2, 3sqrt(2)/4 - 3/2, 3 - 2sqrt(2)], [0, 0, 1, 9sqrt(2)/2 - 6, 3 - 9sqrt(2)/4, 6sqrt(2) - 8]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 & \\frac{1}{2} & 0 \\\\ 0 & 1 & 0 & 2 - \\frac{3 \\sqrt{2}}{2} & \\frac{3 \\sqrt{2}}{4} - \\frac{3}{2} & 3 - 2 \\sqrt{2} \\\\ 0 & 0 & 1 & \\frac{9 \\sqrt{2}}{2} - 6 & 3 - \\frac{9 \\sqrt{2}}{4} & 6 \\sqrt{2} - 8\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[0, 1/2, 0], [2 - 3sqrt(2)/2, 3sqrt(2)/4 - 3/2, 3 - 2sqrt(2)], [9sqrt(2)/2 - 6, 3 - 9sqrt(2)/4, 6sqrt(2) - 8]]",
+            "tex": "\\begin{bmatrix}0 & \\frac{1}{2} & 0 \\\\ 2 - \\frac{3 \\sqrt{2}}{2} & \\frac{3 \\sqrt{2}}{4} - \\frac{3}{2} & 3 - 2 \\sqrt{2} \\\\ \\frac{9 \\sqrt{2}}{2} - 6 & 3 - \\frac{9 \\sqrt{2}}{4} & 6 \\sqrt{2} - 8\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-2, -6, 4, -6], [-1, -3, 3, 6]], [5, -4, 0/3, 6])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-2 & -6 & 4 & -6 \\\\ -1 & -3 & 3 & 6\\end{bmatrix}, \\left[5, -4, \\frac{0}{3}, 6\\right]\\right)",
+        "text": "[-22, 43]",
+        "tex": "\\left[-22, 43\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-2)*5 + (-6)*(-4) + 4*0 + (-6)*6.",
+            "text": "-22",
+            "tex": "-22"
+          },
+          {
+            "say": "Row 2 times column 1: (-1)*5 + (-3)*(-4) + 3*0 + 6*6.",
+            "text": "43",
+            "tex": "43"
+          }
+        ],
+        "note": "2 by 4 times 4 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "apart(((-6)t^0 + (6)t^1 + (-4)t^2)/((3t + -2)*(3t + 1)*(t^2 + 3)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{\\left(-6\\right)t^{0} + 6t^{1} + \\left(-4\\right)t^{2}}{\\left(3t - 2\\right) \\left(3t + 1\\right) \\left(t^{2} + 3\\right)}\\right)",
+        "text": "(-39t/217 - 57/217)/(t^2 + 3) - 34/(93(3t - 2)) + 19/(21(3t + 1))",
+        "tex": "\\frac{-\\frac{39t}{217} - \\frac{57}{217}}{t^{2} + 3} - \\frac{34}{93 \\left(3t - 2\\right)} + \\frac{19}{21 \\left(3t + 1\\right)}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(3t + 1)(t^2 + 3)(3t - 2)",
+            "tex": "\\left(3t + 1\\right) \\left(t^{2} + 3\\right) \\left(3t - 2\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A quadratic factor needs a letter times t, too.",
+            "text": "A/(3t + 1) + B/(3t - 2) + (C*t + D)/(t^2 + 3)",
+            "tex": "\\frac{A}{3t + 1} + \\frac{B}{3t - 2} + \\frac{C t + D}{t^{2} + 3}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in t = -1/3. Only A is left.",
+            "text": "A = 19/21",
+            "tex": "A = \\frac{19}{21}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in t = 2/3. Only B is left.",
+            "text": "B = -34/93",
+            "tex": "B = -\\frac{34}{93}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of t for the rest.",
+            "text": "C = -39/217, D = -57/217",
+            "tex": "C = -\\frac{39}{217},\\; D = -\\frac{57}{217}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[0, x+1], [0, 4/3]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}0 & x + 1 \\\\ 0 & \\frac{4}{3}\\end{bmatrix}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 0*(4/3) - (x + 1)*0.",
+            "text": "0",
+            "tex": "0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gauss((0)x + (-3)y = -1, (5)x + (1)y = -2, 2((0)x + (-3)y) = 1)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(0x + \\left(-3\\right)y = -1, 5x + 1y = -2, 2 \\left(0x + \\left(-3\\right)y\\right) = 1\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side.",
+            "text": "[[0, -3, -1], [5, 1, -2], [0, -6, 1]]",
+            "tex": "\\begin{bmatrix}0 & -3 & -1 \\\\ 5 & 1 & -2 \\\\ 0 & -6 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Swap row 1 and row 2.",
+            "text": "[[5, 1, -2], [0, -3, -1], [0, -6, 1]]",
+            "tex": "\\begin{bmatrix}5 & 1 & -2 \\\\ 0 & -3 & -1 \\\\ 0 & -6 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 5.",
+            "text": "[[1, 1/5, -2/5], [0, -3, -1], [0, -6, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{5} & -\\frac{2}{5} \\\\ 0 & -3 & -1 \\\\ 0 & -6 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -3.",
+            "text": "[[1, 1/5, -2/5], [0, 1, 1/3], [0, -6, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{5} & -\\frac{2}{5} \\\\ 0 & 1 & \\frac{1}{3} \\\\ 0 & -6 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/5 times row 2 from row 1.",
+            "text": "[[1, 0, -7/15], [0, 1, 1/3], [0, -6, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{7}{15} \\\\ 0 & 1 & \\frac{1}{3} \\\\ 0 & -6 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 6 times row 2 to row 3.",
+            "text": "[[1, 0, -7/15], [0, 1, 1/3], [0, 0, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{7}{15} \\\\ 0 & 1 & \\frac{1}{3} \\\\ 0 & 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Row 3 says 0 = 3, and that is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "augmented((-3)x + (-4)y = -12, (5)x + (-4)y = -12)",
+      "result": {
+        "typed": "\\operatorname{augmented}\\left(\\left(-3\\right)x + \\left(-4\\right)y = -12, 5x + \\left(-4\\right)y = -12\\right)",
+        "text": "[[-3, -4, -12], [5, -4, -12]]",
+        "tex": "\\begin{bmatrix}-3 & -4 & -12 \\\\ 5 & -4 & -12\\end{bmatrix}",
+        "note": "One row for each equation. The columns are x, y and the right side."
+      }
+    },
+    {
+      "line": "matmul([[3, 6, 2]], [-3, 4, 4])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}3 & 6 & 2\\end{bmatrix}, \\left[-3, 4, 4\\right]\\right)",
+        "text": "[23]",
+        "tex": "\\left[23\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 3*(-3) + 6*4 + 2*4.",
+            "text": "23",
+            "tex": "23"
+          }
+        ],
+        "note": "1 by 3 times 3 by 1 is 1 by 1."
+      }
+    },
+    {
+      "line": "matmul([[0, -6], [-4, -3]], [[0, 0, 4/3, 4/5], [-2, a, -2/3, 4]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}0 & -6 \\\\ -4 & -3\\end{bmatrix}, \\begin{bmatrix}0 & 0 & \\frac{4}{3} & \\frac{4}{5} \\\\ -2 & a & -\\frac{2}{3} & 4\\end{bmatrix}\\right)",
+        "text": "[[12, -6a, 4, -24], [6, -3a, -10/3, -76/5]]",
+        "tex": "\\begin{bmatrix}12 & -6a & 4 & -24 \\\\ 6 & -3a & -\\frac{10}{3} & -\\frac{76}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 0*0 + (-6)*(-2).",
+            "text": "12",
+            "tex": "12"
+          },
+          {
+            "say": "Row 1 times column 2: 0*0 + (-6)*a.",
+            "text": "-6a",
+            "tex": "-6a"
+          },
+          {
+            "say": "Row 1 times column 3: 0*(4/3) + (-6)*(-2/3).",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Row 1 times column 4: 0*(4/5) + (-6)*4.",
+            "text": "-24",
+            "tex": "-24"
+          },
+          {
+            "say": "Row 2 times column 1: (-4)*0 + (-3)*(-2).",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Row 2 times column 2: (-4)*0 + (-3)*a.",
+            "text": "-3a",
+            "tex": "-3a"
+          },
+          {
+            "say": "Row 2 times column 3: (-4)*(4/3) + (-3)*(-2/3).",
+            "text": "-10/3",
+            "tex": "-\\frac{10}{3}"
+          },
+          {
+            "say": "Row 2 times column 4: (-4)*(4/5) + (-3)*4.",
+            "text": "-76/5",
+            "tex": "-\\frac{76}{5}"
+          }
+        ],
+        "note": "2 by 2 times 2 by 4 is 2 by 4."
+      }
+    },
+    {
+      "line": "det([[-2/2, 3, 5], [4, 3, 2], [4, 1, -2/2]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-\\frac{2}{2} & 3 & 5 \\\\ 4 & 3 & 2 \\\\ 4 & 1 & -\\frac{2}{2}\\end{bmatrix}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are -5, -12 and -8."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: (-1)*(-5) - 3*(-12) + 5*(-8).",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-1, -3]], [[-5, 0, -3/2], [3, 0, 0]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-1 & -3\\end{bmatrix}, \\begin{bmatrix}-5 & 0 & -\\frac{3}{2} \\\\ 3 & 0 & 0\\end{bmatrix}\\right)",
+        "text": "[[-4, 0, 3/2]]",
+        "tex": "\\begin{bmatrix}-4 & 0 & \\frac{3}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-1)*(-5) + (-3)*3.",
+            "text": "-4",
+            "tex": "-4"
+          },
+          {
+            "say": "Row 1 times column 2: (-1)*0 + (-3)*0.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Row 1 times column 3: (-1)*(-3/2) + (-3)*0.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          }
+        ],
+        "note": "1 by 2 times 2 by 3 is 1 by 3."
+      }
+    },
+    {
+      "line": "det([[-2/3, -2], [5, -6]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-\\frac{2}{3} & -2 \\\\ 5 & -6\\end{bmatrix}\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: (-2/3)*(-6) - (-2)*5.",
+            "text": "14",
+            "tex": "14"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cramer((6)x + (-1)y + (-6)z = 5)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Cramer's rule needs as many equations as letters, and yours are 1 and 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cramer((-6)x + (0)y = -2, (-5)x + (-6)y = -7)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(\\left(-6\\right)x + 0y = -2, \\left(-5\\right)x + \\left(-6\\right)y = -7\\right)",
+        "text": "x = 1/3, y = 8/9",
+        "tex": "x = \\frac{1}{3},\\; y = \\frac{8}{9}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is 36.",
+            "text": "[[-6, 0, -2], [-5, -6, -7]]",
+            "tex": "\\begin{bmatrix}-6 & 0 & -2 \\\\ -5 & -6 & -7\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is 12, and divided by 36 it gives x.",
+            "text": "x = 1/3",
+            "tex": "x = \\frac{1}{3}"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is 32, and divided by 36 it gives y.",
+            "text": "y = 8/9",
+            "tex": "y = \\frac{8}{9}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[a, -1, -1], [1, -3, 5], [5, -4, 1]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}a & -1 & -1 \\\\ 1 & -3 & 5 \\\\ 5 & -4 & 1\\end{bmatrix}\\right)",
+        "text": "17a - 35",
+        "tex": "17a - 35",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are 17, -24 and 11."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: a*17 - (-1)*(-24) + (-1)*11.",
+            "text": "17a - 35",
+            "tex": "17a - 35"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[0, -4], [1, -2]], [[-5, 3, -3], [5, 3, 6]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}0 & -4 \\\\ 1 & -2\\end{bmatrix}, \\begin{bmatrix}-5 & 3 & -3 \\\\ 5 & 3 & 6\\end{bmatrix}\\right)",
+        "text": "[[-20, -12, -24], [-15, -3, -15]]",
+        "tex": "\\begin{bmatrix}-20 & -12 & -24 \\\\ -15 & -3 & -15\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 0*(-5) + (-4)*5.",
+            "text": "-20",
+            "tex": "-20"
+          },
+          {
+            "say": "Row 1 times column 2: 0*3 + (-4)*3.",
+            "text": "-12",
+            "tex": "-12"
+          },
+          {
+            "say": "Row 1 times column 3: 0*(-3) + (-4)*6.",
+            "text": "-24",
+            "tex": "-24"
+          },
+          {
+            "say": "Row 2 times column 1: 1*(-5) + (-2)*5.",
+            "text": "-15",
+            "tex": "-15"
+          },
+          {
+            "say": "Row 2 times column 2: 1*3 + (-2)*3.",
+            "text": "-3",
+            "tex": "-3"
+          },
+          {
+            "say": "Row 2 times column 3: 1*(-3) + (-2)*6.",
+            "text": "-15",
+            "tex": "-15"
+          }
+        ],
+        "note": "2 by 2 times 2 by 3 is 2 by 3."
+      }
+    },
+    {
+      "line": "inverse([[-1/5, 5], [3, 6]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}-\\frac{1}{5} & 5 \\\\ 3 & 6\\end{bmatrix}\\right)",
+        "text": "[[-10/27, 25/81], [5/27, 1/81]]",
+        "tex": "\\begin{bmatrix}-\\frac{10}{27} & \\frac{25}{81} \\\\ \\frac{5}{27} & \\frac{1}{81}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is (-1/5)*6 - 5*3 = -81/5."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[6, -5], [-3, -1/5]]",
+            "tex": "\\begin{bmatrix}6 & -5 \\\\ -3 & -\\frac{1}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by -81/5.",
+            "text": "[[-10/27, 25/81], [5/27, 1/81]]",
+            "tex": "\\begin{bmatrix}-\\frac{10}{27} & \\frac{25}{81} \\\\ \\frac{5}{27} & \\frac{1}{81}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[4/2, 1], [2, -5]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}\\frac{4}{2} & 1 \\\\ 2 & -5\\end{bmatrix}\\right)",
+        "text": "-12",
+        "tex": "-12",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 2*(-5) - 1*2.",
+            "text": "-12",
+            "tex": "-12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[0, sqrt(2)], [4, 0]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}0 & \\sqrt{2} \\\\ 4 & 0\\end{bmatrix}\\right)",
+        "text": "-4sqrt(2)",
+        "tex": "-4 \\sqrt{2}",
+        "decimal": "-5.656854249",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 0*0 - (sqrt(2))*4.",
+            "text": "-4sqrt(2)",
+            "tex": "-4 \\sqrt{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gauss((0)x + (1)y = -5, 2((0)x + (1)y) = -7)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(0x + 1y = -5, 2 \\left(0x + 1y\\right) = -7\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are y and the right side.",
+            "text": "[[1, -5], [2, -7]]",
+            "tex": "\\begin{bmatrix}1 & -5 \\\\ 2 & -7\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, -5], [0, 3]]",
+            "tex": "\\begin{bmatrix}1 & -5 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Row 2 says 0 = 3, and that is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-5]], [[-4]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-5\\end{bmatrix}, \\begin{bmatrix}-4\\end{bmatrix}\\right)",
+        "text": "[[20]]",
+        "tex": "\\begin{bmatrix}20\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-5)*(-4).",
+            "text": "20",
+            "tex": "20"
+          }
+        ],
+        "note": "1 by 1 times 1 by 1 is 1 by 1."
+      }
+    },
+    {
+      "line": "det([[1, 4, 4/3], [-2, -2, -6], [3, -2, 5]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 4 & \\frac{4}{3} \\\\ -2 & -2 & -6 \\\\ 3 & -2 & 5\\end{bmatrix}\\right)",
+        "text": "-122/3",
+        "tex": "-\\frac{122}{3}",
+        "decimal": "-40.66666667",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are -22, 8 and 10."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: 1*(-22) - 4*8 + (4/3)*10.",
+            "text": "-122/3",
+            "tex": "-\\frac{122}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse([[a]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}a\\end{bmatrix}\\right)",
+        "text": "[[1/a]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{a}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[a, 1]]",
+            "tex": "\\begin{bmatrix}a & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by a.",
+            "text": "[[1, 1/a]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{a}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[1/a]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{a}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gauss((-6)x + (1)y + (-1)z = -5, (3)x + (-4)y + (0)z = 0)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(\\left(-6\\right)x + 1y + \\left(-1\\right)z = -5, 3x + \\left(-4\\right)y + 0z = 0\\right)",
+        "text": "x = (20 - 4z)/21, y = 5/7 - z/7",
+        "tex": "x = \\frac{20 - 4z}{21},\\; y = \\frac{5}{7} - \\frac{z}{7}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[-6, 1, -1, -5], [3, -4, 0, 0]]",
+            "tex": "\\begin{bmatrix}-6 & 1 & -1 & -5 \\\\ 3 & -4 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by -6.",
+            "text": "[[1, -1/6, 1/6, 5/6], [3, -4, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{6} & \\frac{1}{6} & \\frac{5}{6} \\\\ 3 & -4 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 1 from row 2.",
+            "text": "[[1, -1/6, 1/6, 5/6], [0, -7/2, -1/2, -5/2]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{6} & \\frac{1}{6} & \\frac{5}{6} \\\\ 0 & -\\frac{7}{2} & -\\frac{1}{2} & -\\frac{5}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -7/2.",
+            "text": "[[1, -1/6, 1/6, 5/6], [0, 1, 1/7, 5/7]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{6} & \\frac{1}{6} & \\frac{5}{6} \\\\ 0 & 1 & \\frac{1}{7} & \\frac{5}{7}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 1/6 times row 2 to row 1.",
+            "text": "[[1, 0, 4/21, 20/21], [0, 1, 1/7, 5/7]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{4}{21} & \\frac{20}{21} \\\\ 0 & 1 & \\frac{1}{7} & \\frac{5}{7}\\end{bmatrix}"
+          }
+        ],
+        "note": "There are endlessly many solutions: z can be any number."
+      }
+    },
+    {
+      "line": "inv([[5, -2, -6/3], [-5/5, 4, -4/4], [-3, 6, 0]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}5 & -2 & -\\frac{6}{3} \\\\ -\\frac{5}{5} & 4 & -\\frac{4}{4} \\\\ -3 & 6 & 0\\end{bmatrix}\\right)",
+        "text": "[[1/2, -1, 5/6], [1/4, -1/2, 7/12], [1/2, -2, 3/2]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{2} & -1 & \\frac{5}{6} \\\\ \\frac{1}{4} & -\\frac{1}{2} & \\frac{7}{12} \\\\ \\frac{1}{2} & -2 & \\frac{3}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[5, -2, -2, 1, 0, 0], [-1, 4, -1, 0, 1, 0], [-3, 6, 0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}5 & -2 & -2 & 1 & 0 & 0 \\\\ -1 & 4 & -1 & 0 & 1 & 0 \\\\ -3 & 6 & 0 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 5.",
+            "text": "[[1, -2/5, -2/5, 1/5, 0, 0], [-1, 4, -1, 0, 1, 0], [-3, 6, 0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{5} & -\\frac{2}{5} & \\frac{1}{5} & 0 & 0 \\\\ -1 & 4 & -1 & 0 & 1 & 0 \\\\ -3 & 6 & 0 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add row 1 to row 2.",
+            "text": "[[1, -2/5, -2/5, 1/5, 0, 0], [0, 18/5, -7/5, 1/5, 1, 0], [-3, 6, 0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{5} & -\\frac{2}{5} & \\frac{1}{5} & 0 & 0 \\\\ 0 & \\frac{18}{5} & -\\frac{7}{5} & \\frac{1}{5} & 1 & 0 \\\\ -3 & 6 & 0 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 3 times row 1 to row 3.",
+            "text": "[[1, -2/5, -2/5, 1/5, 0, 0], [0, 18/5, -7/5, 1/5, 1, 0], [0, 24/5, -6/5, 3/5, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{5} & -\\frac{2}{5} & \\frac{1}{5} & 0 & 0 \\\\ 0 & \\frac{18}{5} & -\\frac{7}{5} & \\frac{1}{5} & 1 & 0 \\\\ 0 & \\frac{24}{5} & -\\frac{6}{5} & \\frac{3}{5} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by 18/5.",
+            "text": "[[1, -2/5, -2/5, 1/5, 0, 0], [0, 1, -7/18, 1/18, 5/18, 0], [0, 24/5, -6/5, 3/5, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{5} & -\\frac{2}{5} & \\frac{1}{5} & 0 & 0 \\\\ 0 & 1 & -\\frac{7}{18} & \\frac{1}{18} & \\frac{5}{18} & 0 \\\\ 0 & \\frac{24}{5} & -\\frac{6}{5} & \\frac{3}{5} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2/5 times row 2 to row 1.",
+            "text": "[[1, 0, -5/9, 2/9, 1/9, 0], [0, 1, -7/18, 1/18, 5/18, 0], [0, 24/5, -6/5, 3/5, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{5}{9} & \\frac{2}{9} & \\frac{1}{9} & 0 \\\\ 0 & 1 & -\\frac{7}{18} & \\frac{1}{18} & \\frac{5}{18} & 0 \\\\ 0 & \\frac{24}{5} & -\\frac{6}{5} & \\frac{3}{5} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 24/5 times row 2 from row 3.",
+            "text": "[[1, 0, -5/9, 2/9, 1/9, 0], [0, 1, -7/18, 1/18, 5/18, 0], [0, 0, 2/3, 1/3, -4/3, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{5}{9} & \\frac{2}{9} & \\frac{1}{9} & 0 \\\\ 0 & 1 & -\\frac{7}{18} & \\frac{1}{18} & \\frac{5}{18} & 0 \\\\ 0 & 0 & \\frac{2}{3} & \\frac{1}{3} & -\\frac{4}{3} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 2/3.",
+            "text": "[[1, 0, -5/9, 2/9, 1/9, 0], [0, 1, -7/18, 1/18, 5/18, 0], [0, 0, 1, 1/2, -2, 3/2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{5}{9} & \\frac{2}{9} & \\frac{1}{9} & 0 \\\\ 0 & 1 & -\\frac{7}{18} & \\frac{1}{18} & \\frac{5}{18} & 0 \\\\ 0 & 0 & 1 & \\frac{1}{2} & -2 & \\frac{3}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 5/9 times row 3 to row 1.",
+            "text": "[[1, 0, 0, 1/2, -1, 5/6], [0, 1, -7/18, 1/18, 5/18, 0], [0, 0, 1, 1/2, -2, 3/2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{1}{2} & -1 & \\frac{5}{6} \\\\ 0 & 1 & -\\frac{7}{18} & \\frac{1}{18} & \\frac{5}{18} & 0 \\\\ 0 & 0 & 1 & \\frac{1}{2} & -2 & \\frac{3}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 7/18 times row 3 to row 2.",
+            "text": "[[1, 0, 0, 1/2, -1, 5/6], [0, 1, 0, 1/4, -1/2, 7/12], [0, 0, 1, 1/2, -2, 3/2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{1}{2} & -1 & \\frac{5}{6} \\\\ 0 & 1 & 0 & \\frac{1}{4} & -\\frac{1}{2} & \\frac{7}{12} \\\\ 0 & 0 & 1 & \\frac{1}{2} & -2 & \\frac{3}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[1/2, -1, 5/6], [1/4, -1/2, 7/12], [1/2, -2, 3/2]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2} & -1 & \\frac{5}{6} \\\\ \\frac{1}{4} & -\\frac{1}{2} & \\frac{7}{12} \\\\ \\frac{1}{2} & -2 & \\frac{3}{2}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cramer((-2)a + (2)b + (0)c + (-6)d = 8, (3)a + (4)b + (-5)c + (1)d = -8)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Cramer's rule needs as many equations as letters, and yours are 2 and 4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "augmented((6)x + (5)y = -3, (3)x + (-5)y = -2, (3)x + (3)y = 7)",
+      "result": {
+        "typed": "\\operatorname{augmented}\\left(6x + 5y = -3, 3x + \\left(-5\\right)y = -2, 3x + 3y = 7\\right)",
+        "text": "[[6, 5, -3], [3, -5, -2], [3, 3, 7]]",
+        "tex": "\\begin{bmatrix}6 & 5 & -3 \\\\ 3 & -5 & -2 \\\\ 3 & 3 & 7\\end{bmatrix}",
+        "note": "One row for each equation. The columns are x, y and the right side."
+      }
+    },
+    {
+      "line": "det([[-4/4]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-\\frac{4}{4}\\end{bmatrix}\\right)",
+        "text": "-1",
+        "tex": "-1"
+      }
+    },
+    {
+      "line": "gauss((4)x + (3)y = -11, (3)x + (-4)y = 2)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(4x + 3y = -11, 3x + \\left(-4\\right)y = 2\\right)",
+        "text": "x = -38/25, y = -41/25",
+        "tex": "x = -\\frac{38}{25},\\; y = -\\frac{41}{25}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side.",
+            "text": "[[4, 3, -11], [3, -4, 2]]",
+            "tex": "\\begin{bmatrix}4 & 3 & -11 \\\\ 3 & -4 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 4.",
+            "text": "[[1, 3/4, -11/4], [3, -4, 2]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{3}{4} & -\\frac{11}{4} \\\\ 3 & -4 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 1 from row 2.",
+            "text": "[[1, 3/4, -11/4], [0, -25/4, 41/4]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{3}{4} & -\\frac{11}{4} \\\\ 0 & -\\frac{25}{4} & \\frac{41}{4}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -25/4.",
+            "text": "[[1, 3/4, -11/4], [0, 1, -41/25]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{3}{4} & -\\frac{11}{4} \\\\ 0 & 1 & -\\frac{41}{25}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3/4 times row 2 from row 1.",
+            "text": "[[1, 0, -38/25], [0, 1, -41/25]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{38}{25} \\\\ 0 & 1 & -\\frac{41}{25}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[1, 6, 0], [3, 6, -4], [0, 5, a]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 6 & 0 \\\\ 3 & 6 & -4 \\\\ 0 & 5 & a\\end{bmatrix}\\right)",
+        "text": "20 - 12a",
+        "tex": "20 - 12a",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are 6a + 20, 3a and 15."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: 1*(6a + 20) - 6*3a + 0*15.",
+            "text": "20 - 12a",
+            "tex": "20 - 12a"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((-3)x^0)/((x + 4)^2*(x - 3)*(3x + 5)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{\\left(-3\\right)x^{0}}{\\left(x + 4\\right)^{2} \\left(x - 3\\right) \\left(3x + 5\\right)}\\right)",
+        "text": "-3/(686(x - 3)) - 12/(343(x + 4)) - 3/(49(x + 4)^2) + 81/(686(3x + 5))",
+        "tex": "-\\frac{3}{686 \\left(x - 3\\right)} - \\frac{12}{343 \\left(x + 4\\right)} - \\frac{3}{49 \\left(x + 4\\right)^{2}} + \\frac{81}{686 \\left(3x + 5\\right)}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 4)^2*(x - 3)(3x + 5)",
+            "tex": "\\left(x + 4\\right)^{2} \\left(x - 3\\right) \\left(3x + 5\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power.",
+            "text": "A/(x - 3) + B/(x + 4) + C/(x + 4)^2 + D/(3x + 5)",
+            "tex": "\\frac{A}{x - 3} + \\frac{B}{x + 4} + \\frac{C}{\\left(x + 4\\right)^{2}} + \\frac{D}{3x + 5}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 3. Only A is left.",
+            "text": "A = -3/686",
+            "tex": "A = -\\frac{3}{686}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -4. Only C is left.",
+            "text": "C = -3/49",
+            "tex": "C = -\\frac{3}{49}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -5/3. Only D is left.",
+            "text": "D = 81/686",
+            "tex": "D = \\frac{81}{686}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "B = -12/343",
+            "tex": "B = -\\frac{12}{343}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-2], [-1]], [[-2]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-2 \\\\ -1\\end{bmatrix}, \\begin{bmatrix}-2\\end{bmatrix}\\right)",
+        "text": "[[4], [2]]",
+        "tex": "\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-2)*(-2).",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Row 2 times column 1: (-1)*(-2).",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "2 by 1 times 1 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "det([[-5, -3], [-5, 0]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-5 & -3 \\\\ -5 & 0\\end{bmatrix}\\right)",
+        "text": "-15",
+        "tex": "-15",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: (-5)*0 - (-3)*(-5).",
+            "text": "-15",
+            "tex": "-15"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[3, -5, -1, -3], [1, 1, -3, -5]], [3, 6, 2, 0])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}3 & -5 & -1 & -3 \\\\ 1 & 1 & -3 & -5\\end{bmatrix}, \\left[3, 6, 2, 0\\right]\\right)",
+        "text": "[-23, 3]",
+        "tex": "\\left[-23, 3\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 3*3 + (-5)*6 + (-1)*2 + (-3)*0.",
+            "text": "-23",
+            "tex": "-23"
+          },
+          {
+            "say": "Row 2 times column 1: 1*3 + 1*6 + (-3)*2 + (-5)*0.",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "2 by 4 times 4 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "cramer((-2)x + (-2)y = -12, (0)x + (-5)y = 10)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(\\left(-2\\right)x + \\left(-2\\right)y = -12, 0x + \\left(-5\\right)y = 10\\right)",
+        "text": "x = 8, y = -2",
+        "tex": "x = 8,\\; y = -2",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is 10.",
+            "text": "[[-2, -2, -12], [0, -5, 10]]",
+            "tex": "\\begin{bmatrix}-2 & -2 & -12 \\\\ 0 & -5 & 10\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is 80, and divided by 10 it gives x.",
+            "text": "x = 8",
+            "tex": "x = 8"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is -20, and divided by 10 it gives y.",
+            "text": "y = -2",
+            "tex": "y = -2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[-3, -1], [-2, -3]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}-3 & -1 \\\\ -2 & -3\\end{bmatrix}\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: (-3)*(-3) - (-1)*(-2).",
+            "text": "7",
+            "tex": "7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-2, a], [-2, 6], [-3, -5]], [[4, a], [-6, -1]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-2 & a \\\\ -2 & 6 \\\\ -3 & -5\\end{bmatrix}, \\begin{bmatrix}4 & a \\\\ -6 & -1\\end{bmatrix}\\right)",
+        "text": "[[-6a - 8, -3a], [-44, -2a - 6], [18, 5 - 3a]]",
+        "tex": "\\begin{bmatrix}-6a - 8 & -3a \\\\ -44 & -2a - 6 \\\\ 18 & 5 - 3a\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-2)*4 + a*(-6).",
+            "text": "-6a - 8",
+            "tex": "-6a - 8"
+          },
+          {
+            "say": "Row 1 times column 2: (-2)*a + a*(-1).",
+            "text": "-3a",
+            "tex": "-3a"
+          },
+          {
+            "say": "Row 2 times column 1: (-2)*4 + 6*(-6).",
+            "text": "-44",
+            "tex": "-44"
+          },
+          {
+            "say": "Row 2 times column 2: (-2)*a + 6*(-1).",
+            "text": "-2a - 6",
+            "tex": "-2a - 6"
+          },
+          {
+            "say": "Row 3 times column 1: (-3)*4 + (-5)*(-6).",
+            "text": "18",
+            "tex": "18"
+          },
+          {
+            "say": "Row 3 times column 2: (-3)*a + (-5)*(-1).",
+            "text": "5 - 3a",
+            "tex": "5 - 3a"
+          }
+        ],
+        "note": "3 by 2 times 2 by 2 is 3 by 2."
+      }
+    },
+    {
+      "line": "matmul([[6, 3], [0, 2]], [[5, 1, -1], [-5, -6, a]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}6 & 3 \\\\ 0 & 2\\end{bmatrix}, \\begin{bmatrix}5 & 1 & -1 \\\\ -5 & -6 & a\\end{bmatrix}\\right)",
+        "text": "[[15, -12, 3a - 6], [-10, -12, 2a]]",
+        "tex": "\\begin{bmatrix}15 & -12 & 3a - 6 \\\\ -10 & -12 & 2a\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 6*5 + 3*(-5).",
+            "text": "15",
+            "tex": "15"
+          },
+          {
+            "say": "Row 1 times column 2: 6*1 + 3*(-6).",
+            "text": "-12",
+            "tex": "-12"
+          },
+          {
+            "say": "Row 1 times column 3: 6*(-1) + 3*a.",
+            "text": "3a - 6",
+            "tex": "3a - 6"
+          },
+          {
+            "say": "Row 2 times column 1: 0*5 + 2*(-5).",
+            "text": "-10",
+            "tex": "-10"
+          },
+          {
+            "say": "Row 2 times column 2: 0*1 + 2*(-6).",
+            "text": "-12",
+            "tex": "-12"
+          },
+          {
+            "say": "Row 2 times column 3: 0*(-1) + 2*a.",
+            "text": "2a",
+            "tex": "2a"
+          }
+        ],
+        "note": "2 by 2 times 2 by 3 is 2 by 3."
+      }
+    },
+    {
+      "line": "cramer((5)x + (6)y = -4, (2)x + (-5)y = 12)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(5x + 6y = -4, 2x + \\left(-5\\right)y = 12\\right)",
+        "text": "x = 52/37, y = -68/37",
+        "tex": "x = \\frac{52}{37},\\; y = -\\frac{68}{37}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is -37.",
+            "text": "[[5, 6, -4], [2, -5, 12]]",
+            "tex": "\\begin{bmatrix}5 & 6 & -4 \\\\ 2 & -5 & 12\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is -52, and divided by -37 it gives x.",
+            "text": "x = 52/37",
+            "tex": "x = \\frac{52}{37}"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is 68, and divided by -37 it gives y.",
+            "text": "y = -68/37",
+            "tex": "y = -\\frac{68}{37}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-2], [-4], [0]], [[2, 5, -5, -4]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-2 \\\\ -4 \\\\ 0\\end{bmatrix}, \\begin{bmatrix}2 & 5 & -5 & -4\\end{bmatrix}\\right)",
+        "text": "[[-4, -10, 10, 8], [-8, -20, 20, 16], [0, 0, 0, 0]]",
+        "tex": "\\begin{bmatrix}-4 & -10 & 10 & 8 \\\\ -8 & -20 & 20 & 16 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}",
+        "note": "3 by 1 times 1 by 4 is 3 by 4."
+      }
+    },
+    {
+      "line": "gauss((-6)x + (6)y + (-1)z = 7, (6)x + (-6)y + (-1)z = 1)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(\\left(-6\\right)x + 6y + \\left(-1\\right)z = 7, 6x + \\left(-6\\right)y + \\left(-1\\right)z = 1\\right)",
+        "text": "x = y - 1/2, z = -4",
+        "tex": "x = y - \\frac{1}{2},\\; z = -4",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y, z and the right side.",
+            "text": "[[-6, 6, -1, 7], [6, -6, -1, 1]]",
+            "tex": "\\begin{bmatrix}-6 & 6 & -1 & 7 \\\\ 6 & -6 & -1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by -6.",
+            "text": "[[1, -1, 1/6, -7/6], [6, -6, -1, 1]]",
+            "tex": "\\begin{bmatrix}1 & -1 & \\frac{1}{6} & -\\frac{7}{6} \\\\ 6 & -6 & -1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 6 times row 1 from row 2.",
+            "text": "[[1, -1, 1/6, -7/6], [0, 0, -2, 8]]",
+            "tex": "\\begin{bmatrix}1 & -1 & \\frac{1}{6} & -\\frac{7}{6} \\\\ 0 & 0 & -2 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -2.",
+            "text": "[[1, -1, 1/6, -7/6], [0, 0, 1, -4]]",
+            "tex": "\\begin{bmatrix}1 & -1 & \\frac{1}{6} & -\\frac{7}{6} \\\\ 0 & 0 & 1 & -4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/6 times row 2 from row 1.",
+            "text": "[[1, -1, 0, -1/2], [0, 0, 1, -4]]",
+            "tex": "\\begin{bmatrix}1 & -1 & 0 & -\\frac{1}{2} \\\\ 0 & 0 & 1 & -4\\end{bmatrix}"
+          }
+        ],
+        "note": "There are endlessly many solutions: y can be any number."
+      }
+    },
+    {
+      "line": "apart(((2)x^0 + (4)x^1 + (-6)x^2)/((x^2 + 5)*(x + 1)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{2x^{0} + 4x^{1} + \\left(-6\\right)x^{2}}{\\left(x^{2} + 5\\right) \\left(x + 1\\right)}\\right)",
+        "text": "(26/3 - 14x/3)/(x^2 + 5) - 4/(3(x + 1))",
+        "tex": "\\frac{\\frac{26}{3} - \\frac{14x}{3}}{x^{2} + 5} - \\frac{4}{3 \\left(x + 1\\right)}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 1)(x^2 + 5)",
+            "tex": "\\left(x + 1\\right) \\left(x^{2} + 5\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A quadratic factor needs a letter times x, too.",
+            "text": "A/(x + 1) + (B*x + C)/(x^2 + 5)",
+            "tex": "\\frac{A}{x + 1} + \\frac{B x + C}{x^{2} + 5}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -1. Only A is left.",
+            "text": "A = -4/3",
+            "tex": "A = -\\frac{4}{3}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "B = -14/3, C = 26/3",
+            "tex": "B = -\\frac{14}{3},\\; C = \\frac{26}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((1)x^0 + (0)x^1)/((x^2 + 1)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{1x^{0} + 0x^{1}}{x^{2} + 1}\\right)",
+        "text": "1/(x^2 + 1)",
+        "tex": "\\frac{1}{x^{2} + 1}",
+        "note": "The bottom has only one factor, so it can't be taken apart any further."
+      }
+    },
+    {
+      "line": "gauss((3)x + (0)y = 1, 2((3)x + (0)y) = 2)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(3x + 0y = 1, 2 \\left(3x + 0y\\right) = 2\\right)",
+        "text": "x = 1/3",
+        "tex": "x = \\frac{1}{3}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x and the right side.",
+            "text": "[[3, 1], [6, 2]]",
+            "tex": "\\begin{bmatrix}3 & 1 \\\\ 6 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 3.",
+            "text": "[[1, 1/3], [6, 2]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{3} \\\\ 6 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 6 times row 1 from row 2.",
+            "text": "[[1, 1/3], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{3} \\\\ 0 & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[2], [4]], [[3]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}2 \\\\ 4\\end{bmatrix}, \\begin{bmatrix}3\\end{bmatrix}\\right)",
+        "text": "[[6], [12]]",
+        "tex": "\\begin{bmatrix}6 \\\\ 12\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 2*3.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Row 2 times column 1: 4*3.",
+            "text": "12",
+            "tex": "12"
+          }
+        ],
+        "note": "2 by 1 times 1 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "cramer((-4)x + (6)y = -12, (-5)x + (-6)y = 3)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(\\left(-4\\right)x + 6y = -12, \\left(-5\\right)x + \\left(-6\\right)y = 3\\right)",
+        "text": "x = 1, y = -4/3",
+        "tex": "x = 1,\\; y = -\\frac{4}{3}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is 54.",
+            "text": "[[-4, 6, -12], [-5, -6, 3]]",
+            "tex": "\\begin{bmatrix}-4 & 6 & -12 \\\\ -5 & -6 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is 54, and divided by 54 it gives x.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is -72, and divided by 54 it gives y.",
+            "text": "y = -4/3",
+            "tex": "y = -\\frac{4}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[6, -2, 0, 2]], [[6, 3/4], [-2, -2], [1, 1], [-3, 2]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}6 & -2 & 0 & 2\\end{bmatrix}, \\begin{bmatrix}6 & \\frac{3}{4} \\\\ -2 & -2 \\\\ 1 & 1 \\\\ -3 & 2\\end{bmatrix}\\right)",
+        "text": "[[34, 25/2]]",
+        "tex": "\\begin{bmatrix}34 & \\frac{25}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 6*6 + (-2)*(-2) + 0*1 + 2*(-3).",
+            "text": "34",
+            "tex": "34"
+          },
+          {
+            "say": "Row 1 times column 2: 6*(3/4) + (-2)*(-2) + 0*1 + 2*2.",
+            "text": "25/2",
+            "tex": "\\frac{25}{2}"
+          }
+        ],
+        "note": "1 by 4 times 4 by 2 is 1 by 2."
+      }
+    },
+    {
+      "line": "inverse([[-1]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}-1\\end{bmatrix}\\right)",
+        "text": "[[-1]]",
+        "tex": "\\begin{bmatrix}-1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[-1, 1]]",
+            "tex": "\\begin{bmatrix}-1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by -1.",
+            "text": "[[1, -1]]",
+            "tex": "\\begin{bmatrix}1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[-1]]",
+            "tex": "\\begin{bmatrix}-1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[3, -3, 4/3], [x+1, 6, -2], [0, 4, 0]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}3 & -3 & \\frac{4}{3} \\\\ x + 1 & 6 & -2 \\\\ 0 & 4 & 0\\end{bmatrix}\\right)",
+        "text": "16x/3 + 88/3",
+        "tex": "\\frac{16x}{3} + \\frac{88}{3}",
+        "steps": [
+          {
+            "say": "Go along the first row. For each entry, leave out its row and its column. The small determinants are 8, 0 and 4x + 4."
+          },
+          {
+            "say": "Multiply, with the signs plus, minus, plus: 3*8 - (-3)*0 + (4/3)*(4x + 4).",
+            "text": "16x/3 + 88/3",
+            "tex": "\\frac{16x}{3} + \\frac{88}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((2)t^0)/((3t + 4)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{2t^{0}}{3t + 4}\\right)",
+        "text": "2/(3t + 4)",
+        "tex": "\\frac{2}{3t + 4}",
+        "note": "The bottom has only one factor, so it can't be taken apart any further."
+      }
+    },
+    {
+      "line": "inverse([[1, 6, 0], [2/4, -1, 5], [6, 4, 3]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}1 & 6 & 0 \\\\ \\frac{2}{4} & -1 & 5 \\\\ 6 & 4 & 3\\end{bmatrix}\\right)",
+        "text": "[[-23/148, -9/74, 15/74], [57/296, 3/148, -5/148], [2/37, 8/37, -1/37]]",
+        "tex": "\\begin{bmatrix}-\\frac{23}{148} & -\\frac{9}{74} & \\frac{15}{74} \\\\ \\frac{57}{296} & \\frac{3}{148} & -\\frac{5}{148} \\\\ \\frac{2}{37} & \\frac{8}{37} & -\\frac{1}{37}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[1, 6, 0, 1, 0, 0], [1/2, -1, 5, 0, 1, 0], [6, 4, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 6 & 0 & 1 & 0 & 0 \\\\ \\frac{1}{2} & -1 & 5 & 0 & 1 & 0 \\\\ 6 & 4 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/2 times row 1 from row 2.",
+            "text": "[[1, 6, 0, 1, 0, 0], [0, -4, 5, -1/2, 1, 0], [6, 4, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 6 & 0 & 1 & 0 & 0 \\\\ 0 & -4 & 5 & -\\frac{1}{2} & 1 & 0 \\\\ 6 & 4 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 6 times row 1 from row 3.",
+            "text": "[[1, 6, 0, 1, 0, 0], [0, -4, 5, -1/2, 1, 0], [0, -32, 3, -6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 6 & 0 & 1 & 0 & 0 \\\\ 0 & -4 & 5 & -\\frac{1}{2} & 1 & 0 \\\\ 0 & -32 & 3 & -6 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -4.",
+            "text": "[[1, 6, 0, 1, 0, 0], [0, 1, -5/4, 1/8, -1/4, 0], [0, -32, 3, -6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 6 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & -\\frac{5}{4} & \\frac{1}{8} & -\\frac{1}{4} & 0 \\\\ 0 & -32 & 3 & -6 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 6 times row 2 from row 1.",
+            "text": "[[1, 0, 15/2, 1/4, 3/2, 0], [0, 1, -5/4, 1/8, -1/4, 0], [0, -32, 3, -6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{15}{2} & \\frac{1}{4} & \\frac{3}{2} & 0 \\\\ 0 & 1 & -\\frac{5}{4} & \\frac{1}{8} & -\\frac{1}{4} & 0 \\\\ 0 & -32 & 3 & -6 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 32 times row 2 to row 3.",
+            "text": "[[1, 0, 15/2, 1/4, 3/2, 0], [0, 1, -5/4, 1/8, -1/4, 0], [0, 0, -37, -2, -8, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{15}{2} & \\frac{1}{4} & \\frac{3}{2} & 0 \\\\ 0 & 1 & -\\frac{5}{4} & \\frac{1}{8} & -\\frac{1}{4} & 0 \\\\ 0 & 0 & -37 & -2 & -8 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by -37.",
+            "text": "[[1, 0, 15/2, 1/4, 3/2, 0], [0, 1, -5/4, 1/8, -1/4, 0], [0, 0, 1, 2/37, 8/37, -1/37]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{15}{2} & \\frac{1}{4} & \\frac{3}{2} & 0 \\\\ 0 & 1 & -\\frac{5}{4} & \\frac{1}{8} & -\\frac{1}{4} & 0 \\\\ 0 & 0 & 1 & \\frac{2}{37} & \\frac{8}{37} & -\\frac{1}{37}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 15/2 times row 3 from row 1.",
+            "text": "[[1, 0, 0, -23/148, -9/74, 15/74], [0, 1, -5/4, 1/8, -1/4, 0], [0, 0, 1, 2/37, 8/37, -1/37]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{23}{148} & -\\frac{9}{74} & \\frac{15}{74} \\\\ 0 & 1 & -\\frac{5}{4} & \\frac{1}{8} & -\\frac{1}{4} & 0 \\\\ 0 & 0 & 1 & \\frac{2}{37} & \\frac{8}{37} & -\\frac{1}{37}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 5/4 times row 3 to row 2.",
+            "text": "[[1, 0, 0, -23/148, -9/74, 15/74], [0, 1, 0, 57/296, 3/148, -5/148], [0, 0, 1, 2/37, 8/37, -1/37]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{23}{148} & -\\frac{9}{74} & \\frac{15}{74} \\\\ 0 & 1 & 0 & \\frac{57}{296} & \\frac{3}{148} & -\\frac{5}{148} \\\\ 0 & 0 & 1 & \\frac{2}{37} & \\frac{8}{37} & -\\frac{1}{37}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[-23/148, -9/74, 15/74], [57/296, 3/148, -5/148], [2/37, 8/37, -1/37]]",
+            "tex": "\\begin{bmatrix}-\\frac{23}{148} & -\\frac{9}{74} & \\frac{15}{74} \\\\ \\frac{57}{296} & \\frac{3}{148} & -\\frac{5}{148} \\\\ \\frac{2}{37} & \\frac{8}{37} & -\\frac{1}{37}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[3, -6, 0]], [2, 1, -1])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}3 & -6 & 0\\end{bmatrix}, \\left[2, 1, -1\\right]\\right)",
+        "text": "[0]",
+        "tex": "\\left[0\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 3*2 + (-6)*1 + 0*(-1).",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "1 by 3 times 3 by 1 is 1 by 1."
+      }
+    },
+    {
+      "line": "matmul([[2, 4, 1], [0, 2, 5], [a, 5, x+1], [-2, -6, -4/3]], [x+1, -1, -4])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}2 & 4 & 1 \\\\ 0 & 2 & 5 \\\\ a & 5 & x + 1 \\\\ -2 & -6 & -\\frac{4}{3}\\end{bmatrix}, \\left[x + 1, -1, -4\\right]\\right)",
+        "text": "[2x - 6, -22, a*x + a - 4x - 9, 28/3 - 2x]",
+        "tex": "\\left[2x - 6, -22, a x + a - 4x - 9, \\frac{28}{3} - 2x\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 2*(x + 1) + 4*(-1) + 1*(-4).",
+            "text": "2x - 6",
+            "tex": "2x - 6"
+          },
+          {
+            "say": "Row 2 times column 1: 0*(x + 1) + 2*(-1) + 5*(-4).",
+            "text": "-22",
+            "tex": "-22"
+          },
+          {
+            "say": "Row 3 times column 1: a*(x + 1) + 5*(-1) + (x + 1)*(-4).",
+            "text": "a*x + a - 4x - 9",
+            "tex": "a x + a - 4x - 9"
+          },
+          {
+            "say": "Row 4 times column 1: (-2)*(x + 1) + (-6)*(-1) + (-4/3)*(-4).",
+            "text": "28/3 - 2x",
+            "tex": "\\frac{28}{3} - 2x"
+          }
+        ],
+        "note": "4 by 3 times 3 by 1 is 4 by 1."
+      }
+    },
+    {
+      "line": "apart(((1)x^0 + (-5)x^1)/((x - 4)^2*(x^2 + 1)^3*(x - 3)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{1x^{0} + \\left(-5\\right)x^{1}}{\\left(x - 4\\right)^{2} \\left(x^{2} + 1\\right)^{3} \\left(x - 3\\right)}\\right)",
+        "text": "(73x/1445 - 116/1445)/(x^2 + 1)^3 + (7291x/245650 + 10923/245650)/(x^2 + 1)^2 + (237647x/41760500 + 527441/41760500)/(x^2 + 1) - 7/(500(x - 3)) + 694/(83521(x - 4)) - 19/(4913(x - 4)^2)",
+        "tex": "\\frac{\\frac{73x}{1445} - \\frac{116}{1445}}{\\left(x^{2} + 1\\right)^{3}} + \\frac{\\frac{7291x}{245650} + \\frac{10923}{245650}}{\\left(x^{2} + 1\\right)^{2}} + \\frac{\\frac{237647x}{41760500} + \\frac{527441}{41760500}}{x^{2} + 1} - \\frac{7}{500 \\left(x - 3\\right)} + \\frac{694}{83521 \\left(x - 4\\right)} - \\frac{19}{4913 \\left(x - 4\\right)^{2}}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x - 3)(x - 4)^2*(x^2 + 1)^3",
+            "tex": "\\left(x - 3\\right) \\left(x - 4\\right)^{2} \\left(x^{2} + 1\\right)^{3}"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power. A quadratic factor needs a letter times x, too.",
+            "text": "A/(x - 3) + B/(x - 4) + C/(x - 4)^2 + (D*x + E)/(x^2 + 1) + (F*x + G)/(x^2 + 1)^2 + (H*x + K)/(x^2 + 1)^3",
+            "tex": "\\frac{A}{x - 3} + \\frac{B}{x - 4} + \\frac{C}{\\left(x - 4\\right)^{2}} + \\frac{D x + E}{x^{2} + 1} + \\frac{F x + G}{\\left(x^{2} + 1\\right)^{2}} + \\frac{H x + K}{\\left(x^{2} + 1\\right)^{3}}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 3. Only A is left.",
+            "text": "A = -7/500",
+            "tex": "A = -\\frac{7}{500}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = 4. Only C is left.",
+            "text": "C = -19/4913",
+            "tex": "C = -\\frac{19}{4913}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "B = 694/83521, D = 237647/41760500, E = 527441/41760500, F = 7291/245650, G = 10923/245650, H = 73/1445, K = -116/1445",
+            "tex": "B = \\frac{694}{83521},\\; D = \\frac{237647}{41760500},\\; E = \\frac{527441}{41760500},\\; F = \\frac{7291}{245650},\\; G = \\frac{10923}{245650},\\; H = \\frac{73}{1445},\\; K = -\\frac{116}{1445}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cramer((4)x + (1)y = -12, (-6)x + (5)y = 3)",
+      "result": {
+        "typed": "\\operatorname{cramer}\\left(4x + 1y = -12, \\left(-6\\right)x + 5y = 3\\right)",
+        "text": "x = -63/26, y = -30/13",
+        "tex": "x = -\\frac{63}{26},\\; y = -\\frac{30}{13}",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x, y and the right side. The determinant without the right side is 26.",
+            "text": "[[4, 1, -12], [-6, 5, 3]]",
+            "tex": "\\begin{bmatrix}4 & 1 & -12 \\\\ -6 & 5 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Put the right side in the column of x. The determinant is -63, and divided by 26 it gives x.",
+            "text": "x = -63/26",
+            "tex": "x = -\\frac{63}{26}"
+          },
+          {
+            "say": "Put the right side in the column of y. The determinant is -60, and divided by 26 it gives y.",
+            "text": "y = -30/13",
+            "tex": "y = -\\frac{30}{13}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[-1], [2], [-4]], [6])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}-1 \\\\ 2 \\\\ -4\\end{bmatrix}, \\left[6\\right]\\right)",
+        "text": "[-6, 12, -24]",
+        "tex": "\\left[-6, 12, -24\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: (-1)*6.",
+            "text": "-6",
+            "tex": "-6"
+          },
+          {
+            "say": "Row 2 times column 1: 2*6.",
+            "text": "12",
+            "tex": "12"
+          },
+          {
+            "say": "Row 3 times column 1: (-4)*6.",
+            "text": "-24",
+            "tex": "-24"
+          }
+        ],
+        "note": "3 by 1 times 1 by 1 is 3 by 1."
+      }
+    },
+    {
+      "line": "inverse([[6, -2/3, a], [4, 3/2, 3], [-1, -5, a]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}6 & -\\frac{2}{3} & a \\\\ 4 & \\frac{3}{2} & 3 \\\\ -1 & -5 & a\\end{bmatrix}\\right)",
+        "text": "[[-9(a + 10)/(41a - 552), 26a/(41a - 552), 3(3a + 4)/(41a - 552)], [6(4a + 3)/(41a - 552), -42a/(41a - 552), -12(2a - 9)/(41a - 552)], [111/(41a - 552), 184/(552 - 41a), 70/(552 - 41a)]]",
+        "tex": "\\begin{bmatrix}-\\frac{9 \\left(a + 10\\right)}{41a - 552} & \\frac{26a}{41a - 552} & \\frac{3 \\left(3a + 4\\right)}{41a - 552} \\\\ \\frac{6 \\left(4a + 3\\right)}{41a - 552} & -\\frac{42a}{41a - 552} & -\\frac{12 \\left(2a - 9\\right)}{41a - 552} \\\\ \\frac{111}{41a - 552} & \\frac{184}{552 - 41a} & \\frac{70}{552 - 41a}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[6, -2/3, a, 1, 0, 0], [4, 3/2, 3, 0, 1, 0], [-1, -5, a, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}6 & -\\frac{2}{3} & a & 1 & 0 & 0 \\\\ 4 & \\frac{3}{2} & 3 & 0 & 1 & 0 \\\\ -1 & -5 & a & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 6.",
+            "text": "[[1, -1/9, a/6, 1/6, 0, 0], [4, 3/2, 3, 0, 1, 0], [-1, -5, a, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{9} & \\frac{a}{6} & \\frac{1}{6} & 0 & 0 \\\\ 4 & \\frac{3}{2} & 3 & 0 & 1 & 0 \\\\ -1 & -5 & a & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4 times row 1 from row 2.",
+            "text": "[[1, -1/9, a/6, 1/6, 0, 0], [0, 35/18, 3 - 2a/3, -2/3, 1, 0], [-1, -5, a, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{9} & \\frac{a}{6} & \\frac{1}{6} & 0 & 0 \\\\ 0 & \\frac{35}{18} & 3 - \\frac{2a}{3} & -\\frac{2}{3} & 1 & 0 \\\\ -1 & -5 & a & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add row 1 to row 3.",
+            "text": "[[1, -1/9, a/6, 1/6, 0, 0], [0, 35/18, 3 - 2a/3, -2/3, 1, 0], [0, -46/9, 7a/6, 1/6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{9} & \\frac{a}{6} & \\frac{1}{6} & 0 & 0 \\\\ 0 & \\frac{35}{18} & 3 - \\frac{2a}{3} & -\\frac{2}{3} & 1 & 0 \\\\ 0 & -\\frac{46}{9} & \\frac{7a}{6} & \\frac{1}{6} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by 35/18.",
+            "text": "[[1, -1/9, a/6, 1/6, 0, 0], [0, 1, (54 - 12a)/35, -12/35, 18/35, 0], [0, -46/9, 7a/6, 1/6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{1}{9} & \\frac{a}{6} & \\frac{1}{6} & 0 & 0 \\\\ 0 & 1 & \\frac{54 - 12a}{35} & -\\frac{12}{35} & \\frac{18}{35} & 0 \\\\ 0 & -\\frac{46}{9} & \\frac{7a}{6} & \\frac{1}{6} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 1/9 times row 2 to row 1.",
+            "text": "[[1, 0, 9a/70 + 6/35, 9/70, 2/35, 0], [0, 1, (54 - 12a)/35, -12/35, 18/35, 0], [0, -46/9, 7a/6, 1/6, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{9a}{70} + \\frac{6}{35} & \\frac{9}{70} & \\frac{2}{35} & 0 \\\\ 0 & 1 & \\frac{54 - 12a}{35} & -\\frac{12}{35} & \\frac{18}{35} & 0 \\\\ 0 & -\\frac{46}{9} & \\frac{7a}{6} & \\frac{1}{6} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 46/9 times row 2 to row 3.",
+            "text": "[[1, 0, 9a/70 + 6/35, 9/70, 2/35, 0], [0, 1, (54 - 12a)/35, -12/35, 18/35, 0], [0, 0, (552 - 41a)/70, -111/70, 92/35, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{9a}{70} + \\frac{6}{35} & \\frac{9}{70} & \\frac{2}{35} & 0 \\\\ 0 & 1 & \\frac{54 - 12a}{35} & -\\frac{12}{35} & \\frac{18}{35} & 0 \\\\ 0 & 0 & \\frac{552 - 41a}{70} & -\\frac{111}{70} & \\frac{92}{35} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by (552 - 41a)/70.",
+            "text": "[[1, 0, 9a/70 + 6/35, 9/70, 2/35, 0], [0, 1, (54 - 12a)/35, -12/35, 18/35, 0], [0, 0, 1, 111/(41a - 552), 184/(552 - 41a), 70/(552 - 41a)]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{9a}{70} + \\frac{6}{35} & \\frac{9}{70} & \\frac{2}{35} & 0 \\\\ 0 & 1 & \\frac{54 - 12a}{35} & -\\frac{12}{35} & \\frac{18}{35} & 0 \\\\ 0 & 0 & 1 & \\frac{111}{41a - 552} & \\frac{184}{552 - 41a} & \\frac{70}{552 - 41a}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 9a/70 + 6/35 times row 3 from row 1.",
+            "text": "[[1, 0, 0, -9(a + 10)/(41a - 552), 26a/(41a - 552), 3(3a + 4)/(41a - 552)], [0, 1, (54 - 12a)/35, -12/35, 18/35, 0], [0, 0, 1, 111/(41a - 552), 184/(552 - 41a), 70/(552 - 41a)]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{9 \\left(a + 10\\right)}{41a - 552} & \\frac{26a}{41a - 552} & \\frac{3 \\left(3a + 4\\right)}{41a - 552} \\\\ 0 & 1 & \\frac{54 - 12a}{35} & -\\frac{12}{35} & \\frac{18}{35} & 0 \\\\ 0 & 0 & 1 & \\frac{111}{41a - 552} & \\frac{184}{552 - 41a} & \\frac{70}{552 - 41a}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract (54 - 12a)/35 times row 3 from row 2.",
+            "text": "[[1, 0, 0, -9(a + 10)/(41a - 552), 26a/(41a - 552), 3(3a + 4)/(41a - 552)], [0, 1, 0, 6(4a + 3)/(41a - 552), -42a/(41a - 552), -12(2a - 9)/(41a - 552)], [0, 0, 1, 111/(41a - 552), 184/(552 - 41a), 70/(552 - 41a)]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & -\\frac{9 \\left(a + 10\\right)}{41a - 552} & \\frac{26a}{41a - 552} & \\frac{3 \\left(3a + 4\\right)}{41a - 552} \\\\ 0 & 1 & 0 & \\frac{6 \\left(4a + 3\\right)}{41a - 552} & -\\frac{42a}{41a - 552} & -\\frac{12 \\left(2a - 9\\right)}{41a - 552} \\\\ 0 & 0 & 1 & \\frac{111}{41a - 552} & \\frac{184}{552 - 41a} & \\frac{70}{552 - 41a}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[-9(a + 10)/(41a - 552), 26a/(41a - 552), 3(3a + 4)/(41a - 552)], [6(4a + 3)/(41a - 552), -42a/(41a - 552), -12(2a - 9)/(41a - 552)], [111/(41a - 552), 184/(552 - 41a), 70/(552 - 41a)]]",
+            "tex": "\\begin{bmatrix}-\\frac{9 \\left(a + 10\\right)}{41a - 552} & \\frac{26a}{41a - 552} & \\frac{3 \\left(3a + 4\\right)}{41a - 552} \\\\ \\frac{6 \\left(4a + 3\\right)}{41a - 552} & -\\frac{42a}{41a - 552} & -\\frac{12 \\left(2a - 9\\right)}{41a - 552} \\\\ \\frac{111}{41a - 552} & \\frac{184}{552 - 41a} & \\frac{70}{552 - 41a}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse([[1, 5, -6], [-3, 4, -3], [-4, -4/5, -6]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}1 & 5 & -6 \\\\ -3 & 4 & -3 \\\\ -4 & -\\frac{4}{5} & -6\\end{bmatrix}\\right)",
+        "text": "[[22/139, -29/139, -15/278], [5/139, 25/139, -35/278], [-46/417, 16/139, -95/834]]",
+        "tex": "\\begin{bmatrix}\\frac{22}{139} & -\\frac{29}{139} & -\\frac{15}{278} \\\\ \\frac{5}{139} & \\frac{25}{139} & -\\frac{35}{278} \\\\ -\\frac{46}{417} & \\frac{16}{139} & -\\frac{95}{834}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[1, 5, -6, 1, 0, 0], [-3, 4, -3, 0, 1, 0], [-4, -4/5, -6, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 5 & -6 & 1 & 0 & 0 \\\\ -3 & 4 & -3 & 0 & 1 & 0 \\\\ -4 & -\\frac{4}{5} & -6 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 3 times row 1 to row 2.",
+            "text": "[[1, 5, -6, 1, 0, 0], [0, 19, -21, 3, 1, 0], [-4, -4/5, -6, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 5 & -6 & 1 & 0 & 0 \\\\ 0 & 19 & -21 & 3 & 1 & 0 \\\\ -4 & -\\frac{4}{5} & -6 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 4 times row 1 to row 3.",
+            "text": "[[1, 5, -6, 1, 0, 0], [0, 19, -21, 3, 1, 0], [0, 96/5, -30, 4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 5 & -6 & 1 & 0 & 0 \\\\ 0 & 19 & -21 & 3 & 1 & 0 \\\\ 0 & \\frac{96}{5} & -30 & 4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by 19.",
+            "text": "[[1, 5, -6, 1, 0, 0], [0, 1, -21/19, 3/19, 1/19, 0], [0, 96/5, -30, 4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 5 & -6 & 1 & 0 & 0 \\\\ 0 & 1 & -\\frac{21}{19} & \\frac{3}{19} & \\frac{1}{19} & 0 \\\\ 0 & \\frac{96}{5} & -30 & 4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 5 times row 2 from row 1.",
+            "text": "[[1, 0, -9/19, 4/19, -5/19, 0], [0, 1, -21/19, 3/19, 1/19, 0], [0, 96/5, -30, 4, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{9}{19} & \\frac{4}{19} & -\\frac{5}{19} & 0 \\\\ 0 & 1 & -\\frac{21}{19} & \\frac{3}{19} & \\frac{1}{19} & 0 \\\\ 0 & \\frac{96}{5} & -30 & 4 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 96/5 times row 2 from row 3.",
+            "text": "[[1, 0, -9/19, 4/19, -5/19, 0], [0, 1, -21/19, 3/19, 1/19, 0], [0, 0, -834/95, 92/95, -96/95, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{9}{19} & \\frac{4}{19} & -\\frac{5}{19} & 0 \\\\ 0 & 1 & -\\frac{21}{19} & \\frac{3}{19} & \\frac{1}{19} & 0 \\\\ 0 & 0 & -\\frac{834}{95} & \\frac{92}{95} & -\\frac{96}{95} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by -834/95.",
+            "text": "[[1, 0, -9/19, 4/19, -5/19, 0], [0, 1, -21/19, 3/19, 1/19, 0], [0, 0, 1, -46/417, 16/139, -95/834]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -\\frac{9}{19} & \\frac{4}{19} & -\\frac{5}{19} & 0 \\\\ 0 & 1 & -\\frac{21}{19} & \\frac{3}{19} & \\frac{1}{19} & 0 \\\\ 0 & 0 & 1 & -\\frac{46}{417} & \\frac{16}{139} & -\\frac{95}{834}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 9/19 times row 3 to row 1.",
+            "text": "[[1, 0, 0, 22/139, -29/139, -15/278], [0, 1, -21/19, 3/19, 1/19, 0], [0, 0, 1, -46/417, 16/139, -95/834]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{22}{139} & -\\frac{29}{139} & -\\frac{15}{278} \\\\ 0 & 1 & -\\frac{21}{19} & \\frac{3}{19} & \\frac{1}{19} & 0 \\\\ 0 & 0 & 1 & -\\frac{46}{417} & \\frac{16}{139} & -\\frac{95}{834}\\end{bmatrix}"
+          },
+          {
+            "say": "Add 21/19 times row 3 to row 2.",
+            "text": "[[1, 0, 0, 22/139, -29/139, -15/278], [0, 1, 0, 5/139, 25/139, -35/278], [0, 0, 1, -46/417, 16/139, -95/834]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{22}{139} & -\\frac{29}{139} & -\\frac{15}{278} \\\\ 0 & 1 & 0 & \\frac{5}{139} & \\frac{25}{139} & -\\frac{35}{278} \\\\ 0 & 0 & 1 & -\\frac{46}{417} & \\frac{16}{139} & -\\frac{95}{834}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[22/139, -29/139, -15/278], [5/139, 25/139, -35/278], [-46/417, 16/139, -95/834]]",
+            "tex": "\\begin{bmatrix}\\frac{22}{139} & -\\frac{29}{139} & -\\frac{15}{278} \\\\ \\frac{5}{139} & \\frac{25}{139} & -\\frac{35}{278} \\\\ -\\frac{46}{417} & \\frac{16}{139} & -\\frac{95}{834}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[3, 6], [6, 6]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}3 & 6 \\\\ 6 & 6\\end{bmatrix}\\right)",
+        "text": "-18",
+        "tex": "-18",
+        "steps": [
+          {
+            "say": "Multiply crosswise and subtract: 3*6 - 6*6.",
+            "text": "-18",
+            "tex": "-18"
+          }
+        ]
+      }
+    },
+    {
+      "line": "apart(((4)x^0 + (0)x^1)/((x + 3)*(x^2 + x + 2)^3*(x^2 + x + 3)))",
+      "result": {
+        "typed": "\\operatorname{apart}\\left(\\frac{4x^{0} + 0x^{1}}{\\left(x + 3\\right) \\left(x^{2} + x + 2\\right)^{3} \\left(x^{2} + x + 3\\right)}\\right)",
+        "text": "(7x/16 - 7/8)/(x^2 + x + 2)^2 + (4x/9 - 8/9)/(x^2 + x + 3) + (1 - x/2)/(x^2 + x + 2)^3 + (57/64 - 57x/128)/(x^2 + x + 2) + 1/(1152(x + 3))",
+        "tex": "\\frac{\\frac{7x}{16} - \\frac{7}{8}}{\\left(x^{2} + x + 2\\right)^{2}} + \\frac{\\frac{4x}{9} - \\frac{8}{9}}{x^{2} + x + 3} + \\frac{1 - \\frac{x}{2}}{\\left(x^{2} + x + 2\\right)^{3}} + \\frac{\\frac{57}{64} - \\frac{57x}{128}}{x^{2} + x + 2} + \\frac{1}{1152 \\left(x + 3\\right)}",
+        "steps": [
+          {
+            "say": "Factor the bottom.",
+            "text": "(x + 3)(x^2 + x + 2)^3*(x^2 + x + 3)",
+            "tex": "\\left(x + 3\\right) \\left(x^{2} + x + 2\\right)^{3} \\left(x^{2} + x + 3\\right)"
+          },
+          {
+            "say": "Give each factor a fraction of its own. A factor with a power gets one for each power. A quadratic factor needs a letter times x, too.",
+            "text": "A/(x + 3) + (B*x + C)/(x^2 + x + 2) + (D*x + E)/(x^2 + x + 2)^2 + (F*x + G)/(x^2 + x + 2)^3 + (H*x + K)/(x^2 + x + 3)",
+            "tex": "\\frac{A}{x + 3} + \\frac{B x + C}{x^{2} + x + 2} + \\frac{D x + E}{\\left(x^{2} + x + 2\\right)^{2}} + \\frac{F x + G}{\\left(x^{2} + x + 2\\right)^{3}} + \\frac{H x + K}{x^{2} + x + 3}"
+          },
+          {
+            "say": "Multiply by the whole bottom and put in x = -3. Only A is left.",
+            "text": "A = 1/1152",
+            "tex": "A = \\frac{1}{1152}"
+          },
+          {
+            "say": "Compare the numbers in front of each power of x for the rest.",
+            "text": "B = -57/128, C = 57/64, D = 7/16, E = -7/8, F = -1/2, G = 1, H = 4/9, K = -8/9",
+            "tex": "B = -\\frac{57}{128},\\; C = \\frac{57}{64},\\; D = \\frac{7}{16},\\; E = -\\frac{7}{8},\\; F = -\\frac{1}{2},\\; G = 1,\\; H = \\frac{4}{9},\\; K = -\\frac{8}{9}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inverse([[6, -4, 6], [6, -5, -5], [4, -4, 3]])",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\begin{bmatrix}6 & -4 & 6 \\\\ 6 & -5 & -5 \\\\ 4 & -4 & 3\\end{bmatrix}\\right)",
+        "text": "[[35/82, 6/41, -25/41], [19/41, 3/41, -33/41], [2/41, -4/41, 3/41]]",
+        "tex": "\\begin{bmatrix}\\frac{35}{82} & \\frac{6}{41} & -\\frac{25}{41} \\\\ \\frac{19}{41} & \\frac{3}{41} & -\\frac{33}{41} \\\\ \\frac{2}{41} & -\\frac{4}{41} & \\frac{3}{41}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the identity matrix next to it.",
+            "text": "[[6, -4, 6, 1, 0, 0], [6, -5, -5, 0, 1, 0], [4, -4, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}6 & -4 & 6 & 1 & 0 & 0 \\\\ 6 & -5 & -5 & 0 & 1 & 0 \\\\ 4 & -4 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 6.",
+            "text": "[[1, -2/3, 1, 1/6, 0, 0], [6, -5, -5, 0, 1, 0], [4, -4, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{3} & 1 & \\frac{1}{6} & 0 & 0 \\\\ 6 & -5 & -5 & 0 & 1 & 0 \\\\ 4 & -4 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 6 times row 1 from row 2.",
+            "text": "[[1, -2/3, 1, 1/6, 0, 0], [0, -1, -11, -1, 1, 0], [4, -4, 3, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{3} & 1 & \\frac{1}{6} & 0 & 0 \\\\ 0 & -1 & -11 & -1 & 1 & 0 \\\\ 4 & -4 & 3 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4 times row 1 from row 3.",
+            "text": "[[1, -2/3, 1, 1/6, 0, 0], [0, -1, -11, -1, 1, 0], [0, -4/3, -1, -2/3, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{3} & 1 & \\frac{1}{6} & 0 & 0 \\\\ 0 & -1 & -11 & -1 & 1 & 0 \\\\ 0 & -\\frac{4}{3} & -1 & -\\frac{2}{3} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -1.",
+            "text": "[[1, -2/3, 1, 1/6, 0, 0], [0, 1, 11, 1, -1, 0], [0, -4/3, -1, -2/3, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & -\\frac{2}{3} & 1 & \\frac{1}{6} & 0 & 0 \\\\ 0 & 1 & 11 & 1 & -1 & 0 \\\\ 0 & -\\frac{4}{3} & -1 & -\\frac{2}{3} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2/3 times row 2 to row 1.",
+            "text": "[[1, 0, 25/3, 5/6, -2/3, 0], [0, 1, 11, 1, -1, 0], [0, -4/3, -1, -2/3, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{25}{3} & \\frac{5}{6} & -\\frac{2}{3} & 0 \\\\ 0 & 1 & 11 & 1 & -1 & 0 \\\\ 0 & -\\frac{4}{3} & -1 & -\\frac{2}{3} & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 4/3 times row 2 to row 3.",
+            "text": "[[1, 0, 25/3, 5/6, -2/3, 0], [0, 1, 11, 1, -1, 0], [0, 0, 41/3, 2/3, -4/3, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{25}{3} & \\frac{5}{6} & -\\frac{2}{3} & 0 \\\\ 0 & 1 & 11 & 1 & -1 & 0 \\\\ 0 & 0 & \\frac{41}{3} & \\frac{2}{3} & -\\frac{4}{3} & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 41/3.",
+            "text": "[[1, 0, 25/3, 5/6, -2/3, 0], [0, 1, 11, 1, -1, 0], [0, 0, 1, 2/41, -4/41, 3/41]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{25}{3} & \\frac{5}{6} & -\\frac{2}{3} & 0 \\\\ 0 & 1 & 11 & 1 & -1 & 0 \\\\ 0 & 0 & 1 & \\frac{2}{41} & -\\frac{4}{41} & \\frac{3}{41}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 25/3 times row 3 from row 1.",
+            "text": "[[1, 0, 0, 35/82, 6/41, -25/41], [0, 1, 11, 1, -1, 0], [0, 0, 1, 2/41, -4/41, 3/41]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{35}{82} & \\frac{6}{41} & -\\frac{25}{41} \\\\ 0 & 1 & 11 & 1 & -1 & 0 \\\\ 0 & 0 & 1 & \\frac{2}{41} & -\\frac{4}{41} & \\frac{3}{41}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 11 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 35/82, 6/41, -25/41], [0, 1, 0, 19/41, 3/41, -33/41], [0, 0, 1, 2/41, -4/41, 3/41]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & \\frac{35}{82} & \\frac{6}{41} & -\\frac{25}{41} \\\\ 0 & 1 & 0 & \\frac{19}{41} & \\frac{3}{41} & -\\frac{33}{41} \\\\ 0 & 0 & 1 & \\frac{2}{41} & -\\frac{4}{41} & \\frac{3}{41}\\end{bmatrix}"
+          },
+          {
+            "say": "The left half is the identity now, so the right half is the inverse.",
+            "text": "[[35/82, 6/41, -25/41], [19/41, 3/41, -33/41], [2/41, -4/41, 3/41]]",
+            "tex": "\\begin{bmatrix}\\frac{35}{82} & \\frac{6}{41} & -\\frac{25}{41} \\\\ \\frac{19}{41} & \\frac{3}{41} & -\\frac{33}{41} \\\\ \\frac{2}{41} & -\\frac{4}{41} & \\frac{3}{41}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inv([[4, 3], [0, 5/3]])",
+      "result": {
+        "typed": "\\operatorname{inv}\\left(\\begin{bmatrix}4 & 3 \\\\ 0 & \\frac{5}{3}\\end{bmatrix}\\right)",
+        "text": "[[1/4, -9/20], [0, 3/5]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{4} & -\\frac{9}{20} \\\\ 0 & \\frac{3}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The determinant is 4*(5/3) - 3*0 = 20/3."
+          },
+          {
+            "say": "Swap the two numbers on the diagonal, and change the sign of the other two.",
+            "text": "[[5/3, -3], [0, 4]]",
+            "tex": "\\begin{bmatrix}\\frac{5}{3} & -3 \\\\ 0 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Divide everything by 20/3.",
+            "text": "[[1/4, -9/20], [0, 3/5]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{4} & -\\frac{9}{20} \\\\ 0 & \\frac{3}{5}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[4, -1], [-3, 0]], [-5, 0])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}4 & -1 \\\\ -3 & 0\\end{bmatrix}, \\left[-5, 0\\right]\\right)",
+        "text": "[-20, 15]",
+        "tex": "\\left[-20, 15\\right]",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 4*(-5) + (-1)*0.",
+            "text": "-20",
+            "tex": "-20"
+          },
+          {
+            "say": "Row 2 times column 1: (-3)*(-5) + 0*0.",
+            "text": "15",
+            "tex": "15"
+          }
+        ],
+        "note": "2 by 2 times 2 by 1 is 2 by 1."
+      }
+    },
+    {
+      "line": "gauss((2)x + (0)y = 2, 2((2)x + (0)y) = 4)",
+      "result": {
+        "typed": "\\operatorname{gauss}\\left(2x + 0y = 2, 2 \\left(2x + 0y\\right) = 4\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "One row for each equation. The columns are x and the right side.",
+            "text": "[[2, 2], [4, 4]]",
+            "tex": "\\begin{bmatrix}2 & 2 \\\\ 4 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 2.",
+            "text": "[[1, 1], [4, 4]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 4 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4 times row 1 from row 2.",
+            "text": "[[1, 1], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 0 & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matmul([[2, -5], [-4, -2]], [[4, -3, -1], [-1, 3, 4]])",
+      "result": {
+        "typed": "\\operatorname{matmul}\\left(\\begin{bmatrix}2 & -5 \\\\ -4 & -2\\end{bmatrix}, \\begin{bmatrix}4 & -3 & -1 \\\\ -1 & 3 & 4\\end{bmatrix}\\right)",
+        "text": "[[13, -21, -22], [-14, 6, -4]]",
+        "tex": "\\begin{bmatrix}13 & -21 & -22 \\\\ -14 & 6 & -4\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Row 1 times column 1: 2*4 + (-5)*(-1).",
+            "text": "13",
+            "tex": "13"
+          },
+          {
+            "say": "Row 1 times column 2: 2*(-3) + (-5)*3.",
+            "text": "-21",
+            "tex": "-21"
+          },
+          {
+            "say": "Row 1 times column 3: 2*(-1) + (-5)*4.",
+            "text": "-22",
+            "tex": "-22"
+          },
+          {
+            "say": "Row 2 times column 1: (-4)*4 + (-2)*(-1).",
+            "text": "-14",
+            "tex": "-14"
+          },
+          {
+            "say": "Row 2 times column 2: (-4)*(-3) + (-2)*3.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Row 2 times column 3: (-4)*(-1) + (-2)*4.",
+            "text": "-4",
+            "tex": "-4"
+          }
+        ],
+        "note": "2 by 2 times 2 by 3 is 2 by 3."
+      }
     }
   ],
   "answers": [
@@ -37614,6 +40423,42 @@
       "call": [
         "2ln(x) + ln(y)",
         "ln(x^2*y)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2/(x-1) + 3/(x+1)",
+        "2/(x - 1) + 3/(x + 1)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(5x-1)/(x^2-1)",
+        "2/(x - 1) + 3/(x + 1)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x/(x+5)",
+        "1 - 5/(x + 5)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(x+3)/(x^2+1) + 2/x",
+        "2/x + (x + 3)/(x^2 + 1)",
         "split",
         0
       ],
@@ -38502,7 +41347,7 @@
     {
       "tex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
       "result": [
-        "<math><mrow><mrow><mo stretchy=\"true\">(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+        "<math><mrow><mrow class=\"math-pmatrix\"><mo stretchy=\"true\">(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
         "(1, 2; 3, 4)"
       ]
     },

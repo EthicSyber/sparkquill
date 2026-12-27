@@ -109,6 +109,15 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "apart",
+    "call": "apart(fraction)",
+    "topic": "Algebra",
+    "about": "A fraction taken apart into simpler ones.",
+    "example": "apart((5x - 1)/(x^2 - 1))",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "subs",
     "call": "subs(expression, x = value)",
     "topic": "Algebra",
@@ -764,6 +773,42 @@ export const TOOLS = [
     "example": "inv([[2, 1], [5, 3]])",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "matmul",
+    "call": "matmul(matrix, matrix)",
+    "topic": "Linear algebra",
+    "about": "Two matrices multiplied, entry by entry.",
+    "example": "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "augmented",
+    "call": "augmented(equation, ...)",
+    "topic": "Linear algebra",
+    "about": "A system of equations as a table of numbers.",
+    "example": "augmented(x + y + z = 6, x - y = 1, y + 2z = 8)",
+    "least": 1,
+    "most": 8
+  },
+  {
+    "name": "gauss",
+    "call": "gauss(equation, ...)",
+    "topic": "Linear algebra",
+    "about": "A system solved with row operations, step by step.",
+    "example": "gauss(x + y + z = 6, x - y = 1, y + 2z = 8)",
+    "least": 1,
+    "most": 8
+  },
+  {
+    "name": "cramer",
+    "call": "cramer(equation, ...)",
+    "topic": "Linear algebra",
+    "about": "A system solved with determinants.",
+    "example": "cramer(2x + y = 5, x - 3y = -1)",
+    "least": 1,
+    "most": 8
   },
   {
     "name": "transpose",

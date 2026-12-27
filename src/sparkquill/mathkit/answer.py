@@ -18,7 +18,7 @@ import re
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
-from .algebra import NEG_INF, _size, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges, simplify
+from .algebra import NEG_INF, _size, as_fraction, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges, simplify
 from .expr import (INF, PI, Expr, div, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
                    sub, sym, tree_of, walk)
 from .syntax import parse
@@ -516,6 +516,30 @@ def _is_split(t) -> bool:
     return all(_is_split(x) for x in t if isinstance(x, tuple))
 
 
+def _terms(t) -> list:
+    """What is added up at the top of a tree."""
+    if t[0] == "add":
+        return [x for part in t[1:] for x in _terms(part)]
+    return _terms(t[1]) if t[0] == "neg" else [t]
+
+
+def _is_apart(t) -> bool:
+    """Partial fractions: each bottom is a factor or a power of one, and each top has a smaller degree than the factor."""
+    if t[0] == "rel":
+        return all(_is_apart(x) for x in t[2:])
+    for term in _terms(t):
+        top, low = as_fraction(from_tree(term))
+        names = letters(low)
+        if len(names) != 1:
+            continue
+        p, q = poly_of(top, names[0]), poly_of(low, names[0])
+        if p and q:
+            factors = factor_poly(q)[1]
+            if len(factors) > 1 or len(p) >= len(factors[0][0]):
+                return False
+    return True
+
+
 def _is_longer(t) -> bool:
     """Whether an identity makes it shorter, such as ``1 - sin(x)^2``."""
     if t[0] in ("rel", "or", "and", "seq", "group", "pm"):
@@ -536,7 +560,7 @@ def in_form(t, form: str) -> bool:
     if form == "scientific":
         return _is_scientific(t)
     if form == "split":
-        return _is_split(t)
+        return _is_split(t) and (t[0] in ("group", "seq", "or") or _is_apart(t))
     if form == "joined":
         return _is_joined(t)
     return True

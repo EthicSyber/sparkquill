@@ -60,6 +60,7 @@ TOPICS = (
     Topic("vectors", "Endless vectors", "Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.", "math"),
     Topic("conics", "Endless conic sections", "Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.", "math"),
     Topic("space", "Endless curves and space", "Points with a clock, wheels and throws, spheres, cross products and planes.", "math"),
+    Topic("matrices", "Endless matrices", "Systems with three letters, products, moves, determinants, inverses and partial fractions.", "math"),
 )
 
 
@@ -2720,6 +2721,169 @@ def _space_hit(rng: Rng) -> Made:
     return _spot(f"Where does the line {line} meet the plane {_f(f'{_flat_sum(n)} = {_dot_of(n, out)}')}?", out, [tuple(p - t * q for p, q in zip(a, v)), tuple(p + q for p, q in zip(a, v)), tuple(p + (t + 1) * q for p, q in zip(a, v)), tuple(p + (t + 2) * q for p, q in zip(a, v))], why)
 
 
+def _grid_tex(m, kind: str = "b") -> str:
+    """A matrix in TeX."""
+    rows = f" {chr(92) * 2} ".join(" & ".join(str(v) for v in r) for r in m)
+    return f"{chr(92)}begin{{{kind}matrix}}{rows}{chr(92)}end{{{kind}matrix}}"
+
+
+def _grid_text(m) -> str:
+    return "[" + ", ".join("[" + ", ".join(str(v) for v in r) + "]" for r in m) + "]"
+
+
+def _tables(ask: str, right: list, wrong: list, why: str) -> Made:
+    """A question whose answer is a matrix with 2 rows and 2 columns."""
+    (a, b), (c, d) = right
+    more = [[[a + 1, b], [c, d]], [[a, b], [c, d + 1]], [[a, b + 1], [c, d]], [[a, b], [c + 1, d]]]
+    others = [m for i, m in enumerate(wrong) if m != right and m not in wrong[:i]]
+    return {"prompt": f"{ask} Answer with [[a, b], [c, d]], row by row.", "right": _f(_grid_tex(right)), "accept": [_grid_text(right)], "match": "math",
+            "wrong": [_f(_grid_tex(m)) for m in others], "more": [_f(_grid_tex(m)) for m in more if m not in others], "why": why}
+
+
+def _grid(rng: Rng, size: int) -> list[list[int]]:
+    return [[rng.int(-size, size), rng.int(-size, size)], [rng.int(-size, size), rng.int(-size, size)]]
+
+
+def _grid_times(a, b) -> list[list[int]]:
+    return [[r[0] * b[0][j] + r[1] * b[1][j] for j in (0, 1)] for r in a]
+
+
+def _det_of(m) -> int:
+    return m[0][0] * m[1][1] - m[0][1] * m[1][0]
+
+
+def _left_side(row, names: str) -> str:
+    """The left side of an equation. The first number isn't 0."""
+    first, *rest = zip(row, names)
+    return f"{'-' if first[0] < 0 else ''}{_in_front(abs(first[0]))}{first[1]}" + "".join(_tail(k, n) for k, n in rest)
+
+
+def _mat_stairs(rng: Rng) -> Made:
+    x, y, z = _at_random(rng, 6)
+    a, b, c, d, e = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(2, 5), _nonzero(rng, -4, 4), rng.int(1, 3)
+    rows = [[1, a, b, chr(92) + "mid", x + a * y + b * z], [0, e, d, chr(92) + "mid", e * y + d * z], [0, 0, c, chr(92) + "mid", c * z]]
+    why = f"From the bottom up: {_f(f'z = {z}')}, then {_f(f'y = {y}')} and {_f(f'x = {x}')}."
+    return _spot(f"What is the solution of {_f(_grid_tex(rows))}?", (x, y, z), [(z, y, x), (x + a * y + b * z, e * y + d * z, c * z), (-x, y, z), (x, -y, z)], why)
+
+
+def _mat_three(rng: Rng) -> Made:
+    x, y, z = _at_random(rng, 5)
+    a, b, c = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    # the second and the third equation are the first one with steps added, so the answer is the only one
+    rows = [(1, 1, 1), (1, 1 + a, 1), (b, b, b + c)]
+    first, second, third = (_f(f"{_left_side(r, 'xyz')} = {_dot_of(r, (x, y, z))}") for r in rows)
+    why = f"Subtract the first equation from the second one, and {_f(f'y = {y}')}. Subtract {_f(b)} times the first one from the third one, and {_f(f'z = {z}')}."
+    return _spot(f"Solve {first}, {second}, {third}.", (x, y, z), [(z, y, x), (y, x, z), (-x, -y, -z), (x, z, y)], why)
+
+
+def _mat_free(rng: Rng) -> Made:
+    a, b, k, c = rng.int(1, 6), _nonzero(rng, -7, 7), rng.int(2, 6), _nonzero(rng, -9, 9)
+    right = k * b
+    first, second = _f(f"{_in_front(a)}x{_tail(b, 'y')} = {c}"), _f(f"{k * a}x + ky = {k * c}")
+    return _length(f"For which number {_f('k')} do {first} and {second} have endlessly many solutions?", right, _without([b, -right, k, b + k], right),
+                   f"The second equation has to be {k} times the first one: {_f(f'{k} {DOT} {_signed(b)} = {right}')}.")
+
+
+def _mat_add(rng: Rng) -> Made:
+    a, b, k = _grid(rng, 9), _grid(rng, 9), rng.int(2, 4)
+    right = [[k * p + q for p, q in zip(r, s)] for r, s in zip(a, b)]
+    wrong = [[[p + q for p, q in zip(r, s)] for r, s in zip(a, b)], [[k * (p + q) for p, q in zip(r, s)] for r, s in zip(a, b)], [[k * p - q for p, q in zip(r, s)] for r, s in zip(a, b)]]
+    return _tables(f"What is {_f(f'{k}{_grid_tex(a)} + {_grid_tex(b)}')}?", right, wrong, f"Multiply every entry of the first matrix by {k}, and then add place by place.")
+
+
+def _mat_times(rng: Rng) -> Made:
+    a, b = _grid(rng, 5), _grid(rng, 5)
+    right = _grid_times(a, b)
+    (p, q), (r, s) = a[0], (b[0][0], b[1][0])
+    why = f"Rows times columns. The first entry is {_f(f'{_signed(p)} {DOT} {_signed(r)} + {_signed(q)} {DOT} {_signed(s)} = {right[0][0]}')}."
+    return _tables(f"What is {_f(_grid_tex(a) + _grid_tex(b))}?", right, [_grid_times(b, a), [[v * w for v, w in zip(m, n)] for m, n in zip(a, b)], [[right[0][0], right[1][0]], [right[0][1], right[1][1]]]], why)
+
+
+def _mat_move(rng: Rng) -> Made:
+    m, x, y = _grid(rng, 5), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6)
+    (a, b), (c, d) = m
+    right = (a * x + b * y, c * x + d * y)
+    wrong = [p for p in ((a * x + c * y, b * x + d * y), (right[1], right[0]), (a * x, d * y)) if p != right]
+    why = f"The first row gives {_f(f'{_signed(a)} {DOT} {_signed(x)} + {_signed(b)} {DOT} {_signed(y)} = {right[0]}')}, and the second row the other coordinate."
+    return _point(f"Where does {_f(_grid_tex(m))} send the point {_f(f'({x}, {y})')}?", right, [p for i, p in enumerate(wrong) if p not in wrong[:i]], why)
+
+
+#: Moves of a picture, in words and as a matrix.
+MOVES = (("Mirror a picture in the x-axis.", ((1, 0), (0, -1))), ("Mirror a picture in the y-axis.", ((-1, 0), (0, 1))), ("Mirror a picture in the line y = x.", ((0, 1), (1, 0))),
+         ("Turn a picture by 90° counterclockwise.", ((0, -1), (1, 0))), ("Turn a picture by 90° clockwise.", ((0, 1), (-1, 0))), ("Turn a picture by 180°.", ((-1, 0), (0, -1))))
+
+
+def _mat_build(rng: Rng) -> Made:
+    words, base = rng.pick(MOVES)
+    k = rng.int(2, 9)
+    right = [[k * v for v in r] for r in base]
+    wrong = [[[k * v for v in r] for r in m] for w, m in MOVES if w != words]
+    (a, b), (c, d) = right
+    why = f"The columns are the places where {_f('(1, 0)')} and {_f('(0, 1)')} go: {_f(f'({a}, {c})')} and {_f(f'({b}, {d})')}."
+    return _tables(f"{words} Then stretch it by {k} in all directions. Which matrix does both?", right, wrong, why)
+
+
+def _mat_det(rng: Rng) -> Made:
+    m = _grid(rng, 9)
+    (a, b), (c, d) = m
+    right = _det_of(m)
+    why = f"{_f(f'{_signed(a)} {DOT} {_signed(d)} - {_signed(b)} {DOT} {_signed(c)} = {right}')}."
+    return _whole("What is this determinant?", _grid_tex(m, "v"), right, _without([a * d + b * c, -right, a * c - b * d, a + d - b - c], right), why)
+
+
+def _mat_det_three(rng: Rng) -> Made:
+    m = [list(_at_random(rng, 4)) for _ in range(3)]
+    (a, b, c), (d, e, g), (h, i, j) = m
+    p, q, r = e * j - g * i, d * j - g * h, d * i - e * h
+    right = a * p - b * q + c * r
+    why = f"Go along the first row, with plus, minus, plus: {_f(f'{_signed(a)} {DOT} {_signed(p)} - {_signed(b)} {DOT} {_signed(q)} + {_signed(c)} {DOT} {_signed(r)} = {right}')}."
+    return _whole("What is this determinant?", _grid_tex(m, "v"), right, _without([a * p + b * q + c * r, -right, a * e * j, a * p - b * q - c * r], right), why)
+
+
+def _mat_area(rng: Rng) -> Made:
+    a, b, d, area = rng.int(2, 6), rng.int(1, 4), rng.int(2, 6), rng.int(2, 12)
+    c = rng.int(1, 3)
+    size = abs(a * d - b * c)
+    if not size:
+        d, size = d + 1, a
+    right = size * area
+    why = f"The determinant is {_f(f'{a} {DOT} {d} - {b} {DOT} {c} = {a * d - b * c}')}, and every area gets {size} times as large."
+    return _length(f"A shape has the area {area}. How large is its area after the matrix {_f(_grid_tex(((a, b), (c, d))))} moved it?", right, _without([(a * d + b * c) * area, size + area, area, size], right), why)
+
+
+def _mat_inverse(rng: Rng) -> Made:
+    # row moves on the identity keep the determinant 1, so the inverse has whole numbers
+    p, q, r = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), rng.int(-2, 2)
+    a, b, c, d = 1 + p * q, p, q, 1
+    a, b = a + r * c, b + r * d
+    right = [[d, -b], [-c, a]]
+    why = f"The determinant is {_f(f'{_signed(a)} {DOT} {_signed(d)} - {_signed(b)} {DOT} {_signed(c)} = 1')}. So swap the two numbers on the diagonal, and change the sign of the other two."
+    return _tables(f"What is the inverse of {_f(_grid_tex(((a, b), (c, d))))}?", right, [[[a, -b], [-c, d]], [[-d, b], [c, -a]], [[d, b], [c, a]], [[d, -c], [-b, a]]], why)
+
+
+def _mat_steady(rng: Rng) -> Made:
+    leave, come = rng.int(1, 9) * 5, rng.int(1, 9) * 5
+    ask = (f"After a sunny day, it rains with a chance of {leave}%. After a rainy day, the sun comes back with a chance of {come}%. "
+           "What share of days is sunny in the long run?")
+    low = f"{leave}s = {come}r"
+    return _fraction_answer(ask, "", come, leave + come, [(leave, leave + come), (come, 100), (100 - leave, 100), (1, 2)], f"In the steady state, as many sunny days end as begin: {_f(low)}, and {_f('s + r = 1')}.")
+
+
+def _mat_apart(rng: Rng) -> Made:
+    p = rng.int(-6, 5)
+    q = rng.int(p + 1, 7)
+    a, b = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6)
+    over = lambda k, z: f"{FRAC}{{{abs(k)}}}{{x{_tail(-z, '')}}}"  # noqa: E731
+    text = lambda k, z: f"{abs(k)}/(x{_tail(-z, '')})"  # noqa: E731
+    both = lambda m, n, one: f"{'-' if m < 0 else ''}{one(m, p)} {'-' if n < 0 else '+'} {one(n, q)}"  # noqa: E731
+    last = -a * q - b * p
+    top = f"{'-' if a + b < 0 else ''}{_in_front(abs(a + b))}x{_tail(last, '')}" if a + b else str(last)
+    bottom = lambda z: f"(x{_tail(-z, '')})" if z else "x"  # noqa: E731
+    first, second = sorted((p, q), key=lambda z: z != 0)
+    why = f"Put in {_f(f'x = {p}')} and {_f(f'x = {q}')} after multiplying by the bottom. Each time, only one number is left: {a} and {b}."
+    return _math("Take this fraction apart.", f"{FRAC}{{{top}}}{{{bottom(first)}{bottom(second)}}}", both(a, b, over), both(a, b, text), _without([both(b, a, over), both(-a, -b, over), both(a, -b, over), both(-a, b, over)], both(a, b, over)), why, "split")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -3124,6 +3288,19 @@ KINDS: dict[str, Kind] = {
     "space-plane": Kind("space", "Planes", "intermediate", _space_plane),
     "space-gap": Kind("space", "Planes", "intermediate", _space_gap),
     "space-hit": Kind("space", "Planes", "advanced", _space_hit),
+    "mat-stairs": Kind("matrices", "Systems", "entry", _mat_stairs),
+    "mat-three": Kind("matrices", "Systems", "intermediate", _mat_three),
+    "mat-free": Kind("matrices", "Systems", "intermediate", _mat_free),
+    "mat-add": Kind("matrices", "Matrices", "entry", _mat_add),
+    "mat-times": Kind("matrices", "Matrices", "intermediate", _mat_times),
+    "mat-move": Kind("matrices", "Matrices", "entry", _mat_move),
+    "mat-build": Kind("matrices", "Matrices", "intermediate", _mat_build),
+    "mat-det": Kind("matrices", "Determinants and inverses", "entry", _mat_det),
+    "mat-det-three": Kind("matrices", "Determinants and inverses", "intermediate", _mat_det_three),
+    "mat-area": Kind("matrices", "Determinants and inverses", "intermediate", _mat_area),
+    "mat-inverse": Kind("matrices", "Determinants and inverses", "intermediate", _mat_inverse),
+    "mat-steady": Kind("matrices", "Chances and fractions", "advanced", _mat_steady),
+    "mat-apart": Kind("matrices", "Chances and fractions", "intermediate", _mat_apart),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

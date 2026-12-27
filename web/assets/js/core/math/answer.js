@@ -5,7 +5,7 @@
  */
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
 import { Q, absBig, gcdBig } from './rational.js';
-import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges, simplify, size } from './algebra.js';
+import { NEG_INF, asFraction, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges, simplify, size } from './algebra.js';
 import {
   INF,
   PI,
@@ -498,6 +498,26 @@ function isSplit(t) {
   return inside.kind !== '*' && inside.kind !== '^' && !(inside.kind === 'n' && !inside.q.isInt) && fromTree(t).kind === 'f';
 }
 
+/** What is added up at the top of a tree. */
+function terms(t) {
+  if (t[0] === 'add') return kids(t).flatMap(terms);
+  return t[0] === 'neg' ? terms(t[1]) : [t];
+}
+
+/** Partial fractions: each bottom is a factor or a power of one, and each top has a smaller degree than the factor. */
+function isApart(t) {
+  if (t[0] === 'rel') return t.slice(2).every(isApart);
+  return terms(t).every((term) => {
+    const [top, low] = asFraction(fromTree(term));
+    const names = letters(low);
+    if (names.length !== 1) return true;
+    const [p, q] = [top, low].map((e) => polyOf(e, names[0]));
+    if (!p || !q) return true;
+    const [, factors] = factorPoly(q);
+    return factors.length < 2 && p.length < factors[0][0].length;
+  });
+}
+
 /** Whether an identity makes it shorter, such as `1 - sin(x)^2`. */
 function isLonger(t) {
   if (['rel', 'or', 'and', 'seq', 'group', 'pm'].includes(t[0])) return kids(t).some(isLonger);
@@ -511,7 +531,7 @@ export function inForm(t, form) {
   if (form === 'simplest') return isSimplest(t) && !(hasWave(t) && isLonger(t));
   if (form === 'expanded') return isExpanded(t);
   if (form === 'scientific') return isScientific(t);
-  if (form === 'split') return isSplit(t);
+  if (form === 'split') return isSplit(t) && (['group', 'seq', 'or'].includes(t[0]) || isApart(t));
   if (form === 'joined') return isJoined(t);
   return form !== 'factored' || isFactored(t);
 }

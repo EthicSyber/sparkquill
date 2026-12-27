@@ -305,7 +305,11 @@ class Tex {
     const out = ['mtable', wide ? { class: `math-${kind}`, displaystyle: 'true' } : {}, rows.map((r) => ['mtr', {}, r])];
     const [opened, closed] = TABLES[kind];
     if (!opened) return out;
-    return ['mrow', {}, [mo(opened, { stretchy: 'true' }), out, ...(closed ? [mo(closed, { stretchy: 'true', form: 'postfix' })] : [])]];
+    return [
+      'mrow',
+      closed ? { class: `math-${kind}` } : {},
+      [mo(opened, { stretchy: 'true' }), out, ...(closed ? [mo(closed, { stretchy: 'true', form: 'postfix' })] : [])],
+    ];
   }
 }
 
@@ -348,7 +352,7 @@ function small(s, table, mark) {
 
 function tight(node) {
   const s = plain(node);
-  return /^(?:[\p{L}\p{N}_.√′]+|\(.*\)|.)$/u.test(s) ? s : `(${s})`;
+  return /^(?:[\p{L}\p{N}_.√′]+|\((?:[^()]|\([^()]*\))*\)|.)$/u.test(s) ? s : `(${s})`;
 }
 
 function plainTable(attrs, rows) {

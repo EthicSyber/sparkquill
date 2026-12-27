@@ -4,7 +4,7 @@ summary: "The last stop before calculus: the curves you get from a cone, motion 
 project: orbits, dishes, and the question what happens as you get closer
 school: Mathematics
 order: 104
-decks: [conic-sections, curves-and-space]
+decks: [conic-sections, curves-and-space, systems-and-matrices]
 quiz: precalculus-quiz
 tags: [precalculus]
 ---
@@ -18,15 +18,15 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 - **[Algebra from the ground up](/tracks/algebra)**, above all completing the square and quadratic equations.
 - **[Algebra 2 from the ground up](/tracks/algebra-2)**, unit 1 about functions, and the lessons about asymptotes.
-- **[Trigonometry from the ground up](/tracks/trigonometry)**. Unit 1 needs sine and cosine and the lessons about polar coordinates. Unit 2 needs the lessons about vectors, too.
+- **[Trigonometry from the ground up](/tracks/trigonometry)**. Unit 1 needs sine and cosine and the lessons about polar coordinates. Unit 2 needs the lessons about vectors, too. Unit 3 needs systems with two letters from algebra, and fractions with letters from algebra 2.
 
 ## How to use it
 
 Draw every curve you meet, at least roughly. A center, two vertices and a few lines are enough, and you'll see many answers before you calculate them.
 
-The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet. For unit 2 there are `eliminate(x = 2t + 1, y = t^2)`, `sphere`, `plane` and `cross`.
+The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet. For unit 2 there are `eliminate(x = 2t + 1, y = t^2)`, `sphere`, `plane` and `cross`, and for unit 3 `gauss`, `matmul`, `det`, `inv` and `apart`.
 
-After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run, and [endless curves and space](/decks/generate:space) does the same for unit 2.
+After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run, and [endless curves and space](/decks/generate:space) does the same for unit 2. For unit 3, there are [endless matrices](/decks/generate:matrices).
 
 ## The path
 
@@ -67,6 +67,23 @@ After each lesson, take its quiz. [Endless conic sections](/decks/generate:conic
 | PC25 | A line in space needs a clock |
 | PC26 | The dot product measures the shortest way |
 
+### Unit 3: Systems and matrices
+
+| Lesson | The new idea |
+|---|---|
+| PC27 | Three letters become two, and then one |
+| PC28 | Only the numbers matter, so work on the rows of a table |
+| PC29 | A row of zeros means none or endlessly many |
+| PC30 | A table of numbers can be added and stretched |
+| PC31 | Each entry of a product is a row times a column |
+| PC32 | Four numbers can turn, stretch or mirror a picture |
+| PC33 | One number says how much every area grows |
+| PC34 | The inverse takes everything back |
+| PC35 | Determinants find one letter on its own |
+| PC36 | Powers of a matrix look into the future |
+| PC37 | One hard fraction is a sum of easy ones |
+| PC38 | Squares and quadratics below need more letters |
+
 ### What comes next
 
-Unit 3 solves systems with many letters and turns them into matrices. At the end come limits, the door to calculus.
+Unit 4 is about limits: what happens as you get closer and closer. That's the door to calculus.
