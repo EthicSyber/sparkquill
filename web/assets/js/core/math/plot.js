@@ -7,7 +7,9 @@ import { parse } from './syntax.js';
 
 /** Tools whose first value is worth a graph. */
 const DRAWN = new Set(
-  'simplify expand factor together solve nsolve square inverse domain parity rate table diff integrate nint limit taylor extremes tangent subs ode'.split(' '),
+  'simplify expand factor together solve nsolve square inverse domain parity rate table diff integrate nint limit taylor extremes climbs bends sketch meanvalue linearize newton tangent subs ode'.split(
+    ' ',
+  ),
 );
 const REACH = 10;
 

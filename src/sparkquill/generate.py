@@ -63,6 +63,7 @@ TOPICS = (
     Topic("matrices", "Endless matrices", "Systems with three letters, products, moves, determinants, inverses and partial fractions.", "math"),
     Topic("limits", "Endless limits", "Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.", "math"),
     Topic("derivatives", "Endless derivatives", "Powers, products, quotients, chains, waves, circles, inverse functions and second derivatives.", "math"),
+    Topic("extremes", "Endless hills and valleys", "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.", "math"),
 )
 
 
@@ -3208,6 +3209,159 @@ def _der_stop(rng: Rng) -> Made:
     return _length(f"A car brakes. After {_f('t')} seconds, it has gone {rule} meters. After how many seconds does it stop?", t, _without([2 * t, v, b * t * t, t + 1], t), why)
 
 
+def _ext_slope(rng: Rng) -> Made:
+    p = rng.int(-6, 4)
+    q = p + rng.int(2, 6)
+    rising = rng.int(0, 1)
+    k = 2 if rising else -2
+    curve = _poly(k, -3 * k // 2 * (p + q), 3 * k * p * q, 0)
+    right = f"{p} < x < {q}"
+    wrong = [f"x < {p}", f"x > {q}", f"{-q} < x < {-p}", f"{p - 1} < x < {q + 1}", f"{p} < x < {q + 2}"]
+    word, signs = ("fall", "below") if rising else ("climb", "above")
+    why = f"The derivative is {_f(f'{3 * k}{_bracket(1, -p)}{_bracket(1, -q)}' if p and q else _poly(3 * k, -3 * k * (p + q), 3 * k * p * q))}. It's {signs} 0 between {_f(str(p))} and {_f(str(q))}."
+    return _math(f"Where does this function {word}?", f"f(x) = {curve}", right, right, _without(wrong, right), why)
+
+
+def _ext_place(rng: Rng) -> Made:
+    p = rng.int(-6, 4)
+    q = p + 2 * rng.int(1, 3)
+    hill, c = rng.int(0, 1), rng.int(-9, 9)
+    right, other = (p, q) if hill else (q, p)
+    word, turn = ("hill", "from + to -") if hill else ("valley", "from - to +")
+    why = f"The derivative is 0 at {_f(str(p))} and {_f(str(q))}. At {_f(str(right))}, its sign changes {turn}."
+    return _whole(f"At which {_f('x')} does this function have its {word}?", f"f(x) = {_poly(2, -3 * (p + q), 6 * p * q, c)}", right, _without([other, (p + q) // 2, -right, c], right), why)
+
+
+def _ext_height(rng: Rng) -> Made:
+    p, c, hill = rng.int(1, 4), rng.int(-9, 9), rng.int(0, 1)
+    at, size = (-p, 2 * p ** 3) if hill else (p, -2 * p ** 3)
+    word = "hill" if hill else "valley"
+    why = f"The {word} is at {_f(f'x = {at}')}. Put that into {_f('f')}, not into {_f(f'f{chr(39)}')}."
+    return _whole(f"What is the value of this function at its {word}?", f"f(x) = {_poly(1, 0, -3 * p * p, c)}", c + size, _without([c - size, at, 0, c], c + size), why)
+
+
+def _ext_inflection(rng: Rng) -> Made:
+    p, b, c = _nonzero(rng, -6, 6), rng.int(-9, 9), rng.int(-9, 9)
+    why = f"The second derivative is {_f(_poly(6, -6 * p))}. It changes its sign at {_f(str(p))}."
+    return _whole(f"At which {_f('x')} is the inflection point of this curve?", f"y = {_poly(1, -3 * p, b, c)}", p, _without([-p, 3 * p, 2 * p, 0], p), why)
+
+
+def _ext_bend(rng: Rng) -> Made:
+    p, up, c = rng.int(1, 5), rng.int(0, 1), rng.int(-9, 9)
+    k = -1 if up else 1
+    right = f"-{p} < x < {p}"
+    wrong = [f"x > {p}", f"x < -{p}", f"-{2 * p} < x < {2 * p}", "x < 0"]
+    why = f"The second derivative is {_f(_poly(12 * k, 0, -12 * k * p * p))}. It's {'above' if up else 'below'} 0 between {_f(str(-p))} and {_f(str(p))}."
+    return _math(f"Where does this curve bend {'upward' if up else 'downward'}?", f"y = {_poly(k, 0, -6 * k * p * p, 0, c)}", right, right, wrong, why)
+
+
+def _ext_ends(rng: Rng) -> Made:
+    p, left, more, c, largest = _nonzero(rng, -4, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-9, 9), rng.int(0, 1)
+    a, b = p - left, p + left + more
+    value = lambda x: x * x - 2 * p * x + c  # noqa: E731
+    right = value(b) if largest else value(p)
+    why = f"It's level at {_f(f'x = {p}')}. Compare: {_f(f'f({a}) = {value(a)}')}, {_f(f'f({p}) = {value(p)}')} and {_f(f'f({b}) = {value(b)}')}."
+    ask = f"What is the {'largest' if largest else 'smallest'} value of this function from {_f(str(a))} to {_f(str(b))}?"
+    return _whole(ask, f"f(x) = {_poly(1, -2 * p, c)}", right, _without([value(a), value(p) if largest else value(b), b if largest else p, c], right), why)
+
+
+def _ext_mean(rng: Rng) -> Made:
+    a, k, b = _nonzero(rng, -3, 3), rng.int(-5, 4), _nonzero(rng, -9, 9)
+    end = k + rng.int(1, 6)
+    slope = a * (k + end) + b
+    why = f"The average slope is {_f(str(slope))}, and the slope is {_f(_poly(2 * a, b))}. For a parabola, the place is always in the middle."
+    ask = f"At which {_f('x')} between {_f(str(k))} and {_f(str(end))} does this function have its average slope from {_f(str(k))} to {_f(str(end))}?"
+    return _fraction_answer(ask, f"f(x) = {_poly(a, b, 0)}", k + end, 2, [(end - k, 2), (slope, 1), (k, 1), (end, 1)], why)
+
+
+def _ext_product(rng: Rng) -> Made:
+    k, river = rng.int(3, 20), rng.int(0, 1)
+    if river:
+        why = f"With the sides {_f('x')} and {_f(f'{4 * k} - 2x')}, the area is {_f(f'{4 * k}x - 2x^2')}. The best {_f('x')} is {k}."
+        ask = f"You have {4 * k} m of fence for a rectangular field at a river. The river side needs no fence. How large can the field be, in m²?"
+        return _length(ask, 2 * k * k, _without([k * k, 4 * k * k, 4 * k, k], 2 * k * k), why)
+    why = f"The product is {_f(f'x({2 * k} - x)')}, and its derivative {_f(f'{2 * k} - 2x')} is 0 at {k}."
+    return _length(f"Two numbers add up to {2 * k}. How large can their product be?", k * k, _without([2 * k, 2 * k * k, k * (k - 1), k * k - 4], k * k), why)
+
+
+def _ext_box(rng: Rng) -> Made:
+    k, volume = rng.int(1, 6), rng.int(0, 1)
+    side = 6 * k
+    start = f"You cut a square from each corner of a sheet of {side} cm by {side} cm and fold up the sides."
+    why = f"The volume is {_f(f'V(x) = x({side} - 2x)^2')}, and {_f(f'V{chr(39)}(x) = ({side} - 2x)({side} - 6x)')}. So the best cut is {k} cm, a sixth of the side."
+    if volume:
+        return _length(f"{start} How much can the box hold at most, in cm³?", 16 * k ** 3, _without([k * side * side, 4 * k * k, 8 * k ** 3, 27 * k ** 3], 16 * k ** 3), why)
+    return _length(f"{start} How large should the squares be so that the box holds as much as possible? Answer in cm.", k, _without([2 * k, 3 * k, 6 * k, 4 * k], k), why)
+
+
+def _ext_price(rng: Rng) -> Made:
+    b, p, income = rng.pick([5, 10, 20, 25, 50]), rng.int(2, 12), rng.int(0, 1)
+    a = 2 * b * p
+    why = f"The income is {_f(f'p({a} - {b}p)')}. Its derivative {_f(f'{a} - {2 * b}p')} is 0 at {p}."
+    start = f"At a price of {_f('p')} dollars, a shop sells {_f(f'{a} - {b}p')} pieces."
+    if income:
+        return _length(f"{start} How much can it take in at most, in dollars?", b * p * p, _without([a * p, a, 2 * b * p * p, p], b * p * p), why)
+    return _length(f"{start} Which price brings in the most, in dollars?", p, _without([2 * p, a, b * p, p + 1], p), why)
+
+
+def _ext_grow(rng: Rng) -> Made:
+    s, r, cube = rng.int(2, 9), rng.int(2, 5), rng.int(0, 1)
+    thing, what, unit, right = ("cube", "volume", "cm³", 3 * s * s * r) if cube else ("square", "area", "cm²", 2 * s * r)
+    rule = f"3s^2 {DOT} s' = 3 {DOT} {s}^2 {DOT} {r}" if cube else f"2s {DOT} s' = 2 {DOT} {s} {DOT} {r}"
+    ask = f"The side of a {thing} grows by {r} cm per second. How fast does its {what} grow when the side is {s} cm, in {unit} per second?"
+    return _length(ask, right, _without([right // r, s * s * r, s ** 3 if cube else s * s, right + r], right), f"Take the derivative by the time: {_f(rule)}.")
+
+
+def _ext_ladder(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 26)
+    r = rng.int(1, 3)
+    ask = f"A ladder leans against a wall. Its foot {_f('x')} slides away from the wall by {r} m per second. What is {_f(f'y{chr(39)}')}, the speed of its top, when {_f(f'x = {a}')}?"
+    speed = _tall(f"{a} {DOT} {r}", str(b))
+    why = f"{_f(f'2x {DOT} x{chr(39)} + 2y {DOT} y{chr(39)} = 0')}, and at this moment {_f(f'y = {b}')}. So {_f(f'y{chr(39)} = -{speed}')}."
+    return _fraction_answer(ask, f"x^2 + y^2 = {c * c}", -a * r, b, [(a * r, b), (-b * r, a), (-r, 1), (-a * r, c)], why)
+
+
+def _ext_estimate(rng: Rng) -> Made:
+    n, d = rng.int(2, 12), _nonzero(rng, -3, 3)
+    sign = "-" if d < 0 else "+"
+    why = f"The slope of the root at {_f(str(n * n))} is {_f(_over(1, 2 * n))}. So it's about {_f(f'{n} {sign} {_over(abs(d), 2 * n)}')}."
+    return _fraction_answer(f"Use the tangent at {_f(f'x = {n * n}')}. About how large is this root? Answer with a fraction.", f"\\sqrt{{{n * n + d}}}", 2 * n * n + d, 2 * n,
+                            [(2 * n * n - d, 2 * n), (n * n + d, n), (n + d, 1), (2 * n * n + d, 4 * n)], why)
+
+
+def _ext_newton(rng: Rng) -> Made:
+    s, d = rng.int(2, 6), _nonzero(rng, -3, 3)
+    a = s * s + d
+    step = _tall(f"{s}^2 - {a}", f"2 {DOT} {s}")
+    why = f"{_f(f'{s} - {step}')}. The next guess is where the tangent meets the axis."
+    return _fraction_answer(f"Start at {_f(f'x = {s}')} and take one step of Newton's method. Where do you land?", f"f(x) = x^2 - {a}", s * s + a, 2 * s,
+                            [(3 * s * s - a, 2 * s), (s * s - a, 2 * s), (s * s + a, s), (a, 1)], why)
+
+
+def _ext_fight(rng: Rng) -> Made:
+    a, b, top, low = rng.int(1, 9), rng.int(2, 9), rng.int(0, 2), rng.int(0, 1)
+    above = [f"\\sin({_in_front(a)}x)", f"e^{{{_in_front(a)}x}} - 1", f"\\ln(1 + {_in_front(a)}x)"][top]
+    below = [f"{b}x", f"\\sin({b}x)"][low]
+    why = f"Zero over zero, so the slopes at 0 decide: {a} above and {b} below."
+    return _fraction_answer("What is this limit?", f"\\lim_{{x \\to 0}} {_tall(above, below)}", a, b, [(b, a), (0, 1), (1, 1), (a, 1), (a * b, 1)], why)
+
+
+def _ext_marginal(rng: Rng) -> Made:
+    fixed, a, b, x = 100 * rng.int(1, 9), rng.int(2, 20), rng.int(1, 5), rng.int(2, 20)
+    right = a + 2 * b * x
+    why = f"The derivative is {_f(_poly(2 * b, a))}. The {fixed} don't matter for one more piece."
+    ask = f"Making {_f('x')} pieces costs this many dollars. About how much does one more piece cost when you already make {x}? Use the derivative."
+    return _whole(ask, f"C(x) = {_poly(b, a, fixed)}", right, _without([a + b * x, right + fixed, 2 * b * x, fixed + a * x + b * x * x], right), why)
+
+
+def _ext_profit(rng: Rng) -> Made:
+    k, b, m, fixed = rng.int(5, 40), rng.int(2, 30), rng.int(1, 3), 10 * rng.int(1, 20)
+    a = b + 2 * m * k
+    given = f"R(x) = {_poly(-m, a, 0)}, \\qquad C(x) = {_poly(b, fixed)}"
+    why = f"Marginal revenue equals marginal cost: {_f(f'{_poly(-2 * m, a)} = {b}')}."
+    return _whole(f"This is what {_f('x')} pieces bring in, and what they cost. For how many pieces is the profit the largest?", given, k, _without([2 * k, a // (2 * m), b, fixed], k), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -3654,6 +3808,23 @@ KINDS: dict[str, Kind] = {
     "der-inverse": Kind("derivatives", "Curves and inverses", "advanced", _der_inverse),
     "der-second": Kind("derivatives", "Slopes of slopes", "entry", _der_second),
     "der-stop": Kind("derivatives", "Slopes of slopes", "intermediate", _der_stop),
+    "ext-slope": Kind("extremes", "Shapes", "entry", _ext_slope),
+    "ext-place": Kind("extremes", "Shapes", "entry", _ext_place),
+    "ext-height": Kind("extremes", "Shapes", "intermediate", _ext_height),
+    "ext-inflection": Kind("extremes", "Shapes", "entry", _ext_inflection),
+    "ext-bend": Kind("extremes", "Shapes", "intermediate", _ext_bend),
+    "ext-ends": Kind("extremes", "Largest and smallest", "intermediate", _ext_ends),
+    "ext-mean": Kind("extremes", "Largest and smallest", "intermediate", _ext_mean),
+    "ext-product": Kind("extremes", "Best shapes and prices", "entry", _ext_product),
+    "ext-box": Kind("extremes", "Best shapes and prices", "intermediate", _ext_box),
+    "ext-price": Kind("extremes", "Best shapes and prices", "entry", _ext_price),
+    "ext-grow": Kind("extremes", "Speeds that belong together", "entry", _ext_grow),
+    "ext-ladder": Kind("extremes", "Speeds that belong together", "advanced", _ext_ladder),
+    "ext-estimate": Kind("extremes", "Tangents at work", "intermediate", _ext_estimate),
+    "ext-newton": Kind("extremes", "Tangents at work", "intermediate", _ext_newton),
+    "ext-fight": Kind("extremes", "Tangents at work", "entry", _ext_fight),
+    "ext-marginal": Kind("extremes", "Money", "entry", _ext_marginal),
+    "ext-profit": Kind("extremes", "Money", "intermediate", _ext_profit),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

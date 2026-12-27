@@ -7,7 +7,7 @@ from typing import Callable
 
 from ..errors import MathConvergenceError, MathDomainError, MathLimitError, MathUnsolvedError
 from .algebra import (NEG_INF, as_fraction, coefficients, factor_poly, poly_diff, poly_div, poly_expr, poly_mul, poly_of,
-                      simplify, solve, together)
+                      simplify, together)
 from .expr import (E, HALF, INF, MINUS, ONE, TWO, ZERO, Expr, add, compile_real, div, evalf, expand, fn, has, is_int, is_num, is_zero, letters, mul, neg,
                    num, power, same_value, split_coef, sub, subs, sym, walk)
 
@@ -461,6 +461,9 @@ def _wild(e: Expr, x: str, at: Expr, side: int) -> bool:
     for t in walk(e):
         if t.kind == "f" and t.name in ("sin", "cos", "tan") and has(t, x):
             if has(at, "#inf"):
+                n = _near(compile_real(t.args[0]), x, evalf(at), 1 if split_coef(at)[0] > 0 else -1)
+                if len(n) == 3 and abs(n[2] - n[1]) <= abs(n[1] - n[0]) / 2:  # the angle settles, as in sin(1/x)
+                    continue
                 return True
             for s in [side] if side else [1, -1]:
                 n = _near(compile_real(t.args[0]), x, evalf(at), s)
@@ -766,25 +769,4 @@ def ode(e: Expr, x0: float, y0: float, x1: float, steps: int) -> list[tuple[floa
     return out
 
 
-def extremes(e: Expr, x: str) -> list[tuple[Expr | float, Expr | float, str]]:
-    """Where the derivative is zero: the point, the value there (floats when there is no exact one), and ``minimum``, ``maximum`` or ``flat``."""
-    d = simplify(diff(e, x))
-    found = solve(d, ZERO, x)
-    if found.periodic or found.everything:
-        raise MathUnsolvedError("There are endlessly many such points.", hint="Draw it to see them.")
-    out = []
-    run = compile_real(d)
-    points = sorted([*((evalf(p), p) for p in found.exact), *((v, v) for v in found.rounded)], key=lambda t: t[0])
-    marks = [at for at, _ in points]
-    for at, p in points:
-        gap = min([1.0, *(abs(at - m) for m in marks if m != at)]) / 2
-        try:
-            a, b = run({x: at - gap}), run({x: at + gap})
-        except MathDomainError:
-            a = b = 0.0
-        value = simplify(subs(e, {x: p})) if isinstance(p, Expr) else evalf(e, {x: p})
-        out.append((p, value, "minimum" if a < 0 < b else "maximum" if a > 0 > b else "flat"))
-    return out
-
-
-__all__ = ["APART", "conjugate", "definite", "diff", "extremes", "integrate", "limit", "nsolve", "ode", "quad", "rationalized", "taylor"]
+__all__ = ["APART", "conjugate", "definite", "diff", "integrate", "limit", "nsolve", "ode", "quad", "rationalized", "taylor"]

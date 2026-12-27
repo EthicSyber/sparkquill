@@ -240,6 +240,10 @@ Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `
 
 `diff(x^2*sin(x))` takes a derivative and names each rule on the way. `diff(x^5, x, 2)` takes the second one. `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and with a point at the end, it gives the number: `implicit(x^2 + y^2 = 25, (3, 4))`. `tangent` and `normal` give the lines along and across a curve: `tangent(x^2, 3)`, `tangent(x^2 + y^2 = 25, (3, 4))`, `normal(x^2, 1)`. `logdiff(x^x)` takes the logarithm first.
 
+The shape of a curve comes from its derivatives. `climbs(x^3 - 3x)` says where it goes up, `bends(x^3 - 3x)` where the bend changes, and `extremes(x^3 - 3x)` where the hills and valleys are, each with a table of signs or values. With two ends, `extremes(x^3 - 3x, -3, 2)` gives the smallest and the largest value between them. `sketch(x^2/(x - 1))` goes through all of it: domain, zeros, symmetry, asymptotes, hills, valleys and inflection points.
+
+Four tools use tangents. `meanvalue(x^3, 0, 2)` finds the place with the average slope, `linearize(sqrt(x), 4, 4.1)` estimates a value, `newton(x^2 - 2, 1)` slides down to a zero step by step, and `lhopital((1 - cos(x))/x^2, x, 0)` takes the derivatives of top and bottom until a limit gives in.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

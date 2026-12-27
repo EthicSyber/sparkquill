@@ -1673,6 +1673,1462 @@
       "answer": "D",
       "category": "CA15: Every rule on one page",
       "explanation": "It's its own slope."
+    },
+    {
+      "id": "ca16-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a curve climb?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the curve is above 0"
+        },
+        {
+          "id": "B",
+          "text": "Where its derivative is above 0"
+        },
+        {
+          "id": "C",
+          "text": "Where its derivative grows"
+        },
+        {
+          "id": "D",
+          "text": "Where its derivative is 0"
+        }
+      ],
+      "answer": "B",
+      "category": "CA16: Up or down",
+      "explanation": "A slope above 0 goes up, however high or low the curve is."
+    },
+    {
+      "id": "ca16-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is one test number in each piece enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every piece has the same length"
+        },
+        {
+          "id": "B",
+          "text": "The derivative can't change its sign without a zero or a gap"
+        },
+        {
+          "id": "C",
+          "text": "The derivative is the same number in the whole piece"
+        },
+        {
+          "id": "D",
+          "text": "The curve is a line in each piece"
+        }
+      ],
+      "answer": "B",
+      "category": "CA16: Up or down",
+      "explanation": "The pieces end exactly at the zeros and gaps."
+    },
+    {
+      "id": "ca16-q3",
+      "type": "multiple-choice",
+      "prompt": "The derivative is $`(x - 3)^2`$. What does the curve do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It climbs everywhere, with a short rest at 3"
+        },
+        {
+          "id": "B",
+          "text": "It turns around at 3"
+        },
+        {
+          "id": "C",
+          "text": "It falls before 3 and climbs after it"
+        },
+        {
+          "id": "D",
+          "text": "It's level everywhere"
+        }
+      ],
+      "answer": "A",
+      "category": "CA16: Up or down",
+      "explanation": "A square is never below 0."
+    },
+    {
+      "id": "ca16-q4",
+      "type": "multiple-choice",
+      "prompt": "Which places cut the axis into pieces for your sign table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zeros of $`f'`$ and places where $`f'`$ has no value"
+        },
+        {
+          "id": "B",
+          "text": "Zeros of $`f`$"
+        },
+        {
+          "id": "C",
+          "text": "Only the zeros of $`f'`$"
+        },
+        {
+          "id": "D",
+          "text": "All whole numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "CA16: Up or down",
+      "explanation": "Around a gap the sign can change, too."
+    },
+    {
+      "id": "ca17-q1",
+      "type": "multiple-choice",
+      "prompt": "The slope changes from - to +. What's there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hill"
+        },
+        {
+          "id": "B",
+          "text": "A terrace"
+        },
+        {
+          "id": "C",
+          "text": "A gap"
+        },
+        {
+          "id": "D",
+          "text": "A valley"
+        }
+      ],
+      "answer": "D",
+      "category": "CA17: Hills and valleys",
+      "explanation": "First down, then up."
+    },
+    {
+      "id": "ca17-q2",
+      "type": "multiple-choice",
+      "prompt": "What does \"local maximum\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the highest place of the whole curve"
+        },
+        {
+          "id": "B",
+          "text": "The curve crosses the axis there"
+        },
+        {
+          "id": "C",
+          "text": "No place close by is higher"
+        },
+        {
+          "id": "D",
+          "text": "The slope is largest there"
+        }
+      ],
+      "answer": "C",
+      "category": "CA17: Hills and valleys",
+      "explanation": "Somewhere far away there may be a higher hill."
+    },
+    {
+      "id": "ca17-q3",
+      "type": "multiple-choice",
+      "prompt": "Which function has a valley without a level tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|x|`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA17: Hills and valleys",
+      "explanation": "It has a corner at 0."
+    },
+    {
+      "id": "ca17-q4",
+      "type": "multiple-choice",
+      "prompt": "You know that the hill is at $`x = 2`$. How do you get its height?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put 2 into $`f'`$"
+        },
+        {
+          "id": "B",
+          "text": "Put 2 into $`f`$"
+        },
+        {
+          "id": "C",
+          "text": "Solve $`f(x) = 2`$"
+        },
+        {
+          "id": "D",
+          "text": "Put 2 into $`f''`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA17: Hills and valleys",
+      "explanation": "In $`f'`$ you'd always get 0."
+    },
+    {
+      "id": "ca18-q1",
+      "type": "multiple-choice",
+      "prompt": "Where a curve bends upward, where is its tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Below the curve"
+        },
+        {
+          "id": "B",
+          "text": "Above the curve"
+        },
+        {
+          "id": "C",
+          "text": "It crosses the curve"
+        },
+        {
+          "id": "D",
+          "text": "There is none"
+        }
+      ],
+      "answer": "A",
+      "category": "CA18: Which way it bends",
+      "explanation": "A bowl lies on its tangents."
+    },
+    {
+      "id": "ca18-q2",
+      "type": "multiple-choice",
+      "prompt": "Prices still rise, but more slowly each month. What about the second derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's above 0"
+        },
+        {
+          "id": "B",
+          "text": "It's 0"
+        },
+        {
+          "id": "C",
+          "text": "It's larger than the first one"
+        },
+        {
+          "id": "D",
+          "text": "It's below 0"
+        }
+      ],
+      "answer": "D",
+      "category": "CA18: Which way it bends",
+      "explanation": "The slope is above 0, but it shrinks."
+    },
+    {
+      "id": "ca18-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f'(4) = 0`$ and $`f''(4) = 5`$. What's at 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hill"
+        },
+        {
+          "id": "B",
+          "text": "An inflection point"
+        },
+        {
+          "id": "C",
+          "text": "You can't tell"
+        },
+        {
+          "id": "D",
+          "text": "A valley"
+        }
+      ],
+      "answer": "D",
+      "category": "CA18: Which way it bends",
+      "explanation": "It's level and bends upward."
+    },
+    {
+      "id": "ca18-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes an inflection point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bend changes there"
+        },
+        {
+          "id": "B",
+          "text": "The slope is 0 there"
+        },
+        {
+          "id": "C",
+          "text": "The second derivative is 0 there, and nothing more"
+        },
+        {
+          "id": "D",
+          "text": "The curve crosses the axis there"
+        }
+      ],
+      "answer": "A",
+      "category": "CA18: Which way it bends",
+      "explanation": "For $`x^4`$, the second derivative is 0 at 0, but the bend stays the same."
+    },
+    {
+      "id": "ca19-q1",
+      "type": "multiple-choice",
+      "prompt": "You look for the largest value from $`a`$ to $`b`$. What's on the list besides level places and corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zeros"
+        },
+        {
+          "id": "B",
+          "text": "The two ends"
+        },
+        {
+          "id": "C",
+          "text": "The inflection points"
+        },
+        {
+          "id": "D",
+          "text": "The middle"
+        }
+      ],
+      "answer": "B",
+      "category": "CA19: The highest of all",
+      "explanation": "The curve may simply climb all the way to an end."
+    },
+    {
+      "id": "ca19-q2",
+      "type": "multiple-choice",
+      "prompt": "Which function has **no** largest value on its stretch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$ for $`0 \\le x \\le 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2`$ for $`0 < x < 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin x`$ for $`0 \\le x \\le 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`|x|`$ for $`-1 \\le x \\le 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA19: The highest of all",
+      "explanation": "It comes as close to 1 as you like, but the end is missing."
+    },
+    {
+      "id": "ca19-q3",
+      "type": "multiple-choice",
+      "prompt": "A curve without breaks has only one critical place, and it's a valley. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a lower place somewhere"
+        },
+        {
+          "id": "B",
+          "text": "It's the highest place of all"
+        },
+        {
+          "id": "C",
+          "text": "Nothing more"
+        },
+        {
+          "id": "D",
+          "text": "It's the lowest place of all"
+        }
+      ],
+      "answer": "D",
+      "category": "CA19: The highest of all",
+      "explanation": "The curve falls all the way to it and climbs ever after."
+    },
+    {
+      "id": "ca19-q4",
+      "type": "multiple-choice",
+      "prompt": "A level place lies outside the stretch you care about. What do you do with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare it, too"
+        },
+        {
+          "id": "B",
+          "text": "Leave it out"
+        },
+        {
+          "id": "C",
+          "text": "Use it instead of an end"
+        },
+        {
+          "id": "D",
+          "text": "Make the stretch longer"
+        }
+      ],
+      "answer": "B",
+      "category": "CA19: The highest of all",
+      "explanation": "Only places on the stretch count."
+    },
+    {
+      "id": "ca20-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f' < 0`$ and $`f'' > 0`$. What does the piece look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It falls more and more steeply"
+        },
+        {
+          "id": "B",
+          "text": "It climbs and flattens out"
+        },
+        {
+          "id": "C",
+          "text": "It falls and flattens out"
+        },
+        {
+          "id": "D",
+          "text": "It climbs more and more steeply"
+        }
+      ],
+      "answer": "C",
+      "category": "CA20: The whole picture",
+      "explanation": "The slope is below 0, but it grows toward 0."
+    },
+    {
+      "id": "ca20-q2",
+      "type": "multiple-choice",
+      "prompt": "A hill has the value 1 and a valley of the same function the value 5. How can that be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That's impossible"
+        },
+        {
+          "id": "B",
+          "text": "There's a break between them"
+        },
+        {
+          "id": "C",
+          "text": "The function is even"
+        },
+        {
+          "id": "D",
+          "text": "The hill is an inflection point"
+        }
+      ],
+      "answer": "B",
+      "category": "CA20: The whole picture",
+      "explanation": "Without a break, the curve would have to climb after the hill."
+    },
+    {
+      "id": "ca20-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does it help to know that a function is odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of the picture gives you the other half"
+        },
+        {
+          "id": "B",
+          "text": "It has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "It has no hills"
+        },
+        {
+          "id": "D",
+          "text": "It bends the same way everywhere"
+        }
+      ],
+      "answer": "A",
+      "category": "CA20: The whole picture",
+      "explanation": "Turn the right half around the origin."
+    },
+    {
+      "id": "ca20-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a wall at $`x = 3`$ mean for the sign table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, only zeros count"
+        },
+        {
+          "id": "B",
+          "text": "The derivative is 0 at 3"
+        },
+        {
+          "id": "C",
+          "text": "There's a valley at 3"
+        },
+        {
+          "id": "D",
+          "text": "The axis is cut at 3"
+        }
+      ],
+      "answer": "D",
+      "category": "CA20: The whole picture",
+      "explanation": "On the two sides of a wall, the signs can be different."
+    },
+    {
+      "id": "ca21-q1",
+      "type": "multiple-choice",
+      "prompt": "You drive 100 km in one hour. What do you know for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At some moment you went exactly 100 km/h"
+        },
+        {
+          "id": "B",
+          "text": "You always went 100 km/h"
+        },
+        {
+          "id": "C",
+          "text": "You never went faster than 100 km/h"
+        },
+        {
+          "id": "D",
+          "text": "You stopped at some moment"
+        }
+      ],
+      "answer": "A",
+      "category": "CA21: Somewhere in between",
+      "explanation": "That's the mean value theorem."
+    },
+    {
+      "id": "ca21-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the mean value theorem say in a picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some tangent is parallel to the line from end to end"
+        },
+        {
+          "id": "B",
+          "text": "Some tangent is level"
+        },
+        {
+          "id": "C",
+          "text": "The curve crosses the line from end to end"
+        },
+        {
+          "id": "D",
+          "text": "All tangents are parallel"
+        }
+      ],
+      "answer": "A",
+      "category": "CA21: Somewhere in between",
+      "explanation": "The slope there is the average slope."
+    },
+    {
+      "id": "ca21-q3",
+      "type": "multiple-choice",
+      "prompt": "Two functions have the same derivative everywhere. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They are the same"
+        },
+        {
+          "id": "B",
+          "text": "One is a multiple of the other"
+        },
+        {
+          "id": "C",
+          "text": "They differ only by a number"
+        },
+        {
+          "id": "D",
+          "text": "Both are lines"
+        }
+      ],
+      "answer": "C",
+      "category": "CA21: Somewhere in between",
+      "explanation": "Their difference has the slope 0, so it never changes."
+    },
+    {
+      "id": "ca21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the theorem work for $`|x|`$ from -1 to 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ends have different heights"
+        },
+        {
+          "id": "B",
+          "text": "There's a corner at 0"
+        },
+        {
+          "id": "C",
+          "text": "The function is never below 0"
+        },
+        {
+          "id": "D",
+          "text": "The stretch is too short"
+        }
+      ],
+      "answer": "B",
+      "category": "CA21: Somewhere in between",
+      "explanation": "The slope jumps from -1 to 1 and skips everything in between."
+    },
+    {
+      "id": "ca22-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you write down first after you've drawn and named everything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The derivative"
+        },
+        {
+          "id": "B",
+          "text": "A function for what should be largest or smallest"
+        },
+        {
+          "id": "C",
+          "text": "The answer"
+        },
+        {
+          "id": "D",
+          "text": "The second derivative"
+        }
+      ],
+      "answer": "B",
+      "category": "CA22: The best you can do",
+      "explanation": "Without the function there's nothing to take a derivative of."
+    },
+    {
+      "id": "ca22-q2",
+      "type": "multiple-choice",
+      "prompt": "You cut squares out of a sheet and fold a box. Why isn't the largest cut the best one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The box gets too low"
+        },
+        {
+          "id": "B",
+          "text": "The volume is always the same"
+        },
+        {
+          "id": "C",
+          "text": "The bottom gets too small"
+        },
+        {
+          "id": "D",
+          "text": "Large cuts are forbidden"
+        }
+      ],
+      "answer": "C",
+      "category": "CA22: The best you can do",
+      "explanation": "A high box with almost no bottom holds almost nothing."
+    },
+    {
+      "id": "ca22-q3",
+      "type": "multiple-choice",
+      "prompt": "You found the only level place. How can you be sure it's the largest value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first derivative is 0 there"
+        },
+        {
+          "id": "B",
+          "text": "The value is a whole number"
+        },
+        {
+          "id": "C",
+          "text": "The second derivative is below 0 there"
+        },
+        {
+          "id": "D",
+          "text": "The place is in the middle"
+        }
+      ],
+      "answer": "C",
+      "category": "CA22: The best you can do",
+      "explanation": "If it's the only one and it's a hill, nothing is higher."
+    },
+    {
+      "id": "ca22-q4",
+      "type": "multiple-choice",
+      "prompt": "The question is \"how large is the area?\", and you found $`x = 5`$. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "Put 5 into the derivative"
+        },
+        {
+          "id": "C",
+          "text": "Put 5 into the area"
+        },
+        {
+          "id": "D",
+          "text": "Take the root of 5"
+        }
+      ],
+      "answer": "C",
+      "category": "CA22: The best you can do",
+      "explanation": "The place isn't the value."
+    },
+    {
+      "id": "ca23-q1",
+      "type": "multiple-choice",
+      "prompt": "Your function has two letters. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the derivative by both"
+        },
+        {
+          "id": "B",
+          "text": "Set one of them to 0"
+        },
+        {
+          "id": "C",
+          "text": "Choose any number for one"
+        },
+        {
+          "id": "D",
+          "text": "Use the condition to replace one of them"
+        }
+      ],
+      "answer": "D",
+      "category": "CA23: Cans, fences and routes",
+      "explanation": "The condition ties the two letters together."
+    },
+    {
+      "id": "ca23-q2",
+      "type": "multiple-choice",
+      "prompt": "Which shape does a can have if it needs the least metal for its volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as high as it is wide"
+        },
+        {
+          "id": "B",
+          "text": "As flat as possible"
+        },
+        {
+          "id": "C",
+          "text": "As tall as possible"
+        },
+        {
+          "id": "D",
+          "text": "As high as it is wide"
+        }
+      ],
+      "answer": "D",
+      "category": "CA23: Cans, fences and routes",
+      "explanation": "The best height is $`2r`$."
+    },
+    {
+      "id": "ca23-q3",
+      "type": "multiple-choice",
+      "prompt": "Why may you look for the smallest **square** of a distance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the same number"
+        },
+        {
+          "id": "B",
+          "text": "It's smallest at the same place"
+        },
+        {
+          "id": "C",
+          "text": "Distances are always squares"
+        },
+        {
+          "id": "D",
+          "text": "It's always smaller"
+        }
+      ],
+      "answer": "B",
+      "category": "CA23: Cans, fences and routes",
+      "explanation": "The larger a distance, the larger its square."
+    },
+    {
+      "id": "ca23-q4",
+      "type": "multiple-choice",
+      "prompt": "You row slowly and walk fast. How does the best route change if you learn to row faster?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You land closer to the nearest point of the beach"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "You walk all the way"
+        },
+        {
+          "id": "D",
+          "text": "You land closer to the camp"
+        }
+      ],
+      "answer": "D",
+      "category": "CA23: Cans, fences and routes",
+      "explanation": "Then it pays to stay in the boat longer."
+    },
+    {
+      "id": "ca24-q1",
+      "type": "multiple-choice",
+      "prompt": "By what do you take the derivative in these problems?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By the time"
+        },
+        {
+          "id": "B",
+          "text": "By the largest letter"
+        },
+        {
+          "id": "C",
+          "text": "By the radius"
+        },
+        {
+          "id": "D",
+          "text": "By the number"
+        }
+      ],
+      "answer": "A",
+      "category": "CA24: One change drives another",
+      "explanation": "Everything that moves depends on the time."
+    },
+    {
+      "id": "ca24-q2",
+      "type": "multiple-choice",
+      "prompt": "When do you put in the numbers for the moment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Before the derivative"
+        },
+        {
+          "id": "B",
+          "text": "Never"
+        },
+        {
+          "id": "C",
+          "text": "After the derivative"
+        },
+        {
+          "id": "D",
+          "text": "When you write the equation"
+        }
+      ],
+      "answer": "C",
+      "category": "CA24: One change drives another",
+      "explanation": "A number doesn't move, so its derivative would be 0."
+    },
+    {
+      "id": "ca24-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`y^2`$ by the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2y \\cdot \\frac{dy}{dt}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{dy}{dt}`$"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "B",
+      "category": "CA24: One change drives another",
+      "explanation": "The chain rule adds how fast $`y`$ changes."
+    },
+    {
+      "id": "ca24-q4",
+      "type": "multiple-choice",
+      "prompt": "Air flows into a balloon at a steady rate. What does its radius do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows more and more slowly"
+        },
+        {
+          "id": "B",
+          "text": "It grows at a steady rate"
+        },
+        {
+          "id": "C",
+          "text": "It grows faster and faster"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "A",
+      "category": "CA24: One change drives another",
+      "explanation": "The same air has to cover a larger and larger skin."
+    },
+    {
+      "id": "ca25-q1",
+      "type": "multiple-choice",
+      "prompt": "What stands in for the curve near a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The x-axis"
+        },
+        {
+          "id": "B",
+          "text": "Its derivative's graph"
+        },
+        {
+          "id": "C",
+          "text": "The line from end to end"
+        },
+        {
+          "id": "D",
+          "text": "Its tangent"
+        }
+      ],
+      "answer": "D",
+      "category": "CA25: Close enough",
+      "explanation": "Close by, you can hardly tell them apart."
+    },
+    {
+      "id": "ca25-q2",
+      "type": "multiple-choice",
+      "prompt": "A curve bends downward. How is the estimate with the tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bit too small"
+        },
+        {
+          "id": "B",
+          "text": "Exact"
+        },
+        {
+          "id": "C",
+          "text": "Always 0"
+        },
+        {
+          "id": "D",
+          "text": "A bit too large"
+        }
+      ],
+      "answer": "D",
+      "category": "CA25: Close enough",
+      "explanation": "The tangent lies above the curve."
+    },
+    {
+      "id": "ca25-q3",
+      "type": "multiple-choice",
+      "prompt": "About how large is $`(1 + x)^{10}`$ for a tiny $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + 10x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + x^{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA25: Close enough",
+      "explanation": "The slope at 0 is 10."
+    },
+    {
+      "id": "ca25-q4",
+      "type": "multiple-choice",
+      "prompt": "The side of a square is off by 1%. By about how much is the area off?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1%"
+        },
+        {
+          "id": "B",
+          "text": "4%"
+        },
+        {
+          "id": "C",
+          "text": "0.01%"
+        },
+        {
+          "id": "D",
+          "text": "2%"
+        }
+      ],
+      "answer": "D",
+      "category": "CA25: Close enough",
+      "explanation": "The power 2 multiplies the percentage by 2."
+    },
+    {
+      "id": "ca26-q1",
+      "type": "multiple-choice",
+      "prompt": "Where's the next guess in Newton's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the tangent meets the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "Where the curve meets the y-axis"
+        },
+        {
+          "id": "C",
+          "text": "In the middle of the last two guesses"
+        },
+        {
+          "id": "D",
+          "text": "Where the tangent is level"
+        }
+      ],
+      "answer": "A",
+      "category": "CA26: Newton's shortcut",
+      "explanation": "A line's zero is easy to find."
+    },
+    {
+      "id": "ca26-q2",
+      "type": "multiple-choice",
+      "prompt": "Your guess has 3 correct digits, and you're close to the zero. About how many will the next one have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "C",
+      "category": "CA26: Newton's shortcut",
+      "explanation": "Near the zero, each step doubles the number of correct digits."
+    },
+    {
+      "id": "ca26-q3",
+      "type": "multiple-choice",
+      "prompt": "When does a step fail completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the guess is a fraction"
+        },
+        {
+          "id": "B",
+          "text": "When the curve is above 0"
+        },
+        {
+          "id": "C",
+          "text": "When the tangent is level"
+        },
+        {
+          "id": "D",
+          "text": "When the guess is below 0"
+        }
+      ],
+      "answer": "C",
+      "category": "CA26: Newton's shortcut",
+      "explanation": "A level line never meets the axis, and you'd divide by 0."
+    },
+    {
+      "id": "ca26-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you prepare $`\\sin x = 2 - x`$ for Newton's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f(x) = \\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f(x) = 2 - x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f(x) = \\sin x \\cdot (2 - x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f(x) = \\sin x + x - 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA26: Newton's shortcut",
+      "explanation": "The method looks for a zero, so bring everything to one side."
+    },
+    {
+      "id": "ca27-q1",
+      "type": "multiple-choice",
+      "prompt": "For which form may you use L'Hôpital's rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{0}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{0}{0}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{\\infty}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA27: When limits fight",
+      "explanation": "The other one is infinity over infinity."
+    },
+    {
+      "id": "ca27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the rule do with top and bottom?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses the quotient rule"
+        },
+        {
+          "id": "B",
+          "text": "It swaps them"
+        },
+        {
+          "id": "C",
+          "text": "It takes the derivative of each one separately"
+        },
+        {
+          "id": "D",
+          "text": "It multiplies them"
+        }
+      ],
+      "answer": "C",
+      "category": "CA27: When limits fight",
+      "explanation": "The two slopes are compared."
+    },
+    {
+      "id": "ca27-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is the largest for very large $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{50}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\ln x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA27: When limits fight",
+      "explanation": "Exponentials beat every power in the end."
+    },
+    {
+      "id": "ca27-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you start with $`x \\cdot \\ln x`$ as $`x`$ goes to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Say it's 0, because one factor is"
+        },
+        {
+          "id": "B",
+          "text": "Use the product rule"
+        },
+        {
+          "id": "C",
+          "text": "Write it as $`\\frac{\\ln x}{\\frac{1}{x}}`$"
+        },
+        {
+          "id": "D",
+          "text": "Put in 0"
+        }
+      ],
+      "answer": "C",
+      "category": "CA27: When limits fight",
+      "explanation": "The rule needs a fraction."
+    },
+    {
+      "id": "ca28-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the marginal cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What a piece costs on average"
+        },
+        {
+          "id": "B",
+          "text": "About what one more piece costs"
+        },
+        {
+          "id": "C",
+          "text": "The cost of the first piece"
+        },
+        {
+          "id": "D",
+          "text": "The rent"
+        }
+      ],
+      "answer": "B",
+      "category": "CA28: One more",
+      "explanation": "It's the derivative of the cost."
+    },
+    {
+      "id": "ca28-q2",
+      "type": "multiple-choice",
+      "prompt": "One more piece brings in 8 dollars and costs 11. What should you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Make more"
+        },
+        {
+          "id": "B",
+          "text": "Change nothing"
+        },
+        {
+          "id": "C",
+          "text": "Make as many as possible"
+        },
+        {
+          "id": "D",
+          "text": "Make fewer"
+        }
+      ],
+      "answer": "D",
+      "category": "CA28: One more",
+      "explanation": "The last pieces cost more than they bring in."
+    },
+    {
+      "id": "ca28-q3",
+      "type": "multiple-choice",
+      "prompt": "The rent goes up. How does the best number of pieces change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets larger"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It gets smaller"
+        },
+        {
+          "id": "D",
+          "text": "It becomes 0"
+        }
+      ],
+      "answer": "B",
+      "category": "CA28: One more",
+      "explanation": "The derivative of a fixed cost is 0. Only the profit gets smaller."
+    },
+    {
+      "id": "ca28-q4",
+      "type": "multiple-choice",
+      "prompt": "Your average grade is 80, and the next test is a 90. What happens to the average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes down"
+        },
+        {
+          "id": "B",
+          "text": "It goes up"
+        },
+        {
+          "id": "C",
+          "text": "It stays at 80"
+        },
+        {
+          "id": "D",
+          "text": "It becomes 90"
+        }
+      ],
+      "answer": "B",
+      "category": "CA28: One more",
+      "explanation": "A new value above the average pulls it up. It's the same with average costs."
+    },
+    {
+      "id": "ca29-q1",
+      "type": "multiple-choice",
+      "prompt": "Which idea is behind estimates, Newton's method and L'Hôpital's rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every curve is a line"
+        },
+        {
+          "id": "B",
+          "text": "Near a point, a curve is almost its tangent"
+        },
+        {
+          "id": "C",
+          "text": "Every function has a zero"
+        },
+        {
+          "id": "D",
+          "text": "The second derivative is always 0"
+        }
+      ],
+      "answer": "B",
+      "category": "CA29: Derivatives at work",
+      "explanation": "All three replace a curve by its tangent."
+    },
+    {
+      "id": "ca29-q2",
+      "type": "multiple-choice",
+      "prompt": "A question asks for the largest value **from 0 to 10**. What must you not forget?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zeros of $`f`$"
+        },
+        {
+          "id": "B",
+          "text": "The values at 0 and 10"
+        },
+        {
+          "id": "C",
+          "text": "The second derivative"
+        },
+        {
+          "id": "D",
+          "text": "The average"
+        }
+      ],
+      "answer": "B",
+      "category": "CA29: Derivatives at work",
+      "explanation": "The largest value may be at an end."
+    },
+    {
+      "id": "ca29-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one tells you whether a level place is a hill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f''(x) < 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f(x) > 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f'(x) > 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f''(x) = 0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA29: Derivatives at work",
+      "explanation": "It's level and bends downward."
+    },
+    {
+      "id": "ca29-q4",
+      "type": "multiple-choice",
+      "prompt": "The question gives you a speed and asks for another speed. What's the way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An equation, then its derivative by the time"
+        },
+        {
+          "id": "B",
+          "text": "Newton's method"
+        },
+        {
+          "id": "C",
+          "text": "L'Hôpital's rule"
+        },
+        {
+          "id": "D",
+          "text": "The second derivative test"
+        }
+      ],
+      "answer": "A",
+      "category": "CA29: Derivatives at work",
+      "explanation": "The equation ties the two things together, and its derivative ties their speeds."
     }
   ]
 }

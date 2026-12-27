@@ -731,12 +731,75 @@ export const TOOLS = [
   },
   {
     "name": "extremes",
-    "call": "extremes(expression)",
+    "call": "extremes(expression, from, to)",
     "topic": "Calculus",
-    "about": "Where the slope is zero: minimum, maximum or flat.",
+    "about": "Hills and valleys. With two ends, the lowest and the highest value between them.",
     "example": "extremes(x^3 - 3x)",
     "least": 1,
+    "most": 3
+  },
+  {
+    "name": "climbs",
+    "call": "climbs(expression)",
+    "topic": "Calculus",
+    "about": "Where a curve climbs, and in a table where it falls.",
+    "example": "climbs(x^3 - 3x)",
+    "least": 1,
     "most": 1
+  },
+  {
+    "name": "bends",
+    "call": "bends(expression)",
+    "topic": "Calculus",
+    "about": "The inflection points, and which way a curve bends.",
+    "example": "bends(x^3 - 3x)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "sketch",
+    "call": "sketch(expression)",
+    "topic": "Calculus",
+    "about": "Everything that helps to draw a curve, in one table.",
+    "example": "sketch(x^3 - 3x)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "meanvalue",
+    "call": "meanvalue(expression, from, to)",
+    "topic": "Calculus",
+    "about": "Where the slope is as large as it is on average.",
+    "example": "meanvalue(x^2, 1, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "linearize",
+    "call": "linearize(expression, at, value)",
+    "topic": "Calculus",
+    "about": "The tangent as a stand-in for a function close to a place.",
+    "example": "linearize(sqrt(x), 4, 4.1)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "newton",
+    "call": "newton(equation, start, times)",
+    "topic": "Calculus",
+    "about": "A zero with Newton's method, step by step.",
+    "example": "newton(x^2 - 2, 1)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "lhopital",
+    "call": "lhopital(expression, letter, value, side)",
+    "topic": "Calculus",
+    "about": "A limit with L'Hôpital's rule: derivatives above and below.",
+    "example": "lhopital(sin(x)/x, x, 0)",
+    "least": 2,
+    "most": 4
   },
   {
     "name": "tangent",

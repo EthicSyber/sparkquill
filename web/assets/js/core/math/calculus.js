@@ -5,7 +5,7 @@
 import { MathConvergenceError, MathDomainError, MathLimitError, MathUnsolvedError } from '../errors.js';
 import { Q, sortBy } from './rational.js';
 // prettier-ignore
-import { NEG_INF, asFraction, coefficients, factorPoly, onlyThese, polyDiff, polyDiv, polyExpr, polyMul, polyOf, simplify, solve,
+import { NEG_INF, asFraction, coefficients, factorPoly, onlyThese, polyDiff, polyDiv, polyExpr, polyMul, polyOf, simplify,
   together } from './algebra.js';
 // prettier-ignore
 import { E, HALF, INF, MINUS, ONE, TWO, ZERO, add, compileReal, div, evalf, expand, fn, has, isInt, isNum, isZero, letters, mul, neg, num, power,
@@ -519,7 +519,10 @@ function atAGap(a, b, at, side) {
 function isWild(e, x, at, side) {
   return [...walk(e)].some((t) => {
     if (!isWave(t) || !has(t, x)) return false;
-    if (isEndless(at)) return true;
+    if (isEndless(at)) {
+      const n = near(compileReal(t.args[0]), x, evalf(at), splitCoef(at)[0].sign);
+      return n.length < 3 || abs(n[2] - n[1]) > abs(n[1] - n[0]) / 2; // or the angle settles, as in sin(1/x)
+    }
     return (side ? [side] : [1, -1]).some((s) => {
       const n = near(compileReal(t.args[0]), x, evalf(at), s).map(abs);
       return n.length > 0 && n[2] > n[1] * 1.05 && n[1] * 1.05 > n[0] && n[2] > 3;
@@ -805,26 +808,4 @@ export function ode(e, x0, y0, x1, steps) {
     out.push([x, y]);
   }
   return out;
-}
-
-/** Where the derivative is zero: the point, the value there, and `minimum`, `maximum` or `flat`. */
-export function extremes(e, x) {
-  const d = simplify(diff(e, x));
-  const found = solve(d, ZERO, x);
-  if (found.periodic || found.everything) {
-    throw new MathUnsolvedError('There are endlessly many such points.', { hint: 'Draw it to see them.' });
-  }
-  const run = compileReal(d);
-  const place = (p) => (typeof p === 'number' ? p : evalf(p));
-  const points = sortBy([...found.exact, ...found.rounded], (p) => [place(p)]);
-  const marks = points.map(place);
-  return points.map((p, k) => {
-    const at = marks[k];
-    const gap = Math.min(1, ...marks.filter((m) => m !== at).map((m) => abs(at - m))) / 2;
-    const [a, b] = attempt(() => [run({ [x]: at - gap }), run({ [x]: at + gap })], MathDomainError) || [0, 0];
-    let kind = 'flat';
-    if (a < 0 && b > 0) kind = 'minimum';
-    else if (a > 0 && b < 0) kind = 'maximum';
-    return [p, typeof p === 'number' ? evalf(e, { [x]: p }) : simplify(subs(e, { [x]: p })), kind]; // numbers when there is no exact point
-  });
 }

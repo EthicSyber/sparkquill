@@ -340,7 +340,9 @@ def _factor_many(e: Expr, steps: list | None = None) -> Expr:
         if low:
             shared.append(power(sym(name), num(low)))
     c = content(e)
-    out = mul(num(c), *shared)
+    # e^x or sin(x) in every term
+    more = _share([{k: v for k, v in _pieces(t)[1].items() if v[0].kind in "f^"} for t in e.args])
+    out = mul(num(c), *shared, *(power(f, num(n)) for f, n in more.values()))
     rest = expand(div(e, out))
     steps = [] if steps is None else steps
 
@@ -351,6 +353,11 @@ def _factor_many(e: Expr, steps: list | None = None) -> Expr:
         steps.append((f"Take out {_by(out)}, which is in every term.", tree_of(mul(out, rest))))
     if rest.kind != "+" or not all(k.kind in "ns+*^" for k in walk(rest)) or len(rest.args) > MAX_TERMS:
         return mul(out, rest)
+    if len(letters(rest)) == 1 and poly_of(rest, letters(rest)[0]):
+        found = factor(rest)
+        if found.key != rest.key:
+            steps.append(("Factor what is left.", tree_of(mul(out, found))))
+        return mul(out, found)
     names = letters(rest)
     for name in names:
         groups = _groups(rest, name)
@@ -1198,7 +1205,7 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
     if right.key == "0":
         out.start = left.key
     once = None if has(low, x) or poly_of(top, x) is not None or coefficients(top, x) else _in_one_place(left, right, x)
-    found = _undo(*once, x, out, 0) if once else _solve_zero(top, x, out, 0)
+    found = _undo(*once, x, out, 0) if once else _zeros(top, x, out)
     for e in found:
         if has(e, "#i"):
             continue
@@ -1370,7 +1377,7 @@ def _in_one_place(left: Expr, right: Expr, x: str) -> tuple[Expr, Expr] | None:
 def _always_equal(left: Expr, right: Expr, x: str, out: Solutions) -> None:
     """Both sides are the same: every number solves it, if both sides have a value there."""
     try:
-        marks = _borders((left, right), x) if letters(add(left, right)) == [x] else []
+        marks = borders((left, right), x) if letters(add(left, right)) == [x] else []
     except (MathDomainError, MathLimitError, MathUnsolvedError):
         marks = []
     if any(letters(e) for e, _ in marks):  # it repeats forever
@@ -1454,6 +1461,20 @@ def _fits_float(left: Expr, right: Expr, x: str, v: float) -> bool:
         return abs(a - b) <= 1e-6 * max(1.0, abs(a), abs(b))
     except MathDomainError:
         return False
+
+
+def _zeros(f: Expr, x: str, out: Solutions) -> list[Expr]:
+    """What makes ``f`` zero, as it stands or as a product."""
+    steps, rounded = len(out.steps), len(out.rounded)
+    try:
+        return _solve_zero(f, x, out, 0)
+    except MathUnsolvedError:
+        g = factor(f) if letters(f) == [x] else f
+        if g.kind != "*" or g.key == f.key:
+            raise
+        del out.steps[steps:], out.rounded[rounded:]
+        out.steps.append(("Factor it.", equation(g, ZERO)))
+        return _solve_zero(g, x, out, 0)
 
 
 def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
@@ -1875,11 +1896,13 @@ def _same_base(left: Expr, right: Expr, x: str, out: Solutions) -> tuple[Expr, E
 
 
 def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
-    """Solve ``f = v`` where ``x`` is in one place, by undoing one thing after another."""
+    """Solve ``f = v`` by undoing one thing after another. Where ``x`` turns up in two places, the other methods go on."""
     say = out.steps.append
     for _ in range(40):
         if f.key == x:
             return [simplify(v)]
+        if f.kind in "+*" and sum(has(t, x) for t in f.args) > 1:
+            return _solve_zero(expand(sub(f, v)), x, out, depth + 1)
         if f.kind == "+":
             rest = add(*(t for t in f.args if not has(t, x)))
             f = next(t for t in f.args if has(t, x))
@@ -2065,7 +2088,7 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None, end
         if lines is None and marks:
             out.steps += [*inner.steps, ("The two sides are equal there. Between those points, one side stays larger, so test one number in each part.", None)]
     # points where f stops being defined count as borders too
-    for e, may in _borders((left, right), x):
+    for e, may in borders((left, right), x):
         marks.setdefault(e.key, (e, may and bool(holds(evalf(e))) and _has_value(left, right, x, e)))
     out.ranges = _ranges(sorted(marks.values(), key=lambda m: evalf(m[0])), holds)
     if len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf":
@@ -2081,7 +2104,7 @@ def _repeating(left: Expr, right: Expr, op: str, x: str, inner: Solutions, ends,
         raise MathUnsolvedError("SparkQuill can't solve this inequality.", hint="Draw it to see where it holds.")
     low, high, low_in, high_in = ends or (ZERO, turn, True, False)
     marks = {e.key: (e, op in ("<=", ">=")) for e in trig.in_range(inner.exact, low, high, True, True)}
-    for e, may in _borders((left, right), x):
+    for e, may in borders((left, right), x):
         for v in trig.in_range([e], low, high, True, True):
             marks.setdefault(v.key, (v, may and bool(holds(evalf(v))) and _has_value(left, right, x, v)))
     if inner.exact:
@@ -2137,7 +2160,7 @@ def combine(kind: str, parts: list[Solutions], x: str) -> Solutions:
     return out
 
 
-def _borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
+def borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
     """Where a part of the sides stops having a value, and whether it may still have one right there."""
     out: dict[str, tuple[Expr, bool]] = {}
     for t in (t for side in sides for t in walk(side)):

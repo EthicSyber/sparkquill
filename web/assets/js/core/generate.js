@@ -4453,6 +4453,194 @@ function derStop(rng) {
   return length(ask, t, without([2 * t, v, b * t * t, t + 1], t), why);
 }
 
+function extSlope(rng) {
+  const p = rng.int(-6, 4);
+  const q = p + rng.int(2, 6);
+  const rising = rng.int(0, 1);
+  const k = rising ? 2 : -2;
+  const curve = poly([k, (0 - 3 * k * (p + q)) / 2, 3 * k * p * q, 0]);
+  const right = `${p} < x < ${q}`;
+  const wrong = [`x < ${p}`, `x > ${q}`, `${0 - q} < x < ${0 - p}`, `${p - 1} < x < ${q + 1}`, `${p} < x < ${q + 2}`];
+  const [word, signs] = rising ? ['fall', 'below'] : ['climb', 'above'];
+  const slope = p && q ? `${3 * k}${bracket(1, -p)}${bracket(1, -q)}` : poly([3 * k, -3 * k * (p + q), 3 * k * p * q]);
+  const why = `The derivative is ${f(slope)}. It's ${signs} 0 between ${f(p)} and ${f(q)}.`;
+  return math(`Where does this function ${word}?`, `f(x) = ${curve}`, right, right, without(wrong, right), why);
+}
+
+function extPlace(rng) {
+  const p = rng.int(-6, 4);
+  const q = p + 2 * rng.int(1, 3);
+  const [hill, c] = [rng.int(0, 1), rng.int(-9, 9)];
+  const [right, other] = hill ? [p, q] : [q, p];
+  const [word, turn] = hill ? ['hill', 'from + to -'] : ['valley', 'from - to +'];
+  const why = `The derivative is 0 at ${f(p)} and ${f(q)}. At ${f(right)}, its sign changes ${turn}.`;
+  const curve = `f(x) = ${poly([2, -3 * (p + q), 6 * p * q, c])}`;
+  return whole(`At which ${f('x')} does this function have its ${word}?`, curve, right, without([other, (p + q) / 2, 0 - right, c], right), why);
+}
+
+function extHeight(rng) {
+  const [p, c, hill] = [rng.int(1, 4), rng.int(-9, 9), rng.int(0, 1)];
+  const [at, size, word] = hill ? [-p, 2 * p ** 3, 'hill'] : [p, -2 * p ** 3, 'valley'];
+  const why = `The ${word} is at ${f(`x = ${at}`)}. Put that into ${f('f')}, not into ${f("f'")}.`;
+  const curve = `f(x) = ${poly([1, 0, -3 * p * p, c])}`;
+  return whole(`What is the value of this function at its ${word}?`, curve, c + size, without([c - size, at, 0, c], c + size), why);
+}
+
+function extInflection(rng) {
+  const [p, b, c] = [nonzero(rng, -6, 6), rng.int(-9, 9), rng.int(-9, 9)];
+  const why = `The second derivative is ${f(poly([6, -6 * p]))}. It changes its sign at ${f(p)}.`;
+  const curve = `y = ${poly([1, -3 * p, b, c])}`;
+  return whole(`At which ${f('x')} is the inflection point of this curve?`, curve, p, without([-p, 3 * p, 2 * p, 0], p), why);
+}
+
+function extBend(rng) {
+  const [p, up, c] = [rng.int(1, 5), rng.int(0, 1), rng.int(-9, 9)];
+  const k = up ? -1 : 1;
+  const right = `-${p} < x < ${p}`;
+  const wrong = [`x > ${p}`, `x < -${p}`, `-${2 * p} < x < ${2 * p}`, 'x < 0'];
+  const why = `The second derivative is ${f(poly([12 * k, 0, -12 * k * p * p]))}. It's ${up ? 'above' : 'below'} 0 between ${f(-p)} and ${f(p)}.`;
+  const curve = `y = ${poly([k, 0, -6 * k * p * p, 0, c])}`;
+  return math(`Where does this curve bend ${up ? 'upward' : 'downward'}?`, curve, right, right, wrong, why);
+}
+
+function extEnds(rng) {
+  const [p, left, more, c, largest] = [nonzero(rng, -4, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-9, 9), rng.int(0, 1)];
+  const [a, b] = [p - left, p + left + more];
+  const at = (x) => x * x - 2 * p * x + c;
+  const right = largest ? at(b) : at(p);
+  const values = [a, p, b].map((x) => f(`f(${x}) = ${at(x)}`));
+  const why = `It's level at ${f(`x = ${p}`)}. Compare: ${values[0]}, ${values[1]} and ${values[2]}.`;
+  const ask = `What is the ${largest ? 'largest' : 'smallest'} value of this function from ${f(a)} to ${f(b)}?`;
+  const wrong = [at(a), largest ? at(p) : at(b), largest ? b : p, c];
+  return whole(ask, `f(x) = ${poly([1, -2 * p, c])}`, right, without(wrong, right), why);
+}
+
+function extMean(rng) {
+  const [a, k, b] = [nonzero(rng, -3, 3), rng.int(-5, 4), nonzero(rng, -9, 9)];
+  const end = k + rng.int(1, 6);
+  const slope = a * (k + end) + b;
+  const why = `The average slope is ${f(slope)}, and the slope is ${f(poly([2 * a, b]))}. For a parabola, the place is always in the middle.`;
+  const ask = `At which ${f('x')} between ${f(k)} and ${f(end)} does this function have its average slope from ${f(k)} to ${f(end)}?`;
+  return fractionOf(ask, `f(x) = ${poly([a, b, 0])}`, k + end, 2, [[end - k, 2], ...wholes(slope, k, end)], why);
+}
+
+function extProduct(rng) {
+  const [k, river] = [rng.int(3, 20), rng.int(0, 1)];
+  if (river) {
+    const why = `With the sides ${f('x')} and ${f(`${4 * k} - 2x`)}, the area is ${f(`${4 * k}x - 2x^2`)}. The best ${f('x')} is ${k}.`;
+    const ask = `You have ${4 * k} m of fence for a rectangular field at a river. The river side needs no fence. How large can the field be, in m²?`;
+    return length(ask, 2 * k * k, without([k * k, 4 * k * k, 4 * k, k], 2 * k * k), why);
+  }
+  const why = `The product is ${f(`x(${2 * k} - x)`)}, and its derivative ${f(`${2 * k} - 2x`)} is 0 at ${k}.`;
+  const wrong = [2 * k, 2 * k * k, k * (k - 1), k * k - 4];
+  return length(`Two numbers add up to ${2 * k}. How large can their product be?`, k * k, without(wrong, k * k), why);
+}
+
+function extBox(rng) {
+  const [k, volume] = [rng.int(1, 6), rng.int(0, 1)];
+  const side = 6 * k;
+  const start = `You cut a square from each corner of a sheet of ${side} cm by ${side} cm and fold up the sides.`;
+  const [rule, slope] = [f(`V(x) = x(${side} - 2x)^2`), f(`V'(x) = (${side} - 2x)(${side} - 6x)`)];
+  const why = `The volume is ${rule}, and ${slope}. So the best cut is ${k} cm, a sixth of the side.`;
+  if (volume) {
+    const right = 16 * k ** 3;
+    return length(`${start} How much can the box hold at most, in cm³?`, right, without([k * side * side, 4 * k * k, 8 * k ** 3, 27 * k ** 3], right), why);
+  }
+  const ask = `${start} How large should the squares be so that the box holds as much as possible? Answer in cm.`;
+  return length(ask, k, without([2 * k, 3 * k, 6 * k, 4 * k], k), why);
+}
+
+function extPrice(rng) {
+  const [b, p, income] = [rng.pick([5, 10, 20, 25, 50]), rng.int(2, 12), rng.int(0, 1)];
+  const a = 2 * b * p;
+  const why = `The income is ${f(`p(${a} - ${b}p)`)}. Its derivative ${f(`${a} - ${2 * b}p`)} is 0 at ${p}.`;
+  const start = `At a price of ${f('p')} dollars, a shop sells ${f(`${a} - ${b}p`)} pieces.`;
+  if (income) {
+    const right = b * p * p;
+    return length(`${start} How much can it take in at most, in dollars?`, right, without([a * p, a, 2 * b * p * p, p], right), why);
+  }
+  return length(`${start} Which price brings in the most, in dollars?`, p, without([2 * p, a, b * p, p + 1], p), why);
+}
+
+function extGrow(rng) {
+  const [s, r, cube] = [rng.int(2, 9), rng.int(2, 5), rng.int(0, 1)];
+  const [thing, what, unit, right] = cube ? ['cube', 'volume', 'cm³', 3 * s * s * r] : ['square', 'area', 'cm²', 2 * s * r];
+  const rule = cube ? `3s^2 ${DOT} s' = 3 ${DOT} ${s}^2 ${DOT} ${r}` : `2s ${DOT} s' = 2 ${DOT} ${s} ${DOT} ${r}`;
+  const ask = `The side of a ${thing} grows by ${r} cm per second. How fast does its ${what} grow when the side is ${s} cm, in ${unit} per second?`;
+  const wrong = [right / r, s * s * r, cube ? s ** 3 : s * s, right + r];
+  return length(ask, right, without(wrong, right), `Take the derivative by the time: ${f(rule)}.`);
+}
+
+function extLadder(rng) {
+  const [a, b, c] = triple(rng, 26);
+  const r = rng.int(1, 3);
+  const foot = `Its foot ${f('x')} slides away from the wall by ${r} m per second.`;
+  const ask = `A ladder leans against a wall. ${foot} What is ${f("y'")}, the speed of its top, when ${f(`x = ${a}`)}?`;
+  const rule = f(`2x ${DOT} x' + 2y ${DOT} y' = 0`);
+  const why = `${rule}, and at this moment ${f(`y = ${b}`)}. So ${f(`y' = -${tall(`${a} ${DOT} ${r}`, b)}`)}.`;
+  const wrong = [
+    [a * r, b],
+    [-b * r, a],
+    [-r, 1],
+    [-a * r, c],
+  ];
+  return fractionOf(ask, `x^2 + y^2 = ${c * c}`, -a * r, b, wrong, why);
+}
+
+function extEstimate(rng) {
+  const [n, d] = [rng.int(2, 12), nonzero(rng, -3, 3)];
+  const about = f(`${n} ${d < 0 ? '-' : '+'} ${over(abs(d), 2 * n)}`);
+  const why = `The slope of the root at ${f(n * n)} is ${f(over(1, 2 * n))}. So it's about ${about}.`;
+  const wrong = [
+    [2 * n * n - d, 2 * n],
+    [n * n + d, n],
+    [n + d, 1],
+    [2 * n * n + d, 4 * n],
+  ];
+  const ask = `Use the tangent at ${f(`x = ${n * n}`)}. About how large is this root? Answer with a fraction.`;
+  return fractionOf(ask, `\\sqrt{${n * n + d}}`, 2 * n * n + d, 2 * n, wrong, why);
+}
+
+function extNewton(rng) {
+  const [s, d] = [rng.int(2, 6), nonzero(rng, -3, 3)];
+  const a = s * s + d;
+  const why = `${f(`${s} - ${tall(`${s}^2 - ${a}`, `2 ${DOT} ${s}`)}`)}. The next guess is where the tangent meets the axis.`;
+  const wrong = [
+    [3 * s * s - a, 2 * s],
+    [s * s - a, 2 * s],
+    [s * s + a, s],
+    [a, 1],
+  ];
+  const ask = `Start at ${f(`x = ${s}`)} and take one step of Newton's method. Where do you land?`;
+  return fractionOf(ask, `f(x) = x^2 - ${a}`, s * s + a, 2 * s, wrong, why);
+}
+
+function extFight(rng) {
+  const [a, b, top, low] = [rng.int(1, 9), rng.int(2, 9), rng.int(0, 2), rng.int(0, 1)];
+  const above = [`\\sin(${inFront(a)}x)`, `e^{${inFront(a)}x} - 1`, `\\ln(1 + ${inFront(a)}x)`][top];
+  const below = [`${b}x`, `\\sin(${b}x)`][low];
+  const why = `Zero over zero, so the slopes at 0 decide: ${a} above and ${b} below.`;
+  return fractionOf('What is this limit?', `\\lim_{x \\to 0} ${tall(above, below)}`, a, b, [[b, a], ...wholes(0, 1, a, a * b)], why);
+}
+
+function extMarginal(rng) {
+  const [fixed, a, b, x] = [100 * rng.int(1, 9), rng.int(2, 20), rng.int(1, 5), rng.int(2, 20)];
+  const right = a + 2 * b * x;
+  const why = `The derivative is ${f(poly([2 * b, a]))}. The ${fixed} don't matter for one more piece.`;
+  const ask = `Making ${f('x')} pieces costs this many dollars. About how much does one more piece cost when you already make ${x}? Use the derivative.`;
+  const wrong = [a + b * x, right + fixed, 2 * b * x, fixed + a * x + b * x * x];
+  return whole(ask, `C(x) = ${poly([b, a, fixed])}`, right, without(wrong, right), why);
+}
+
+function extProfit(rng) {
+  const [k, b, m, fixed] = [rng.int(5, 40), rng.int(2, 30), rng.int(1, 3), 10 * rng.int(1, 20)];
+  const a = b + 2 * m * k;
+  const given = `R(x) = ${poly([-m, a, 0])}, \\qquad C(x) = ${poly([b, fixed])}`;
+  const why = `Marginal revenue equals marginal cost: ${f(`${poly([-2 * m, a])} = ${b}`)}.`;
+  const ask = `This is what ${f('x')} pieces bring in, and what they cost. For how many pieces is the profit the largest?`;
+  return whole(ask, given, k, without([2 * k, Math.floor(a / (2 * m)), b, fixed], k), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -4983,6 +5171,23 @@ export const KINDS = Object.freeze({
   'der-inverse': kind('derivatives', 'Curves and inverses', 'advanced', derInverse),
   'der-second': kind('derivatives', 'Slopes of slopes', 'entry', derSecond),
   'der-stop': kind('derivatives', 'Slopes of slopes', 'intermediate', derStop),
+  'ext-slope': kind('extremes', 'Shapes', 'entry', extSlope),
+  'ext-place': kind('extremes', 'Shapes', 'entry', extPlace),
+  'ext-height': kind('extremes', 'Shapes', 'intermediate', extHeight),
+  'ext-inflection': kind('extremes', 'Shapes', 'entry', extInflection),
+  'ext-bend': kind('extremes', 'Shapes', 'intermediate', extBend),
+  'ext-ends': kind('extremes', 'Largest and smallest', 'intermediate', extEnds),
+  'ext-mean': kind('extremes', 'Largest and smallest', 'intermediate', extMean),
+  'ext-product': kind('extremes', 'Best shapes and prices', 'entry', extProduct),
+  'ext-box': kind('extremes', 'Best shapes and prices', 'intermediate', extBox),
+  'ext-price': kind('extremes', 'Best shapes and prices', 'entry', extPrice),
+  'ext-grow': kind('extremes', 'Speeds that belong together', 'entry', extGrow),
+  'ext-ladder': kind('extremes', 'Speeds that belong together', 'advanced', extLadder),
+  'ext-estimate': kind('extremes', 'Tangents at work', 'intermediate', extEstimate),
+  'ext-newton': kind('extremes', 'Tangents at work', 'intermediate', extNewton),
+  'ext-fight': kind('extremes', 'Tangents at work', 'entry', extFight),
+  'ext-marginal': kind('extremes', 'Money', 'entry', extMarginal),
+  'ext-profit': kind('extremes', 'Money', 'intermediate', extProfit),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

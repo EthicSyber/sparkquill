@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.50.0] - 2026-12-27
+
+### Added
+
+- **Calculus, unit 2: what derivatives are good for**, with 14 lessons, CA16 to CA29: up or down, hills and valleys, which way a curve bends, the highest of all, the whole picture, the mean value theorem, the best shape and the best price, cans and routes, speeds that depend on each other, estimates with a tangent, Newton's method, L'Hôpital's rule, marginal cost, and a review.
+- **Derivatives at work**, a deck of 66 questions with typed answers, 56 more questions in the lesson quiz, and 15 achievements.
+- **Endless hills and valleys**: seventeen kinds of questions with new numbers on every run, on the site and with `sparkquill generate extremes`.
+- **New math tools about the shape of a curve**: `climbs` and `bends` make the table of signs, `sketch` puts everything about a curve into one table, `meanvalue` finds the place with the average slope, `linearize` estimates with a tangent, `newton` shows every step of Newton's method, and `lhopital` every round of L'Hôpital's rule.
+- `extremes` takes two ends and gives the smallest and the largest value between them, with the list of places it compared: `extremes(x^3 - 3x, -3, 2)`.
+- `solve` can do more equations with a common factor, such as `diff(x*e^x) = 0`.
+
+### Fixed
+
+- `solve` left out answers or gave wrong ones when an absolute value, a logarithm, a sine or a root had two terms with x inside, as in `abs(x^2 - 2x) = 3`. Now it goes on with the equation inside.
+- `extremes` stopped with an error when the derivative was 0 at a place without a curve, as for `x^2 - 8ln(x)`. Now it leaves out such places.
+- The note about n says so when some whole numbers would put a negative number under a root, as in `sin(x^2) = 0`.
+- `limit(x*sin(1/x), x, inf)` is 1. The math tools took it for a wave that never settles.
+
 ## [2.49.0] - 2026-12-27
 
 ### Added
@@ -2757,7 +2775,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.49.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...HEAD
+[2.50.0]: https://github.com/EthicSyber/sparkquill/compare/v2.49.0...v2.50.0
 [2.49.0]: https://github.com/EthicSyber/sparkquill/compare/v2.48.0...v2.49.0
 [2.48.0]: https://github.com/EthicSyber/sparkquill/compare/v2.47.0...v2.48.0
 [2.47.0]: https://github.com/EthicSyber/sparkquill/compare/v2.46.0...v2.47.0

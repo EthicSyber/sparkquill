@@ -1199,6 +1199,13 @@ tangent(x^2 + y^2 = 25, (1, 1)) | tangent(x^2 + y^2 = 25) | tangent(x^3 + y^3 = 
 normal(cbrt(x), 0) | normal(x*y = 6, (2, 3)) | implicit(x^2 + y^2 = 25) | implicit(x^2 + y^2 = 25, (3, 4)) | implicit(x^2 + y^2 = 25, (5, 0)) | implicit(x^2 + y^2 = 25, (3, 5)) | implicit(x^3 + y^3 = 6x*y) | implicit(sin(x*y) = x)
 implicit(x = 3) | implicit(x^2 = y^2, (0, 0)) | implicit(x^2 + 1) | implicit(e^y = x) | implicit(y^5 + y = x) | implicit(x^2*y + x*y^2 = 6, (1, 2)) | implicit(sqrt(x) + sqrt(y) = 3, (4, 1)) | implicit(x^2 + z^2 = 1)
 logdiff(x^x) | logdiff(x^sin(x)) | logdiff((x + 1)^3*sqrt(x)/(x^2 + 1)) | logdiff(x^2*e^x) | logdiff(5x) | logdiff(x + 1) | logdiff(sin(x)) | logdiff((2x - 1)^4/x^3)
+climbs(x^3 - 3x) | climbs(1/x) | climbs(ln(x)) | climbs(x*e^(-x)) | climbs(sin(x)) | climbs(5) | climbs(8ln(x) - x^2) | climbs(a*x^2)
+bends(x^3 - 6x^2 + 9x + 1) | bends(x^4) | bends(e^(-x^2)) | bends(2x + 1) | bends(sin(x)) | bends(x^2/(x - 1)) | extremes(x^2 - 8ln(x)) | extremes(cbrt(x)^2)
+extremes(x^3 - 3x, -3, 2) | extremes(2, 1, x^2) | extremes(sin(x), 0, 2pi) | extremes(1/x, -1, 1) | extremes(abs(sin(x)), 1, 4) | extremes(tan(x), 1, 2pi) | extremes(x^2, 3, 3) | extremes(sqrt(x^2 - 1), -2, 2)
+sketch(x^3 - 3x) | sketch(x^2/(x - 1)) | sketch(x*e^(-x)) | sketch(ln(x)/x) | meanvalue(x^3, 0, 2) | meanvalue(abs(x), -1, 2) | meanvalue(3x, 0, 1) | meanvalue(1/x, -1, 1)
+linearize(sqrt(x), 4, 4.1) | linearize(sin(x), 0) | linearize(abs(x), 0) | newton(x^2 - 2, 1) | newton(cos(x) = x, 1) | newton(x^3 - 2x + 2, 0) | newton(x^2 - 4x + 1, 2) | newton(x^2 - 2, 1, 99)
+lhopital((1 - cos(x))/x^2, x, 0) | lhopital(x*ln(x), x, 0, right) | lhopital((1 + 1/x)^x, x, inf) | lhopital(x^2/e^x, x, inf) | lhopital((x + 3)/(x + 1), x, 0) | limit(x*sin(1/x), x, inf) | solve(diff(x*e^x) = 0) | solve(2x*ln(x) + x = 0)
+solve(abs(x^2 - 2x) = 3) | solve(ln(x^2 - 3x) = 1) | solve(sin(x^2 - x) = 1/2) | solve(abs(x^3 - x) = 0) | solve(cbrt(x^2 - 2x) = 2) | solve(abs(x/(x + 1)) = 2) | factor(x^2*e^x + x*e^x) | factor(2x*sin(x) - sin(x))
 """
 
 #: (typed, right, form, tolerance)

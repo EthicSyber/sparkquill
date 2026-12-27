@@ -1763,6 +1763,26 @@
         "typed": "\\operatorname{extremes}\\left(x^{3} - 3x\\right)",
         "text": "[-1, 1]",
         "tex": "\\left[-1, 1\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "3(x + 1)(x - 1)",
+            "tex": "3 \\left(x + 1\\right) \\left(x - 1\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = -1 or x = 1",
+            "tex": "x = -1 \\text{ or } x = 1"
+          },
+          {
+            "say": "From plus to minus is a hill, and from minus to plus is a valley. Without a change of sign, it's neither."
+          }
+        ],
         "table": {
           "head": [
             "x",
@@ -1782,6 +1802,324 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "climbs(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(x^{3} - 3x\\right)",
+        "text": "x < -1 or x > 1",
+        "tex": "x < -1 \\text{ or } x > 1",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "3(x + 1)(x - 1)",
+            "tex": "3 \\left(x + 1\\right) \\left(x - 1\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = -1 or x = 1",
+            "tex": "x = -1 \\text{ or } x = 1"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "x < -1",
+              "above 0",
+              "climbs"
+            ],
+            [
+              "-1 < x < 1",
+              "below 0",
+              "falls"
+            ],
+            [
+              "x > 1",
+              "above 0",
+              "climbs"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bends(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(x^{3} - 3x\\right)",
+        "text": "[0]",
+        "tex": "\\left[0\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "6x",
+            "tex": "6x"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "Inflection point: (0, 0).",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "x < 0",
+              "below 0",
+              "downward"
+            ],
+            [
+              "x > 0",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sketch(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{sketch}\\left(x^{3} - 3x\\right)",
+        "text": "x^3 - 3x",
+        "tex": "x^{3} - 3x",
+        "steps": [
+          {
+            "say": "The derivative says where it climbs and falls.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "The second derivative says which way it bends.",
+            "text": "6x",
+            "tex": "6x"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "answer"
+          ],
+          "rows": [
+            [
+              "domain",
+              "all real numbers"
+            ],
+            [
+              "symmetry",
+              "the same after half a turn around the origin"
+            ],
+            [
+              "where it is 0",
+              "x = -sqrt(3) or x = 0 or x = sqrt(3)"
+            ],
+            [
+              "at x = 0",
+              "0"
+            ],
+            [
+              "asymptotes",
+              "none"
+            ],
+            [
+              "far to the left",
+              "-inf"
+            ],
+            [
+              "far to the right",
+              "inf"
+            ],
+            [
+              "climbs",
+              "x < -1 or x > 1"
+            ],
+            [
+              "falls",
+              "-1 < x < 1"
+            ],
+            [
+              "hills",
+              "(-1, 2)"
+            ],
+            [
+              "valleys",
+              "(1, -2)"
+            ],
+            [
+              "bends upward",
+              "x > 0"
+            ],
+            [
+              "bends downward",
+              "x < 0"
+            ],
+            [
+              "inflection points",
+              "(0, 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "meanvalue(x^2, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{meanvalue}\\left(x^{2}, 1, 5\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "The slope from end to end is the change of the value, divided by the change of the letter.",
+            "text": "(25 - 1)/(5 - 1) = 6",
+            "tex": "\\frac{25 - 1}{5 - 1} = 6"
+          },
+          {
+            "say": "Take the derivative.",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Where is it equal to that slope?",
+            "text": "2x = 6",
+            "tex": "2x = 6"
+          }
+        ],
+        "note": "There the tangent has the slope 6, just like the line from end to end."
+      }
+    },
+    {
+      "line": "linearize(sqrt(x), 4, 4.1)",
+      "result": {
+        "typed": "\\operatorname{linearize}\\left(\\sqrt{x}, 4, 4.1\\right)",
+        "text": "81/40",
+        "tex": "\\frac{81}{40}",
+        "decimal": "2.025",
+        "steps": [
+          {
+            "say": "At x = 4, the value is 2 and the slope is 1/4."
+          },
+          {
+            "say": "Close to that place, the tangent is almost the curve: the value plus the slope times the way you go.",
+            "text": "2 + (1/4)(x - 4)",
+            "tex": "2 + \\frac{1}{4} \\left(x - 4\\right)"
+          },
+          {
+            "say": "Put in x = 41/10.",
+            "text": "81/40",
+            "tex": "\\frac{81}{40}"
+          }
+        ],
+        "note": "The true value is about 2.024845673, so the tangent is off by 0.000154."
+      }
+    },
+    {
+      "line": "newton(x^2 - 2, 1)",
+      "result": {
+        "typed": "\\operatorname{newton}\\left(x^{2} - 2, 1\\right)",
+        "text": "1.414213562",
+        "tex": "1.414213562",
+        "steps": [
+          {
+            "say": "Each step goes down the tangent to the axis: take away the value divided by the slope.",
+            "text": "x - (x^2 - 2)/(2x)",
+            "tex": "x - \\frac{x^{2} - 2}{2x}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "value",
+            "slope",
+            "next"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "-1",
+              "2",
+              "1.5"
+            ],
+            [
+              "2",
+              "1.5",
+              "0.25",
+              "3",
+              "1.416666667"
+            ],
+            [
+              "3",
+              "1.416666667",
+              "0.006944444",
+              "2.833333",
+              "1.414215686"
+            ],
+            [
+              "4",
+              "1.414215686",
+              "0.000006007305",
+              "2.828431",
+              "1.414213562"
+            ],
+            [
+              "5",
+              "1.414213562",
+              "about 0",
+              "2.828427",
+              "1.414213562"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lhopital(sin(x)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{lhopital}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "It goes to 0/0. Take the derivative above and below, each on its own.",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Now it can be decided: let x go to 0.",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
       }
     },
     {
@@ -8291,6 +8629,21 @@
         "typed": "\\operatorname{extremes}\\left(x^{4} - x^{2} + x\\right)",
         "text": "[-0.8846461771]",
         "tex": "\\left[-0.8846461771\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "4x^3 - 2x + 1",
+            "tex": "4x^{3} - 2x + 1"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = -0.8846461771",
+            "tex": "x = -0.8846461771"
+          },
+          {
+            "say": "From plus to minus is a hill, and from minus to plus is a valley. Without a change of sign, it's neither."
+          }
+        ],
         "table": {
           "head": [
             "x",
@@ -43828,8 +44181,8 @@
       "line": "logdiff(x^2*e^x)",
       "result": {
         "typed": "\\operatorname{logdiff}\\left(x^{2}e^{x}\\right)",
-        "text": "x^2*e^x + 2x*e^x",
-        "tex": "x^{2}e^{x} + 2x e^{x}",
+        "text": "x*e^x*(x + 2)",
+        "tex": "x e^{x} \\left(x + 2\\right)",
         "steps": [
           {
             "say": "Take the logarithm of both sides.",
@@ -43858,8 +44211,8 @@
           },
           {
             "say": "Tidy up.",
-            "text": "x^2*e^x + 2x*e^x",
-            "tex": "x^{2}e^{x} + 2x e^{x}"
+            "text": "x*e^x*(x + 2)",
+            "tex": "x e^{x} \\left(x + 2\\right)"
           }
         ]
       }
@@ -43953,6 +44306,1974 @@
             "tex": "\\frac{\\left(2x + 3\\right) \\left(2x - 1\\right)^{3}}{x^{4}}"
           }
         ]
+      }
+    },
+    {
+      "line": "climbs(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(x^{3} - 3x\\right)",
+        "text": "x < -1 or x > 1",
+        "tex": "x < -1 \\text{ or } x > 1",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "3(x + 1)(x - 1)",
+            "tex": "3 \\left(x + 1\\right) \\left(x - 1\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = -1 or x = 1",
+            "tex": "x = -1 \\text{ or } x = 1"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "x < -1",
+              "above 0",
+              "climbs"
+            ],
+            [
+              "-1 < x < 1",
+              "below 0",
+              "falls"
+            ],
+            [
+              "x > 1",
+              "above 0",
+              "climbs"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(1/x)",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(\\frac{1}{x}\\right)",
+        "text": "nowhere",
+        "tex": "\\text{nowhere}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "-1/x^2",
+            "tex": "-\\frac{1}{x^{2}}"
+          },
+          {
+            "say": "It is never 0."
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve never climbs.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "x < 0",
+              "below 0",
+              "falls"
+            ],
+            [
+              "x > 0",
+              "below 0",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(ln(x))",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(\\ln\\left(x\\right)\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "1/x",
+            "tex": "\\frac{1}{x}"
+          },
+          {
+            "say": "It is never 0."
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "x > 0",
+              "above 0",
+              "climbs"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(x*e^(-x))",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(x e^{-x}\\right)",
+        "text": "x < 1",
+        "tex": "x < 1",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "(1 - x)/e^x",
+            "tex": "\\frac{1 - x}{e^{x}}"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "-(x - 1)/e^x",
+            "tex": "-\\frac{x - 1}{e^{x}}"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "x < 1",
+              "above 0",
+              "climbs"
+            ],
+            [
+              "x > 1",
+              "below 0",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(sin(x))",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "2pi*n - pi/2 < x < 2pi*n + pi/2",
+        "tex": "2 \\pi n - \\frac{\\pi}{2} < x < 2 \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "2pi*n - pi/2 < x < 2pi*n + pi/2",
+              "above 0",
+              "climbs"
+            ],
+            [
+              "2pi*n + pi/2 < x < 2pi*n + 3pi/2",
+              "below 0",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(5)",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(5\\right)",
+        "text": "nowhere",
+        "tex": "\\text{nowhere}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "The curve is level everywhere."
+      }
+    },
+    {
+      "line": "climbs(8ln(x) - x^2)",
+      "result": {
+        "typed": "\\operatorname{climbs}\\left(8 \\ln\\left(x\\right) - x^{2}\\right)",
+        "text": "0 < x < 2",
+        "tex": "0 < x < 2",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "8/x - 2x",
+            "tex": "\\frac{8}{x} - 2x"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "-2(x + 2)(x - 2)/x",
+            "tex": "-\\frac{2 \\left(x + 2\\right) \\left(x - 2\\right)}{x}"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve climbs there.",
+        "table": {
+          "head": [
+            "x",
+            "derivative",
+            "curve"
+          ],
+          "rows": [
+            [
+              "0 < x < 2",
+              "above 0",
+              "climbs"
+            ],
+            [
+              "x > 2",
+              "below 0",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "climbs(a*x^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can only get x on its own here when it has a plain number in front.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "bends(x^3 - 6x^2 + 9x + 1)",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(x^{3} - 6x^{2} + 9x + 1\\right)",
+        "text": "[2]",
+        "tex": "\\left[2\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 12x + 9",
+            "tex": "3x^{2} - 12x + 9"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "6x - 12",
+            "tex": "6x - 12"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "6(x - 2)",
+            "tex": "6 \\left(x - 2\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "Inflection point: (2, 3).",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "x < 2",
+              "below 0",
+              "downward"
+            ],
+            [
+              "x > 2",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bends(x^4)",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(x^{4}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "4x^3",
+            "tex": "4x^{3}"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "12x^2",
+            "tex": "12x^{2}"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The curve never changes the way it bends.",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "everywhere",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bends(e^(-x^2))",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(e^{-x^{2}}\\right)",
+        "text": "[-sqrt(2)/2, sqrt(2)/2]",
+        "tex": "\\left[-\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{2}}{2}\\right]",
+        "decimal": "-0.7071067812, 0.7071067812",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "-2x/e^(x^2)",
+            "tex": "-\\frac{2x}{e^{x^{2}}}"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "(4x^2 - 2)/e^(x^2)",
+            "tex": "\\frac{4x^{2} - 2}{e^{x^{2}}}"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "2(2x^2 - 1)/e^(x^2)",
+            "tex": "\\frac{2 \\left(2x^{2} - 1\\right)}{e^{x^{2}}}"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = -sqrt(2)/2 or x = sqrt(2)/2",
+            "tex": "x = -\\frac{\\sqrt{2}}{2} \\text{ or } x = \\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "Inflection points: (-sqrt(2)/2, 1/sqrt(e)), (sqrt(2)/2, 1/sqrt(e)).",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "x < -sqrt(2)/2",
+              "above 0",
+              "upward"
+            ],
+            [
+              "-sqrt(2)/2 < x < sqrt(2)/2",
+              "below 0",
+              "downward"
+            ],
+            [
+              "x > sqrt(2)/2",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bends(2x + 1)",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(2x + 1\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "A line doesn't bend."
+      }
+    },
+    {
+      "line": "bends(sin(x))",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "x = pi*n",
+        "tex": "x = \\pi n",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "There the curve changes the way it bends.",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "2pi*n < x < 2pi*n + pi",
+              "below 0",
+              "downward"
+            ],
+            [
+              "2pi*n + pi < x < 2pi*n + 2pi",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bends(x^2/(x - 1))",
+      "result": {
+        "typed": "\\operatorname{bends}\\left(\\frac{x^{2}}{x - 1}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "x*(x - 2)/(x - 1)^2",
+            "tex": "\\frac{x \\left(x - 2\\right)}{\\left(x - 1\\right)^{2}}"
+          },
+          {
+            "say": "Take the derivative once more.",
+            "text": "2/(x - 1)^3",
+            "tex": "\\frac{2}{\\left(x - 1\\right)^{3}}"
+          },
+          {
+            "say": "It is never 0."
+          },
+          {
+            "say": "Between those places the sign stays the same, so test one number in each part."
+          }
+        ],
+        "note": "The bending changes only where the curve breaks.",
+        "table": {
+          "head": [
+            "x",
+            "second derivative",
+            "bends"
+          ],
+          "rows": [
+            [
+              "x < 1",
+              "below 0",
+              "downward"
+            ],
+            [
+              "x > 1",
+              "above 0",
+              "upward"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(x^2 - 8ln(x))",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(x^{2} - 8 \\ln\\left(x\\right)\\right)",
+        "text": "[2]",
+        "tex": "\\left[2\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "2x - 8/x",
+            "tex": "2x - \\frac{8}{x}"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "2(x + 2)(x - 2)/x",
+            "tex": "\\frac{2 \\left(x + 2\\right) \\left(x - 2\\right)}{x}"
+          },
+          {
+            "say": "It is 0 here:",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "From plus to minus is a hill, and from minus to plus is a valley. Without a change of sign, it's neither."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "kind"
+          ],
+          "rows": [
+            [
+              "2",
+              "4 - 8ln(2)",
+              "minimum"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(cbrt(x)^2)",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(\\sqrt[3]{x}^{2}\\right)",
+        "text": "[0]",
+        "tex": "\\left[0\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "2/(3cbrt(x))",
+            "tex": "\\frac{2}{3 \\sqrt[3]{x}}"
+          },
+          {
+            "say": "It is never 0."
+          },
+          {
+            "say": "The curve has a corner or a tip where the derivative has no value. Such a place counts, too."
+          },
+          {
+            "say": "From plus to minus is a hill, and from minus to plus is a valley. Without a change of sign, it's neither."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "kind"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "minimum"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(x^3 - 3x, -3, 2)",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(x^{3} - 3x, -3, 2\\right)",
+        "text": "[-18, 2]",
+        "tex": "\\left[-18, 2\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Factor it, to see where it is 0.",
+            "text": "3(x + 1)(x - 1)",
+            "tex": "3 \\left(x + 1\\right) \\left(x - 1\\right)"
+          },
+          {
+            "say": "Between the ends, the slope is 0 here:",
+            "text": "x = -1 or x = 1",
+            "tex": "x = -1 \\text{ or } x = 1"
+          },
+          {
+            "say": "Work out the value at each of these places and at both ends, and compare."
+          }
+        ],
+        "note": "The smallest value is -18, at x = -3. The largest is 2, at x = -1 and 2.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "-3",
+              "-18",
+              "end, lowest"
+            ],
+            [
+              "-1",
+              "2",
+              "slope 0, highest"
+            ],
+            [
+              "1",
+              "-2",
+              "slope 0"
+            ],
+            [
+              "2",
+              "2",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(2, 1, x^2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two ends have to be numbers.",
+        "hint": "An example: extremes(x^3 - 3x, -3, 2)."
+      }
+    },
+    {
+      "line": "extremes(sin(x), 0, 2pi)",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(\\sin\\left(x\\right), 0, 2 \\pi\\right)",
+        "text": "[-1, 1]",
+        "tex": "\\left[-1, 1\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Between the ends, the slope is 0 here:",
+            "text": "x = pi/2 or x = 3pi/2",
+            "tex": "x = \\frac{\\pi}{2} \\text{ or } x = \\frac{3 \\pi}{2}"
+          },
+          {
+            "say": "Work out the value at each of these places and at both ends, and compare."
+          }
+        ],
+        "note": "The smallest value is -1, at x = 3pi/2. The largest is 1, at x = pi/2.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end"
+            ],
+            [
+              "pi/2",
+              "1",
+              "slope 0, highest"
+            ],
+            [
+              "3pi/2",
+              "-1",
+              "slope 0, lowest"
+            ],
+            [
+              "2pi",
+              "0",
+              "end"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(1/x, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "extremes(abs(sin(x)), 1, 4)",
+      "result": {
+        "typed": "\\operatorname{extremes}\\left(\\left|\\sin\\left(x\\right)\\right|, 1, 4\\right)",
+        "text": "[0, 1]",
+        "tex": "\\left[0, 1\\right]",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "cos(x)*sin(x)/abs(sin(x))",
+            "tex": "\\frac{\\cos\\left(x\\right) \\sin\\left(x\\right)}{\\left|\\sin\\left(x\\right)\\right|}"
+          },
+          {
+            "say": "Between the ends, the slope is 0 here:",
+            "text": "x = pi/2",
+            "tex": "x = \\frac{\\pi}{2}"
+          },
+          {
+            "say": "The curve has a corner or a tip where the derivative has no value. Such a place counts, too."
+          },
+          {
+            "say": "Work out the value at each of these places and at both ends, and compare."
+          }
+        ],
+        "note": "The smallest value is 0, at x = pi. The largest is 1, at x = pi/2.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "1",
+              "sin(1)",
+              "end"
+            ],
+            [
+              "pi/2",
+              "1",
+              "slope 0, highest"
+            ],
+            [
+              "pi",
+              "0",
+              "corner, lowest"
+            ],
+            [
+              "4",
+              "-sin(4)",
+              "end"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "extremes(tan(x), 1, 2pi)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = pi/2, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "extremes(x^2, 3, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two ends have to be different.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "extremes(sqrt(x^2 - 1), -2, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks between the two ends.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sketch(x^3 - 3x)",
+      "result": {
+        "typed": "\\operatorname{sketch}\\left(x^{3} - 3x\\right)",
+        "text": "x^3 - 3x",
+        "tex": "x^{3} - 3x",
+        "steps": [
+          {
+            "say": "The derivative says where it climbs and falls.",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "The second derivative says which way it bends.",
+            "text": "6x",
+            "tex": "6x"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "answer"
+          ],
+          "rows": [
+            [
+              "domain",
+              "all real numbers"
+            ],
+            [
+              "symmetry",
+              "the same after half a turn around the origin"
+            ],
+            [
+              "where it is 0",
+              "x = -sqrt(3) or x = 0 or x = sqrt(3)"
+            ],
+            [
+              "at x = 0",
+              "0"
+            ],
+            [
+              "asymptotes",
+              "none"
+            ],
+            [
+              "far to the left",
+              "-inf"
+            ],
+            [
+              "far to the right",
+              "inf"
+            ],
+            [
+              "climbs",
+              "x < -1 or x > 1"
+            ],
+            [
+              "falls",
+              "-1 < x < 1"
+            ],
+            [
+              "hills",
+              "(-1, 2)"
+            ],
+            [
+              "valleys",
+              "(1, -2)"
+            ],
+            [
+              "bends upward",
+              "x > 0"
+            ],
+            [
+              "bends downward",
+              "x < 0"
+            ],
+            [
+              "inflection points",
+              "(0, 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sketch(x^2/(x - 1))",
+      "result": {
+        "typed": "\\operatorname{sketch}\\left(\\frac{x^{2}}{x - 1}\\right)",
+        "text": "x^2/(x - 1)",
+        "tex": "\\frac{x^{2}}{x - 1}",
+        "steps": [
+          {
+            "say": "The derivative says where it climbs and falls.",
+            "text": "x*(x - 2)/(x - 1)^2",
+            "tex": "\\frac{x \\left(x - 2\\right)}{\\left(x - 1\\right)^{2}}"
+          },
+          {
+            "say": "The second derivative says which way it bends.",
+            "text": "2/(x - 1)^3",
+            "tex": "\\frac{2}{\\left(x - 1\\right)^{3}}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "answer"
+          ],
+          "rows": [
+            [
+              "domain",
+              "x != 1"
+            ],
+            [
+              "symmetry",
+              "none"
+            ],
+            [
+              "where it is 0",
+              "x = 0"
+            ],
+            [
+              "at x = 0",
+              "0"
+            ],
+            [
+              "asymptotes",
+              "x = 1, y = x + 1"
+            ],
+            [
+              "far to the left",
+              "-inf"
+            ],
+            [
+              "far to the right",
+              "inf"
+            ],
+            [
+              "climbs",
+              "x < 0 or x > 2"
+            ],
+            [
+              "falls",
+              "0 < x < 1 or 1 < x < 2"
+            ],
+            [
+              "hills",
+              "(0, 0)"
+            ],
+            [
+              "valleys",
+              "(2, 4)"
+            ],
+            [
+              "bends upward",
+              "x > 1"
+            ],
+            [
+              "bends downward",
+              "x < 1"
+            ],
+            [
+              "inflection points",
+              "none"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sketch(x*e^(-x))",
+      "result": {
+        "typed": "\\operatorname{sketch}\\left(x e^{-x}\\right)",
+        "text": "x/e^x",
+        "tex": "\\frac{x}{e^{x}}",
+        "steps": [
+          {
+            "say": "The derivative says where it climbs and falls.",
+            "text": "(1 - x)/e^x",
+            "tex": "\\frac{1 - x}{e^{x}}"
+          },
+          {
+            "say": "The second derivative says which way it bends.",
+            "text": "(x - 2)/e^x",
+            "tex": "\\frac{x - 2}{e^{x}}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "answer"
+          ],
+          "rows": [
+            [
+              "domain",
+              "all real numbers"
+            ],
+            [
+              "symmetry",
+              "none"
+            ],
+            [
+              "where it is 0",
+              "x = 0"
+            ],
+            [
+              "at x = 0",
+              "0"
+            ],
+            [
+              "far to the left",
+              "-inf"
+            ],
+            [
+              "far to the right",
+              "0"
+            ],
+            [
+              "climbs",
+              "x < 1"
+            ],
+            [
+              "falls",
+              "x > 1"
+            ],
+            [
+              "hills",
+              "(1, 1/e)"
+            ],
+            [
+              "valleys",
+              "none"
+            ],
+            [
+              "bends upward",
+              "x > 2"
+            ],
+            [
+              "bends downward",
+              "x < 2"
+            ],
+            [
+              "inflection points",
+              "(2, 2/e^2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sketch(ln(x)/x)",
+      "result": {
+        "typed": "\\operatorname{sketch}\\left(\\frac{\\ln\\left(x\\right)}{x}\\right)",
+        "text": "ln(x)/x",
+        "tex": "\\frac{\\ln\\left(x\\right)}{x}",
+        "steps": [
+          {
+            "say": "The derivative says where it climbs and falls.",
+            "text": "(1 - ln(x))/x^2",
+            "tex": "\\frac{1 - \\ln\\left(x\\right)}{x^{2}}"
+          },
+          {
+            "say": "The second derivative says which way it bends.",
+            "text": "(2ln(x) - 3)/x^3",
+            "tex": "\\frac{2 \\ln\\left(x\\right) - 3}{x^{3}}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "answer"
+          ],
+          "rows": [
+            [
+              "domain",
+              "x > 0"
+            ],
+            [
+              "symmetry",
+              "none"
+            ],
+            [
+              "where it is 0",
+              "x = 1"
+            ],
+            [
+              "far to the right",
+              "0"
+            ],
+            [
+              "climbs",
+              "0 < x < e"
+            ],
+            [
+              "falls",
+              "x > e"
+            ],
+            [
+              "hills",
+              "(e, 1/e)"
+            ],
+            [
+              "valleys",
+              "none"
+            ],
+            [
+              "bends upward",
+              "x > e*sqrt(e)"
+            ],
+            [
+              "bends downward",
+              "0 < x < e*sqrt(e)"
+            ],
+            [
+              "inflection points",
+              "(e*sqrt(e), 3/(2e*sqrt(e)))"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "meanvalue(x^3, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{meanvalue}\\left(x^{3}, 0, 2\\right)",
+        "text": "x = 2sqrt(3)/3",
+        "tex": "x = \\frac{2 \\sqrt{3}}{3}",
+        "decimal": "1.154700538",
+        "steps": [
+          {
+            "say": "The slope from end to end is the change of the value, divided by the change of the letter.",
+            "text": "(8 - 0)/(2 - 0) = 4",
+            "tex": "\\frac{8 - 0}{2 - 0} = 4"
+          },
+          {
+            "say": "Take the derivative.",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "Where is it equal to that slope?",
+            "text": "3x^2 = 4",
+            "tex": "3x^{2} = 4"
+          }
+        ],
+        "note": "There the tangent has the slope 4, just like the line from end to end."
+      }
+    },
+    {
+      "line": "meanvalue(abs(x), -1, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No place in between has the slope 1/3.",
+        "hint": "The curve needs a slope everywhere between the ends. Look for a corner or a jump."
+      }
+    },
+    {
+      "line": "meanvalue(3x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{meanvalue}\\left(3x, 0, 1\\right)",
+        "text": "0 < x < 1",
+        "tex": "0 < x < 1",
+        "steps": [
+          {
+            "say": "The slope from end to end is the change of the value, divided by the change of the letter.",
+            "text": "(3 - 0)/(1 - 0) = 3",
+            "tex": "\\frac{3 - 0}{1 - 0} = 3"
+          },
+          {
+            "say": "Take the derivative.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Where is it equal to that slope?",
+            "text": "3 = 3",
+            "tex": "3 = 3"
+          }
+        ],
+        "note": "On a line, the slope is the same everywhere."
+      }
+    },
+    {
+      "line": "meanvalue(1/x, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "linearize(sqrt(x), 4, 4.1)",
+      "result": {
+        "typed": "\\operatorname{linearize}\\left(\\sqrt{x}, 4, 4.1\\right)",
+        "text": "81/40",
+        "tex": "\\frac{81}{40}",
+        "decimal": "2.025",
+        "steps": [
+          {
+            "say": "At x = 4, the value is 2 and the slope is 1/4."
+          },
+          {
+            "say": "Close to that place, the tangent is almost the curve: the value plus the slope times the way you go.",
+            "text": "2 + (1/4)(x - 4)",
+            "tex": "2 + \\frac{1}{4} \\left(x - 4\\right)"
+          },
+          {
+            "say": "Put in x = 41/10.",
+            "text": "81/40",
+            "tex": "\\frac{81}{40}"
+          }
+        ],
+        "note": "The true value is about 2.024845673, so the tangent is off by 0.000154."
+      }
+    },
+    {
+      "line": "linearize(sin(x), 0)",
+      "result": {
+        "typed": "\\operatorname{linearize}\\left(\\sin\\left(x\\right), 0\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0 and the slope is 1."
+          },
+          {
+            "say": "Close to that place, the tangent is almost the curve: the value plus the slope times the way you go.",
+            "text": "x",
+            "tex": "x"
+          }
+        ],
+        "note": "A good stand-in for sin(x) as long as x is close to 0."
+      }
+    },
+    {
+      "line": "linearize(abs(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no tangent with a slope at x = 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "newton(x^2 - 2, 1)",
+      "result": {
+        "typed": "\\operatorname{newton}\\left(x^{2} - 2, 1\\right)",
+        "text": "1.414213562",
+        "tex": "1.414213562",
+        "steps": [
+          {
+            "say": "Each step goes down the tangent to the axis: take away the value divided by the slope.",
+            "text": "x - (x^2 - 2)/(2x)",
+            "tex": "x - \\frac{x^{2} - 2}{2x}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "value",
+            "slope",
+            "next"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "-1",
+              "2",
+              "1.5"
+            ],
+            [
+              "2",
+              "1.5",
+              "0.25",
+              "3",
+              "1.416666667"
+            ],
+            [
+              "3",
+              "1.416666667",
+              "0.006944444",
+              "2.833333",
+              "1.414215686"
+            ],
+            [
+              "4",
+              "1.414215686",
+              "0.000006007305",
+              "2.828431",
+              "1.414213562"
+            ],
+            [
+              "5",
+              "1.414213562",
+              "about 0",
+              "2.828427",
+              "1.414213562"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newton(cos(x) = x, 1)",
+      "result": {
+        "typed": "\\operatorname{newton}\\left(\\cos\\left(x\\right) = x, 1\\right)",
+        "text": "0.7390851332",
+        "tex": "0.7390851332",
+        "steps": [
+          {
+            "say": "Each step goes down the tangent to the axis: take away the value divided by the slope.",
+            "text": "x - (cos(x) - x)/(-sin(x) - 1)",
+            "tex": "x - \\frac{\\cos\\left(x\\right) - x}{-\\sin\\left(x\\right) - 1}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "value",
+            "slope",
+            "next"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "-0.4596977",
+              "-1.841471",
+              "0.7503638678"
+            ],
+            [
+              "2",
+              "0.7503638678",
+              "-0.01892307",
+              "-1.681905",
+              "0.7391128909"
+            ],
+            [
+              "3",
+              "0.7391128909",
+              "-0.0000464559",
+              "-1.673633",
+              "0.7390851334"
+            ],
+            [
+              "4",
+              "0.7390851334",
+              "about 0",
+              "-1.673612",
+              "0.7390851332"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newton(x^3 - 2x + 2, 0)",
+      "result": {
+        "typed": "\\operatorname{newton}\\left(x^{3} - 2x + 2, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each step goes down the tangent to the axis: take away the value divided by the slope.",
+            "text": "x - (x^3 - 2x + 2)/(3x^2 - 2)",
+            "tex": "x - \\frac{x^{3} - 2x + 2}{3x^{2} - 2}"
+          }
+        ],
+        "note": "The steps don't get any smaller. Start at another place.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "value",
+            "slope",
+            "next"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "2",
+              "-2",
+              "1"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "3",
+              "0",
+              "2",
+              "-2",
+              "1"
+            ],
+            [
+              "4",
+              "1",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "5",
+              "0",
+              "2",
+              "-2",
+              "1"
+            ],
+            [
+              "6",
+              "1",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newton(x^2 - 4x + 1, 2)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The tangent at x = 2 is level, so it never meets the axis.",
+        "hint": "Start at another place."
+      }
+    },
+    {
+      "line": "newton(x^2 - 2, 1, 99)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of steps has to be from 1 to 50.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "lhopital((1 - cos(x))/x^2, x, 0)",
+      "result": {
+        "typed": "\\operatorname{lhopital}\\left(\\frac{1 - \\cos\\left(x\\right)}{x^{2}}, x, 0\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "It goes to 0/0. Take the derivative above and below, each on its own.",
+            "text": "sin(x)/(2x)",
+            "tex": "\\frac{\\sin\\left(x\\right)}{2x}"
+          },
+          {
+            "say": "It goes to 0/0. Take the derivative above and below, each on its own.",
+            "text": "cos(x)/2",
+            "tex": "\\frac{\\cos\\left(x\\right)}{2}"
+          },
+          {
+            "say": "Now it can be decided: let x go to 0.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "lhopital(x*ln(x), x, 0, right)",
+      "result": {
+        "typed": "\\operatorname{lhopital}\\left(x \\ln\\left(x\\right), x, 0, r i g h t\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "One factor goes to 0 and the other one grows without end. Write the product as a fraction.",
+            "text": "ln(x)/(1/x)",
+            "tex": "\\frac{\\ln\\left(x\\right)}{\\frac{1}{x}}"
+          },
+          {
+            "say": "It goes to infinity over infinity. Take the derivative above and below, each on its own.",
+            "text": "1/x/(-1/x^2)",
+            "tex": "\\frac{\\frac{1}{x}}{-\\frac{1}{x^{2}}}"
+          },
+          {
+            "say": "Simplify.",
+            "text": "-x",
+            "tex": "-x"
+          },
+          {
+            "say": "Now it can be decided: let x go to 0.",
+            "text": "0",
+            "tex": "0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "lhopital((1 + 1/x)^x, x, inf)",
+      "result": {
+        "typed": "\\operatorname{lhopital}\\left(\\left(1 + \\frac{1}{x}\\right)^{x}, x, \\infty\\right)",
+        "text": "e",
+        "tex": "e",
+        "decimal": "2.718281828",
+        "steps": [
+          {
+            "say": "x is below and above. Take the logarithm first, and find the limit of that.",
+            "text": "x*ln(1 + 1/x)",
+            "tex": "x \\ln\\left(1 + \\frac{1}{x}\\right)"
+          },
+          {
+            "say": "One factor goes to 0 and the other one grows without end. Write the product as a fraction.",
+            "text": "ln(1 + 1/x)/(1/x)",
+            "tex": "\\frac{\\ln\\left(1 + \\frac{1}{x}\\right)}{\\frac{1}{x}}"
+          },
+          {
+            "say": "It goes to 0/0. Take the derivative above and below, each on its own.",
+            "text": "(-1/(x^2 + x))/(-1/x^2)",
+            "tex": "\\frac{-\\frac{1}{x^{2} + x}}{-\\frac{1}{x^{2}}}"
+          },
+          {
+            "say": "Simplify.",
+            "text": "x/(x + 1)",
+            "tex": "\\frac{x}{x + 1}"
+          },
+          {
+            "say": "It goes to infinity over infinity. Take the derivative above and below, each on its own.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now it can be decided: let x go to inf.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The logarithm goes to 1, so take e to that power.",
+            "text": "e^1 = e",
+            "tex": "e^{1} = e"
+          }
+        ]
+      }
+    },
+    {
+      "line": "lhopital(x^2/e^x, x, inf)",
+      "result": {
+        "typed": "\\operatorname{lhopital}\\left(\\frac{x^{2}}{e^{x}}, x, \\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "It goes to infinity over infinity. Take the derivative above and below, each on its own.",
+            "text": "2x/e^x",
+            "tex": "\\frac{2x}{e^{x}}"
+          },
+          {
+            "say": "It goes to infinity over infinity. Take the derivative above and below, each on its own.",
+            "text": "2/e^x",
+            "tex": "\\frac{2}{e^{x}}"
+          },
+          {
+            "say": "Now it can be decided: let x go to inf.",
+            "text": "0",
+            "tex": "0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "lhopital((x + 3)/(x + 1), x, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This isn't 0/0 or infinity over infinity, so the rule doesn't fit. The limit is 3.",
+        "hint": "An example: lhopital(sin(x)/x, x, 0)."
+      }
+    },
+    {
+      "line": "limit(x*sin(1/x), x, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(x \\sin\\left(\\frac{1}{x}\\right), x, \\infty\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.9983342 at x = 10; 0.9999833 at x = 100; 0.9999998 at x = 1000; 1 at x = 10000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(diff(x*e^x) = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\operatorname{diff}\\left(x e^{x}\\right) = 0\\right)",
+        "text": "x = -1",
+        "tex": "x = -1",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "e^x*(x + 1) = 0",
+            "tex": "e^{x} \\left(x + 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          },
+          {
+            "say": "A power of a positive number is never zero or negative, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(2x*ln(x) + x = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2x \\ln\\left(x\\right) + x = 0\\right)",
+        "text": "x = 1/sqrt(e)",
+        "tex": "x = \\frac{1}{\\sqrt{e}}",
+        "decimal": "0.6065306597",
+        "steps": [
+          {
+            "say": "Factor it.",
+            "text": "x*(2ln(x) + 1) = 0",
+            "tex": "x \\left(2 \\ln\\left(x\\right) + 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "2ln(x) = -1",
+            "tex": "2 \\ln\\left(x\\right) = -1"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "ln(x) = -1/2",
+            "tex": "\\ln\\left(x\\right) = -\\frac{1}{2}"
+          },
+          {
+            "say": "Raise e to both sides.",
+            "text": "x = 1/sqrt(e)",
+            "tex": "x = \\frac{1}{\\sqrt{e}}"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "x = 0 does not work in the original equation, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(abs(x^2 - 2x) = 3)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\left|x^{2} - 2x\\right| = 3\\right)",
+        "text": "x = -1 or x = 3",
+        "tex": "x = -1 \\text{ or } x = 3",
+        "steps": [
+          {
+            "say": "Write u for abs(x^2 - 2x).",
+            "text": "u - 3 = 0",
+            "tex": "u - 3 = 0"
+          },
+          {
+            "say": "u = 3, so:",
+            "text": "abs(x^2 - 2x) = 3",
+            "tex": "\\left|x^{2} - 2x\\right| = 3"
+          },
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "x^2 - 2x = 3 or x^2 - 2x = -3",
+            "tex": "x^{2} - 2x = 3 \\text{ or } x^{2} - 2x = -3"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -2 and c = 3, so b^2 - 4ac = -8."
+          },
+          {
+            "say": "That is negative, and a negative number has no real square root, so no real number works."
+          },
+          {
+            "say": "Two numbers with the product -3 and the sum -2: -3 and 1.",
+            "text": "(x + 1)(x - 3) = 0",
+            "tex": "\\left(x + 1\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 1 = 0 or x - 3 = 0",
+            "tex": "x + 1 = 0 \\text{ or } x - 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(ln(x^2 - 3x) = 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\ln\\left(x^{2} - 3x\\right) = 1\\right)",
+        "text": "x = (3 - sqrt(9 + 4e))/2 or x = (3 + sqrt(9 + 4e))/2",
+        "tex": "x = \\frac{3 - \\sqrt{9 + 4e}}{2} \\text{ or } x = \\frac{3 + \\sqrt{9 + 4e}}{2}",
+        "decimal": "-0.728964295, 3.728964295",
+        "steps": [
+          {
+            "say": "Raise e to both sides.",
+            "text": "x^2 - 3x = e",
+            "tex": "x^{2} - 3x = e"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -3 and c = -e, so b^2 - 4ac = 9 + 4e."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x^2 - x) = 1/2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x^{2} - x\\right) = \\frac{1}{2}\\right)",
+        "text": "x = (1 - sqrt(8pi*n + 10pi/3 + 1))/2 or x = (1 - sqrt(8pi*n + 2pi/3 + 1))/2 or x = (sqrt(8pi*n + 10pi/3 + 1) + 1)/2 or x = (sqrt(8pi*n + 2pi/3 + 1) + 1)/2",
+        "tex": "x = \\frac{1 - \\sqrt{8 \\pi n + \\frac{10 \\pi}{3} + 1}}{2} \\text{ or } x = \\frac{1 - \\sqrt{8 \\pi n + \\frac{2 \\pi}{3} + 1}}{2} \\text{ or } x = \\frac{\\sqrt{8 \\pi n + \\frac{10 \\pi}{3} + 1} + 1}{2} \\text{ or } x = \\frac{\\sqrt{8 \\pi n + \\frac{2 \\pi}{3} + 1} + 1}{2}",
+        "steps": [
+          {
+            "say": "Write u for sin(x^2 - x).",
+            "text": "2u - 1 = 0",
+            "tex": "2u - 1 = 0"
+          },
+          {
+            "say": "u = 1/2, so:",
+            "text": "sin(x^2 - x) = 1/2",
+            "tex": "\\sin\\left(x^{2} - x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x^2 - x = 2pi*n + pi/6 or x^2 - x = 2pi*n + 5pi/6",
+            "tex": "x^{2} - x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x^{2} - x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -1 and c = -2pi*n - pi/6, so b^2 - 4ac = 8pi*n + 2pi/3 + 1."
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -1 and c = -2pi*n - 5pi/6, so b^2 - 4ac = 8pi*n + 10pi/3 + 1."
+          }
+        ],
+        "note": "n is any whole number with no negative number under a root."
+      }
+    },
+    {
+      "line": "solve(abs(x^3 - x) = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\left|x^{3} - x\\right| = 0\\right)",
+        "text": "x = -1 or x = 0 or x = 1",
+        "tex": "x = -1 \\text{ or } x = 0 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "Write u for abs(x^3 - x).",
+            "text": "u = 0",
+            "tex": "u = 0"
+          },
+          {
+            "say": "u = 0, so:",
+            "text": "abs(x^3 - x) = 0",
+            "tex": "\\left|x^{3} - x\\right| = 0"
+          },
+          {
+            "say": "What is inside is either the number or its opposite.",
+            "text": "x^3 - x = 0",
+            "tex": "x^{3} - x = 0"
+          },
+          {
+            "say": "Take out x, which is in every term.",
+            "text": "x*(x^2 - 1) = 0",
+            "tex": "x \\left(x^{2} - 1\\right) = 0"
+          },
+          {
+            "say": "This is a difference of squares, of x and 1.",
+            "text": "x*(x + 1)(x - 1) = 0",
+            "tex": "x \\left(x + 1\\right) \\left(x - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x = 0 or x - 1 = 0 or x + 1 = 0",
+            "tex": "x = 0 \\text{ or } x - 1 = 0 \\text{ or } x + 1 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(cbrt(x^2 - 2x) = 2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sqrt[3]{x^{2} - 2x} = 2\\right)",
+        "text": "x = -2 or x = 4",
+        "tex": "x = -2 \\text{ or } x = 4",
+        "steps": [
+          {
+            "say": "Write u for cbrt(x^2 - 2x).",
+            "text": "u - 2 = 0",
+            "tex": "u - 2 = 0"
+          },
+          {
+            "say": "u = 2, so:",
+            "text": "cbrt(x^2 - 2x) = 2",
+            "tex": "\\sqrt[3]{x^{2} - 2x} = 2"
+          },
+          {
+            "say": "Raise both sides to the power 3.",
+            "text": "x^2 - 2x = 8",
+            "tex": "x^{2} - 2x = 8"
+          },
+          {
+            "say": "Two numbers with the product -8 and the sum -2: -4 and 2.",
+            "text": "(x + 2)(x - 4) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 4\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 2 = 0 or x - 4 = 0",
+            "tex": "x + 2 = 0 \\text{ or } x - 4 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(abs(x/(x + 1)) = 2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\left|\\frac{x}{x + 1}\\right| = 2\\right)",
+        "text": "x = -2 or x = -2/3",
+        "tex": "x = -2 \\text{ or } x = -\\frac{2}{3}",
+        "decimal": "-2, -0.6666666667",
+        "steps": [
+          {
+            "say": "Bring everything to one side, over one denominator.",
+            "text": "(abs(x) - 2abs(x + 1))/abs(x + 1) = 0",
+            "tex": "\\frac{\\left|x\\right| - 2 \\left|x + 1\\right|}{\\left|x + 1\\right|} = 0"
+          },
+          {
+            "say": "A fraction is zero when its top is zero.",
+            "text": "abs(x) - 2abs(x + 1) = 0",
+            "tex": "\\left|x\\right| - 2 \\left|x + 1\\right| = 0"
+          },
+          {
+            "say": "abs(x + 1) is what is inside or its opposite, so there are two cases.",
+            "text": "-2x + abs(x) - 2 = 0 or 2x + abs(x) + 2 = 0",
+            "tex": "-2x + \\left|x\\right| - 2 = 0 \\text{ or } 2x + \\left|x\\right| + 2 = 0"
+          },
+          {
+            "say": "abs(x) is what is inside or its opposite, so there are two cases.",
+            "text": "-x - 2 = 0 or -3x - 2 = 0",
+            "tex": "-x - 2 = 0 \\text{ or } -3x - 2 = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -2",
+            "tex": "x = -2"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -2/3",
+            "tex": "x = -\\frac{2}{3}"
+          },
+          {
+            "say": "abs(x) is what is inside or its opposite, so there are two cases.",
+            "text": "3x + 2 = 0 or x + 2 = 0",
+            "tex": "3x + 2 = 0 \\text{ or } x + 2 = 0"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -2/3",
+            "tex": "x = -\\frac{2}{3}"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = -2",
+            "tex": "x = -2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "factor(x^2*e^x + x*e^x)",
+      "result": {
+        "typed": "\\operatorname{factor}\\left(x^{2}e^{x} + x e^{x}\\right)",
+        "text": "x*e^x*(x + 1)",
+        "tex": "x e^{x} \\left(x + 1\\right)"
+      }
+    },
+    {
+      "line": "factor(2x*sin(x) - sin(x))",
+      "result": {
+        "typed": "\\operatorname{factor}\\left(2x \\sin\\left(x\\right) - \\sin\\left(x\\right)\\right)",
+        "text": "sin(x)(2x - 1)",
+        "tex": "\\sin\\left(x\\right) \\left(2x - 1\\right)"
       }
     }
   ],

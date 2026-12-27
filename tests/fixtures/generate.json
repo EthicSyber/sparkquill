@@ -44357,48 +44357,2788 @@
       "explanation": "The speed is $`8 - 2t`$, and it's 0 at $`t = 4`$."
     },
     {
-      "id": "angle-letter-t-9e37e2a6",
+      "id": "ext-slope-t-9e37e2a6",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
+      "prompt": "Where does this function climb?\n\n$`f(x) = -2x^3 + 30x^2 - 144x`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "4 < x < 6"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`-6(x - 4)(x - 6)`$. It's above 0 between $`4`$ and $`6`$."
+    },
+    {
+      "id": "ext-slope-t-3c6f5c57",
+      "type": "command",
+      "prompt": "Where does this function fall?\n\n$`f(x) = 2x^3 - 30x^2 + 126x`$",
+      "shell": "answer>",
+      "accept": [
+        "3 < x < 7"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6(x - 3)(x - 7)`$. It's below 0 between $`3`$ and $`7`$."
+    },
+    {
+      "id": "ext-slope-t-daa6d608",
+      "type": "command",
+      "prompt": "Where does this function climb?\n\n$`f(x) = -2x^3 + 24x^2 - 42x`$",
+      "shell": "answer>",
+      "accept": [
+        "1 < x < 7"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`-6(x - 1)(x - 7)`$. It's above 0 between $`1`$ and $`7`$."
+    },
+    {
+      "id": "ext-slope-t-78de4fb9",
+      "type": "command",
+      "prompt": "Where does this function fall?\n\n$`f(x) = 2x^3 - 24x^2 + 72x`$",
+      "shell": "answer>",
+      "accept": [
+        "2 < x < 6"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6(x - 2)(x - 6)`$. It's below 0 between $`2`$ and $`6`$."
+    },
+    {
+      "id": "ext-slope-c-9e37e2a6",
+      "type": "multiple-choice",
+      "prompt": "Where does this function climb?\n\n$`f(x) = -2x^3 + 30x^2 - 144x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6 < x < -4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 < x < 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x > 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x < 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`-6(x - 4)(x - 6)`$. It's above 0 between $`4`$ and $`6`$."
+    },
+    {
+      "id": "ext-slope-c-3c6f5c57",
+      "type": "multiple-choice",
+      "prompt": "Where does this function fall?\n\n$`f(x) = 2x^3 - 30x^2 + 126x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 < x < 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 < x < 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 < x < 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6(x - 3)(x - 7)`$. It's below 0 between $`3`$ and $`7`$."
+    },
+    {
+      "id": "ext-slope-c-daa6d608",
+      "type": "multiple-choice",
+      "prompt": "Where does this function climb?\n\n$`f(x) = -2x^3 + 24x^2 - 42x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7 < x < -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 < x < 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 < x < 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`-6(x - 1)(x - 7)`$. It's above 0 between $`1`$ and $`7`$."
+    },
+    {
+      "id": "ext-slope-c-78de4fb9",
+      "type": "multiple-choice",
+      "prompt": "Where does this function fall?\n\n$`f(x) = 2x^3 - 24x^2 + 72x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 < x < 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6 < x < -2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 < x < 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6(x - 2)(x - 6)`$. It's below 0 between $`2`$ and $`6`$."
+    },
+    {
+      "id": "ext-place-t-9e37e307",
+      "type": "command",
+      "prompt": "At which $`x`$ does this function have its valley?\n\n$`f(x) = 2x^3 + 6x^2 - 18x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`-3`$ and $`1`$. At $`1`$, its sign changes from - to +."
+    },
+    {
+      "id": "ext-place-t-3c6f5cb8",
+      "type": "command",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 - 36x^2 + 192x + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`4`$ and $`8`$. At $`4`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-place-t-daa6d669",
+      "type": "command",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 - 18x^2 + 30x - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`1`$ and $`5`$. At $`1`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-place-t-78de501a",
+      "type": "command",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 + 30x^2 + 144x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`-6`$ and $`-4`$. At $`-6`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-place-c-9e37e307",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ does this function have its valley?\n\n$`f(x) = 2x^3 + 6x^2 - 18x + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`-3`$ and $`1`$. At $`1`$, its sign changes from - to +."
+    },
+    {
+      "id": "ext-place-c-3c6f5cb8",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 - 36x^2 + 192x + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`4`$ and $`8`$. At $`4`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-place-c-daa6d669",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 - 18x^2 + 30x - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`1`$ and $`5`$. At $`1`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-place-c-78de501a",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ does this function have its hill?\n\n$`f(x) = 2x^3 + 30x^2 + 144x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The derivative is 0 at $`-6`$ and $`-4`$. At $`-6`$, its sign changes from + to -."
+    },
+    {
+      "id": "ext-height-t-9e37e368",
+      "type": "command",
+      "prompt": "What is the value of this function at its hill?\n\n$`f(x) = x^3 - 48x + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "137"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The hill is at $`x = -4`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-t-3c6f5d19",
+      "type": "command",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 27x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "-52"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 3`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-t-daa6d6ca",
+      "type": "command",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 3x`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 1`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-t-78de507b",
+      "type": "command",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 48x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "-134"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 4`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-c-9e37e368",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this function at its hill?\n\n$`f(x) = x^3 - 48x + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`137`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-119`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`136`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The hill is at $`x = -4`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-c-3c6f5d19",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 27x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-51`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-52`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 3`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-c-daa6d6ca",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 3x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 1`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-height-c-78de507b",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this function at its valley?\n\n$`f(x) = x^3 - 48x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-133`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-134`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at $`x = 4`$. Put that into $`f`$, not into $`f'`$."
+    },
+    {
+      "id": "ext-inflection-t-9e37e3c9",
+      "type": "command",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 + 3x^2 - 8x - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x + 6`$. It changes its sign at $`-1`$."
+    },
+    {
+      "id": "ext-inflection-t-3c6f5d7a",
+      "type": "command",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 + 6x^2 - 8x - 3`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x + 12`$. It changes its sign at $`-2`$."
+    },
+    {
+      "id": "ext-inflection-t-daa6d72b",
+      "type": "command",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 - 3x^2 + 4x + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x - 6`$. It changes its sign at $`1`$."
+    },
+    {
+      "id": "ext-inflection-t-78de50dc",
+      "type": "command",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 - 3x^2 - 9x - 2`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x - 6`$. It changes its sign at $`1`$."
+    },
+    {
+      "id": "ext-inflection-c-9e37e3c9",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 + 3x^2 - 8x - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x + 6`$. It changes its sign at $`-1`$."
+    },
+    {
+      "id": "ext-inflection-c-3c6f5d7a",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 + 6x^2 - 8x - 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x + 12`$. It changes its sign at $`-2`$."
+    },
+    {
+      "id": "ext-inflection-c-daa6d72b",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 - 3x^2 + 4x + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x - 6`$. It changes its sign at $`1`$."
+    },
+    {
+      "id": "ext-inflection-c-78de50dc",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the inflection point of this curve?\n\n$`y = x^3 - 3x^2 - 9x - 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Shapes",
+      "difficulty": "entry",
+      "explanation": "The second derivative is $`6x - 6`$. It changes its sign at $`1`$."
+    },
+    {
+      "id": "ext-bend-t-9e37e42a",
+      "type": "command",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 54x^2 + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "-3 < x < 3"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 108`$. It's below 0 between $`-3`$ and $`3`$."
+    },
+    {
+      "id": "ext-bend-t-3c6f5ddb",
+      "type": "command",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 96x^2 - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "-4 < x < 4"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 192`$. It's below 0 between $`-4`$ and $`4`$."
+    },
+    {
+      "id": "ext-bend-t-daa6d78c",
+      "type": "command",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 54x^2 - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-3 < x < 3"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 108`$. It's below 0 between $`-3`$ and $`3`$."
+    },
+    {
+      "id": "ext-bend-t-78de513d",
+      "type": "command",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 150x^2 - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-5 < x < 5"
+      ],
+      "match": "math",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 300`$. It's below 0 between $`-5`$ and $`5`$."
+    },
+    {
+      "id": "ext-bend-c-9e37e42a",
+      "type": "multiple-choice",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 54x^2 + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3 < x < 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6 < x < 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 108`$. It's below 0 between $`-3`$ and $`3`$."
+    },
+    {
+      "id": "ext-bend-c-3c6f5ddb",
+      "type": "multiple-choice",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 96x^2 - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 < x < 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < -4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8 < x < 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 192`$. It's below 0 between $`-4`$ and $`4`$."
+    },
+    {
+      "id": "ext-bend-c-daa6d78c",
+      "type": "multiple-choice",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 54x^2 - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < -3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6 < x < 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3 < x < 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x < 0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 108`$. It's below 0 between $`-3`$ and $`3`$."
+    },
+    {
+      "id": "ext-bend-c-78de513d",
+      "type": "multiple-choice",
+      "prompt": "Where does this curve bend downward?\n\n$`y = x^4 - 150x^2 - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5 < x < 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10 < x < 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Shapes",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative is $`12x^2 - 300`$. It's below 0 between $`-5`$ and $`5`$."
+    },
+    {
+      "id": "ext-ends-t-9e37e48b",
+      "type": "command",
+      "prompt": "What is the largest value of this function from $`-6`$ to $`1`$?\n\n$`f(x) = x^2 + 6x - 3`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = -3`$. Compare: $`f(-6) = -3`$, $`f(-3) = -12`$ and $`f(1) = 4`$."
+    },
+    {
+      "id": "ext-ends-t-3c6f5e3c",
+      "type": "command",
+      "prompt": "What is the largest value of this function from $`0`$ to $`7`$?\n\n$`f(x) = x^2 - 6x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 3`$. Compare: $`f(0) = 3`$, $`f(3) = -6`$ and $`f(7) = 10`$."
+    },
+    {
+      "id": "ext-ends-t-daa6d7ed",
+      "type": "command",
+      "prompt": "What is the largest value of this function from $`1`$ to $`10`$?\n\n$`f(x) = x^2 - 8x`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 4`$. Compare: $`f(1) = -7`$, $`f(4) = -16`$ and $`f(10) = 20`$."
+    },
+    {
+      "id": "ext-ends-t-78de519e",
+      "type": "command",
+      "prompt": "What is the largest value of this function from $`0`$ to $`7`$?\n\n$`f(x) = x^2 - 4x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 2`$. Compare: $`f(0) = 2`$, $`f(2) = -2`$ and $`f(7) = 23`$."
+    },
+    {
+      "id": "ext-ends-c-9e37e48b",
+      "type": "multiple-choice",
+      "prompt": "What is the largest value of this function from $`-6`$ to $`1`$?\n\n$`f(x) = x^2 + 6x - 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = -3`$. Compare: $`f(-6) = -3`$, $`f(-3) = -12`$ and $`f(1) = 4`$."
+    },
+    {
+      "id": "ext-ends-c-3c6f5e3c",
+      "type": "multiple-choice",
+      "prompt": "What is the largest value of this function from $`0`$ to $`7`$?\n\n$`f(x) = x^2 - 6x + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 3`$. Compare: $`f(0) = 3`$, $`f(3) = -6`$ and $`f(7) = 10`$."
+    },
+    {
+      "id": "ext-ends-c-daa6d7ed",
+      "type": "multiple-choice",
+      "prompt": "What is the largest value of this function from $`1`$ to $`10`$?\n\n$`f(x) = x^2 - 8x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 4`$. Compare: $`f(1) = -7`$, $`f(4) = -16`$ and $`f(10) = 20`$."
+    },
+    {
+      "id": "ext-ends-c-78de519e",
+      "type": "multiple-choice",
+      "prompt": "What is the largest value of this function from $`0`$ to $`7`$?\n\n$`f(x) = x^2 - 4x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "It's level at $`x = 2`$. Compare: $`f(0) = 2`$, $`f(2) = -2`$ and $`f(7) = 23`$."
+    },
+    {
+      "id": "ext-mean-t-9e37e4ec",
+      "type": "command",
+      "prompt": "At which $`x`$ between $`2`$ and $`6`$ does this function have its average slope from $`2`$ to $`6`$?\n\n$`f(x) = -2x^2 + 4x`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-12`$, and the slope is $`-4x + 4`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-t-3c6f5e9d",
+      "type": "command",
+      "prompt": "At which $`x`$ between $`-5`$ and $`-4`$ does this function have its average slope from $`-5`$ to $`-4`$?\n\n$`f(x) = 3x^2 - 2x`$",
+      "shell": "answer>",
+      "accept": [
+        "-9/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-29`$, and the slope is $`6x - 2`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-t-daa6d84e",
+      "type": "command",
+      "prompt": "At which $`x`$ between $`-2`$ and $`1`$ does this function have its average slope from $`-2`$ to $`1`$?\n\n$`f(x) = 3x^2 - x`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-4`$, and the slope is $`6x - 1`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-t-78de51ff",
+      "type": "command",
+      "prompt": "At which $`x`$ between $`4`$ and $`10`$ does this function have its average slope from $`4`$ to $`10`$?\n\n$`f(x) = -3x^2 + 6x`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-36`$, and the slope is $`-6x + 6`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-c-9e37e4ec",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ between $`2`$ and $`6`$ does this function have its average slope from $`2`$ to $`6`$?\n\n$`f(x) = -2x^2 + 4x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-12`$, and the slope is $`-4x + 4`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-c-3c6f5e9d",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ between $`-5`$ and $`-4`$ does this function have its average slope from $`-5`$ to $`-4`$?\n\n$`f(x) = 3x^2 - 2x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-29`$, and the slope is $`6x - 2`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-c-daa6d84e",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ between $`-2`$ and $`1`$ does this function have its average slope from $`-2`$ to $`1`$?\n\n$`f(x) = 3x^2 - x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-4`$, and the slope is $`6x - 1`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-mean-c-78de51ff",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ between $`4`$ and $`10`$ does this function have its average slope from $`4`$ to $`10`$?\n\n$`f(x) = -3x^2 + 6x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{17}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Largest and smallest",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`-36`$, and the slope is $`-6x + 6`$. For a parabola, the place is always in the middle."
+    },
+    {
+      "id": "ext-product-t-9e37e54d",
+      "type": "command",
+      "prompt": "Two numbers add up to 22. How large can their product be?",
+      "shell": "answer>",
+      "accept": [
+        "121"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(22 - x)`$, and its derivative $`22 - 2x`$ is 0 at 11."
+    },
+    {
+      "id": "ext-product-t-3c6f5efe",
+      "type": "command",
+      "prompt": "Two numbers add up to 32. How large can their product be?",
+      "shell": "answer>",
+      "accept": [
+        "256"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(32 - x)`$, and its derivative $`32 - 2x`$ is 0 at 16."
+    },
+    {
+      "id": "ext-product-t-daa6d8af",
+      "type": "command",
+      "prompt": "Two numbers add up to 28. How large can their product be?",
+      "shell": "answer>",
+      "accept": [
+        "196"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(28 - x)`$, and its derivative $`28 - 2x`$ is 0 at 14."
+    },
+    {
+      "id": "ext-product-t-78de5260",
+      "type": "command",
+      "prompt": "Two numbers add up to 6. How large can their product be?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(6 - x)`$, and its derivative $`6 - 2x`$ is 0 at 3."
+    },
+    {
+      "id": "ext-product-c-9e37e54d",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 22. How large can their product be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`117`$"
+        },
+        {
+          "id": "B",
+          "text": "$`121`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(22 - x)`$, and its derivative $`22 - 2x`$ is 0 at 11."
+    },
+    {
+      "id": "ext-product-c-3c6f5efe",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 32. How large can their product be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`252`$"
+        },
+        {
+          "id": "B",
+          "text": "$`240`$"
+        },
+        {
+          "id": "C",
+          "text": "$`512`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(32 - x)`$, and its derivative $`32 - 2x`$ is 0 at 16."
+    },
+    {
+      "id": "ext-product-c-daa6d8af",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 28. How large can their product be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`182`$"
+        },
+        {
+          "id": "B",
+          "text": "$`392`$"
+        },
+        {
+          "id": "C",
+          "text": "$`196`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(28 - x)`$, and its derivative $`28 - 2x`$ is 0 at 14."
+    },
+    {
+      "id": "ext-product-c-78de5260",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 6. How large can their product be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The product is $`x(6 - x)`$, and its derivative $`6 - 2x`$ is 0 at 3."
+    },
+    {
+      "id": "ext-box-t-9e37e5ae",
+      "type": "command",
+      "prompt": "You cut a square from each corner of a sheet of 30 cm by 30 cm and fold up the sides. How much can the box hold at most, in cm³?",
+      "shell": "answer>",
+      "accept": [
+        "2000"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(30 - 2x)^2`$, and $`V'(x) = (30 - 2x)(30 - 6x)`$. So the best cut is 5 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-t-3c6f5f5f",
+      "type": "command",
+      "prompt": "You cut a square from each corner of a sheet of 24 cm by 24 cm and fold up the sides. How much can the box hold at most, in cm³?",
+      "shell": "answer>",
+      "accept": [
+        "1024"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(24 - 2x)^2`$, and $`V'(x) = (24 - 2x)(24 - 6x)`$. So the best cut is 4 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-t-daa6d910",
+      "type": "command",
+      "prompt": "You cut a square from each corner of a sheet of 24 cm by 24 cm and fold up the sides. How large should the squares be so that the box holds as much as possible? Answer in cm.",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(24 - 2x)^2`$, and $`V'(x) = (24 - 2x)(24 - 6x)`$. So the best cut is 4 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-t-78de52c1",
+      "type": "command",
+      "prompt": "You cut a square from each corner of a sheet of 12 cm by 12 cm and fold up the sides. How large should the squares be so that the box holds as much as possible? Answer in cm.",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(12 - 2x)^2`$, and $`V'(x) = (12 - 2x)(12 - 6x)`$. So the best cut is 2 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-c-9e37e5ae",
+      "type": "multiple-choice",
+      "prompt": "You cut a square from each corner of a sheet of 30 cm by 30 cm and fold up the sides. How much can the box hold at most, in cm³?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3375`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1000`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(30 - 2x)^2`$, and $`V'(x) = (30 - 2x)(30 - 6x)`$. So the best cut is 5 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-c-3c6f5f5f",
+      "type": "multiple-choice",
+      "prompt": "You cut a square from each corner of a sheet of 24 cm by 24 cm and fold up the sides. How much can the box hold at most, in cm³?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1024`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1728`$"
+        },
+        {
+          "id": "C",
+          "text": "$`512`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2304`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(24 - 2x)^2`$, and $`V'(x) = (24 - 2x)(24 - 6x)`$. So the best cut is 4 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-c-daa6d910",
+      "type": "multiple-choice",
+      "prompt": "You cut a square from each corner of a sheet of 24 cm by 24 cm and fold up the sides. How large should the squares be so that the box holds as much as possible? Answer in cm.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(24 - 2x)^2`$, and $`V'(x) = (24 - 2x)(24 - 6x)`$. So the best cut is 4 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-box-c-78de52c1",
+      "type": "multiple-choice",
+      "prompt": "You cut a square from each corner of a sheet of 12 cm by 12 cm and fold up the sides. How large should the squares be so that the box holds as much as possible? Answer in cm.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The volume is $`V(x) = x(12 - 2x)^2`$, and $`V'(x) = (12 - 2x)(12 - 6x)`$. So the best cut is 2 cm, a sixth of the side."
+    },
+    {
+      "id": "ext-price-t-9e37e60f",
+      "type": "command",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`1100 - 50p`$ pieces. Which price brings in the most, in dollars?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(1100 - 50p)`$. Its derivative $`1100 - 100p`$ is 0 at 11."
+    },
+    {
+      "id": "ext-price-t-3c6f5fc0",
+      "type": "command",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`320 - 20p`$ pieces. Which price brings in the most, in dollars?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(320 - 20p)`$. Its derivative $`320 - 40p`$ is 0 at 8."
+    },
+    {
+      "id": "ext-price-t-daa6d971",
+      "type": "command",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`500 - 25p`$ pieces. Which price brings in the most, in dollars?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(500 - 25p)`$. Its derivative $`500 - 50p`$ is 0 at 10."
+    },
+    {
+      "id": "ext-price-t-78de5322",
+      "type": "command",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`20 - 5p`$ pieces. How much can it take in at most, in dollars?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(20 - 5p)`$. Its derivative $`20 - 10p`$ is 0 at 2."
+    },
+    {
+      "id": "ext-price-c-9e37e60f",
+      "type": "multiple-choice",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`1100 - 50p`$ pieces. Which price brings in the most, in dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`550`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(1100 - 50p)`$. Its derivative $`1100 - 100p`$ is 0 at 11."
+    },
+    {
+      "id": "ext-price-c-3c6f5fc0",
+      "type": "multiple-choice",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`320 - 20p`$ pieces. Which price brings in the most, in dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`160`$"
+        },
+        {
+          "id": "D",
+          "text": "$`320`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(320 - 20p)`$. Its derivative $`320 - 40p`$ is 0 at 8."
+    },
+    {
+      "id": "ext-price-c-daa6d971",
+      "type": "multiple-choice",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`500 - 25p`$ pieces. Which price brings in the most, in dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`250`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(500 - 25p)`$. Its derivative $`500 - 50p`$ is 0 at 10."
+    },
+    {
+      "id": "ext-price-c-78de5322",
+      "type": "multiple-choice",
+      "prompt": "At a price of $`p`$ dollars, a shop sells $`20 - 5p`$ pieces. How much can it take in at most, in dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "The income is $`p(20 - 5p)`$. Its derivative $`20 - 10p`$ is 0 at 2."
+    },
+    {
+      "id": "ext-grow-t-9e37e670",
+      "type": "command",
+      "prompt": "The side of a square grows by 2 cm per second. How fast does its area grow when the side is 3 cm, in cm² per second?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 3 \\cdot 2`$."
+    },
+    {
+      "id": "ext-grow-t-3c6f6021",
+      "type": "command",
+      "prompt": "The side of a cube grows by 3 cm per second. How fast does its volume grow when the side is 4 cm, in cm³ per second?",
+      "shell": "answer>",
+      "accept": [
+        "144"
+      ],
+      "match": "math",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`3s^2 \\cdot s' = 3 \\cdot 4^2 \\cdot 3`$."
+    },
+    {
+      "id": "ext-grow-t-daa6d9d2",
+      "type": "command",
+      "prompt": "The side of a square grows by 2 cm per second. How fast does its area grow when the side is 9 cm, in cm² per second?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 9 \\cdot 2`$."
+    },
+    {
+      "id": "ext-grow-t-78de5383",
+      "type": "command",
+      "prompt": "The side of a square grows by 4 cm per second. How fast does its area grow when the side is 8 cm, in cm² per second?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 8 \\cdot 4`$."
+    },
+    {
+      "id": "ext-grow-c-9e37e670",
+      "type": "multiple-choice",
+      "prompt": "The side of a square grows by 2 cm per second. How fast does its area grow when the side is 3 cm, in cm² per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 3 \\cdot 2`$."
+    },
+    {
+      "id": "ext-grow-c-3c6f6021",
+      "type": "multiple-choice",
+      "prompt": "The side of a cube grows by 3 cm per second. How fast does its volume grow when the side is 4 cm, in cm³ per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`147`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`144`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`3s^2 \\cdot s' = 3 \\cdot 4^2 \\cdot 3`$."
+    },
+    {
+      "id": "ext-grow-c-daa6d9d2",
+      "type": "multiple-choice",
+      "prompt": "The side of a square grows by 2 cm per second. How fast does its area grow when the side is 9 cm, in cm² per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`162`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 9 \\cdot 2`$."
+    },
+    {
+      "id": "ext-grow-c-78de5383",
+      "type": "multiple-choice",
+      "prompt": "The side of a square grows by 4 cm per second. How fast does its area grow when the side is 8 cm, in cm² per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256`$"
+        },
+        {
+          "id": "D",
+          "text": "$`68`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Speeds that belong together",
+      "difficulty": "entry",
+      "explanation": "Take the derivative by the time: $`2s \\cdot s' = 2 \\cdot 8 \\cdot 4`$."
+    },
+    {
+      "id": "ext-ladder-t-9e37e6d1",
+      "type": "command",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 1 m per second. What is $`y'`$, the speed of its top, when $`x = 6`$?\n\n$`x^2 + y^2 = 100`$",
+      "shell": "answer>",
+      "accept": [
+        "-3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 8`$. So $`y' = -\\frac{6 \\cdot 1}{8}`$."
+    },
+    {
+      "id": "ext-ladder-t-3c6f6082",
+      "type": "command",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 1 m per second. What is $`y'`$, the speed of its top, when $`x = 21`$?\n\n$`x^2 + y^2 = 841`$",
+      "shell": "answer>",
+      "accept": [
+        "-21/20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 20`$. So $`y' = -\\frac{21 \\cdot 1}{20}`$."
+    },
+    {
+      "id": "ext-ladder-t-daa6da33",
+      "type": "command",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 3 m per second. What is $`y'`$, the speed of its top, when $`x = 15`$?\n\n$`x^2 + y^2 = 289`$",
+      "shell": "answer>",
+      "accept": [
+        "-45/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 8`$. So $`y' = -\\frac{15 \\cdot 3}{8}`$."
+    },
+    {
+      "id": "ext-ladder-t-78de53e4",
+      "type": "command",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 3 m per second. What is $`y'`$, the speed of its top, when $`x = 8`$?\n\n$`x^2 + y^2 = 289`$",
+      "shell": "answer>",
+      "accept": [
+        "-8/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 15`$. So $`y' = -\\frac{8 \\cdot 3}{15}`$."
+    },
+    {
+      "id": "ext-ladder-c-9e37e6d1",
+      "type": "multiple-choice",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 1 m per second. What is $`y'`$, the speed of its top, when $`x = 6`$?\n\n$`x^2 + y^2 = 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 8`$. So $`y' = -\\frac{6 \\cdot 1}{8}`$."
+    },
+    {
+      "id": "ext-ladder-c-3c6f6082",
+      "type": "multiple-choice",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 1 m per second. What is $`y'`$, the speed of its top, when $`x = 21`$?\n\n$`x^2 + y^2 = 841`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{19}{20}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{9}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{21}{20}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 20`$. So $`y' = -\\frac{21 \\cdot 1}{20}`$."
+    },
+    {
+      "id": "ext-ladder-c-daa6da33",
+      "type": "multiple-choice",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 3 m per second. What is $`y'`$, the speed of its top, when $`x = 15`$?\n\n$`x^2 + y^2 = 289`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{45}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{11}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{41}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 8`$. So $`y' = -\\frac{15 \\cdot 3}{8}`$."
+    },
+    {
+      "id": "ext-ladder-c-78de53e4",
+      "type": "multiple-choice",
+      "prompt": "A ladder leans against a wall. Its foot $`x`$ slides away from the wall by 3 m per second. What is $`y'`$, the speed of its top, when $`x = 8`$?\n\n$`x^2 + y^2 = 289`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{4}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{45}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{7}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{8}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Speeds that belong together",
+      "difficulty": "advanced",
+      "explanation": "$`2x \\cdot x' + 2y \\cdot y' = 0`$, and at this moment $`y = 15`$. So $`y' = -\\frac{8 \\cdot 3}{15}`$."
+    },
+    {
+      "id": "ext-estimate-t-9e37e732",
+      "type": "command",
+      "prompt": "Use the tangent at $`x = 49`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{47}`$",
+      "shell": "answer>",
+      "accept": [
+        "48/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`49`$ is $`\\frac{1}{14}`$. So it's about $`7 - \\frac{2}{14}`$."
+    },
+    {
+      "id": "ext-estimate-t-3c6f60e3",
+      "type": "command",
+      "prompt": "Use the tangent at $`x = 121`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{120}`$",
+      "shell": "answer>",
+      "accept": [
+        "241/22"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`121`$ is $`\\frac{1}{22}`$. So it's about $`11 - \\frac{1}{22}`$."
+    },
+    {
+      "id": "ext-estimate-t-daa6da94",
+      "type": "command",
+      "prompt": "Use the tangent at $`x = 25`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{26}`$",
+      "shell": "answer>",
+      "accept": [
+        "51/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`25`$ is $`\\frac{1}{10}`$. So it's about $`5 + \\frac{1}{10}`$."
+    },
+    {
+      "id": "ext-estimate-t-78de5445",
+      "type": "command",
+      "prompt": "Use the tangent at $`x = 16`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{15}`$",
+      "shell": "answer>",
+      "accept": [
+        "31/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`16`$ is $`\\frac{1}{8}`$. So it's about $`4 - \\frac{1}{8}`$."
+    },
+    {
+      "id": "ext-estimate-c-9e37e732",
+      "type": "multiple-choice",
+      "prompt": "Use the tangent at $`x = 49`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{47}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{47}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{48}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{24}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`49`$ is $`\\frac{1}{14}`$. So it's about $`7 - \\frac{2}{14}`$."
+    },
+    {
+      "id": "ext-estimate-c-3c6f60e3",
+      "type": "multiple-choice",
+      "prompt": "Use the tangent at $`x = 121`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{120}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{245}{22}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{122}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{241}{22}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`121`$ is $`\\frac{1}{22}`$. So it's about $`11 - \\frac{1}{22}`$."
+    },
+    {
+      "id": "ext-estimate-c-daa6da94",
+      "type": "multiple-choice",
+      "prompt": "Use the tangent at $`x = 25`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{26}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{51}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{26}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{49}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{51}{20}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`25`$ is $`\\frac{1}{10}`$. So it's about $`5 + \\frac{1}{10}`$."
+    },
+    {
+      "id": "ext-estimate-c-78de5445",
+      "type": "multiple-choice",
+      "prompt": "Use the tangent at $`x = 16`$. About how large is this root? Answer with a fraction.\n\n$`\\sqrt{15}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{35}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{31}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{15}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "The slope of the root at $`16`$ is $`\\frac{1}{8}`$. So it's about $`4 - \\frac{1}{8}`$."
+    },
+    {
+      "id": "ext-newton-t-9e37e793",
+      "type": "command",
+      "prompt": "Start at $`x = 6`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 37`$",
+      "shell": "answer>",
+      "accept": [
+        "73/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`6 - \\frac{6^2 - 37}{2 \\cdot 6}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-t-3c6f6144",
+      "type": "command",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "9/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 5}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-t-daa6daf5",
+      "type": "command",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 1}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-t-78de54a6",
+      "type": "command",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 6}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-c-9e37e793",
+      "type": "multiple-choice",
+      "prompt": "Start at $`x = 6`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 37`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{71}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{73}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{37}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`6 - \\frac{6^2 - 37}{2 \\cdot 6}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-c-3c6f6144",
+      "type": "multiple-choice",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 5}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-c-daa6daf5",
+      "type": "multiple-choice",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 1}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-newton-c-78de54a6",
+      "type": "multiple-choice",
+      "prompt": "Start at $`x = 2`$ and take one step of Newton's method. Where do you land?\n\n$`f(x) = x^2 - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2^2 - 6}{2 \\cdot 2}`$. The next guess is where the tangent meets the axis."
+    },
+    {
+      "id": "ext-fight-t-9e37e7f4",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin(6x)}{\\sin(7x)}`$",
+      "shell": "answer>",
+      "accept": [
+        "6/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 6 above and 7 below."
+    },
+    {
+      "id": "ext-fight-t-3c6f61a5",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + 2x)}{\\sin(7x)}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 2 above and 7 below."
+    },
+    {
+      "id": "ext-fight-t-daa6db56",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + 6x)}{\\sin(8x)}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 6 above and 8 below."
+    },
+    {
+      "id": "ext-fight-t-78de5507",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{e^{8x} - 1}{7x}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 8 above and 7 below."
+    },
+    {
+      "id": "ext-fight-c-9e37e7f4",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin(6x)}{\\sin(7x)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 6 above and 7 below."
+    },
+    {
+      "id": "ext-fight-c-3c6f61a5",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + 2x)}{\\sin(7x)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 2 above and 7 below."
+    },
+    {
+      "id": "ext-fight-c-daa6db56",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + 6x)}{\\sin(8x)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 6 above and 8 below."
+    },
+    {
+      "id": "ext-fight-c-78de5507",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{e^{8x} - 1}{7x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Tangents at work",
+      "difficulty": "entry",
+      "explanation": "Zero over zero, so the slopes at 0 decide: 8 above and 7 below."
+    },
+    {
+      "id": "ext-marginal-t-9e37e855",
+      "type": "command",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 13? Use the derivative.\n\n$`C(x) = 4x^2 + 15x + 400`$",
+      "shell": "answer>",
+      "accept": [
+        "119"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`8x + 15`$. The 400 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-t-3c6f6206",
+      "type": "command",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 3? Use the derivative.\n\n$`C(x) = 5x^2 + 10x + 700`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`10x + 10`$. The 700 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-t-daa6dbb7",
+      "type": "command",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 16? Use the derivative.\n\n$`C(x) = 3x^2 + 9x + 900`$",
+      "shell": "answer>",
+      "accept": [
+        "105"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 9`$. The 900 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-t-78de5568",
+      "type": "command",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 4? Use the derivative.\n\n$`C(x) = 3x^2 + 17x + 100`$",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 17`$. The 100 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-c-9e37e855",
+      "type": "multiple-choice",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 13? Use the derivative.\n\n$`C(x) = 4x^2 + 15x + 400`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`119`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1271`$"
+        },
+        {
+          "id": "C",
+          "text": "$`519`$"
+        },
+        {
+          "id": "D",
+          "text": "$`104`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`8x + 15`$. The 400 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-c-3c6f6206",
+      "type": "multiple-choice",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 3? Use the derivative.\n\n$`C(x) = 5x^2 + 10x + 700`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`10x + 10`$. The 700 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-c-daa6dbb7",
+      "type": "multiple-choice",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 16? Use the derivative.\n\n$`C(x) = 3x^2 + 9x + 900`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`96`$"
+        },
+        {
+          "id": "C",
+          "text": "$`105`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1005`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 9`$. The 900 don't matter for one more piece."
+    },
+    {
+      "id": "ext-marginal-c-78de5568",
+      "type": "multiple-choice",
+      "prompt": "Making $`x`$ pieces costs this many dollars. About how much does one more piece cost when you already make 4? Use the derivative.\n\n$`C(x) = 3x^2 + 17x + 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`216`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Money",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 17`$. The 100 don't matter for one more piece."
+    },
+    {
+      "id": "ext-profit-t-9e37e8b6",
+      "type": "command",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -3x^2 + 54x, \\qquad C(x) = 24x + 10`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-6x + 54 = 24`$."
+    },
+    {
+      "id": "ext-profit-t-3c6f6267",
+      "type": "command",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -2x^2 + 133x, \\qquad C(x) = 29x + 100`$",
+      "shell": "answer>",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-4x + 133 = 29`$."
+    },
+    {
+      "id": "ext-profit-t-daa6dc18",
+      "type": "command",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -3x^2 + 229x, \\qquad C(x) = 19x + 140`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-6x + 229 = 19`$."
+    },
+    {
+      "id": "ext-profit-t-78de55c9",
+      "type": "command",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -x^2 + 70x, \\qquad C(x) = 4x + 190`$",
+      "shell": "answer>",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-2x + 70 = 4`$."
+    },
+    {
+      "id": "ext-profit-c-9e37e8b6",
+      "type": "multiple-choice",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -3x^2 + 54x, \\qquad C(x) = 24x + 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-6x + 54 = 24`$."
+    },
+    {
+      "id": "ext-profit-c-3c6f6267",
+      "type": "multiple-choice",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -2x^2 + 133x, \\qquad C(x) = 29x + 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-4x + 133 = 29`$."
+    },
+    {
+      "id": "ext-profit-c-daa6dc18",
+      "type": "multiple-choice",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -3x^2 + 229x, \\qquad C(x) = 19x + 140`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-6x + 229 = 19`$."
+    },
+    {
+      "id": "ext-profit-c-78de55c9",
+      "type": "multiple-choice",
+      "prompt": "This is what $`x`$ pieces bring in, and what they cost. For how many pieces is the profit the largest?\n\n$`R(x) = -x^2 + 70x, \\qquad C(x) = 4x + 190`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`190`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Money",
+      "difficulty": "intermediate",
+      "explanation": "Marginal revenue equals marginal cost: $`-2x + 70 = 4`$."
+    },
+    {
+      "id": "angle-letter-t-9e37e917",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 26`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 26`$. Add $`26`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
     },
     {
-      "id": "angle-letter-t-3c6f5c57",
+      "id": "angle-letter-t-3c6f62c8",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 14) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 133) + (2x + 17) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 10"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
     },
     {
-      "id": "angle-letter-t-daa6d608",
+      "id": "angle-letter-t-daa6dc79",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (4x + 3) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 6x - 73`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "x = 20"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = 4x - 73`$. Add $`73`$ to both sides: $`80 = 4x`$. So $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-78de4fb9",
+      "id": "angle-letter-t-78de562a",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 30`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -44406,115 +47146,115 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 30`$. Add $`30`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-9e37e2a6",
+      "id": "angle-letter-c-9e37e917",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 26`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 24`$"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "$`x = 25`$"
         },
         {
+          "id": "C",
+          "text": "$`x = 43`$"
+        },
+        {
           "id": "D",
-          "text": "$`x = 60`$"
+          "text": "$`x = 23`$"
         }
       ],
-      "answer": "C",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 26`$. Add $`26`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
     },
     {
-      "id": "angle-letter-c-3c6f5c57",
+      "id": "angle-letter-c-3c6f62c8",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 14) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 133) + (2x + 17) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 24`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "B",
-          "text": "$`x = 45`$"
+          "text": "$`x = 9`$"
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "D",
-          "text": "$`x = 25`$"
+          "text": "$`x = 11`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-daa6d608",
+      "id": "angle-letter-c-daa6dc79",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (4x + 3) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 6x - 73`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 36`$"
+          "text": "$`x = \\frac{123}{4}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "C",
-          "text": "$`x = 22`$"
+          "text": "$`x = 20`$"
         },
         {
           "id": "D",
-          "text": "$`x = 3`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-78de4fb9",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 45`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 22`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 23`$"
+          "text": "$`x = 19`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = 4x - 73`$. Add $`73`$ to both sides: $`80 = 4x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-78de562a",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 30`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{98}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 30`$. Add $`30`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
     }
   ],
   "runs": [

@@ -72,6 +72,11 @@ FACTS = [
     ("limit(((x + h)^2 - x^2)/h, h, 0)", "2x"), ("limit(x^2/e^x, x, inf)", "0"), ("limit((x^2 - a^2)/(x - a), x, a)", "2a"), ("limit(sqrt(4x^2 + 1)/x, x, -inf)", "-2"), ("near((x^2 - 4)/(x - 2), 2)", "4"), ("near((2x + 1)/x, inf)", "2"),
     ("bisect(x^2 - 1, 0, 2)", "1"), ("bisect(x^3 - x - 1, 1, 2, 3)", "21/16"), ("diffquotient(x^3 - 2x)", "3x^2 - 2"), ("diffquotient(sqrt(x))", "1/(2sqrt(x))"), ("diffquotient(1/(x + 1), 2)", "-1/9"),
     ("rectangles(x^2, 0, 3, 6)", "91/8"), ("rectangles(x^2, 0, 3, 3, middle)", "35/4"), ("rectangles(x^2, 0, 3, n)", "9(n + 1)(2n + 1)/(2n^2)"), ("rectangles(4 - x^2, -2, 2, 4)", "10"),
+    ("climbs(x^3 - 3x)", "x < -1 or x > 1"), ("climbs(ln(x))", "x > 0"), ("climbs(8ln(x) - x^2)", "0 < x < 2"), ("climbs(1/x)", "nowhere"), ("bends(x^3 - 6x^2 + 9x + 1)", "[2]"), ("bends(x^4)", "none"), ("extremes(x^2 - 8ln(x))", "[2]"),
+    ("extremes(x^3 - 3x, -3, 2)", "[-18, 2]"), ("extremes(abs(sin(x)), 1, 4)", "[0, 1]"), ("extremes(abs(x^2 - 2x), 1, 6)", "[0, 24]"), ("extremes(cbrt(x)^2, -1, 8)", "[0, 4]"), ("meanvalue(x^2, 1, 5)", "x = 3"), ("meanvalue(3x, 0, 1)", "0 < x < 1"),
+    ("linearize(sqrt(x), 4, 4.1)", "81/40"), ("linearize(sin(x), 0)", "x"), ("newton(x^2 - 2, 1)", "1.414213562"), ("newton(cos(x) = x, 1)", "0.7390851332"), ("lhopital((1 - cos(x))/x^2, x, 0)", "1/2"), ("lhopital(x*ln(x), x, 0, right)", "0"),
+    ("lhopital((1 + 1/x)^x, x, inf)", "e"), ("limit(x*sin(1/x), x, inf)", "1"), ("solve(diff(x*e^x) = 0)", "x = -1"), ("solve(2x*ln(x) + x = 0)", "x = 1/sqrt(e)"), ("solve(abs(x^2 - 2x) = 3)", "x = -1 or x = 3"), ("solve(abs(x^3 - x) = 0)", "x = -1 or x = 0 or x = 1"),
+    ("solve(ln(x^2 - 2x) = 0)", "x = 1 - sqrt(2) or x = 1 + sqrt(2)"), ("solve(cbrt(x^2 - 2x) = 2)", "x = -2 or x = 4"), ("factor(x^2*e^x + x*e^x)", "x*e^x*(x + 1)"),
     ("diff(x^2*sin(x))", "x^2*cos(x) + 2x*sin(x)"), ("diff((x^2 + 1)^5)", "10x*(x^2 + 1)^4"), ("diff((2x + 1)/(x - 3))", "-7/(x - 3)^2"), ("diff(e^(-x^2))", "-2x*e^(-x^2)"), ("diff(x^5, x, 3)", "60x^2"), ("diff(sqrt(x))", "1/(2sqrt(x))"),
     ("diff(ln(x^2 + 1))", "2x/(x^2 + 1)"), ("diff(2^x)", "2^x*ln(2)"), ("diff(atan(3x))", "3/(9x^2 + 1)"), ("logdiff(x^x)", "x^x*(ln(x) + 1)"), ("implicit(x^2 + y^2 = 25)", "-x/y"), ("implicit(x^2 + y^2 = 25, (3, 4))", "-3/4"),
     ("implicit(x^3 + y^3 = 6x*y, (3, 3))", "-1"), ("tangent(x^2, 3)", "y = 6x - 9"), ("tangent(x^2 + y^2 = 25, (3, 4))", "y = 25/4 - 3x/4"), ("tangent(x^2 + y^2 = 25, (5, 0))", "x = 5"), ("normal(x^2, 1)", "y = 3/2 - x/2"),
@@ -167,6 +172,24 @@ def test_what_has_no_slope(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,words", [("extremes(1/x, -1, 1)", "no value at x = 0"), ("extremes(tan(x), 1, 2pi)", "no value at x = pi/2"), ("extremes(sqrt(x^2 - 1), -2, 2)", "no value at x = 0"), ("extremes(x^2, 3, 3)", "have to be different"),
+                                        ("extremes(a*x^2, 1, 2)", "value of a is not known"), ("extremes(sin(x))", "Give two ends"), ("extremes(5)", "level everywhere"), ("meanvalue(abs(x), -1, 2)", "No place in between"), ("linearize(abs(x), 0)", "no tangent"),
+                                        ("newton(x^2 - 4x + 1, 2)", "is level"), ("newton(x^2 - 2, 1, 99)", "from 1 to 50"), ("lhopital((x + 3)/(x + 1), x, 0)", "the rule doesn't fit")])
+def test_what_a_curve_cannot_do(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+def test_the_shape_of_a_curve_is_told_in_a_table():
+    assert run("climbs(x^3 - 3x)").to_dict()["table"]["rows"] == [["x < -1", "above 0", "climbs"], ["-1 < x < 1", "below 0", "falls"], ["x > 1", "above 0", "climbs"]]
+    assert run("climbs(ln(x))").to_dict()["table"]["rows"] == [["x > 0", "above 0", "climbs"]]  # there's no curve left of 0
+    assert run("bends(x^3 - 3x)").note == "Inflection point: (0, 0)."
+    assert run("extremes(x^3 - 3x, -3, 2)").note == "The smallest value is -18, at x = -3. The largest is 2, at x = -1 and 2."
+    assert "don't get any smaller" in run("newton(x^3 - 2x + 2, 0)").note and "have settled" in run("newton(x^2 - 2, 1)").note
+    assert "negative number under a root" in run("solve(sin(x^2) = 0)").note and run("solve(sin(x) = 1/2)").note == "n is any whole number."
 
 
 def test_a_long_derivative_does_not_take_forever():
@@ -706,6 +729,53 @@ def derivative_answer(kind: str, prompt: str) -> str:
     return run(f"diff({rule}{', x, 2' if kind == 'der-second' else ''})").text
 
 
+def extreme_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about what derivatives are good for, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+    numbers = [int(n) for n in re.findall(r"\d+", re.sub(r"\$`.+?`\$", "", prompt))]
+    if kind == "ext-fight":
+        rule = re.sub(r"e\^\{(\w+)\}", r"e^(\1)", maths[0].removeprefix(r"\lim_{x \to 0} "))
+        top, low = re.match(r"\\frac\{(.+)\}\{(.+)\}$", rule).groups()
+        return run(f"limit(({top if 'e^' in top else plain(top)})/({plain(low)}), x, 0)").text
+    if kind == "ext-ladder":
+        foot, speed = maths[2].split(" = ")[1], numbers[0]
+        return run(f"subs(diff(sqrt({maths[3].split(' = ')[1]} - ({foot} + {speed}t)^2)), t = 0)").text
+    if kind == "ext-grow":
+        speed, side = numbers
+        return run(f"subs(diff(({side} + {speed}t)^{3 if 'cube' in prompt else 2}), t = 0)").text
+    if kind == "ext-estimate":
+        inside = re.search(r"\d+", maths[1])[0]
+        return run(f"linearize(sqrt(x), {maths[0].split(' = ')[1]}, {inside})").text
+    if kind == "ext-product":
+        rule = f"x*({numbers[0]} - 2x)" if "fence" in prompt else f"x*({numbers[0]} - x)"
+        return run(f"extremes({rule}, 0, {numbers[0]}{'/2' if 'fence' in prompt else ''})").text.strip("[]").split(", ")[1]
+    if kind in ("ext-box", "ext-price"):
+        rule, end = (f"x*({numbers[0]} - 2x)^2", f"{numbers[0]}/2") if kind == "ext-box" else (f"x*({maths[1].replace('p', 'x')})", run(f"solve({maths[1]} = 0)").text.split(" = ")[1])
+        best = run(f"extremes({rule}, 0, {end})").to_dict()["table"]["rows"][1]
+        return best[1 if "How much" in prompt else 0]
+    if kind == "ext-profit":
+        income, cost = (part.split(" = ")[1] for part in maths[1].split(r", \qquad "))
+        return run(f"solve(diff({income}) = diff({cost}, x))").text.split(" = ")[1]
+    rule = maths[-1].split(" = ")[1]
+    if kind == "ext-slope":
+        return run(f"solve(diff({rule}) {'>' if 'climb' in prompt else '<'} 0)").text
+    if kind == "ext-bend":
+        return run(f"solve(diff({rule}, x, 2) {'>' if 'upward' in prompt else '<'} 0)").text
+    if kind == "ext-inflection":
+        return run(f"solve(diff({rule}, x, 2) = 0)").text.split(" = ")[1]
+    if kind in ("ext-place", "ext-height"):
+        rows = run(f"extremes({rule})").to_dict()["table"]["rows"]
+        return next(r[kind == "ext-height"] for r in rows if r[2] == ("maximum" if "hill" in prompt else "minimum"))
+    if kind == "ext-ends":
+        return run(f"extremes({rule}, {maths[0]}, {maths[1]})").text.strip("[]").split(", ")["largest" in prompt]
+    if kind == "ext-mean":
+        return run(f"meanvalue({rule}, {maths[1]}, {maths[2]})").text.split(" = ")[1]
+    if kind == "ext-newton":
+        return run(f"{maths[0].split(' = ')[1]} - subs(({rule})/diff({rule}), {maths[0]})").text
+    return run(f"subs(diff({rule}), x = {numbers[0]})").text  # ext-marginal
+
+
 def space_answer(kind: str, prompt: str) -> str:
     """The answer to a question about curves with a clock and about space, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -892,9 +962,9 @@ def test_generated_math_is_right(kind):
                 choice = plain(c["text"].strip("$`").replace(r"\infty", "inf"))
                 assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
-        if kind.startswith("der-"):
+        if kind.startswith(("der-", "ext-")):
             from .test_trigonometry_lessons import plain
-            solved = derivative_answer(kind, q["prompt"])
+            solved = (derivative_answer if kind.startswith("der-") else extreme_answer)(kind, q["prompt"])
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 text = c["text"].strip("$`")

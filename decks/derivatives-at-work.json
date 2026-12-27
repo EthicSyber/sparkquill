@@ -1,0 +1,804 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "derivatives-at-work",
+  "title": "Derivatives at work",
+  "description": "Hills and valleys, bends, best shapes and prices, speeds that depend on each other, estimates, Newton's method and limits that fight. You type every answer, and it's compared as math.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "climb-parabola",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x^2 - 10x + 3`$ climb? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "x > 5"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "entry",
+      "explanation": "$`f'(x) = 2x - 10`$ is above 0 there."
+    },
+    {
+      "id": "fall-cubic",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x^3 - 48x`$ fall? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "-4 < x < 4"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "entry",
+      "explanation": "$`3x^2 - 48 < 0`$ means $`x^2 < 16`$."
+    },
+    {
+      "id": "climb-two-parts",
+      "type": "command",
+      "prompt": "Where does $`f(x) = 2x^3 - 9x^2 + 12x`$ climb? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "x < 1 or x > 2"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "intermediate",
+      "explanation": "$`f'(x) = 6(x - 1)(x - 2)`$"
+    },
+    {
+      "id": "fall-from-derivative",
+      "type": "command",
+      "prompt": "The derivative is $`f'(x) = (x + 5)(x - 2)`$. Where does $`f`$ fall? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "-5 < x < 2"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "entry",
+      "explanation": "Between the two zeros, one factor is above 0 and the other one below."
+    },
+    {
+      "id": "climb-exp",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x e^{-2x}`$ climb? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "x < 1/2"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "intermediate",
+      "explanation": "$`f'(x) = (1 - 2x)e^{-2x}`$, and the power of $`e`$ is always above 0."
+    },
+    {
+      "id": "fall-log",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x^2 - 8\\ln x`$ fall? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "0 < x < 2"
+      ],
+      "match": "math",
+      "category": "Up or down",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - \\frac{8}{x} = 0`$ at 2, and the logarithm needs $`x > 0`$."
+    },
+    {
+      "id": "valley-place",
+      "type": "command",
+      "prompt": "At which $`x`$ does $`f(x) = 2x^2 - 12x + 1`$ have its valley?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "entry",
+      "explanation": "$`4x - 12 = 0`$"
+    },
+    {
+      "id": "hill-place",
+      "type": "command",
+      "prompt": "At which $`x`$ does $`f(x) = x^3 - 6x^2`$ have its hill?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "entry",
+      "explanation": "$`3x(x - 4)`$ changes from + to - at 0."
+    },
+    {
+      "id": "valley-value",
+      "type": "command",
+      "prompt": "What's the value of $`f(x) = x^3 - 6x^2`$ in its valley?",
+      "accept": [
+        "-32"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "intermediate",
+      "explanation": "The valley is at 4: $`64 - 96`$"
+    },
+    {
+      "id": "hill-value-root",
+      "type": "command",
+      "prompt": "How high is the hill of $`f(x) = 6\\sqrt{x} - x`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{\\sqrt{x}} = 1`$ at 9, and $`18 - 9 = 9`$."
+    },
+    {
+      "id": "valley-exp",
+      "type": "command",
+      "prompt": "How low is the valley of $`f(x) = x e^x`$?",
+      "accept": [
+        "-1/e"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "advanced",
+      "explanation": "$`(x + 1)e^x = 0`$ at -1."
+    },
+    {
+      "id": "valley-sum",
+      "type": "command",
+      "prompt": "$`x`$ is above 0. At which $`x`$ does $`f(x) = x + \\dfrac{16}{x}`$ have its valley?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - \\frac{16}{x^2} = 0`$"
+    },
+    {
+      "id": "valley-corner",
+      "type": "command",
+      "prompt": "At which $`x`$ does $`f(x) = |2x - 7|`$ have its valley?",
+      "accept": [
+        "7/2"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "entry",
+      "explanation": "It has a corner there, and no derivative."
+    },
+    {
+      "id": "count-turns",
+      "type": "command",
+      "prompt": "The derivative is $`f'(x) = x^2 (x - 1)(x + 3)`$. How many hills and valleys does $`f`$ have, all together?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Hills and valleys",
+      "difficulty": "advanced",
+      "explanation": "At 0 there's only a terrace, because $`x^2`$ doesn't change its sign."
+    },
+    {
+      "id": "bend-cubic",
+      "type": "command",
+      "prompt": "At which $`x`$ is the inflection point of $`f(x) = x^3 - 12x^2 + 5`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Which way it bends",
+      "difficulty": "entry",
+      "explanation": "$`6x - 24 = 0`$"
+    },
+    {
+      "id": "bend-down",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x^4 - 24x^2`$ bend downward? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "-2 < x < 2"
+      ],
+      "match": "math",
+      "category": "Which way it bends",
+      "difficulty": "intermediate",
+      "explanation": "$`12x^2 - 48 < 0`$"
+    },
+    {
+      "id": "bend-up-exp",
+      "type": "command",
+      "prompt": "Where does $`f(x) = x e^x`$ bend upward? Write it like $`1 < x < 5`$ or $`x > 7`$.",
+      "accept": [
+        "x > -2"
+      ],
+      "match": "math",
+      "category": "Which way it bends",
+      "difficulty": "intermediate",
+      "explanation": "$`f''(x) = (x + 2)e^x`$"
+    },
+    {
+      "id": "bend-value",
+      "type": "command",
+      "prompt": "$`f(x) = x^4 - 5x^2`$. What's $`f''(1)`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Which way it bends",
+      "difficulty": "entry",
+      "explanation": "$`12x^2 - 10`$"
+    },
+    {
+      "id": "bend-bell",
+      "type": "command",
+      "prompt": "The curve $`y = e^{-x^2}`$ has two inflection points. At which $`x`$ above 0 is one of them?",
+      "accept": [
+        "sqrt(2)/2"
+      ],
+      "match": "math",
+      "category": "Which way it bends",
+      "difficulty": "advanced",
+      "explanation": "$`f''(x) = (4x^2 - 2)e^{-x^2}`$"
+    },
+    {
+      "id": "ends-min",
+      "type": "command",
+      "prompt": "What's the smallest value of $`f(x) = x^2 - 6x + 2`$ from 0 to 4?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "The highest of all",
+      "difficulty": "entry",
+      "explanation": "At $`x = 3`$: $`9 - 18 + 2`$"
+    },
+    {
+      "id": "ends-max",
+      "type": "command",
+      "prompt": "What's the largest value of $`f(x) = x^2 - 6x + 2`$ from 0 to 4?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The highest of all",
+      "difficulty": "entry",
+      "explanation": "It's at the end $`x = 0`$."
+    },
+    {
+      "id": "ends-cubic",
+      "type": "command",
+      "prompt": "What's the largest value of $`f(x) = x^3 - 3x^2`$ from -1 to 4?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "The highest of all",
+      "difficulty": "intermediate",
+      "explanation": "At the end $`x = 4`$: $`64 - 48`$. The hill at 0 has only the value 0."
+    },
+    {
+      "id": "ends-wave",
+      "type": "command",
+      "prompt": "What's the largest value of $`f(x) = x + 2\\cos x`$ from 0 to $`\\dfrac{\\pi}{2}`$?",
+      "accept": [
+        "pi/6 + sqrt(3)"
+      ],
+      "match": "math",
+      "category": "The highest of all",
+      "difficulty": "advanced",
+      "explanation": "$`1 - 2\\sin x = 0`$ at $`\\frac{\\pi}{6}`$."
+    },
+    {
+      "id": "ends-fraction",
+      "type": "command",
+      "prompt": "What's the smallest value of $`f(x) = 3x + \\dfrac{12}{x}`$ from 1 to 6?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The highest of all",
+      "difficulty": "intermediate",
+      "explanation": "$`3 - \\frac{12}{x^2} = 0`$ at 2, and $`6 + 6 = 12`$."
+    },
+    {
+      "id": "mean-square",
+      "type": "command",
+      "prompt": "At which place between 2 and 8 does $`f(x) = x^2`$ have its average slope from 2 to 8?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Somewhere in between",
+      "difficulty": "entry",
+      "explanation": "For a parabola, it's always the middle."
+    },
+    {
+      "id": "mean-cube",
+      "type": "command",
+      "prompt": "At which place between 0 and 6 does $`f(x) = x^3`$ have its average slope from 0 to 6?",
+      "accept": [
+        "2sqrt(3)"
+      ],
+      "match": "math",
+      "category": "Somewhere in between",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is 36, and $`3c^2 = 36`$."
+    },
+    {
+      "id": "mean-root",
+      "type": "command",
+      "prompt": "At which place between 0 and 16 does $`f(x) = \\sqrt{x}`$ have its average slope from 0 to 16?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Somewhere in between",
+      "difficulty": "intermediate",
+      "explanation": "The average slope is $`\\frac{1}{4}`$, and so is $`\\frac{1}{2\\sqrt{4}}`$."
+    },
+    {
+      "id": "mean-inverse",
+      "type": "command",
+      "prompt": "At which place between 2 and 8 does $`f(x) = \\dfrac{1}{x}`$ have its average slope from 2 to 8?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Somewhere in between",
+      "difficulty": "advanced",
+      "explanation": "The average slope is $`-\\frac{1}{16}`$."
+    },
+    {
+      "id": "mean-bound",
+      "type": "command",
+      "prompt": "$`f(2) = 10`$, and the slope is never above 4. How large can $`f(7)`$ be at most?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Somewhere in between",
+      "difficulty": "intermediate",
+      "explanation": "$`10 + 4 \\cdot 5`$"
+    },
+    {
+      "id": "best-product",
+      "type": "command",
+      "prompt": "Two numbers add up to 18. How large can their product be?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "$`9 \\cdot 9`$"
+    },
+    {
+      "id": "best-box-cut",
+      "type": "command",
+      "prompt": "You cut a square from each corner of a sheet of 24 cm by 24 cm and fold up the sides. How large should the squares be so that the box holds as much as possible? Answer in cm.",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "$`V'(x) = (24 - 2x)(24 - 6x)`$"
+    },
+    {
+      "id": "best-river",
+      "type": "command",
+      "prompt": "You have 80 m of fence for a rectangular field at a river, and the river side needs no fence. How large can the field be, in m²?",
+      "accept": [
+        "800"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "The sides are 20 m and 40 m."
+    },
+    {
+      "id": "best-price",
+      "type": "command",
+      "prompt": "At a price of $`p`$ dollars, a stand sells $`200 - 25p`$ cups. Which price brings in the most, in dollars?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "entry",
+      "explanation": "$`R'(p) = 200 - 50p`$"
+    },
+    {
+      "id": "best-perimeter",
+      "type": "command",
+      "prompt": "A rectangle has the area 49. How small can its perimeter be?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "intermediate",
+      "explanation": "It's a square with the side 7."
+    },
+    {
+      "id": "best-can",
+      "type": "command",
+      "prompt": "A can should hold $`250\\pi`$ cm³. Which radius needs the least metal, in cm?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "advanced",
+      "explanation": "$`4\\pi r = \\frac{500\\pi}{r^2}`$, so $`r^3 = 125`$."
+    },
+    {
+      "id": "best-box-open",
+      "type": "command",
+      "prompt": "A box has a square bottom and no lid, and holds 108 dm³. How little material does it need, in dm²?",
+      "accept": [
+        "108"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "advanced",
+      "explanation": "The bottom has the side 6, and the box is 3 high: $`36 + 72`$"
+    },
+    {
+      "id": "best-parabola",
+      "type": "command",
+      "prompt": "A rectangle stands on the x-axis under the parabola $`y = 27 - x^2`$, with two corners on the curve. How large can its area be?",
+      "accept": [
+        "108"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "advanced",
+      "explanation": "$`A(x) = 2x(27 - x^2)`$ is largest at 3."
+    },
+    {
+      "id": "best-closest",
+      "type": "command",
+      "prompt": "Which $`x`$ on the curve $`y = \\sqrt{x}`$ is closest to the point $`(5, 0)`$?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Best shapes and prices",
+      "difficulty": "advanced",
+      "explanation": "Make the square of the distance small: $`(x - 5)^2 + x`$"
+    },
+    {
+      "id": "rate-circle",
+      "type": "command",
+      "prompt": "The radius of a circle grows by 3 cm per second. How fast does its area grow when the radius is 4 cm, in cm² per second?",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "entry",
+      "explanation": "$`2\\pi \\cdot 4 \\cdot 3`$"
+    },
+    {
+      "id": "rate-square",
+      "type": "command",
+      "prompt": "The side of a square grows by 2 cm per second. How fast does its area grow when the side is 9 cm, in cm² per second?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 9 \\cdot 2`$"
+    },
+    {
+      "id": "rate-ladder",
+      "type": "command",
+      "prompt": "A ladder is 10 m long and leans against a wall. Its foot slides away at 2 m per second. How fast does the height of its top change when the foot is 6 m from the wall, in m per second?",
+      "accept": [
+        "-3/2"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 6 \\cdot 2 + 2 \\cdot 8 \\cdot y' = 0`$"
+    },
+    {
+      "id": "rate-sphere",
+      "type": "command",
+      "prompt": "A balloon gets $`64\\pi`$ cm³ of air per second. How fast does its radius grow when it's 4 cm, in cm per second?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "advanced",
+      "explanation": "$`64\\pi = 4\\pi \\cdot 16 \\cdot r'`$"
+    },
+    {
+      "id": "rate-curve",
+      "type": "command",
+      "prompt": "A point moves along $`y = x^3`$, and $`x`$ grows by 0.5 per second. How fast does $`y`$ grow at $`x = 2`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "intermediate",
+      "explanation": "$`3x^2 \\cdot x' = 12 \\cdot 0.5`$"
+    },
+    {
+      "id": "rate-cars",
+      "type": "command",
+      "prompt": "One car is 6 km east of a crossing and drives away at 50 km/h. Another one is 8 km north and drives away at 100 km/h. How fast does the distance between them grow, in km/h?",
+      "accept": [
+        "110"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{6 \\cdot 50 + 8 \\cdot 100}{10}`$"
+    },
+    {
+      "id": "rate-cone",
+      "type": "command",
+      "prompt": "Water runs into a cone, 12 cm³ per second. The water's radius is always half its height. How fast does the height grow when it's 4 cm, in cm per second?",
+      "accept": [
+        "3/pi"
+      ],
+      "match": "math",
+      "category": "One change drives another",
+      "difficulty": "advanced",
+      "explanation": "$`V = \\frac{\\pi h^3}{12}`$, so $`V' = \\frac{\\pi h^2}{4} \\cdot h'`$."
+    },
+    {
+      "id": "about-root",
+      "type": "command",
+      "prompt": "Use the tangent at 16: about how large is $`\\sqrt{16.4}`$?",
+      "accept": [
+        "4.05"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "entry",
+      "explanation": "$`4 + \\frac{0.4}{8}`$"
+    },
+    {
+      "id": "about-cube-root",
+      "type": "command",
+      "prompt": "Use the tangent at 27: about how large is $`\\sqrt[3]{27.54}`$?",
+      "accept": [
+        "3.02"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "intermediate",
+      "explanation": "$`3 + \\frac{0.54}{27}`$"
+    },
+    {
+      "id": "about-exp",
+      "type": "command",
+      "prompt": "Use the tangent at 0: about how large is $`e^{0.03}`$?",
+      "accept": [
+        "1.03"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "entry",
+      "explanation": "Near 0, $`e^x`$ is about $`1 + x`$."
+    },
+    {
+      "id": "about-power",
+      "type": "command",
+      "prompt": "Use the tangent at 1: about how large is $`1.01^8`$?",
+      "accept": [
+        "1.08"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 8 \\cdot 0.01`$"
+    },
+    {
+      "id": "about-square",
+      "type": "command",
+      "prompt": "Use the tangent at 5: about how large is $`4.9^2`$?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "intermediate",
+      "explanation": "$`25 - 10 \\cdot 0.1`$. The exact value is 24.01."
+    },
+    {
+      "id": "about-error",
+      "type": "command",
+      "prompt": "The side of a cube is measured as 6 cm and may be off by 0.1 cm. About how far off may the volume be, in cm³?",
+      "accept": [
+        "10.8"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 6^2 \\cdot 0.1`$"
+    },
+    {
+      "id": "about-percent",
+      "type": "command",
+      "prompt": "The radius of a sphere is off by 1%. By about how many percent is its volume off?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Close enough",
+      "difficulty": "intermediate",
+      "explanation": "The volume is a third power of the radius."
+    },
+    {
+      "id": "newton-root",
+      "type": "command",
+      "prompt": "$`f(x) = x^2 - 5`$. Start at 2 and take one step of Newton's method. Where do you land?",
+      "accept": [
+        "9/4"
+      ],
+      "match": "math",
+      "category": "Newton's method",
+      "difficulty": "entry",
+      "explanation": "$`2 - \\frac{-1}{4}`$"
+    },
+    {
+      "id": "newton-cubic",
+      "type": "command",
+      "prompt": "$`f(x) = x^3 - x - 4`$. Start at 2 and take one step of Newton's method. Where do you land?",
+      "accept": [
+        "20/11"
+      ],
+      "match": "math",
+      "category": "Newton's method",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{2}{11}`$"
+    },
+    {
+      "id": "newton-numbers",
+      "type": "command",
+      "prompt": "$`f(3) = 2`$ and $`f'(3) = -4`$. Where does the tangent at 3 meet the x-axis?",
+      "accept": [
+        "7/2"
+      ],
+      "match": "math",
+      "category": "Newton's method",
+      "difficulty": "entry",
+      "explanation": "$`3 - \\frac{2}{-4}`$"
+    },
+    {
+      "id": "newton-exp",
+      "type": "command",
+      "prompt": "Solve $`e^x = 2`$. Start at 0 and take one step of Newton's method. Where do you land?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Newton's method",
+      "difficulty": "advanced",
+      "explanation": "$`0 - \\frac{1 - 2}{1}`$"
+    },
+    {
+      "id": "fight-sine",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\sin 7x}{2x}`$?",
+      "accept": [
+        "7/2"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "entry",
+      "explanation": "The slopes at 0 are 7 and 2."
+    },
+    {
+      "id": "fight-exp",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{e^{4x} - 1}{x}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4e^{4x}}{1}`$"
+    },
+    {
+      "id": "fight-log",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 1} \\dfrac{\\ln x}{x^2 - 1}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{x}`$ over $`2x`$"
+    },
+    {
+      "id": "fight-twice",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "intermediate",
+      "explanation": "Use the rule twice: $`\\frac{e^x}{2}`$"
+    },
+    {
+      "id": "fight-far",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\dfrac{x^3}{e^x}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "intermediate",
+      "explanation": "After three rounds, $`\\frac{6}{e^x}`$ is left."
+    },
+    {
+      "id": "fight-power",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} (1 + \\dfrac{2}{x})^x`$?",
+      "accept": [
+        "e^2"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "advanced",
+      "explanation": "The logarithm of it goes to 2."
+    },
+    {
+      "id": "fight-product",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0^+} x^2 \\ln x`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "When limits fight",
+      "difficulty": "advanced",
+      "explanation": "As a fraction: $`\\frac{\\ln x}{x^{-2}}`$"
+    },
+    {
+      "id": "marginal-cost",
+      "type": "command",
+      "prompt": "Making $`x`$ chairs costs $`C(x) = 300 + 20x + 0.1x^2`$ dollars. What's the marginal cost at 50, in dollars?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "One more",
+      "difficulty": "entry",
+      "explanation": "$`20 + 0.2 \\cdot 50`$. The 300 don't matter."
+    },
+    {
+      "id": "marginal-profit",
+      "type": "command",
+      "prompt": "The revenue is $`R(x) = 80x - x^2`$ and the cost is $`C(x) = 50 + 20x`$ dollars. For how many pieces is the profit the largest?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "One more",
+      "difficulty": "intermediate",
+      "explanation": "$`80 - 2x = 20`$"
+    },
+    {
+      "id": "marginal-average",
+      "type": "command",
+      "prompt": "The cost is $`C(x) = 400 + 5x + x^2`$ dollars. For how many pieces is the average cost the lowest?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "One more",
+      "difficulty": "advanced",
+      "explanation": "$`-\\frac{400}{x^2} + 1 = 0`$"
+    }
+  ]
+}

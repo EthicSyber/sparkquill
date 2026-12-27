@@ -4,7 +4,7 @@ summary: "How fast, and how much? Two questions, a few short rules, and the math
 project: rockets, cooling coffee, and the shape of everything that moves
 school: Mathematics
 order: 105
-decks: [derivatives]
+decks: [derivatives, derivatives-at-work]
 quiz: calculus-quiz
 tags: [calculus]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 Do the practice problems on paper. Derivatives are like scales on a piano: after fifty of them, your hand knows the way, and your head is free for the real question.
 
-The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm.
+The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits.
 
-After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives) has new functions on every run, and in the [Derivatives](/decks/derivatives) deck you type your answers.
+After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives) and [Endless hills and valleys](/decks/generate:extremes) have new functions on every run, and in the [Derivatives](/decks/derivatives) and [Derivatives at work](/decks/derivatives-at-work) decks you type your answers.
 
 ## The path
 
@@ -51,6 +51,25 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 | CA14 | The slope of the slope is acceleration |
 | CA15 | A handful of rules is enough for every function |
 
+### Unit 2: What derivatives are good for
+
+| Lesson | The new idea |
+|---|---|
+| CA16 | The sign of the slope says up or down |
+| CA17 | Where the sign changes, the curve turns |
+| CA18 | The second derivative tells a smile from a frown |
+| CA19 | The highest place may be an end |
+| CA20 | Two signs give you the shape of every piece |
+| CA21 | Somewhere, the slope is the average slope |
+| CA22 | "As large as possible" is a question about a level place |
+| CA23 | A condition gets rid of a letter |
+| CA24 | Things that are tied together have speeds that are, too |
+| CA25 | Close by, a curve is its tangent |
+| CA26 | Slide down the tangent, and do it again |
+| CA27 | Zero over zero is a race of slopes |
+| CA28 | One more is worth it until cost and income grow equally fast |
+| CA29 | One picture is behind it all |
+
 ### What comes next
 
-Unit 2 puts derivatives to work: the largest and the smallest value, the shape of a curve, and how one change drives another. Then come integrals, series and equations about change.
+Unit 3 answers the second question, how much: areas, and the surprising way back from a slope to its function. Then come series and equations about change.

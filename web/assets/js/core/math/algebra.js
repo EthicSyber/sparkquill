@@ -318,11 +318,18 @@ function factorMany(e, steps = []) {
     }
     if (low.sign) shared.push(power(sym(name), num(low)));
   }
-  const out = mul(num(content(e)), ...shared);
+  // e^x or sin(x) in every term
+  const more = share(e.args.map((t) => new Map([...pieces(t)[1]].filter(([, [f]]) => f.kind === 'f' || f.kind === '^'))));
+  const out = mul(num(content(e)), ...shared, productOf(more));
   const rest = expand(div(e, out));
   if (out.key !== '1') steps.push([`Take out ${by(out)}, which is in every term.`, treeOf(mul(out, rest))]);
   if (rest.kind !== '+' || !isPoly(rest) || rest.args.length > MAX_TERMS) return mul(out, rest);
   const names = letters(rest);
+  if (names.length === 1 && polyOf(rest, names[0])) {
+    const whole = mul(out, factor(rest));
+    if (whole.key !== mul(out, rest).key) steps.push(['Factor what is left.', treeOf(whole)]);
+    return whole;
+  }
   for (const name of names) {
     const found = groups(rest, name);
     if (!found) continue;
@@ -871,7 +878,7 @@ function endTree(e) {
   return treeOf(e);
 }
 
-function rangeTree(x, low, high, lowIn, highIn) {
+export function rangeTree(x, low, high, lowIn, highIn) {
   const [a, b] = [endTree(low), endTree(high)];
   if (low.key === high.key) return ['rel', '=', x, a];
   if (low.key === NEG_INF.key) return ['rel', highIn ? '<=' : '<', x, b];
@@ -1204,7 +1211,7 @@ export function solve(left, right, wanted = null) {
   }
   if (right.key === '0') out.start = left.key;
   const once = has(low, x) || polyOf(top, x) || coefficients(top, x) ? null : inOnePlace(left, right, x);
-  for (const e of once ? undo(...once, x, out, 0) : solveZero(top, x, out, 0)) {
+  for (const e of once ? undo(...once, x, out, 0) : zerosOf(top, x, out)) {
     if (has(e, '#i')) continue;
     if (!fits(left, right, x, e)) out.steps.push([`${x} = ${by(e)} does not work in the original equation, so it is left out.`, null]);
     else if (out.exact.every((k) => k.key !== e.key)) out.exact.push(e);
@@ -1466,6 +1473,23 @@ function ratio(e, t) {
   if (e.args[0].key !== t.args[0].key) return null;
   const [a, b] = [splitCoef(e.args[1]), splitCoef(t.args[1])];
   return a[1].key === b[1].key ? a[0].div(b[0]) : null;
+}
+
+/** What makes `f` zero, as it stands or as a product. */
+function zerosOf(f, x, out) {
+  const [steps, rounded] = [out.steps.length, out.rounded.length];
+  try {
+    return solveZero(f, x, out, 0);
+  } catch (err) {
+    onlyThese(err, MathUnsolvedError);
+    const names = letters(f);
+    const g = names.length === 1 && names[0] === x ? factor(f) : f;
+    if (g.kind !== '*' || g.key === f.key) throw err;
+    out.steps.length = steps;
+    out.rounded.length = rounded;
+    out.steps.push(['Factor it.', equation(g, ZERO)]);
+    return solveZero(g, x, out, 0);
+  }
 }
 
 /** What makes `f` zero. Decimals go into `out.rounded`. */
@@ -1897,13 +1921,14 @@ function sameBase(left, right, x, out) {
   return [a, b];
 }
 
-/** Solve `f = v` where `x` is in one place, by undoing one thing after another. */
+/** Solve `f = v` by undoing one thing after another. Where `x` turns up in two places, the other methods go on. */
 export function undo(f, v, x, out, depth) {
   const say = (text, tree = null) => out.steps.push([text, tree]);
   const both = (a, values) => values.flatMap((w) => undo(a, w, x, out, depth + 1));
   for (let round = 0; round < 40; round += 1) {
     if (f.key === x) return [simplify(v)];
     if (f.kind === '+' || f.kind === '*') {
+      if (f.args.filter((t) => has(t, x)).length > 1) return solveZero(expand(sub(f, v)), x, out, depth + 1);
       const sum = f.kind === '+';
       const others = f.args.filter((t) => !has(t, x));
       const rest = sum ? add(...others) : mul(...others);
@@ -2183,7 +2208,7 @@ export function combine(kind, parts, x) {
 }
 
 /** Where a part of the sides stops having a value, and whether it may still have one right there. */
-function borders(sides, x) {
+export function borders(sides, x) {
   const out = new Map();
   for (const t of sides.flatMap((side) => [...walk(side)])) {
     const [a, n] = t.args;

@@ -45,4 +45,9 @@ export const TOPICS = Object.freeze([
   { id: 'matrices', title: 'Endless matrices', about: 'Systems with three letters, products, moves, determinants, inverses and partial fractions.' },
   { id: 'limits', title: 'Endless limits', about: 'Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.' },
   { id: 'derivatives', title: 'Endless derivatives', about: 'Powers, products, quotients, chains, waves, circles, inverse functions and second derivatives.' },
+  {
+    id: 'extremes',
+    title: 'Endless hills and valleys',
+    about: "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.",
+  },
 ]);

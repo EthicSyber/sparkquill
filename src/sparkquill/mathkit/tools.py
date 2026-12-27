@@ -17,6 +17,7 @@ from . import algebra as al
 from . import conics
 from . import calculus as ca
 from . import derivatives as de
+from . import shape as sh
 from . import limits as li
 from . import matrix as mx
 from . import numbers as nt
@@ -27,9 +28,9 @@ from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
 from .algebra import number_tree, simplify
-from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
+from .expr import (HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
-                   tree_of)
+                   tree_of, walk)
 from .syntax import BACK, DEFINES, MAX_MATH, parse, plain_input, to_tex, to_text
 
 
@@ -547,7 +548,8 @@ def t_solve(first, *rest):
     if first.op == "=" and (found := vec.solve_complex(first.left, first.right, x)):
         return Answer(*found)
     s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
-    note = "n is any whole number." if s.periodic and (s.exact or s.ranges) else ""
+    under = any(t.kind == "^" and is_num(t.args[1]) and t.args[1].args[0].denominator % 2 == 0 and has(t.args[0], "n") for v in s.exact for t in walk(v))
+    note = f"n is any whole number{' with no negative number under a root' if under else ''}." if s.periodic and (s.exact or s.ranges) else ""
     if s.periodic or _inverses(s):
         note = " ".join(filter(None, (note, _inverses(s))))
     elif s.ranges:
@@ -1541,13 +1543,78 @@ def t_taylor(e, at, order):
     return ca.taylor(e, al.pick_letter(e), _expr(at), _int(order))
 
 
-def t_extremes(e):
+def t_extremes(e, a=None, b=None):
+    if a is None:
+        return Answer(*sh.turning_points(_expr(e)))
+    if b is None:
+        raise MathSyntaxError("A stretch needs two ends, such as extremes(x^3 - 3x, -3, 2).")
+    return Answer(*sh.highest_and_lowest(_expr(e), _expr(a), _expr(b)))
+
+
+def t_climbs(e):
+    return Answer(*sh.climbs(_expr(e)))
+
+
+def t_bends(e):
+    return Answer(*sh.bends(_expr(e)))
+
+
+def t_meanvalue(e, a, b):
+    return Answer(*sh.mean_value(_expr(e), _expr(a), _expr(b)))
+
+
+def t_linearize(e, at, value=None):
+    return Answer(*sh.linearize(_expr(e), _expr(at), None if value is None else _expr(value)))
+
+
+def t_newton(e, start, times=num(6)):
+    e = sub(e.left, e.right) if isinstance(e, Rel) and e.op == "=" else _expr(e)
+    return Answer(*sh.newton(e, _expr(start), _int(times)))
+
+
+def t_lhopital(e, x, at=None, side=None):
+    e = _expr(e)
+    if at is None or (side is None and not (isinstance(x, Expr) and x.kind == "s")):
+        x, at, side = sym(al.pick_letter(e)), x, at
+    return Answer(*sh.lhopital(e, _letter(x), _expr(at), 0 if side is None else _side(side, "left", "right")))
+
+
+def t_sketch(e):
+    """Everything about a curve that helps to draw it. A line that can't be worked out is left out."""
     e = _expr(e)
     x = al.pick_letter(e)
-    found = ca.extremes(e, x)
-    if not found:
-        return Answer(("word", "none"), note="The derivative is never zero.")
-    return Answer([p for p, _, _ in found], table={"head": [x, "value", "kind"], "rows": [[to_text(tree(p)), to_text(tree(v)), k] for p, v, k in found]})
+    typed = tree_of(e)
+
+    def kinds(what: str):
+        return lambda: ", ".join(f"({_say(p)}, {_say(v)})" for p, v, kind in sh.extremes(e, x) if kind == what) or "none"
+
+    def crossing():
+        return to_text(al.solve(e, ZERO, x).tree())
+
+    def symmetric():
+        return {"even": "the same on both sides of the y-axis", "odd": "the same after half a turn around the origin"}.get(t_parity(e).value, "none")
+
+    def bending(way: str):
+        return lambda: " or ".join(r[0] for r in (sh.bends(e)[3] or {"rows": []})["rows"] if r[2] == way) or "nowhere"
+
+    def going(way: str):
+        return lambda: " or ".join(r[0] for r in (sh.climbs(e)[3] or {"rows": []})["rows"] if r[2] == way) or "nowhere"
+
+    def turns():
+        value = sh.bends(e)[0]
+        return ", ".join(f"({_say(p)}, {_say(simplify(subs(e, {x: p})))})" for p in value) if isinstance(value, list) else to_text(tree(value))
+
+    parts = [("domain", lambda: to_text(tree(t_domain(typed).value))), ("symmetry", symmetric), ("where it is 0", crossing), (f"at {x} = 0", lambda: _say(simplify(subs(e, {x: ZERO})))),
+             ("asymptotes", lambda: to_text(tree(t_asymptotes(typed).value))), ("far to the left", lambda: _say(ca.limit(e, x, al.NEG_INF))), ("far to the right", lambda: _say(ca.limit(e, x, INF))), ("climbs", going("climbs")), ("falls", going("falls")),
+             ("hills", kinds("maximum")), ("valleys", kinds("minimum")), ("bends upward", bending("upward")), ("bends downward", bending("downward")), ("inflection points", turns)]
+    rows = []
+    for name, make in parts:
+        try:
+            rows.append([name, make()])
+        except MathError:
+            continue
+    d = simplify(ca.diff(e, x))
+    return Answer(e, [("The derivative says where it climbs and falls.", tree_of(d)), ("The second derivative says which way it bends.", tree_of(simplify(ca.diff(d, x))))], "", {"head": ["what", "answer"], "rows": rows})
 
 
 def _touching(e, at, across: bool) -> Answer:
@@ -2226,7 +2293,14 @@ TOOLS = (
     _t(4, "diffquotient(expression, at)", "The slope of a curve from two places that move together, step by step.", "diffquotient(x^2)", t_diffquotient, 1, 2),
     _t(4, "rectangles(expression, from, to, number, side)", "The area under a curve with rectangles. With n for the number, you get a formula.", "rectangles(x^2, 0, 3, 6)", t_rectangles, 4, 5),
     _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
-    _t(4, "extremes(expression)", "Where the slope is zero: minimum, maximum or flat.", "extremes(x^3 - 3x)", t_extremes, 1),
+    _t(4, "extremes(expression, from, to)", "Hills and valleys. With two ends, the lowest and the highest value between them.", "extremes(x^3 - 3x)", t_extremes, 1, 3),
+    _t(4, "climbs(expression)", "Where a curve climbs, and in a table where it falls.", "climbs(x^3 - 3x)", t_climbs, 1),
+    _t(4, "bends(expression)", "The inflection points, and which way a curve bends.", "bends(x^3 - 3x)", t_bends, 1),
+    _t(4, "sketch(expression)", "Everything that helps to draw a curve, in one table.", "sketch(x^3 - 3x)", t_sketch, 1),
+    _t(4, "meanvalue(expression, from, to)", "Where the slope is as large as it is on average.", "meanvalue(x^2, 1, 5)", t_meanvalue, 3),
+    _t(4, "linearize(expression, at, value)", "The tangent as a stand-in for a function close to a place.", "linearize(sqrt(x), 4, 4.1)", t_linearize, 2, 3),
+    _t(4, "newton(equation, start, times)", "A zero with Newton's method, step by step.", "newton(x^2 - 2, 1)", t_newton, 2, 3),
+    _t(4, "lhopital(expression, letter, value, side)", "A limit with L'Hôpital's rule: derivatives above and below.", "lhopital(sin(x)/x, x, 0)", t_lhopital, 2, 4),
     _t(4, "tangent(expression, at)", "The line that touches a curve at a point. For an equation in x and y, give both coordinates.", "tangent(x^2, 3)", t_tangent, 2),
     _t(4, "normal(expression, at)", "The line that crosses a curve at a right angle.", "normal(x^2, 3)", t_normal, 2),
     _t(4, "implicit(equation, point)", "The slope y' of a curve given by an equation with x and y.", "implicit(x^2 + y^2 = 25)", t_implicit, 1, 2),

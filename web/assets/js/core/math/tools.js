@@ -16,6 +16,7 @@ import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
+import * as sh from './shape.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -23,7 +24,7 @@ import * as tri from './triangle.js';
 import * as vec from './vectors.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
-import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
+import { Expr, HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
   mul, neg, num, partsOf, power, sameValue, splitCoef, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
 import { BACK, DEFINES, MAX_MATH, parse, plainInput, same, toTex, toText } from './syntax.js';
@@ -456,7 +457,8 @@ function solveTool(first, ...rest) {
   const found = eq.op === '=' && vec.solveComplex(eq.left, eq.right, x);
   if (found) return explained(found);
   const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
-  let note = s.periodic && (s.exact.length || s.ranges?.length) ? 'n is any whole number.' : '';
+  const under = s.exact.some((v) => [...walk(v)].some((t) => t.kind === '^' && isNum(t.args[1]) && t.args[1].q.d % 2n === 0n && has(t.args[0], 'n')));
+  let note = s.periodic && (s.exact.length || s.ranges?.length) ? `n is any whole number${under ? ' with no negative number under a root' : ''}.` : '';
   if (s.periodic || inverses(s)) note = [note, inverses(s)].filter(Boolean).join(' ');
   else if (s.ranges?.length) {
     const isLog = (k) => k.kind === 'f' && (k.name === 'ln' || k.name === 'log');
@@ -1414,14 +1416,77 @@ function sideOf(v, ...words) {
   return SIDES[word];
 }
 
-function extremesTool(e) {
-  const x = al.pickLetter(expression(e));
-  const found = ca.extremes(e, x);
-  if (!found.length) return new Answer(['word', 'none'], { note: 'The derivative is never zero.' });
-  return new Answer(
-    found.map((f) => f[0]),
-    { table: { head: [x, 'value', 'kind'], rows: found.map(([p, v, kind]) => [say(p), say(v), kind]) } },
-  );
+function extremesTool(e, a, b) {
+  if (!a) return explained(sh.turningPoints(expression(e)));
+  if (!b) throw new MathSyntaxError('A stretch needs two ends, such as extremes(x^3 - 3x, -3, 2).');
+  return explained(sh.highestAndLowest(expression(e), expression(a), expression(b)));
+}
+
+function newtonTool(e, start, times) {
+  const f = e instanceof Rel && e.op === '=' ? sub(e.left, e.right) : expression(e);
+  return explained(sh.newton(f, expression(start), times ? small(times) : 6));
+}
+
+function lhopitalTool(e, x, at, side) {
+  expression(e);
+  if (!at || (!side && !(isExpr(x) && x.kind === 's'))) [x, at, side] = [sym(al.pickLetter(e)), x, at];
+  return explained(sh.lhopital(e, letter(x), expression(at), side ? sideOf(side, 'left', 'right') : 0));
+}
+
+const SYMMETRY = { even: 'the same on both sides of the y-axis', odd: 'the same after half a turn around the origin' };
+
+/** Everything about a curve that helps to draw it. A line that can't be worked out is left out. */
+function sketch(v) {
+  const e = expression(v);
+  const x = al.pickLetter(e);
+  const typed = treeOf(e);
+  const spots = (kind) => () => {
+    const found = sh.extremes(e, x).filter((f) => f[2] === kind);
+    return found.map(([p, y]) => `(${say(p)}, ${say(y)})`).join(', ') || 'none';
+  };
+  const ranges = (make, word) => () => {
+    const rows = make(e)[3]?.rows || [];
+    return (
+      rows
+        .filter((r) => r[2] === word)
+        .map((r) => r[0])
+        .join(' or ') || 'nowhere'
+    );
+  };
+  const turns = () => {
+    const [value] = sh.bends(e);
+    return isList(value) ? value.map((p) => `(${say(p)}, ${say(simplify(subs(e, { [x]: p })))})`).join(', ') : say(value);
+  };
+  const parts = {
+    domain: () => say(domainOf(typed).value),
+    symmetry: () => SYMMETRY[parity(e).value] || 'none',
+    'where it is 0': () => toText(al.solve(e, ZERO, x).tree()),
+    [`at ${x} = 0`]: () => say(simplify(subs(e, { [x]: ZERO }))),
+    asymptotes: () => say(asymptotes(typed).value),
+    'far to the left': () => say(ca.limit(e, x, al.NEG_INF)),
+    'far to the right': () => say(ca.limit(e, x, INF)),
+    climbs: ranges(sh.climbs, 'climbs'),
+    falls: ranges(sh.climbs, 'falls'),
+    hills: spots('maximum'),
+    valleys: spots('minimum'),
+    'bends upward': ranges(sh.bends, 'upward'),
+    'bends downward': ranges(sh.bends, 'downward'),
+    'inflection points': turns,
+  };
+  const rows = [];
+  for (const [name, make] of Object.entries(parts)) {
+    try {
+      rows.push([name, make()]);
+    } catch (err) {
+      al.onlyThese(err, MathError);
+    }
+  }
+  const d = simplify(ca.diff(e, x));
+  const steps = [
+    ['The derivative says where it climbs and falls.', treeOf(d)],
+    ['The second derivative says which way it bends.', treeOf(simplify(ca.diff(d, x)))],
+  ];
+  return new Answer(e, { steps, table: { head: ['what', 'answer'], rows } });
 }
 
 function over(e, x, from, to, start, join) {
@@ -1866,6 +1931,13 @@ const RUN = {
     explained(li.rectangles(expression(e), expression(a), expression(b), expression(n), side ? sideOf(side, 'left', 'middle', 'right') : 1)),
   taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
   extremes: extremesTool,
+  climbs: (e) => explained(sh.climbs(expression(e))),
+  bends: (e) => explained(sh.bends(expression(e))),
+  sketch,
+  meanvalue: (e, a, b) => explained(sh.meanValue(expression(e), expression(a), expression(b))),
+  linearize: (e, at, value) => explained(sh.linearize(expression(e), expression(at), value ? expression(value) : null)),
+  newton: newtonTool,
+  lhopital: lhopitalTool,
   tangent: (e, at) => touching(e, at, false),
   normal: (e, at) => touching(e, at, true),
   implicit: implicitTool,

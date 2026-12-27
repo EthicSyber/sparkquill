@@ -95,7 +95,7 @@ def number_of(path) -> int:
 
 def text_of(lesson: int) -> str:
     """The text before the practice problems, without graphs."""
-    path = next(p for p in LESSONS if number_of(p) == lesson)
+    path = next(p for p in CALCULUS if number_of(p) == lesson)
     return re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M).split("## Practice")[0]
 
 
@@ -194,8 +194,8 @@ def typed(tex: str) -> str:
     return plain(re.sub(r"(?<=\^)\{([^{}]*)\}", r"(\1)", tex))
 
 
-def check_practice(key: str, problem: str, answer: str) -> None:
-    said, line = INLINE.findall(answer), LINES[key]
+def check_practice(key: str, problem: str, answer: str, line: str) -> None:
+    said = INLINE.findall(answer)
     what, _, about = line.partition(": ") if re.match(r"[a-z]+: ", line) else ("", "", line)
     if what == "word":
         tool, found, start = about.split(" -> ")
@@ -226,7 +226,7 @@ def test_every_practice_answer_is_right(path):
     problems, answers = practice(path)
     assert problems.keys() == answers.keys() and len(problems) >= 7
     for number in problems:
-        check_practice(f"{number_of(path)}.{number}", problems[number], answers[number])
+        check_practice(key := f"{number_of(path)}.{number}", problems[number], answers[number], LINES[key])
 
 
 def test_every_line_is_used():
@@ -236,7 +236,7 @@ def test_every_line_is_used():
 def test_the_checks_can_fail():
     for key, problem, answer in [("1.1", "$`x^5`$", "$`5x^5`$"), ("0.4", "", "It climbs."), ("2.6", "", "$`y = 2x + 9`$"), ("5.8", "", "$`x = 1`$"), ("11.3", "", r"$`-\dfrac{x}{y}`$"), ("7.7", "", "$`5`$")]:
         with pytest.raises(AssertionError):
-            check_practice(key, problem, answer)
+            check_practice(key, problem, answer, LINES[key])
     for lesson, tex in [(1, r"\frac{d}{dx} x^n = n x^n"), (4, r"(u \cdot v)' = u' \cdot v'"), (5, r"\left(\frac{u}{v}\right)' = \frac{u \cdot v' - u' \cdot v}{v^2}"), (6, r"\frac{d}{dx} \cos x = \sin x"), (7, r"f(g(x))' = f'(g(x))"),
                         (9, r"\frac{d}{dx} 2^x = 2^x"), (11, r"y' = \frac{x}{y}"), (12, r"\frac{d}{dx} \arctan x = \frac{1}{1 - x^2}"), (13, r"\frac{y'}{y} = \ln x")]:
         with pytest.raises(AssertionError):
