@@ -442,6 +442,42 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "wave",
+    "call": "wave(function)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The amplitude, period, shift and midline of a wave.",
+    "example": "wave(3sin(2x - pi/2) + 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "amplitude",
+    "call": "amplitude(wave)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "How far a wave goes from its midline.",
+    "example": "amplitude(3sin(2x) + 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "period",
+    "call": "period(wave)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "How long a wave is until it starts again.",
+    "example": "period(sin(2x) + cos(3x))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "midline",
+    "call": "midline(wave)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The line halfway between the highest and the lowest place.",
+    "example": "midline(3sin(2x) + 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "re",
     "call": "re(z)",
     "topic": "Trigonometry and complex numbers",

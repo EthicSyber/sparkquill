@@ -148,4 +148,4 @@ Give exact answers with $`\pi`$, unless the question says to round.
 
 ## Checkpoint
 
-That's unit 1. Test yourself with [Angles and the unit circle](/decks/angles-and-the-unit-circle), where you type the answers, or practice without end with [Endless unit circle](/decks/generate:unit-circle). The next unit unrolls the circle into waves.
+That's unit 1. Test yourself with [Angles and the unit circle](/decks/angles-and-the-unit-circle), where you type the answers, or practice without end with [Endless unit circle](/decks/generate:unit-circle). The next unit unrolls the circle into waves: [TR13](/tracks/trigonometry/tr13-the-circle-unrolls).

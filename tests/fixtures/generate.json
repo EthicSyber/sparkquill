@@ -23726,22 +23726,1609 @@
       "explanation": "The size belongs to the reference angle 60°, and the point is below the x-axis."
     },
     {
-      "id": "angle-letter-t-9e37b226",
+      "id": "wv-height-t-9e37b226",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 10 = 5x - 14`$",
+      "prompt": "What's the amplitude of this function?\n\n$`y = 9\\sin 4x + 6`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "9"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`10 = x - 14`$. Add $`14`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "It's the size of the number in front, 9."
     },
     {
-      "id": "angle-letter-t-3c6f2bd7",
+      "id": "wv-height-t-3c6f2bd7",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 141) + (2x + 9) = 180`$",
+      "prompt": "What's the highest value of this function?\n\n$`y = 2\\sin 4x - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at -5, and the wave goes 2 up from it."
+    },
+    {
+      "id": "wv-height-t-daa6a588",
+      "type": "command",
+      "prompt": "What's the highest value of this function?\n\n$`y = 9\\sin 3x + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at 6, and the wave goes 9 up from it."
+    },
+    {
+      "id": "wv-height-t-78de1f39",
+      "type": "command",
+      "prompt": "What's the lowest value of this function?\n\n$`y = -3\\cos 3x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at -6, and the wave goes 3 down from it."
+    },
+    {
+      "id": "wv-height-c-9e37b226",
+      "type": "multiple-choice",
+      "prompt": "What's the amplitude of this function?\n\n$`y = 9\\sin 4x + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "It's the size of the number in front, 9."
+    },
+    {
+      "id": "wv-height-c-3c6f2bd7",
+      "type": "multiple-choice",
+      "prompt": "What's the highest value of this function?\n\n$`y = 2\\sin 4x - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at -5, and the wave goes 2 up from it."
+    },
+    {
+      "id": "wv-height-c-daa6a588",
+      "type": "multiple-choice",
+      "prompt": "What's the highest value of this function?\n\n$`y = 9\\sin 3x + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at 6, and the wave goes 9 up from it."
+    },
+    {
+      "id": "wv-height-c-78de1f39",
+      "type": "multiple-choice",
+      "prompt": "What's the lowest value of this function?\n\n$`y = -3\\cos 3x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The midline is at -6, and the wave goes 3 down from it."
+    },
+    {
+      "id": "wv-middle-t-9e37b287",
+      "type": "command",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`-9 \\le y \\le 5`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{5 - (-9)}{2} = 7`$."
+    },
+    {
+      "id": "wv-middle-t-3c6f2c38",
+      "type": "command",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`8 \\le y \\le 16`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{16 - 8}{2} = 4`$."
+    },
+    {
+      "id": "wv-middle-t-daa6a5e9",
+      "type": "command",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`-17 \\le y \\le 5`$",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{5 - (-17)}{2} = 11`$."
+    },
+    {
+      "id": "wv-middle-t-78de1f9a",
+      "type": "command",
+      "prompt": "A wave has these heights. What's its midline? Give its height.\n\n$`-15 \\le y \\le -9`$",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The average: $`\\frac{-9 + (-15)}{2} = -12`$."
+    },
+    {
+      "id": "wv-middle-c-9e37b287",
+      "type": "multiple-choice",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`-9 \\le y \\le 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{5 - (-9)}{2} = 7`$."
+    },
+    {
+      "id": "wv-middle-c-3c6f2c38",
+      "type": "multiple-choice",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`8 \\le y \\le 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{16 - 8}{2} = 4`$."
+    },
+    {
+      "id": "wv-middle-c-daa6a5e9",
+      "type": "multiple-choice",
+      "prompt": "A wave has these heights. What's its amplitude?\n\n$`-17 \\le y \\le 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "Half of the difference: $`\\frac{5 - (-17)}{2} = 11`$."
+    },
+    {
+      "id": "wv-middle-c-78de1f9a",
+      "type": "multiple-choice",
+      "prompt": "A wave has these heights. What's its midline? Give its height.\n\n$`-15 \\le y \\le -9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Heights",
+      "difficulty": "entry",
+      "explanation": "The average: $`\\frac{-9 + (-15)}{2} = -12`$."
+    },
+    {
+      "id": "wv-period-t-9e37b2e8",
+      "type": "command",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 9\\sin \\frac{\\pi x}{11}`$",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "The $`\\pi`$ cancels: $`2\\pi \\div \\frac{\\pi}{11} = 22`$."
+    },
+    {
+      "id": "wv-period-t-3c6f2c99",
+      "type": "command",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 3\\cos \\frac{x}{11}`$",
+      "shell": "answer>",
+      "accept": [
+        "22pi"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "Dividing by $`\\frac{1}{11}`$ is the same as multiplying by 11: $`2\\pi \\cdot 11`$."
+    },
+    {
+      "id": "wv-period-t-daa6a64a",
+      "type": "command",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 6\\cos \\frac{x}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "Dividing by $`\\frac{1}{4}`$ is the same as multiplying by 4: $`2\\pi \\cdot 4`$."
+    },
+    {
+      "id": "wv-period-t-78de1ffb",
+      "type": "command",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 8\\sin \\frac{\\pi x}{12}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "The $`\\pi`$ cancels: $`2\\pi \\div \\frac{\\pi}{12} = 24`$."
+    },
+    {
+      "id": "wv-period-c-9e37b2e8",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 9\\sin \\frac{\\pi x}{11}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "The $`\\pi`$ cancels: $`2\\pi \\div \\frac{\\pi}{11} = 22`$."
+    },
+    {
+      "id": "wv-period-c-3c6f2c99",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 3\\cos \\frac{x}{11}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2\\pi}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "Dividing by $`\\frac{1}{11}`$ is the same as multiplying by 11: $`2\\pi \\cdot 11`$."
+    },
+    {
+      "id": "wv-period-c-daa6a64a",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 6\\cos \\frac{x}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "Dividing by $`\\frac{1}{4}`$ is the same as multiplying by 4: $`2\\pi \\cdot 4`$."
+    },
+    {
+      "id": "wv-period-c-78de1ffb",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this function? Give the exact value.\n\n$`y = 8\\sin \\frac{\\pi x}{12}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Length",
+      "difficulty": "entry",
+      "explanation": "The $`\\pi`$ cancels: $`2\\pi \\div \\frac{\\pi}{12} = 24`$."
+    },
+    {
+      "id": "wv-factor-t-9e37b349",
+      "type": "command",
+      "prompt": "A wave $`y = \\sin(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{10} = 20`$."
+    },
+    {
+      "id": "wv-factor-t-3c6f2cfa",
+      "type": "command",
+      "prompt": "A wave $`y = \\cos(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`7`$",
+      "shell": "answer>",
+      "accept": [
+        "2pi/7"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`\\frac{2\\pi}{7}`$."
+    },
+    {
+      "id": "wv-factor-t-daa6a6ab",
+      "type": "command",
+      "prompt": "A wave $`y = \\cos(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{6} = 12`$."
+    },
+    {
+      "id": "wv-factor-t-78de205c",
+      "type": "command",
+      "prompt": "A wave $`y = \\sin(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{7} = 14`$."
+    },
+    {
+      "id": "wv-factor-c-9e37b349",
+      "type": "multiple-choice",
+      "prompt": "A wave $`y = \\sin(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{10} = 20`$."
+    },
+    {
+      "id": "wv-factor-c-3c6f2cfa",
+      "type": "multiple-choice",
+      "prompt": "A wave $`y = \\cos(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2\\pi}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6\\pi}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4\\pi}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`\\frac{2\\pi}{7}`$."
+    },
+    {
+      "id": "wv-factor-c-daa6a6ab",
+      "type": "multiple-choice",
+      "prompt": "A wave $`y = \\cos(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{6} = 12`$."
+    },
+    {
+      "id": "wv-factor-c-78de205c",
+      "type": "multiple-choice",
+      "prompt": "A wave $`y = \\sin(bx)`$ has this period. What's the positive $`b`$? Give the exact value.\n\n$`\\frac{\\pi}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Length",
+      "difficulty": "intermediate",
+      "explanation": "The period times $`b`$ is a full turn: $`2\\pi \\div \\frac{\\pi}{7} = 14`$."
+    },
+    {
+      "id": "wv-shift-t-9e37b3aa",
+      "type": "command",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\sin 5x`$?\n\n$`y = \\sin(5x - 20)`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 5 out: $`5x - 20 = 5(x - 4)`$."
+    },
+    {
+      "id": "wv-shift-t-3c6f2d5b",
+      "type": "command",
+      "prompt": "How far to the left is this wave moved, compared with $`y = \\cos 3x`$?\n\n$`y = \\cos(3x + 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x + 6 = 3(x + 2)`$."
+    },
+    {
+      "id": "wv-shift-t-daa6a70c",
+      "type": "command",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\cos 3x`$?\n\n$`y = \\cos(3x - 18)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x - 18 = 3(x - 6)`$."
+    },
+    {
+      "id": "wv-shift-t-78de20bd",
+      "type": "command",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\sin 3x`$?\n\n$`y = \\sin(3x - 9)`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x - 9 = 3(x - 3)`$."
+    },
+    {
+      "id": "wv-shift-c-9e37b3aa",
+      "type": "multiple-choice",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\sin 5x`$?\n\n$`y = \\sin(5x - 20)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 5 out: $`5x - 20 = 5(x - 4)`$."
+    },
+    {
+      "id": "wv-shift-c-3c6f2d5b",
+      "type": "multiple-choice",
+      "prompt": "How far to the left is this wave moved, compared with $`y = \\cos 3x`$?\n\n$`y = \\cos(3x + 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x + 6 = 3(x + 2)`$."
+    },
+    {
+      "id": "wv-shift-c-daa6a70c",
+      "type": "multiple-choice",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\cos 3x`$?\n\n$`y = \\cos(3x - 18)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x - 18 = 3(x - 6)`$."
+    },
+    {
+      "id": "wv-shift-c-78de20bd",
+      "type": "multiple-choice",
+      "prompt": "How far to the right is this wave moved, compared with $`y = \\sin 3x`$?\n\n$`y = \\sin(3x - 9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Take the 3 out: $`3x - 9 = 3(x - 3)`$."
+    },
+    {
+      "id": "wv-tangent-t-9e37b40b",
+      "type": "command",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 11x`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/22"
+      ],
+      "match": "math",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`11x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-t-3c6f2dbc",
+      "type": "command",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 2x`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`2x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-t-daa6a76d",
+      "type": "command",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 4x`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/8"
+      ],
+      "match": "math",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`4x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-t-78de211e",
+      "type": "command",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 10x`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/20"
+      ],
+      "match": "math",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`10x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-c-9e37b40b",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 11x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{22}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{23\\pi}{22}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{44}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`11x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-c-3c6f2dbc",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 2x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`2x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-c-daa6a76d",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 4x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9\\pi}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`4x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-tangent-c-78de211e",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is the first asymptote to the right of 0?\n\n$`y = \\tan 10x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{20}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{40}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3\\pi}{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The tangent",
+      "difficulty": "intermediate",
+      "explanation": "There, the inside is $`\\frac{\\pi}{2}`$: $`10x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "wv-value-t-9e37b46c",
+      "type": "command",
+      "prompt": "How large is y at this time?\n\n$`y = 14\\cos \\frac{\\pi t}{12} + 16, \\quad t = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{2\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`14 \\cdot (-\\frac{1}{2}) + 16`$."
+    },
+    {
+      "id": "wv-value-t-3c6f2e1d",
+      "type": "command",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{3} + 30, \\quad t = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{4\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 30`$."
+    },
+    {
+      "id": "wv-value-t-daa6a7ce",
+      "type": "command",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{6} + 19, \\quad t = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{4\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 19`$."
+    },
+    {
+      "id": "wv-value-t-78de217f",
+      "type": "command",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{12} + 11, \\quad t = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{2\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 11`$."
+    },
+    {
+      "id": "wv-value-c-9e37b46c",
+      "type": "multiple-choice",
+      "prompt": "How large is y at this time?\n\n$`y = 14\\cos \\frac{\\pi t}{12} + 16, \\quad t = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{2\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`14 \\cdot (-\\frac{1}{2}) + 16`$."
+    },
+    {
+      "id": "wv-value-c-3c6f2e1d",
+      "type": "multiple-choice",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{3} + 30, \\quad t = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{4\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 30`$."
+    },
+    {
+      "id": "wv-value-c-daa6a7ce",
+      "type": "multiple-choice",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{6} + 19, \\quad t = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{4\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 19`$."
+    },
+    {
+      "id": "wv-value-c-78de217f",
+      "type": "multiple-choice",
+      "prompt": "How large is y at this time?\n\n$`y = 18\\cos \\frac{\\pi t}{12} + 11, \\quad t = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Formulas",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`\\frac{2\\pi}{3}`$ is $`-\\frac{1}{2}`$, so it's $`18 \\cdot (-\\frac{1}{2}) + 11`$."
+    },
+    {
+      "id": "wv-read-t-9e37b4cd",
+      "type": "command",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(3, -1), \\quad (10, -11)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5*cos(pi/7*(x - 3)) - 6"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 14 and $`b = \\frac{\\pi}{7}`$. The midline is at -6, and the amplitude is 5."
+    },
+    {
+      "id": "wv-read-t-3c6f2e7e",
+      "type": "command",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(4, 0), \\quad (9, -12)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 6*cos(pi/5*(x - 4)) - 6"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 10 and $`b = \\frac{\\pi}{5}`$. The midline is at -6, and the amplitude is 6."
+    },
+    {
+      "id": "wv-read-t-daa6a82f",
+      "type": "command",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(3, 5), \\quad (6, 1)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 2*cos(pi/3*(x - 3)) + 3"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 6 and $`b = \\frac{\\pi}{3}`$. The midline is at 3, and the amplitude is 2."
+    },
+    {
+      "id": "wv-read-t-78de21e0",
+      "type": "command",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(4, 5), \\quad (6, -7)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 6*cos(pi/2*(x - 4)) - 1"
+      ],
+      "match": "math",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 4 and $`b = \\frac{\\pi}{2}`$. The midline is at -1, and the amplitude is 6."
+    },
+    {
+      "id": "wv-read-c-9e37b4cd",
+      "type": "multiple-choice",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(3, -1), \\quad (10, -11)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5\\cos\\left(\\frac{\\pi}{14}(x - 3)\\right) - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 10\\cos\\left(\\frac{\\pi}{7}(x - 3)\\right) - 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5\\cos\\left(\\frac{\\pi}{7}(x - 3)\\right) - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 5\\cos\\left(\\frac{\\pi}{7}(x - 10)\\right) - 6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 14 and $`b = \\frac{\\pi}{7}`$. The midline is at -6, and the amplitude is 5."
+    },
+    {
+      "id": "wv-read-c-3c6f2e7e",
+      "type": "multiple-choice",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(4, 0), \\quad (9, -12)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{5}(x - 9)\\right) - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{5}(x - 4)\\right) - 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{10}(x - 4)\\right) - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 12\\cos\\left(\\frac{\\pi}{5}(x - 4)\\right) - 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 10 and $`b = \\frac{\\pi}{5}`$. The midline is at -6, and the amplitude is 6."
+    },
+    {
+      "id": "wv-read-c-daa6a82f",
+      "type": "multiple-choice",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(3, 5), \\quad (6, 1)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 2\\cos\\left(\\frac{\\pi}{6}(x - 3)\\right) + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 2\\cos\\left(\\frac{\\pi}{3}(x - 3)\\right) + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2\\cos\\left(\\frac{\\pi}{3}(x - 6)\\right) + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4\\cos\\left(\\frac{\\pi}{3}(x - 3)\\right) + 3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 6 and $`b = \\frac{\\pi}{3}`$. The midline is at 3, and the amplitude is 2."
+    },
+    {
+      "id": "wv-read-c-78de21e0",
+      "type": "multiple-choice",
+      "prompt": "A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.\n\n$`(4, 5), \\quad (6, -7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{4}(x - 4)\\right) - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 12\\cos\\left(\\frac{\\pi}{2}(x - 4)\\right) - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{2}(x - 4)\\right) - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 6\\cos\\left(\\frac{\\pi}{2}(x - 6)\\right) - 1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Formulas",
+      "difficulty": "advanced",
+      "explanation": "From top to bottom is half a period, so the period is 4 and $`b = \\frac{\\pi}{2}`$. The midline is at -1, and the amplitude is 6."
+    },
+    {
+      "id": "wv-sum-t-9e37b52e",
+      "type": "command",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\sin 5x`$",
+      "shell": "answer>",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 2 of the first wave and 5 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-t-3c6f2edf",
+      "type": "command",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\cos 3x`$",
+      "shell": "answer>",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 2 of the first wave and 3 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-t-daa6a890",
+      "type": "command",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\cos 8x`$",
+      "shell": "answer>",
+      "accept": [
+        "pi"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`\\pi`$ fit 1 of the first wave and 4 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-t-78de2241",
+      "type": "command",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 3x + \\cos 8x`$",
+      "shell": "answer>",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 3 of the first wave and 8 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-c-9e37b52e",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\sin 5x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 2 of the first wave and 5 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-c-3c6f2edf",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\cos 3x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2\\pi}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 2 of the first wave and 3 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-c-daa6a890",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 2x + \\cos 8x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`\\pi`$ fit 1 of the first wave and 4 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-sum-c-78de2241",
+      "type": "multiple-choice",
+      "prompt": "What's the period of this sum? Give the exact value.\n\n$`y = \\sin 3x + \\cos 8x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums and tones",
+      "difficulty": "advanced",
+      "explanation": "Into $`2\\pi`$ fit 3 of the first wave and 8 of the second one, and no shorter stretch holds whole waves of both."
+    },
+    {
+      "id": "wv-tone-t-9e37b58f",
+      "type": "command",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(1360\\pi t)`$",
+      "shell": "answer>",
+      "accept": [
+        "680"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`1360\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-t-3c6f2f40",
+      "type": "command",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(580\\pi t)`$",
+      "shell": "answer>",
+      "accept": [
+        "290"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`580\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-t-daa6a8f1",
+      "type": "command",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(1640\\pi t)`$",
+      "shell": "answer>",
+      "accept": [
+        "820"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`1640\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-t-78de22a2",
+      "type": "command",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(420\\pi t)`$",
+      "shell": "answer>",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`420\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-c-9e37b58f",
+      "type": "multiple-choice",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(1360\\pi t)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`690`$"
+        },
+        {
+          "id": "B",
+          "text": "$`680`$"
+        },
+        {
+          "id": "C",
+          "text": "$`340`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1360`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`1360\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-c-3c6f2f40",
+      "type": "multiple-choice",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(580\\pi t)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`289`$"
+        },
+        {
+          "id": "B",
+          "text": "$`290`$"
+        },
+        {
+          "id": "C",
+          "text": "$`291`$"
+        },
+        {
+          "id": "D",
+          "text": "$`300`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`580\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-c-daa6a8f1",
+      "type": "multiple-choice",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(1640\\pi t)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`819`$"
+        },
+        {
+          "id": "B",
+          "text": "$`820`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3280`$"
+        },
+        {
+          "id": "D",
+          "text": "$`410`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`1640\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "wv-tone-c-78de22a2",
+      "type": "multiple-choice",
+      "prompt": "Which frequency does this tone have, in Hz? The time is in seconds.\n\n$`y = \\sin(420\\pi t)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`210`$"
+        },
+        {
+          "id": "B",
+          "text": "$`220`$"
+        },
+        {
+          "id": "C",
+          "text": "$`105`$"
+        },
+        {
+          "id": "D",
+          "text": "$`211`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums and tones",
+      "difficulty": "entry",
+      "explanation": "One wave is $`2\\pi`$, so divide $`420\\pi`$ by $`2\\pi`$."
+    },
+    {
+      "id": "angle-letter-t-9e37b5f0",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
       "shell": "answer>",
       "accept": [
         "x = 10"
@@ -23749,65 +25336,51 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-t-daa6a588",
+      "id": "angle-letter-t-3c6f2fa1",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 48) + (4x + 7) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 5x - 15`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 16"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 2x - 15`$. Add $`15`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-78de1f39",
+      "id": "angle-letter-t-daa6a952",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 5x - 31`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 7 = 7x - 26`$",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "x = 11"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 3x - 31`$. Add $`31`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`7 = 3x - 26`$. Add $`26`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-9e37b226",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 10 = 5x - 14`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = \\frac{184}{9}`$"
-        }
+      "id": "angle-letter-t-78de2303",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 26`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
       ],
-      "answer": "B",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`10 = x - 14`$. Add $`14`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 26`$. Add $`26`$ to both sides: $`34 = 2x`$. So $`x = 17`$."
     },
     {
-      "id": "angle-letter-c-3c6f2bd7",
+      "id": "angle-letter-c-9e37b5f0",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 141) + (2x + 9) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
       "choices": [
         {
           "id": "A",
@@ -23815,7 +25388,7 @@
         },
         {
           "id": "B",
-          "text": "$`x = 60`$"
+          "text": "$`x = -4`$"
         },
         {
           "id": "C",
@@ -23829,61 +25402,88 @@
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-daa6a588",
+      "id": "angle-letter-c-3c6f2fa1",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 48) + (4x + 7) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 5x - 15`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 27`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "B",
-          "text": "$`x = 25`$"
+          "text": "$`x = \\frac{89}{4}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 24`$"
+          "text": "$`x = 33`$"
         },
         {
           "id": "D",
-          "text": "$`x = 36`$"
+          "text": "$`x = 16`$"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 2x - 15`$. Add $`15`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
     },
     {
-      "id": "angle-letter-c-78de1f39",
+      "id": "angle-letter-c-daa6a952",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 5x - 31`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 7 = 7x - 26`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -\\frac{23}{3}`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "C",
-          "text": "$`x = 13`$"
+          "text": "$`x = -\\frac{19}{3}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 15`$"
+          "text": "$`x = 11`$"
         }
       ],
-      "answer": "C",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 3x - 31`$. Add $`31`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`7 = 3x - 26`$. Add $`26`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-c-78de2303",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 26`$. Add $`26`$ to both sides: $`34 = 2x`$. So $`x = 17`$."
     }
   ],
   "runs": [

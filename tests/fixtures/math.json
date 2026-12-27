@@ -822,6 +822,119 @@
       }
     },
     {
+      "line": "wave(3sin(2x - pi/2) + 1)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(3 \\sin\\left(2x - \\frac{\\pi}{2}\\right) + 1\\right)",
+        "text": "3sin(2(x - pi/4)) + 1",
+        "tex": "3 \\sin\\left(2 \\left(x - \\frac{\\pi}{4}\\right)\\right) + 1",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "3sin(2(x - pi/4)) + 1",
+            "tex": "3 \\sin\\left(2 \\left(x - \\frac{\\pi}{4}\\right)\\right) + 1"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 2.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "x = pi/4",
+            "tex": "x = \\frac{\\pi}{4}"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "3"
+            ],
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "pi/4 to the right"
+            ],
+            [
+              "midline",
+              "y = 1"
+            ],
+            [
+              "highest",
+              "4"
+            ],
+            [
+              "lowest",
+              "-2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "amplitude(3sin(2x) + 1)",
+      "result": {
+        "typed": "\\operatorname{amplitude}\\left(3 \\sin\\left(2x\\right) + 1\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "It is the way from the midline up to the highest place."
+      }
+    },
+    {
+      "line": "period(sin(2x) + cos(3x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(2x\\right) + \\cos\\left(3x\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "2pi/3, pi",
+            "tex": "\\frac{2 \\pi}{3},\\; \\pi"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "midline(3sin(2x) + 1)",
+      "result": {
+        "typed": "\\operatorname{midline}\\left(3 \\sin\\left(2x\\right) + 1\\right)",
+        "text": "y = 1",
+        "tex": "y = 1",
+        "note": "The wave goes equally far above this line and below it."
+      }
+    },
+    {
       "line": "re((3 + 4i)/(1 - 2i))",
       "result": {
         "typed": "\\operatorname{re}\\left(\\frac{3 + 4i}{1 - 2i}\\right)",
@@ -2708,7 +2821,7 @@
       "line": "asymptotes(e^x + x)",
       "result": {
         "error": "SQ_MATH_UNSOLVED",
-        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.",
         "hint": "An example: asymptotes((2x + 1)/(x - 3))."
       }
     },
@@ -2716,7 +2829,7 @@
       "line": "asymptotes(ln(x^2))",
       "result": {
         "error": "SQ_MATH_UNSOLVED",
-        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.",
         "hint": "An example: asymptotes((2x + 1)/(x - 3))."
       }
     },
@@ -2986,7 +3099,7 @@
       "line": "asymptotes(sqrt(x)/x)",
       "result": {
         "error": "SQ_MATH_UNSOLVED",
-        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.",
         "hint": "An example: asymptotes((2x + 1)/(x - 3))."
       }
     },
@@ -11179,6 +11292,1512 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "wave(3sin(2x - pi/2) + 1)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(3 \\sin\\left(2x - \\frac{\\pi}{2}\\right) + 1\\right)",
+        "text": "3sin(2(x - pi/4)) + 1",
+        "tex": "3 \\sin\\left(2 \\left(x - \\frac{\\pi}{4}\\right)\\right) + 1",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "3sin(2(x - pi/4)) + 1",
+            "tex": "3 \\sin\\left(2 \\left(x - \\frac{\\pi}{4}\\right)\\right) + 1"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 2.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "x = pi/4",
+            "tex": "x = \\frac{\\pi}{4}"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "3"
+            ],
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "pi/4 to the right"
+            ],
+            [
+              "midline",
+              "y = 1"
+            ],
+            [
+              "highest",
+              "4"
+            ],
+            [
+              "lowest",
+              "-2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(-2cos(pi/6*(x-3)) - 2)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(-2 \\cos\\left(\\frac{\\pi}{6} \\left(x - 3\\right)\\right) - 2\\right)",
+        "text": "-2cos((pi/6)(x - 3)) - 2",
+        "tex": "-2 \\cos\\left(\\frac{\\pi}{6} \\left(x - 3\\right)\\right) - 2",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "-2cos((pi/6)(x - 3)) - 2",
+            "tex": "-2 \\cos\\left(\\frac{\\pi}{6} \\left(x - 3\\right)\\right) - 2"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, pi/6.",
+            "text": "12",
+            "tex": "12"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = -2",
+            "tex": "y = -2"
+          }
+        ],
+        "note": "The minus in front turns the graph of cos upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "2"
+            ],
+            [
+              "period",
+              "12"
+            ],
+            [
+              "shift",
+              "3 to the right"
+            ],
+            [
+              "midline",
+              "y = -2"
+            ],
+            [
+              "highest",
+              "0"
+            ],
+            [
+              "lowest",
+              "-4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(2sin(-3x+1))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(2 \\sin\\left(-3x + 1\\right)\\right)",
+        "text": "-2sin(3(x - 1/3))",
+        "tex": "-2 \\sin\\left(3 \\left(x - \\frac{1}{3}\\right)\\right)",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "-2sin(3(x - 1/3))",
+            "tex": "-2 \\sin\\left(3 \\left(x - \\frac{1}{3}\\right)\\right)"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 3.",
+            "text": "2pi/3",
+            "tex": "\\frac{2 \\pi}{3}"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "x = 1/3",
+            "tex": "x = \\frac{1}{3}"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "note": "The minus in front turns the graph of sin upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "2"
+            ],
+            [
+              "period",
+              "2pi/3"
+            ],
+            [
+              "shift",
+              "1/3 to the right"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "2"
+            ],
+            [
+              "lowest",
+              "-2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(1/2*sin(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\frac{1}{2} \\sin\\left(x\\right)\\right)",
+        "text": "(1/2)*sin(x)",
+        "tex": "\\frac{1}{2} \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1/2"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1/2"
+            ],
+            [
+              "lowest",
+              "-1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(x + 1/2) + sqrt(2) + 1)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(x + \\frac{1}{2}\\right) + \\sqrt{2} + 1\\right)",
+        "text": "sin(x + 1/2) + 1 + sqrt(2)",
+        "tex": "\\sin\\left(x + \\frac{1}{2}\\right) + 1 + \\sqrt{2}",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the left.",
+            "text": "x = -1/2",
+            "tex": "x = -\\frac{1}{2}"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1 + sqrt(2)",
+            "tex": "y = 1 + \\sqrt{2}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "1/2 to the left"
+            ],
+            [
+              "midline",
+              "y = 1 + sqrt(2)"
+            ],
+            [
+              "highest",
+              "2 + sqrt(2)"
+            ],
+            [
+              "lowest",
+              "sqrt(2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(-cos(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(-\\cos\\left(x\\right)\\right)",
+        "text": "-cos(x)",
+        "tex": "-\\cos\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "note": "The minus in front turns the graph of cos upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1"
+            ],
+            [
+              "lowest",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(tan(2x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\tan\\left(2x\\right)\\right)",
+        "text": "tan(2x)",
+        "tex": "\\tan\\left(2x\\right)",
+        "steps": [
+          {
+            "say": "Half a turn, pi, brings tan back to the same values. So divide pi by the number in front of the letter, 2.",
+            "text": "pi/2",
+            "tex": "\\frac{\\pi}{2}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "pi/2"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "asymptotes",
+              "x = pi*n/2 + pi/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(3cot(x - pi/4))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(3 \\cot\\left(x - \\frac{\\pi}{4}\\right)\\right)",
+        "text": "3cot(x - pi/4)",
+        "tex": "3 \\cot\\left(x - \\frac{\\pi}{4}\\right)",
+        "steps": [
+          {
+            "say": "Half a turn, pi, brings cot back to the same values. So divide pi by the number in front of the letter, 1.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "x = pi/4",
+            "tex": "x = \\frac{\\pi}{4}"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "pi/4 to the right"
+            ],
+            [
+              "asymptotes",
+              "x = pi*n + pi/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sec(x/2))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sec\\left(\\frac{x}{2}\\right)\\right)",
+        "text": "sec((1/2)*x)",
+        "tex": "\\sec\\left(\\frac{1}{2}x\\right)",
+        "steps": [
+          {
+            "say": "A full turn, 2pi, brings sec back to the same values. So divide 2pi by the number in front of the letter, 1/2.",
+            "text": "4pi",
+            "tex": "4 \\pi"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "4pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "asymptotes",
+              "x = 2pi*n + pi"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(-csc(3x) + 1)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(-\\csc\\left(3x\\right) + 1\\right)",
+        "text": "-csc(3x) + 1",
+        "tex": "-\\csc\\left(3x\\right) + 1",
+        "steps": [
+          {
+            "say": "A full turn, 2pi, brings csc back to the same values. So divide 2pi by the number in front of the letter, 3.",
+            "text": "2pi/3",
+            "tex": "\\frac{2 \\pi}{3}"
+          }
+        ],
+        "note": "The minus in front turns the graph of csc upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "2pi/3"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "asymptotes",
+              "x = pi*n/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(x)/cos(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\frac{\\sin\\left(x\\right)}{\\cos\\left(x\\right)}\\right)",
+        "text": "tan(x)",
+        "tex": "\\tan\\left(x\\right)",
+        "steps": [
+          {
+            "say": "Half a turn, pi, brings tan back to the same values. So divide pi by the number in front of the letter, 1.",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "asymptotes",
+              "x = pi*n + pi/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(7.5sin(0.25t - 1) + 12)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(7.5 \\sin\\left(0.25t - 1\\right) + 12\\right)",
+        "text": "(15/2)*sin((1/4)(t - 4)) + 12",
+        "tex": "\\frac{15}{2} \\sin\\left(\\frac{1}{4} \\left(t - 4\\right)\\right) + 12",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "(15/2)*sin((1/4)(t - 4)) + 12",
+            "tex": "\\frac{15}{2} \\sin\\left(\\frac{1}{4} \\left(t - 4\\right)\\right) + 12"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "15/2",
+            "tex": "\\frac{15}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1/4.",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the right.",
+            "text": "t = 4",
+            "tex": "t = 4"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 12",
+            "tex": "y = 12"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "15/2"
+            ],
+            [
+              "period",
+              "8pi"
+            ],
+            [
+              "shift",
+              "4 to the right"
+            ],
+            [
+              "midline",
+              "y = 12"
+            ],
+            [
+              "highest",
+              "39/2"
+            ],
+            [
+              "lowest",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(30°*t))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(30^{\\circ}t\\right)\\right)",
+        "text": "sin((pi/6)*t)",
+        "tex": "\\sin\\left(\\frac{\\pi}{6}t\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, pi/6.",
+            "text": "12",
+            "tex": "12"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1"
+            ],
+            [
+              "period",
+              "12"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1"
+            ],
+            [
+              "lowest",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(x)^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(sin(x)*cos(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(sin(x^2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(3x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a function that repeats, such as sin(x).",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(a*sin(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for one letter, with numbers in all other places.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(sin(x) + cos(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for one wave, not for a sum of them.",
+        "hint": "period works for a sum, too."
+      }
+    },
+    {
+      "line": "wave(sqrt(2)*sin(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sqrt{2} \\cdot \\sin\\left(x\\right)\\right)",
+        "text": "sqrt(2)*sin(x)",
+        "tex": "\\sqrt{2} \\cdot \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "sqrt(2)"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "sqrt(2)"
+            ],
+            [
+              "lowest",
+              "-sqrt(2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(0.5cos(2pi*x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(0.5 \\cos\\left(2 \\pi x\\right)\\right)",
+        "text": "(1/2)*cos(2pi*x)",
+        "tex": "\\frac{1}{2} \\cos\\left(2 \\pi x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, 2pi.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1/2"
+            ],
+            [
+              "period",
+              "1"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1/2"
+            ],
+            [
+              "lowest",
+              "-1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(cos(x)/cos(x+1))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(sin(i*x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(sin(x) = 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "wave([1,2])",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "wave(sin(880pi*t))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(880 \\pi t\\right)\\right)",
+        "text": "sin(880pi*t)",
+        "tex": "\\sin\\left(880 \\pi t\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 880pi.",
+            "text": "1/440",
+            "tex": "\\frac{1}{440}"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1"
+            ],
+            [
+              "period",
+              "1/440"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1"
+            ],
+            [
+              "lowest",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(-3/4*cos(pi*n/2 + pi/3) - 1/4)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(-\\frac{3}{4} \\cos\\left(\\frac{\\pi n}{2} + \\frac{\\pi}{3}\\right) - \\frac{1}{4}\\right)",
+        "text": "-(3/4)*cos((pi/2)(n + 2/3)) - 1/4",
+        "tex": "-\\frac{3}{4} \\cos\\left(\\frac{\\pi}{2} \\left(n + \\frac{2}{3}\\right)\\right) - \\frac{1}{4}",
+        "steps": [
+          {
+            "say": "Put the number next to the letter in front of the brackets.",
+            "text": "-(3/4)*cos((pi/2)(n + 2/3)) - 1/4",
+            "tex": "-\\frac{3}{4} \\cos\\left(\\frac{\\pi}{2} \\left(n + \\frac{2}{3}\\right)\\right) - \\frac{1}{4}"
+          },
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "3/4",
+            "tex": "\\frac{3}{4}"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, pi/2.",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the left.",
+            "text": "n = -2/3",
+            "tex": "n = -\\frac{2}{3}"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = -1/4",
+            "tex": "y = -\\frac{1}{4}"
+          }
+        ],
+        "note": "The minus in front turns the graph of cos upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "3/4"
+            ],
+            [
+              "period",
+              "4"
+            ],
+            [
+              "shift",
+              "2/3 to the left"
+            ],
+            [
+              "midline",
+              "y = -1/4"
+            ],
+            [
+              "highest",
+              "1/2"
+            ],
+            [
+              "lowest",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(ln(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "wave(1/tan(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\frac{1}{\\tan\\left(x\\right)}\\right)",
+        "text": "cot(x)",
+        "tex": "\\cot\\left(x\\right)",
+        "steps": [
+          {
+            "say": "Half a turn, pi, brings cot back to the same values. So divide pi by the number in front of the letter, 1.",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "asymptotes",
+              "x = pi*n"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(x)+sin(x))",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(x\\right) + \\sin\\left(x\\right)\\right)",
+        "text": "2sin(x)",
+        "tex": "2 \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "2"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "2"
+            ],
+            [
+              "lowest",
+              "-2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "amplitude(-4cos(x) + 1)",
+      "result": {
+        "typed": "\\operatorname{amplitude}\\left(-4 \\cos\\left(x\\right) + 1\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "4",
+            "tex": "4"
+          }
+        ],
+        "note": "It is the way from the midline up to the highest place."
+      }
+    },
+    {
+      "line": "amplitude(tan(x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The graph of tan goes up and down without end, so it has no amplitude.",
+        "hint": "wave shows its period and its asymptotes."
+      }
+    },
+    {
+      "line": "amplitude(3sin(2x)+x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: amplitude(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "midline(2sin(x) - 5)",
+      "result": {
+        "typed": "\\operatorname{midline}\\left(2 \\sin\\left(x\\right) - 5\\right)",
+        "text": "y = -5",
+        "tex": "y = -5",
+        "note": "The wave goes equally far above this line and below it."
+      }
+    },
+    {
+      "line": "midline(sin(x))",
+      "result": {
+        "typed": "\\operatorname{midline}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "y = 0",
+        "tex": "y = 0",
+        "note": "The wave goes equally far above this line and below it."
+      }
+    },
+    {
+      "line": "midline(tan(x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The graph of tan goes up and down without end, so it has no amplitude.",
+        "hint": "wave shows its period and its asymptotes."
+      }
+    },
+    {
+      "line": "period(sin(2x) + cos(3x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(2x\\right) + \\cos\\left(3x\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "2pi/3, pi",
+            "tex": "\\frac{2 \\pi}{3},\\; \\pi"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(sin(x/2) + cos(x/3))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(\\frac{x}{2}\\right) + \\cos\\left(\\frac{x}{3}\\right)\\right)",
+        "text": "12pi",
+        "tex": "12 \\pi",
+        "decimal": "37.69911184",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "6pi, 4pi",
+            "tex": "6 \\pi,\\; 4 \\pi"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "12pi",
+            "tex": "12 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(sin(x) + sin(pi*x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(x\\right) + \\sin\\left(\\pi x\\right)\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "2, 2pi",
+            "tex": "2,\\; 2 \\pi"
+          }
+        ],
+        "note": "No number of whole waves of one part fits the other, so the sum never repeats."
+      }
+    },
+    {
+      "line": "period(sin(x) + cos(x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(x\\right) + \\cos\\left(x\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307"
+      }
+    },
+    {
+      "line": "period(sin(x) - cos(x - pi/2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Some of these waves cancel out.",
+        "hint": "Leave them away, and ask again."
+      }
+    },
+    {
+      "line": "period(sin(2pi*x) + sin(3pi*x) + 4)",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(2 \\pi x\\right) + \\sin\\left(3 \\pi x\\right) + 4\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "1, 2/3",
+            "tex": "1,\\; \\frac{2}{3}"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "2",
+            "tex": "2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(sin(sqrt(2)*x) + sin(3sqrt(2)*x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\sin\\left(\\sqrt{2}x\\right) + \\sin\\left(3 \\sqrt{2}x\\right)\\right)",
+        "text": "sqrt(2)*pi",
+        "tex": "\\sqrt{2} \\pi",
+        "decimal": "4.442882938",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "sqrt(2)*pi, sqrt(2)*pi/3",
+            "tex": "\\sqrt{2} \\pi,\\; \\frac{\\sqrt{2} \\pi}{3}"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "sqrt(2)*pi",
+            "tex": "\\sqrt{2} \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(tan(3x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\tan\\left(3x\\right)\\right)",
+        "text": "pi/3",
+        "tex": "\\frac{\\pi}{3}",
+        "decimal": "1.047197551",
+        "steps": [
+          {
+            "say": "Half a turn, pi, brings tan back to the same values. So divide pi by the number in front of the letter, 3.",
+            "text": "pi/3",
+            "tex": "\\frac{\\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(tan(x)+sin(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "In a sum, this works for sin and cos.",
+        "hint": "Ask for the period of each part."
+      }
+    },
+    {
+      "line": "period(cos(5x))",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\cos\\left(5x\\right)\\right)",
+        "text": "2pi/5",
+        "tex": "\\frac{2 \\pi}{5}",
+        "decimal": "1.256637061",
+        "steps": [
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, 5.",
+            "text": "2pi/5",
+            "tex": "\\frac{2 \\pi}{5}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "period(sin(x)+1/x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: period(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "asymptotes(tan(x))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\tan\\left(x\\right)\\right)",
+        "text": "x = pi*n + pi/2",
+        "tex": "x = \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "tan has no value where the cosine is 0.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(tan(2x - pi/3))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\tan\\left(2x - \\frac{\\pi}{3}\\right)\\right)",
+        "text": "x = pi*n/2 + 5pi/12",
+        "tex": "x = \\frac{\\pi n}{2} + \\frac{5 \\pi}{12}",
+        "steps": [
+          {
+            "say": "tan has no value where the cosine is 0.",
+            "text": "2x - pi/3 = pi*n + pi/2",
+            "tex": "2x - \\frac{\\pi}{3} = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = pi*n/2 + 5pi/12",
+            "tex": "x = \\frac{\\pi n}{2} + \\frac{5 \\pi}{12}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(sec(x) + 1)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\sec\\left(x\\right) + 1\\right)",
+        "text": "x = pi*n + pi/2",
+        "tex": "x = \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "sec has no value where the cosine is 0.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(csc(pi*n))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\csc\\left(\\pi n\\right)\\right)",
+        "text": "n = k",
+        "tex": "n = k",
+        "steps": [
+          {
+            "say": "csc has no value where the sine is 0.",
+            "text": "pi*n = pi*k",
+            "tex": "\\pi n = \\pi k"
+          },
+          {
+            "say": "Solve this for n.",
+            "text": "n = k",
+            "tex": "n = k"
+          }
+        ],
+        "note": "k is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(cot(x))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\cot\\left(x\\right)\\right)",
+        "text": "x = pi*n",
+        "tex": "x = \\pi n",
+        "steps": [
+          {
+            "say": "cot has no value where the sine is 0.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(5sin(x))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(5 \\sin\\left(x\\right)\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "note": "The graph goes up and down for ever and never settles, so it has no asymptote."
+      }
+    },
+    {
+      "line": "asymptotes(tan(x + 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\tan\\left(x + 1\\right)\\right)",
+        "text": "x = pi*n + pi/2 - 1",
+        "tex": "x = \\pi n + \\frac{\\pi}{2} - 1",
+        "steps": [
+          {
+            "say": "tan has no value where the cosine is 0.",
+            "text": "x + 1 = pi*n + pi/2",
+            "tex": "x + 1 = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = pi*n + pi/2 - 1",
+            "tex": "x = \\pi n + \\frac{\\pi}{2} - 1"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "asymptotes(tan(x) + x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.",
+        "hint": "An example: asymptotes((2x + 1)/(x - 3))."
+      }
+    },
+    {
+      "line": "asymptotes(-2csc(x/2)+3)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(-2 \\csc\\left(\\frac{x}{2}\\right) + 3\\right)",
+        "text": "x = 2pi*n",
+        "tex": "x = 2 \\pi n",
+        "steps": [
+          {
+            "say": "csc has no value where the sine is 0.",
+            "text": "x/2 = pi*n",
+            "tex": "\\frac{x}{2} = \\pi n"
+          },
+          {
+            "say": "Solve this for x.",
+            "text": "x = 2pi*n",
+            "tex": "x = 2 \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "period()",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "period got 0 values.",
+        "hint": "Write period(wave), for example period(sin(2x) + cos(3x))."
       }
     },
     {

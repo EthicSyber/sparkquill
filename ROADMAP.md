@@ -309,7 +309,8 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Algebra 2, unit 4: exponentials and logarithms** (v2.37.0): 12 lessons, from x in the exponent to how long something takes, a deck with typed answers, endless practice, and rules for logarithms in the math tools
 - ✅ **Algebra 2, unit 5: sequences and series** (v2.38.0): 14 lessons, from numbers in a row to proof by induction, a deck with typed answers, endless practice, and sums and rules for rows of numbers in the math tools. The algebra 2 track is complete
 - ✅ **Trigonometry, unit 1: angles and the unit circle** (v2.39.0): 13 lessons, from a Ferris wheel to the speed of gears, a deck with typed answers, endless practice, and the unit circle in the math tools
-- ⬜ **Trigonometry, the other units**: waves, identities, equations, triangles without a right angle, vectors and polar form
+- ✅ **Trigonometry, unit 2: waves** (v2.40.0): 11 lessons, from the circle that unrolls to the period of a chord, a deck with typed answers, endless practice, and a tool that takes a wave apart
+- ⬜ **Trigonometry, the other units**: identities, equations, triangles without a right angle, vectors and polar form
 - ⬜ **Precalculus**: conic sections, limits
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
 - ⬜ **Statistics and probability**

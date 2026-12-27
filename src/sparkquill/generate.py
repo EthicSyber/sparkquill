@@ -53,6 +53,7 @@ TOPICS = (
     Topic("logarithms", "Endless logarithms", "Logarithms and their rules, growth, domains, and equations with x in the exponent.", "math"),
     Topic("sequences", "Endless sequences", "Rules for rows of numbers, sums with and without an end, and Pascal's triangle.", "math"),
     Topic("unit-circle", "Endless unit circle", "Turns, radians, arcs, and exact values in all four quadrants.", "math"),
+    Topic("waves", "Endless waves", "Amplitude, midline, period, shift, and formulas from pictures.", "math"),
 )
 
 
@@ -1721,7 +1722,12 @@ def _sine_at(d: int) -> tuple[str, str]:
 
 def _in_radians(d: int) -> str:
     """An angle in degrees as TeX in radians, such as 5 pi over 6."""
-    n, below = _lowest(d, 180)
+    return _of_pi(d, 180)
+
+
+def _of_pi(top: int, bottom: int) -> str:
+    """A fraction of pi in lowest terms, as TeX."""
+    n, below = _lowest(top, bottom)
     if n == 0:
         return "0"
     top = "\\pi" if abs(n) == 1 else f"{abs(n)}\\pi"
@@ -1729,7 +1735,11 @@ def _in_radians(d: int) -> str:
 
 
 def _typed_radians(d: int) -> str:
-    n, below = _lowest(d, 180)
+    return _typed_pi(d, 180)
+
+
+def _typed_pi(top: int, bottom: int) -> str:
+    n, below = _lowest(top, bottom)
     return ("-" if n < 0 else "") + (str(abs(n)) if abs(n) != 1 else "") + "pi" + (f"/{below}" if below != 1 else "")
 
 
@@ -1834,6 +1844,110 @@ def _uc_back(rng: Rng) -> Made:
     ref = _reference(d)
     return _degrees(f"Which angle between {ends[0]}° and {ends[1]}° has the {name} {_f(value)}?", d, [180 - d if name == "cosine" else 360 - d, *(a for a in (120, 135, 150, 30, 45, 60) if a != d)],
                     f"The size belongs to the reference angle {ref}°, and the point is {where}.")
+
+
+def _pi_answer(ask: str, tex: str, right: tuple[int, int], wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a fraction of pi."""
+    n, d = right
+    return _math(ask, tex, _of_pi(n, d), _typed_pi(n, d), [_of_pi(*w) for w in (*wrong, (2 * n, d), (n, 2 * d), (n + d, d), (3 * n, d))], why)
+
+
+def _plus_end(k: int) -> str:
+    return f" + {k}" if k > 0 else f" - {-k}" if k else ""
+
+
+def _wave_name(rng: Rng) -> str:
+    return rng.pick(("sin", "cos"))
+
+
+def _wv_height(rng: Rng) -> Made:
+    a, k, b = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(2, 6)
+    minus, asked = rng.int(0, 2) == 0, rng.int(0, 2)
+    values = (a, k + a, k - a)
+    word = ("amplitude", "highest value", "lowest value")[asked]
+    why = (f"It's the size of the number in front, {a}.", f"The midline is at {k}, and the wave goes {a} up from it.", f"The midline is at {k}, and the wave goes {a} down from it.")[asked]
+    return _whole(f"What's the {word} of this function?", f"y = {'-' if minus else ''}{a}\\{_wave_name(rng)} {b}x{_plus_end(k)}", values[asked], [v for v in (*values, k, -a, 2 * a) if v != values[asked]], why)
+
+
+def _wv_middle(rng: Rng) -> Made:
+    a, k = rng.int(2, 12), _nonzero(rng, -12, 12)
+    low, high, tall = k - a, k + a, rng.int(0, 1) == 1
+    ask = f"A wave has these heights. What's its {'amplitude' if tall else 'midline? Give its height.'}{'?' if tall else ''}"
+    below = f"({low})" if low < 0 else str(low)
+    top = f"{high} {'-' if tall else '+'} {below}"
+    return _whole(ask, f"{low} \\le y \\le {high}", a if tall else k, [2 * a, k, high] if tall else [2 * k, a, high],
+                  f"{'Half of the difference' if tall else 'The average'}: {_f(f'{chr(92)}frac{{{top}}}{{2}} = {a if tall else k}')}.")
+
+
+def _wv_period(rng: Rng) -> Made:
+    kind, a, m, name = rng.int(0, 2), rng.int(2, 9), rng.int(2, 12), _wave_name(rng)
+    ask = "What's the period of this function? Give the exact value."
+    if kind == 0:
+        return _pi_answer(ask, f"y = {a}\\{name} {m}x", (2, m), [(1, m), (2 * m, 1), (4, m)], f"Divide a full turn by the factor inside: {_f(f'2{PI_TEX} {chr(92)}div {m}')}.")
+    if kind == 1:
+        return _pi_answer(ask, f"y = {a}\\{name} \\frac{{x}}{{{m}}}", (2 * m, 1), [(2, m), (m, 1), (4 * m, 1)], f"Dividing by {_frac_text(1, m)} is the same as multiplying by {m}: {_f(f'2{PI_TEX} {DOT} {m}')}.")
+    return _whole(ask, f"y = {a}\\{name} \\frac{{{PI_TEX} x}}{{{m}}}", 2 * m, [m, 4 * m, 2 * m + 2], f"The {_f(PI_TEX)} cancels: {_f(f'2{PI_TEX} {chr(92)}div {chr(92)}frac{{{PI_TEX}}}{{{m}}} = {2 * m}')}.")
+
+
+def _frac_text(top: int, bottom: int) -> str:
+    return _f(_frac(top, bottom))
+
+
+def _wv_factor(rng: Rng) -> Made:
+    p, name = rng.int(3, 24), _wave_name(rng)
+    ask = f"A wave {_f(f'y = {chr(92)}{name}(bx)')} has this period. What's the positive {_f('b')}? Give the exact value."
+    if rng.int(0, 1):
+        return _pi_answer(ask, str(p), (2, p), [(1, p), (p, 2), (2 * p, 1)], f"The period times {_f('b')} is a full turn: {_f(f'{chr(92)}frac{{2{PI_TEX}}}{{{p}}}')}.")
+    m = p // 2 + 1
+    return _whole(ask, _of_pi(1, m), 2 * m, [m, 4 * m, m + 2], f"The period times {_f('b')} is a full turn: {_f(f'2{PI_TEX} {chr(92)}div {_of_pi(1, m)} = {2 * m}')}.")
+
+
+def _wv_shift(rng: Rng) -> Made:
+    b, h, right, name = rng.int(2, 6), rng.int(1, 9), rng.int(0, 1) == 1, _wave_name(rng)
+    sign = "-" if right else "+"
+    return _whole(f"How far to the {'right' if right else 'left'} is this wave moved, compared with {_f(f'y = {chr(92)}{name} {b}x')}?", f"y = \\{name}({b}x {sign} {b * h})", h, [b * h, b, 2 * h, h + b],
+                  f"Take the {b} out: {_f(f'{b}x {sign} {b * h} = {b}(x {sign} {h})')}.")
+
+
+def _wv_tangent(rng: Rng) -> Made:
+    b, line = rng.int(2, 12), rng.int(0, 1) == 1
+    if line:
+        return _pi_answer(f"At which {_f('x')} is the first asymptote to the right of 0?", f"y = \\tan {b}x", (1, 2 * b), [(1, b), (2, b), (b, 2)], f"There, the inside is {_f(_of_pi(1, 2))}: {_f(f'{b}x = {_of_pi(1, 2)}')}.")
+    return _pi_answer("What's the period of this function? Give the exact value.", f"y = \\tan {b}x", (1, b), [(2, b), (b, 1), (1, 2 * b)], f"The tangent repeats after half a turn, so divide {_f(PI_TEX)} by {b}.")
+
+
+def _wv_value(rng: Rng) -> Made:
+    m, a, k, sixth = rng.pick((3, 6, 12)), 2 * rng.int(1, 9), rng.int(10, 30), rng.int(1, 5)
+    c = (2, 1, -1, -2, -1, 1)[sixth]
+    t, right = sixth * m // 3, k + a * c // 2
+    size = _frac(c, 2)
+    shown = size if c > 0 else f"({size})"
+    return _whole("How large is y at this time?", f"y = {a}\\cos \\frac{{{PI_TEX} t}}{{{m}}} + {k}, \\quad t = {t}", right, [v for v in (k - a * c // 2, k, k + a, k - a) if v != right],
+                  f"The cosine of {_f(_of_pi(sixth, 3))} is {_f(size)}, so it's {_f(f'{a} {DOT} {shown} + {k}')}.")
+
+
+def _wv_read(rng: Rng) -> Made:
+    half, h, a, k = rng.int(2, 9), rng.int(1, 6), rng.int(2, 6), _nonzero(rng, -6, 6)
+
+    def formula(size: int, below: int, start: int) -> str:
+        return f"y = {size}\\cos\\left({_of_pi(1, below)}(x - {start})\\right){_plus_end(k)}"
+
+    return _math("A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.", f"({h}, {k + a}), \\quad ({h + half}, {k - a})", formula(a, half, h),
+                 f"y = {a}*cos(pi/{half}*(x - {h})){_plus_end(k)}", [formula(a, 2 * half, h), formula(a, half, h + half), formula(2 * a, half, h)],
+                 f"From top to bottom is half a period, so the period is {2 * half} and {_f(f'b = {_of_pi(1, half)}')}. The midline is at {k}, and the amplitude is {a}.")
+
+
+def _wv_sum(rng: Rng) -> Made:
+    a, step = rng.int(2, 9), rng.int(1, 6)
+    b = a + step
+    both = math.gcd(a, b)
+    return _pi_answer("What's the period of this sum? Give the exact value.", f"y = \\sin {a}x + \\{_wave_name(rng)} {b}x", (2, both), [(2, a), (2, b), (2, a + b), (1, both)],
+                      f"Into {_f(_of_pi(2, both))} fit {a // both} of the first wave and {b // both} of the second one, and no shorter stretch holds whole waves of both.")
+
+
+def _wv_tone(rng: Rng) -> Made:
+    hertz = 10 * rng.int(5, 90)
+    return _whole("Which frequency does this tone have, in Hz? The time is in seconds.", f"y = \\sin({2 * hertz}{PI_TEX} t)", hertz, [2 * hertz, 4 * hertz, hertz // 2], f"One wave is {_f(f'2{PI_TEX}')}, so divide {_f(f'{2 * hertz}{PI_TEX}')} by {_f(f'2{PI_TEX}')}.")
 
 
 def _angle_letter(rng: Rng) -> Made:
@@ -2011,6 +2125,16 @@ KINDS: dict[str, Kind] = {
     "uc-sector": Kind("unit-circle", "Arcs and sectors", "intermediate", _uc_sector),
     "uc-other": Kind("unit-circle", "One gives the others", "intermediate", _uc_other),
     "uc-back": Kind("unit-circle", "Exact values", "advanced", _uc_back),
+    "wv-height": Kind("waves", "Heights", "entry", _wv_height),
+    "wv-middle": Kind("waves", "Heights", "entry", _wv_middle),
+    "wv-period": Kind("waves", "Length", "entry", _wv_period),
+    "wv-factor": Kind("waves", "Length", "intermediate", _wv_factor),
+    "wv-shift": Kind("waves", "Shift", "intermediate", _wv_shift),
+    "wv-tangent": Kind("waves", "The tangent", "intermediate", _wv_tangent),
+    "wv-value": Kind("waves", "Formulas", "intermediate", _wv_value),
+    "wv-read": Kind("waves", "Formulas", "advanced", _wv_read),
+    "wv-sum": Kind("waves", "Sums and tones", "advanced", _wv_sum),
+    "wv-tone": Kind("waves", "Sums and tones", "entry", _wv_tone),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

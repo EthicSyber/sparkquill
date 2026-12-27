@@ -578,7 +578,7 @@ function withoutPoints(s) {
 const BIG_POWER = 40;
 
 const notTwoPolys = () =>
-  new MathUnsolvedError('Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.', {
+  new MathUnsolvedError('Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.', {
     hint: 'An example: asymptotes((2x + 1)/(x - 3)).',
   });
 
@@ -628,6 +628,178 @@ function twoPolys(t, x) {
 }
 
 /** The one asymptote of `a * b^(mx + n) + c` and of `a * log(mx + n) + c`, or null. */
+/** The names that belong to 1/sin and so on, and to a quotient of two functions of the same angle. */
+const BELOW = { sin: 'csc', cos: 'sec', tan: 'cot' };
+const QUOTIENTS = { 'sin/cos': 'tan', 'cos/sin': 'cot' };
+
+/** One term as `size * name(speed*x + ahead)` with a positive speed, or null. */
+function oneWave(t, x) {
+  let inside = null;
+  const [front, names, below] = [[], [], []];
+  for (const f of t.kind === '*' ? t.args : [t]) {
+    if (!has(f, x)) {
+      front.push(f);
+      continue;
+    }
+    const under = f.kind === '^' && f.args[1].key === '-1';
+    const g = under ? f.args[0] : f;
+    if (g.kind !== 'f' || !Object.hasOwn(BELOW, g.name) || (inside && g.args[0].key !== inside.key)) return null;
+    [inside] = g.args;
+    (under ? below : names).push(g.name);
+  }
+  if (!inside || names.length + below.length > 2) return null;
+  let name = null;
+  if (names.length === 1 && below.length === 1) name = QUOTIENTS[`${names[0]}/${below[0]}`] ?? null;
+  else if (names.length + below.length === 1) name = names[0] ?? BELOW[below[0]];
+  const line = al.coefficients(inside, x);
+  if (!name || !line || line.length !== 2 || line.some((c) => letters(c).length) || has(inside, '#i')) return null;
+  let size = mul(...front);
+  let [ahead, speed] = line;
+  if (evalf(speed) < 0) {
+    [speed, ahead] = [neg(speed), neg(ahead)];
+    if (name !== 'cos' && name !== 'sec') size = neg(size);
+  }
+  [size, speed, ahead] = [size, speed, ahead].map((v) => simplify(v));
+  const turn = name === 'tan' || name === 'cot' ? PI : mul(TWO, PI);
+  // start is where the inside of the brackets is 0
+  return { size, name, speed, ahead, period: simplify(div(turn, speed)), start: simplify(neg(div(ahead, speed))) };
+}
+
+/** The letter, the waves in a sum, and what is added to them. */
+function wavesOf(typed, what) {
+  const e = expand(expression(typed));
+  const x = al.pickLetter(e);
+  const hint = `An example: ${what}(3sin(2x) + 1).`;
+  if (!has(e, x)) throw new MathDomainError('This needs a function that repeats, such as sin(x).', { hint });
+  if (letters(e).length > 1) throw new MathUnsolvedError('This works for one letter, with numbers in all other places.', { hint });
+  const terms = e.kind === '+' ? e.args : [e];
+  const found = terms.filter((t) => has(t, x)).map((t) => oneWave(t, x));
+  if (found.includes(null)) throw new MathUnsolvedError('This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.', { hint });
+  return [x, found, simplify(add(...terms.filter((t) => !has(t, x))))];
+}
+
+function singleWave(e, what) {
+  const [x, found, middle] = wavesOf(e, what);
+  if (found.length > 1) throw new MathUnsolvedError('This works for one wave, not for a sum of them.', { hint: 'period works for a sum, too.' });
+  return [x, found[0], middle];
+}
+
+const isWave = (w) => w.name === 'sin' || w.name === 'cos';
+
+function needsHeight(w) {
+  if (isWave(w)) return;
+  const hint = 'wave shows its period and its asymptotes.';
+  throw new MathDomainError(`The graph of ${w.name} goes up and down without end, so it has no amplitude.`, { hint });
+}
+
+const sizeOf = (e) => (evalf(e) < 0 ? simplify(neg(e)) : e);
+
+/** `3sin(2(x - 1)) + 4`: the number next to x in front of the brackets. */
+function tidyWave(x, w, middle) {
+  let inside = treeOf(sub(sym(x), w.start));
+  if (w.speed.key !== '1') inside = ['mul', treeOf(w.speed), inside];
+  let out = ['call', w.name, inside];
+  if (sizeOf(w.size).key !== '1') out = ['mul', treeOf(sizeOf(w.size)), out];
+  if (evalf(w.size) < 0) out = ['neg', out];
+  if (isZero(middle)) return out;
+  const rest = treeOf(middle);
+  return ['add', out, ...(rest[0] === 'add' ? rest.slice(1) : [rest])];
+}
+
+function periodSteps(w) {
+  const [whole, words] = w.name === 'tan' || w.name === 'cot' ? ['pi', 'Half a turn'] : ['2pi', 'A full turn'];
+  const back = `${words}, ${whole}, brings ${w.name} back to the same values.`;
+  return [[`${back} So divide ${whole} by the number in front of the letter, ${say(w.speed)}.`, treeOf(w.period)]];
+}
+
+/** The asymptotes of tan, cot, sec and csc. */
+function uprightLines(x, w) {
+  const n = sym(x === 'n' ? 'k' : 'n');
+  const [side, edge] = w.name === 'tan' || w.name === 'sec' ? ['cosine', div(PI, TWO)] : ['sine', ZERO];
+  const apart = simplify(div(PI, w.speed));
+  const from = simplify(add(w.start, div(edge, w.speed)));
+  const turns = simplify(div(from, apart));
+  const first = simplify(sub(from, mul(num(isNum(turns) ? turns.q.floor() : Math.floor(evalf(turns))), apart)));
+  const lines = al.equation(sym(x), add(first, mul(apart, n)));
+  const where = al.equation(add(mul(w.speed, sym(x)), w.ahead), add(edge, mul(PI, n)));
+  const steps = [
+    [`${w.name} has no value where the ${side} is 0.`, where],
+    [`Solve this for ${x}.`, lines],
+  ];
+  return new Answer(lines, { steps, note: `${n.key} is any whole number.` });
+}
+
+function waveOf(e) {
+  const [x, w, middle] = singleWave(e, 'wave');
+  const [steps, rows] = [[], []];
+  if (w.speed.key !== '1' && !isZero(w.start)) steps.push(['Put the number next to the letter in front of the brackets.', tidyWave(x, w, middle)]);
+  const high = sizeOf(w.size);
+  if (isWave(w)) {
+    steps.push([`The amplitude is the size of the number in front of ${w.name}.`, treeOf(high)]);
+    rows.push(['amplitude', say(high)]);
+  }
+  steps.push(...periodSteps(w));
+  rows.push(['period', say(w.period)]);
+  if (isZero(w.start)) rows.push(['shift', 'none']);
+  else {
+    const side = evalf(w.start) > 0 ? 'right' : 'left';
+    const start = al.equation(sym(x), w.start);
+    steps.push([`Where are the brackets 0? That is where the wave starts, so it is moved to the ${side}.`, start]);
+    rows.push(['shift', `${say(sizeOf(w.start))} to the ${side}`]);
+  }
+  if (isWave(w)) {
+    const words = isZero(middle) ? 'Nothing is added at the end, so the midline is the x-axis.' : 'What is added at the end is the height of the midline.';
+    steps.push([words, al.equation(sym('y'), middle)]);
+    rows.push(['midline', `y = ${say(middle)}`], ['highest', say(simplify(add(middle, high)))], ['lowest', say(simplify(sub(middle, high)))]);
+  } else rows.push(['asymptotes', toText(uprightLines(x, w).value)]);
+  const note = evalf(w.size) < 0 ? `The minus in front turns the graph of ${w.name} upside down.` : '';
+  return new Answer(tidyWave(x, w, middle), { steps, note, table: { head: ['what', 'value'], rows } });
+}
+
+function amplitude(e) {
+  const [, w] = singleWave(e, 'amplitude');
+  needsHeight(w);
+  const high = sizeOf(w.size);
+  const steps = [[`The amplitude is the size of the number in front of ${w.name}.`, treeOf(high)]];
+  return new Answer(high, { steps, note: 'It is the way from the midline up to the highest place.' });
+}
+
+function midline(e) {
+  const [, w, middle] = singleWave(e, 'midline');
+  needsHeight(w);
+  return new Answer(al.equation(sym('y'), middle), { note: 'The wave goes equally far above this line and below it.' });
+}
+
+function periodOf(e) {
+  const [, found] = wavesOf(e, 'period');
+  if (found.length === 1) return new Answer(found[0].period, { steps: periodSteps(found[0]) });
+  if (!found.every(isWave)) throw new MathUnsolvedError('In a sum, this works for sin and cos.', { hint: 'Ask for the period of each part.' });
+  const groups = new Map(); // waves of the same speed make one wave together, unless they cancel out
+  for (const w of found) {
+    if (!groups.has(w.speed.key)) groups.set(w.speed.key, { speed: w.speed, across: 0, up: 0 });
+    const group = groups.get(w.speed.key);
+    const turned = evalf(w.ahead) + (w.name === 'cos' ? Math.PI / 2 : 0);
+    group.across += evalf(w.size) * Math.cos(turned);
+    group.up += evalf(w.size) * Math.sin(turned);
+  }
+  const each = [...groups.values()];
+  if (each.some((g) => Math.hypot(g.across, g.up) < 1e-9)) {
+    throw new MathUnsolvedError('Some of these waves cancel out.', { hint: 'Leave them away, and ask again.' });
+  }
+  const first = each[0].speed;
+  const shares = each.map((g) => simplify(div(g.speed, first)));
+  const periods = each.map((g) => simplify(div(mul(TWO, PI), g.speed)));
+  const steps = each.length > 1 ? [['The periods of the parts are:', ['seq', ...periods.map(treeOf)]]] : [];
+  if (!shares.every(isNum)) {
+    return new Answer('none', { steps, note: 'No number of whole waves of one part fits the other, so the sum never repeats.' });
+  }
+  let [top, low] = [0n, 1n];
+  for (const { q } of shares) [top, low] = [gcdBig(top * q.d, q.n * low), low * q.d];
+  const period = simplify(div(mul(TWO, PI), mul(first, num(new Q(top, low)))));
+  if (each.length > 1) steps.push(['The sum repeats after the shortest stretch into which whole waves of every part fit.', treeOf(period)]);
+  return new Answer(period, { steps });
+}
+
 function curveLine(t, x) {
   let e;
   try {
@@ -638,6 +810,9 @@ function curveLine(t, x) {
   }
   const bent = (e.kind === '+' ? e.args : [e]).filter((p) => has(p, x));
   if (bent.length !== 1) return null;
+  const wave = oneWave(bent[0], x);
+  if (wave && isWave(wave)) return new Answer('none', { note: 'The graph goes up and down for ever and never settles, so it has no asymptote.' });
+  if (wave) return uprightLines(x, wave);
   const pieces = (bent[0].kind === '*' ? bent[0].args : bent).filter((f) => has(f, x));
   if (pieces.length !== 1) return null;
   const [f] = pieces;
@@ -1470,6 +1645,10 @@ const RUN = {
   quadrant,
   reference,
   unitcircle: unitCircle,
+  wave: waveOf,
+  amplitude,
+  period: periodOf,
+  midline,
   re: (z) => parts(z)[0],
   im: (z) => parts(z)[1],
   conj: (z) => {

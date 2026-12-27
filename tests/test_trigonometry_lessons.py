@@ -15,7 +15,7 @@ from sparkquill.mathkit import check_answer, run
 from .test_math_lessons import ANSWERS, BLOCK, INLINE, ITEM, TRIGONOMETRY, rows
 
 #: Practice answers that were checked by a person: the number of the lesson, and of the problem.
-BY_HAND = {"4.9", "8.10", "10.10"}
+BY_HAND = {"4.9", "8.10", "10.10", "21.10"}
 #: Questions in words: a line for the math tools that gives the answer.
 LINES = {
     "0.6": "6*sin(60°)", "0.7": "20*sin(45°)", "0.8": "20", "0.9": "5/sin(30°)", "0.10": "reference(150°)",
@@ -23,14 +23,28 @@ LINES = {
     "3.1": "5*3", "3.2": "12*pi/4", "3.3": "9*80°", "3.4": "4^2*1.5/2", "3.5": "6^2*(2pi/3)/2", "3.6": "14/4", "3.7": "5pi/(5pi/6)", "3.8": "2*25/5^2", "3.9": "15^2*pi/8", "3.10": "3*2pi*20/60",
     "4.10": "14 + 12*sin(270°)", "6.10": "sin(205°)", "8.5": "pi/2", "9.8": "sin(180°)", "11.8": "180° - 115°", "11.9": "90° - 32°",
     "12.1": "45*2pi/60", "12.2": "2pi/5", "12.3": "2*7", "12.4": "30*2pi/10", "12.5": "24/0.3", "12.6": "5*120/15", "12.7": "2pi*25/60", "12.8": "2pi/(pi/6)", "12.9": "round(6378*2pi/24)", "12.10": "sin(5pi/3)",
+    "13.5": "3pi", "13.6": "5pi/2", "13.7": "12pi/(2pi)", "13.8": "4pi/pi + 1", "13.9": "round(sin(-1), 2)", "13.10": "round(sin(1 + 2pi), 2)",
+    "14.4": "3pi/2", "14.5": "3pi", "14.8": "round(cos(-1), 2)", "14.9": "3pi/2 - pi", "14.10": "2*3",
+    "15.7": "(20 - 8)/2", "15.8": "y = (5 - 9)/2", "16.6": "2pi/(2pi/7)", "16.7": "2pi/10", "16.8": "2pi/(8pi)", "16.9": "2pi/period(sin(6x))", "16.10": "x = period(sin(3x))/4",
+    "18.2": "[pi/3, 4sin(3*pi/3 - pi) - 2]", "18.3": "period(4sin(3x - pi) - 2)/4", "18.4": "[pi/3 + pi/6, 4sin(3pi/2 - pi) - 2]", "18.7": "x = period(2cos(pi*x/3) + 5)/2",
+    "19.1": "y = (9 + 1)/2", "19.2": "(9 - 1)/2", "19.3": "2(6 - 2)", "19.4": "2pi/8", "19.6": "2pi/pi", "19.7": "4(6 - 5)", "19.10": "4cos(pi/4*(4 - 2)) + 5",
+    "20.9": "3pi/pi + 1", "20.10": "round(tan(1 + pi), 2)", "21.9": "4sec(0)",
+    "22.1": "y = (1 + 4)/2", "22.2": "(4 - 1)/2", "22.4": "1.5cos(2pi/3) + 2.5", "22.5": "2(15 - 3)", "22.7": "14cos(pi/12*(9 - 15)) + 24", "22.8": "14cos(pi/12*(11 - 15)) + 24", "22.9": "2cos(pi/6*(7 - 3)) + 5", "22.10": "27 - 25cos(2pi/8*2)",
+    "23.1": "1/4", "23.2": "1/50", "23.3": "1/period(sin(600pi*t))", "23.4": "2pi*100", "23.5": "440*2^2",
+}
+#: Waves that a problem asks for: the name, and the amplitude, period, shift, midline, highest and lowest value.
+FORMULAS = {
+    "15.9": "sin(x): 6, 2pi, none, y = -1, 5, -7", "15.10": "sin(x): 6, 2pi, none, y = -1, 5, -7", "18.8": "sin(2x): 5, pi, none, y = 3, 8, -2", "18.9": "cos(x): 2, 8, 1 to the right, y = 0, 2, -2",
+    "19.5": "cos(x): 4, 8, 2 to the right, y = 5, 9, 1", "19.8": "cos(x): 4, 8, none, y = 6, 10, 2", "19.9": "sin(x): 3, 4pi, none, y = 0, 3, -3",
+    "22.3": "cos(t): 3/2, 3, none, y = 5/2, 4, 1", "22.6": "cos(t): 14, 24, 15 to the right, y = 24, 38, 10",
 }
 FUNCTION = re.compile(r"\\(sin|cos|tan|sec|csc|cot)(?![a-z])(\^2)?\s*")
 #: A name that is defined, not calculated: s = r theta.
-NAME = re.compile(r"\s*([Ahsvxyr]|w|u)\s*")
+NAME = re.compile(r"\s*([Aabfhksvxyr]|w|u)\s*")
 #: One function of an angle that isn't known: it has a value only where the lesson gives one.
 GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(w\)(\^2)?\s*")
 #: Equations about one angle, and names with numbers.
-ABOUT_ONE = {r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
+ABOUT_ONE = {r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
 ORDINALS = ("first", "second", "third", "fourth")
 #: Angles in every quadrant, with a radius, a time and an angular speed.
 PLACES = [{"w": w, "u": 1.3 + w / 7, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
@@ -153,12 +167,49 @@ def one_angle(problem: str, before: str) -> dict[str, float] | None:
     return {"w": found[0]}
 
 
+def upright_after(line: str, start: float) -> float:
+    """The first asymptote to the right of a place."""
+    where = run(f"asymptotes({line})").text.split("=")[1]
+    return min(v for n in range(-20, 20) if (v := value(where, {"n": n})) > start)
+
+
+def check_wave(key: str, problem: str, asked: list[str], answer: str, first: str) -> bool:
+    """Problems about graphs. False when no rule fits."""
+    line = next((plain(f.split("=", 1)[1]) for f in asked if f.startswith("y =")), "")
+    after = float(asked[-1].split("=")[1]) if asked and re.fullmatch(r"x = -?\d+", asked[-1]) else 0
+    if key in FORMULAS:
+        name, numbers = FORMULAS[key].split(": ")
+        rows = run(f"wave({first.split('=')[1]})")
+        assert ", ".join(v for _, v in rows.table["rows"]) == numbers and f"{name[:3]}(" in rows.text and ("minus" in rows.note) == (key in ("15.10", "19.8")), f"{key}: {rows.table}"
+    elif "Which is the first asymptote" in problem:
+        assert is_near(value(first.split("=")[1]), upright_after(line, after)), problem
+    elif m := re.search(r"What's (?:the|its) (amplitude|midline|period) of", problem):
+        assert check_answer(first, run(f"{m[1]}({line})").text, "any") == "right", problem
+    elif m := re.search(r"What's the (highest|lowest) value of", problem):
+        assert check_answer(first, dict(run(f"wave({line})").table["rows"])[m[1]], "any") == "right", problem
+    elif re.match("What is the value of|What's the value of", problem):
+        assert is_near(value(line, {"x": value(plain(asked[-1].split("=")[1]))}), value(first)), problem
+    elif problem.startswith("By how much is"):
+        assert dict(run(f"wave({line})").table["rows"])["shift"] == f"{run(first).text} to the {re.search('to the (left|right)', problem)[1]}", problem
+    elif m := re.search(r"moved to the right by (?:\$`)?([^`]+?)(?:`\$)?\. ", problem):
+        assert all(is_near(value(line, {"x": x - value(plain(m[1]))}), value(first.split("=")[1], {"x": x})) for x in (0.3, 2, -4)), problem
+    elif "up or down first" in problem:
+        assert answer.startswith("Down" if value(line, {"x": 0.01}) < value(line, {"x": 0}) else "Up"), problem
+    elif re.match("Write .* without a|Write .* as one", problem):
+        assert all(is_near(value(plain(asked[0]), {"x": x}), value(first, {"x": x})) for x in (0.3, 2, -4)), problem
+    else:
+        return False
+    return True
+
+
 def check_practice(key: str, problem: str, answer: str, before: str = "") -> bool:
     """Work out one practice problem. False when no rule fits."""
     asked, said = ([f.split(r"\approx")[0] for f in INLINE.findall(t)] for t in (problem, answer))
     first = plain(said[0]) if said and r"\text" not in said[0] else ""
     if key in LINES:
         found = run(LINES[key])
+        if LINES[key][0] == "[":  # a point
+            first = f"[{first[1:-1]}]"
         if key == "2.10":
             assert found.text == "true" and answer.startswith("60°"), problem
         elif key == "9.8":
@@ -168,6 +219,8 @@ def check_practice(key: str, problem: str, answer: str, before: str = "") -> boo
         else:
             assert check_answer(first, found.text, "any") == "right", f"{key}: it's {found.text}, not {first}"
         return True
+    if int(key.split(".")[0]) in range(13, 24):
+        return check_wave(key, problem, asked, answer, first)
     words = re.match(r"(?:The )?(first|second|third|fourth)\b", answer, re.I)
     if words and "is $`\\theta`$" in problem:  # two signs lead to a quadrant
         signs = {m[1]: m[2] for m in re.finditer(r"\\(sin|cos|tan) \\theta`\$ is (positive|negative)", problem)}
@@ -234,6 +287,10 @@ def test_the_checks_can_fail():
                                  ("7.7", "For which $`\\theta`$ from 0 up to $`2\\pi`$ is $`\\cos \\theta = \\frac{1}{2}`$?", "$`\\theta = \\frac{\\pi}{3}`$"),
                                  ("10.2", "$`\\cos \\theta = \\frac{4}{5}`$, fourth quadrant. What is $`\\sin \\theta`$?", "$`\\frac{3}{5}`$"), ("11.2", "$`\\cos(\\pi - x)`$", "$`\\cos x`$"),
                                  ("5.9", "$`\\cos \\theta`$ is negative and $`\\sin \\theta`$ is positive. In which quadrant is $`\\theta`$?", "The third.")]:
+        with pytest.raises(AssertionError):
+            check_practice(key, problem, answer)
+    for key, problem, answer in [("16.1", "What's the period of $`y = \\sin 5x`$?", "$`\\frac{\\pi}{5}`$"), ("17.3", "By how much is $`y = \\sin(3x - 6)`$ moved to the right?", "$`6`$"), ("20.6", "Which is the first asymptote of $`y = \\tan x`$ to the right of $`x = 2`$?", "$`x = \\frac{\\pi}{2}`$"),
+                                 ("18.9", "What's its formula?", "$`y = 2\\cos\\left(\\frac{\\pi}{4}(x + 1)\\right)`$"), ("15.5", "What's the lowest value of $`y = 10 - 4\\sin x`$?", "$`14`$")]:
         with pytest.raises(AssertionError):
             check_practice(key, problem, answer)
     for tex in (r"\sin(\pi - \theta) = -\sin \theta", r"\frac{180^\circ}{\pi} \approx 57.4^\circ", r"1000^\circ - 2 \cdot 360^\circ = 290^\circ", r"\sec^2 \theta = 2^2 + 1 = 6"):

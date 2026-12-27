@@ -4,7 +4,7 @@ summary: "From a right triangle to the unit circle, and from there to everything
 project: angles that turn, and the circle that knows every sine
 school: Mathematics
 order: 103
-decks: [angles-and-the-unit-circle]
+decks: [angles-and-the-unit-circle, waves]
 quiz: trigonometry-quiz
 tags: [trigonometry]
 ---
@@ -17,16 +17,16 @@ As before, each lesson has one new idea and uses only what the lessons before it
 ## What you need
 
 - **[Geometry from the ground up](/tracks/geometry)**, up to right triangles and circles: units 5, 6 and the area of a sector in unit 7.
-- **[Algebra 2 from the ground up](/tracks/algebra-2)**, unit 1, about functions.
+- **[Algebra 2 from the ground up](/tracks/algebra-2)**, unit 1, about functions, and the lesson about asymptotes in unit 3.
 - Paper and a pencil. A calculator helps with angles that aren't special.
 
 ## How to use it
 
 Draw a circle whenever a lesson talks about an angle. A rough one is enough. Most formulas of this track are something you can see on it, and then you don't have to learn them.
 
-The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians.
+The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart.
 
-After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run.
+After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, and [Endless waves](/decks/generate:waves) has new waves.
 
 ## The path
 
@@ -48,6 +48,22 @@ After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-cir
 | TR11 | Mirrors and turns give a dozen formulas |
 | TR12 | An angle that grows with time has a speed |
 
+### Unit 2: Waves
+
+| Lesson | The new idea |
+|---|---|
+| TR13 | The height of the point, drawn over the angle, is a wave |
+| TR14 | The cosine is the sine, a quarter turn earlier |
+| TR15 | A factor sets the height, and a number lifts the wave |
+| TR16 | A factor inside sets the length |
+| TR17 | Brackets show where the wave starts |
+| TR18 | Four numbers and five points draw any wave |
+| TR19 | A top and a bottom are enough to find the formula |
+| TR20 | The tangent climbs between upright lines |
+| TR21 | One over a wave is a row of bowls |
+| TR22 | Four questions turn a story into a wave |
+| TR23 | Waves add up, and the sum can repeat |
+
 ### What comes next
 
-The circle unrolls into waves: the graphs of sine, cosine and tangent. After that come identities, equations, triangles without a right angle, and at the end vectors and polar coordinates.
+Identities: equations that are true for every angle, and what they're good for. After that come equations, triangles without a right angle, and at the end vectors and polar coordinates.

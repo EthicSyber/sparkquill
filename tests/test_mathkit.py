@@ -47,7 +47,9 @@ FACTS = [
     ("sum(3*2^(k - 1), k, 1, n)", "3*2^n - 3"), ("sum(k, k, 1, 10^9)", "500000000500000000"), ("sum(9/10^k, k, 1, inf)", "1"), ("sum(x^k, k, 0, inf)", "1/(1 - x)"),
     ("sequence(2, 5, 8, 11)", "3n - 1"), ("sequence(3, 6, 12)", "3*2^(n - 1)"), ("sequence(1, 4, 9, 16)", "n^2"), ("sequence(1, 3, 7, 15)", "2^n - 1"), ("sequence(1, -2, 3, -4)", "n*(-1)^(n + 1)"),
     ("sequence(1/2, 2/3, 3/4)", "n/(n + 1)"), ("sequence(1, 1, 2, 3, 5)", "[8, 13, 21]"), ("sequence(5, 5, 5)", "5"), ("terms(n^2, n, 3, 5)", "[9, 16, 25]"),
-    ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("sin(30 deg)", "1/2"), ("cos((20 + 40)deg)", "1/2"), ("90 degrees", "pi/2"), ("degrees(pi)", "180"), ("2 degree(x^3)", "6"), ("unitcircle(210°)", "[-sqrt(3)/2, -1/2]"), ("unitcircle(-pi/2)", "[0, -1]"), ("coterminal(765°)", "pi/4"), ("coterminal(-10)", "4pi - 10"), ("quadrant(200°)", "3"), ("quadrant(-1)", "4"), ("quadrant(540°)", "none"),
+    ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("sin(30 deg)", "1/2"), ("cos((20 + 40)deg)", "1/2"), ("90 degrees", "pi/2"), ("degrees(pi)", "180"), ("2 degree(x^3)", "6"), ("wave(3sin(2x - pi/2) + 1)", "3sin(2(x - pi/4)) + 1"), ("wave(1 - 2sin(3 - x))", "2sin(x - 3) + 1"), ("wave(sin(x)/cos(x))", "tan(x)"), ("amplitude(-4cos(x) + 1)", "4"), ("midline(2sin(x) - 5)", "y = -5"),
+    ("period(sin(x/2) + cos(x/3))", "12pi"), ("period(tan(3x))", "pi/3"), ("period(sin(x) + sin(pi*x))", "none"), ("period(cos(2pi*x))", "1"), ("asymptotes(tan(2x - pi/3))", "x = pi*n/2 + 5pi/12"), ("asymptotes(sec(x) + 1)", "x = pi*n + pi/2"),
+    ("asymptotes(csc(pi*n))", "n = k"), ("asymptotes(5sin(x))", "none"), ("unitcircle(210°)", "[-sqrt(3)/2, -1/2]"), ("unitcircle(-pi/2)", "[0, -1]"), ("coterminal(765°)", "pi/4"), ("coterminal(-10)", "4pi - 10"), ("quadrant(200°)", "3"), ("quadrant(-1)", "4"), ("quadrant(540°)", "none"),
     ("reference(135°)", "pi/4"), ("reference(6)", "2pi - 6"), ("reference(-270°)", "pi/2"), ("simplify(sin(pi - x))", "sin(x)"), ("simplify(cos(x + pi/2))", "-sin(x)"), ("simplify(tan(x + 3pi))", "tan(x)"),
     ("simplify(sin(x + pi)^2 + cos(-x)^2)", "1"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
@@ -270,6 +272,34 @@ def next_or_total(kind: str, prompt: str) -> str:
     return run(f"subs({rule}, n = {place if place == 5 else place[1]})").text
 
 
+def wave_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about waves, from the math tools."""
+    asked = re.findall(r"\$`(.+?)`\$", prompt)[-1]
+    if kind == "wv-middle":
+        low, high = (int(s) for s in asked.split(r"\le y \le"))
+        return run(f"({high} - ({low}))/2" if "amplitude" in prompt else f"({high} + {low})/2").text
+    if kind == "wv-read":
+        (x, high), (to, low) = (map(int, p.split(",")) for p in re.findall(r"\(([^)]*)\)", asked))
+        return f"y = ({high} - ({low}))/2*cos(2pi/(2*({to} - {x}))*(x - {x})) + ({high} + {low})/2"
+    if kind == "wv-factor":
+        return run(f"2pi/({line_of(asked)})").text
+    line = line_of(asked.split(r", \quad")[0]).split("=", 1)[1]
+    if kind == "wv-height":
+        word = re.search("amplitude|highest|lowest", prompt)[0]
+        return dict(run(f"wave({line})").table["rows"])[word]
+    if kind == "wv-shift":
+        shift, side = dict(run(f"wave({line})").table["rows"])["shift"].split(" to the ")
+        assert side in prompt
+        return shift
+    if kind == "wv-value":
+        return run(f"subs({line}, t = {asked.split('=')[-1]})").text
+    if kind == "wv-tone":
+        return run(f"1/period({line})").text
+    if "asymptote" in prompt:
+        return run(f"subs({run(f'asymptotes({line})').text.split('=')[1]}, n = 0)").text
+    return run(f"period({line})").text
+
+
 def circle_answer(kind: str, prompt: str) -> str:
     """The answer to a question about the unit circle, from the math tools. An angle in degrees comes without its sign."""
     formulas = [line_of(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
@@ -354,6 +384,12 @@ def test_generated_math_is_right(kind):
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("wv-"):
+            solved = wave_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(line_of(c["text"].strip("$`")), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("uc-"):
             solved = circle_answer(kind, q["prompt"])
@@ -539,7 +575,7 @@ def test_a_quadratic_says_what_its_numbers_mean(line, words):
 
 
 @pytest.mark.parametrize("line", ["limit((-1)^n, n, inf)", "limit((-2)^n, n, inf)", "sum(2^k, k, 0, inf)", "sum(1/k, k, 1, inf)", "sum(k, k, 1, k)", "sum(1/k, k, 1, n)",
-                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)", "unitcircle(x)", "quadrant(2i)", "reference(10^9)"])
+                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)", "unitcircle(x)", "quadrant(2i)", "amplitude(tan(x))", "wave(sin(x)^2)", "wave(a*sin(x))", "wave(5)", "period(sin(x) - cos(x - pi/2))", "midline(sin(x) + cos(x))", "reference(10^9)"])
 def test_rows_of_numbers_without_an_answer(line):
     with pytest.raises(MathError):
         run(line)

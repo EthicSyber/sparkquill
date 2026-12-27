@@ -35,4 +35,5 @@ export const TOPICS = Object.freeze([
   { id: 'logarithms', title: 'Endless logarithms', about: 'Logarithms and their rules, growth, domains, and equations with x in the exponent.' },
   { id: 'sequences', title: 'Endless sequences', about: "Rules for rows of numbers, sums with and without an end, and Pascal's triangle." },
   { id: 'unit-circle', title: 'Endless unit circle', about: 'Turns, radians, arcs, and exact values in all four quadrants.' },
+  { id: 'waves', title: 'Endless waves', about: 'Amplitude, midline, period, shift, and formulas from pictures.' },
 ]);

@@ -702,11 +702,202 @@ def _two_polys(t, x: str) -> tuple[list[Q], list[Q]]:
             for _ in range(_int(n)):
                 up, down = al.poly_mul(up, top), al.poly_mul(down, low)
             return up, down
-    raise MathUnsolvedError("Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.", hint="An example: asymptotes((2x + 1)/(x - 3)).")
+    raise MathUnsolvedError("Asymptotes are found for a fraction of two polynomials, a power such as 2^x, a logarithm, and tan, cot, sec or csc.", hint="An example: asymptotes((2x + 1)/(x - 3)).")
+
+
+@dataclass(frozen=True)
+class _Wave:
+    """``size * name(speed*x + ahead)``, with a positive ``speed``."""
+
+    size: Expr
+    name: str
+    speed: Expr
+    ahead: Expr
+
+    @property
+    def period(self) -> Expr:
+        return simplify(div(PI if self.name in ("tan", "cot") else mul(TWO, PI), self.speed))
+
+    @property
+    def start(self) -> Expr:
+        """Where the inside of the brackets is 0."""
+        return simplify(neg(div(self.ahead, self.speed)))
+
+
+#: The names that belong to 1/sin and so on, and to a quotient of two functions of the same angle.
+_BELOW = {"sin": "csc", "cos": "sec", "tan": "cot"}
+_QUOTIENTS = {("sin", "cos"): "tan", ("cos", "sin"): "cot"}
+
+
+def _one_wave(t: Expr, x: str) -> _Wave | None:
+    """One term as a function that repeats, or None."""
+    inside, front, names, below = None, [], [], []
+    for f in t.args if t.kind == "*" else (t,):
+        if not has(f, x):
+            front.append(f)
+            continue
+        under = f.kind == "^" and f.args[1].key == "-1"
+        g = f.args[0] if under else f
+        if g.kind != "f" or g.name not in _BELOW or inside is not None and g.args[0].key != inside.key:
+            return None
+        inside = g.args[0]
+        (below if under else names).append(g.name)
+    if inside is None or len(names) + len(below) > 2:
+        return None
+    if len(names) == len(below) == 1:
+        name = _QUOTIENTS.get((names[0], below[0]))
+    else:
+        name = names[0] if len(names) == 1 and not below else _BELOW[below[0]] if len(below) == 1 and not names else None
+    line = al.coefficients(inside, x)
+    if not name or not line or len(line) != 2 or letters(line[0]) or letters(line[1]) or has(inside, "#i"):
+        return None
+    size, (ahead, speed) = mul(*front), line
+    if evalf(speed) < 0:
+        speed, ahead = simplify(neg(speed)), simplify(neg(ahead))
+        size = size if name in ("cos", "sec") else neg(size)
+    return _Wave(simplify(size), name, simplify(speed), simplify(ahead))
+
+
+def _waves(e, what: str) -> tuple[str, list[_Wave], Expr]:
+    """The letter, the waves in a sum, and what is added to them."""
+    e = expand(_expr(e))
+    x = al.pick_letter(e)
+    hint = f"An example: {what}(3sin(2x) + 1)."
+    if not has(e, x):
+        raise MathDomainError("This needs a function that repeats, such as sin(x).", hint=hint)
+    if len(letters(e)) > 1:
+        raise MathUnsolvedError("This works for one letter, with numbers in all other places.", hint=hint)
+    terms = e.args if e.kind == "+" else (e,)
+    found = [_one_wave(t, x) for t in terms if has(t, x)]
+    if None in found:
+        raise MathUnsolvedError("This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.", hint=hint)
+    return x, found, simplify(add(*(t for t in terms if not has(t, x))))
+
+
+def _single_wave(e, what: str) -> tuple[str, _Wave, Expr]:
+    x, found, middle = _waves(e, what)
+    if len(found) > 1:
+        raise MathUnsolvedError("This works for one wave, not for a sum of them.", hint="period works for a sum, too.")
+    return x, found[0], middle
+
+
+def _no_height(w: _Wave) -> None:
+    if w.name not in ("sin", "cos"):
+        raise MathDomainError(f"The graph of {w.name} goes up and down without end, so it has no amplitude.", hint="wave shows its period and its asymptotes.")
+
+
+def _size_of(e: Expr) -> Expr:
+    return simplify(neg(e)) if evalf(e) < 0 else e
+
+
+def _tidy_wave(x: str, w: _Wave, middle: Expr):
+    """``3sin(2(x - 1)) + 4``: the number next to x in front of the brackets."""
+    inside = tree_of(sub(sym(x), w.start))
+    if w.speed.key != "1":
+        inside = ("mul", tree_of(w.speed), inside)
+    out = ("call", w.name, inside)
+    if _size_of(w.size).key != "1":
+        out = ("mul", tree_of(_size_of(w.size)), out)
+    if evalf(w.size) < 0:
+        out = ("neg", out)
+    if is_zero(middle):
+        return out
+    rest = tree_of(middle)
+    return ("add", out, *(rest[1:] if rest[0] == "add" else (rest,)))
+
+
+def _period_steps(w: _Wave) -> list:
+    whole, words = ("pi", "Half a turn") if w.name in ("tan", "cot") else ("2pi", "A full turn")
+    return [(f"{words}, {whole}, brings {w.name} back to the same values. So divide {whole} by the number in front of the letter, {_say(w.speed)}.", tree_of(w.period))]
+
+
+def _upright_lines(x: str, w: _Wave) -> Answer:
+    """The asymptotes of tan, cot, sec and csc."""
+    n = sym("k" if x == "n" else "n")
+    side, edge = ("cosine", div(PI, TWO)) if w.name in ("tan", "sec") else ("sine", ZERO)
+    apart = simplify(div(PI, w.speed))
+    first = simplify(add(w.start, div(edge, w.speed)))
+    turns = simplify(div(first, apart))
+    first = simplify(sub(first, mul(num(math.floor(turns.args[0]) if is_num(turns) else math.floor(evalf(turns))), apart)))
+    lines = al.equation(sym(x), add(first, mul(apart, n)))
+    where = al.equation(add(mul(w.speed, sym(x)), w.ahead), add(edge, mul(PI, n)))
+    return Answer(lines, [(f"{w.name} has no value where the {side} is 0.", where), (f"Solve this for {x}.", lines)], f"{n.key} is any whole number.")
+
+
+def t_wave(e):
+    x, w, middle = _single_wave(e, "wave")
+    steps = []
+    if w.speed.key != "1" and not is_zero(w.start):
+        steps.append(("Put the number next to the letter in front of the brackets.", _tidy_wave(x, w, middle)))
+    rows = []
+    if w.name in ("sin", "cos"):
+        high = _size_of(w.size)
+        steps.append((f"The amplitude is the size of the number in front of {w.name}.", tree_of(high)))
+        rows.append(["amplitude", _say(high)])
+    steps += _period_steps(w)
+    rows.append(["period", _say(w.period)])
+    if is_zero(w.start):
+        rows.append(["shift", "none"])
+    else:
+        side = "right" if evalf(w.start) > 0 else "left"
+        steps.append((f"Where are the brackets 0? That is where the wave starts, so it is moved to the {side}.", al.equation(sym(x), w.start)))
+        rows.append(["shift", f"{_say(_size_of(w.start))} to the {side}"])
+    if w.name in ("sin", "cos"):
+        words = "Nothing is added at the end, so the midline is the x-axis." if is_zero(middle) else "What is added at the end is the height of the midline."
+        steps.append((words, al.equation(sym("y"), middle)))
+        rows += [["midline", f"y = {_say(middle)}"], ["highest", _say(simplify(add(middle, high)))], ["lowest", _say(simplify(sub(middle, high)))]]
+    else:
+        rows.append(["asymptotes", to_text(_upright_lines(x, w).value)])
+    note = f"The minus in front turns the graph of {w.name} upside down." if evalf(w.size) < 0 else ""
+    return Answer(_tidy_wave(x, w, middle), steps, note, {"head": ["what", "value"], "rows": rows})
+
+
+def t_amplitude(e):
+    _, w, _ = _single_wave(e, "amplitude")
+    _no_height(w)
+    high = _size_of(w.size)
+    return Answer(high, [(f"The amplitude is the size of the number in front of {w.name}.", tree_of(high))], "It is the way from the midline up to the highest place.")
+
+
+def t_midline(e):
+    _, w, middle = _single_wave(e, "midline")
+    _no_height(w)
+    return Answer(al.equation(sym("y"), middle), note="The wave goes equally far above this line and below it.")
+
+
+def t_period(e):
+    x, found, _ = _waves(e, "period")
+    if len(found) == 1:
+        return Answer(found[0].period, _period_steps(found[0]))
+    if any(w.name not in ("sin", "cos") for w in found):
+        raise MathUnsolvedError("In a sum, this works for sin and cos.", hint="Ask for the period of each part.")
+    speeds: dict[str, Expr] = {}
+    across: dict[str, list[float]] = {}
+    for w in found:  # waves of the same speed make one wave together, unless they cancel out
+        speeds.setdefault(w.speed.key, w.speed)
+        turned = evalf(w.ahead) + (math.pi / 2 if w.name == "cos" else 0)
+        sums = across.setdefault(w.speed.key, [0.0, 0.0])
+        sums[0] += evalf(w.size) * math.cos(turned)
+        sums[1] += evalf(w.size) * math.sin(turned)
+    if any(math.hypot(*sums) < 1e-9 for sums in across.values()):
+        raise MathUnsolvedError("Some of these waves cancel out.", hint="Leave them away, and ask again.")
+    each = list(speeds.values())
+    shares = [simplify(div(s, each[0])) for s in each]
+    periods = [simplify(div(mul(TWO, PI), s)) for s in each]
+    steps = [("The periods of the parts are:", ("seq", *(tree_of(p) for p in periods)))] if len(each) > 1 else []
+    if not all(is_num(s) for s in shares):
+        return Answer("none", steps, "No number of whole waves of one part fits the other, so the sum never repeats.")
+    top, low = 0, 1
+    for s in shares:
+        top, low = math.gcd(top * s.args[0].denominator, s.args[0].numerator * low), low * s.args[0].denominator
+    period = simplify(div(mul(TWO, PI), mul(each[0], num(top, low))))
+    if len(each) > 1:
+        steps.append(("The sum repeats after the shortest stretch into which whole waves of every part fit.", tree_of(period)))
+    return Answer(period, steps)
 
 
 def _curve_line(t, x: str) -> Answer | None:
-    """The one asymptote of ``a * b^(mx + n) + c`` and of ``a * log(mx + n) + c``."""
+    """The asymptotes of ``a * b^(mx + n) + c``, of ``a * log(mx + n) + c`` and of a function that repeats."""
     try:
         e = expand(from_tree(t))
     except MathError:
@@ -714,6 +905,11 @@ def _curve_line(t, x: str) -> Answer | None:
     bent = [p for p in (e.args if e.kind == "+" else (e,)) if has(p, x)]
     if len(bent) != 1:
         return None
+    wave = _one_wave(bent[0], x)
+    if wave:
+        if wave.name in ("sin", "cos"):
+            return Answer("none", note="The graph goes up and down for ever and never settles, so it has no asymptote.")
+        return _upright_lines(x, wave)
     pieces = [f for f in (bent[0].args if bent[0].kind == "*" else bent) if has(f, x)]
     if len(pieces) != 1:
         return None
@@ -1738,6 +1934,10 @@ TOOLS = (
     _t(3, "quadrant(angle)", "The quadrant in which an angle ends.", "quadrant(200°)", t_quadrant, 1),
     _t(3, "reference(angle)", "The angle to the x-axis.", "reference(210°)", t_reference, 1),
     _t(3, "unitcircle(angle)", "The point of an angle on the unit circle, with its sine, cosine and tangent.", "unitcircle(5pi/6)", t_unitcircle, 1),
+    _t(3, "wave(function)", "The amplitude, period, shift and midline of a wave.", "wave(3sin(2x - pi/2) + 1)", t_wave, 1),
+    _t(3, "amplitude(wave)", "How far a wave goes from its midline.", "amplitude(3sin(2x) + 1)", t_amplitude, 1),
+    _t(3, "period(wave)", "How long a wave is until it starts again.", "period(sin(2x) + cos(3x))", t_period, 1),
+    _t(3, "midline(wave)", "The line halfway between the highest and the lowest place.", "midline(3sin(2x) + 1)", t_midline, 1),
     _t(3, "re(z)", "The real part.", "re((3 + 4i)/(1 - 2i))", t_re, 1),
     _t(3, "im(z)", "The imaginary part.", "im((2 + i)^3)", t_im, 1),
     _t(3, "conj(z)", "The conjugate.", "conj(3 + 4i)", t_conj, 1),

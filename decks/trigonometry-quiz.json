@@ -1361,6 +1361,1150 @@
       "answer": "A",
       "category": "TR12: How fast it turns",
       "explanation": "Divide both sides by the time."
+    },
+    {
+      "id": "tr13-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the height of the graph of $`y = \\sin x`$ show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far across the point is"
+        },
+        {
+          "id": "B",
+          "text": "The height of the point after a turn by $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "The length of the arc that it has run so far"
+        },
+        {
+          "id": "D",
+          "text": "The number of full turns"
+        }
+      ],
+      "answer": "B",
+      "category": "TR13: The circle unrolls",
+      "explanation": "The angle goes to the right, and the height of the point goes up."
+    },
+    {
+      "id": "tr13-q2",
+      "type": "multiple-choice",
+      "prompt": "Which five values does the sine have at 0, $`\\frac{\\pi}{2}`$, $`\\pi`$, $`\\frac{3\\pi}{2}`$ and $`2\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, 1, 0, -1, 0"
+        },
+        {
+          "id": "B",
+          "text": "1, 0, -1, 0, 1"
+        },
+        {
+          "id": "C",
+          "text": "0, -1, 0, 1, 0"
+        },
+        {
+          "id": "D",
+          "text": "0, 1, 2, 1, 0"
+        }
+      ],
+      "answer": "A",
+      "category": "TR13: The circle unrolls",
+      "explanation": "Middle, top, middle, bottom, middle."
+    },
+    {
+      "id": "tr13-q3",
+      "type": "multiple-choice",
+      "prompt": "What is the period of a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The way from its lowest to its highest place"
+        },
+        {
+          "id": "B",
+          "text": "The place of its first zero"
+        },
+        {
+          "id": "C",
+          "text": "The number of its tops"
+        },
+        {
+          "id": "D",
+          "text": "The shortest stretch after which its graph starts again"
+        }
+      ],
+      "answer": "D",
+      "category": "TR13: The circle unrolls",
+      "explanation": "For the sine, that's $`2\\pi`$."
+    },
+    {
+      "id": "tr13-q4",
+      "type": "multiple-choice",
+      "prompt": "Your calculator draws $`y = \\sin x`$ as an almost straight line from -10 to 10. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's set to radians"
+        },
+        {
+          "id": "B",
+          "text": "The sine is a line"
+        },
+        {
+          "id": "C",
+          "text": "It's set to degrees"
+        },
+        {
+          "id": "D",
+          "text": "The y-axis is too short"
+        }
+      ],
+      "answer": "C",
+      "category": "TR13: The circle unrolls",
+      "explanation": "In degrees, $`x = 10`$ is a very small turn."
+    },
+    {
+      "id": "tr14-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the graph of the cosine cross the y-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At its top, 1"
+        },
+        {
+          "id": "B",
+          "text": "At 0"
+        },
+        {
+          "id": "C",
+          "text": "At its bottom, -1"
+        },
+        {
+          "id": "D",
+          "text": "It never does"
+        }
+      ],
+      "answer": "A",
+      "category": "TR14: A quarter ahead",
+      "explanation": "At the angle 0, the point is as far to the right as it can be."
+    },
+    {
+      "id": "tr14-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you get the graph of the cosine from the graph of the sine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Move it to the left by $`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "Move it to the right by $`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "Move it up by 1"
+        },
+        {
+          "id": "D",
+          "text": "Flip it over the x-axis"
+        }
+      ],
+      "answer": "A",
+      "category": "TR14: A quarter ahead",
+      "explanation": "$`\\cos x = \\sin(x + \\frac{\\pi}{2})`$: everything happens a quarter turn earlier."
+    },
+    {
+      "id": "tr14-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of the two graphs has the y-axis as a mirror?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cosine"
+        },
+        {
+          "id": "B",
+          "text": "The sine"
+        },
+        {
+          "id": "C",
+          "text": "Both of them"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them"
+        }
+      ],
+      "answer": "A",
+      "category": "TR14: A quarter ahead",
+      "explanation": "The cosine is even, and the sine is odd."
+    },
+    {
+      "id": "tr14-q4",
+      "type": "multiple-choice",
+      "prompt": "Where are the zeros of the cosine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At $`n\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "At $`\\frac{\\pi}{2} + n\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "At $`2n\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "At $`\\frac{n\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR14: A quarter ahead",
+      "explanation": "The point is neither left nor right at the top and at the bottom of the circle."
+    },
+    {
+      "id": "tr15-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the amplitude of $`y = -5\\sin x + 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-5"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "D",
+      "category": "TR15: How high",
+      "explanation": "It's a distance from the midline, so it's never negative."
+    },
+    {
+      "id": "tr15-q2",
+      "type": "multiple-choice",
+      "prompt": "A wave swings between 2 and 12. What are its midline and its amplitude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5`$ and 7"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 7`$ and 10"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 7`$ and 5"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2`$ and 12"
+        }
+      ],
+      "answer": "C",
+      "category": "TR15: How high",
+      "explanation": "The average is 7, and half of the difference is 5."
+    },
+    {
+      "id": "tr15-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the minus do in $`y = -\\cos x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves the wave down by 1"
+        },
+        {
+          "id": "B",
+          "text": "It flips the wave over its midline"
+        },
+        {
+          "id": "C",
+          "text": "It makes the wave longer"
+        },
+        {
+          "id": "D",
+          "text": "It makes the amplitude negative"
+        }
+      ],
+      "answer": "B",
+      "category": "TR15: How high",
+      "explanation": "The tops become bottoms, and the other way round."
+    },
+    {
+      "id": "tr15-q4",
+      "type": "multiple-choice",
+      "prompt": "Which number changes the midline of $`y = 3\\sin x + 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 3"
+        },
+        {
+          "id": "B",
+          "text": "Both of them"
+        },
+        {
+          "id": "C",
+          "text": "The 4"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them"
+        }
+      ],
+      "answer": "C",
+      "category": "TR15: How high",
+      "explanation": "What's added outside lifts the whole graph."
+    },
+    {
+      "id": "tr16-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the period of $`y = \\sin 4x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR16: How long",
+      "explanation": "$`2\\pi \\div 4`$"
+    },
+    {
+      "id": "tr16-q2",
+      "type": "multiple-choice",
+      "prompt": "You make the $`b`$ in $`\\sin(bx)`$ larger. What happens to the wave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets shorter"
+        },
+        {
+          "id": "B",
+          "text": "It gets longer"
+        },
+        {
+          "id": "C",
+          "text": "It gets higher"
+        },
+        {
+          "id": "D",
+          "text": "It moves to the right"
+        }
+      ],
+      "answer": "A",
+      "category": "TR16: How long",
+      "explanation": "More waves have to fit into the same length."
+    },
+    {
+      "id": "tr16-q3",
+      "type": "multiple-choice",
+      "prompt": "Which function has the period 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin 2x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin \\pi x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin \\frac{x}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR16: How long",
+      "explanation": "$`2\\pi \\div \\pi = 2`$"
+    },
+    {
+      "id": "tr16-q4",
+      "type": "multiple-choice",
+      "prompt": "Which $`b`$ gives a wave with the period 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR16: How long",
+      "explanation": "$`2\\pi \\div 12`$"
+    },
+    {
+      "id": "tr17-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question finds the start of a sine wave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where are the brackets 0?"
+        },
+        {
+          "id": "B",
+          "text": "Where is the wave highest?"
+        },
+        {
+          "id": "C",
+          "text": "How large is $`b`$?"
+        },
+        {
+          "id": "D",
+          "text": "What's added at the end?"
+        }
+      ],
+      "answer": "A",
+      "category": "TR17: Slide a wave",
+      "explanation": "The sine of 0 is on the midline, going up."
+    },
+    {
+      "id": "tr17-q2",
+      "type": "multiple-choice",
+      "prompt": "How far is $`y = \\sin(2x - 6)`$ moved to the right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "A",
+      "category": "TR17: Slide a wave",
+      "explanation": "$`2x - 6 = 2(x - 3)`$"
+    },
+    {
+      "id": "tr17-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does $`y = \\sin(x + 1)`$ start, compared with $`y = \\sin x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 to the right"
+        },
+        {
+          "id": "B",
+          "text": "1 up"
+        },
+        {
+          "id": "C",
+          "text": "At the same place"
+        },
+        {
+          "id": "D",
+          "text": "1 to the left"
+        }
+      ],
+      "answer": "D",
+      "category": "TR17: Slide a wave",
+      "explanation": "The brackets are 0 at $`x = -1`$."
+    },
+    {
+      "id": "tr17-q4",
+      "type": "multiple-choice",
+      "prompt": "Which shift leaves the graph of $`y = \\sin x`$ as it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\pi`$ to the right"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2}`$ to the left"
+        },
+        {
+          "id": "C",
+          "text": "1 up"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi`$ to the right"
+        }
+      ],
+      "answer": "D",
+      "category": "TR17: Slide a wave",
+      "explanation": "A whole period later, everything is the same."
+    },
+    {
+      "id": "tr18-q1",
+      "type": "multiple-choice",
+      "prompt": "How long is the step between two of the five points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of the period"
+        },
+        {
+          "id": "B",
+          "text": "The amplitude"
+        },
+        {
+          "id": "C",
+          "text": "A quarter of the period"
+        },
+        {
+          "id": "D",
+          "text": "Always $`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR18: Draw any wave",
+      "explanation": "Four equal steps make one wave."
+    },
+    {
+      "id": "tr18-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`y = 3\\sin(2x - \\pi) + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the 3 out of the brackets"
+        },
+        {
+          "id": "B",
+          "text": "Take the 2 out of the brackets"
+        },
+        {
+          "id": "C",
+          "text": "Add the 1 to the $`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "Turn the sine into a cosine"
+        }
+      ],
+      "answer": "B",
+      "category": "TR18: Draw any wave",
+      "explanation": "Then you can read off the shift."
+    },
+    {
+      "id": "tr18-q3",
+      "type": "multiple-choice",
+      "prompt": "In which order do the five points of $`y = -\\sin x`$ come?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Middle, bottom, middle, top, middle"
+        },
+        {
+          "id": "B",
+          "text": "Middle, top, middle, bottom, middle"
+        },
+        {
+          "id": "C",
+          "text": "Top, middle, bottom, middle, top"
+        },
+        {
+          "id": "D",
+          "text": "Bottom, top, bottom, top, bottom"
+        }
+      ],
+      "answer": "A",
+      "category": "TR18: Draw any wave",
+      "explanation": "With the minus, the wave goes down first."
+    },
+    {
+      "id": "tr18-q4",
+      "type": "multiple-choice",
+      "prompt": "Which numbers do you need for the heights of the five points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The period and the shift"
+        },
+        {
+          "id": "B",
+          "text": "The amplitude and the period"
+        },
+        {
+          "id": "C",
+          "text": "Only the shift"
+        },
+        {
+          "id": "D",
+          "text": "The midline and the amplitude"
+        }
+      ],
+      "answer": "D",
+      "category": "TR18: Draw any wave",
+      "explanation": "The top is the midline plus the amplitude, and the bottom is the midline minus the amplitude."
+    },
+    {
+      "id": "tr19-q1",
+      "type": "multiple-choice",
+      "prompt": "A top is at $`x = 1`$, and the next bottom at $`x = 5`$. How long is the period?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "A",
+      "category": "TR19: From a picture to a formula",
+      "explanation": "From a top to the next bottom is half a period."
+    },
+    {
+      "id": "tr19-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a cosine often easier to write down than a sine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It repeats twice as often as a sine"
+        },
+        {
+          "id": "B",
+          "text": "It's always positive"
+        },
+        {
+          "id": "C",
+          "text": "It starts at a top, which is easy to see"
+        },
+        {
+          "id": "D",
+          "text": "It has no amplitude"
+        }
+      ],
+      "answer": "C",
+      "category": "TR19: From a picture to a formula",
+      "explanation": "With a sine, you need the place where the wave crosses its midline."
+    },
+    {
+      "id": "tr19-q3",
+      "type": "multiple-choice",
+      "prompt": "Two people write different formulas for the same wave. Can both be right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, a graph has one formula"
+        },
+        {
+          "id": "B",
+          "text": "Only if the wave is flipped"
+        },
+        {
+          "id": "C",
+          "text": "Only if they use the same start"
+        },
+        {
+          "id": "D",
+          "text": "Yes, one wave has many formulas"
+        }
+      ],
+      "answer": "D",
+      "category": "TR19: From a picture to a formula",
+      "explanation": "A cosine is a moved sine, and a shift by a whole period changes nothing."
+    },
+    {
+      "id": "tr19-q4",
+      "type": "multiple-choice",
+      "prompt": "A wave starts at a bottom at $`x = 0`$. Which form fits without a shift?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a\\cos(bx) + k`$, with a positive $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-a\\cos(bx) + k`$, with a positive $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a\\sin(bx) + k`$, with a positive $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-a\\sin(bx) + k`$, with a positive $`a`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR19: From a picture to a formula",
+      "explanation": "The cosine starts at a top, and the minus flips it."
+    },
+    {
+      "id": "tr20-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the tangent have an asymptote at $`x = \\frac{\\pi}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sine is 0 there"
+        },
+        {
+          "id": "B",
+          "text": "The angle is too large"
+        },
+        {
+          "id": "C",
+          "text": "The sine and the cosine are equal there"
+        },
+        {
+          "id": "D",
+          "text": "The cosine is 0 there"
+        }
+      ],
+      "answer": "D",
+      "category": "TR20: The graph of the tangent",
+      "explanation": "The line through the point is upright, and has no slope."
+    },
+    {
+      "id": "tr20-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the period of $`y = \\tan x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "It has none"
+        }
+      ],
+      "answer": "C",
+      "category": "TR20: The graph of the tangent",
+      "explanation": "After half a turn, the point is on the same line through the center."
+    },
+    {
+      "id": "tr20-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the amplitude of the tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "It has none"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR20: The graph of the tangent",
+      "explanation": "It goes up and down without end, so there's no top."
+    },
+    {
+      "id": "tr20-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the tangent do between two asymptotes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It rises all the way"
+        },
+        {
+          "id": "B",
+          "text": "It falls all the way"
+        },
+        {
+          "id": "C",
+          "text": "It rises and then falls"
+        },
+        {
+          "id": "D",
+          "text": "It stays between -1 and 1"
+        }
+      ],
+      "answer": "A",
+      "category": "TR20: The graph of the tangent",
+      "explanation": "The line through the point gets steeper and steeper."
+    },
+    {
+      "id": "tr21-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the graph of the secant touch the graph of the cosine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the tops and bottoms of the cosine"
+        },
+        {
+          "id": "B",
+          "text": "At the zeros of the cosine"
+        },
+        {
+          "id": "C",
+          "text": "Everywhere"
+        },
+        {
+          "id": "D",
+          "text": "They never touch"
+        }
+      ],
+      "answer": "A",
+      "category": "TR21: Bowls between the lines",
+      "explanation": "One over 1 is 1, and one over -1 is -1."
+    },
+    {
+      "id": "tr21-q2",
+      "type": "multiple-choice",
+      "prompt": "Which height does the secant never reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "B",
+      "category": "TR21: Bowls between the lines",
+      "explanation": "One over a cosine is never between -1 and 1."
+    },
+    {
+      "id": "tr21-q3",
+      "type": "multiple-choice",
+      "prompt": "Where are the asymptotes of the cotangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the cosine is 0"
+        },
+        {
+          "id": "B",
+          "text": "Where the tangent is 1"
+        },
+        {
+          "id": "C",
+          "text": "It has none"
+        },
+        {
+          "id": "D",
+          "text": "Where the sine is 0"
+        }
+      ],
+      "answer": "D",
+      "category": "TR21: Bowls between the lines",
+      "explanation": "The cotangent is the cosine divided by the sine."
+    },
+    {
+      "id": "tr21-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between the graphs of tangent and cotangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tangent rises, and the cotangent falls"
+        },
+        {
+          "id": "B",
+          "text": "Only the cotangent has a period"
+        },
+        {
+          "id": "C",
+          "text": "The cotangent has no zeros"
+        },
+        {
+          "id": "D",
+          "text": "The cotangent stays between -1 and 1"
+        }
+      ],
+      "answer": "A",
+      "category": "TR21: Bowls between the lines",
+      "explanation": "Where a number grows, one over it shrinks."
+    },
+    {
+      "id": "tr22-q1",
+      "type": "multiple-choice",
+      "prompt": "High tide is at 3:00, and the next low tide at 9:00. What's the period?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12 hours"
+        },
+        {
+          "id": "B",
+          "text": "6 hours"
+        },
+        {
+          "id": "C",
+          "text": "9 hours"
+        },
+        {
+          "id": "D",
+          "text": "24 hours"
+        }
+      ],
+      "answer": "A",
+      "category": "TR22: Tides, wheels and long days",
+      "explanation": "From high to low is only half of it."
+    },
+    {
+      "id": "tr22-q2",
+      "type": "multiple-choice",
+      "prompt": "You get on a Ferris wheel at the bottom. Which form fits best for your height?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cosine with a plus"
+        },
+        {
+          "id": "B",
+          "text": "A sine with a plus"
+        },
+        {
+          "id": "C",
+          "text": "A cosine with a minus"
+        },
+        {
+          "id": "D",
+          "text": "A tangent"
+        }
+      ],
+      "answer": "C",
+      "category": "TR22: Tides, wheels and long days",
+      "explanation": "A cosine with a minus starts at the lowest place."
+    },
+    {
+      "id": "tr22-q3",
+      "type": "multiple-choice",
+      "prompt": "The amplitude of a Ferris wheel's height is its:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Radius"
+        },
+        {
+          "id": "B",
+          "text": "Diameter"
+        },
+        {
+          "id": "C",
+          "text": "Height of the center"
+        },
+        {
+          "id": "D",
+          "text": "Circumference"
+        }
+      ],
+      "answer": "A",
+      "category": "TR22: Tides, wheels and long days",
+      "explanation": "You go one radius up and one radius down from the center."
+    },
+    {
+      "id": "tr22-q4",
+      "type": "multiple-choice",
+      "prompt": "Around which time of the year does the length of the day change fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In March and September"
+        },
+        {
+          "id": "B",
+          "text": "In June"
+        },
+        {
+          "id": "C",
+          "text": "In December"
+        },
+        {
+          "id": "D",
+          "text": "It always changes by the same amount"
+        }
+      ],
+      "answer": "A",
+      "category": "TR22: Tides, wheels and long days",
+      "explanation": "There, the wave crosses its midline, and that's where it's steepest."
+    },
+    {
+      "id": "tr23-q1",
+      "type": "multiple-choice",
+      "prompt": "A wave needs 0.02 seconds for one period. What's its frequency?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50 Hz"
+        },
+        {
+          "id": "B",
+          "text": "0.02 Hz"
+        },
+        {
+          "id": "C",
+          "text": "2 Hz"
+        },
+        {
+          "id": "D",
+          "text": "200 Hz"
+        }
+      ],
+      "answer": "A",
+      "category": "TR23: Waves on waves",
+      "explanation": "$`1 \\div 0.02 = 50`$"
+    },
+    {
+      "id": "tr23-q2",
+      "type": "multiple-choice",
+      "prompt": "What makes a tone louder?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A larger frequency"
+        },
+        {
+          "id": "B",
+          "text": "A longer period"
+        },
+        {
+          "id": "C",
+          "text": "A larger amplitude"
+        },
+        {
+          "id": "D",
+          "text": "A phase shift"
+        }
+      ],
+      "answer": "C",
+      "category": "TR23: Waves on waves",
+      "explanation": "A larger frequency makes it higher."
+    },
+    {
+      "id": "tr23-q3",
+      "type": "multiple-choice",
+      "prompt": "Two waves have the periods 4 and 6. What's the period of their sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "A",
+      "category": "TR23: Waves on waves",
+      "explanation": "12 is the shortest stretch into which whole waves of both fit."
+    },
+    {
+      "id": "tr23-q4",
+      "type": "multiple-choice",
+      "prompt": "Twice the frequency of a tone is:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as loud"
+        },
+        {
+          "id": "B",
+          "text": "One octave higher"
+        },
+        {
+          "id": "C",
+          "text": "One octave lower"
+        },
+        {
+          "id": "D",
+          "text": "The same tone"
+        }
+      ],
+      "answer": "B",
+      "category": "TR23: Waves on waves",
+      "explanation": "440 Hz and 880 Hz are both an A."
     }
   ]
 }

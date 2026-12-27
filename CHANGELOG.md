@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.40.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry, unit 2: waves**, 11 lessons, TR13 to TR23: the circle that unrolls into a sine wave, the cosine, amplitude and midline, period, phase shift, a plan that draws any wave, formulas from pictures, the tangent, secant, cosecant and cotangent, tides, wheels and long days, and tones and sums of waves.
+- **Waves**, a deck of 46 questions with typed answers, 44 more questions in the trigonometry lesson quiz, and 12 achievements.
+- **Endless waves**: ten kinds of questions with new numbers on every run, on the site and with `sparkquill generate waves`.
+- **Waves in the math tools**: `wave(3sin(2x - pi/2) + 1)` gives the amplitude, period, shift, midline, and highest and lowest value, with the steps. `amplitude`, `period` and `midline` answer one question each, and `period` works for a sum of waves, too.
+- `asymptotes` finds the lines of `tan`, `cot`, `sec` and `csc`.
+
 ## [2.39.0] - 2026-12-27
 
 ### Added
@@ -2600,7 +2610,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...HEAD
+[2.40.0]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...v2.40.0
 [2.39.0]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...v2.39.0
 [2.38.0]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...v2.38.0
 [2.37.0]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...v2.37.0

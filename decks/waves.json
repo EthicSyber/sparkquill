@@ -1,0 +1,576 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "waves",
+  "title": "Waves",
+  "description": "Amplitude, midline, period and shift, formulas from pictures, the tangent, tides and tones. You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "sine-far",
+      "type": "command",
+      "prompt": "What is the value of $`y = \\sin x`$ at $`x = \\frac{7\\pi}{2}`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sine and cosine graphs",
+      "difficulty": "entry",
+      "explanation": "A full turn less is $`\\frac{3\\pi}{2}`$, the bottom of the wave."
+    },
+    {
+      "id": "sine-zero",
+      "type": "command",
+      "prompt": "Which is the first zero of $`y = \\sin x`$ to the right of $`x = 10`$? Give the exact value. Write it as x = ...",
+      "accept": [
+        "x = 4pi"
+      ],
+      "match": "math",
+      "category": "Sine and cosine graphs",
+      "difficulty": "entry",
+      "explanation": "The multiples of $`\\pi`$ near 10 are about 9.42 and 12.57."
+    },
+    {
+      "id": "cosine-zero",
+      "type": "command",
+      "prompt": "Which is the first zero of $`y = \\cos x`$ to the right of $`x = 5`$? Give the exact value. Write it as x = ...",
+      "accept": [
+        "x = 5pi/2"
+      ],
+      "match": "math",
+      "category": "Sine and cosine graphs",
+      "difficulty": "intermediate",
+      "explanation": "The zeros are $`\\frac{\\pi}{2}`$, $`\\frac{3\\pi}{2}`$ (about 4.71), $`\\frac{5\\pi}{2}`$ (about 7.85), and so on."
+    },
+    {
+      "id": "sine-count",
+      "type": "command",
+      "prompt": "How many full waves does $`y = \\sin x`$ make between 0 and $`20\\pi`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Sine and cosine graphs",
+      "difficulty": "entry",
+      "explanation": "Each one is $`2\\pi`$ long."
+    },
+    {
+      "id": "sine-to-cosine",
+      "type": "command",
+      "prompt": "Write $`\\sin\\left(x + \\frac{\\pi}{2}\\right)`$ as one function of $`x`$.",
+      "accept": [
+        "cos(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sine and cosine graphs",
+      "difficulty": "intermediate",
+      "explanation": "The sine, a quarter turn earlier, is the cosine."
+    },
+    {
+      "id": "cosine-even",
+      "type": "command",
+      "prompt": "$`\\cos 2`$ is about -0.42. How large is $`\\cos(-2)`$, rounded to two decimals?",
+      "accept": [
+        "-0.42"
+      ],
+      "match": "math",
+      "category": "Sine and cosine graphs",
+      "difficulty": "entry",
+      "explanation": "The cosine is even: its graph is a mirror image of itself in the y-axis."
+    },
+    {
+      "id": "amplitude-minus",
+      "type": "command",
+      "prompt": "What's the amplitude of $`y = -6\\sin x + 2`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "entry",
+      "explanation": "It's a distance, so the minus doesn't count."
+    },
+    {
+      "id": "midline-minus",
+      "type": "command",
+      "prompt": "What's the midline of $`y = 4 - 9\\cos x`$? Write it as y = ...",
+      "accept": [
+        "y = 4"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "entry",
+      "explanation": "The 4 is what's added."
+    },
+    {
+      "id": "height-top",
+      "type": "command",
+      "prompt": "What's the highest value of $`y = 5\\sin x - 8`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "entry",
+      "explanation": "$`-8 + 5`$"
+    },
+    {
+      "id": "height-low",
+      "type": "command",
+      "prompt": "What's the lowest value of $`y = 1 - 7\\sin x`$?",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "intermediate",
+      "explanation": "The midline is 1, and the amplitude is 7."
+    },
+    {
+      "id": "height-half",
+      "type": "command",
+      "prompt": "A wave goes from -3 up to 11. What's its amplitude?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "intermediate",
+      "explanation": "Half of the difference: $`\\frac{11 + 3}{2}`$"
+    },
+    {
+      "id": "height-middle",
+      "type": "command",
+      "prompt": "A wave goes from -3 up to 11. What's its midline? Write it as y = ...",
+      "accept": [
+        "y = 4"
+      ],
+      "match": "math",
+      "category": "Height and midline",
+      "difficulty": "intermediate",
+      "explanation": "The average of both: $`\\frac{11 - 3}{2}`$"
+    },
+    {
+      "id": "period-eight",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\sin 8x`$?",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Period",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{2\\pi}{8}`$"
+    },
+    {
+      "id": "period-long",
+      "type": "command",
+      "prompt": "What's the period of $`y = 3\\cos \\frac{x}{5}`$?",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Period",
+      "difficulty": "entry",
+      "explanation": "$`2\\pi \\div \\frac{1}{5}`$"
+    },
+    {
+      "id": "period-pi",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\sin \\frac{\\pi x}{9}`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Period",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\div \\frac{\\pi}{9}`$"
+    },
+    {
+      "id": "period-fraction",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\cos \\frac{2x}{3}`$?",
+      "accept": [
+        "3pi"
+      ],
+      "match": "math",
+      "category": "Period",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\div \\frac{2}{3}`$"
+    },
+    {
+      "id": "factor-day",
+      "type": "command",
+      "prompt": "$`y = \\sin(bx)`$ has the period 24. What's the positive $`b`$?",
+      "accept": [
+        "pi/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Period",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2\\pi}{24}`$"
+    },
+    {
+      "id": "factor-short",
+      "type": "command",
+      "prompt": "$`y = \\cos(bx)`$ has the period $`\\frac{\\pi}{5}`$. What's the positive $`b`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Period",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\div \\frac{\\pi}{5}`$"
+    },
+    {
+      "id": "shift-plain",
+      "type": "command",
+      "prompt": "By how much is $`y = \\cos(x - 5)`$ moved to the right?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "entry",
+      "explanation": "The inside is 0 at $`x = 5`$."
+    },
+    {
+      "id": "shift-factor",
+      "type": "command",
+      "prompt": "By how much is $`y = \\sin(4x - 12)`$ moved to the right?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "$`4x - 12 = 4(x - 3)`$"
+    },
+    {
+      "id": "shift-pi",
+      "type": "command",
+      "prompt": "By how much is $`y = 2\\sin\\left(3x + \\frac{\\pi}{2}\\right)`$ moved to the left?",
+      "accept": [
+        "pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "The inside is 0 at $`x = -\\frac{\\pi}{6}`$."
+    },
+    {
+      "id": "shift-write",
+      "type": "command",
+      "prompt": "The graph of $`y = \\cos 3x`$ is moved to the right by 2. What's the new equation? Write it as y = ...",
+      "accept": [
+        "y = cos(3(x - 2))"
+      ],
+      "match": "math",
+      "category": "Shift",
+      "difficulty": "intermediate",
+      "explanation": "Put $`x - 2`$ in the place of $`x`$. The 3 multiplies all of it."
+    },
+    {
+      "id": "shift-half",
+      "type": "command",
+      "prompt": "Write $`\\cos(x - \\pi)`$ without a difference inside.",
+      "accept": [
+        "-cos(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Shift",
+      "difficulty": "advanced",
+      "explanation": "Half a period later, the wave is upside down."
+    },
+    {
+      "id": "draw-step",
+      "type": "command",
+      "prompt": "You draw $`y = \\sin 2x`$ with five points. How far apart are they on the x-axis? Give the exact value.",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "category": "Draw a wave",
+      "difficulty": "intermediate",
+      "explanation": "A quarter of the period $`\\pi`$."
+    },
+    {
+      "id": "draw-top",
+      "type": "command",
+      "prompt": "Where is the first top of $`y = 3\\sin \\frac{\\pi x}{4} + 2`$ to the right of 0? Write it as (x, y).",
+      "accept": [
+        "(2, 5)"
+      ],
+      "match": "math",
+      "category": "Draw a wave",
+      "difficulty": "intermediate",
+      "explanation": "A quarter of the period 8 is 2, and $`2 + 3 = 5`$."
+    },
+    {
+      "id": "draw-start",
+      "type": "command",
+      "prompt": "Where does the wave $`y = 5\\sin(2x - 6) + 1`$ start on its midline, going up? Take the place where the inside is 0, and write it as (x, y).",
+      "accept": [
+        "(3, 1)"
+      ],
+      "match": "math",
+      "category": "Draw a wave",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 6 = 0`$ at $`x = 3`$, and the midline is 1."
+    },
+    {
+      "id": "draw-bottom",
+      "type": "command",
+      "prompt": "Where is the first bottom of $`y = 2\\cos\\left(\\frac{\\pi}{5}(x - 1)\\right) - 3`$ to the right of $`x = 1`$? Write it as (x, y).",
+      "accept": [
+        "(6, -5)"
+      ],
+      "match": "math",
+      "category": "Draw a wave",
+      "difficulty": "advanced",
+      "explanation": "Half of the period 10 after the top at $`x = 1`$, and $`-3 - 2 = -5`$."
+    },
+    {
+      "id": "read-sine",
+      "type": "command",
+      "prompt": "This wave starts at the origin. What's its formula? Write it as y = ...",
+      "accept": [
+        "y = 3sin(2x)"
+      ],
+      "match": "math",
+      "graph": "alt: A wave around the x-axis. It starts at the origin and goes up to the height 3 at pi/4, crosses the axis at pi/2, goes down to -3 at 3pi/4, and is back at the axis at pi.\nx: -0.5..6.8\ny: -4..4\nxstep: pi/4\nystep: 1\ny = 3sin(2x)\npoint (pi/4, 3)\npoint (3pi/4, -3)",
+      "category": "From picture to formula",
+      "difficulty": "intermediate",
+      "explanation": "It goes 3 up and 3 down, and one wave is $`\\pi`$ long."
+    },
+    {
+      "id": "read-cosine",
+      "type": "command",
+      "prompt": "What's the formula of this wave? Write it as y = ...",
+      "accept": [
+        "y = 2cos(pi/4*x) + 3"
+      ],
+      "match": "math",
+      "graph": "alt: A wave with a highest place at (0, 5), the next lowest place at (4, 1) and the next highest place at (8, 5).\nx: -2..14\ny: -1..7\nxstep: 1\nystep: 1\ny = 2cos(pi/4*x) + 3\npoint (0, 5)\npoint (4, 1)\npoint (8, 5)",
+      "category": "From picture to formula",
+      "difficulty": "advanced",
+      "explanation": "The top at $`x = 0`$ makes it a cosine without a shift. Half a period is 4, so the period is 8. The midline is 3."
+    },
+    {
+      "id": "read-bottom",
+      "type": "command",
+      "prompt": "Write down the formula of this wave. Write it as y = ...",
+      "accept": [
+        "y = -4cos(x/2) + 1"
+      ],
+      "match": "math",
+      "graph": "alt: A wave with a lowest place at (0, -3) and the next highest place at (2 pi, 5).\nx: -3..16\ny: -5..7\nxstep: pi\nystep: 1\ny = 1 - 4cos(x/2)\npoint (0, -3)\npoint (2pi, 5)",
+      "category": "From picture to formula",
+      "difficulty": "advanced",
+      "explanation": "It starts at a bottom, so it's a cosine with a minus. Half a period is $`2\\pi`$, so the period is $`4\\pi`$."
+    },
+    {
+      "id": "read-quarter",
+      "type": "command",
+      "prompt": "A wave has a top at $`x = 2`$ and crosses its midline for the first time after that at $`x = 5`$. What's its period?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "From picture to formula",
+      "difficulty": "intermediate",
+      "explanation": "From a top to the midline is a quarter of a period."
+    },
+    {
+      "id": "read-story",
+      "type": "command",
+      "prompt": "A wave has a top at $`(3, 10)`$ and the next bottom at $`(8, 4)`$. Write it as a cosine. Write it as y = ...",
+      "accept": [
+        "y = 3cos(pi/5*(x - 3)) + 7"
+      ],
+      "match": "math",
+      "category": "From picture to formula",
+      "difficulty": "advanced",
+      "explanation": "Half a period is 5, the midline is 7, the amplitude is 3, and it starts at $`x = 3`$."
+    },
+    {
+      "id": "tangent-period",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\tan 6x`$?",
+      "accept": [
+        "pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangent and the others",
+      "difficulty": "entry",
+      "explanation": "The tangent repeats after $`\\pi`$, not $`2\\pi`$."
+    },
+    {
+      "id": "tangent-line",
+      "type": "command",
+      "prompt": "Which is the first asymptote of $`y = \\tan \\frac{x}{2}`$ to the right of 0? Write it as x = ...",
+      "accept": [
+        "x = pi"
+      ],
+      "match": "math",
+      "category": "Tangent and the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{2} = \\frac{\\pi}{2}`$"
+    },
+    {
+      "id": "tangent-moved",
+      "type": "command",
+      "prompt": "Which is the first asymptote of $`y = \\tan\\left(x + \\frac{\\pi}{6}\\right)`$ to the right of 0? Write it as x = ...",
+      "accept": [
+        "x = pi/3"
+      ],
+      "match": "math",
+      "category": "Tangent and the others",
+      "difficulty": "advanced",
+      "explanation": "$`x + \\frac{\\pi}{6} = \\frac{\\pi}{2}`$"
+    },
+    {
+      "id": "secant-line",
+      "type": "command",
+      "prompt": "Which is the first asymptote of $`y = \\sec 3x`$ to the right of 0? Write it as x = ...",
+      "accept": [
+        "x = pi/6"
+      ],
+      "match": "math",
+      "category": "Tangent and the others",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of $`3x`$ is 0 where $`3x = \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "cosecant-low",
+      "type": "command",
+      "prompt": "What's the lowest height of the bowls of $`y = 6\\csc x`$ that open upward?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Tangent and the others",
+      "difficulty": "intermediate",
+      "explanation": "They touch the top of the wave $`6\\sin x`$."
+    },
+    {
+      "id": "cotangent-period",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\cot \\frac{x}{4}`$?",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Tangent and the others",
+      "difficulty": "entry",
+      "explanation": "$`\\pi \\div \\frac{1}{4}`$"
+    },
+    {
+      "id": "world-wheel",
+      "type": "command",
+      "prompt": "On a Ferris wheel, your height in meters after $`t`$ minutes is $`y = 32 - 30\\cos \\frac{\\pi t}{6}`$. How high are you after 4 minutes?",
+      "accept": [
+        "47"
+      ],
+      "match": "math",
+      "category": "Waves in the world",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos \\frac{2\\pi}{3} = -\\frac{1}{2}`$, so it's $`32 + 15`$."
+    },
+    {
+      "id": "world-turn",
+      "type": "command",
+      "prompt": "On a Ferris wheel, your height in meters after $`t`$ minutes is $`y = 20 - 18\\cos \\frac{2\\pi t}{15}`$. How many minutes does one turn take?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Waves in the world",
+      "difficulty": "entry",
+      "explanation": "$`2\\pi \\div \\frac{2\\pi}{15}`$"
+    },
+    {
+      "id": "world-tide",
+      "type": "command",
+      "prompt": "High tide is at 2:00 and the next low tide at 8:00. The depth is a cosine wave between 9 m and 5 m. How many meters deep is the water at 4:00?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Waves in the world",
+      "difficulty": "intermediate",
+      "explanation": "The period is 12 hours, and 2 hours after the top the cosine is $`\\frac{1}{2}`$: $`7 + 2 \\cdot \\frac{1}{2}`$."
+    },
+    {
+      "id": "world-spring",
+      "type": "command",
+      "prompt": "A weight on a spring starts at its highest place, 14 cm above the table. After 1 second it's at its lowest place, 6 cm. How high is it after $`x`$ seconds? Write it as y = ...",
+      "accept": [
+        "y = 4cos(pi*x) + 10"
+      ],
+      "match": "math",
+      "category": "Waves in the world",
+      "difficulty": "advanced",
+      "explanation": "Half a period is 1 second, so the period is 2 and $`b = \\pi`$."
+    },
+    {
+      "id": "tone-frequency",
+      "type": "command",
+      "prompt": "Which frequency in Hz does $`y = \\sin(500\\pi t)`$ have, with $`t`$ in seconds?",
+      "accept": [
+        "250"
+      ],
+      "match": "math",
+      "category": "Tones and sums",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi f = 500\\pi`$"
+    },
+    {
+      "id": "tone-factor",
+      "type": "command",
+      "prompt": "A tone has 330 Hz. Which positive $`b`$ belongs to it in $`y = \\sin(bt)`$? Give the exact value.",
+      "accept": [
+        "660pi"
+      ],
+      "match": "math",
+      "category": "Tones and sums",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\cdot 330`$"
+    },
+    {
+      "id": "sum-simple",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\sin 2x + \\cos 5x`$?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Tones and sums",
+      "difficulty": "intermediate",
+      "explanation": "Two of the longer waves and five of the shorter ones fit into $`2\\pi`$."
+    },
+    {
+      "id": "sum-long",
+      "type": "command",
+      "prompt": "What's the period of $`y = \\sin \\frac{x}{3} + \\sin \\frac{x}{4}`$?",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "Tones and sums",
+      "difficulty": "advanced",
+      "explanation": "The periods are $`6\\pi`$ and $`8\\pi`$, and their least common multiple is $`24\\pi`$."
+    }
+  ]
+}

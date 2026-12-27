@@ -2543,18 +2543,22 @@ const referenceOf = (d) => Math.min(mod(d, 180), 180 - mod(d, 180));
 const signed = (size, minus) => (minus && size[0] !== '0' ? size.map((s) => `-${s}`) : size);
 const sineAt = (d) => signed(SINES[REFERENCES.indexOf(referenceOf(d))], mod(d, 360) > 180);
 
-/** An angle in degrees as TeX in radians, such as 5 pi over 6. */
-function inRadians(d) {
-  const [n, below] = lowest(d, 180);
+/** A fraction of pi in lowest terms, as TeX. */
+function ofPi(numerator, denominator) {
+  const [n, below] = lowest(numerator, denominator);
   if (!n) return '0';
   const top = abs(n) === 1 ? PI : `${abs(n)}${PI}`;
   return (n < 0 ? '-' : '') + (below === 1 ? top : `\\frac{${top}}{${below}}`);
 }
 
-function typedRadians(d) {
-  const [n, below] = lowest(d, 180);
+function typedPi(top, bottom) {
+  const [n, below] = lowest(top, bottom);
   return `${n < 0 ? '-' : ''}${abs(n) === 1 ? '' : abs(n)}pi${below === 1 ? '' : `/${below}`}`;
 }
+
+/** An angle in degrees in radians, such as 5 pi over 6. */
+const inRadians = (d) => ofPi(d, 180);
+const typedRadians = (d) => typedPi(d, 180);
 
 /** The sine of an angle, say, with the angle in degrees or in radians. */
 function ofAngle(rng, name, d) {
@@ -2706,6 +2710,207 @@ function ucBack(rng) {
     [sine ? 360 - d : 180 - d, ...[120, 135, 150, 30, 45, 60].filter((a) => a !== d)],
     `The size belongs to the reference angle ${referenceOf(d)}°, and the point is ${where}.`,
   );
+}
+
+/** A question whose answer is a fraction of pi. */
+function piAnswer(ask, tex, [n, d], wrong, why) {
+  const near = [...wrong, [2 * n, d], [n, 2 * d], [n + d, d], [3 * n, d]];
+  return math(
+    ask,
+    tex,
+    ofPi(n, d),
+    typedPi(n, d),
+    near.map((w) => ofPi(...w)),
+    why,
+  );
+}
+
+function plusEnd(k) {
+  if (!k) return '';
+  return k > 0 ? ` + ${k}` : ` - ${-k}`;
+}
+
+const waveName = (rng) => rng.pick(['sin', 'cos']);
+
+function wvHeight(rng) {
+  const [a, k, b] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(2, 6)];
+  const [minus, asked] = [rng.int(0, 2) === 0, rng.int(0, 2)];
+  const values = [a, k + a, k - a];
+  const word = ['amplitude', 'highest value', 'lowest value'][asked];
+  const why = [
+    `It's the size of the number in front, ${a}.`,
+    `The midline is at ${k}, and the wave goes ${a} up from it.`,
+    `The midline is at ${k}, and the wave goes ${a} down from it.`,
+  ][asked];
+  const near = [...values, k, -a, 2 * a].filter((v) => v !== values[asked]);
+  return whole(`What's the ${word} of this function?`, `y = ${minus ? '-' : ''}${a}\\${waveName(rng)} ${b}x${plusEnd(k)}`, values[asked], near, why);
+}
+
+function wvMiddle(rng) {
+  const [a, k] = [rng.int(2, 12), nonzero(rng, -12, 12)];
+  const [low, high, tall] = [k - a, k + a, rng.int(0, 1) === 1];
+  const right = tall ? a : k;
+  const top = `${high} ${tall ? '-' : '+'} ${low < 0 ? `(${low})` : low}`;
+  return whole(
+    `A wave has these heights. What's its ${tall ? 'amplitude?' : 'midline? Give its height.'}`,
+    `${low} \\le y \\le ${high}`,
+    right,
+    tall ? [2 * a, k, high] : [2 * k, a, high],
+    `${tall ? 'Half of the difference' : 'The average'}: ${f(`\\frac{${top}}{2} = ${right}`)}.`,
+  );
+}
+
+function wvPeriod(rng) {
+  const [kindOf, a, m, name] = [rng.int(0, 2), rng.int(2, 9), rng.int(2, 12), waveName(rng)];
+  const ask = "What's the period of this function? Give the exact value.";
+  const start = `y = ${a}\\${name}`;
+  if (kindOf === 0) {
+    const why = `Divide a full turn by the factor inside: ${f(`2${PI} \\div ${m}`)}.`;
+    return piAnswer(
+      ask,
+      `${start} ${m}x`,
+      [2, m],
+      [
+        [1, m],
+        [2 * m, 1],
+        [4, m],
+      ],
+      why,
+    );
+  }
+  if (kindOf === 1) {
+    const why = `Dividing by ${f(frac(1, m))} is the same as multiplying by ${m}: ${f(`2${PI} ${DOT} ${m}`)}.`;
+    return piAnswer(
+      ask,
+      `${start} \\frac{x}{${m}}`,
+      [2 * m, 1],
+      [
+        [2, m],
+        [m, 1],
+        [4 * m, 1],
+      ],
+      why,
+    );
+  }
+  const why = `The ${f(PI)} cancels: ${f(`2${PI} \\div \\frac{${PI}}{${m}} = ${2 * m}`)}.`;
+  return whole(ask, `${start} \\frac{${PI} x}{${m}}`, 2 * m, [m, 4 * m, 2 * m + 2], why);
+}
+
+function wvFactor(rng) {
+  const [p, name] = [rng.int(3, 24), waveName(rng)];
+  const ask = `A wave ${f(`y = \\${name}(bx)`)} has this period. What's the positive ${f('b')}? Give the exact value.`;
+  const why = `The period times ${f('b')} is a full turn: `;
+  if (rng.int(0, 1))
+    return piAnswer(
+      ask,
+      String(p),
+      [2, p],
+      [
+        [1, p],
+        [p, 2],
+        [2 * p, 1],
+      ],
+      `${why}${f(`\\frac{2${PI}}{${p}}`)}.`,
+    );
+  const m = Math.floor(p / 2) + 1;
+  return whole(ask, ofPi(1, m), 2 * m, [m, 4 * m, m + 2], `${why}${f(`2${PI} \\div ${ofPi(1, m)} = ${2 * m}`)}.`);
+}
+
+function wvShift(rng) {
+  const [b, h, right, name] = [rng.int(2, 6), rng.int(1, 9), rng.int(0, 1) === 1, waveName(rng)];
+  const sign = right ? '-' : '+';
+  return whole(
+    `How far to the ${right ? 'right' : 'left'} is this wave moved, compared with ${f(`y = \\${name} ${b}x`)}?`,
+    `y = \\${name}(${b}x ${sign} ${b * h})`,
+    h,
+    [b * h, b, 2 * h, h + b],
+    `Take the ${b} out: ${f(`${b}x ${sign} ${b * h} = ${b}(x ${sign} ${h})`)}.`,
+  );
+}
+
+function wvTangent(rng) {
+  const [b, line] = [rng.int(2, 12), rng.int(0, 1) === 1];
+  const tex = `y = \\tan ${b}x`;
+  if (line) {
+    const why = `There, the inside is ${f(ofPi(1, 2))}: ${f(`${b}x = ${ofPi(1, 2)}`)}.`;
+    return piAnswer(
+      `At which ${f('x')} is the first asymptote to the right of 0?`,
+      tex,
+      [1, 2 * b],
+      [
+        [1, b],
+        [2, b],
+        [b, 2],
+      ],
+      why,
+    );
+  }
+  const why = `The tangent repeats after half a turn, so divide ${f(PI)} by ${b}.`;
+  return piAnswer(
+    "What's the period of this function? Give the exact value.",
+    tex,
+    [1, b],
+    [
+      [2, b],
+      [b, 1],
+      [1, 2 * b],
+    ],
+    why,
+  );
+}
+
+function wvValue(rng) {
+  const [m, a, k, sixth] = [rng.pick([3, 6, 12]), 2 * rng.int(1, 9), rng.int(10, 30), rng.int(1, 5)];
+  const c = [2, 1, -1, -2, -1, 1][sixth];
+  const [t, swing] = [(sixth * m) / 3, (a * c) / 2];
+  const size = frac(c, 2);
+  return whole(
+    'How large is y at this time?',
+    `y = ${a}\\cos \\frac{${PI} t}{${m}} + ${k}, \\quad t = ${t}`,
+    k + swing,
+    [k - swing, k, k + a, k - a].filter((v) => v !== k + swing),
+    `The cosine of ${f(ofPi(sixth, 3))} is ${f(size)}, so it's ${f(`${a} ${DOT} ${c > 0 ? size : `(${size})`} + ${k}`)}.`,
+  );
+}
+
+function wvRead(rng) {
+  const [half, h, a, k] = [rng.int(2, 9), rng.int(1, 6), rng.int(2, 6), nonzero(rng, -6, 6)];
+  const formula = (size, below, start) => `y = ${size}\\cos\\left(${ofPi(1, below)}(x - ${start})\\right)${plusEnd(k)}`;
+  return math(
+    'A wave has a highest place and then the next lowest place at these points. Which formula fits? Use a cosine.',
+    `(${h}, ${k + a}), \\quad (${h + half}, ${k - a})`,
+    formula(a, half, h),
+    `y = ${a}*cos(pi/${half}*(x - ${h}))${plusEnd(k)}`,
+    [formula(a, 2 * half, h), formula(a, half, h + half), formula(2 * a, half, h)],
+    `From top to bottom is half a period, so the period is ${2 * half} and ${f(`b = ${ofPi(1, half)}`)}. The midline is at ${k}, and the amplitude is ${a}.`,
+  );
+}
+
+function wvSum(rng) {
+  const [a, step] = [rng.int(2, 9), rng.int(1, 6)];
+  const b = a + step;
+  const both = gcd(a, b);
+  const why = `Into ${f(ofPi(2, both))} fit ${a / both} of the first wave and ${b / both} of the second one, and no shorter stretch holds whole waves of both.`;
+  const tex = `y = \\sin ${a}x + \\${waveName(rng)} ${b}x`;
+  return piAnswer(
+    "What's the period of this sum? Give the exact value.",
+    tex,
+    [2, both],
+    [
+      [2, a],
+      [2, b],
+      [2, a + b],
+      [1, both],
+    ],
+    why,
+  );
+}
+
+function wvTone(rng) {
+  const hertz = 10 * rng.int(5, 90);
+  const why = `One wave is ${f(`2${PI}`)}, so divide ${f(`${2 * hertz}${PI}`)} by ${f(`2${PI}`)}.`;
+  const tex = `y = \\sin(${2 * hertz}${PI} t)`;
+  return whole('Which frequency does this tone have, in Hz? The time is in seconds.', tex, hertz, [2 * hertz, 4 * hertz, hertz / 2], why);
 }
 
 function angleLetter(rng) {
@@ -2895,6 +3100,16 @@ export const KINDS = Object.freeze({
   'uc-sector': kind('unit-circle', 'Arcs and sectors', 'intermediate', ucSector),
   'uc-other': kind('unit-circle', 'One gives the others', 'intermediate', ucOther),
   'uc-back': kind('unit-circle', 'Exact values', 'advanced', ucBack),
+  'wv-height': kind('waves', 'Heights', 'entry', wvHeight),
+  'wv-middle': kind('waves', 'Heights', 'entry', wvMiddle),
+  'wv-period': kind('waves', 'Length', 'entry', wvPeriod),
+  'wv-factor': kind('waves', 'Length', 'intermediate', wvFactor),
+  'wv-shift': kind('waves', 'Shift', 'intermediate', wvShift),
+  'wv-tangent': kind('waves', 'The tangent', 'intermediate', wvTangent),
+  'wv-value': kind('waves', 'Formulas', 'intermediate', wvValue),
+  'wv-read': kind('waves', 'Formulas', 'advanced', wvRead),
+  'wv-sum': kind('waves', 'Sums and tones', 'advanced', wvSum),
+  'wv-tone': kind('waves', 'Sums and tones', 'entry', wvTone),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
