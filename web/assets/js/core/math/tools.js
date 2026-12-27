@@ -14,6 +14,7 @@ import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
 import * as tr from './trig.js';
+import * as tri from './triangle.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
@@ -1135,27 +1136,18 @@ function leg(c, a) {
   return simplify(power(d, HALF));
 }
 
-function triangle(...sides) {
-  const s = numbers(sides);
-  const v = s.map((x) => evalf(x));
-  const big = Math.max(...v);
-  if (Math.min(...v) <= 0 || 2 * big >= v[0] + v[1] + v[2]) {
-    throw new MathDomainError('No triangle has those sides: the two shorter ones must be longer than the third together.');
-  }
-  const half = div(add(...s), TWO);
-  const area = simplify(power(expand(mul(half, ...s.map((x) => sub(half, x)))), HALF));
-  const rows = [...'ABC'].map((name, k) => {
-    const [p, q, r] = [v[k], v[(k + 1) % 3], v[(k + 2) % 3]];
-    const cos = Math.max(-1, Math.min(1, (q * q + r * r - p * p) / (2 * q * r)));
-    return [name, `${decimal(Math.acos(cos) * (180 / Math.PI), 8)}°`];
+const explained = ([value, steps, note, table]) => new Answer(value, { steps, note, table });
+
+function triangle(...parts) {
+  if (!parts.some((p) => p instanceof Rel)) return explained(tri.fromSides(numbers(parts)));
+  const given = parts.map((p) => {
+    const name = p instanceof Rel && p.op === '=' && p.left.kind === 's' ? p.left.name : '';
+    if (![...tri.SIDES, ...tri.ANGLES].includes(name)) {
+      throw new MathSyntaxError('The parts of a triangle are the sides a, b, c and the angles A, B, C.', { hint: tri.HOW });
+    }
+    return [name, p.right];
   });
-  const square = simplify(sub(add(...s.map((x) => power(x, TWO))), mul(TWO, power(s[v.indexOf(big)], TWO))));
-  let kind = 'right';
-  if (!isZero(square)) kind = evalf(square) > 0 ? 'acute' : 'obtuse';
-  return new Answer(area, {
-    note: `That is the area. The triangle is ${kind}. Angle A is across from the first side.`,
-    table: { head: ['angle', 'size'], rows },
-  });
+  return explained(tri.fromParts(given));
 }
 
 function circleThrough(...ps) {
@@ -1760,6 +1752,8 @@ const RUN = {
   hypot: (a, b) => simplify(power(add(power(expression(a), TWO), power(expression(b), TWO)), HALF)),
   leg,
   triangle,
+  circumradius: (...sides) => explained(tri.around(numbers(sides))),
+  inradius: (...sides) => explained(tri.inside(numbers(sides))),
   circle: circleThrough,
   polygon,
   degrees: (e) => simplify(div(mul(num(180), expression(e)), PI)),

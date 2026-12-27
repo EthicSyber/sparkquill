@@ -362,10 +362,28 @@ export const TOOLS = [
   },
   {
     "name": "triangle",
-    "call": "triangle(a, b, c)",
+    "call": "triangle(three parts)",
     "topic": "Geometry",
-    "about": "The area, the angles and the kind of a triangle from its sides.",
-    "example": "triangle(5, 6, 7)",
+    "about": "A triangle from three sides, or from any three parts with their names: sides a, b, c and angles A, B, C.",
+    "example": "triangle(a = 5, b = 7, C = 60°)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "circumradius",
+    "call": "circumradius(a, b, c)",
+    "topic": "Geometry",
+    "about": "The radius of the circle around a triangle, from its sides.",
+    "example": "circumradius(5, 6, 7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "inradius",
+    "call": "inradius(a, b, c)",
+    "topic": "Geometry",
+    "about": "The radius of the circle inside a triangle, from its sides.",
+    "example": "inradius(5, 6, 7)",
     "least": 3,
     "most": 3
   },

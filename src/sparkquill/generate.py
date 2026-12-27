@@ -56,6 +56,7 @@ TOPICS = (
     Topic("waves", "Endless waves", "Amplitude, midline, period, shift, and formulas from pictures.", "math"),
     Topic("identities", "Endless identities", "Short forms, sums of angles, double angles, squares, products and beats.", "math"),
     Topic("trig-equations", "Endless trigonometric equations", "Inverse functions, all solutions, one turn, identities, stretches and tides.", "math"),
+    Topic("triangles", "Endless triangles", "Laws of sines and cosines, two triangles or none, areas, circles and courses.", "math"),
 )
 
 
@@ -2262,6 +2263,149 @@ def _te_time(rng: Rng) -> Made:
                   f"The cosine has to be larger than {_f(_frac((1, 0, -1)[which], 2) if which != 1 else '0')}. That's from {_f(_angle(-(60, 90, 120)[which])[0])} to {_f(_angle((60, 90, 120)[which])[0])}, so for {('a third', 'half', 'two thirds')[which]} of the period of {period} hours.")
 
 
+#: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
+SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
+WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
+#: Parallelograms with whole diagonals: the sides, then the diagonals.
+FRAMES = ((4, 7, 7, 9), (6, 7, 7, 11), (6, 13, 11, 17), (7, 9, 8, 14), (7, 11, 12, 14), (8, 9, 11, 13), (8, 11, 9, 17), (9, 13, 10, 20), (10, 11, 9, 19), (11, 13, 16, 18), (11, 17, 12, 26))
+#: Triangles with whole sides and a whole area.
+HERONIAN = ((5, 5, 6, 12), (5, 5, 8, 12), (4, 13, 15, 24), (9, 10, 17, 36), (7, 15, 20, 42), (10, 13, 13, 60), (13, 13, 24, 60), (6, 25, 29, 60), (11, 13, 20, 66), (13, 14, 15, 84), (10, 17, 21, 84), (12, 17, 25, 90), (13, 20, 21, 126))
+#: Twice the sine of an angle is the root of this number.
+SINE_ROOTS = {30: 1, 45: 2, 60: 3, 90: 4, 120: 3, 135: 2, 150: 1}
+
+
+def _with_root(ask: str, k: int, root: int, wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a number times a root. Roots of 1 and 4 are written as numbers."""
+    def short(n: int, r: int) -> tuple[int, int]:
+        return (n, 1) if r == 1 else (2 * n, 1) if r == 4 else (n, r)
+
+    def tex(n: int, r: int) -> str:
+        return str(n) if r == 1 else f"{_in_front(n)}{ROOT}{{{r}}}"
+
+    right = short(k, root)
+    near = [short(*w) for w in (*wrong, (k + 1, root), (k + 2, root), (k + 3, root), (k + 4, root))]
+    return {"prompt": f"{ask} Give the exact value.", "right": _f(tex(*right)), "accept": [str(right[0]) if right[1] == 1 else f"{_in_front(right[0])}sqrt({right[1]})"], "match": "math", "form": "simplest",
+            "wrong": [_f(tex(*w)) for w in near[:len(wrong)] if w != right], "more": [_f(tex(*w)) for w in near[len(wrong):]], "why": why}
+
+
+def _legs(rng: Rng) -> tuple[int, int, int, bool]:
+    """Two sides, the side across, and whether the angle between them is 120° instead of 60°."""
+    wide, k = rng.int(0, 1) == 1, rng.int(1, 3)
+    a, b, c = rng.pick(WIDE if wide else SIXTY)
+    a, b = (b, a) if rng.int(0, 1) else (a, b)
+    return a * k, b * k, c * k, wide
+
+
+def _tri_sines(rng: Rng) -> Made:
+    first, second = rng.pick(((30, 45), (30, 60), (30, 90), (30, 120), (30, 135), (45, 30), (45, 60), (45, 90), (45, 120), (60, 30), (60, 45), (60, 90), (120, 30), (120, 45), (135, 30), (90, 45), (90, 60)))
+    p, q, m = SINE_ROOTS[first], SINE_ROOTS[second], rng.int(1, 6)
+    given = p * m  # b = given * sqrt(q/p) = m * sqrt(p*q)
+    k, root = {1: (1, 1), 2: (1, 2), 3: (1, 3), 4: (1, 4), 6: (1, 6), 8: (2, 2), 9: (3, 1), 12: (2, 3)}[p * q]
+    return _with_root(f"In a triangle, a = {given}, A = {first}° and B = {second}°. How long is b?", m * k, root, [(given, q), (m, q if q != 4 else 3), (given, 1), (2 * m * k, root)],
+                      f"By the law of sines, it's {_f(f'{FRAC}{{{given}{chr(92)}sin {second}^{chr(92)}circ}}{{{chr(92)}sin {first}^{chr(92)}circ}}')}.")
+
+
+def _tri_sine_of(rng: Rng) -> Made:
+    d = rng.int(3, 9)
+    n, a, b = rng.int(1, d - 1), rng.int(4, 15), rng.int(2, 12)
+    a = max(a, b + 1)
+    return _fraction_answer(f"In a triangle, a = {a} and b = {b}. What is {_f(f'{chr(92)}sin B')}?", f"\\sin A = {_frac(n, d)}", n * b, d * a, [(n * a, d * b), (n, d), (b, a), (n * b, d * (a + b))],
+                            f"The sines go with the sides: {_f(f'{chr(92)}sin B = {_over(b, a)} {DOT} {_frac(n, d)}')}.")
+
+
+def _tri_count(rng: Rng) -> Made:
+    h, which = rng.int(3, 12), rng.int(0, 4)
+    b = 2 * h
+    a = (rng.int(1, h - 1), h, rng.int(h + 1, b - 1), rng.int(b, b + 9), rng.int(b, b + 9))[which]
+    angle = 150 if which == 4 else 30
+    a += which == 4
+    count = (0, 1, 2, 1, 1)[which]
+    why = (f"The height is {_f(f'{b}{chr(92)}sin 30^{chr(92)}circ = {h}')}, and {a} is too short to reach the third side.", f"The height is {_f(f'{b}{chr(92)}sin 30^{chr(92)}circ = {h}')}, so the side just reaches, at a right angle.",
+           f"The height is {_f(f'{b}{chr(92)}sin 30^{chr(92)}circ = {h}')}. {a} is between the height and {b}, so there are two places.", "The side across from the angle isn't the shorter one, so there's only one place.",
+           "Across from an obtuse angle is the longest side, and that fits here.")[which]
+    return {"prompt": f"How many different triangles have a = {a}, b = {b} and A = {angle}°?", "right": _f(str(count)), "accept": [str(count)], "match": "math", "wrong": [_f(str(n)) for n in (0, 1, 2, 3) if n != count], "why": why}
+
+
+def _tri_across(rng: Rng) -> Made:
+    a, b, c, wide = _legs(rng)
+    middle = a * b
+    return _length(f"In a triangle, a = {a}, b = {b} and C = {120 if wide else 60}°. How long is c?", c, [w for w in (a + b, max(a, b), abs(a - b), c + 1) if w != c],
+                   f"By the law of cosines, {_f(f'{a}^2 + {b}^2 {chr(43) if wide else chr(45)} {middle} = {c * c}')}. The cosine is {_f(_frac(-1 if wide else 1, 2))}.")
+
+
+def _tri_angle(rng: Rng) -> Made:
+    a, b, c, wide = _legs(rng)
+    right = 120 if wide else 60
+    return _degrees(f"In a triangle, a = {a}, b = {b} and c = {c}. How large is C?", right, [w for w in (30, 45, 60, 90, 120, 150) if w != right],
+                    f"{_f(f'{chr(92)}cos C = {FRAC}{{{a}^2 + {b}^2 - {c}^2}}{{2 {DOT} {a} {DOT} {b}}} = {_frac(-1 if wide else 1, 2)}')}")
+
+
+def _tri_cosine(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 9)
+    c = rng.int(abs(a - b) + 1, a + b - 1)
+    n, d = a * a + b * b - c * c, 2 * a * b
+    return _fraction_answer("What is the cosine of C?", f"a = {a}, b = {b}, c = {c}", n, d, [(-n, d), (n, a * b), (a * a + c * c - b * b, 2 * a * c), (b * b + c * c - a * a, 2 * b * c)],
+                            f"The law of cosines, turned around: {_f(f'{FRAC}{{{a}^2 + {b}^2 - {c}^2}}{{2 {DOT} {a} {DOT} {b}}}')}. The side across from C is subtracted.")
+
+
+def _tri_area(rng: Rng) -> Made:
+    angle, m, n = rng.pick((30, 45, 60, 90, 120, 135, 150)), rng.int(1, 6), rng.int(3, 12)
+    a, b, root = 4 * m, n, SINE_ROOTS[angle]
+    a, b = (b, a) if rng.int(0, 1) else (a, b)
+    return _with_root(f"In a triangle, a = {a}, b = {b} and C = {angle}°. How large is its area?", m * n, root, [(2 * m * n, root), (m * n, {1: 3, 2: 3, 3: 1, 4: 3}[root]), (2 * m * n, 4), (4 * m * n, root)],
+                      f"Half the product of the two sides, times the sine of the angle between them: {_f(f'{_frac(1, 2)} {DOT} {a} {DOT} {b} {DOT} {chr(92)}sin {angle}^{chr(92)}circ')}.")
+
+
+def _tri_heron(rng: Rng) -> Made:
+    a, b, c, area = rng.pick(HERONIAN)
+    k = rng.int(1, 2)
+    a, b, c, area = a * k, b * k, c * k, area * k * k
+    s = (a + b + c) // 2
+    return _length(f"A triangle has the sides {a}, {b} and {c}. How large is its area?", area, [w for w in (a * b // 2, 2 * area, a + b + c, b * c // 2) if w != area],
+                   f"Half of the perimeter is {s}. Heron's formula gives {_f(f'{ROOT}{{{s} {DOT} {s - a} {DOT} {s - b} {DOT} {s - c}}} = {area}')}.")
+
+
+def _tri_circle(rng: Rng) -> Made:
+    angle, r, back = rng.pick((30, 45, 60, 90, 120, 135, 150)), rng.int(2, 15), rng.int(0, 1)
+    root = SINE_ROOTS[angle]
+    if back and root in (1, 4):
+        side = r if root == 1 else 2 * r
+        return _length(f"A side of a triangle is {side} long, and the angle across from it is {angle}°. How large is the radius of the circle through the corners?", r, [w for w in (2 * r, side, 4 * r, r + 1) if w != r],
+                       f"The side divided by the sine of its angle is the diameter, {2 * r}.")
+    return _with_root(f"The circle through the corners of a triangle has the radius {r}. One angle is {angle}°. How long is the side across from it?", r, root, [(2 * r, root), (r, {1: 2, 2: 3, 3: 2, 4: 3}[root]), (r, 1), (r, 4)],
+                      f"It's the diameter times the sine: {_f(f'{2 * r}{chr(92)}sin {angle}^{chr(92)}circ')}.")
+
+
+def _bearing(d: int) -> str:
+    return f"{d % 360:03d}°"
+
+
+def _tri_bearing(rng: Rng) -> Made:
+    first, turn = 5 * rng.int(0, 71), 5 * rng.int(3, 33)
+    if rng.int(0, 1):
+        back = (first + 180) % 360
+        return _degrees(f"A ship leaves the harbor on a bearing of {_bearing(first)}. Which bearing leads straight back?", back, [w for w in ((360 - first) % 360, (first + 90) % 360, first, (first + 270) % 360) if w != back],
+                        f"Back is half a turn further, {_f(f'{first} {chr(43) if first < 180 else chr(45)} 180 = {back}')}.")
+    return _degrees(f"A ship changes its bearing from {_bearing(first)} to {_bearing(first + turn)}. How large is the angle in the triangle at the turning point?", 180 - turn, [w for w in (turn, 360 - turn, 180 + turn, abs(90 - turn)) if w != 180 - turn],
+                    f"The ship turns by {turn}°. Straight on would be 180°, so the angle is {_f(f'180 - {turn} = {180 - turn}')} degrees.")
+
+
+def _tri_course(rng: Rng) -> Made:
+    a, b, c, wide = _legs(rng)
+    first, turn = 10 * rng.int(0, 35), 60 if wide else 120
+    return _length(f"A ship sails {a} km on a bearing of {_bearing(first)}, and then {b} km on a bearing of {_bearing(first + turn)}. How many kilometers is it from the start?", c, [w for w in (a + b, max(a, b), abs(a - b), c + 1) if w != c],
+                   f"It turns by {turn}°, so the angle in the triangle is {180 - turn}°. By the law of cosines, {_f(f'{a}^2 + {b}^2 {chr(43) if wide else chr(45)} {a * b} = {c * c}')}.")
+
+
+def _tri_frame(rng: Rng) -> Made:
+    (a, b, e, f), k = rng.pick(FRAMES), rng.int(1, 3)
+    if rng.int(0, 1):
+        e, f = f, e
+    a, b, e, f = a * k, b * k, e * k, f * k
+    return _length(f"A parallelogram has the sides {a} and {b}, and one diagonal is {e} long. How long is the other one?", f, [w for w in (e, a + b, abs(b - a), 2 * a, f + 1) if w != f],
+                   f"The squares of both diagonals together are {_f(f'2({a}^2 + {b}^2) = {2 * (a * a + b * b)}')}. Take away {_f(f'{e}^2 = {e * e}')}, and {f * f} is left.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -2471,6 +2615,18 @@ KINDS: dict[str, Kind] = {
     "te-reach": Kind("trig-equations", "With an identity", "intermediate", _te_reach),
     "te-above": Kind("trig-equations", "Stretches", "intermediate", _te_above),
     "te-time": Kind("trig-equations", "Stretches", "advanced", _te_time),
+    "tri-sines": Kind("triangles", "Law of sines", "entry", _tri_sines),
+    "tri-sine-of": Kind("triangles", "Law of sines", "intermediate", _tri_sine_of),
+    "tri-count": Kind("triangles", "Law of sines", "advanced", _tri_count),
+    "tri-across": Kind("triangles", "Law of cosines", "entry", _tri_across),
+    "tri-angle": Kind("triangles", "Law of cosines", "intermediate", _tri_angle),
+    "tri-cosine": Kind("triangles", "Law of cosines", "intermediate", _tri_cosine),
+    "tri-area": Kind("triangles", "Areas and circles", "entry", _tri_area),
+    "tri-heron": Kind("triangles", "Areas and circles", "intermediate", _tri_heron),
+    "tri-circle": Kind("triangles", "Areas and circles", "intermediate", _tri_circle),
+    "tri-bearing": Kind("triangles", "Out in the world", "entry", _tri_bearing),
+    "tri-course": Kind("triangles", "Out in the world", "advanced", _tri_course),
+    "tri-frame": Kind("triangles", "Out in the world", "advanced", _tri_frame),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -1,5 +1,6 @@
 """The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
 import json
+import math
 import re
 
 import pytest
@@ -56,6 +57,8 @@ FACTS = [
     ("asymptotes(csc(pi*n))", "n = k"), ("asymptotes(5sin(x))", "none"), ("unitcircle(210°)", "[-sqrt(3)/2, -1/2]"), ("unitcircle(-pi/2)", "[0, -1]"), ("coterminal(765°)", "pi/4"), ("coterminal(-10)", "4pi - 10"), ("quadrant(200°)", "3"), ("quadrant(-1)", "4"), ("quadrant(540°)", "none"),
     ("reference(135°)", "pi/4"), ("reference(6)", "2pi - 6"), ("reference(-270°)", "pi/2"), ("simplify(sin(pi - x))", "sin(x)"), ("simplify(cos(x + pi/2))", "-sin(x)"), ("simplify(tan(x + 3pi))", "tan(x)"),
     ("simplify(sin(x + pi)^2 + cos(-x)^2)", "1"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
+    ("triangle(5, 6, 7)", "6sqrt(6)"), ("triangle(a = 5, b = 8, C = 60°)", "[5, 8, 7]"), ("triangle(C = 120°, b = 3, a = 5)", "[5, 3, 7]"), ("triangle(a = 10, A = 30°, B = 45°)", "[10, 10sqrt(2), 5sqrt(2) + 5sqrt(6)]"), ("triangle(a = 7, b = 5sqrt(3), A = 30°)", "[[7, 5sqrt(3), 13], [7, 5sqrt(3), 2]]"),
+    ("triangle(a = 4, b = 8, A = 30°)", "[4, 8, 4sqrt(3)]"), ("triangle(a = 13, b = 14, c = 15)", "84"), ("circumradius(3, 4, 5)", "5/2"), ("inradius(13, 14, 15)", "4"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
 
@@ -78,6 +81,25 @@ def test_every_failure_is_a_sparkquill_error(line):
     with pytest.raises(MathError) as caught:
         run(line)
     assert isinstance(caught.value, SparkQuillError) and caught.value.code.value.startswith("SQ_MATH")
+
+
+@pytest.mark.parametrize("line,words", [("triangle(0.1, 0.2, 0.3)", "longer than the third"), ("triangle(a = 3, b = 8, A = 30°)", "sine of B would be 1.3333333"), ("triangle(a = 5, b = 5, A = 90°)", "must be the longest side"),
+                                        ("triangle(A = 50°, B = 60°, C = 70°)", "only give the shape"), ("triangle(a = 5, b = 7, C = 60)", "Did you mean C = 60°"), ("triangle(A = 50°, B = 140°, c = 7)", "less than 180°"),
+                                        ("triangle(a = 5, a = 7, C = 60°)", "given twice"), ("triangle(5, 7, C = 60°)", "Name them"), ("triangle(a = -5, b = 7, C = 60°)", "longer than 0")])
+def test_no_such_triangle(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value)
+
+
+def test_every_part_of_a_triangle_is_found():
+    found = run("triangle(a = 6, b = 8, A = 35°)").table
+    assert found["head"] == ["part", "first triangle", "second triangle"]
+    for k in (1, 2):
+        part = {row[0]: float(row[k].rstrip("°")) for row in found["rows"]}
+        assert part["A"] + part["B"] + part["C"] == pytest.approx(180)
+        ratios = [part[side] / math.sin(math.radians(part[side.upper()])) for side in "abc"]
+        assert ratios == pytest.approx([ratios[0]] * 3, rel=1e-6) and part["area"] == pytest.approx(math.prod(part[side] for side in "abc") / (2 * ratios[0]), rel=1e-6)
 
 
 def test_forms():
@@ -352,6 +374,42 @@ def equation_answer(kind: str, prompt: str) -> str:
     return found
 
 
+def triangle_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about any triangle, from the math tools. An angle comes without its sign."""
+    from .test_trigonometry_lessons import plain
+    parts = re.findall(r"\b([abcABC] = \d+°?)", prompt)
+    numbers = re.findall(r"\d+", prompt)
+    if kind == "tri-sine-of":
+        return run(f"{plain(re.findall(r'`(.+?)`', prompt)[1]).split('=')[1]}*{numbers[1]}/{numbers[0]}").text
+    if kind == "tri-heron":
+        return run(f"triangle({', '.join(numbers)})").text
+    if kind == "tri-circle":
+        return run(f"{numbers[0]}/(2sin({numbers[1]}°))" if prompt.startswith("A side") else f"2*{numbers[0]}*sin({numbers[1]}°)").text
+    if kind == "tri-bearing":
+        first, *second = map(int, numbers)
+        return str(180 - (second[0] - first) % 360 if second else (first + 180) % 360)
+    if kind == "tri-course":
+        a, first, b, second = map(int, numbers)
+        return run(f"dist((0, 0), ({a}sin({first}°) + {b}sin({second}°), {a}cos({first}°) + {b}cos({second}°)))").decimal or run(f"triangle(a = {a}, b = {b}, C = {180 - (second - first) % 360}°)").text.strip("[]").split(", ")[2]
+    if kind == "tri-frame":
+        a, b, e = map(int, numbers)
+        return run(f"sqrt(2({a}^2 + {b}^2) - {e}^2)").text
+    try:
+        found = run(f"triangle({', '.join(parts)})")
+    except MathError:
+        return "0"
+    rows = {row[0]: row[1:] for row in found.table["rows"]}
+    if kind == "tri-count":
+        return str(len(rows["a"]))
+    if kind == "tri-angle":
+        return rows["C"][0].rstrip("°")
+    if kind == "tri-cosine":
+        return run(f"round(cos({rows['C'][0]}), 6)").text
+    if kind == "tri-area":
+        return rows["area"][0]
+    return found.text.strip("[]").split(", ")["abc".index(re.search(r"How long is ([abc])", prompt)[1])]
+
+
 def circle_answer(kind: str, prompt: str) -> str:
     """The answer to a question about the unit circle, from the math tools. An angle in degrees comes without its sign."""
     formulas = [line_of(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
@@ -458,6 +516,15 @@ def test_generated_math_is_right(kind):
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } "))
+                assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
+            continue
+        if kind.startswith("tri-"):
+            from .test_trigonometry_lessons import plain
+            solved = triangle_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any", 1e-5) == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                text = plain(c["text"].strip("$`")).rstrip("°")
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             continue

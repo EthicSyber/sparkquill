@@ -657,33 +657,123 @@
       }
     },
     {
-      "line": "triangle(5, 6, 7)",
+      "line": "triangle(a = 5, b = 7, C = 60°)",
       "result": {
-        "typed": "\\operatorname{triangle}\\left(5, 6, 7\\right)",
-        "text": "6sqrt(6)",
-        "tex": "6 \\sqrt{6}",
-        "decimal": "14.69693846",
-        "note": "That is the area. The triangle is acute. Angle A is across from the first side.",
+        "typed": "\\operatorname{triangle}\\left(a = 5, b = 7, C = 60^{\\circ}\\right)",
+        "text": "[5, 7, sqrt(39)]",
+        "tex": "\\left[5, 7, \\sqrt{39}\\right]",
+        "decimal": "5, 7, 6.244997998",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives c.",
+            "text": "c^2 = 5^2 + 7^2 - 2*5*7cos(60°)",
+            "tex": "c^{2} = 5^{2} + 7^{2} - 2 \\cdot 5 \\cdot 7 \\cos\\left(60^{\\circ}\\right)"
+          },
+          {
+            "say": "Take the root. c is about 6.244998.",
+            "text": "c = sqrt(39)",
+            "tex": "c = \\sqrt{39}"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: A = 43.897886°.",
+            "text": "sin(A) = 5sin(60°)/sqrt(39)",
+            "tex": "\\sin\\left(A\\right) = \\frac{5 \\sin\\left(60^{\\circ}\\right)}{\\sqrt{39}}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 76.102114°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
         "table": {
           "head": [
-            "angle",
+            "part",
             "size"
           ],
           "rows": [
             [
+              "a",
+              "5"
+            ],
+            [
+              "b",
+              "7"
+            ],
+            [
+              "c",
+              "6.244998"
+            ],
+            [
               "A",
-              "44.415309°"
+              "43.897886°"
             ],
             [
               "B",
-              "57.12165°"
+              "76.102114°"
             ],
             [
               "C",
-              "78.463041°"
+              "60°"
+            ],
+            [
+              "area",
+              "15.155445"
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "circumradius(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{circumradius}\\left(5, 6, 7\\right)",
+        "text": "35sqrt(6)/24",
+        "tex": "\\frac{35 \\sqrt{6}}{24}",
+        "decimal": "3.572172542",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          },
+          {
+            "say": "Multiply the sides, and divide by four times the area.",
+            "text": "5*6*7/(4(6sqrt(6)))",
+            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{46 \\sqrt{6}}"
+          }
+        ],
+        "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
+      }
+    },
+    {
+      "line": "inradius(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{inradius}\\left(5, 6, 7\\right)",
+        "text": "2sqrt(6)/3",
+        "tex": "\\frac{2 \\sqrt{6}}{3}",
+        "decimal": "1.632993162",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          },
+          {
+            "say": "Divide the area by half of the perimeter.",
+            "text": "6sqrt(6)/9",
+            "tex": "\\frac{6 \\sqrt{6}}{9}"
+          }
+        ],
+        "note": "The center of this circle is where the lines that halve the angles meet."
       }
     },
     {
@@ -16409,6 +16499,1586 @@
             "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
           }
         ]
+      }
+    },
+    {
+      "line": "triangle(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(5, 6, 7\\right)",
+        "text": "6sqrt(6)",
+        "tex": "6 \\sqrt{6}",
+        "decimal": "14.69693846",
+        "steps": [
+          {
+            "say": "The largest angle is across from the longest side. The law of cosines gives C = 78.463041°.",
+            "text": "cos(C) = (5^2 + 6^2 - 7^2)/(2*5*6)",
+            "tex": "\\cos\\left(C\\right) = \\frac{5^{2} + 6^{2} - 7^{2}}{2 \\cdot 5 \\cdot 6}"
+          },
+          {
+            "say": "In the same way, A = 44.415309°.",
+            "text": "cos(A) = (6^2 + 7^2 - 5^2)/(2*6*7)",
+            "tex": "\\cos\\left(A\\right) = \\frac{6^{2} + 7^{2} - 5^{2}}{2 \\cdot 6 \\cdot 7}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 57.12165°."
+          },
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          }
+        ],
+        "note": "That is the area. The triangle is acute. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "44.415309°"
+            ],
+            [
+              "B",
+              "57.12165°"
+            ],
+            [
+              "C",
+              "78.463041°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(3, 4, 5)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(3, 4, 5\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The largest angle is across from the longest side. The law of cosines gives C = 90°.",
+            "text": "cos(C) = (3^2 + 4^2 - 5^2)/(2*3*4)",
+            "tex": "\\cos\\left(C\\right) = \\frac{3^{2} + 4^{2} - 5^{2}}{2 \\cdot 3 \\cdot 4}"
+          },
+          {
+            "say": "In the same way, A = 36.869898°.",
+            "text": "cos(A) = (4^2 + 5^2 - 3^2)/(2*4*5)",
+            "tex": "\\cos\\left(A\\right) = \\frac{4^{2} + 5^{2} - 3^{2}}{2 \\cdot 4 \\cdot 5}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 53.130102°."
+          },
+          {
+            "say": "Half of the perimeter is 6. Heron's formula gives the area.",
+            "text": "sqrt(6(6 - 3)(6 - 4)(6 - 5))",
+            "tex": "\\sqrt{6 \\left(6 - 3\\right) \\left(6 - 4\\right) \\left(6 - 5\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6",
+            "tex": "6"
+          }
+        ],
+        "note": "That is the area. The triangle is right. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "36.869898°"
+            ],
+            [
+              "B",
+              "53.130102°"
+            ],
+            [
+              "C",
+              "90°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(0.1, 0.2, 0.3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No triangle has those sides: the two shorter ones must be longer than the third together.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(1, 1, sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(1, 1, \\sqrt{2}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The largest angle is across from the longest side. The law of cosines gives C = 90°.",
+            "text": "cos(C) = (1^2 + 1^2 - sqrt(2)^2)/(2*1*1)",
+            "tex": "\\cos\\left(C\\right) = \\frac{1^{2} + 1^{2} - \\sqrt{2}^{2}}{2 \\cdot 1 \\cdot 1}"
+          },
+          {
+            "say": "In the same way, A = 45°.",
+            "text": "cos(A) = (1^2 + sqrt(2)^2 - 1^2)/(2*1sqrt(2))",
+            "tex": "\\cos\\left(A\\right) = \\frac{1^{2} + \\sqrt{2}^{2} - 1^{2}}{2 \\cdot 1 \\sqrt{2}}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 45°."
+          },
+          {
+            "say": "Half of the perimeter is 1 + sqrt(2)/2. Heron's formula gives the area.",
+            "text": "sqrt((1 + sqrt(2)/2)((1 + sqrt(2)/2) - 1)((1 + sqrt(2)/2) - 1)((1 + sqrt(2)/2) - sqrt(2)))",
+            "tex": "\\sqrt{\\left(1 + \\frac{\\sqrt{2}}{2}\\right) \\left(\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - 1\\right) \\left(\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - 1\\right) \\left(\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - \\sqrt{2}\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "That is the area. The triangle is right. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "45°"
+            ],
+            [
+              "B",
+              "45°"
+            ],
+            [
+              "C",
+              "90°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(2, 2, 2)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(2, 2, 2\\right)",
+        "text": "sqrt(3)",
+        "tex": "\\sqrt{3}",
+        "decimal": "1.732050808",
+        "steps": [
+          {
+            "say": "The largest angle is across from the longest side. The law of cosines gives A = 60°.",
+            "text": "cos(A) = (2^2 + 2^2 - 2^2)/(2*2*2)",
+            "tex": "\\cos\\left(A\\right) = \\frac{2^{2} + 2^{2} - 2^{2}}{2 \\cdot 2 \\cdot 2}"
+          },
+          {
+            "say": "In the same way, B = 60°.",
+            "text": "cos(B) = (2^2 + 2^2 - 2^2)/(2*2*2)",
+            "tex": "\\cos\\left(B\\right) = \\frac{2^{2} + 2^{2} - 2^{2}}{2 \\cdot 2 \\cdot 2}"
+          },
+          {
+            "say": "The angles make 180° together, so C = 60°."
+          },
+          {
+            "say": "Half of the perimeter is 3. Heron's formula gives the area.",
+            "text": "sqrt(3(3 - 2)(3 - 2)(3 - 2))",
+            "tex": "\\sqrt{3 \\left(3 - 2\\right) \\left(3 - 2\\right) \\left(3 - 2\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "sqrt(3)",
+            "tex": "\\sqrt{3}"
+          }
+        ],
+        "note": "That is the area. The triangle is acute. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "60°"
+            ],
+            [
+              "B",
+              "60°"
+            ],
+            [
+              "C",
+              "60°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(1, 2, 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No triangle has those sides: the two shorter ones must be longer than the third together.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(1, -2, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A side of a triangle must be longer than 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 7, C = 60°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 5, b = 7, C = 60^{\\circ}\\right)",
+        "text": "[5, 7, sqrt(39)]",
+        "tex": "\\left[5, 7, \\sqrt{39}\\right]",
+        "decimal": "5, 7, 6.244997998",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives c.",
+            "text": "c^2 = 5^2 + 7^2 - 2*5*7cos(60°)",
+            "tex": "c^{2} = 5^{2} + 7^{2} - 2 \\cdot 5 \\cdot 7 \\cos\\left(60^{\\circ}\\right)"
+          },
+          {
+            "say": "Take the root. c is about 6.244998.",
+            "text": "c = sqrt(39)",
+            "tex": "c = \\sqrt{39}"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: A = 43.897886°.",
+            "text": "sin(A) = 5sin(60°)/sqrt(39)",
+            "tex": "\\sin\\left(A\\right) = \\frac{5 \\sin\\left(60^{\\circ}\\right)}{\\sqrt{39}}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 76.102114°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "5"
+            ],
+            [
+              "b",
+              "7"
+            ],
+            [
+              "c",
+              "6.244998"
+            ],
+            [
+              "A",
+              "43.897886°"
+            ],
+            [
+              "B",
+              "76.102114°"
+            ],
+            [
+              "C",
+              "60°"
+            ],
+            [
+              "area",
+              "15.155445"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 8, C = 60°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 5, b = 8, C = 60^{\\circ}\\right)",
+        "text": "[5, 8, 7]",
+        "tex": "\\left[5, 8, 7\\right]",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives c.",
+            "text": "c^2 = 5^2 + 8^2 - 2*5*8cos(60°)",
+            "tex": "c^{2} = 5^{2} + 8^{2} - 2 \\cdot 5 \\cdot 8 \\cos\\left(60^{\\circ}\\right)"
+          },
+          {
+            "say": "Take the root.",
+            "text": "c = 7",
+            "tex": "c = 7"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: A = 38.213211°.",
+            "text": "sin(A) = 5sin(60°)/7",
+            "tex": "\\sin\\left(A\\right) = \\frac{5 \\sin\\left(60^{\\circ}\\right)}{7}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 81.786789°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "5"
+            ],
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "7"
+            ],
+            [
+              "A",
+              "38.213211°"
+            ],
+            [
+              "B",
+              "81.786789°"
+            ],
+            [
+              "C",
+              "60°"
+            ],
+            [
+              "area",
+              "17.320508"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(b = 5, c = 8, A = 100°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(b = 5, c = 8, A = 100^{\\circ}\\right)",
+        "text": "[sqrt(89 - 80cos(5pi/9)), 5, 8]",
+        "tex": "\\left[\\sqrt{89 - 80 \\cos\\left(\\frac{5 \\pi}{9}\\right)}, 5, 8\\right]",
+        "decimal": "10.14356221, 5, 8",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives a.",
+            "text": "a^2 = 5^2 + 8^2 - 2*5*8cos(100°)",
+            "tex": "a^{2} = 5^{2} + 8^{2} - 2 \\cdot 5 \\cdot 8 \\cos\\left(100^{\\circ}\\right)"
+          },
+          {
+            "say": "Take the root. a is about 10.143562.",
+            "text": "a = sqrt(89 - 80cos(5pi/9))",
+            "tex": "a = \\sqrt{89 - 80 \\cos\\left(\\frac{5 \\pi}{9}\\right)}"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: B = 29.040968°.",
+            "text": "sin(B) = 5sin(100°)/sqrt(89 - 80cos(5pi/9))",
+            "tex": "\\sin\\left(B\\right) = \\frac{5 \\sin\\left(100^{\\circ}\\right)}{\\sqrt{89 - 80 \\cos\\left(\\frac{5 \\pi}{9}\\right)}}"
+          },
+          {
+            "say": "The angles make 180° together, so C = 50.959032°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "10.143562"
+            ],
+            [
+              "b",
+              "5"
+            ],
+            [
+              "c",
+              "8"
+            ],
+            [
+              "A",
+              "100°"
+            ],
+            [
+              "B",
+              "29.040968°"
+            ],
+            [
+              "C",
+              "50.959032°"
+            ],
+            [
+              "area",
+              "19.696155"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 10, B = 40°, C = 60°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 10, B = 40^{\\circ}, C = 60^{\\circ}\\right)",
+        "text": "[10, 10sin(2pi/9)/sin(4pi/9), 5sqrt(3)/sin(4pi/9)]",
+        "tex": "\\left[10, \\frac{10 \\sin\\left(\\frac{2 \\pi}{9}\\right)}{\\sin\\left(\\frac{4 \\pi}{9}\\right)}, \\frac{5 \\sqrt{3}}{\\sin\\left(\\frac{4 \\pi}{9}\\right)}\\right]",
+        "decimal": "10, 6.527036447, 8.793852416",
+        "steps": [
+          {
+            "say": "The angles make 180° together, so A = 80°."
+          },
+          {
+            "say": "The law of sines gives b = 6.5270364.",
+            "text": "b = 10sin(40°)/sin(80°)",
+            "tex": "b = \\frac{10 \\sin\\left(40^{\\circ}\\right)}{\\sin\\left(80^{\\circ}\\right)}"
+          },
+          {
+            "say": "The law of sines gives c = 8.7938524.",
+            "text": "c = 10sin(60°)/sin(80°)",
+            "tex": "c = \\frac{10 \\sin\\left(60^{\\circ}\\right)}{\\sin\\left(80^{\\circ}\\right)}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "10"
+            ],
+            [
+              "b",
+              "6.5270364"
+            ],
+            [
+              "c",
+              "8.7938524"
+            ],
+            [
+              "A",
+              "80°"
+            ],
+            [
+              "B",
+              "40°"
+            ],
+            [
+              "C",
+              "60°"
+            ],
+            [
+              "area",
+              "28.262897"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 10, A = 30°, C = 45°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 10, A = 30^{\\circ}, C = 45^{\\circ}\\right)",
+        "text": "[10, 5sqrt(2) + 5sqrt(6), 10sqrt(2)]",
+        "tex": "\\left[10, 5 \\sqrt{2} + 5 \\sqrt{6}, 10 \\sqrt{2}\\right]",
+        "decimal": "10, 19.31851653, 14.14213562",
+        "steps": [
+          {
+            "say": "The angles make 180° together, so B = 105°."
+          },
+          {
+            "say": "The law of sines gives b = 19.318517.",
+            "text": "b = 10sin(105°)/sin(30°)",
+            "tex": "b = \\frac{10 \\sin\\left(105^{\\circ}\\right)}{\\sin\\left(30^{\\circ}\\right)}"
+          },
+          {
+            "say": "The law of sines gives c = 14.142136.",
+            "text": "c = 10sin(45°)/sin(30°)",
+            "tex": "c = \\frac{10 \\sin\\left(45^{\\circ}\\right)}{\\sin\\left(30^{\\circ}\\right)}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "10"
+            ],
+            [
+              "b",
+              "19.318517"
+            ],
+            [
+              "c",
+              "14.142136"
+            ],
+            [
+              "A",
+              "30°"
+            ],
+            [
+              "B",
+              "105°"
+            ],
+            [
+              "C",
+              "45°"
+            ],
+            [
+              "area",
+              "68.30127"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(c = 10, A = 37.5°, B = 71.2°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(c = 10, A = 37.5^{\\circ}, B = 71.2^{\\circ}\\right)",
+        "text": "[10sin(5pi/24)/sin(713pi/1800), 10sin(89pi/225)/sin(713pi/1800), 10]",
+        "tex": "\\left[\\frac{10 \\sin\\left(\\frac{5 \\pi}{24}\\right)}{\\sin\\left(\\frac{713 \\pi}{1800}\\right)}, \\frac{10 \\sin\\left(\\frac{89 \\pi}{225}\\right)}{\\sin\\left(\\frac{713 \\pi}{1800}\\right)}, 10\\right]",
+        "decimal": "6.426887918, 9.994077159, 10",
+        "steps": [
+          {
+            "say": "The angles make 180° together, so C = 71.3°."
+          },
+          {
+            "say": "The law of sines gives a = 6.4268879.",
+            "text": "a = 10sin((75/2)°)/sin((713/10)°)",
+            "tex": "a = \\frac{10 \\sin\\left(\\left(\\frac{75}{2}\\right)^{\\circ}\\right)}{\\sin\\left(\\left(\\frac{713}{10}\\right)^{\\circ}\\right)}"
+          },
+          {
+            "say": "The law of sines gives b = 9.9940772.",
+            "text": "b = 10sin((356/5)°)/sin((713/10)°)",
+            "tex": "b = \\frac{10 \\sin\\left(\\left(\\frac{356}{5}\\right)^{\\circ}\\right)}{\\sin\\left(\\left(\\frac{713}{10}\\right)^{\\circ}\\right)}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "6.4268879"
+            ],
+            [
+              "b",
+              "9.9940772"
+            ],
+            [
+              "c",
+              "10"
+            ],
+            [
+              "A",
+              "37.5°"
+            ],
+            [
+              "B",
+              "71.2°"
+            ],
+            [
+              "C",
+              "71.3°"
+            ],
+            [
+              "area",
+              "30.420043"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 6, b = 8, A = 35°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 6, b = 8, A = 35^{\\circ}\\right)",
+        "text": "[[6, 8, 2sqrt(9 - 16sin(7pi/36)^2) + 8cos(7pi/36)], [6, 8, 8cos(7pi/36) - 2sqrt(9 - 16sin(7pi/36)^2)]]",
+        "tex": "\\begin{bmatrix}6 & 8 & 2 \\sqrt{9 - 16 \\sin^{2}\\left(\\frac{7 \\pi}{36}\\right)} + 8 \\cos\\left(\\frac{7 \\pi}{36}\\right) \\\\ 6 & 8 & 8 \\cos\\left(\\frac{7 \\pi}{36}\\right) - 2 \\sqrt{9 - 16 \\sin^{2}\\left(\\frac{7 \\pi}{36}\\right)}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 8sin(35°)/6",
+            "tex": "\\sin\\left(B\\right) = \\frac{8 \\sin\\left(35^{\\circ}\\right)}{6}"
+          },
+          {
+            "say": "Two angles have this sine: 49.886408° and 130.11359°. Both leave room for C, so there are two triangles."
+          },
+          {
+            "say": "The rest of 180° is C = 95.113592°, and c is about 10.419047.",
+            "text": "c = 2sqrt(9 - 16sin(7pi/36)^2) + 8cos(7pi/36)",
+            "tex": "c = 2 \\sqrt{9 - 16 \\sin^{2}\\left(\\frac{7 \\pi}{36}\\right)} + 8 \\cos\\left(\\frac{7 \\pi}{36}\\right)"
+          },
+          {
+            "say": "The rest of 180° is C = 14.886408°, and c is about 2.687386.",
+            "text": "c = 8cos(7pi/36) - 2sqrt(9 - 16sin(7pi/36)^2)",
+            "tex": "c = 8 \\cos\\left(\\frac{7 \\pi}{36}\\right) - 2 \\sqrt{9 - 16 \\sin^{2}\\left(\\frac{7 \\pi}{36}\\right)}"
+          }
+        ],
+        "note": "Two triangles have these parts. Those are the sides a, b and c of each.",
+        "table": {
+          "head": [
+            "part",
+            "first triangle",
+            "second triangle"
+          ],
+          "rows": [
+            [
+              "a",
+              "6",
+              "6"
+            ],
+            [
+              "b",
+              "8",
+              "8"
+            ],
+            [
+              "c",
+              "10.419047",
+              "2.687386"
+            ],
+            [
+              "A",
+              "35°",
+              "35°"
+            ],
+            [
+              "B",
+              "49.886408°",
+              "130.11359°"
+            ],
+            [
+              "C",
+              "95.113592°",
+              "14.886408°"
+            ],
+            [
+              "area",
+              "23.904479",
+              "6.1656851"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 4, b = 8, A = 30°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 4, b = 8, A = 30^{\\circ}\\right)",
+        "text": "[4, 8, 4sqrt(3)]",
+        "tex": "\\left[4, 8, 4 \\sqrt{3}\\right]",
+        "decimal": "4, 8, 6.92820323",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 8sin(30°)/4",
+            "tex": "\\sin\\left(B\\right) = \\frac{8 \\sin\\left(30^{\\circ}\\right)}{4}"
+          },
+          {
+            "say": "The sine is 1, so B is a right angle."
+          },
+          {
+            "say": "The rest of 180° is C = 60°, and c is about 6.9282032.",
+            "text": "c = 4sqrt(3)",
+            "tex": "c = 4 \\sqrt{3}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is right.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "4"
+            ],
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "6.9282032"
+            ],
+            [
+              "A",
+              "30°"
+            ],
+            [
+              "B",
+              "90°"
+            ],
+            [
+              "C",
+              "60°"
+            ],
+            [
+              "area",
+              "13.856406"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 3, b = 8, A = 30°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no such triangle: the sine of B would be 1.3333333, and no sine is more than 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 9, b = 8, A = 30°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 9, b = 8, A = 30^{\\circ}\\right)",
+        "text": "[9, 8, sqrt(65) + 4sqrt(3)]",
+        "tex": "\\left[9, 8, \\sqrt{65} + 4 \\sqrt{3}\\right]",
+        "decimal": "9, 8, 14.99046098",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 8sin(30°)/9",
+            "tex": "\\sin\\left(B\\right) = \\frac{8 \\sin\\left(30^{\\circ}\\right)}{9}"
+          },
+          {
+            "say": "So B = 26.3878°. The other angle with this sine, 180° minus this one, leaves no room for C."
+          },
+          {
+            "say": "The rest of 180° is C = 123.6122°, and c is about 14.990461.",
+            "text": "c = sqrt(65) + 4sqrt(3)",
+            "tex": "c = \\sqrt{65} + 4 \\sqrt{3}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "9"
+            ],
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "14.990461"
+            ],
+            [
+              "A",
+              "30°"
+            ],
+            [
+              "B",
+              "26.3878°"
+            ],
+            [
+              "C",
+              "123.6122°"
+            ],
+            [
+              "area",
+              "29.980922"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 8, b = 8, A = 30°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 8, b = 8, A = 30^{\\circ}\\right)",
+        "text": "[8, 8, 8sqrt(3)]",
+        "tex": "\\left[8, 8, 8 \\sqrt{3}\\right]",
+        "decimal": "8, 8, 13.85640646",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 8sin(30°)/8",
+            "tex": "\\sin\\left(B\\right) = \\frac{8 \\sin\\left(30^{\\circ}\\right)}{8}"
+          },
+          {
+            "say": "So B = 30°. The other angle with this sine, 180° minus this one, leaves no room for C."
+          },
+          {
+            "say": "The rest of 180° is C = 120°, and c is about 13.856406.",
+            "text": "c = 8sqrt(3)",
+            "tex": "c = 8 \\sqrt{3}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "8"
+            ],
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "13.856406"
+            ],
+            [
+              "A",
+              "30°"
+            ],
+            [
+              "B",
+              "30°"
+            ],
+            [
+              "C",
+              "120°"
+            ],
+            [
+              "area",
+              "27.712813"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 8, A = 130°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no such triangle: the sine of B would be 1.2256711, and no sine is more than 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 9, b = 8, A = 120°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 9, b = 8, A = 120^{\\circ}\\right)",
+        "text": "[9, 8, sqrt(33) - 4]",
+        "tex": "\\left[9, 8, \\sqrt{33} - 4\\right]",
+        "decimal": "9, 8, 1.744562647",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 8sin(120°)/9",
+            "tex": "\\sin\\left(B\\right) = \\frac{8 \\sin\\left(120^{\\circ}\\right)}{9}"
+          },
+          {
+            "say": "So B = 50.335965°. The other angle with this sine, 180° minus this one, leaves no room for C."
+          },
+          {
+            "say": "The rest of 180° is C = 9.6640354°, and c is about 1.7445626.",
+            "text": "c = sqrt(33) - 4",
+            "tex": "c = \\sqrt{33} - 4"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "9"
+            ],
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "1.7445626"
+            ],
+            [
+              "A",
+              "120°"
+            ],
+            [
+              "B",
+              "50.335965°"
+            ],
+            [
+              "C",
+              "9.6640354°"
+            ],
+            [
+              "area",
+              "6.0433423"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 7, b = 5sqrt(3), A = 30°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 7, b = 5 \\sqrt{3}, A = 30^{\\circ}\\right)",
+        "text": "[[7, 5sqrt(3), 13], [7, 5sqrt(3), 2]]",
+        "tex": "\\begin{bmatrix}7 & 5 \\sqrt{3} & 13 \\\\ 7 & 5 \\sqrt{3} & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The angle A is across from a. The law of sines gives the sine of B.",
+            "text": "sin(B) = 5sqrt(3)*sin(30°)/7",
+            "tex": "\\sin\\left(B\\right) = \\frac{5 \\sqrt{3} \\sin\\left(30^{\\circ}\\right)}{7}"
+          },
+          {
+            "say": "Two angles have this sine: 38.213211° and 141.78679°. Both leave room for C, so there are two triangles."
+          },
+          {
+            "say": "The rest of 180° is C = 111.78679°, and c is about 13.",
+            "text": "c = 13",
+            "tex": "c = 13"
+          },
+          {
+            "say": "The rest of 180° is C = 8.2132107°, and c is about 2.",
+            "text": "c = 2",
+            "tex": "c = 2"
+          }
+        ],
+        "note": "Two triangles have these parts. Those are the sides a, b and c of each.",
+        "table": {
+          "head": [
+            "part",
+            "first triangle",
+            "second triangle"
+          ],
+          "rows": [
+            [
+              "a",
+              "7",
+              "7"
+            ],
+            [
+              "b",
+              "8.660254",
+              "8.660254"
+            ],
+            [
+              "c",
+              "13",
+              "2"
+            ],
+            [
+              "A",
+              "30°",
+              "30°"
+            ],
+            [
+              "B",
+              "38.213211°",
+              "141.78679°"
+            ],
+            [
+              "C",
+              "111.78679°",
+              "8.2132107°"
+            ],
+            [
+              "area",
+              "28.145826",
+              "4.330127"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 6, c = 7)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 5, b = 6, c = 7\\right)",
+        "text": "6sqrt(6)",
+        "tex": "6 \\sqrt{6}",
+        "decimal": "14.69693846",
+        "steps": [
+          {
+            "say": "The largest angle is across from the longest side. The law of cosines gives C = 78.463041°.",
+            "text": "cos(C) = (5^2 + 6^2 - 7^2)/(2*5*6)",
+            "tex": "\\cos\\left(C\\right) = \\frac{5^{2} + 6^{2} - 7^{2}}{2 \\cdot 5 \\cdot 6}"
+          },
+          {
+            "say": "In the same way, A = 44.415309°.",
+            "text": "cos(A) = (6^2 + 7^2 - 5^2)/(2*6*7)",
+            "tex": "\\cos\\left(A\\right) = \\frac{6^{2} + 7^{2} - 5^{2}}{2 \\cdot 6 \\cdot 7}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 57.12165°."
+          },
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          }
+        ],
+        "note": "That is the area. The triangle is acute. Angle A is across from the first side.",
+        "table": {
+          "head": [
+            "angle",
+            "size"
+          ],
+          "rows": [
+            [
+              "A",
+              "44.415309°"
+            ],
+            [
+              "B",
+              "57.12165°"
+            ],
+            [
+              "C",
+              "78.463041°"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(A = 50°, B = 60°, C = 70°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Three angles only give the shape of a triangle, and not its size.",
+        "hint": "Give at least one side."
+      }
+    },
+    {
+      "line": "triangle(A = 50°, B = 140°, c = 7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No triangle has those angles: together, two of them must be less than 180°.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 7, C = 60)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "An angle of a triangle must be smaller than 180°.",
+        "hint": "Without the sign °, a number is in radians. Did you mean C = 60°?"
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 7, C = 1)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 5, b = 7, C = 1\\right)",
+        "text": "[5, 7, sqrt(74 - 70cos(1))]",
+        "tex": "\\left[5, 7, \\sqrt{74 - 70 \\cos\\left(1\\right)}\\right]",
+        "decimal": "5, 7, 6.014884753",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives c.",
+            "text": "c^2 = 5^2 + 7^2 - 2*5*7cos(1)",
+            "tex": "c^{2} = 5^{2} + 7^{2} - 2 \\cdot 5 \\cdot 7 \\cos\\left(1\\right)"
+          },
+          {
+            "say": "Take the root. c is about 6.0148848.",
+            "text": "c = sqrt(74 - 70cos(1))",
+            "tex": "c = \\sqrt{74 - 70 \\cos\\left(1\\right)}"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: A = 44.386143°.",
+            "text": "sin(A) = 5sin(1)/sqrt(74 - 70cos(1))",
+            "tex": "\\sin\\left(A\\right) = \\frac{5 \\sin\\left(1\\right)}{\\sqrt{74 - 70 \\cos\\left(1\\right)}}"
+          },
+          {
+            "say": "The angles make 180° together, so B = 78.318077°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "5"
+            ],
+            [
+              "b",
+              "7"
+            ],
+            [
+              "c",
+              "6.0148848"
+            ],
+            [
+              "A",
+              "44.386143°"
+            ],
+            [
+              "B",
+              "78.318077°"
+            ],
+            [
+              "C",
+              "57.29578°"
+            ],
+            [
+              "area",
+              "14.725742"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 7, C = 200°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "An angle of a triangle must be smaller than 180°.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = 7, D = 60°)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The parts of a triangle are the sides a, b, c and the angles A, B, C.",
+        "hint": "Name them, as in triangle(a = 5, b = 7, C = 60°). Angle A is across from side a, and so on."
+      }
+    },
+    {
+      "line": "triangle(a = 5, a = 7, C = 60°)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "a is given twice.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(a = 5, b = x, C = 60°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The side b needs a number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(5, b = 7, C = 60°)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The parts of a triangle are the sides a, b, c and the angles A, B, C.",
+        "hint": "Name them, as in triangle(a = 5, b = 7, C = 60°). Angle A is across from side a, and so on."
+      }
+    },
+    {
+      "line": "triangle(a < 5, b = 7, C = 60°)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The parts of a triangle are the sides a, b, c and the angles A, B, C.",
+        "hint": "Name them, as in triangle(a = 5, b = 7, C = 60°). Angle A is across from side a, and so on."
+      }
+    },
+    {
+      "line": "triangle(5, 7)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "triangle got 2 values.",
+        "hint": "Write triangle(three parts), for example triangle(a = 5, b = 7, C = 60°)."
+      }
+    },
+    {
+      "line": "circumradius(3, 4, 5)",
+      "result": {
+        "typed": "\\operatorname{circumradius}\\left(3, 4, 5\\right)",
+        "text": "5/2",
+        "tex": "\\frac{5}{2}",
+        "decimal": "2.5",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 6. Heron's formula gives the area.",
+            "text": "sqrt(6(6 - 3)(6 - 4)(6 - 5))",
+            "tex": "\\sqrt{6 \\left(6 - 3\\right) \\left(6 - 4\\right) \\left(6 - 5\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Multiply the sides, and divide by four times the area.",
+            "text": "3*4*5/(4*6)",
+            "tex": "\\frac{3 \\cdot 4 \\cdot 5}{4 \\cdot 6}"
+          }
+        ],
+        "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
+      }
+    },
+    {
+      "line": "circumradius(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{circumradius}\\left(5, 6, 7\\right)",
+        "text": "35sqrt(6)/24",
+        "tex": "\\frac{35 \\sqrt{6}}{24}",
+        "decimal": "3.572172542",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          },
+          {
+            "say": "Multiply the sides, and divide by four times the area.",
+            "text": "5*6*7/(4(6sqrt(6)))",
+            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{46 \\sqrt{6}}"
+          }
+        ],
+        "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
+      }
+    },
+    {
+      "line": "circumradius(13, 14, 15)",
+      "result": {
+        "typed": "\\operatorname{circumradius}\\left(13, 14, 15\\right)",
+        "text": "65/8",
+        "tex": "\\frac{65}{8}",
+        "decimal": "8.125",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 21. Heron's formula gives the area.",
+            "text": "sqrt(21(21 - 13)(21 - 14)(21 - 15))",
+            "tex": "\\sqrt{21 \\left(21 - 13\\right) \\left(21 - 14\\right) \\left(21 - 15\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "84",
+            "tex": "84"
+          },
+          {
+            "say": "Multiply the sides, and divide by four times the area.",
+            "text": "13*14*15/(4*84)",
+            "tex": "\\frac{13 \\cdot 14 \\cdot 15}{4 \\cdot 84}"
+          }
+        ],
+        "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
+      }
+    },
+    {
+      "line": "inradius(13, 14, 15)",
+      "result": {
+        "typed": "\\operatorname{inradius}\\left(13, 14, 15\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 21. Heron's formula gives the area.",
+            "text": "sqrt(21(21 - 13)(21 - 14)(21 - 15))",
+            "tex": "\\sqrt{21 \\left(21 - 13\\right) \\left(21 - 14\\right) \\left(21 - 15\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "84",
+            "tex": "84"
+          },
+          {
+            "say": "Divide the area by half of the perimeter.",
+            "text": "84/21",
+            "tex": "\\frac{84}{21}"
+          }
+        ],
+        "note": "The center of this circle is where the lines that halve the angles meet."
+      }
+    },
+    {
+      "line": "inradius(5, 6, 7)",
+      "result": {
+        "typed": "\\operatorname{inradius}\\left(5, 6, 7\\right)",
+        "text": "2sqrt(6)/3",
+        "tex": "\\frac{2 \\sqrt{6}}{3}",
+        "decimal": "1.632993162",
+        "steps": [
+          {
+            "say": "Half of the perimeter is 9. Heron's formula gives the area.",
+            "text": "sqrt(9(9 - 5)(9 - 6)(9 - 7))",
+            "tex": "\\sqrt{9 \\left(9 - 5\\right) \\left(9 - 6\\right) \\left(9 - 7\\right)}"
+          },
+          {
+            "say": "That is the area.",
+            "text": "6sqrt(6)",
+            "tex": "6 \\sqrt{6}"
+          },
+          {
+            "say": "Divide the area by half of the perimeter.",
+            "text": "6sqrt(6)/9",
+            "tex": "\\frac{6 \\sqrt{6}}{9}"
+          }
+        ],
+        "note": "The center of this circle is where the lines that halve the angles meet."
+      }
+    },
+    {
+      "line": "inradius(1, 1, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No triangle has those sides: the two shorter ones must be longer than the third together.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "triangle(b = 1/2, c = 3/4, B = 20°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(b = \\frac{1}{2}, c = \\frac{3}{4}, B = 20^{\\circ}\\right)",
+        "text": "[[sqrt(4 - 9sin(pi/9)^2)/4 + 3cos(pi/9)/4, 1/2, 3/4], [3cos(pi/9)/4 - sqrt(4 - 9sin(pi/9)^2)/4, 1/2, 3/4]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{4 - 9 \\sin^{2}\\left(\\frac{\\pi}{9}\\right)}}{4} + \\frac{3 \\cos\\left(\\frac{\\pi}{9}\\right)}{4} & \\frac{1}{2} & \\frac{3}{4} \\\\ \\frac{3 \\cos\\left(\\frac{\\pi}{9}\\right)}{4} - \\frac{\\sqrt{4 - 9 \\sin^{2}\\left(\\frac{\\pi}{9}\\right)}}{4} & \\frac{1}{2} & \\frac{3}{4}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The angle B is across from b. The law of sines gives the sine of C.",
+            "text": "sin(C) = (3/4)*sin(20°)/(1/2)",
+            "tex": "\\sin\\left(C\\right) = \\frac{\\frac{3}{4} \\sin\\left(20^{\\circ}\\right)}{\\frac{1}{2}}"
+          },
+          {
+            "say": "Two angles have this sine: 30.865882° and 149.13412°. Both leave room for A, so there are two triangles."
+          },
+          {
+            "say": "The rest of 180° is A = 129.13412°, and a is about 1.1339547.",
+            "text": "a = sqrt(4 - 9sin(pi/9)^2)/4 + 3cos(pi/9)/4",
+            "tex": "a = \\frac{\\sqrt{4 - 9 \\sin^{2}\\left(\\frac{\\pi}{9}\\right)}}{4} + \\frac{3 \\cos\\left(\\frac{\\pi}{9}\\right)}{4}"
+          },
+          {
+            "say": "The rest of 180° is A = 10.865882°, and a is about 0.27558419.",
+            "text": "a = 3cos(pi/9)/4 - sqrt(4 - 9sin(pi/9)^2)/4",
+            "tex": "a = \\frac{3 \\cos\\left(\\frac{\\pi}{9}\\right)}{4} - \\frac{\\sqrt{4 - 9 \\sin^{2}\\left(\\frac{\\pi}{9}\\right)}}{4}"
+          }
+        ],
+        "note": "Two triangles have these parts. Those are the sides a, b and c of each.",
+        "table": {
+          "head": [
+            "part",
+            "first triangle",
+            "second triangle"
+          ],
+          "rows": [
+            [
+              "a",
+              "1.1339547",
+              "0.27558419"
+            ],
+            [
+              "b",
+              "0.5",
+              "0.5"
+            ],
+            [
+              "c",
+              "0.75",
+              "0.75"
+            ],
+            [
+              "A",
+              "129.13412°",
+              "10.865882°"
+            ],
+            [
+              "B",
+              "20°",
+              "20°"
+            ],
+            [
+              "C",
+              "30.865882°",
+              "149.13412°"
+            ],
+            [
+              "area",
+              "0.14543826",
+              "0.035345754"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = sqrt(3), B = 45°, C = pi/3)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = \\sqrt{3}, B = 45^{\\circ}, C = \\frac{\\pi}{3}\\right)",
+        "text": "[sqrt(3), 3 - sqrt(3), 3sqrt(6)/2 - 3sqrt(2)/2]",
+        "tex": "\\left[\\sqrt{3}, 3 - \\sqrt{3}, \\frac{3 \\sqrt{6}}{2} - \\frac{3 \\sqrt{2}}{2}\\right]",
+        "decimal": "1.732050808, 1.267949192, 1.552914271",
+        "steps": [
+          {
+            "say": "The angles make 180° together, so A = 75°."
+          },
+          {
+            "say": "The law of sines gives b = 1.2679492.",
+            "text": "b = sqrt(3)*sin(45°)/sin(75°)",
+            "tex": "b = \\frac{\\sqrt{3} \\cdot \\sin\\left(45^{\\circ}\\right)}{\\sin\\left(75^{\\circ}\\right)}"
+          },
+          {
+            "say": "The law of sines gives c = 1.5529143.",
+            "text": "c = sqrt(3)*sin(60°)/sin(75°)",
+            "tex": "c = \\frac{\\sqrt{3} \\cdot \\sin\\left(60^{\\circ}\\right)}{\\sin\\left(75^{\\circ}\\right)}"
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is acute.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "1.7320508"
+            ],
+            [
+              "b",
+              "1.2679492"
+            ],
+            [
+              "c",
+              "1.5529143"
+            ],
+            [
+              "A",
+              "75°"
+            ],
+            [
+              "B",
+              "45°"
+            ],
+            [
+              "C",
+              "60°"
+            ],
+            [
+              "area",
+              "0.95096189"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = 1000000, b = 1, C = 0.001°)",
+      "result": {
+        "typed": "\\operatorname{triangle}\\left(a = 1000000, b = 1, C = 0.001^{\\circ}\\right)",
+        "text": "[1000000, 1, sqrt(1000000000001 - 2000000cos(pi/180000))]",
+        "tex": "\\left[1000000, 1, \\sqrt{1000000000001 - 2000000 \\cos\\left(\\frac{\\pi}{180000}\\right)}\\right]",
+        "decimal": "1000000, 1, 999999",
+        "steps": [
+          {
+            "say": "You know two sides and the angle between them. The law of cosines gives c.",
+            "text": "c^2 = 1000000^2 + 1^2 - 2*1000000*1cos((1/1000)°)",
+            "tex": "c^{2} = 1000000^{2} + 1^{2} - 2 \\cdot 1000000 \\cdot 1 \\cos\\left(\\left(\\frac{1}{1000}\\right)^{\\circ}\\right)"
+          },
+          {
+            "say": "Take the root. c is about 999999.",
+            "text": "c = sqrt(1000000000001 - 2000000cos(pi/180000))",
+            "tex": "c = \\sqrt{1000000000001 - 2000000 \\cos\\left(\\frac{\\pi}{180000}\\right)}"
+          },
+          {
+            "say": "The law of sines gives the smaller one of the other angles, which can't be obtuse: B = 0°.",
+            "text": "sin(B) = 1sin((1/1000)°)/sqrt(1000000000001 - 2000000cos(pi/180000))",
+            "tex": "\\sin\\left(B\\right) = \\frac{1 \\sin\\left(\\left(\\frac{1}{1000}\\right)^{\\circ}\\right)}{\\sqrt{1000000000001 - 2000000 \\cos\\left(\\frac{\\pi}{180000}\\right)}}"
+          },
+          {
+            "say": "The angles make 180° together, so A = 179.999°."
+          }
+        ],
+        "note": "Those are the sides a, b and c. The triangle is obtuse.",
+        "table": {
+          "head": [
+            "part",
+            "size"
+          ],
+          "rows": [
+            [
+              "a",
+              "1000000"
+            ],
+            [
+              "b",
+              "1"
+            ],
+            [
+              "c",
+              "999999"
+            ],
+            [
+              "A",
+              "179.999°"
+            ],
+            [
+              "B",
+              "0°"
+            ],
+            [
+              "C",
+              "0.001°"
+            ],
+            [
+              "area",
+              "8.7266463"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "triangle(a = i, b = 1, C = 30°)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The side a needs a number.",
+        "hint": ""
       }
     },
     {

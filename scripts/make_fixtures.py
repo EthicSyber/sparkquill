@@ -1009,6 +1009,10 @@ solve(sin(x)^2 + sin(x)cos(2x) = cos(x)^3 + 1) | solve(x + y = 2, 0 <= x < 5) | 
 solve(2sin(3x + 1) + cos(3x + 1) = 1/2) | solve(sin(x) = 1/2, 0 <= x < 2pi, x) | solve(1/sin(x) > 2)
 solve(tan(x)^2 <= 3, -pi/2 < x < pi/2) | tan(asin(3/5) + atan(1)) | sin(asin(1/3) + acos(1/4)) | sin(12atan(1/2)) | sin(200atan(1/2))
 2.5sin(pi/6*t) + 4 >= 5.25, 0 <= t < 24
+triangle(5, 6, 7) | triangle(3, 4, 5) | triangle(0.1, 0.2, 0.3) | triangle(1, 1, sqrt(2)) | triangle(2, 2, 2) | triangle(1, 2, 5) | triangle(1, -2, 2) | triangle(a = 5, b = 7, C = 60°) | triangle(a = 5, b = 8, C = 60°) | triangle(b = 5, c = 8, A = 100°) | triangle(a = 10, B = 40°, C = 60°)
+triangle(a = 10, A = 30°, C = 45°) | triangle(c = 10, A = 37.5°, B = 71.2°) | triangle(a = 6, b = 8, A = 35°) | triangle(a = 4, b = 8, A = 30°) | triangle(a = 3, b = 8, A = 30°) | triangle(a = 9, b = 8, A = 30°) | triangle(a = 8, b = 8, A = 30°) | triangle(a = 5, b = 8, A = 130°) | triangle(a = 9, b = 8, A = 120°) | triangle(a = 7, b = 5sqrt(3), A = 30°) | triangle(a = 5, b = 6, c = 7)
+triangle(A = 50°, B = 60°, C = 70°) | triangle(A = 50°, B = 140°, c = 7) | triangle(a = 5, b = 7, C = 60) | triangle(a = 5, b = 7, C = 1) | triangle(a = 5, b = 7, C = 200°) | triangle(a = 5, b = 7, D = 60°) | triangle(a = 5, a = 7, C = 60°) | triangle(a = 5, b = x, C = 60°) | triangle(5, b = 7, C = 60°) | triangle(a < 5, b = 7, C = 60°) | triangle(5, 7)
+circumradius(3, 4, 5) | circumradius(5, 6, 7) | circumradius(13, 14, 15) | inradius(13, 14, 15) | inradius(5, 6, 7) | inradius(1, 1, 3) | triangle(b = 1/2, c = 3/4, B = 20°) | triangle(a = sqrt(3), B = 45°, C = pi/3) | triangle(a = 1000000, b = 1, C = 0.001°) | triangle(a = i, b = 1, C = 30°)
 solve(tan(x) = sin(x)/cos(x)) | solve(1 + tan(x)^2 = 1/cos(x)^2) | solve(sin(x + pi) = -sin(x)) | solve(sin(x)^2 = 1)
 simplify(sin(2x) - 2sin(x)cos(x)) | simplify(sec(x)^2 - tan(x)^2) | simplify(1/(1-sin(x))+1/(1+sin(x))) | simplify(cos(x) + sin(x)*tan(x))
 simplify(sin(x)^4 - cos(x)^4) | simplify((1 - cos(x)^2)/(1 - cos(x))) | simplify(sin(2x)/sin(x)) | simplify((sin(x) + sin(x)*cos(x))/(1 + cos(x)))

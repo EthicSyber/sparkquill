@@ -18,6 +18,7 @@ from . import calculus as ca
 from . import matrix as mx
 from . import numbers as nt
 from . import series as se
+from . import triangle as tri
 from . import trig as tr
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
@@ -1211,21 +1212,16 @@ def t_leg(c, a):
     return simplify(power(d, HALF))
 
 
-def t_triangle(a, b, c):
-    s = _numbers([a, b, c])
-    v = [evalf(x) for x in s]
-    if min(v) <= 0 or 2 * max(v) >= v[0] + v[1] + v[2]:
-        raise MathDomainError("No triangle has those sides: the two shorter ones must be longer than the third together.")
-    half = div(add(*s), TWO)
-    area = simplify(power(expand(mul(half, *(sub(half, x) for x in s))), HALF))
-    rows = []
-    for k, name in enumerate("ABC"):
-        p, q, r = v[k], v[(k + 1) % 3], v[(k + 2) % 3]
-        rows.append([name, decimal(math.degrees(math.acos(max(-1.0, min(1.0, (q * q + r * r - p * p) / (2 * q * r))))), 8) + "°"])
-    big = max(v)
-    square = simplify(sub(add(*(power(x, TWO) for x in s)), mul(TWO, power(s[v.index(big)], TWO))))
-    kind = "right" if is_zero(square) else "acute" if evalf(square) > 0 else "obtuse"
-    return Answer(area, note=f"That is the area. The triangle is {kind}. Angle A is across from the first side.", table={"head": ["angle", "size"], "rows": rows})
+def t_triangle(*parts):
+    if not any(isinstance(p, Rel) for p in parts):
+        return Answer(*tri.from_sides(_numbers(parts)))
+    given = []
+    for p in parts:
+        name = p.left.name if isinstance(p, Rel) and p.op == "=" and p.left.kind == "s" else ""
+        if name not in tri.SIDES + tri.ANGLES:
+            raise MathSyntaxError("The parts of a triangle are the sides a, b, c and the angles A, B, C.", hint=tri.HOW)
+        given.append((name, p.right))
+    return Answer(*tri.from_parts(given))
 
 
 def t_circle(a, b, c):
@@ -2040,7 +2036,9 @@ TOOLS = (
     _t(2, "perimeter(point, point, point, ...)", "The way around a shape.", "perimeter((0, 0), (4, 0), (4, 3))", t_perimeter, 3, 50),
     _t(2, "hypot(a, b)", "The longest side of a right triangle.", "hypot(5, 12)", t_hypot, 2),
     _t(2, "leg(hypotenuse, side)", "The missing short side of a right triangle.", "leg(13, 5)", t_leg, 2),
-    _t(2, "triangle(a, b, c)", "The area, the angles and the kind of a triangle from its sides.", "triangle(5, 6, 7)", t_triangle, 3),
+    _t(2, "triangle(three parts)", "A triangle from three sides, or from any three parts with their names: sides a, b, c and angles A, B, C.", "triangle(a = 5, b = 7, C = 60°)", t_triangle, 3),
+    _t(2, "circumradius(a, b, c)", "The radius of the circle around a triangle, from its sides.", "circumradius(5, 6, 7)", lambda *s: Answer(*tri.around(_numbers(s))), 3),
+    _t(2, "inradius(a, b, c)", "The radius of the circle inside a triangle, from its sides.", "inradius(5, 6, 7)", lambda *s: Answer(*tri.inside(_numbers(s))), 3),
     _t(2, "circle(point, point, point)", "The circle through three points.", "circle((1, 0), (0, 1), (-1, 0))", t_circle, 3),
     _t(2, "polygon(sides)", "The angles of a polygon.", "polygon(6)", t_polygon, 1),
     _t(3, "degrees(radians)", "An angle in degrees.", "degrees(3pi/4)", t_degrees, 1),

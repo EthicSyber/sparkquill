@@ -3277,6 +3277,221 @@ function teTime(rng) {
   return whole(ask, `d = ${a}\\cos\\left(${ofPi(2, period)}t\\right) + ${middle}`, all[which], near, why);
 }
 
+/** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
+// prettier-ignore
+const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
+// prettier-ignore
+const WIDE = [[3, 5, 7], [7, 8, 13], [5, 16, 19], [11, 24, 31], [7, 33, 37], [9, 15, 21]];
+/** Parallelograms with whole diagonals: the sides, then the diagonals. */
+// prettier-ignore
+const FRAMES = [[4, 7, 7, 9], [6, 7, 7, 11], [6, 13, 11, 17], [7, 9, 8, 14], [7, 11, 12, 14], [8, 9, 11, 13], [8, 11, 9, 17], [9, 13, 10, 20],
+  [10, 11, 9, 19], [11, 13, 16, 18], [11, 17, 12, 26]];
+/** Triangles with whole sides and a whole area. */
+// prettier-ignore
+const HERONIAN = [[5, 5, 6, 12], [5, 5, 8, 12], [4, 13, 15, 24], [9, 10, 17, 36], [7, 15, 20, 42], [10, 13, 13, 60], [13, 13, 24, 60], [6, 25, 29, 60],
+  [11, 13, 20, 66], [13, 14, 15, 84], [10, 17, 21, 84], [12, 17, 25, 90], [13, 20, 21, 126]];
+/** Twice the sine of an angle is the root of this number. */
+const SINE_ROOTS = { 30: 1, 45: 2, 60: 3, 90: 4, 120: 3, 135: 2, 150: 1 };
+
+/** A question whose answer is a number times a root. Roots of 1 and 4 are written as numbers. */
+function timesRoot(ask, k, root, wrong, why) {
+  const short = ([n, r]) => (r === 1 || r === 4 ? [r === 4 ? 2 * n : n, 1] : [n, r]);
+  const tex = ([n, r]) => (r === 1 ? String(n) : `${inFront(n)}${ROOT}{${r}}`);
+  const right = short([k, root]);
+  const near = (list) => list.map(short).filter(([n, r]) => n !== right[0] || r !== right[1]);
+  return {
+    prompt: `${ask} Give the exact value.`,
+    right: f(tex(right)),
+    accept: [right[1] === 1 ? String(right[0]) : `${inFront(right[0])}sqrt(${right[1]})`],
+    match: 'math',
+    form: 'simplest',
+    wrong: near(wrong).map((w) => f(tex(w))),
+    more: near([1, 2, 3, 4].map((n) => [k + n, root])).map((w) => f(tex(w))),
+    why,
+  };
+}
+
+const except = (list, right) => list.filter((w) => w !== right);
+
+/** Two sides, the side across, and whether the angle between them is 120° instead of 60°. */
+function legsAndAngle(rng) {
+  const [wide, k] = [rng.int(0, 1) === 1, rng.int(1, 3)];
+  const [a, b, c] = rng.pick(wide ? WIDE : SIXTY).map((v) => v * k);
+  return rng.int(0, 1) ? [b, a, c, wide] : [a, b, c, wide];
+}
+
+// prettier-ignore
+const ANGLE_PAIRS = [[30, 45], [30, 60], [30, 90], [30, 120], [30, 135], [45, 30], [45, 60], [45, 90], [45, 120], [60, 30], [60, 45], [60, 90], [120, 30],
+  [120, 45], [135, 30], [90, 45], [90, 60]];
+const PRODUCT_ROOTS = { 1: [1, 1], 2: [1, 2], 3: [1, 3], 4: [1, 4], 6: [1, 6], 8: [2, 2], 9: [3, 1], 12: [2, 3] };
+
+function triSines(rng) {
+  const [first, second] = rng.pick(ANGLE_PAIRS);
+  const [p, q, m] = [SINE_ROOTS[first], SINE_ROOTS[second], rng.int(1, 6)];
+  const given = p * m; // b = given * sqrt(q/p) = m * sqrt(p*q)
+  const [k, root] = PRODUCT_ROOTS[p * q];
+  const wrong = [
+    [given, q],
+    [m, q === 4 ? 3 : q],
+    [given, 1],
+    [2 * m * k, root],
+  ];
+  const why = `By the law of sines, it's ${f(`\\frac{${given}\\sin ${second}^\\circ}{\\sin ${first}^\\circ}`)}.`;
+  return timesRoot(`In a triangle, a = ${given}, A = ${first}° and B = ${second}°. How long is b?`, m * k, root, wrong, why);
+}
+
+function triSineOf(rng) {
+  const d = rng.int(3, 9);
+  const [n, long, b] = [rng.int(1, d - 1), rng.int(4, 15), rng.int(2, 12)];
+  const a = Math.max(long, b + 1);
+  const near = [
+    [n * a, d * b],
+    [n, d],
+    [b, a],
+    [n * b, d * (a + b)],
+  ];
+  const why = `The sines go with the sides: ${f(`\\sin B = ${over(b, a)} ${DOT} ${frac(n, d)}`)}.`;
+  return fractionOf(`In a triangle, a = ${a} and b = ${b}. What is ${f('\\sin B')}?`, `\\sin A = ${frac(n, d)}`, n * b, d * a, near, why);
+}
+
+function triCount(rng) {
+  const [h, which] = [rng.int(3, 12), rng.int(0, 4)];
+  const b = 2 * h;
+  const sizes = [rng.int(1, h - 1), h, rng.int(h + 1, b - 1), rng.int(b, b + 9), rng.int(b, b + 9) + 1];
+  const a = sizes[which];
+  const height = `The height is ${f(`${b}\\sin 30^\\circ = ${h}`)}`;
+  const count = [0, 1, 2, 1, 1][which];
+  return {
+    prompt: `How many different triangles have a = ${a}, b = ${b} and A = ${which === 4 ? 150 : 30}°?`,
+    right: f(String(count)),
+    accept: [String(count)],
+    match: 'math',
+    wrong: except([0, 1, 2, 3], count).map((n) => f(String(n))),
+    why: [
+      `${height}, and ${a} is too short to reach the third side.`,
+      `${height}, so the side just reaches, at a right angle.`,
+      `${height}. ${a} is between the height and ${b}, so there are two places.`,
+      "The side across from the angle isn't the shorter one, so there's only one place.",
+      'Across from an obtuse angle is the longest side, and that fits here.',
+    ][which],
+  };
+}
+
+function triAcross(rng) {
+  const [a, b, c, wide] = legsAndAngle(rng);
+  const why = `By the law of cosines, ${f(`${a}^2 + ${b}^2 ${wide ? '+' : '-'} ${a * b} = ${c * c}`)}. The cosine is ${f(frac(wide ? -1 : 1, 2))}.`;
+  const near = except([a + b, Math.max(a, b), abs(a - b), c + 1], c);
+  return length(`In a triangle, a = ${a}, b = ${b} and C = ${wide ? 120 : 60}°. How long is c?`, c, near, why);
+}
+
+const cosineOf = (a, b, c) => `\\frac{${a}^2 + ${b}^2 - ${c}^2}{2 ${DOT} ${a} ${DOT} ${b}}`;
+
+function triAngle(rng) {
+  const [a, b, c, wide] = legsAndAngle(rng);
+  const right = wide ? 120 : 60;
+  const why = f(`\\cos C = ${cosineOf(a, b, c)} = ${frac(wide ? -1 : 1, 2)}`);
+  return degrees(`In a triangle, a = ${a}, b = ${b} and c = ${c}. How large is C?`, right, except([30, 45, 60, 90, 120, 150], right), why);
+}
+
+function triCosine(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  const c = rng.int(abs(a - b) + 1, a + b - 1);
+  const [n, d] = [a * a + b * b - c * c, 2 * a * b];
+  const near = [
+    [-n, d],
+    [n, a * b],
+    [a * a + c * c - b * b, 2 * a * c],
+    [b * b + c * c - a * a, 2 * b * c],
+  ];
+  const why = `The law of cosines, turned around: ${f(cosineOf(a, b, c))}. The side across from C is subtracted.`;
+  return fractionOf('What is the cosine of C?', `a = ${a}, b = ${b}, c = ${c}`, n, d, near, why);
+}
+
+function triArea(rng) {
+  const [angleThere, m, n] = [rng.pick([30, 45, 60, 90, 120, 135, 150]), rng.int(1, 6), rng.int(3, 12)];
+  const root = SINE_ROOTS[angleThere];
+  const [a, b] = rng.int(0, 1) ? [n, 4 * m] : [4 * m, n];
+  const wrong = [
+    [2 * m * n, root],
+    [m * n, { 1: 3, 2: 3, 3: 1, 4: 3 }[root]],
+    [2 * m * n, 4],
+    [4 * m * n, root],
+  ];
+  const line = f(`${frac(1, 2)} ${DOT} ${a} ${DOT} ${b} ${DOT} \\sin ${angleThere}^\\circ`);
+  const why = `Half the product of the two sides, times the sine of the angle between them: ${line}.`;
+  return timesRoot(`In a triangle, a = ${a}, b = ${b} and C = ${angleThere}°. How large is its area?`, m * n, root, wrong, why);
+}
+
+function triHeron(rng) {
+  const sides = rng.pick(HERONIAN);
+  const k = rng.int(1, 2);
+  const [a, b, c] = sides.map((v) => v * k);
+  const area = sides[3] * k * k;
+  const s = (a + b + c) / 2;
+  const line = f(`${ROOT}{${s} ${DOT} ${s - a} ${DOT} ${s - b} ${DOT} ${s - c}} = ${area}`);
+  const near = except([Math.floor((a * b) / 2), 2 * area, a + b + c, Math.floor((b * c) / 2)], area);
+  return length(
+    `A triangle has the sides ${a}, ${b} and ${c}. How large is its area?`,
+    area,
+    near,
+    `Half of the perimeter is ${s}. Heron's formula gives ${line}.`,
+  );
+}
+
+function triCircle(rng) {
+  const [angleThere, r, back] = [rng.pick([30, 45, 60, 90, 120, 135, 150]), rng.int(2, 15), rng.int(0, 1)];
+  const root = SINE_ROOTS[angleThere];
+  if (back && (root === 1 || root === 4)) {
+    const side = root === 1 ? r : 2 * r;
+    const given = `A side of a triangle is ${side} long, and the angle across from it is ${angleThere}°.`;
+    const why = `The side divided by the sine of its angle is the diameter, ${2 * r}.`;
+    return length(`${given} How large is the radius of the circle through the corners?`, r, except([2 * r, side, 4 * r, r + 1], r), why);
+  }
+  const wrong = [
+    [2 * r, root],
+    [r, { 1: 2, 2: 3, 3: 2, 4: 3 }[root]],
+    [r, 1],
+    [r, 4],
+  ];
+  const ask = `The circle through the corners of a triangle has the radius ${r}. One angle is ${angleThere}°. How long is the side across from it?`;
+  return timesRoot(ask, r, root, wrong, `It's the diameter times the sine: ${f(`${2 * r}\\sin ${angleThere}^\\circ`)}.`);
+}
+
+const bearing = (d) => `${String(d % 360).padStart(3, '0')}°`;
+
+function triBearing(rng) {
+  const [first, turn] = [5 * rng.int(0, 71), 5 * rng.int(3, 33)];
+  if (rng.int(0, 1)) {
+    const back = (first + 180) % 360;
+    const near = except([(360 - first) % 360, (first + 90) % 360, first, (first + 270) % 360], back);
+    const why = `Back is half a turn further, ${f(`${first} ${first < 180 ? '+' : '-'} 180 = ${back}`)}.`;
+    return degrees(`A ship leaves the harbor on a bearing of ${bearing(first)}. Which bearing leads straight back?`, back, near, why);
+  }
+  const right = 180 - turn;
+  const ask = `A ship changes its bearing from ${bearing(first)} to ${bearing(first + turn)}. How large is the angle in the triangle at the turning point?`;
+  const why = `The ship turns by ${turn}°. Straight on would be 180°, so the angle is ${f(`180 - ${turn} = ${right}`)} degrees.`;
+  return degrees(ask, right, except([turn, 360 - turn, 180 + turn, abs(90 - turn)], right), why);
+}
+
+function triCourse(rng) {
+  const [a, b, c, wide] = legsAndAngle(rng);
+  const [first, turn] = [10 * rng.int(0, 35), wide ? 60 : 120];
+  const trip = `A ship sails ${a} km on a bearing of ${bearing(first)}, and then ${b} km on a bearing of ${bearing(first + turn)}.`;
+  const line = f(`${a}^2 + ${b}^2 ${wide ? '+' : '-'} ${a * b} = ${c * c}`);
+  const why = `It turns by ${turn}°, so the angle in the triangle is ${180 - turn}°. By the law of cosines, ${line}.`;
+  return length(`${trip} How many kilometers is it from the start?`, c, except([a + b, Math.max(a, b), abs(a - b), c + 1], c), why);
+}
+
+function triFrame(rng) {
+  const [frame, k] = [rng.pick(FRAMES), rng.int(1, 3)];
+  const [a, b, one, two] = frame.map((v) => v * k);
+  const [e, g] = rng.int(0, 1) ? [two, one] : [one, two];
+  const squares = f(`2(${a}^2 + ${b}^2) = ${2 * (a * a + b * b)}`);
+  const why = `The squares of both diagonals together are ${squares}. Take away ${f(`${e}^2 = ${e * e}`)}, and ${g * g} is left.`;
+  const near = except([e, a + b, abs(b - a), 2 * a, g + 1], g);
+  return length(`A parallelogram has the sides ${a} and ${b}, and one diagonal is ${e} long. How long is the other one?`, g, near, why);
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -3498,6 +3713,18 @@ export const KINDS = Object.freeze({
   'te-reach': kind('trig-equations', 'With an identity', 'intermediate', teReach),
   'te-above': kind('trig-equations', 'Stretches', 'intermediate', teAbove),
   'te-time': kind('trig-equations', 'Stretches', 'advanced', teTime),
+  'tri-sines': kind('triangles', 'Law of sines', 'entry', triSines),
+  'tri-sine-of': kind('triangles', 'Law of sines', 'intermediate', triSineOf),
+  'tri-count': kind('triangles', 'Law of sines', 'advanced', triCount),
+  'tri-across': kind('triangles', 'Law of cosines', 'entry', triAcross),
+  'tri-angle': kind('triangles', 'Law of cosines', 'intermediate', triAngle),
+  'tri-cosine': kind('triangles', 'Law of cosines', 'intermediate', triCosine),
+  'tri-area': kind('triangles', 'Areas and circles', 'entry', triArea),
+  'tri-heron': kind('triangles', 'Areas and circles', 'intermediate', triHeron),
+  'tri-circle': kind('triangles', 'Areas and circles', 'intermediate', triCircle),
+  'tri-bearing': kind('triangles', 'Out in the world', 'entry', triBearing),
+  'tri-course': kind('triangles', 'Out in the world', 'advanced', triCourse),
+  'tri-frame': kind('triangles', 'Out in the world', 'advanced', triFrame),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

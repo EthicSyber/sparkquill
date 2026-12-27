@@ -35,6 +35,12 @@ LINES = {
     "32.3": "sqrt((1 - 7/25)/2)", "32.4": "sqrt((1 + 7/25)/2)", "32.5": "sqrt((1 + 1/8)/2)", "32.6": "-sqrt((1 - 1/8)/2)", "32.7": "(4/5)/(1 - 3/5)", "33.8": "306 - 300", "33.9": "440 - 3",
     "35.7": "1", "35.8": "asin(1)", "35.9": "1/2", "36.9": "atan(sqrt(3)) + pi", "44.8": "amplitude(8sin(x) + 6cos(x))", "46.1": "3cos(pi/6*4) + 8", "46.2": "3", "46.4": "14 - 10", "46.5": "15/pi*acos(-1/2)", "46.6": "30 - 2*10", "46.7": "15/pi*acos(-1)",
     "46.8": "asin(20/40)/2", "46.9": "asin(1)/(100pi)",
+    "47.7": "2*7", "47.8": "100sin(71°)/sin(180° - 62° - 71°)", "49.7": "sqrt(10^2 + 14^2 - 2*10*14cos(120°))", "49.8": "sqrt(30^2 + 45^2 - 2*30*45cos(40°))", "49.9": "degrees(acos(-1/2))", "50.9": "(1 + 4 - 16)/(2*1*2)",
+    "51.9": "sqrt(5^2 + 6^2 - 60cos(100°))", "52.1": "7/sin(30°)/2", "52.2": "12sin(45°)", "52.3": "16sin(60°)", "52.4": "circumradius(3, 4, 5)", "52.5": "circumradius(13, 14, 15)", "52.6": "circumradius(6, 6, 6)", "52.7": "[30, 150]", "52.8": "8/(9/(3/4))", "52.9": "2*5",
+    "53.7": "[30, 150]", "53.8": "6*11/2", "53.9": "triangle(120, 150, 210)", "54.1": "(90 + 180)/2", "54.2": "125 + 180", "54.3": "310 - 180", "54.4": "180 - (100 - 40)", "54.5": "sqrt(8^2 + 5^2 - 80cos(120°))", "54.6": "hypot(300, 400)",
+    "54.7": "sqrt(6^2 + 7^2 - 84cos(140° - 65°))", "54.8": "12sin(300° - 270°)/sin(90°)", "54.9": "sqrt(10^2 + 10^2 - 200cos(60°))", "55.1": "45 - 30", "55.2": "100sin(30°)sin(45°)/sin(15°)", "55.3": "50sin(40°)sin(60°)/sin(20°)", "55.4": "80sin(20°)sin(35°)/sin(15°)",
+    "55.5": "60tan(45°) - 60tan(30°)", "55.6": "70sin(65°)/sin(180° - 50° - 65°)", "55.7": "70sin(50°)", "55.8": "40/tan(12°)", "56.1": "sqrt(5^2 + 8^2 - 80cos(60°))", "56.2": "sqrt(5^2 + 8^2 + 80cos(60°))", "56.3": "5*8*sin(30°)", "56.4": "sqrt(2(7^2 + 9^2) - 8^2)",
+    "56.5": "10*10*sin(40°)", "56.6": "5*6*6*sin(72°)/2", "56.7": "hypot(9, 12)", "56.8": "9*12/2 + triangle(13, 14, 15)", "56.9": "10*12*sin(30°)/2",
     "34.1": "amplitude(8sin(x) + 6cos(x))", "34.2": "amplitude(onewave(2sin(x) - 5cos(x)))", "34.7": "10 + sqrt(3^2 + 4^2)", "34.8": "sqrt(15^2 - 9^2)", "23.1": "1/4", "23.2": "1/50", "23.3": "1/period(sin(600pi*t))", "23.4": "2pi*100", "23.5": "440*2^2",
 }
 #: Waves that a problem asks for: the name, and the amplitude, period, shift, midline, highest and lowest value.
@@ -51,7 +57,7 @@ GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(([^()]*(?<![a-z])[abwx](?![a-
 #: Equations about one angle, and names with numbers.
 ABOUT_ONE = {r"\sin 2x = 2\sin x", r"\sin^2 x + \cos^2 x = 1 ", r"-1 = 1", "a + b = p", "a - b = q", r"1 + m_1 m_2 = 0", "m_1 m_2 = -1", r"\tan a \tan b = 1", r"a\sin x + b\cos x = r\sin(x + \theta)",
              r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25",
-             r"\frac{\sin x}{\tan x} = 1", r"a\sin x = b\cos x", r"3\sin x + 4\cos x = 6", r"2x = 90^\circ", r"g \approx 9.8"}
+             r"a = b\sin A", "c^2 = a^2 + b^2", "c^2 = a^2 + b^2 + ab", r"\frac{\sin x}{\tan x} = 1", r"a\sin x = b\cos x", r"3\sin x + 4\cos x = 6", r"2x = 90^\circ", r"g \approx 9.8"}
 ORDINALS = ("first", "second", "third", "fourth")
 #: Angles in every quadrant, with a radius, a time and an angular speed.
 PLACES = [{"w": w, "u": 1.3 + w / 7, "a": 0.8 - w / 3, "b": 0.3 + w / 5, "p": 1.1 - w, "q": 2 + w / 2, "v": 3 + w, "g": 9.8, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
@@ -59,6 +65,8 @@ PLACES = [{"w": w, "u": 1.3 + w / 7, "a": 0.8 - w / 3, "b": 0.3 + w / 5, "p": 1.
 SMALL = [{**p, "x": x} for p, x in zip(PLACES, (0.35, -0.8, 0.1, 0.92, -0.45))]
 #: The first lesson about equations that you solve, and those of the unit.
 SOLVING, UNIT_4 = 39, range(35, 47)
+#: The lessons about triangles without a right angle.
+UNIT_5 = range(47, 57)
 LETTER = r"(?<![a-z]){}(?![a-z])"
 
 
@@ -86,7 +94,7 @@ def plain(tex: str) -> str:
         if opening := re.compile(r"(sqrt)?\(").match(tex, m.end()):
             end = closing(tex, opening.end() - 1)
         else:
-            end = re.compile(r"[\d.]*(°|(\s*(pi|[a-z])(?![a-z]))*)").match(tex, m.end()).end()
+            end = re.compile(r"[\d.]*(°|(\s*(pi|[A-Za-z])(?![A-Za-z]))*)").match(tex, m.end()).end()
         inside = tex[m.end():end].strip()
         inside = inside[1:-1] if inside.startswith("(") else inside
         assert inside, tex
@@ -180,18 +188,89 @@ def is_claim(tex: str) -> bool:
     return bool(re.search(r"=|\\approx", tex)) and not re.search(r"\\(text|le|ge|ne|dots|pm)(?![a-z])|[<>]", tex) and tex not in ABOUT_ONE
 
 
+def a_triangle(a: float, b: float, angle: float) -> dict[str, float]:
+    """The sides, angles and all other letters of unit 5, for one triangle: e and f are diagonals, p and q two looks at the height h."""
+    c = math.sqrt(a * a + b * b - 2 * a * b * math.cos(angle))
+    alpha = math.acos((b * b + c * c - a * a) / (2 * b * c))
+    s, area, h, p, q = (a + b + c) / 2, a * b * math.sin(angle) / 2, b * math.sin(alpha), 0.5, 0.8
+    return {"a": a, "b": b, "c": c, "A": alpha, "B": math.pi - alpha - angle, "C": angle, "s": s, "T": area, "R": a * b * c / (4 * area), "h": h, "p": p, "q": q,
+            "d": h * math.sin(q - p) / (math.sin(p) * math.sin(q)), "e": c, "f": math.sqrt(2 * (a * a + b * b) - c * c)}
+
+
+KNOWN = [a_triangle(5, 7, 1.1), a_triangle(9, 4, 2.2), a_triangle(3, 8, 0.4)]
+ONE_LETTER = re.compile(r"(?<![A-Za-z])[A-Za-z](?![A-Za-z])")
+
+
+def apart(tex: str) -> str:
+    """A side of an equation about triangles, with ``ab`` as ``a b``."""
+    return plain(re.sub(r"(?<![A-Za-z\\])[abcs]{2,3}(?![A-Za-z])", lambda m: " ".join(m[0]), tex))
+
+
+def check_size(line: str, said: str, where: str) -> None:
+    """A rounded number, or an angle in degrees next to one that is worked out in radians."""
+    if "°" in said:
+        line, said = f"degrees({line})", said.replace("°", "")
+    check_rounding(line, said, where)
+
+
+def check_triangle_line(tex: str, where: str) -> None:
+    """Sides with letters are equal in every triangle. Next to a number, they say something about one of them."""
+    chain, *about = tex.split(r"\approx")
+    sides = [apart(s) for s in chain.split("=") if not re.fullmatch(r"[A-D]{2} ", s)]  # the length of AB is given
+    numbers = [s for s in sides if not ONE_LETTER.search(s)]
+    for place in ({},) if numbers else KNOWN:
+        for a, b in zip(numbers or sides, (numbers or sides)[1:]):
+            assert is_near(value(a, place), value(b, place)), f"{where}: {a} is not {b}"
+    if about and numbers:
+        check_size(numbers[-1], plain(about[0]), where)
+
+
+def check_triangle_block(block: str, where: str) -> None:
+    """Every line follows from the one before: with letters only, or for the one letter that is asked for."""
+    lines, left = [], ""
+    for line in rows(block):
+        left = line.split("=")[0] if not line.startswith("&=") else left
+        lines += re.split(r"\\qquad", f"{left} {line}" if line.startswith("&=") else line)
+    names = {n for line in lines for side in re.split(r"=|\\approx", line) for n in ONE_LETTER.findall(apart(side))}
+    if len(lines) == 1 or len(names) > 1:
+        for line in lines:
+            check_triangle_line(line, where)
+        return
+    (name,), last = names, plain(re.split(r"=|\\approx", lines[-1])[1])
+
+    def gap(line: str, at: float) -> float:
+        a, b = (value(apart(side), {name: at}) for side in line.split("="))
+        return a - b
+
+    x, y = value(last), value(last) * 1.001
+    for _ in range(30):  # the number that makes the first line true, close to the last line
+        fx, fy = gap(lines[0], x), gap(lines[0], y)
+        if abs(fy) < 1e-12 or fx == fy:
+            break
+        x, y = y, y - fy * (y - x) / (fy - fx)
+    for line in lines:
+        if r"\approx" in line:
+            side, said = (apart(s) for s in line.split(r"\approx"))
+            check_size(re.sub(LETTER.format(name), f"({y!r})", side), said, where)
+        else:
+            assert abs(gap(line, y)) < 1e-6, f"{where}: {line} isn't true for {name} = {y}"
+
+
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_formula_is_true(path):
     text = re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
     text = re.sub(r"Is \$`[^`]+`\$ an identity\?|How many solutions does \$`[^`]+`\$", "", text)
     for tex in INLINE.findall(BLOCK.sub("", text)):
         if is_claim(tex):
-            check_chain(tex, path.name)
+            (check_triangle_line if int(path.name[:2]) in UNIT_5 else check_chain)(tex, path.name)
 
 
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_worked_line_follows(path):
     for block in BLOCK.findall(path.read_text(encoding="utf-8")):
+        if int(path.name[:2]) in UNIT_5:
+            check_triangle_block(block, path.name)
+            continue
         if int(path.name[:2]) >= SOLVING and r"\\" in block and is_open(rows(block)[0]):
             check_solving(block, path.name)
             continue
@@ -325,9 +404,49 @@ def check_equation(key: str, problem: str, asked: list[str], answer: str, first:
     return True
 
 
+def check_triangle(key: str, problem: str, asked: list[str], answer: str) -> bool:
+    """Problems about any triangle: the three parts that are given lead to the one that is asked for. False when no rule fits."""
+    said = [value(plain(s).replace("°", "")) for s in INLINE.findall(re.match(r"(\$`[^`]+`\$( or )?)*", answer)[0])]
+    is_exact = "exact" in problem or "sqrt" in answer.split("`$")[0] or "frac" in answer.split("`$")[0]
+    digits = 6 if is_exact else 0 if "whole number" in problem else 1 if "circ" in answer.split("`$")[0] else 2
+    parts = [f"{m[1]} = {plain(m[2])}" for s in asked if (m := re.fullmatch(r"([abcABC]) = (.+)", s))]
+    if key in LINES:
+        found = [value(p) for p in LINES[key].strip("[]").split(", ")] if LINES[key][0] == "[" else [value(LINES[key])]
+    elif m := re.fullmatch(r"A triangle has the sides (\d+), (\d+) and (\d+)\. Is it acute, right or obtuse\?", problem):
+        assert f"The triangle is {answer.split(',')[0].lower()}." in run(f"triangle({', '.join(m.groups())})").note, problem
+        return True
+    elif len(parts) != 3:
+        return False
+    else:
+        try:
+            table = run(f"triangle({', '.join(parts)})").table
+        except MathError as error:
+            assert "There is no such triangle" in error.message, problem
+            table = {"head": ["part"], "rows": []}
+        sizes = {row[0]: [float(v.replace("°", "")) for v in row[1:]] for row in table["rows"]}
+        if problem.startswith("How many triangles"):
+            found = [len(table["head"]) - 1]
+        elif "smallest angle" in problem:
+            found = [min(sizes[name][0] for name in "ABC")]
+        elif m := re.search(r"How (?:long|large) (?:is|can) \$`([abcABC])`\$( be)?\?", problem):
+            found = sizes[m[1]]
+            assert (len(found) == 2) == bool(m[2]), f"{key}: {len(found)} triangles"
+        elif "What is its area?" in problem:
+            found = [run(f"triangle({', '.join(parts)})").value] if "area" not in sizes else sizes["area"]
+            found = [v if isinstance(v, float) else value(run(f"triangle({', '.join(parts)})").text) for v in found]
+        else:
+            return False
+    assert len(said) == len(found), f"{key}: it's {found}"
+    for a, b in zip(sorted(said), sorted(found)):
+        assert abs(a - b) <= 0.5001 * 10 ** -digits and round(a, digits) == a or is_exact and is_near(a, b), f"{key}: it's {found}, not {said}"
+    return True
+
+
 def check_practice(key: str, problem: str, answer: str, before: str = "") -> bool:
     """Work out one practice problem. False when no rule fits."""
     asked, said = ([f.split(r"\approx")[0] for f in INLINE.findall(t)] for t in (problem, answer))
+    if int(key.split(".")[0]) in UNIT_5:
+        return check_triangle(key, problem, asked, answer)
     first = plain(said[0]) if said and r"\text" not in said[0] else ""
     if key in LINES:
         found = run(LINES[key])
@@ -420,6 +539,8 @@ def test_the_checks_can_fail():
                                  ("39.1", "Find all solutions of $`\\sin x = \\frac{1}{2}`$.", "$`x = \\frac{\\pi}{6} + 2\\pi n`$"), ("40.4", "Find all solutions of $`\\cos x = \\frac{1}{2}`$.", "$`x = \\frac{\\pi}{3} + \\pi n`$"),
                                  ("41.3", "Solve $`\\cos 2x = \\frac{1}{2}`$ for $`0 \\le x < 2\\pi`$.", "$`x = \\frac{\\pi}{6}`$ or $`x = \\frac{5\\pi}{6}`$"), ("42.9", "How many solutions does $`\\sin x = 4`$ have?", "$`1`$"),
                                  ("45.1", "Solve $`\\sin x > \\frac{1}{2}`$ for $`0 \\le x < 2\\pi`$.", "$`\\frac{\\pi}{6} \\le x < \\frac{5\\pi}{6}`$"), ("45.6", "Find all solutions of $`\\tan x > 0`$.", "$`2\\pi n < x < \\frac{\\pi}{2} + 2\\pi n`$"),
+                                 ("47.1", "In a triangle, $`a = 12`$, $`A = 30^\\circ`$ and $`B = 45^\\circ`$. How long is $`b`$?", "$`16.96`$"), ("48.8", "In a triangle, $`a = 7`$, $`b = 10`$ and $`A = 30^\\circ`$. How large can $`B`$ be?", "$`45.6^\\circ`$"),
+                                 ("48.2", "How many triangles have $`a = 7`$, $`b = 10`$ and $`A = 30^\\circ`$?", "$`1`$"), ("50.8", "A triangle has the sides 8, 9 and 11. Is it acute, right or obtuse?", "Obtuse, because"), ("52.2", "How long is $`a`$? Give the exact value.", "$`8.49`$"),
                                  ("24.1", "Is $`\\cos 2x = 2\\cos x`$ an identity?", "Yes."), ("25.1", "Simplify $`1 - \\sin^2 x`$.", "$`1 - \\sin^2 x`$"), ("26.1", "Prove $`\\sin 2x = 2\\sin x`$.", "$`\\sin 2x = \\sin x + \\sin x = 2\\sin x`$"),
                                  ("27.3", "What is $`\\cos 80^\\circ \\cos 20^\\circ + \\sin 80^\\circ \\sin 20^\\circ`$?", "$`\\frac{\\sqrt{3}}{2}`$"), ("31.3", "Write $`\\sin^2 3x`$ without a square.", "$`\\frac{1 - \\cos 3x}{2}`$"), ("33.1", "Write $`\\cos 4x \\cos x`$ as a sum.", "$`\\cos 4x \\cos x`$"),
                                  ("34.5", "Write $`\\sin x - \\cos x`$ as one wave, with a sine.", "$`\\sqrt{2}\\sin\\left(x + \\frac{\\pi}{4}\\right)`$"), ("16.1", "What's the period of $`y = \\sin 5x`$?", "$`\\frac{\\pi}{5}`$"), ("17.3", "By how much is $`y = \\sin(3x - 6)`$ moved to the right?", "$`6`$"), ("20.6", "Which is the first asymptote of $`y = \\tan x`$ to the right of $`x = 2`$?", "$`x = \\frac{\\pi}{2}`$"),
@@ -432,3 +553,6 @@ def test_the_checks_can_fail():
     for block in ("2\\sin x &= 1 \\\\\nx &= \\frac{\\pi}{6} + 2\\pi n", "\\sin 2x &= \\cos x \\\\\n\\sin x &= \\frac{1}{2}", "\\cos 2x &= 1 \\\\\n2x &= 2\\pi n \\\\\nx &= 2\\pi n"):
         with pytest.raises(AssertionError):
             check_solving(block, "wrong")
+    for block in ("c^2 &= 5^2 + 8^2 - 2 \\cdot 5 \\cdot 8 \\cdot \\cos 60^\\circ \\\\\nc^2 &= 89 - 80 \\\\\nc &= 7", "\\sin B &= \\frac{8\\sin 35^\\circ}{6} \\\\\nB &\\approx 49.8^\\circ", "c^2 &= a^2 + b^2 - ab\\cos C", "\\frac{a}{\\sin A} = \\frac{b}{\\sin C}"):
+        with pytest.raises(AssertionError):
+            check_triangle_block(block, "wrong")

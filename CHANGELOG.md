@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.43.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry, unit 5: triangles without a right angle**, 10 lessons, TR47 to TR56: the law of sines, two triangles or none, the law of cosines, angles from three sides, which law to take, the circle around a triangle, a proof of Heron's formula, bearings, heights from far away, and shapes cut into triangles.
+- **Triangles without a right angle**, a deck of 45 questions with typed answers, 40 more questions in the trigonometry lesson quiz, and 11 achievements.
+- **Endless triangles**: twelve kinds of questions with new numbers on every run, on the site and with `sparkquill generate triangles`.
+- **Any triangle in the math tools**: `triangle(a = 5, b = 7, C = 60°)` finds all sides, angles and the area from any three parts, with the steps. If two triangles fit, you get both, and if none does, it says why.
+- `circumradius(5, 6, 7)` and `inradius(5, 6, 7)` give the circles around and inside a triangle.
+
+### Changed
+
+- `triangle(5, 6, 7)` shows its steps, and three sides that are exactly on one line, such as 0.1, 0.2 and 0.3, are no triangle anymore.
+
 ## [2.42.0] - 2026-12-27
 
 ### Added
@@ -2646,7 +2660,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...HEAD
+[2.43.0]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...v2.43.0
 [2.42.0]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...v2.42.0
 [2.41.0]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...v2.41.0
 [2.40.0]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...v2.40.0

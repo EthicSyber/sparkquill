@@ -218,6 +218,8 @@ For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` 
 
 An equation with sines, cosines or tangents has either no solution or one again and again, so the answer has an `n` in it, which stands for any whole number: `solve(sin(x) = 1/2)` is `x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6`. Give a range to get plain numbers: `solve(sin(2x) = cos(x), 0 <= x < 2pi)`. For degrees, write `solve(sin(x°) = 1/2, 0 <= x < 360)`. Inequalities such as `solve(2sin(x) > 1, 0 <= x < 2pi)` work the same way. `sin(acos(3/5))` and `cos(asin(x))` are worked out without an angle.
 
+`triangle(a = 5, b = 7, C = 60°)` works out a whole triangle from any three of its parts: the sides `a`, `b`, `c` and the angles `A`, `B`, `C` across from them. You see the law it uses, and if two triangles have these parts, as with `triangle(a = 6, b = 8, A = 35°)`, you get both. Three plain numbers are the three sides: `triangle(5, 6, 7)`. `circumradius(5, 6, 7)` and `inradius(5, 6, 7)` are the circles around and inside.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

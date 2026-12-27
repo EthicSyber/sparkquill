@@ -1,0 +1,564 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "triangles-without-a-right-angle",
+  "title": "Triangles without a right angle",
+  "description": "The law of sines, the law of cosines, two triangles or none, areas, the circle around a triangle, courses at sea and mountains from far away. You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "sines-exact",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 10`$, $`A = 30^\\circ`$ and $`B = 45^\\circ`$. How long is $`b`$? Give the exact value.",
+      "accept": [
+        "10sqrt(2)"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "$`b = \\frac{10\\sin 45^\\circ}{\\sin 30^\\circ}`$"
+    },
+    {
+      "id": "sines-root",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 9`$, $`A = 60^\\circ`$ and $`B = 45^\\circ`$. How long is $`b`$? Give the exact value.",
+      "accept": [
+        "3sqrt(6)"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "$`b = \\frac{9\\sin 45^\\circ}{\\sin 60^\\circ}`$"
+    },
+    {
+      "id": "sines-side",
+      "type": "command",
+      "prompt": "In a triangle, $`c = 14`$, $`C = 80^\\circ`$ and $`A = 35^\\circ`$. How long is $`a`$? Round to two decimals.",
+      "accept": [
+        "8.15"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "$`a = \\frac{14\\sin 35^\\circ}{\\sin 80^\\circ}`$"
+    },
+    {
+      "id": "sines-third-angle",
+      "type": "command",
+      "prompt": "In a triangle, $`A = 48^\\circ`$, $`B = 62^\\circ`$ and $`c = 25`$. How long is $`a`$? Round to two decimals.",
+      "accept": [
+        "19.77"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The angle across from $`c`$ is 70°. So it's $`\\frac{25\\sin 48^\\circ}{\\sin 70^\\circ}`$."
+    },
+    {
+      "id": "sines-ratio",
+      "type": "command",
+      "prompt": "In a triangle, the angles are 30°, 60° and 90°, and the shortest side is 5. How long is the longest one?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines of 30° and 90° are $`\\frac{1}{2}`$ and 1, so it's twice as long."
+    },
+    {
+      "id": "sines-of-sides",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 12`$, $`b = 8`$ and $`\\sin A = \\frac{3}{5}`$. What is $`\\sin B`$?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin B = \\frac{8}{12} \\cdot \\frac{3}{5}`$"
+    },
+    {
+      "id": "sines-river",
+      "type": "command",
+      "prompt": "A tree stands on the other side of a river. From two points on this side, 60 m apart, the angles between the bank and the tree are 75° and 50°. How many meters is it from the first point to the tree? Round to two decimals.",
+      "accept": [
+        "56.11"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The angle at the tree is 55°, and the distance is across from the 50°."
+    },
+    {
+      "id": "count-two",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 9`$, $`b = 12`$ and $`A = 40^\\circ`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "entry",
+      "explanation": "$`12\\sin 40^\\circ \\approx 7.7`$, and 9 is between this height and 12."
+    },
+    {
+      "id": "count-none",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 5`$, $`b = 12`$ and $`A = 40^\\circ`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "entry",
+      "explanation": "$`12\\sin 40^\\circ \\approx 7.7`$, so 5 is too short to reach the third side."
+    },
+    {
+      "id": "count-one-long",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 13`$, $`b = 12`$ and $`A = 40^\\circ`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "The side across from the angle is the longer one."
+    },
+    {
+      "id": "count-right",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 6`$, $`b = 12`$ and $`A = 30^\\circ`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "$`12\\sin 30^\\circ = 6`$, so the side just reaches, at a right angle."
+    },
+    {
+      "id": "count-obtuse",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 10`$, $`b = 7`$ and $`A = 105^\\circ`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "Across from an obtuse angle, the longer side is fine."
+    },
+    {
+      "id": "count-between",
+      "type": "command",
+      "prompt": "How many different triangles have $`a = 4`$, $`b = 9`$ and $`C = 20^\\circ`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "The angle is between the two sides. Then there's always exactly one."
+    },
+    {
+      "id": "second-angle",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 9`$, $`b = 12`$ and $`A = 40^\\circ`$. $`B`$ is obtuse. How large is it? Answer in degrees. Round to one decimal.",
+      "accept": [
+        "121"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin B = \\frac{12\\sin 40^\\circ}{9}`$. The calculator says 59.0°, and the obtuse angle with the same sine is 180° minus that."
+    },
+    {
+      "id": "only-angle",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 16`$, $`b = 11`$ and $`A = 65^\\circ`$. How large is $`B`$? Answer in degrees. Round to one decimal.",
+      "accept": [
+        "38.5"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "How many triangles?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin B = \\frac{11\\sin 65^\\circ}{16}`$. The second angle, 141.5°, doesn't fit next to 65°."
+    },
+    {
+      "id": "touching-side",
+      "type": "command",
+      "prompt": "For which $`a`$ is there a right triangle with $`b = 14`$, $`A = 30^\\circ`$ and the right angle at $`B`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "How many triangles?",
+      "difficulty": "advanced",
+      "explanation": "$`a`$ is then the height, $`14\\sin 30^\\circ`$."
+    },
+    {
+      "id": "cosines-sixty",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 7`$, $`b = 15`$ and $`C = 60^\\circ`$. How long is $`c`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "$`49 + 225 - 105 = 169`$"
+    },
+    {
+      "id": "cosines-obtuse",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 7`$, $`b = 8`$ and $`C = 120^\\circ`$. How long is $`c`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "$`49 + 64 + 56 = 169`$. The cosine is negative, so the last term is added."
+    },
+    {
+      "id": "cosines-root",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 4`$, $`b = 3\\sqrt{2}`$ and $`C = 45^\\circ`$. How long is $`c`$? Give the exact value.",
+      "accept": [
+        "sqrt(10)"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`16 + 18 - 24 = 10`$"
+    },
+    {
+      "id": "cosines-side",
+      "type": "command",
+      "prompt": "In a triangle, $`b = 11`$, $`c = 16`$ and $`A = 72^\\circ`$. How long is $`a`$? Round to two decimals.",
+      "accept": [
+        "16.38"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`a^2 = 121 + 256 - 352\\cos 72^\\circ`$"
+    },
+    {
+      "id": "cosines-lake",
+      "type": "command",
+      "prompt": "From a tree, it's 80 m to one end of a lake and 110 m to the other end. The angle between the two directions is 65°. How many meters long is the lake? Round to two decimals.",
+      "accept": [
+        "105.18"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`80^2 + 110^2 - 2 \\cdot 80 \\cdot 110 \\cdot \\cos 65^\\circ`$, and then the root."
+    },
+    {
+      "id": "cosines-clock",
+      "type": "command",
+      "prompt": "The hands of a clock are 6 cm and 10 cm long. How many centimeters are their tips apart at 2 o'clock? Give the exact value.",
+      "accept": [
+        "2sqrt(19)"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "advanced",
+      "explanation": "The angle is 60°, and $`36 + 100 - 60 = 76`$."
+    },
+    {
+      "id": "angle-exact",
+      "type": "command",
+      "prompt": "A triangle has the sides 5, 7 and 8. How many degrees is the angle across from the 7?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Angles from sides",
+      "difficulty": "entry",
+      "explanation": "$`\\cos = \\frac{25 + 64 - 49}{80} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "angle-obtuse",
+      "type": "command",
+      "prompt": "A triangle has the sides 5, 16 and 19. How many degrees is its largest angle?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Angles from sides",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos = \\frac{25 + 256 - 361}{160} = -\\frac{1}{2}`$"
+    },
+    {
+      "id": "cosine-value",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 4`$, $`b = 6`$ and $`c = 8`$. What is $`\\cos C`$?",
+      "accept": [
+        "-1/4"
+      ],
+      "match": "math",
+      "category": "Angles from sides",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{16 + 36 - 64}{48}`$"
+    },
+    {
+      "id": "cosine-equal",
+      "type": "command",
+      "prompt": "A triangle has two sides of 6 and one side of 4. What is the cosine of the angle between the two equal sides?",
+      "accept": [
+        "7/9"
+      ],
+      "match": "math",
+      "category": "Angles from sides",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{36 + 36 - 16}{72}`$"
+    },
+    {
+      "id": "angle-largest",
+      "type": "command",
+      "prompt": "A triangle has the sides 9, 10 and 12. How large is its largest angle? Answer in degrees. Round to one decimal.",
+      "accept": [
+        "78.1"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Angles from sides",
+      "difficulty": "intermediate",
+      "explanation": "It's across from the 12: $`\\frac{81 + 100 - 144}{180}`$"
+    },
+    {
+      "id": "angle-smallest",
+      "type": "command",
+      "prompt": "A triangle has the sides 7, 9 and 14. How large is its smallest angle? Answer in degrees. Round to one decimal.",
+      "accept": [
+        "25.2"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Angles from sides",
+      "difficulty": "intermediate",
+      "explanation": "It's across from the 7: $`\\frac{81 + 196 - 49}{252}`$"
+    },
+    {
+      "id": "angle-letter",
+      "type": "command",
+      "prompt": "In a triangle, $`a^2 = b^2 + c^2 - \\sqrt{3}bc`$. How many degrees is $`A`$?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Angles from sides",
+      "difficulty": "advanced",
+      "explanation": "$`2\\cos A = \\sqrt{3}`$"
+    },
+    {
+      "id": "around-angle",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 11`$ and $`A = 30^\\circ`$. How large is the radius of the circle through the corners?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "The circle around",
+      "difficulty": "entry",
+      "explanation": "$`2R = \\frac{11}{\\sin 30^\\circ} = 22`$"
+    },
+    {
+      "id": "around-chord",
+      "type": "command",
+      "prompt": "A circle has the radius 10. How long is a chord with an inscribed angle of 45°? Give the exact value.",
+      "accept": [
+        "10sqrt(2)"
+      ],
+      "match": "math",
+      "category": "The circle around",
+      "difficulty": "intermediate",
+      "explanation": "$`2R\\sin 45^\\circ`$"
+    },
+    {
+      "id": "around-sides",
+      "type": "command",
+      "prompt": "A triangle has the sides 9, 10 and 17 and the area 36. How large is the radius of the circle through its corners?",
+      "accept": [
+        "85/8"
+      ],
+      "match": "math",
+      "category": "The circle around",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{9 \\cdot 10 \\cdot 17}{4 \\cdot 36}`$"
+    },
+    {
+      "id": "around-right",
+      "type": "command",
+      "prompt": "A right triangle has the legs 10 and 24. How large is the radius of the circle through its corners?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "The circle around",
+      "difficulty": "entry",
+      "explanation": "The hypotenuse, 26, is the diameter."
+    },
+    {
+      "id": "area-angle",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 12`$, $`b = 7`$ and $`C = 30^\\circ`$. What's the area?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\cdot 12 \\cdot 7 \\cdot \\frac{1}{2}`$"
+    },
+    {
+      "id": "area-obtuse",
+      "type": "command",
+      "prompt": "In a triangle, $`b = 8`$, $`c = 5`$ and $`A = 120^\\circ`$. What's the area? Give the exact value.",
+      "accept": [
+        "10sqrt(3)"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 8 \\cdot 5 \\cdot \\sin 120^\\circ`$"
+    },
+    {
+      "id": "area-heron",
+      "type": "command",
+      "prompt": "A triangle has the sides 8, 15 and 19. What's its area? Give the exact value.",
+      "accept": [
+        "6sqrt(91)"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 21: $`\\sqrt{21 \\cdot 13 \\cdot 6 \\cdot 2}`$"
+    },
+    {
+      "id": "area-two-angles",
+      "type": "command",
+      "prompt": "In a triangle, $`a = 20`$, $`B = 45^\\circ`$ and $`C = 75^\\circ`$. What's the area? Round to two decimals.",
+      "accept": [
+        "157.74"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Areas",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{20^2\\sin 45^\\circ \\sin 75^\\circ}{2\\sin 60^\\circ}`$"
+    },
+    {
+      "id": "area-back",
+      "type": "command",
+      "prompt": "A triangle with two sides of 9 and 12 has the area 27, and the angle between these sides is obtuse. How many degrees is it?",
+      "accept": [
+        "150"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin C = \\frac{27}{54}`$, so it's 30° or 150°."
+    },
+    {
+      "id": "area-parallelogram",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 6 and 11 and an angle of 150°. What's its area?",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 11 \\cdot \\sin 150^\\circ`$"
+    },
+    {
+      "id": "diagonals",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 9 and 13, and one diagonal is 20. How long is the other one?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "advanced",
+      "explanation": "$`2(81 + 169) - 400 = 100`$"
+    },
+    {
+      "id": "bearing-back",
+      "type": "command",
+      "prompt": "A ship left the harbor on a bearing of 072°. How many degrees is the bearing for the way back?",
+      "accept": [
+        "252"
+      ],
+      "match": "math",
+      "category": "Courses and heights",
+      "difficulty": "entry",
+      "explanation": "Half a turn more."
+    },
+    {
+      "id": "bearing-turn",
+      "type": "command",
+      "prompt": "A ship changes its bearing from 020° to 085°. How many degrees is the angle in the triangle at the turning point?",
+      "accept": [
+        "115"
+      ],
+      "match": "math",
+      "category": "Courses and heights",
+      "difficulty": "intermediate",
+      "explanation": "It turns by 65°, and $`180 - 65 = 115`$."
+    },
+    {
+      "id": "bearing-distance",
+      "type": "command",
+      "prompt": "A ship sails 7 km on a bearing of 030° and then 8 km on a bearing of 090°. How many kilometers is it from the start?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Courses and heights",
+      "difficulty": "intermediate",
+      "explanation": "It turns by 60°, so the angle is 120°: $`49 + 64 + 56 = 169`$"
+    },
+    {
+      "id": "height-mountain",
+      "type": "command",
+      "prompt": "You see a summit 25° above the level ground. 500 m closer, it's at 40°. How many meters high is it? Round to two decimals.",
+      "accept": [
+        "524.79"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Courses and heights",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{500\\sin 25^\\circ \\sin 40^\\circ}{\\sin 15^\\circ}`$"
+    },
+    {
+      "id": "height-antenna",
+      "type": "command",
+      "prompt": "An antenna stands on a roof, 50 m away from you on the level. You see its foot at 40° and its top at 45°. How many meters high is the antenna? Round to two decimals.",
+      "accept": [
+        "8.05"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Courses and heights",
+      "difficulty": "intermediate",
+      "explanation": "$`50\\tan 45^\\circ - 50\\tan 40^\\circ`$"
+    }
+  ]
+}

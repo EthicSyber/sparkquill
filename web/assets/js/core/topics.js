@@ -38,4 +38,5 @@ export const TOPICS = Object.freeze([
   { id: 'waves', title: 'Endless waves', about: 'Amplitude, midline, period, shift, and formulas from pictures.' },
   { id: 'identities', title: 'Endless identities', about: 'Short forms, sums of angles, double angles, squares, products and beats.' },
   { id: 'trig-equations', title: 'Endless trigonometric equations', about: 'Inverse functions, all solutions, one turn, identities, stretches and tides.' },
+  { id: 'triangles', title: 'Endless triangles', about: 'Laws of sines and cosines, two triangles or none, areas, circles and courses.' },
 ]);

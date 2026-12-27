@@ -29214,69 +29214,2070 @@
       "explanation": "The cosine has to be larger than $`\\frac{1}{2}`$. That's from $`-\\frac{\\pi}{3}`$ to $`\\frac{\\pi}{3}`$, so for a third of the period of 6 hours."
     },
     {
-      "id": "angle-letter-t-9e37bf08",
+      "id": "tri-sines-t-9e37bf08",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 81) + (4x + 19) = 180`$",
+      "prompt": "In a triangle, a = 12, A = 45° and B = 60°. How long is b? Give the exact value.",
       "shell": "answer>",
       "accept": [
-        "x = 16"
+        "6sqrt(6)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{12\\sin 60^\\circ}{\\sin 45^\\circ}`$."
     },
     {
-      "id": "angle-letter-t-3c6f38b9",
+      "id": "tri-sines-t-3c6f38b9",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (4x + 14) = 180`$",
+      "prompt": "In a triangle, a = 5, A = 30° and B = 45°. How long is b? Give the exact value.",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "5sqrt(2)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{5\\sin 45^\\circ}{\\sin 30^\\circ}`$."
     },
     {
-      "id": "angle-letter-t-daa6b26a",
+      "id": "tri-sines-t-daa6b26a",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 4`$",
+      "prompt": "In a triangle, a = 5, A = 30° and B = 45°. How long is b? Give the exact value.",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "5sqrt(2)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 4`$. Subtract $`4`$ from both sides: $`10 = x`$. So $`x = 10`$."
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{5\\sin 45^\\circ}{\\sin 30^\\circ}`$."
     },
     {
-      "id": "angle-letter-t-78de2c1b",
+      "id": "tri-sines-t-78de2c1b",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 19`$",
+      "prompt": "In a triangle, a = 1, A = 30° and B = 120°. How long is b? Give the exact value.",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "sqrt(3)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 19`$. Add $`19`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{1\\sin 120^\\circ}{\\sin 30^\\circ}`$."
     },
     {
-      "id": "angle-letter-c-9e37bf08",
+      "id": "tri-sines-c-9e37bf08",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 81) + (4x + 19) = 180`$",
+      "prompt": "In a triangle, a = 12, A = 45° and B = 60°. How long is b? Give the exact value.",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -2`$"
+          "text": "$`12\\sqrt{3}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
+          "text": "$`6\\sqrt{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{12\\sin 60^\\circ}{\\sin 45^\\circ}`$."
+    },
+    {
+      "id": "tri-sines-c-3c6f38b9",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 5, A = 30° and B = 45°. How long is b? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6\\sqrt{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{5\\sin 45^\\circ}{\\sin 30^\\circ}`$."
+    },
+    {
+      "id": "tri-sines-c-daa6b26a",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 5, A = 30° and B = 45°. How long is b? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{5\\sin 45^\\circ}{\\sin 30^\\circ}`$."
+    },
+    {
+      "id": "tri-sines-c-78de2c1b",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 1, A = 30° and B = 120°. How long is b? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of sines",
+      "difficulty": "entry",
+      "explanation": "By the law of sines, it's $`\\frac{1\\sin 120^\\circ}{\\sin 30^\\circ}`$."
+    },
+    {
+      "id": "tri-sine-of-t-9e37bf69",
+      "type": "command",
+      "prompt": "In a triangle, a = 9 and b = 7. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{4}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "28/45"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{7}{9} \\cdot \\frac{4}{5}`$."
+    },
+    {
+      "id": "tri-sine-of-t-3c6f391a",
+      "type": "command",
+      "prompt": "In a triangle, a = 8 and b = 4. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{4}{8} \\cdot \\frac{2}{3}`$."
+    },
+    {
+      "id": "tri-sine-of-t-daa6b2cb",
+      "type": "command",
+      "prompt": "In a triangle, a = 11 and b = 10. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "20/33"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{10}{11} \\cdot \\frac{2}{3}`$."
+    },
+    {
+      "id": "tri-sine-of-t-78de2c7c",
+      "type": "command",
+      "prompt": "In a triangle, a = 13 and b = 4. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{3}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{4}{13} \\cdot \\frac{3}{4}`$."
+    },
+    {
+      "id": "tri-sine-of-c-9e37bf69",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 9 and b = 7. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{4}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{28}{45}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{32}{45}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{36}{35}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{7}{9} \\cdot \\frac{4}{5}`$."
+    },
+    {
+      "id": "tri-sine-of-c-3c6f391a",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 8 and b = 4. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{36}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{4}{8} \\cdot \\frac{2}{3}`$."
+    },
+    {
+      "id": "tri-sine-of-c-daa6b2cb",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 11 and b = 10. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{62}{99}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{20}{33}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{10}{11} \\cdot \\frac{2}{3}`$."
+    },
+    {
+      "id": "tri-sine-of-c-78de2c7c",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 13 and b = 4. What is $`\\sin B`$?\n\n$`\\sin A = \\frac{3}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{26}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of sines",
+      "difficulty": "intermediate",
+      "explanation": "The sines go with the sides: $`\\sin B = \\frac{4}{13} \\cdot \\frac{3}{4}`$."
+    },
+    {
+      "id": "tri-count-t-9e37bfca",
+      "type": "command",
+      "prompt": "How many different triangles have a = 2, b = 14 and A = 30°?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`14\\sin 30^\\circ = 7`$, and 2 is too short to reach the third side."
+    },
+    {
+      "id": "tri-count-t-3c6f397b",
+      "type": "command",
+      "prompt": "How many different triangles have a = 3, b = 20 and A = 30°?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`20\\sin 30^\\circ = 10`$, and 3 is too short to reach the third side."
+    },
+    {
+      "id": "tri-count-t-daa6b32c",
+      "type": "command",
+      "prompt": "How many different triangles have a = 6, b = 12 and A = 30°?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`12\\sin 30^\\circ = 6`$, so the side just reaches, at a right angle."
+    },
+    {
+      "id": "tri-count-t-78de2cdd",
+      "type": "command",
+      "prompt": "How many different triangles have a = 10, b = 6 and A = 150°?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "Across from an obtuse angle is the longest side, and that fits here."
+    },
+    {
+      "id": "tri-count-c-9e37bfca",
+      "type": "multiple-choice",
+      "prompt": "How many different triangles have a = 2, b = 14 and A = 30°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`14\\sin 30^\\circ = 7`$, and 2 is too short to reach the third side."
+    },
+    {
+      "id": "tri-count-c-3c6f397b",
+      "type": "multiple-choice",
+      "prompt": "How many different triangles have a = 3, b = 20 and A = 30°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`20\\sin 30^\\circ = 10`$, and 3 is too short to reach the third side."
+    },
+    {
+      "id": "tri-count-c-daa6b32c",
+      "type": "multiple-choice",
+      "prompt": "How many different triangles have a = 6, b = 12 and A = 30°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "The height is $`12\\sin 30^\\circ = 6`$, so the side just reaches, at a right angle."
+    },
+    {
+      "id": "tri-count-c-78de2cdd",
+      "type": "multiple-choice",
+      "prompt": "How many different triangles have a = 10, b = 6 and A = 150°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of sines",
+      "difficulty": "advanced",
+      "explanation": "Across from an obtuse angle is the longest side, and that fits here."
+    },
+    {
+      "id": "tri-across-t-9e37c02b",
+      "type": "command",
+      "prompt": "In a triangle, a = 8, b = 5 and C = 60°. How long is c?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`8^2 + 5^2 - 40 = 49`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-t-3c6f39dc",
+      "type": "command",
+      "prompt": "In a triangle, a = 16, b = 6 and C = 60°. How long is c?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`16^2 + 6^2 - 96 = 196`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-t-daa6b38d",
+      "type": "command",
+      "prompt": "In a triangle, a = 15, b = 7 and C = 60°. How long is c?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`15^2 + 7^2 - 105 = 169`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-t-78de2d3e",
+      "type": "command",
+      "prompt": "In a triangle, a = 42, b = 10 and C = 60°. How long is c?",
+      "shell": "answer>",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`42^2 + 10^2 - 420 = 1444`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-c-9e37c02b",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 8, b = 5 and C = 60°. How long is c?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`8^2 + 5^2 - 40 = 49`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-c-3c6f39dc",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 16, b = 6 and C = 60°. How long is c?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`16^2 + 6^2 - 96 = 196`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-c-daa6b38d",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 15, b = 7 and C = 60°. How long is c?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`15^2 + 7^2 - 105 = 169`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-across-c-78de2d3e",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 42, b = 10 and C = 60°. How long is c?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of cosines",
+      "difficulty": "entry",
+      "explanation": "By the law of cosines, $`42^2 + 10^2 - 420 = 1444`$. The cosine is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "tri-angle-t-9e37c08c",
+      "type": "command",
+      "prompt": "In a triangle, a = 33, b = 7 and c = 37. How large is C? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{33^2 + 7^2 - 37^2}{2 \\cdot 33 \\cdot 7} = -\\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-t-3c6f3a3d",
+      "type": "command",
+      "prompt": "In a triangle, a = 5, b = 21 and c = 19. How large is C? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{5^2 + 21^2 - 19^2}{2 \\cdot 5 \\cdot 21} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-t-daa6b3ee",
+      "type": "command",
+      "prompt": "In a triangle, a = 7, b = 33 and c = 37. How large is C? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{7^2 + 33^2 - 37^2}{2 \\cdot 7 \\cdot 33} = -\\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-t-78de2d9f",
+      "type": "command",
+      "prompt": "In a triangle, a = 8, b = 3 and c = 7. How large is C? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{8^2 + 3^2 - 7^2}{2 \\cdot 8 \\cdot 3} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-c-9e37c08c",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 33, b = 7 and c = 37. How large is C? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "150°"
+        },
+        {
+          "id": "B",
+          "text": "45°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "120°"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{33^2 + 7^2 - 37^2}{2 \\cdot 33 \\cdot 7} = -\\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-c-3c6f3a3d",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 5, b = 21 and c = 19. How large is C? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "150°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{5^2 + 21^2 - 19^2}{2 \\cdot 5 \\cdot 21} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-c-daa6b3ee",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 7, b = 33 and c = 37. How large is C? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "90°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{7^2 + 33^2 - 37^2}{2 \\cdot 7 \\cdot 33} = -\\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-angle-c-78de2d9f",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 8, b = 3 and c = 7. How large is C? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "45°"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos C = \\frac{8^2 + 3^2 - 7^2}{2 \\cdot 8 \\cdot 3} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "tri-cosine-t-9e37c0ed",
+      "type": "command",
+      "prompt": "What is the cosine of C?\n\n$`a = 7, b = 4, c = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "5/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{7^2 + 4^2 - 5^2}{2 \\cdot 7 \\cdot 4}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-t-3c6f3a9e",
+      "type": "command",
+      "prompt": "What is the cosine of C?\n\n$`a = 5, b = 4, c = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{5^2 + 4^2 - 3^2}{2 \\cdot 5 \\cdot 4}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-t-daa6b44f",
+      "type": "command",
+      "prompt": "What is the cosine of C?\n\n$`a = 7, b = 2, c = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "-11/28"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{7^2 + 2^2 - 8^2}{2 \\cdot 7 \\cdot 2}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-t-78de2e00",
+      "type": "command",
+      "prompt": "What is the cosine of C?\n\n$`a = 3, b = 8, c = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "-9/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{3^2 + 8^2 - 10^2}{2 \\cdot 3 \\cdot 8}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-c-9e37c0ed",
+      "type": "multiple-choice",
+      "prompt": "What is the cosine of C?\n\n$`a = 7, b = 4, c = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{29}{35}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{11}{14}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{7^2 + 4^2 - 5^2}{2 \\cdot 7 \\cdot 4}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-c-3c6f3a9e",
+      "type": "multiple-choice",
+      "prompt": "What is the cosine of C?\n\n$`a = 5, b = 4, c = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{33}{40}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{5^2 + 4^2 - 3^2}{2 \\cdot 5 \\cdot 4}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-c-daa6b44f",
+      "type": "multiple-choice",
+      "prompt": "What is the cosine of C?\n\n$`a = 7, b = 2, c = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{9}{28}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{11}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{11}{28}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{5}{14}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{7^2 + 2^2 - 8^2}{2 \\cdot 7 \\cdot 2}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-cosine-c-78de2e00",
+      "type": "multiple-choice",
+      "prompt": "What is the cosine of C?\n\n$`a = 3, b = 8, c = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{31}{32}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{13}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{25}{48}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{16}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Law of cosines",
+      "difficulty": "intermediate",
+      "explanation": "The law of cosines, turned around: $`\\frac{3^2 + 8^2 - 10^2}{2 \\cdot 3 \\cdot 8}`$. The side across from C is subtracted."
+    },
+    {
+      "id": "tri-area-t-9e37c14e",
+      "type": "command",
+      "prompt": "In a triangle, a = 20, b = 3 and C = 150°. How large is its area? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 20 \\cdot 3 \\cdot \\sin 150^\\circ`$."
+    },
+    {
+      "id": "tri-area-t-3c6f3aff",
+      "type": "command",
+      "prompt": "In a triangle, a = 7, b = 12 and C = 45°. How large is its area? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "21sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 7 \\cdot 12 \\cdot \\sin 45^\\circ`$."
+    },
+    {
+      "id": "tri-area-t-daa6b4b0",
+      "type": "command",
+      "prompt": "In a triangle, a = 7, b = 16 and C = 60°. How large is its area? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "28sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 7 \\cdot 16 \\cdot \\sin 60^\\circ`$."
+    },
+    {
+      "id": "tri-area-t-78de2e61",
+      "type": "command",
+      "prompt": "In a triangle, a = 5, b = 24 and C = 90°. How large is its area? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 5 \\cdot 24 \\cdot \\sin 90^\\circ`$."
+    },
+    {
+      "id": "tri-area-c-9e37c14e",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 20, b = 3 and C = 150°. How large is its area? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 20 \\cdot 3 \\cdot \\sin 150^\\circ`$."
+    },
+    {
+      "id": "tri-area-c-3c6f3aff",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 7, b = 12 and C = 45°. How large is its area? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84\\sqrt{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 7 \\cdot 12 \\cdot \\sin 45^\\circ`$."
+    },
+    {
+      "id": "tri-area-c-daa6b4b0",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 7, b = 16 and C = 60°. How large is its area? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`112\\sqrt{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 7 \\cdot 16 \\cdot \\sin 60^\\circ`$."
+    },
+    {
+      "id": "tri-area-c-78de2e61",
+      "type": "multiple-choice",
+      "prompt": "In a triangle, a = 5, b = 24 and C = 90°. How large is its area? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`240`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas and circles",
+      "difficulty": "entry",
+      "explanation": "Half the product of the two sides, times the sine of the angle between them: $`\\frac{1}{2} \\cdot 5 \\cdot 24 \\cdot \\sin 90^\\circ`$."
+    },
+    {
+      "id": "tri-heron-t-9e37c1af",
+      "type": "command",
+      "prompt": "A triangle has the sides 10, 17 and 21. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 24. Heron's formula gives $`\\sqrt{24 \\cdot 14 \\cdot 7 \\cdot 3} = 84`$."
+    },
+    {
+      "id": "tri-heron-t-3c6f3b60",
+      "type": "command",
+      "prompt": "A triangle has the sides 10, 10 and 12. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 16. Heron's formula gives $`\\sqrt{16 \\cdot 6 \\cdot 6 \\cdot 4} = 48`$."
+    },
+    {
+      "id": "tri-heron-t-daa6b511",
+      "type": "command",
+      "prompt": "A triangle has the sides 20, 34 and 42. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "336"
+      ],
+      "match": "math",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 48. Heron's formula gives $`\\sqrt{48 \\cdot 28 \\cdot 14 \\cdot 6} = 336`$."
+    },
+    {
+      "id": "tri-heron-t-78de2ec2",
+      "type": "command",
+      "prompt": "A triangle has the sides 24, 34 and 50. How large is its area?",
+      "shell": "answer>",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 54. Heron's formula gives $`\\sqrt{54 \\cdot 30 \\cdot 20 \\cdot 4} = 360`$."
+    },
+    {
+      "id": "tri-heron-c-9e37c1af",
+      "type": "multiple-choice",
+      "prompt": "A triangle has the sides 10, 17 and 21. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`178`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 24. Heron's formula gives $`\\sqrt{24 \\cdot 14 \\cdot 7 \\cdot 3} = 84`$."
+    },
+    {
+      "id": "tri-heron-c-3c6f3b60",
+      "type": "multiple-choice",
+      "prompt": "A triangle has the sides 10, 10 and 12. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`96`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 16. Heron's formula gives $`\\sqrt{16 \\cdot 6 \\cdot 6 \\cdot 4} = 48`$."
+    },
+    {
+      "id": "tri-heron-c-daa6b511",
+      "type": "multiple-choice",
+      "prompt": "A triangle has the sides 20, 34 and 42. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`714`$"
+        },
+        {
+          "id": "C",
+          "text": "$`336`$"
+        },
+        {
+          "id": "D",
+          "text": "$`672`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 48. Heron's formula gives $`\\sqrt{48 \\cdot 28 \\cdot 14 \\cdot 6} = 336`$."
+    },
+    {
+      "id": "tri-heron-c-78de2ec2",
+      "type": "multiple-choice",
+      "prompt": "A triangle has the sides 24, 34 and 50. How large is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108`$"
+        },
+        {
+          "id": "B",
+          "text": "$`360`$"
+        },
+        {
+          "id": "C",
+          "text": "$`850`$"
+        },
+        {
+          "id": "D",
+          "text": "$`408`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "Half of the perimeter is 54. Heron's formula gives $`\\sqrt{54 \\cdot 30 \\cdot 20 \\cdot 4} = 360`$."
+    },
+    {
+      "id": "tri-circle-t-9e37c210",
+      "type": "command",
+      "prompt": "The circle through the corners of a triangle has the radius 12. One angle is 120°. How long is the side across from it? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "12sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`24\\sin 120^\\circ`$."
+    },
+    {
+      "id": "tri-circle-t-3c6f3bc1",
+      "type": "command",
+      "prompt": "The circle through the corners of a triangle has the radius 12. One angle is 60°. How long is the side across from it? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "12sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`24\\sin 60^\\circ`$."
+    },
+    {
+      "id": "tri-circle-t-daa6b572",
+      "type": "command",
+      "prompt": "The circle through the corners of a triangle has the radius 8. One angle is 45°. How long is the side across from it? Give the exact value.",
+      "shell": "answer>",
+      "accept": [
+        "8sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`16\\sin 45^\\circ`$."
+    },
+    {
+      "id": "tri-circle-t-78de2f23",
+      "type": "command",
+      "prompt": "A side of a triangle is 8 long, and the angle across from it is 90°. How large is the radius of the circle through the corners?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "The side divided by the sine of its angle is the diameter, 8."
+    },
+    {
+      "id": "tri-circle-c-9e37c210",
+      "type": "multiple-choice",
+      "prompt": "The circle through the corners of a triangle has the radius 12. One angle is 120°. How long is the side across from it? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\sqrt{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`24\\sin 120^\\circ`$."
+    },
+    {
+      "id": "tri-circle-c-3c6f3bc1",
+      "type": "multiple-choice",
+      "prompt": "The circle through the corners of a triangle has the radius 12. One angle is 60°. How long is the side across from it? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\sqrt{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`24\\sin 60^\\circ`$."
+    },
+    {
+      "id": "tri-circle-c-daa6b572",
+      "type": "multiple-choice",
+      "prompt": "The circle through the corners of a triangle has the radius 8. One angle is 45°. How long is the side across from it? Give the exact value.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\sqrt{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "It's the diameter times the sine: $`16\\sin 45^\\circ`$."
+    },
+    {
+      "id": "tri-circle-c-78de2f23",
+      "type": "multiple-choice",
+      "prompt": "A side of a triangle is 8 long, and the angle across from it is 90°. How large is the radius of the circle through the corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and circles",
+      "difficulty": "intermediate",
+      "explanation": "The side divided by the sine of its angle is the diameter, 8."
+    },
+    {
+      "id": "tri-bearing-t-9e37c271",
+      "type": "command",
+      "prompt": "A ship leaves the harbor on a bearing of 185°. Which bearing leads straight back? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "5",
+        "5°"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`185 - 180 = 5`$."
+    },
+    {
+      "id": "tri-bearing-t-3c6f3c22",
+      "type": "command",
+      "prompt": "A ship leaves the harbor on a bearing of 050°. Which bearing leads straight back? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "230",
+        "230°"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`50 + 180 = 230`$."
+    },
+    {
+      "id": "tri-bearing-t-daa6b5d3",
+      "type": "command",
+      "prompt": "A ship leaves the harbor on a bearing of 115°. Which bearing leads straight back? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "295",
+        "295°"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`115 + 180 = 295`$."
+    },
+    {
+      "id": "tri-bearing-t-78de2f84",
+      "type": "command",
+      "prompt": "A ship changes its bearing from 015° to 100°. How large is the angle in the triangle at the turning point? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "95",
+        "95°"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "The ship turns by 85°. Straight on would be 180°, so the angle is $`180 - 85 = 95`$ degrees."
+    },
+    {
+      "id": "tri-bearing-c-9e37c271",
+      "type": "multiple-choice",
+      "prompt": "A ship leaves the harbor on a bearing of 185°. Which bearing leads straight back? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "275°"
+        },
+        {
+          "id": "B",
+          "text": "175°"
+        },
+        {
+          "id": "C",
+          "text": "5°"
+        },
+        {
+          "id": "D",
+          "text": "185°"
+        }
+      ],
+      "answer": "C",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`185 - 180 = 5`$."
+    },
+    {
+      "id": "tri-bearing-c-3c6f3c22",
+      "type": "multiple-choice",
+      "prompt": "A ship leaves the harbor on a bearing of 050°. Which bearing leads straight back? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "320°"
+        },
+        {
+          "id": "B",
+          "text": "230°"
+        },
+        {
+          "id": "C",
+          "text": "310°"
+        },
+        {
+          "id": "D",
+          "text": "140°"
+        }
+      ],
+      "answer": "B",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`50 + 180 = 230`$."
+    },
+    {
+      "id": "tri-bearing-c-daa6b5d3",
+      "type": "multiple-choice",
+      "prompt": "A ship leaves the harbor on a bearing of 115°. Which bearing leads straight back? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25°"
+        },
+        {
+          "id": "B",
+          "text": "205°"
+        },
+        {
+          "id": "C",
+          "text": "295°"
+        },
+        {
+          "id": "D",
+          "text": "115°"
+        }
+      ],
+      "answer": "C",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "Back is half a turn further, $`115 + 180 = 295`$."
+    },
+    {
+      "id": "tri-bearing-c-78de2f84",
+      "type": "multiple-choice",
+      "prompt": "A ship changes its bearing from 015° to 100°. How large is the angle in the triangle at the turning point? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5°"
+        },
+        {
+          "id": "B",
+          "text": "95°"
+        },
+        {
+          "id": "C",
+          "text": "265°"
+        },
+        {
+          "id": "D",
+          "text": "85°"
+        }
+      ],
+      "answer": "B",
+      "category": "Out in the world",
+      "difficulty": "entry",
+      "explanation": "The ship turns by 85°. Straight on would be 180°, so the angle is $`180 - 85 = 95`$ degrees."
+    },
+    {
+      "id": "tri-course-t-9e37c2d2",
+      "type": "command",
+      "prompt": "A ship sails 21 km on a bearing of 340°, and then 5 km on a bearing of 100°. How many kilometers is it from the start?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`21^2 + 5^2 - 105 = 361`$."
+    },
+    {
+      "id": "tri-course-t-3c6f3c83",
+      "type": "command",
+      "prompt": "A ship sails 9 km on a bearing of 040°, and then 15 km on a bearing of 100°. How many kilometers is it from the start?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 60°, so the angle in the triangle is 120°. By the law of cosines, $`9^2 + 15^2 + 135 = 441`$."
+    },
+    {
+      "id": "tri-course-t-daa6b634",
+      "type": "command",
+      "prompt": "A ship sails 15 km on a bearing of 000°, and then 7 km on a bearing of 120°. How many kilometers is it from the start?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`15^2 + 7^2 - 105 = 169`$."
+    },
+    {
+      "id": "tri-course-t-78de2fe5",
+      "type": "command",
+      "prompt": "A ship sails 63 km on a bearing of 020°, and then 15 km on a bearing of 140°. How many kilometers is it from the start?",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`63^2 + 15^2 - 945 = 3249`$."
+    },
+    {
+      "id": "tri-course-c-9e37c2d2",
+      "type": "multiple-choice",
+      "prompt": "A ship sails 21 km on a bearing of 340°, and then 5 km on a bearing of 100°. How many kilometers is it from the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`21^2 + 5^2 - 105 = 361`$."
+    },
+    {
+      "id": "tri-course-c-3c6f3c83",
+      "type": "multiple-choice",
+      "prompt": "A ship sails 9 km on a bearing of 040°, and then 15 km on a bearing of 100°. How many kilometers is it from the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 60°, so the angle in the triangle is 120°. By the law of cosines, $`9^2 + 15^2 + 135 = 441`$."
+    },
+    {
+      "id": "tri-course-c-daa6b634",
+      "type": "multiple-choice",
+      "prompt": "A ship sails 15 km on a bearing of 000°, and then 7 km on a bearing of 120°. How many kilometers is it from the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`15^2 + 7^2 - 105 = 169`$."
+    },
+    {
+      "id": "tri-course-c-78de2fe5",
+      "type": "multiple-choice",
+      "prompt": "A ship sails 63 km on a bearing of 020°, and then 15 km on a bearing of 140°. How many kilometers is it from the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`78`$"
+        },
+        {
+          "id": "C",
+          "text": "$`58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`57`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "It turns by 120°, so the angle in the triangle is 60°. By the law of cosines, $`63^2 + 15^2 - 945 = 3249`$."
+    },
+    {
+      "id": "tri-frame-t-9e37c333",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 8 and 9, and one diagonal is 13 long. How long is the other one?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(8^2 + 9^2) = 290`$. Take away $`13^2 = 169`$, and 121 is left."
+    },
+    {
+      "id": "tri-frame-t-3c6f3ce4",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 8 and 11, and one diagonal is 17 long. How long is the other one?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(8^2 + 11^2) = 370`$. Take away $`17^2 = 289`$, and 81 is left."
+    },
+    {
+      "id": "tri-frame-t-daa6b695",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 30 and 33, and one diagonal is 27 long. How long is the other one?",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(30^2 + 33^2) = 3978`$. Take away $`27^2 = 729`$, and 3249 is left."
+    },
+    {
+      "id": "tri-frame-t-78de3046",
+      "type": "command",
+      "prompt": "A parallelogram has the sides 9 and 13, and one diagonal is 10 long. How long is the other one?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(9^2 + 13^2) = 500`$. Take away $`10^2 = 100`$, and 400 is left."
+    },
+    {
+      "id": "tri-frame-c-9e37c333",
+      "type": "multiple-choice",
+      "prompt": "A parallelogram has the sides 8 and 9, and one diagonal is 13 long. How long is the other one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(8^2 + 9^2) = 290`$. Take away $`13^2 = 169`$, and 121 is left."
+    },
+    {
+      "id": "tri-frame-c-3c6f3ce4",
+      "type": "multiple-choice",
+      "prompt": "A parallelogram has the sides 8 and 11, and one diagonal is 17 long. How long is the other one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(8^2 + 11^2) = 370`$. Take away $`17^2 = 289`$, and 81 is left."
+    },
+    {
+      "id": "tri-frame-c-daa6b695",
+      "type": "multiple-choice",
+      "prompt": "A parallelogram has the sides 30 and 33, and one diagonal is 27 long. How long is the other one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(30^2 + 33^2) = 3978`$. Take away $`27^2 = 729`$, and 3249 is left."
+    },
+    {
+      "id": "tri-frame-c-78de3046",
+      "type": "multiple-choice",
+      "prompt": "A parallelogram has the sides 9 and 13, and one diagonal is 10 long. How long is the other one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Out in the world",
+      "difficulty": "advanced",
+      "explanation": "The squares of both diagonals together are $`2(9^2 + 13^2) = 500`$. Take away $`10^2 = 100`$, and 400 is left."
+    },
+    {
+      "id": "angle-letter-t-9e37c394",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 7x - 40`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f3d45",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-daa6b6f6",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 11 = 6x - 85`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-78de30a7",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 6x - 25`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 3x - 25`$. Add $`25`$ to both sides: $`42 = 3x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-c-9e37c394",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 7x - 40`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{20}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f3d45",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{150}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-daa6b6f6",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 11 = 6x - 85`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{127}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
@@ -29284,94 +31285,40 @@
         },
         {
           "id": "D",
-          "text": "$`x = 36`$"
+          "text": "$`x = 26`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-3c6f38b9",
+      "id": "angle-letter-c-78de30a7",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (4x + 14) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 6x - 25`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 36`$"
+          "text": "$`x = 16`$"
         },
         {
           "id": "B",
-          "text": "$`x = 24`$"
+          "text": "$`x = 14`$"
         },
         {
           "id": "C",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -8`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-daa6b26a",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 4`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 11`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 18`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 4`$. Subtract $`4`$ from both sides: $`10 = x`$. So $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-78de2c1b",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 19`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{179}{7}`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 13`$"
         },
         {
-          "id": "C",
-          "text": "$`x = 33`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = 12`$"
+          "text": "$`x = \\frac{188}{9}`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 19`$. Add $`19`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 3x - 25`$. Add $`25`$ to both sides: $`42 = 3x`$. So $`x = 14`$."
     }
   ],
   "runs": [

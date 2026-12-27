@@ -4,7 +4,7 @@ summary: "From a right triangle to the unit circle, and from there to everything
 project: angles that turn, and the circle that knows every sine
 school: Mathematics
 order: 103
-decks: [angles-and-the-unit-circle, waves, identities, trigonometric-equations]
+decks: [angles-and-the-unit-circle, waves, identities, trigonometric-equations, triangles-without-a-right-angle]
 quiz: trigonometry-quiz
 tags: [trigonometry]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what the lessons before it
 
 Draw a circle whenever a lesson talks about an angle. A rough one is enough. Most formulas of this track are something you can see on it, and then you don't have to learn them.
 
-The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart, and `verify(sin(2x) = 2sin(x)cos(x))` proves an identity. `solve(sin(x) = 1/2, 0 <= x < 2pi)` finds all angles in one turn.
+The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart, and `verify(sin(2x) = 2sin(x)cos(x))` proves an identity. `solve(sin(x) = 1/2, 0 <= x < 2pi)` finds all angles in one turn, and `triangle(a = 5, b = 7, C = 60°)` works out a whole triangle.
 
-After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, [Endless waves](/decks/generate:waves) has new waves, [Endless identities](/decks/generate:identities) has expressions to shorten, and [Endless trigonometric equations](/decks/generate:trig-equations) has equations to solve.
+After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, [Endless waves](/decks/generate:waves) has new waves, [Endless identities](/decks/generate:identities) has expressions to shorten, [Endless trigonometric equations](/decks/generate:trig-equations) has equations to solve, and [Endless triangles](/decks/generate:triangles) has new triangles.
 
 ## The path
 
@@ -97,6 +97,21 @@ After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-cir
 | TR45 | An inequality has whole stretches as its solution |
 | TR46 | "When" is a question for an equation |
 
+### Unit 5: Triangles without a right angle
+
+| Lesson | The new idea |
+|---|---|
+| TR47 | A side goes with the sine of the angle across from it |
+| TR48 | Two sides and an angle can make two triangles |
+| TR49 | Pythagoras gets a correction for every other angle |
+| TR50 | Three sides give you all angles |
+| TR51 | What you have picks the law for you |
+| TR52 | A side over its sine is the diameter of the circle around |
+| TR53 | Heron's formula is the law of cosines in disguise |
+| TR54 | A compass counts angles in its own way |
+| TR55 | Two looks from two places measure a mountain |
+| TR56 | Everything with straight sides is made of triangles |
+
 ### What comes next
 
-Triangles without a right angle, and at the end vectors and polar coordinates.
+At the end of the track, vectors and polar coordinates.
