@@ -268,6 +268,12 @@ export function power(b, e) {
       const logs = e.args.filter((f) => f.kind === 'f' && f.name === 'ln');
       if (logs.length === 1) return power(logs[0].args[0], mul(...e.args.filter((f) => f !== logs[0])));
     }
+    if (e.kind === '+') {
+      // e^(2 - ln(3)) is e^2/3
+      const isLog = (f) => f.kind === 'f' && f.name === 'ln';
+      const logs = e.args.filter((t) => isLog(t) || (t.kind === '*' && t.args.filter(isLog).length === 1));
+      if (logs.length) return mul(power(E, add(...e.args.filter((t) => !logs.includes(t)))), ...logs.map((t) => power(E, t)));
+    }
   } else if (b.key === '1') return ONE;
   else if (b.kind === '^' && isPositive(b.args[0])) return power(b.args[0], mul(b.args[1], e));
   return rawPower(b, e);

@@ -5,6 +5,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.37.0] - 2026-12-27
+
+### Added
+
+- **Algebra 2, unit 4: exponentials and logarithms**, 12 lessons, AT37 to AT48: x in the exponent, doubling and half-lives, interest and the number e, what a logarithm is, its graph, the rules for products and powers, changing the base, equations with x in the exponent or in a logarithm, decibels, pH and bits, and how long something takes.
+- **Exponentials and Logarithms**, a deck of 48 questions with typed answers, 48 more questions in the algebra 2 lesson quiz, and ten achievements.
+- **Endless logarithms**: eight kinds of questions with new numbers on every run, on the site and with `sparkquill generate logarithms`.
+- **`splitlogs` and `joinlogs` in the math tools** take logarithms apart and put them together, with the steps.
+- Two more forms for typed math answers: `split` for logarithms taken apart, and `joined` for a single logarithm.
+- `solve` handles equations with two logarithms, with different bases such as `2^(x + 1) = 3^x`, and with hidden quadratics such as `4^x - 5*2^x + 4 = 0`. It names every result that has no logarithm.
+- `asymptotes` works for exponential functions and logarithms.
+
+### Changed
+
+- `simplify` puts together logarithms of any base, and knows that `log(8)/log(2)` is 3.
+- An inequality that ends at a logarithm says what the number is as a decimal, too.
+
+### Fixed
+
+- `solve(log(x) < 2)` said `x < 100`. Now it says `0 < x < 100`, because a number has to be above 0 to have a logarithm. Only `ln` got that right before.
+- `log2(8)` and `log10(1000)` were read as a product. Now the number behind `log` is the base, and `log_2(8)` works as well.
+- `solve(x^x = 4)` gave an answer with x on both sides. Now it says that there's no exact method.
+- `solve(x^2 - e*x + 5 = 0)` ended with an error. It has no solution.
+
 ## [2.36.0] - 2026-12-27
 
 ### Added
@@ -2543,7 +2567,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...HEAD
+[2.37.0]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...v2.37.0
 [2.36.0]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...v2.36.0
 [2.35.0]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...v2.35.0
 [2.34.0]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...v2.34.0

@@ -159,6 +159,8 @@ FORM_NOTES = {
     "expanded": "That is equal to the answer, but it is not multiplied out yet.",
     "factored": "That is equal to the answer, but it is not fully factored yet.",
     "scientific": "That is equal to the answer, but it is not in scientific notation yet.",
+    "split": "That is equal to the answer, but a logarithm in it can still be taken apart.",
+    "joined": "That is equal to the answer, but it is not written as one logarithm yet.",
 }
 
 

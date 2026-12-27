@@ -73,6 +73,24 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "splitlogs",
+    "call": "splitlogs(expression)",
+    "topic": "Algebra",
+    "about": "Logarithms of products and powers taken apart.",
+    "example": "splitlogs(ln(x^2/y))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "joinlogs",
+    "call": "joinlogs(expression)",
+    "topic": "Algebra",
+    "about": "A sum of logarithms as one logarithm.",
+    "example": "joinlogs(2ln(x) - ln(y))",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "factor",
     "call": "factor(expression)",
     "topic": "Algebra",

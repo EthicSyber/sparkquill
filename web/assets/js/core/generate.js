@@ -2243,6 +2243,127 @@ function zfRoot(rng) {
   );
 }
 
+const isPowerOf = (n, b) => (n % b ? n === 1 : isPowerOf(n / b, b));
+
+function lgValue(rng) {
+  const b = rng.pick([2, 3, 4, 5, 10]);
+  const n = rng.pick([-3, -2, -1, 2, 3, 4, ...(b === 2 ? [5, 6, 7] : [])]);
+  const size = b ** abs(n);
+  const inside = n > 0 ? size : `\\frac{1}{${size}}`;
+  return whole('What is the value?', `\\log_{${b}} ${inside}`, n, [-n, size / b, b], `Which power of ${f(b)} is it? ${f(`${b}^{${n}} = ${inside}`)}.`);
+}
+
+function lgRule(rng) {
+  const show = (b, n, [u, sign, v], rule, inside) =>
+    whole('What is the value?', `\\log_{${b}} ${u} ${sign} \\log_{${b}} ${v}`, n, [n + 2, b ** n, b], `${rule}: ${f(`${inside} = ${b ** n} = ${b}^{${n}}`)}.`);
+  if (rng.int(0, 1)) {
+    const [b, n] = [rng.pick([6, 10]), rng.int(2, 3)];
+    const all = b ** n;
+    const u = rng.pick(range(2, all / 2).filter((d) => all % d === 0 && !isPowerOf(d, b)));
+    return show(b, n, [u, '+', all / u], 'A sum of logarithms is the logarithm of the product', `${u} \\cdot ${all / u}`);
+  }
+  const b = rng.pick([2, 3, 5, 10]);
+  const n = rng.int(1, b === 2 ? 5 : 3);
+  const v = rng.pick(range(2, 9).filter((d) => !isPowerOf(d, b)));
+  const u = b ** n * v;
+  return show(b, n, [u, '-', v], 'A difference of logarithms is the logarithm of the quotient', `\\frac{${u}}{${v}}`);
+}
+
+const SOLVE_X = 'Solve for x. Write your answer as x = ...';
+const wholes = (...values) => values.map((v) => [v, 1]);
+
+function lgUndo(rng) {
+  const b = rng.pick([2, 3, 4, 5, 10]);
+  const n = rng.int(2, b === 2 ? 6 : 3);
+  const c = nonzero(rng, -9, 9);
+  const inside = poly([1, c]);
+  return xIs(
+    SOLVE_X,
+    `\\log_{${b}} (${inside}) = ${n}`,
+    b ** n - c,
+    1,
+    wholes(b ** n + c, b * n - c, n ** b - c),
+    `Raise ${f(b)} to both sides: ${f(`${inside} = ${b}^{${n}} = ${b ** n}`)}.`,
+  );
+}
+
+function lgExponent(rng) {
+  const b = rng.pick([2, 3, 5, 10]);
+  const m = rng.int(1, { 2: 6, 3: 4 }[b] || 3);
+  const [a, c] = [rng.int(2, 6), nonzero(rng, -4, 4)];
+  const left = `${b}^{${poly([1, c])}}`;
+  return xIs(
+    SOLVE_X,
+    `${a} \\cdot ${left} = ${a * b ** m}`,
+    m - c,
+    1,
+    wholes(m, m + c, c - m),
+    `Divide by ${f(a)}: ${f(`${left} = ${b ** m} = ${b}^{${m}}`)}. The exponents are equal.`,
+  );
+}
+
+function lgTwo(rng) {
+  const b = rng.pick([2, 3, 6, 10]);
+  const n = { 2: () => rng.int(3, 5), 3: () => 3, 6: () => rng.int(1, 2), 10: () => 2 }[b]();
+  const all = b ** n;
+  const p = rng.pick(range(1, all - 1).filter((d) => all % d === 0 && d * d < all));
+  const q = all / p;
+  const other = poly([1, p - q]);
+  return xIs(
+    SOLVE_X,
+    `\\log_{${b}} x + \\log_{${b}} (${other}) = ${n}`,
+    q,
+    1,
+    wholes(-p, p, all),
+    `Put them together: ${f(`x(${other}) = ${all}`)}. That gives ${f(q)} and ${f(-p)}, but ${f(-p)} has no logarithm.`,
+  );
+}
+
+function lgDomain(rng) {
+  const [a, x] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9)];
+  const [more, less, orMore] = a > 0 ? ['>', '<', '\\ge'] : ['<', '>', '\\le'];
+  const turn = a < 0 ? ' Dividing by a negative number turns the sign around.' : '';
+  const name = rng.pick(['\\ln', '\\log', '\\log_2']);
+  const inside = poly([a, -a * x]);
+  return math(
+    "What's the domain? Write it like x > 1.",
+    `f(x) = ${name} (${inside})`,
+    `x ${more} ${x}`,
+    `x ${more} ${x}`,
+    [`x ${less} ${x}`, `x ${orMore} ${x}`, `x ${more} ${-x}`, `x ${less} ${-x}`],
+    `The inside has to be above 0: ${f(`${inside} > 0`)}.${turn}`,
+  );
+}
+
+function lgLevel(rng) {
+  const [b, a, c] = [rng.pick(['2', '3', '5', '0.5', '0.8', 'e']), nonzero(rng, -7, 9), nonzero(rng, -9, 9)];
+  const front = { 1: '', '-1': '-' }[a] ?? `${a} \\cdot `;
+  return math(
+    'Which horizontal asymptote does the graph have? Write it as y = ...',
+    `y = ${front}${b}^x ${c < 0 ? '-' : '+'} ${abs(c)}`,
+    `y = ${c}`,
+    `y = ${c}`,
+    [-c, a, a + c, 0, c + 1, c - 1].map((v) => `y = ${v}`),
+    `Far out to the ${b[0] === '0' ? 'right' : 'left'}, ${f(`${b}^x`)} gets close to 0, and only ${f(c)} is left.`,
+  );
+}
+
+function lgSteps(rng) {
+  const [time, n] = [rng.pick([3, 4, 5, 6, 8, 10, 12, 20]), rng.int(2, 5)];
+  const isGrowth = rng.int(0, 1);
+  const start = rng.pick(isGrowth ? [3, 5, 10, 25, 40, 100] : [3, 5, 7, 10, 25]);
+  const many = start * 2 ** n;
+  const [a, right] = isGrowth ? [start, many] : [many, start];
+  const wrong = isGrowth ? [a * 2 * n, many / 2, many * 2, a + 2 ** n] : [right * 2, a / 2, right + n, right * 4];
+  return whole(
+    `What is the value of this formula for ${f(`t = ${time * n}`)}?`,
+    `${a} \\cdot ${isGrowth ? '2' : '0.5'}^{t/${time}}`,
+    right,
+    wrong,
+    `The amount ${isGrowth ? 'doubles' : 'is cut in half'} every ${time} steps of time, and ${f(time * n)} is ${n} times ${time}. So that happens ${n} times.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -2402,6 +2523,14 @@ export const KINDS = Object.freeze({
   'zf-level': kind('rational', 'Asymptotes', 'entry', zfLevel),
   'zf-break': kind('rational', 'Asymptotes', 'intermediate', zfBreak),
   'zf-root': kind('rational', 'Equations with roots', 'intermediate', zfRoot),
+  'lg-value': kind('logarithms', 'Values', 'entry', lgValue),
+  'lg-rule': kind('logarithms', 'Rules', 'intermediate', lgRule),
+  'lg-undo': kind('logarithms', 'Equations with logarithms', 'entry', lgUndo),
+  'lg-exponent': kind('logarithms', 'Equations with x in the exponent', 'intermediate', lgExponent),
+  'lg-two': kind('logarithms', 'Equations with logarithms', 'advanced', lgTwo),
+  'lg-domain': kind('logarithms', 'Graphs', 'entry', lgDomain),
+  'lg-level': kind('logarithms', 'Graphs', 'entry', lgLevel),
+  'lg-steps': kind('logarithms', 'Growth', 'entry', lgSteps),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

@@ -4,7 +4,9 @@
     "simplest",
     "expanded",
     "factored",
-    "scientific"
+    "scientific",
+    "split",
+    "joined"
   ],
   "run": [
     {
@@ -109,6 +111,48 @@
             "tex": "x^{3} + 6x^{2} + 12x + 8"
           }
         ]
+      }
+    },
+    {
+      "line": "splitlogs(ln(x^2/y))",
+      "result": {
+        "typed": "\\operatorname{splitlogs}\\left(\\ln\\left(\\frac{x^{2}}{y}\\right)\\right)",
+        "text": "2ln(x) - ln(y)",
+        "tex": "2 \\ln\\left(x\\right) - \\ln\\left(y\\right)",
+        "steps": [
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(x^2) - ln(y)",
+            "tex": "\\ln\\left(x^{2}\\right) - \\ln\\left(y\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "2ln(x) - ln(y)",
+            "tex": "2 \\ln\\left(x\\right) - \\ln\\left(y\\right)"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
+      }
+    },
+    {
+      "line": "joinlogs(2ln(x) - ln(y))",
+      "result": {
+        "typed": "\\operatorname{joinlogs}\\left(2 \\ln\\left(x\\right) - \\ln\\left(y\\right)\\right)",
+        "text": "ln(x^2/y)",
+        "tex": "\\ln\\left(\\frac{x^{2}}{y}\\right)",
+        "steps": [
+          {
+            "say": "A number in front goes into the exponent.",
+            "text": "ln(x^2) - ln(y)",
+            "tex": "\\ln\\left(x^{2}\\right) - \\ln\\left(y\\right)"
+          },
+          {
+            "say": "A sum becomes a product, and a difference becomes a quotient.",
+            "text": "ln(x^2/y)",
+            "tex": "\\ln\\left(\\frac{x^{2}}{y}\\right)"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
       }
     },
     {
@@ -1471,6 +1515,1056 @@
       }
     },
     {
+      "line": "log2(8)",
+      "result": {
+        "typed": "\\log_{2}\\left(8\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "log10(1000)",
+      "result": {
+        "typed": "\\log_{10}\\left(1000\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "log_2(8)",
+      "result": {
+        "typed": "\\log_{2}\\left(8\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "log_3 81",
+      "result": {
+        "typed": "\\log_{3}\\left(81\\right)",
+        "text": "4",
+        "tex": "4"
+      }
+    },
+    {
+      "line": "log_b(x)",
+      "result": {
+        "typed": "\\log_{b}\\left(x\\right)",
+        "text": "log(x, b)",
+        "tex": "\\log_{b}\\left(x\\right)"
+      }
+    },
+    {
+      "line": "log_2(8, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This logarithm has two bases.",
+        "hint": "Write log_2(8) or log(8, 2)."
+      }
+    },
+    {
+      "line": "log_ab(3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This base can't be read.",
+        "hint": "Write log(8, 2) for the base-2 logarithm of 8."
+      }
+    },
+    {
+      "line": "log2 x",
+      "result": {
+        "typed": "\\log\\left(2x\\right)",
+        "text": "log(2x)",
+        "tex": "\\log\\left(2x\\right)"
+      }
+    },
+    {
+      "line": "lg2(8)",
+      "result": {
+        "typed": "\\log_{2}\\left(8\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "log(8)/log(2)",
+      "result": {
+        "typed": "\\frac{\\log\\left(8\\right)}{\\log\\left(2\\right)}",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "log(6) + log(5) - log(3)",
+      "result": {
+        "typed": "\\log\\left(6\\right) + \\log\\left(5\\right) - \\log\\left(3\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "ln(4)/2",
+      "result": {
+        "typed": "\\frac{\\ln\\left(4\\right)}{2}",
+        "text": "ln(2)",
+        "tex": "\\ln\\left(2\\right)",
+        "decimal": "0.6931471806"
+      }
+    },
+    {
+      "line": "e^(2 - ln(3))",
+      "result": {
+        "typed": "e^{2 - \\ln\\left(3\\right)}",
+        "text": "e^2/3",
+        "tex": "\\frac{e^{2}}{3}",
+        "decimal": "2.4630187"
+      }
+    },
+    {
+      "line": "log_e(e^3)",
+      "result": {
+        "typed": "\\log_{e}\\left(e^{3}\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "splitlogs(ln(x^2/y))",
+      "result": {
+        "typed": "\\operatorname{splitlogs}\\left(\\ln\\left(\\frac{x^{2}}{y}\\right)\\right)",
+        "text": "2ln(x) - ln(y)",
+        "tex": "2 \\ln\\left(x\\right) - \\ln\\left(y\\right)",
+        "steps": [
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(x^2) - ln(y)",
+            "tex": "\\ln\\left(x^{2}\\right) - \\ln\\left(y\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "2ln(x) - ln(y)",
+            "tex": "2 \\ln\\left(x\\right) - \\ln\\left(y\\right)"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
+      }
+    },
+    {
+      "line": "splitlogs(log_2(8x^3*sqrt(y)/z))",
+      "result": {
+        "typed": "\\operatorname{splitlogs}\\left(\\log_{2}\\left(\\frac{8x^{3} \\sqrt{y}}{z}\\right)\\right)",
+        "text": "3log(x, 2) + log(y, 2)/2 - log(z, 2) + 3",
+        "tex": "3 \\log_{2}\\left(x\\right) + \\frac{\\log_{2}\\left(y\\right)}{2} - \\log_{2}\\left(z\\right) + 3",
+        "steps": [
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "log(x^3, 2) + log(sqrt(y), 2) - log(z, 2) + 3",
+            "tex": "\\log_{2}\\left(x^{3}\\right) + \\log_{2}\\left(\\sqrt{y}\\right) - \\log_{2}\\left(z\\right) + 3"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "3log(x, 2) + log(y, 2)/2 - log(z, 2) + 3",
+            "tex": "3 \\log_{2}\\left(x\\right) + \\frac{\\log_{2}\\left(y\\right)}{2} - \\log_{2}\\left(z\\right) + 3"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
+      }
+    },
+    {
+      "line": "splitlogs(ln(x + 1))",
+      "result": {
+        "typed": "\\operatorname{splitlogs}\\left(\\ln\\left(x + 1\\right)\\right)",
+        "text": "ln(x + 1)",
+        "tex": "\\ln\\left(x + 1\\right)",
+        "note": "There is nothing to change here."
+      }
+    },
+    {
+      "line": "splitlogs(x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "There is no logarithm in this.",
+        "hint": "An example: splitlogs(ln(x^2/y)) or joinlogs(2ln(x) - ln(y))."
+      }
+    },
+    {
+      "line": "joinlogs(2ln(x) - ln(y))",
+      "result": {
+        "typed": "\\operatorname{joinlogs}\\left(2 \\ln\\left(x\\right) - \\ln\\left(y\\right)\\right)",
+        "text": "ln(x^2/y)",
+        "tex": "\\ln\\left(\\frac{x^{2}}{y}\\right)",
+        "steps": [
+          {
+            "say": "A number in front goes into the exponent.",
+            "text": "ln(x^2) - ln(y)",
+            "tex": "\\ln\\left(x^{2}\\right) - \\ln\\left(y\\right)"
+          },
+          {
+            "say": "A sum becomes a product, and a difference becomes a quotient.",
+            "text": "ln(x^2/y)",
+            "tex": "\\ln\\left(\\frac{x^{2}}{y}\\right)"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
+      }
+    },
+    {
+      "line": "joinlogs(3log_2(x) + log_2(5) + 4)",
+      "result": {
+        "typed": "\\operatorname{joinlogs}\\left(3 \\log_{2}\\left(x\\right) + \\log_{2}\\left(5\\right) + 4\\right)",
+        "text": "log(5x^3, 2) + 4",
+        "tex": "\\log_{2}\\left(5x^{3}\\right) + 4",
+        "steps": [
+          {
+            "say": "A number in front goes into the exponent.",
+            "text": "log(x^3, 2) + log(5, 2) + 4",
+            "tex": "\\log_{2}\\left(x^{3}\\right) + \\log_{2}\\left(5\\right) + 4"
+          },
+          {
+            "say": "A sum becomes a product, and a difference becomes a quotient.",
+            "text": "log(5x^3, 2) + 4",
+            "tex": "\\log_{2}\\left(5x^{3}\\right) + 4"
+          }
+        ],
+        "note": "This is true wherever everything inside a logarithm is above 0."
+      }
+    },
+    {
+      "line": "joinlogs(log(6) + log(5) - log(3))",
+      "result": {
+        "typed": "\\operatorname{joinlogs}\\left(\\log\\left(6\\right) + \\log\\left(5\\right) - \\log\\left(3\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "A sum becomes a product, and a difference becomes a quotient.",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "joinlogs(ln(x) + log(x))",
+      "result": {
+        "typed": "\\operatorname{joinlogs}\\left(\\ln\\left(x\\right) + \\log\\left(x\\right)\\right)",
+        "text": "ln(x) + log(x)",
+        "tex": "\\ln\\left(x\\right) + \\log\\left(x\\right)",
+        "note": "There is nothing to change here."
+      }
+    },
+    {
+      "line": "2^(x + 1) = 3^x",
+      "result": {
+        "typed": "2^{x + 1} = 3^{x}",
+        "text": "x = ln(2)/ln(3/2)",
+        "tex": "x = \\frac{\\ln\\left(2\\right)}{\\ln\\left(\\frac{3}{2}\\right)}",
+        "decimal": "1.709511291",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides, and bring the exponents to the front.",
+            "text": "ln(2)(x + 1) = x*ln(3)",
+            "tex": "\\ln\\left(2\\right) \\left(x + 1\\right) = x \\ln\\left(3\\right)"
+          },
+          {
+            "say": "Bring everything with x to one side.",
+            "text": "x*ln(3/2) = ln(2)",
+            "tex": "x \\ln\\left(\\frac{3}{2}\\right) = \\ln\\left(2\\right)"
+          },
+          {
+            "say": "Divide both sides by ln(3/2).",
+            "text": "x = ln(2)/ln(3/2)",
+            "tex": "x = \\frac{\\ln\\left(2\\right)}{\\ln\\left(\\frac{3}{2}\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "5*2^x = 3^(x + 1)",
+      "result": {
+        "typed": "5 \\cdot 2^{x} = 3^{x + 1}",
+        "text": "x = ln(5/3)/ln(3/2)",
+        "tex": "x = \\frac{\\ln\\left(\\frac{5}{3}\\right)}{\\ln\\left(\\frac{3}{2}\\right)}",
+        "decimal": "1.259851005",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides, and bring the exponents to the front.",
+            "text": "x*ln(2) + ln(5) = ln(3)(x + 1)",
+            "tex": "x \\ln\\left(2\\right) + \\ln\\left(5\\right) = \\ln\\left(3\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Bring everything with x to one side.",
+            "text": "x*ln(3/2) = ln(5/3)",
+            "tex": "x \\ln\\left(\\frac{3}{2}\\right) = \\ln\\left(\\frac{5}{3}\\right)"
+          },
+          {
+            "say": "Divide both sides by ln(3/2).",
+            "text": "x = ln(5/3)/ln(3/2)",
+            "tex": "x = \\frac{\\ln\\left(\\frac{5}{3}\\right)}{\\ln\\left(\\frac{3}{2}\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "4^x - 5*2^x + 4 = 0",
+      "result": {
+        "typed": "4^{x} - 5 \\cdot 2^{x} + 4 = 0",
+        "text": "x = 0 or x = 2",
+        "tex": "x = 0 \\text{ or } x = 2",
+        "steps": [
+          {
+            "say": "Write every power with the base 2.",
+            "text": "2^(2x) - 5*2^x + 4 = 0",
+            "tex": "2^{2x} - 5 \\cdot 2^{x} + 4 = 0"
+          },
+          {
+            "say": "Write u for 2^x.",
+            "text": "u^2 - 5u + 4 = 0",
+            "tex": "u^{2} - 5u + 4 = 0"
+          },
+          {
+            "say": "u = 1, so:",
+            "text": "2^x = 1",
+            "tex": "2^{x} = 1"
+          },
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^0",
+            "tex": "2^{x} = 2^{0}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "u = 4, so:",
+            "text": "2^x = 4",
+            "tex": "2^{x} = 4"
+          },
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^2",
+            "tex": "2^{x} = 2^{2}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3^(2x + 1) - 10*3^x + 3 = 0",
+      "result": {
+        "typed": "3^{2x + 1} - 10 \\cdot 3^{x} + 3 = 0",
+        "text": "x = -1 or x = 1",
+        "tex": "x = -1 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "A sum in an exponent is a product of powers.",
+            "text": "3*3^(2x) - 10*3^x + 3 = 0",
+            "tex": "3 \\cdot 3^{2x} - 10 \\cdot 3^{x} + 3 = 0"
+          },
+          {
+            "say": "Write u for 3^x.",
+            "text": "3u^2 - 10u + 3 = 0",
+            "tex": "3u^{2} - 10u + 3 = 0"
+          },
+          {
+            "say": "u = 3, so:",
+            "text": "3^x = 3",
+            "tex": "3^{x} = 3"
+          },
+          {
+            "say": "Write both sides as powers of 3.",
+            "text": "3^x = 3^1",
+            "tex": "3^{x} = 3^{1}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "u = 1/3, so:",
+            "text": "3^x = 1/3",
+            "tex": "3^{x} = \\frac{1}{3}"
+          },
+          {
+            "say": "Write both sides as powers of 3.",
+            "text": "3^x = 3^(-1)",
+            "tex": "3^{x} = 3^{-1}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "e^x + e^(x + 1) = 4",
+      "result": {
+        "typed": "e^{x} + e^{x + 1} = 4",
+        "text": "x = ln(4/(1 + e))",
+        "tex": "x = \\ln\\left(\\frac{4}{1 + e}\\right)",
+        "decimal": "0.0730326736",
+        "steps": [
+          {
+            "say": "Write u for e^x.",
+            "text": "e*u + u - 4 = 0",
+            "tex": "e u + u - 4 = 0"
+          },
+          {
+            "say": "u = 4/(1 + e), so:",
+            "text": "e^x = 4/(1 + e)",
+            "tex": "e^{x} = \\frac{4}{1 + e}"
+          },
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "x = ln(4/(1 + e))",
+            "tex": "x = \\ln\\left(\\frac{4}{1 + e}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^x + 2^(-x) = 5/2",
+      "result": {
+        "typed": "2^{x} + 2^{-x} = \\frac{5}{2}",
+        "text": "x = -1 or x = 1",
+        "tex": "x = -1 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "Bring everything to one side, over one denominator.",
+            "text": "(2*2^(2x) - 5*2^x + 2)/(2*2^x) = 0",
+            "tex": "\\frac{2 \\cdot 2^{2x} - 5 \\cdot 2^{x} + 2}{2 \\cdot 2^{x}} = 0"
+          },
+          {
+            "say": "A fraction is zero when its top is zero.",
+            "text": "2*2^(2x) - 5*2^x + 2 = 0",
+            "tex": "2 \\cdot 2^{2x} - 5 \\cdot 2^{x} + 2 = 0"
+          },
+          {
+            "say": "Write u for 2^x.",
+            "text": "2u^2 - 5u + 2 = 0",
+            "tex": "2u^{2} - 5u + 2 = 0"
+          },
+          {
+            "say": "u = 2, so:",
+            "text": "2^x = 2",
+            "tex": "2^{x} = 2"
+          },
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^1",
+            "tex": "2^{x} = 2^{1}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "u = 1/2, so:",
+            "text": "2^x = 1/2",
+            "tex": "2^{x} = \\frac{1}{2}"
+          },
+          {
+            "say": "Write both sides as powers of 2.",
+            "text": "2^x = 2^(-1)",
+            "tex": "2^{x} = 2^{-1}"
+          },
+          {
+            "say": "The bases are the same, so the exponents are too.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^x = 4",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "0.5^x < 0.1",
+      "result": {
+        "typed": "0.5^{x} < 0.1",
+        "text": "x > log(1/10, 1/2)",
+        "tex": "x > \\log_{\\frac{1}{2}}\\left(\\frac{1}{10}\\right)",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "x = log(1/10, 1/2)",
+            "tex": "x = \\log_{\\frac{1}{2}}\\left(\\frac{1}{10}\\right)"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "log(1/10, 1/2) is about 3.3219."
+      }
+    },
+    {
+      "line": "3*e^(x - 2) = 4*e^(x - 1)",
+      "result": {
+        "typed": "3e^{x - 2} = 4e^{x - 1}",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Write u for e^x.",
+            "text": "3u/e^2 - 4u/e = 0",
+            "tex": "\\frac{3u}{e^{2}} - \\frac{4u}{e} = 0"
+          },
+          {
+            "say": "u = 0, so:",
+            "text": "e^x = 0",
+            "tex": "e^{x} = 0"
+          },
+          {
+            "say": "A power of a positive number is never zero or negative, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2^x = 3^x",
+      "result": {
+        "typed": "2^{x} = 3^{x}",
+        "text": "x = 0",
+        "tex": "x = 0",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides, and bring the exponents to the front.",
+            "text": "x*ln(2) = x*ln(3)",
+            "tex": "x \\ln\\left(2\\right) = x \\ln\\left(3\\right)"
+          },
+          {
+            "say": "Bring everything with x to one side.",
+            "text": "x*ln(3/2) = 0",
+            "tex": "x \\ln\\left(\\frac{3}{2}\\right) = 0"
+          },
+          {
+            "say": "Divide both sides by ln(3/2).",
+            "text": "x = 0",
+            "tex": "x = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x) + log(x - 3) = 1",
+      "result": {
+        "typed": "\\log\\left(x\\right) + \\log\\left(x - 3\\right) = 1",
+        "text": "x = 5",
+        "tex": "x = 5",
+        "steps": [
+          {
+            "say": "Put the logarithms together.",
+            "text": "log(x*(x - 3)) = 1",
+            "tex": "\\log\\left(x \\left(x - 3\\right)\\right) = 1"
+          },
+          {
+            "say": "Raise 10 to both sides.",
+            "text": "x*(x - 3) = 10",
+            "tex": "x \\left(x - 3\\right) = 10"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 3x - 10 = 0",
+            "tex": "x^{2} - 3x - 10 = 0"
+          },
+          {
+            "say": "Two numbers with the product -10 and the sum -3: -5 and 2.",
+            "text": "(x + 2)(x - 5) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 5\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 2 = 0 or x - 5 = 0",
+            "tex": "x + 2 = 0 \\text{ or } x - 5 = 0"
+          },
+          {
+            "say": "x = -2 is left out: it would need the logarithm of a number that is not above 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2ln(x) = ln(x + 6)",
+      "result": {
+        "typed": "2 \\ln\\left(x\\right) = \\ln\\left(x + 6\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "Put the logarithms on each side together.",
+            "text": "ln(x^2) = ln(x + 6)",
+            "tex": "\\ln\\left(x^{2}\\right) = \\ln\\left(x + 6\\right)"
+          },
+          {
+            "say": "The logarithms are equal, so what is inside is equal, too.",
+            "text": "x^2 = x + 6",
+            "tex": "x^{2} = x + 6"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - x - 6 = 0",
+            "tex": "x^{2} - x - 6 = 0"
+          },
+          {
+            "say": "Two numbers with the product -6 and the sum -1: -3 and 2.",
+            "text": "(x + 2)(x - 3) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 2 = 0 or x - 3 = 0",
+            "tex": "x + 2 = 0 \\text{ or } x - 3 = 0"
+          },
+          {
+            "say": "x = -2 is left out: it would need the logarithm of a number that is not above 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x - 1) = log(3 - x)",
+      "result": {
+        "typed": "\\log\\left(x - 1\\right) = \\log\\left(3 - x\\right)",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "The logarithms are equal, so what is inside is equal, too.",
+            "text": "x - 1 = 3 - x",
+            "tex": "x - 1 = 3 - x"
+          },
+          {
+            "say": "Add x to both sides.",
+            "text": "2x - 1 = 3",
+            "tex": "2x - 1 = 3"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "2x = 4",
+            "tex": "2x = 4"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x, 2) + log(x, 4) = 3",
+      "result": {
+        "typed": "\\log_{2}\\left(x\\right) + \\log_{4}\\left(x\\right) = 3",
+        "text": "x = 4",
+        "tex": "x = 4",
+        "steps": [
+          {
+            "say": "Multiply both sides by 2, and write every logarithm with the base 2."
+          },
+          {
+            "say": "Put the logarithms together.",
+            "text": "log(x^3, 2) = 6",
+            "tex": "\\log_{2}\\left(x^{3}\\right) = 6"
+          },
+          {
+            "say": "Raise 2 to both sides.",
+            "text": "x^3 = 64",
+            "tex": "x^{3} = 64"
+          },
+          {
+            "say": "This is a difference of cubes, of x and 4.",
+            "text": "(x - 4)(x^2 + 4x + 16) = 0",
+            "tex": "\\left(x - 4\\right) \\left(x^{2} + 4x + 16\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 4 = 0 or x^2 + 4x + 16 = 0",
+            "tex": "x - 4 = 0 \\text{ or } x^{2} + 4x + 16 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 4 and c = 16, so b^2 - 4ac = -48."
+          },
+          {
+            "say": "That is negative, and a negative number has no real square root, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x + 1) - ln(x) = 1",
+      "result": {
+        "typed": "\\ln\\left(x + 1\\right) - \\ln\\left(x\\right) = 1",
+        "text": "x = 1/(e - 1)",
+        "tex": "x = \\frac{1}{e - 1}",
+        "decimal": "0.5819767069",
+        "steps": [
+          {
+            "say": "Put the logarithms together.",
+            "text": "ln((x + 1)/x) = 1",
+            "tex": "\\ln\\left(\\frac{x + 1}{x}\\right) = 1"
+          },
+          {
+            "say": "Raise e to both sides.",
+            "text": "(x + 1)/x = e",
+            "tex": "\\frac{x + 1}{x} = e"
+          },
+          {
+            "say": "Multiply both sides by x.",
+            "text": "x + 1 = e*x",
+            "tex": "x + 1 = e x"
+          },
+          {
+            "say": "Get x on its own.",
+            "text": "x = 1/(e - 1)",
+            "tex": "x = \\frac{1}{e - 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x) + ln(x + 1) = 0",
+      "result": {
+        "typed": "\\ln\\left(x\\right) + \\ln\\left(x + 1\\right) = 0",
+        "text": "x = (sqrt(5) - 1)/2",
+        "tex": "x = \\frac{\\sqrt{5} - 1}{2}",
+        "decimal": "0.6180339887",
+        "steps": [
+          {
+            "say": "Put the logarithms together.",
+            "text": "ln(x*(x + 1)) = 0",
+            "tex": "\\ln\\left(x \\left(x + 1\\right)\\right) = 0"
+          },
+          {
+            "say": "Only the logarithm of 1 is 0.",
+            "text": "x*(x + 1) = 1",
+            "tex": "x \\left(x + 1\\right) = 1"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 + x - 1 = 0",
+            "tex": "x^{2} + x - 1 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 1 and c = -1, so b^2 - 4ac = 5."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x = (-1 ± sqrt(5))/2",
+            "tex": "x = \\frac{-1 \\pm \\sqrt{5}}{2}"
+          },
+          {
+            "say": "x = (-1 - sqrt(5))/2 is left out: it would need the logarithm of a number that is not above 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x^2) = 2ln(x)",
+      "result": {
+        "typed": "\\ln\\left(x^{2}\\right) = 2 \\ln\\left(x\\right)",
+        "text": "x > 0",
+        "tex": "x > 0",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(-x) + ln(x) - ln(x^2) = 1",
+      "result": {
+        "typed": "\\ln\\left(-x\\right) + \\ln\\left(x\\right) - \\ln\\left(x^{2}\\right) = 1",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "No x makes everything inside the logarithms larger than 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x) < 2",
+      "result": {
+        "typed": "\\log\\left(x\\right) < 2",
+        "text": "0 < x < 100",
+        "tex": "0 < x < 100",
+        "steps": [
+          {
+            "say": "Raise the base to both sides.",
+            "text": "x = 100",
+            "tex": "x = 100"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x) + log(x - 3) < 1",
+      "result": {
+        "typed": "\\log\\left(x\\right) + \\log\\left(x - 3\\right) < 1",
+        "text": "3 < x < 5",
+        "tex": "3 < x < 5",
+        "steps": [
+          {
+            "say": "Put the logarithms together.",
+            "text": "log(x*(x - 3)) = 1",
+            "tex": "\\log\\left(x \\left(x - 3\\right)\\right) = 1"
+          },
+          {
+            "say": "Raise 10 to both sides.",
+            "text": "x*(x - 3) = 10",
+            "tex": "x \\left(x - 3\\right) = 10"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 3x - 10 = 0",
+            "tex": "x^{2} - 3x - 10 = 0"
+          },
+          {
+            "say": "Two numbers with the product -10 and the sum -3: -5 and 2.",
+            "text": "(x + 2)(x - 5) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 5\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 2 = 0 or x - 5 = 0",
+            "tex": "x + 2 = 0 \\text{ or } x - 5 = 0"
+          },
+          {
+            "say": "x = -2 is left out: it would need the logarithm of a number that is not above 0."
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(x) + x^2 = log(x) + 4",
+      "result": {
+        "typed": "\\log\\left(x\\right) + x^{2} = \\log\\left(x\\right) + 4",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
+          },
+          {
+            "say": "x = -2 does not work in the original equation, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x) + ln(x + 1) = ln(x) + ln(3)",
+      "result": {
+        "typed": "\\ln\\left(x\\right) + \\ln\\left(x + 1\\right) = \\ln\\left(x\\right) + \\ln\\left(3\\right)",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "Put the logarithms on each side together.",
+            "text": "ln(x + 1) = ln(3)",
+            "tex": "\\ln\\left(x + 1\\right) = \\ln\\left(3\\right)"
+          },
+          {
+            "say": "The logarithms are equal, so what is inside is equal, too.",
+            "text": "x + 1 = 3",
+            "tex": "x + 1 = 3"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2 - e*x + 5 = 0",
+      "result": {
+        "typed": "x^{2} - e x + 5 = 0",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -e and c = 5, so b^2 - 4ac = e^2 - 20."
+          },
+          {
+            "say": "That is negative, and a negative number has no real square root, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ln(x) = x",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "ln(x) + log(x) = 1",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "ln(x^2 + x) = 1",
+      "result": {
+        "typed": "\\ln\\left(x^{2} + x\\right) = 1",
+        "text": "x = (-1 - sqrt(1 + 4e))/2 or x = (sqrt(1 + 4e) - 1)/2",
+        "tex": "x = \\frac{-1 - \\sqrt{1 + 4e}}{2} \\text{ or } x = \\frac{\\sqrt{1 + 4e} - 1}{2}",
+        "decimal": "-2.22287023, 1.22287023",
+        "steps": [
+          {
+            "say": "Raise e to both sides.",
+            "text": "x^2 + x = e",
+            "tex": "x^{2} + x = e"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 1 and c = -e, so b^2 - 4ac = 1 + 4e."
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(3*0.5^x - 4)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(3 \\cdot 0.5^{x} - 4\\right)",
+        "text": "y = -4",
+        "tex": "y = -4",
+        "steps": [
+          {
+            "say": "Far out to the right, the power gets close to 0. What is left is the asymptote.",
+            "text": "y = -4",
+            "tex": "y = -4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(2 - e^x)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(2 - e^{x}\\right)",
+        "text": "y = 2",
+        "tex": "y = 2",
+        "steps": [
+          {
+            "say": "Far out to the left, the power gets close to 0. What is left is the asymptote.",
+            "text": "y = 2",
+            "tex": "y = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(log(x - 3) + 1)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\log\\left(x - 3\\right) + 1\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "A logarithm needs a number above 0. Where is what is inside 0?",
+            "text": "x - 3 = 0",
+            "tex": "x - 3 = 0"
+          },
+          {
+            "say": "Close to that place, the logarithm goes down without end, so there is a vertical asymptote.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(ln(4 - 2x))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\ln\\left(4 - 2x\\right)\\right)",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "A logarithm needs a number above 0. Where is what is inside 0?",
+            "text": "4 - 2x = 0",
+            "tex": "4 - 2x = 0"
+          },
+          {
+            "say": "Close to that place, the logarithm goes down without end, so there is a vertical asymptote.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(e^x + x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
+        "hint": "An example: asymptotes((2x + 1)/(x - 3))."
+      }
+    },
+    {
+      "line": "asymptotes(ln(x^2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
+        "hint": "An example: asymptotes((2x + 1)/(x - 3))."
+      }
+    },
+    {
       "line": "asymptotes((x^2 - 9)/(x^2 + 5x + 6))",
       "result": {
         "typed": "\\operatorname{asymptotes}\\left(\\frac{x^{2} - 9}{x^{2} + 5x + 6}\\right)",
@@ -1736,7 +2830,7 @@
       "line": "asymptotes(sqrt(x)/x)",
       "result": {
         "error": "SQ_MATH_UNSOLVED",
-        "message": "Asymptotes are found for a fraction of two polynomials.",
+        "message": "Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.",
         "hint": "An example: asymptotes((2x + 1)/(x - 3))."
       }
     },
@@ -8803,6 +9897,69 @@
         0
       ],
       "result": "right"
+    },
+    {
+      "call": [
+        "2ln(x) + ln(y)",
+        "ln(x^2*y)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "ln(x^2) + ln(y)",
+        "ln(x^2*y)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "log(100) + log(x)",
+        "2 + log(x)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "2 + log(x)",
+        "2 + log(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "ln(x*y^3)",
+        "ln(x) + 3ln(y)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "ln(x) + ln(y^3)",
+        "ln(x) + 3ln(y)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "3ln(y)",
+        "ln(y^3)",
+        "joined",
+        0
+      ],
+      "result": "form"
     },
     {
       "call": [

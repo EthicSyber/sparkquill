@@ -33,7 +33,9 @@ FACTS = [
     ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
     ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("zeros(x^2 - 4x + 13)", "x = 2 - 3i or x = 2 + 3i"), ("zeros(x^4 = 16)", "x = -2 or x = 2 or x = -2i or x = 2i"),
     ("asymptotes((x^2 - 9)/(x^2 + 5x + 6))", "x = -2, y = 1"), ("asymptotes((x^2 + 1)/(x - 1))", "x = 1, y = x + 1"), ("asymptotes(x^2)", "none"),
-    ("solve(x^(2/3) - x^(1/3) - 2 = 0)", "x = -1 or x = 8"), ("zeros(x^4 + 4)", "x = -1 - i or x = -1 + i or x = 1 - i or x = 1 + i"), ("sqrt(-12)", "2i*sqrt(3)"), ("isqrt(3)", "i*sqrt(3)"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
+    ("solve(x^(2/3) - x^(1/3) - 2 = 0)", "x = -1 or x = 8"), ("log2(8)", "3"), ("log_3(81)", "4"), ("log(8)/log(2)", "3"), ("splitlogs(ln(x^2/y))", "2ln(x) - ln(y)"), ("joinlogs(2ln(x) - ln(y))", "ln(x^2/y)"),
+    ("solve(2^(x + 1) = 3^x)", "x = ln(2)/ln(3/2)"), ("solve(4^x - 5*2^x + 4 = 0)", "x = 0 or x = 2"), ("solve(log(x) + log(x - 3) < 1)", "3 < x < 5"),
+    ("asymptotes(3*0.5^x - 4)", "y = -4"), ("asymptotes(ln(4 - 2x))", "x = 2"), ("zeros(x^4 + 4)", "x = -1 - i or x = -1 + i or x = 1 - i or x = 1 + i"), ("sqrt(-12)", "2i*sqrt(3)"), ("isqrt(3)", "i*sqrt(3)"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
     ("extremes(x^4 - x^2 + x)", "[-0.8846461771]"),
     ("f(x) = 2x + 1, f(3)", "7"), ("f(x) = x^2, g(x) = x + 1; f(g(2))", "9"), ("f(x) = x^2, g(x) = x + 1, g(f(2))", "5"), ("f(x) = 2x + 1, f(x) = 7", "x = 3"), ("f(x) = 2x + 1, f^-1(7)", "3"),
     ("domain((x^2 - 4)/(x - 2))", "x != 2"), ("domain(sqrt(x - 2)/(x - 5))", "2 <= x < 5 or x > 5"), ("domain(1/(x^2 + 1))", "all real numbers"), ("domain(sqrt(-1 - x^2))", "no solution"),
@@ -168,6 +170,8 @@ def typed(text):
                  (r"\begin{cases}", ""), (r"\end{cases}", "")):
         tex = tex.replace(a, b)
     tex = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", tex)
+    tex = re.sub(r"\\(log|ln)(?:_\{?(\d+)\}?)?", lambda k: f" {k[1]}{'_' + k[2] if k[2] else ''} ", tex)
+    tex = re.sub(r"\^\{([^{}]*[a-z][^{}]*)\}", r"^(\1)", tex)
     return re.sub(r"\^\{(-?\d+)\}", r"^\1", re.sub(r"\\sqrt\{([^{}]+)\}", r"sqrt(\1)", tex)).strip()
 
 
@@ -280,6 +284,18 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fn-"):
             solved = function_answer(q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("lg-"):
+            line = [typed(tex) for tex in re.findall(r"\$`.+?`\$", q["prompt"])]
+            if kind in ("lg-domain", "lg-level"):
+                solved = run(f"{'domain' if kind == 'lg-domain' else 'asymptotes'}({line[0].split('=', 1)[1]})").text
+            elif kind == "lg-steps":
+                solved = run(f"subs({line[1]}, {line[0]})").text
+            else:
+                solved = run(f"solve({line[0]})" if "=" in line[0] else line[0]).text
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
@@ -416,6 +432,23 @@ def test_fractions_are_cleared_with_the_common_denominator():
 def test_asymptotes_name_the_holes():
     assert run("asymptotes((x^2 - 9)/(x^2 + 5x + 6))").note == "The graph has a hole at (-3, 6)."
     assert "a hole" not in run("asymptotes((x - 1)/(x - 1)^2)").note
+
+
+def test_a_solution_without_a_logarithm_is_left_out():
+    answer = run("solve(log(x) + log(x - 3) = 1)")
+    assert answer.text == "x = 5"
+    assert [say for say, _ in answer.steps][-1] == "x = -2 is left out: it would need the logarithm of a number that is not above 0."
+    assert run("solve(log(x - 5) = log(3 - x))").text == "no solution"
+
+
+def test_an_unknown_base_and_exponent_is_refused():
+    with pytest.raises(MathUnsolvedError):
+        run("solve(x^x = 4)")
+
+
+def test_logarithms_have_two_forms():
+    assert [check_answer(a, "2ln(x) + ln(y)", "split") for a in ("ln(y) + 2ln(x)", "ln(x^2) + ln(y)", "ln(x)")] == ["right", "form", "wrong"]
+    assert [check_answer(a, "ln(x^2*y)", "joined") for a in ("ln(y*x^2)", "2ln(x) + ln(y)", "ln(x)")] == ["right", "form", "wrong"]
 
 
 def test_zeros_say_how_often_they_count():

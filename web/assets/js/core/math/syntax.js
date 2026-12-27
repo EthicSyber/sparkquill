@@ -16,6 +16,7 @@ const INVERSE = { sin: 'asin', cos: 'acos', tan: 'atan', sinh: 'asinh', cosh: 'a
 /** `f(x) = `, `g(t) = `: the names a function can have in a line of math, and `f^-1` for the way back. */
 export const DEFINES = /^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)([^]+)$/;
 export const BACK = /(?<![A-Za-z])([fghFGH]) ?(?:\^ ?\(? ?-1 ?\)?|\u207b\u00b9)(?= ?\()/g;
+const LOG_BASE = /([0-9]+)(?= *\()/y;
 const FUNCTION_NAME = /^[fghFGH](?:inverse)?$/;
 const CONSTANTS = { pi: 'pi', e: 'e', i: 'i', inf: 'inf', infinity: 'inf' };
 export const GREEK = Object.freeze('alpha beta gamma delta epsilon theta lambda mu rho sigma tau phi omega'.split(' '));
@@ -99,6 +100,16 @@ class Parser {
         throw new MathSyntaxError(`"${[...rest][0]}" can't be read as math.`, { details: { position: pos } });
       }
       const space = m[0][0] === ' ';
+      if (m[2] && !m[3] && ['log', 'lg'].includes(m[2].toLowerCase()) && !this.names.has(m[2])) {
+        LOG_BASE.lastIndex = TOKEN.lastIndex;
+        const base = LOG_BASE.exec(text);
+        if (base) {
+          // log2(8)
+          this.toks.push(['fn', 'log', pos, space], ['base', base[1], pos, false]);
+          pos = LOG_BASE.lastIndex;
+          continue;
+        }
+      }
       if (m[1]) this.toks.push(['num', m[1], pos, space]);
       else if (m[2]) this.word(m[2], m[3], pos, space);
       else this.toks.push(['op', m[4], pos, space]);
@@ -150,6 +161,11 @@ class Parser {
       i += n;
       const last = i >= word.length;
       const found = last && sub ? null : this.name(part);
+      if (last && !found && this.name(part)?.join() === 'fn,log') {
+        // log_2(8)
+        this.toks.push(['fn', 'log', pos, space && first], ['base', sub.slice(1), pos, false]);
+        continue;
+      }
       this.toks.push([...(found || ['sym', part + (last ? sub : '')]), pos, space && first]);
     }
   }
@@ -393,6 +409,14 @@ class Parser {
       this.take();
       power = this.unaryPower();
     }
+    let base = null;
+    if (this.peek()[0] === 'base') {
+      const text = this.take()[1];
+      const digits = /^[0-9]+$/.test(text);
+      if (digits) base = ['num', text];
+      else base = text === 'e' ? ['const', 'e'] : ['sym', text];
+      if (text.length > 1 && !digits) throw this.fail("This base can't be read.", 'Write log(8, 2) for the base-2 logarithm of 8.');
+    }
     let args;
     if (this.isOp('(')) {
       const [, closed, items] = this.group();
@@ -400,6 +424,10 @@ class Parser {
       args = items;
     } else if (this.names.has(name)) throw this.fail(`${name} needs brackets.`, `Write ${name}(...).`);
     else args = [this.argument(name === 'sqrt' || name === 'cbrt')];
+    if (base) {
+      if (args.length !== 1) throw this.fail('This logarithm has two bases.', 'Write log_2(8) or log(8, 2).');
+      args = [...args, base];
+    }
     if (FUNCTIONS.includes(name) && !this.names.has(name)) {
       const most = ['log', 'root', 'round'].includes(name) ? 2 : 1;
       if (args.length < (name === 'root' ? 2 : 1) || args.length > most) {

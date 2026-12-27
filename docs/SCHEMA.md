@@ -173,7 +173,7 @@ The player types a command or a line of code into a terminal-style prompt instea
 | `shell` | no | Prompt shown before the input, e.g. `R1#`, `$`, `PS>`, `>>>`. Up to 40 characters. The player picks one from `language` when it is missing |
 | `language` | no | `cisco-ios`, `bash`, `powershell`, `python`, `csharp`, `javascript`, `html`, `css`, `sql`, `kql` or `text`. Labels the terminal |
 | `multiline` | no | `true` when the answer takes several lines: a configuration block or a short script. The player gets a box where Enter starts a new line. Left out when it is `false` |
-| `form` | no | `math` only: how the answer has to be written, `any` (default), `simplest`, `expanded`, `factored` or `scientific` |
+| `form` | no | `math` only: how the answer has to be written, `any` (default), `simplest`, `expanded`, `factored`, `scientific`, `split` (logarithms taken apart) or `joined` (one logarithm) |
 | `tolerance` | no | `math` only: how far off a number may be, above 0 and up to 1000000 |
 | `example` | no | `regex` only: a readable answer to show the player instead of the pattern. It must be one the question accepts. Up to 500 characters |
 

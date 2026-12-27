@@ -50,6 +50,7 @@ TOPICS = (
     Topic("functions", "Endless functions", "Values, domain and range, graphs that move, one function after another, and the way back.", "math"),
     Topic("complex", "Endless complex numbers", "Add, multiply and divide with i, powers of i, equations, sizes and turns.", "math"),
     Topic("rational", "Endless zeros and fractions", "Zeros, inequalities, fractions with letters, asymptotes and equations with roots.", "math"),
+    Topic("logarithms", "Endless logarithms", "Logarithms and their rules, growth, domains, and equations with x in the exponent.", "math"),
 )
 
 
@@ -1499,6 +1500,94 @@ def _zf_root(rng: Rng) -> Made:
                  f"Square both sides: {_f(f'{inside} = {_bracket(1, -b)}^2')}. That gives {_f(str(x))} and {_f(str(other))}. For {_f(str(other))}, the right side is {_f(str(other - b))}, and a root is never negative.")
 
 
+def _is_power(n: int, b: int) -> bool:
+    while n % b == 0:
+        n //= b
+    return n == 1
+
+
+def _lg_value(rng: Rng) -> Made:
+    b = rng.pick([2, 3, 4, 5, 10])
+    n = rng.pick([-3, -2, -1, 2, 3, 4] + ([5, 6, 7] if b == 2 else []))
+    size = b ** abs(n)
+    inside = str(size) if n > 0 else f"\\frac{{1}}{{{size}}}"
+    return _whole("What is the value?", f"\\log_{{{b}}} {inside}", n, [-n, size // b, b], f"Which power of {_f(str(b))} is it? {_f(f'{b}^{{{n}}} = {inside}')}.")
+
+
+def _lg_rule(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        b, n = rng.pick([6, 10]), rng.int(2, 3)
+        whole = b ** n
+        u = rng.pick([d for d in range(2, whole // 2 + 1) if whole % d == 0 and not _is_power(d, b)])
+        v, sign, rule = whole // u, "+", "A sum of logarithms is the logarithm of the product"
+        inside = f"{u} \\cdot {v}"
+    else:
+        b = rng.pick([2, 3, 5, 10])
+        n = rng.int(1, 5 if b == 2 else 3)
+        v = rng.pick([d for d in range(2, 10) if not _is_power(d, b)])
+        u, sign, rule = b ** n * v, "-", "A difference of logarithms is the logarithm of the quotient"
+        inside = f"\\frac{{{u}}}{{{v}}}"
+    return _whole("What is the value?", f"\\log_{{{b}}} {u} {sign} \\log_{{{b}}} {v}", n, [n + 2, b ** n, b], f"{rule}: {_f(f'{inside} = {b ** n} = {b}^{{{n}}}')}.")
+
+
+def _lg_undo(rng: Rng) -> Made:
+    b = rng.pick([2, 3, 4, 5, 10])
+    n = rng.int(2, 6 if b == 2 else 3)
+    c = _nonzero(rng, -9, 9)
+    return _x_is("Solve for x. Write your answer as x = ...", f"\\log_{{{b}}} ({_poly(1, c)}) = {n}", b ** n - c, 1, [(b ** n + c, 1), (b * n - c, 1), (n ** b - c, 1)],
+                 f"Raise {_f(str(b))} to both sides: {_f(f'{_poly(1, c)} = {b}^{{{n}}} = {b ** n}')}.")
+
+
+def _lg_exponent(rng: Rng) -> Made:
+    b = rng.pick([2, 3, 5, 10])
+    m = rng.int(1, 6 if b == 2 else 4 if b == 3 else 3)
+    a, c = rng.int(2, 6), _nonzero(rng, -4, 4)
+    return _x_is("Solve for x. Write your answer as x = ...", f"{a} \\cdot {b}^{{{_poly(1, c)}}} = {a * b ** m}", m - c, 1, [(m, 1), (m + c, 1), (c - m, 1)],
+                 f"Divide by {_f(str(a))}: {_f(f'{b}^{{{_poly(1, c)}}} = {b ** m} = {b}^{{{m}}}')}. The exponents are equal.")
+
+
+def _lg_two(rng: Rng) -> Made:
+    b = rng.pick([2, 3, 6, 10])
+    n = rng.int(3, 5) if b == 2 else 3 if b == 3 else 2 if b == 10 else rng.int(1, 2)
+    whole = b ** n
+    p = rng.pick([d for d in range(1, whole) if whole % d == 0 and d * d < whole])
+    q = whole // p
+    return _x_is("Solve for x. Write your answer as x = ...", f"\\log_{{{b}}} x + \\log_{{{b}}} ({_poly(1, p - q)}) = {n}", q, 1, [(-p, 1), (p, 1), (whole, 1)],
+                 f"Put them together: {_f(f'x({_poly(1, p - q)}) = {whole}')}. That gives {_f(str(q))} and {_f(str(-p))}, but {_f(str(-p))} has no logarithm.")
+
+
+def _lg_domain(rng: Rng) -> Made:
+    a, x = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9)
+    more, less = (">", "<") if a > 0 else ("<", ">")
+    turn = " Dividing by a negative number turns the sign around." if a < 0 else ""
+    name = rng.pick(["\\ln", "\\log", "\\log_2"])
+    return _math("What's the domain? Write it like x > 1.", f"f(x) = {name} ({_poly(a, -a * x)})", f"x {more} {x}", f"x {more} {x}",
+                 [f"x {less} {x}", f"x {more}= {x}".replace(">=", "\\ge").replace("<=", "\\le"), f"x {more} {-x}", f"x {less} {-x}"], f"The inside has to be above 0: {_f(f'{_poly(a, -a * x)} > 0')}.{turn}")
+
+
+def _lg_level(rng: Rng) -> Made:
+    b, a, c = rng.pick(["2", "3", "5", "0.5", "0.8", "e"]), _nonzero(rng, -7, 9), _nonzero(rng, -9, 9)
+    front = "" if a == 1 else "-" if a == -1 else f"{a} \\cdot "
+    side = "right" if b[0] == "0" else "left"
+    return _math("Which horizontal asymptote does the graph have? Write it as y = ...", f"y = {front}{b}^x {_poly_next_number(c)}", f"y = {c}", f"y = {c}", [f"y = {v}" for v in (-c, a, a + c, 0, c + 1, c - 1)],
+                 f"Far out to the {side}, {_f(f'{b}^x')} gets close to 0, and only {_f(str(c))} is left.")
+
+
+def _lg_steps(rng: Rng) -> Made:
+    time, n = rng.pick([3, 4, 5, 6, 8, 10, 12, 20]), rng.int(2, 5)
+    if rng.int(0, 1):
+        a = rng.pick([3, 5, 10, 25, 40, 100])
+        base, right, word = "2", a * 2 ** n, "doubles"
+        wrong = [a * 2 * n, a * 2 ** (n - 1), a * 2 ** (n + 1), a + 2 ** n]
+    else:
+        right = rng.pick([3, 5, 7, 10, 25])
+        a = right * 2 ** n
+        base, word = "0.5", "is cut in half"
+        wrong = [right * 2, a // 2, right + n, right * 4]
+    return _whole(f"What is the value of this formula for {_f(f't = {time * n}')}?", f"{a} \\cdot {base}^{{t/{time}}}", right, wrong,
+                  f"The amount {word} every {time} steps of time, and {_f(str(time * n))} is {n} times {time}. So that happens {n} times.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1646,6 +1735,14 @@ KINDS: dict[str, Kind] = {
     "zf-level": Kind("rational", "Asymptotes", "entry", _zf_level),
     "zf-break": Kind("rational", "Asymptotes", "intermediate", _zf_break),
     "zf-root": Kind("rational", "Equations with roots", "intermediate", _zf_root),
+    "lg-value": Kind("logarithms", "Values", "entry", _lg_value),
+    "lg-rule": Kind("logarithms", "Rules", "intermediate", _lg_rule),
+    "lg-undo": Kind("logarithms", "Equations with logarithms", "entry", _lg_undo),
+    "lg-exponent": Kind("logarithms", "Equations with x in the exponent", "intermediate", _lg_exponent),
+    "lg-two": Kind("logarithms", "Equations with logarithms", "advanced", _lg_two),
+    "lg-domain": Kind("logarithms", "Graphs", "entry", _lg_domain),
+    "lg-level": Kind("logarithms", "Graphs", "entry", _lg_level),
+    "lg-steps": Kind("logarithms", "Growth", "entry", _lg_steps),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -24,7 +24,7 @@ from .expr import (INF, Expr, evalf, expand, from_tree, has, is_int, is_num, let
 from .syntax import parse
 
 #: How an answer has to be written: any way, or in one of these forms.
-FORMS = ("any", "simplest", "expanded", "factored", "scientific")
+FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined")
 
 
 def _lone(t) -> str | None:
@@ -435,6 +435,18 @@ def _is_scientific(t) -> bool:
     return t[0] == "pow" and t[1] == ("num", "10") and _whole(t[2]) is not None
 
 
+def _is_log(t) -> bool:
+    return t[0] == "call" and t[1] in ("ln", "log")
+
+
+def _is_split(t) -> bool:
+    """No logarithm holds a product, a quotient, a power or a root, and none has a value of its own, such as ``log(100)``."""
+    if _is_log(t):
+        inside = from_tree(t[2])
+        return inside.kind not in "*^" and not (inside.kind == "n" and inside.args[0].denominator > 1) and from_tree(t).kind == "f"
+    return all(_is_split(x) for x in t if isinstance(x, tuple))
+
+
 def in_form(t, form: str) -> bool:
     """Whether a tree is written in ``form`` (one of :data:`FORMS`)."""
     if form == "simplest":
@@ -445,6 +457,10 @@ def in_form(t, form: str) -> bool:
         return _is_factored(t)
     if form == "scientific":
         return _is_scientific(t)
+    if form == "split":
+        return _is_split(t)
+    if form == "joined":
+        return _is_log(t)
     return True
 
 
@@ -509,7 +525,7 @@ def answer_problem(accepted: str, form: str = "any") -> str | None:
         _read(t)
         if form != "any" and not in_form(t, form):
             return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",
-                    "scientific": "is not in scientific notation"}[form]
+                    "scientific": "is not in scientific notation", "split": "has a logarithm that can still be taken apart", "joined": "is not written as one logarithm"}[form]
     except MathError as err:
         return "can't be read as math: " + err.message
     return None

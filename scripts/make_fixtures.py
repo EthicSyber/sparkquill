@@ -897,6 +897,12 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+log2(8) | log10(1000) | log_2(8) | log_3 81 | log_b(x) | log_2(8, 3) | log_ab(3) | log2 x | lg2(8) | log(8)/log(2) | log(6) + log(5) - log(3) | ln(4)/2 | e^(2 - ln(3)) | log_e(e^3)
+splitlogs(ln(x^2/y)) | splitlogs(log_2(8x^3*sqrt(y)/z)) | splitlogs(ln(x + 1)) | splitlogs(x) | joinlogs(2ln(x) - ln(y)) | joinlogs(3log_2(x) + log_2(5) + 4) | joinlogs(log(6) + log(5) - log(3)) | joinlogs(ln(x) + log(x))
+2^(x + 1) = 3^x | 5*2^x = 3^(x + 1) | 4^x - 5*2^x + 4 = 0 | 3^(2x + 1) - 10*3^x + 3 = 0 | e^x + e^(x + 1) = 4 | 2^x + 2^(-x) = 5/2 | x^x = 4 | 0.5^x < 0.1 | 3*e^(x - 2) = 4*e^(x - 1) | 2^x = 3^x
+log(x) + log(x - 3) = 1 | 2ln(x) = ln(x + 6) | log(x - 1) = log(3 - x) | log(x, 2) + log(x, 4) = 3 | ln(x + 1) - ln(x) = 1 | ln(x) + ln(x + 1) = 0 | ln(x^2) = 2ln(x) | ln(-x) + ln(x) - ln(x^2) = 1
+log(x) < 2 | log(x) + log(x - 3) < 1 | log(x) + x^2 = log(x) + 4 | ln(x) + ln(x + 1) = ln(x) + ln(3) | x^2 - e*x + 5 = 0 | ln(x) = x | ln(x) + log(x) = 1 | ln(x^2 + x) = 1
+asymptotes(3*0.5^x - 4) | asymptotes(2 - e^x) | asymptotes(log(x - 3) + 1) | asymptotes(ln(4 - 2x)) | asymptotes(e^x + x) | asymptotes(ln(x^2))
 asymptotes((x^2 - 9)/(x^2 + 5x + 6)) | asymptotes(1/(x^2 + 1)) | asymptotes((x^2 + 1)/(x - 1)) | asymptotes((x^3 + 1)/(x - 1)) | asymptotes(x/x) | asymptotes(1/(1/x)) | asymptotes(x^2 + 1) | asymptotes(0/(x - 1))
 asymptotes(1/x + 1/(x + 1)) | asymptotes(1/(x^2 - 2)) | asymptotes(1/(x^3 + x + 1)) | asymptotes(x^-2 + 3) | asymptotes(sqrt(x)/x) | asymptotes(a/x) | asymptotes(1/(x - x)) | asymptotes((x - 1)/(x - 1)^2) | asymptotes(x*(x^2 - 3)/((x^2 - 3)(x + 1)))
 (x^2 - 1)/(x - 1) = x + 1 | 1/x = 1/x | 1/x + 1/(x + 1) = 5/6 | x/(x - 2) = 2/(x - 2) | x/(x + 1) = 1 | sqrt(x) = sqrt(x) | tan(x) = tan(x) | 1/(x - 1) <= 1/(x - 1) | 1/(x - 1) + x > 1/(x - 1) | 1/(x^3 + x + 1) > 2
@@ -953,6 +959,8 @@ MATH_ANSWERS = [
     ("6", "5", "any", 0), ("", "5", "any", 0), ("5 +", "5", "any", 0), ("no solution", "no solution", "any", 0), ("4 >= x > -3", "-3 < x <= 4", "any", 0), ("4 > x >= -3", "-3 < x <= 4", "any", 0),
     ("(2x)^3", "8x^3", "simplest", 0), ("x^-2", "1/x^2", "simplest", 0), ("x^-2", "1/x^2", "any", 0), ("x*sqrt(x)", "sqrt(x^3)", "simplest", 0),
     ("sqrt(x^3)", "x*sqrt(x)", "simplest", 0), ("3x*sqrt(2x)", "sqrt(18x^3)", "simplest", 0), ("(x + 1)^3", "(x + 1)^3", "simplest", 0),
+    ("2ln(x) + ln(y)", "ln(x^2*y)", "split", 0), ("ln(x^2) + ln(y)", "ln(x^2*y)", "split", 0), ("log(100) + log(x)", "2 + log(x)", "split", 0), ("2 + log(x)", "2 + log(x)", "split", 0),
+    ("ln(x*y^3)", "ln(x) + 3ln(y)", "joined", 0), ("ln(x) + ln(y^3)", "ln(x) + 3ln(y)", "joined", 0), ("3ln(y)", "ln(y^3)", "joined", 0),
     ("4.2*10^-4", "0.00042", "scientific", 0), ("4.2 x 10^-4", "0.00042", "scientific", 0), ("4.2 × 10⁻⁴", "0.00042", "scientific", 0),
     ("42*10^-5", "0.00042", "scientific", 0), ("0.00042", "0.00042", "scientific", 0), ("10^5", "100000", "scientific", 0), ("-3*10^2", "-300", "scientific", 0),
     ("[1, 2]", "[1, 2]", "any", 0),

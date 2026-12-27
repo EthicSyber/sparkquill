@@ -647,16 +647,82 @@ function clearRoot(e) {
   return e;
 }
 
-function joinLogs(x) {
+/** The number in front, the base and what is inside, for a term such as `3 log(x, 2)`, or null. */
+export function logParts(t) {
+  const [c, f] = splitCoef(t);
+  if (f.kind !== 'f' || (f.name !== 'ln' && f.name !== 'log')) return null;
+  return [c, f.name === 'ln' ? E : f.args[1], f.args[0]];
+}
+
+function joinTheLogs(x) {
   if (x.kind !== '+') return x;
-  const inside = [];
+  const groups = new Map();
   const rest = [];
   for (const t of x.args) {
-    const [c, f] = splitCoef(t);
-    if (f.kind === 'f' && f.name === 'ln') inside.push(power(f.args[0], num(c)));
+    const p = logParts(t);
+    if (p) groups.set(p[1].key, [...(groups.get(p[1].key) || []), [t, p]]);
     else rest.push(t);
   }
-  return inside.length > 1 ? add(...rest, fn('ln', mul(...inside))) : x;
+  for (const g of groups.values()) {
+    rest.push(g.length > 1 ? fn('log', mul(...g.map(([, [c, , a]]) => power(a, num(c)))), g[0][1][1]) : g[0][0]);
+  }
+  return add(...rest);
+}
+
+/** `ln(4)/2` is `ln(2)`. */
+function wholeFront(x) {
+  const p = x.kind === '*' ? logParts(x) : null;
+  if (!p || p[0].isInt || p[2].kind !== 'n') return x;
+  const a = power(p[2], num(1n, p[0].d));
+  return a.kind === 'n' ? mul(num(p[0].n), fn('log', a, p[1])) : x;
+}
+
+/** `ln(8)/ln(2)` is the logarithm of 8 with the base 2. */
+function changeBase(x) {
+  if (x.kind !== '*') return x;
+  for (const low of x.args) {
+    const b = low.kind === '^' && low.args[1].key === '-1' ? logParts(low.args[0]) : null;
+    if (!b || !b[0].is(1) || letters(b[2]).length || evalf(b[2]) === 1) continue;
+    for (const top of x.args) {
+      const a = logParts(top);
+      if (a && a[0].is(1) && a[1].key === b[1].key) return mul(...x.args.filter((t) => t !== low && t !== top), fn('log', a[2], b[2]));
+    }
+  }
+  return x;
+}
+
+/** `ln(x^2/y)` as `2 ln(x) - ln(y)`, and the steps. It is true where every piece is above zero. */
+export function splitLogs(e) {
+  const pieces = (x) => {
+    const p = x.kind === 'f' ? logParts(x) : null;
+    if (!p) return x;
+    const [top, low] = asFraction(p[2]);
+    const parts = [...factorsOf(top).map((f) => [f, 1]), ...factorsOf(low).map((f) => [f, -1])];
+    return add(...parts.filter(([f]) => f.key !== '1').map(([f, s]) => mul(num(s), fn('log', f, p[1]))));
+  };
+  const fronts = (x) => {
+    const p = x.kind === 'f' ? logParts(x) : null;
+    return p && p[2].kind === '^' ? mul(p[2].args[1], fn('log', p[2].args[0], p[1])) : x;
+  };
+  const one = mapParts(e, pieces);
+  const two = expand(mapParts(one, fronts));
+  const steps = [];
+  if (one.key !== e.key) steps.push(['A product becomes a sum, and a quotient becomes a difference.', treeOf(one)]);
+  if (two.key !== one.key) steps.push(['An exponent comes to the front.', treeOf(two)]);
+  return [two, steps];
+}
+
+/** `2 ln(x) - ln(y)` as `ln(x^2/y)`, and the steps. */
+export function joinLogs(typed) {
+  const e = expand(typed);
+  const parts = termsOf(e).map((t) => [t, logParts(t)]);
+  const isBig = (p) => p && !p[0].abs().is(1);
+  const into = parts.map(([t, p]) => (isBig(p) ? mul(num(p[0].sign), fn('log', power(p[2], num(p[0].abs())), p[1])) : t));
+  const out = parts.length > 1 ? joinTheLogs(e) : add(...into);
+  const steps = [];
+  if (parts.some(([, p]) => isBig(p))) steps.push(['A number in front goes into the exponent.', treeOf(add(...into))]);
+  if (parts.length > 1 && out.key !== e.key) steps.push(['A sum becomes a product, and a difference becomes a quotient.', treeOf(out)]);
+  return [out, steps];
 }
 
 const tanAsRatio = (x) => (x.kind === 'f' && x.name === 'tan' ? div(fn('sin', x.args[0]), fn('cos', x.args[0])) : x);
@@ -682,7 +748,13 @@ export function simplify(e) {
     );
   }
   if (names.has('tan')) forms.push(() => expand(mapParts(e, tanAsRatio)));
-  if (names.has('ln')) forms.push(() => mapParts(expand(e), joinLogs));
+  if (names.has('ln') || names.has('log')) {
+    forms.push(
+      () => mapParts(expand(e), joinTheLogs),
+      () => mapParts(e, changeBase),
+      () => mapParts(e, wholeFront),
+    );
+  }
   if (letters(e).length === 1 && !names.size) forms.push(() => factor(e));
   let best = e;
   for (const make of forms) {
@@ -1046,6 +1118,7 @@ export function solve(left, right, wanted = null) {
     out.rounded = inner.rounded.filter((v) => fitsFloat(left, right, x, v));
     return out;
   }
+  if (logEquation(left, right, x, out) || twoBases(left, right, x, out)) return out;
   let [top, low] = asFraction(f);
   if (has(low, x)) {
     if (letters(f).length === 1) [top, low] = asFraction(together(f));
@@ -1072,6 +1145,117 @@ export function solve(left, right, wanted = null) {
   out.exact = sortBy(out.exact, (e) => [letters(e).length ? Infinity : evalf(e), e.key]);
   out.rounded = out.rounded.filter((v) => fitsFloat(left, right, x, v)).sort((a, b) => a - b);
   return out;
+}
+
+const sameTree = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Solve an equation where every `x` is inside a logarithm, when these can be put together into one. */
+function logEquation(left, right, x, out) {
+  const isLog = (t) => t.kind === 'f' && (t.name === 'ln' || t.name === 'log') && has(t, x);
+  if (![...walk(sub(left, right))].some(isLog) || inOnePlace(left, right, x)) return false;
+  let logs = [];
+  let rest = ZERO;
+  let base = null;
+  for (const t of termsOf(expand(sub(left, right)))) {
+    let p = logParts(t);
+    if (p && p[1].kind === 'n') {
+      const [b, k] = rootBase(p[1].q);
+      p = [p[0].div(new Q(k)), num(b), p[2]];
+    }
+    const inside = has(t, x);
+    if (p && (p[1].key === E.key || p[1].kind === 'n') && (inside || !base || base.key === p[1].key)) {
+      logs.push(p);
+      if (inside) {
+        if (has(p[1], x) || (base && base.key !== p[1].key)) return false;
+        [, base] = p;
+      }
+    } else if (inside) return false;
+    else rest = sub(rest, t);
+  }
+  if (!base) return false;
+  for (const [c, b, a] of logs) if (b.key !== base.key) rest = sub(rest, mul(num(c), fn('log', a, b)));
+  logs = logs.filter((p) => p[1].key === base.key);
+  const times = new Q(logs.reduce((all, [c]) => (all * c.d) / gcdBig(all, c.d), 1n));
+  const twelve = new Q(12);
+  if (logs.some(([c]) => c.mul(times).abs().cmp(twelve) > 0)) return false;
+  let top = mul(...logs.filter(([c]) => c.sign > 0).map(([c, , a]) => power(a, num(c.mul(times)))));
+  let low = mul(...logs.filter(([c]) => c.sign < 0).map(([c, , a]) => power(a, num(c.mul(times).neg()))));
+  rest = simplify(mul(num(times), rest));
+  if (!has(top, x)) [top, low, rest] = [low, top, simplify(neg(rest))];
+  const say = (text, tree = null) => out.steps.push([text, tree]);
+  if (!times.is(1)) say(`Multiply both sides by ${times}, and write every logarithm with the base ${by(base)}.`);
+  let pair = [top, low];
+  if (rest.key !== '0') {
+    const whole = div(top, low);
+    if (!letters(whole).length && evalf(whole) <= 0) {
+      say(`No ${x} makes everything inside the logarithms larger than 0.`);
+      return true;
+    }
+    if (logs.length > 1) say('Put the logarithms together.', equation(fn('log', div(top, low), base), rest));
+    const value = power(base, rest);
+    say(`Raise ${by(base)} to both sides.`, equation(div(top, low), value));
+    pair = [top, mul(value, low)];
+    if (low.key !== '1') say(`Multiply both sides by ${by(low)}.`, equation(...pair));
+  } else if (low.key !== '1') {
+    const both = equation(fn('log', top, base), fn('log', low, base));
+    if (!sameTree(both, equation(left, right))) say('Put the logarithms on each side together.', both);
+    say('The logarithms are equal, so what is inside is equal, too.', equation(top, low));
+  } else {
+    say('Put the logarithms together.', equation(fn('log', top, base), ZERO));
+    say('Only the logarithm of 1 is 0.', equation(top, ONE));
+  }
+  const inner = solve(...pair, x);
+  if (inner.periodic) throw unsolved();
+  const last = out.steps.at(-1)[1];
+  out.steps.push(...inner.steps.filter((s) => !sameTree(s[1], last)));
+  if (inner.everything || inner.same) {
+    out.steps = [];
+    alwaysEqual(left, right, x, out);
+    return true;
+  }
+  const inside = [...walk(left), ...walk(right)].filter(isLog).map((t) => t.args[0]);
+  for (const e of inner.exact) {
+    if (letters(e).length || inside.every((t) => evalf(subs(t, { [x]: e })) > 1e-12)) out.exact.push(e);
+    else say(`${x} = ${by(e)} is left out: it would need the logarithm of a number that is not above 0.`);
+  }
+  out.rounded = inner.rounded.filter((v) => inside.every((t) => evalf(t, { [x]: v }) > 1e-9));
+  return true;
+}
+
+/** Solve `5 * 2^x = 3^(x + 1)`: one product of powers on each side, with `x` in the exponents only. */
+function twoBases(first, second, x, out) {
+  let [left, right] = [first, second];
+  const f = sub(left, right);
+  if (letters(f).join() !== x || inOnePlace(left, right, x) || ![...walk(f)].some((t) => t.kind === '^' && has(t.args[1], x))) return false;
+  if (left.kind === '+' || right.kind === '+' || right.key === '0') {
+    const ts = termsOf(expand(f));
+    if (ts.length !== 2) return false;
+    [left, right] = [ts[0], neg(ts[1])];
+    if (splitCoef(left)[0].sign < 0) [left, right] = [neg(left), neg(right)];
+  }
+  const sides = [];
+  for (const side of [left, right]) {
+    let total = ZERO;
+    for (const t of factorsOf(side)) {
+      if (has(t, x)) {
+        if (t.kind !== '^' || has(t.args[0], x)) return false;
+        total = add(total, mul(t.args[1], fn('ln', t.args[0])));
+      } else if (evalf(t) <= 0) return false;
+      else total = add(total, fn('ln', t));
+    }
+    sides.push(total);
+  }
+  const cs = coefficients(expand(sub(...sides)), x);
+  if (!cs || cs.length !== 2 || Math.abs(evalf(cs[1])) < 1e-12) return false;
+  const turn = evalf(simplify(cs[1])) < 0;
+  const a = simplify(turn ? neg(cs[1]) : cs[1]);
+  const b = simplify(turn ? cs[0] : neg(cs[0]));
+  out.steps.push(['Take the logarithm of both sides, and bring the exponents to the front.', equation(...sides)]);
+  out.steps.push([`Bring everything with ${x} to one side.`, equation(mul(sym(x), a), b)]);
+  const e = div(b, a);
+  out.steps.push([`Divide both sides by ${by(a)}.`, equation(sym(x), e)]);
+  out.exact = [e];
+  return true;
 }
 
 /** Both sides are the same: every number solves it, if both sides have a value there. */
@@ -1196,6 +1380,12 @@ function fitsFloat(left, right, x, v) {
 const unsolved = () => new MathUnsolvedError('SparkQuill has no exact method for this equation.', { hint: 'Try nsolve, or draw it.' });
 
 /** The exponent of `e` over the exponent of `t` when they are powers of the same base. */
+/** The exponent of `b^(2x + 1)` as the part without `x` and the part with it. */
+function splitExponent(e, x) {
+  const parts = termsOf(expand(e.args[1]));
+  return [add(...parts.filter((t) => !has(t, x))), add(...parts.filter((t) => has(t, x)))];
+}
+
 function ratio(e, t) {
   if (e.args[0].key !== t.args[0].key) return null;
   const [a, b] = [splitCoef(e.args[1]), splitCoef(t.args[1])];
@@ -1209,7 +1399,8 @@ function solveZero(f, x, out, depth) {
   if (p) return solvePoly(p, x, out);
   const cs = coefficients(f, x);
   if (cs && cs.length === 2) {
-    const e = simplify(div(expand(neg(cs[0])), cs[1]));
+    const turn = !letters(cs[1]).length && evalf(cs[1]) < 0;
+    const e = simplify(turn ? div(expand(cs[0]), expand(neg(cs[1]))) : div(expand(neg(cs[0])), cs[1]));
     out.steps.push([`Get ${x} on its own.`, equation(sym(x), e)]);
     return [e];
   }
@@ -1229,6 +1420,29 @@ function solveZero(f, x, out, depth) {
       return [];
     });
   }
+  // 4^x and 2^x are powers of the same number
+  const isPowerOf = (t) => t.kind === '^' && has(t.args[1], x) && t.args[0].kind === 'n' && t.args[0].q.sign > 0;
+  const powers = pieces.filter(isPowerOf);
+  const roots = new Map(powers.map((t) => rootBase(t.args[0].q)[0]).map((b) => [String(b), b]));
+  if (roots.size === 1 && new Set(powers.map((t) => t.args[0].key)).size > 1) {
+    const root = num([...roots.values()][0]);
+    const g = mapParts(f, (e) => (isPowerOf(e) ? power(root, expand(mul(num(rootBase(e.args[0].q)[1]), e.args[1]))) : e));
+    if (g.key !== f.key) {
+      out.steps.push([`Write every power with the base ${by(root)}.`, equation(g, ZERO)]);
+      return solveZero(g, x, out, depth + 1);
+    }
+  }
+  // 3^(x + 1) is 3 * 3^x
+  const g1 = expand(
+    mapParts(f, (e) => {
+      if (e.kind !== '^' || e.args[1].kind !== '+' || !has(e.args[1], x) || has(e.args[0], x)) return e;
+      return mul(...splitExponent(e, x).map((n) => power(e.args[0], n)));
+    }),
+  );
+  if (g1.key !== f.key) {
+    out.steps.push(['A sum in an exponent is a product of powers.', equation(g1, ZERO)]);
+    return solveZero(g1, x, out, depth + 1);
+  }
   // the same piece everywhere: solve for the piece first
   const found = new Map(pieces.filter((t) => (t.kind === 'f' || t.kind === '^') && has(t, x)).map((t) => [t.key, t]));
   for (let t of sortBy([...found.values()], (v) => [-v.key.length, v.key])) {
@@ -1237,11 +1451,14 @@ function solveZero(f, x, out, depth) {
     const isPower = t.kind === '^';
     if (isPower && !isNum(t.args[1])) {
       // e^(2x) is (e^x)^2
-      const shared = t;
-      if (pieces.some((e) => e.kind === '^' && !(ratio(e, shared) || Q1).isInt)) continue;
+      const shared = power(t.args[0], splitExponent(t, x)[1]);
+      t = shared;
+      const holds = (e) => e.kind === '^' && has(e.args[1], x);
+      const inShared = (e) => ratio(power(e.args[0], splitExponent(e, x)[1]), shared);
+      if (shared.kind !== '^' || pieces.some((e) => holds(e) && !(inShared(e) || Q1).isInt)) continue;
       g = mapParts(f, (e) => {
-        const k = e.kind === '^' ? ratio(e, shared) : null;
-        return k && k.sign ? power(u, num(k)) : e;
+        const k = holds(e) ? inShared(e) : null;
+        return k && k.sign ? mul(power(e.args[0], splitExponent(e, x)[0]), power(u, num(k))) : e;
       });
     } else if (isPower && !t.args[1].q.isInt) {
       if (t.args[0].key === x) {
@@ -1532,6 +1749,10 @@ function quadratic(a, b, c, x, out) {
     if (isNum(r) && r.q.sign < 0) {
       out.steps.push([out.every ? 'The root of a negative number has an i in it.' : 'A square is never negative, so no real number works.', null]);
     }
+    if (!isNum(r) && !letters(r).length && evalf(r) < 0) {
+      out.steps.push(['A square is never negative, so no real number works.', null]);
+      return [];
+    }
     const root = power(r, HALF);
     if (out.every || !has(root, '#i')) {
       out.steps.push(['Take the square root of both sides. There are two: plus and minus.', ['rel', '=', left, ['pm', PM_ZERO, treeOf(root)]]]);
@@ -1542,8 +1763,9 @@ function quadratic(a, b, c, x, out) {
   out.steps.push([`Here a = ${by(a)}, b = ${by(b)} and c = ${by(c)}, so b^2 - 4ac = ${by(d)}.`, null]);
   if (out.every && d.q.sign < 0) {
     out.steps.push([`That is negative, so its root has an i in it: ${by(power(d, HALF))}.`, null]);
-  } else if (isNum(d) && d.q.sign < 0) {
+  } else if (!letters(d).length && evalf(d) < 0) {
     out.steps.push(['That is negative, and a negative number has no real square root, so no real number works.', null]);
+    if (!isNum(d)) return [];
   }
   const root = power(d, HALF);
   const two = mul(num(2), a);
@@ -1653,6 +1875,7 @@ function undo(f, v, x, out, depth) {
       say(q.n === 1n ? `Raise both sides to the power ${by(num(Q1.div(q)))}.` : root, equation(f, v));
     } else if (f.kind === '^') {
       const [b, e] = f.args;
+      if (has(b, x)) throw unsolved();
       if (real && evalf(v) <= 0) {
         say('A power of a positive number is never zero or negative, so no real number works.');
         return [];
@@ -1823,7 +2046,7 @@ function borders(sides, x) {
   for (const t of sides.flatMap((side) => [...walk(side)])) {
     const [a, n] = t.args;
     const power1 = t.kind === '^' && isNum(n) && has(a, x) && (n.q.sign < 0 || n.q.d % 2n === 0n);
-    if (!power1 && !(t.kind === 'f' && t.name === 'ln' && has(t, x))) continue;
+    if (!power1 && !(t.kind === 'f' && (t.name === 'ln' || t.name === 'log') && has(a, x))) continue;
     const found = solve(a, ZERO, x);
     const may = t.kind === '^' && n.q.sign > 0;
     for (const e of [...found.exact, ...found.rounded.map((v) => num(Q.parse(decimal(v))))]) out.set(e.key, [e, may && (out.get(e.key)?.[1] ?? true)]);

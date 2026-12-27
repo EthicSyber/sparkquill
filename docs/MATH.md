@@ -82,6 +82,8 @@ When the point of the question is how the answer is written, add `form`:
 | `expanded` | multiplied out |
 | `factored` | factored all the way |
 | `scientific` | in scientific notation, such as `4.2*10^-4` |
+| `split` | with every logarithm taken apart, so `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is |
+| `joined` | a single logarithm |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
 
@@ -204,7 +206,9 @@ $ sparkquill math "f(x) = 2x + 1, f^-1(7)"
 
 `domain(sqrt(x - 2)/(x - 5))` finds the numbers you can put in, `parity(x^3 - 4x)` says whether a function is even or odd, `rate(x^2, 1, 4)` is the average rate of change, and `inverse(2x + 3)` undoes a function.
 
-The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `(3 + 2i)(1 - 4i)`. `solve` looks for real solutions. `zeros(x^2 - 4x + 13)` finds the complex ones, too, and says which of them count more than once. For a fraction of two polynomials, `asymptotes((x^2 - 9)/(x^2 + 5x + 6))` finds the lines that the graph gets close to, and the holes in it.
+The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `(3 + 2i)(1 - 4i)`. `solve` looks for real solutions. `zeros(x^2 - 4x + 13)` finds the complex ones, too, and says which of them count more than once. For a fraction of two polynomials, `asymptotes((x^2 - 9)/(x^2 + 5x + 6))` finds the lines that the graph gets close to, and the holes in it. It works for `2^x - 3` and `ln(x + 1)`, too.
+
+For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` has the base 10, and `ln(8)` the base `e`. `splitlogs(ln(x^2/y))` takes a logarithm apart, and `joinlogs(2ln(x) - ln(y))` puts them together.
 
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
 

@@ -32,4 +32,5 @@ export const TOPICS = Object.freeze([
   { id: 'functions', title: 'Endless functions', about: 'Values, domain and range, graphs that move, one function after another, and the way back.' },
   { id: 'complex', title: 'Endless complex numbers', about: 'Add, multiply and divide with i, powers of i, equations, sizes and turns.' },
   { id: 'rational', title: 'Endless zeros and fractions', about: 'Zeros, inequalities, fractions with letters, asymptotes and equations with roots.' },
+  { id: 'logarithms', title: 'Endless logarithms', about: 'Logarithms and their rules, growth, domains, and equations with x in the exponent.' },
 ]);

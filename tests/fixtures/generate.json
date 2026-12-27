@@ -19218,61 +19218,541 @@
       "explanation": "Square both sides: $`x + 10 = (x + 4)^2`$. That gives $`-1`$ and $`-6`$. For $`-6`$, the right side is $`-2`$, and a root is never negative."
     },
     {
-      "id": "angle-letter-t-9e37a78a",
+      "id": "lg-value-t-9e37a78a",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 6) = 180`$",
+      "prompt": "What is the value?\n\n$`\\log_{5} 125`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`5`$ is it? $`5^{3} = 125`$."
     },
     {
-      "id": "angle-letter-t-3c6f213b",
+      "id": "lg-value-t-3c6f213b",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (3x + 3) = 180`$",
+      "prompt": "What is the value?\n\n$`\\log_{3} \\frac{1}{3}`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "-1"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`3`$ is it? $`3^{-1} = \\frac{1}{3}`$."
     },
     {
-      "id": "angle-letter-t-daa69aec",
+      "id": "lg-value-t-daa69aec",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 5x - 57`$",
+      "prompt": "What is the value?\n\n$`\\log_{5} \\frac{1}{125}`$",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "-3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = 3x - 57`$. Add $`57`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`5`$ is it? $`5^{-3} = \\frac{1}{125}`$."
     },
     {
-      "id": "angle-letter-t-78de149d",
+      "id": "lg-value-t-78de149d",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 8x - 27`$",
+      "prompt": "What is the value?\n\n$`\\log_{2} 64`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = 4x - 27`$. Add $`27`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`2`$ is it? $`2^{6} = 64`$."
     },
     {
-      "id": "angle-letter-c-9e37a78a",
+      "id": "lg-value-c-9e37a78a",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 6) = 180`$",
+      "prompt": "What is the value?\n\n$`\\log_{5} 125`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`5`$ is it? $`5^{3} = 125`$."
+    },
+    {
+      "id": "lg-value-c-3c6f213b",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{3} \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`3`$ is it? $`3^{-1} = \\frac{1}{3}`$."
+    },
+    {
+      "id": "lg-value-c-daa69aec",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{5} \\frac{1}{125}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`5`$ is it? $`5^{-3} = \\frac{1}{125}`$."
+    },
+    {
+      "id": "lg-value-c-78de149d",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{2} 64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Values",
+      "difficulty": "entry",
+      "explanation": "Which power of $`2`$ is it? $`2^{6} = 64`$."
+    },
+    {
+      "id": "lg-rule-t-9e37a7eb",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\log_{6} 54 + \\log_{6} 4`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`54 \\cdot 4 = 216 = 6^{3}`$."
+    },
+    {
+      "id": "lg-rule-t-3c6f219c",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\log_{10} 8 + \\log_{10} 125`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`8 \\cdot 125 = 1000 = 10^{3}`$."
+    },
+    {
+      "id": "lg-rule-t-daa69b4d",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\log_{3} 45 - \\log_{3} 5`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A difference of logarithms is the logarithm of the quotient: $`\\frac{45}{5} = 9 = 3^{2}`$."
+    },
+    {
+      "id": "lg-rule-t-78de14fe",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\log_{10} 4 + \\log_{10} 25`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`4 \\cdot 25 = 100 = 10^{2}`$."
+    },
+    {
+      "id": "lg-rule-c-9e37a7eb",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{6} 54 + \\log_{6} 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`216`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`54 \\cdot 4 = 216 = 6^{3}`$."
+    },
+    {
+      "id": "lg-rule-c-3c6f219c",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{10} 8 + \\log_{10} 125`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`8 \\cdot 125 = 1000 = 10^{3}`$."
+    },
+    {
+      "id": "lg-rule-c-daa69b4d",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{3} 45 - \\log_{3} 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A difference of logarithms is the logarithm of the quotient: $`\\frac{45}{5} = 9 = 3^{2}`$."
+    },
+    {
+      "id": "lg-rule-c-78de14fe",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\log_{10} 4 + \\log_{10} 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "A sum of logarithms is the logarithm of the product: $`4 \\cdot 25 = 100 = 10^{2}`$."
+    },
+    {
+      "id": "lg-undo-t-9e37a84c",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{4} (x + 9) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 7"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`4`$ to both sides: $`x + 9 = 4^{2} = 16`$."
+    },
+    {
+      "id": "lg-undo-t-3c6f21fd",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{5} (x - 2) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 27"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`5`$ to both sides: $`x - 2 = 5^{2} = 25`$."
+    },
+    {
+      "id": "lg-undo-t-daa69bae",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} (x + 3) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 97"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`10`$ to both sides: $`x + 3 = 10^{2} = 100`$."
+    },
+    {
+      "id": "lg-undo-t-78de155f",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{2} (x + 2) = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 62"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`2`$ to both sides: $`x + 2 = 2^{6} = 64`$."
+    },
+    {
+      "id": "lg-undo-c-9e37a84c",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{4} (x + 9) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`4`$ to both sides: $`x + 9 = 4^{2} = 16`$."
+    },
+    {
+      "id": "lg-undo-c-3c6f21fd",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{5} (x - 2) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 26`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`5`$ to both sides: $`x - 2 = 5^{2} = 25`$."
+    },
+    {
+      "id": "lg-undo-c-daa69bae",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} (x + 3) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 98`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 97`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 96`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 103`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`10`$ to both sides: $`x + 3 = 10^{2} = 100`$."
+    },
+    {
+      "id": "lg-undo-c-78de155f",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{2} (x + 2) = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 62`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 66`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "Raise $`2`$ to both sides: $`x + 2 = 2^{6} = 64`$."
+    },
+    {
+      "id": "lg-exponent-t-9e37a8ad",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`6 \\cdot 5^{x - 2} = 750`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`6`$: $`5^{x - 2} = 125 = 5^{3}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-exponent-t-3c6f225e",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`6 \\cdot 10^{x - 1} = 60`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 2"
+      ],
+      "match": "math",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`6`$: $`10^{x - 1} = 10 = 10^{1}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-exponent-t-daa69c0f",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`3 \\cdot 5^{x + 3} = 375`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 0"
+      ],
+      "match": "math",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`3`$: $`5^{x + 3} = 125 = 5^{3}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-exponent-t-78de15c0",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`2 \\cdot 3^{x - 4} = 162`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 8"
+      ],
+      "match": "math",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`2`$: $`3^{x - 4} = 81 = 3^{4}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-exponent-c-9e37a8ad",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`6 \\cdot 5^{x - 2} = 750`$",
       "choices": [
         {
           "id": "A",
@@ -19280,80 +19760,80 @@
         },
         {
           "id": "B",
-          "text": "$`x = 22`$"
+          "text": "$`x = 7`$"
         },
         {
           "id": "C",
-          "text": "$`x = 20`$"
+          "text": "$`x = 4`$"
         },
         {
           "id": "D",
-          "text": "$`x = 21`$"
+          "text": "$`x = 5`$"
         }
       ],
       "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`6`$: $`5^{x - 2} = 125 = 5^{3}`$. The exponents are equal."
     },
     {
-      "id": "angle-letter-c-3c6f213b",
+      "id": "lg-exponent-c-3c6f225e",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (3x + 3) = 180`$",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`6 \\cdot 10^{x - 1} = 60`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 17`$"
+          "text": "$`x = 0`$"
         },
         {
           "id": "B",
-          "text": "$`x = -\\frac{17}{2}`$"
+          "text": "$`x = 2`$"
         },
         {
           "id": "C",
-          "text": "$`x = 15`$"
+          "text": "$`x = 3`$"
         },
         {
           "id": "D",
-          "text": "$`x = 14`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
-    },
-    {
-      "id": "angle-letter-c-daa69aec",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 5x - 57`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -18`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 19`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = \\frac{234}{7}`$"
+          "text": "$`x = -2`$"
         }
       ],
       "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = 3x - 57`$. Add $`57`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`6`$: $`10^{x - 1} = 10 = 10^{1}`$. The exponents are equal."
     },
     {
-      "id": "angle-letter-c-78de149d",
+      "id": "lg-exponent-c-daa69c0f",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 8x - 27`$",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`3 \\cdot 5^{x + 3} = 375`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`3`$: $`5^{x + 3} = 125 = 5^{3}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-exponent-c-78de15c0",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`2 \\cdot 3^{x - 4} = 162`$",
       "choices": [
         {
           "id": "A",
@@ -19361,7 +19841,807 @@
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Equations with x in the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`2`$: $`3^{x - 4} = 81 = 3^{4}`$. The exponents are equal."
+    },
+    {
+      "id": "lg-two-t-9e37a90e",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{2} x + \\log_{2} (x - 14) = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 14) = 32`$. That gives $`16`$ and $`-2`$, but $`-2`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-t-3c6f22bf",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{3} x + \\log_{3} (x - 26) = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 27"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 26) = 27`$. That gives $`27`$ and $`-1`$, but $`-1`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-t-daa69c70",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} x + \\log_{10} (x - 48) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 50"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 48) = 100`$. That gives $`50`$ and $`-2`$, but $`-2`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-t-78de1621",
+      "type": "command",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} x + \\log_{10} (x - 15) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 15) = 100`$. That gives $`20`$ and $`-5`$, but $`-5`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-c-9e37a90e",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{2} x + \\log_{2} (x - 14) = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 14) = 32`$. That gives $`16`$ and $`-2`$, but $`-2`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-c-3c6f22bf",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{3} x + \\log_{3} (x - 26) = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 26) = 27`$. That gives $`27`$ and $`-1`$, but $`-1`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-c-daa69c70",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} x + \\log_{10} (x - 48) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 49`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 48) = 100`$. That gives $`50`$ and $`-2`$, but $`-2`$ has no logarithm."
+    },
+    {
+      "id": "lg-two-c-78de1621",
+      "type": "multiple-choice",
+      "prompt": "Solve for x. Write your answer as x = ...\n\n$`\\log_{10} x + \\log_{10} (x - 15) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "Put them together: $`x(x - 15) = 100`$. That gives $`20`$ and $`-5`$, but $`-5`$ has no logarithm."
+    },
+    {
+      "id": "lg-domain-t-9e37a96f",
+      "type": "command",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log_2 (-5x - 40)`$",
+      "shell": "answer>",
+      "accept": [
+        "x < -8"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-5x - 40 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-domain-t-3c6f2320",
+      "type": "command",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\ln (2x + 10)`$",
+      "shell": "answer>",
+      "accept": [
+        "x > -5"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`2x + 10 > 0`$."
+    },
+    {
+      "id": "lg-domain-t-daa69cd1",
+      "type": "command",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log (-2x + 4)`$",
+      "shell": "answer>",
+      "accept": [
+        "x < 2"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-2x + 4 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-domain-t-78de1682",
+      "type": "command",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log_2 (-2x - 18)`$",
+      "shell": "answer>",
+      "accept": [
+        "x < -9"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-2x - 18 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-domain-c-9e37a96f",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log_2 (-5x - 40)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > -8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < -8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-5x - 40 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-domain-c-3c6f2320",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\ln (2x + 10)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x > 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x \\ge -5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > -5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`2x + 10 > 0`$."
+    },
+    {
+      "id": "lg-domain-c-daa69cd1",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log (-2x + 4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\le 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > -2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x < -2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-2x + 4 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-domain-c-78de1682",
+      "type": "multiple-choice",
+      "prompt": "What's the domain? Write it like x > 1.\n\n$`f(x) = \\log_2 (-2x - 18)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\le -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < -9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > -9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "The inside has to be above 0: $`-2x - 18 > 0`$. Dividing by a negative number turns the sign around."
+    },
+    {
+      "id": "lg-level-t-9e37a9d0",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -6 \\cdot 0.5^x - 3`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -3"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the right, $`0.5^x`$ gets close to 0, and only $`-3`$ is left."
+    },
+    {
+      "id": "lg-level-t-3c6f2381",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -4 \\cdot 5^x - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -8"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the left, $`5^x`$ gets close to 0, and only $`-8`$ is left."
+    },
+    {
+      "id": "lg-level-t-daa69d32",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = 5 \\cdot e^x - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -8"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the left, $`e^x`$ gets close to 0, and only $`-8`$ is left."
+    },
+    {
+      "id": "lg-level-t-78de16e3",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -0.5^x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -6"
+      ],
+      "match": "math",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the right, $`0.5^x`$ gets close to 0, and only $`-6`$ is left."
+    },
+    {
+      "id": "lg-level-c-9e37a9d0",
+      "type": "multiple-choice",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -6 \\cdot 0.5^x - 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the right, $`0.5^x`$ gets close to 0, and only $`-3`$ is left."
+    },
+    {
+      "id": "lg-level-c-3c6f2381",
+      "type": "multiple-choice",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -4 \\cdot 5^x - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the left, $`5^x`$ gets close to 0, and only $`-8`$ is left."
+    },
+    {
+      "id": "lg-level-c-daa69d32",
+      "type": "multiple-choice",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = 5 \\cdot e^x - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the left, $`e^x`$ gets close to 0, and only $`-8`$ is left."
+    },
+    {
+      "id": "lg-level-c-78de16e3",
+      "type": "multiple-choice",
+      "prompt": "Which horizontal asymptote does the graph have? Write it as y = ...\n\n$`y = -0.5^x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Graphs",
+      "difficulty": "entry",
+      "explanation": "Far out to the right, $`0.5^x`$ gets close to 0, and only $`-6`$ is left."
+    },
+    {
+      "id": "lg-steps-t-9e37aa31",
+      "type": "command",
+      "prompt": "What is the value of this formula for $`t = 40`$?\n\n$`3 \\cdot 2^{t/20}`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount doubles every 20 steps of time, and $`40`$ is 2 times 20. So that happens 2 times."
+    },
+    {
+      "id": "lg-steps-t-3c6f23e2",
+      "type": "command",
+      "prompt": "What is the value of this formula for $`t = 18`$?\n\n$`24 \\cdot 0.5^{t/6}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount is cut in half every 6 steps of time, and $`18`$ is 3 times 6. So that happens 3 times."
+    },
+    {
+      "id": "lg-steps-t-daa69d93",
+      "type": "command",
+      "prompt": "What is the value of this formula for $`t = 12`$?\n\n$`40 \\cdot 2^{t/4}`$",
+      "shell": "answer>",
+      "accept": [
+        "320"
+      ],
+      "match": "math",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount doubles every 4 steps of time, and $`12`$ is 3 times 4. So that happens 3 times."
+    },
+    {
+      "id": "lg-steps-t-78de1744",
+      "type": "command",
+      "prompt": "What is the value of this formula for $`t = 18`$?\n\n$`200 \\cdot 0.5^{t/6}`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount is cut in half every 6 steps of time, and $`18`$ is 3 times 6. So that happens 3 times."
+    },
+    {
+      "id": "lg-steps-c-9e37aa31",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this formula for $`t = 40`$?\n\n$`3 \\cdot 2^{t/20}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount doubles every 20 steps of time, and $`40`$ is 2 times 20. So that happens 2 times."
+    },
+    {
+      "id": "lg-steps-c-3c6f23e2",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this formula for $`t = 18`$?\n\n$`24 \\cdot 0.5^{t/6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount is cut in half every 6 steps of time, and $`18`$ is 3 times 6. So that happens 3 times."
+    },
+    {
+      "id": "lg-steps-c-daa69d93",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this formula for $`t = 12`$?\n\n$`40 \\cdot 2^{t/4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`320`$"
+        },
+        {
+          "id": "B",
+          "text": "$`240`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`330`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount doubles every 4 steps of time, and $`12`$ is 3 times 4. So that happens 3 times."
+    },
+    {
+      "id": "lg-steps-c-78de1744",
+      "type": "multiple-choice",
+      "prompt": "What is the value of this formula for $`t = 18`$?\n\n$`200 \\cdot 0.5^{t/6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth",
+      "difficulty": "entry",
+      "explanation": "The amount is cut in half every 6 steps of time, and $`18`$ is 3 times 6. So that happens 3 times."
+    },
+    {
+      "id": "angle-letter-t-9e37aa92",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (4x + 4) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 125 = 180`$. Subtract $`125`$ from both sides: $`5x = 55`$. Then divide by $`5`$: $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f2443",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 114) + (4x + 16) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-daa69df4",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 5x - 36`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 2x - 36`$. Add $`36`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-78de17a5",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-9e37aa92",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (4x + 4) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 125 = 180`$. Subtract $`125`$ from both sides: $`5x = 55`$. Then divide by $`5`$: $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f2443",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 114) + (4x + 16) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-daa69df4",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 5x - 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{105}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 2x - 36`$. Add $`36`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-78de17a5",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 13`$"
         },
         {
           "id": "C",
@@ -19369,13 +20649,13 @@
         },
         {
           "id": "D",
-          "text": "$`x = 10`$"
+          "text": "$`x = -9`$"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = 4x - 27`$. Add $`27`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
     }
   ],
   "runs": [

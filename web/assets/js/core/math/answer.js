@@ -398,11 +398,22 @@ function isScientific(t) {
   return kind === 'pow' && same(a, ['num', '10']) && wholeOf(b) !== null;
 }
 
+const isLog = (t) => t[0] === 'call' && (t[1] === 'ln' || t[1] === 'log');
+
+/** No logarithm holds a product, a quotient, a power or a root, and none has a value of its own, such as `log(100)`. */
+function isSplit(t) {
+  if (!isLog(t)) return kids(t).every(isSplit);
+  const inside = fromTree(t[2]);
+  return inside.kind !== '*' && inside.kind !== '^' && !(inside.kind === 'n' && !inside.q.isInt) && fromTree(t).kind === 'f';
+}
+
 /** Whether a tree is written in `form` (one of FORMS in ../matching.js). */
 export function inForm(t, form) {
   if (form === 'simplest') return isSimplest(t);
   if (form === 'expanded') return isExpanded(t);
   if (form === 'scientific') return isScientific(t);
+  if (form === 'split') return isSplit(t);
+  if (form === 'joined') return isLog(t);
   return form !== 'factored' || isFactored(t);
 }
 
@@ -452,6 +463,8 @@ const NOT_YET = {
   expanded: 'is not multiplied out',
   factored: 'is not fully factored',
   scientific: 'is not in scientific notation',
+  split: 'has a logarithm that can still be taken apart',
+  joined: 'is not written as one logarithm',
 };
 
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */

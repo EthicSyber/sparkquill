@@ -3857,6 +3857,1254 @@
       "answer": "D",
       "category": "AT36: Two roots, and other powers",
       "explanation": "After the first time, one root is still there."
+    },
+    {
+      "id": "at37-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens to $`y = a \\cdot b^x`$ with every step to the right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height grows by $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "The height grows by $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "The slope is multiplied by $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "The height is multiplied by $`b`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT37: x in the exponent",
+      "explanation": "That's the difference to a line, where the same number is added."
+    },
+    {
+      "id": "at37-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does $`y = 6 \\cdot 3^x`$ cut the y-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 3"
+        },
+        {
+          "id": "B",
+          "text": "At 18"
+        },
+        {
+          "id": "C",
+          "text": "At 1"
+        },
+        {
+          "id": "D",
+          "text": "At 6"
+        }
+      ],
+      "answer": "D",
+      "category": "AT37: x in the exponent",
+      "explanation": "$`3^0 = 1`$, so the height at 0 is the number in front."
+    },
+    {
+      "id": "at37-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is the same as $`2^{x + 1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 \\cdot 2^x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^x + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^x + 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT37: x in the exponent",
+      "explanation": "Adding in the exponent means multiplying the powers."
+    },
+    {
+      "id": "at37-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`y = 2^x`$ never reach 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Halving a positive number always leaves something"
+        },
+        {
+          "id": "B",
+          "text": "The base is even"
+        },
+        {
+          "id": "C",
+          "text": "It's only defined for positive $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "The curve turns before it gets there"
+        }
+      ],
+      "answer": "A",
+      "category": "AT37: x in the exponent",
+      "explanation": "The x-axis is an asymptote on the left side."
+    },
+    {
+      "id": "at38-q1",
+      "type": "multiple-choice",
+      "prompt": "Something doubles every 6 hours. What does $`\\frac{t}{6}`$ count, if $`t`$ is in hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How often it has doubled"
+        },
+        {
+          "id": "B",
+          "text": "How much is there after 6 hours"
+        },
+        {
+          "id": "C",
+          "text": "The factor for one hour"
+        },
+        {
+          "id": "D",
+          "text": "How many hours are left"
+        }
+      ],
+      "answer": "A",
+      "category": "AT38: Doubling and halving",
+      "explanation": "Every 6 hours are one step."
+    },
+    {
+      "id": "at38-q2",
+      "type": "multiple-choice",
+      "prompt": "How much is left after two half-lives?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "Half"
+        },
+        {
+          "id": "C",
+          "text": "A quarter"
+        },
+        {
+          "id": "D",
+          "text": "An eighth"
+        }
+      ],
+      "answer": "C",
+      "category": "AT38: Doubling and halving",
+      "explanation": "Half of a half."
+    },
+    {
+      "id": "at38-q3",
+      "type": "multiple-choice",
+      "prompt": "Something grows by the factor 8 every 3 years. What's the factor for one year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT38: Doubling and halving",
+      "explanation": "$`\\sqrt[3]{8} = 2`$, because $`2 \\cdot 2 \\cdot 2 = 8`$."
+    },
+    {
+      "id": "at38-q4",
+      "type": "multiple-choice",
+      "prompt": "A price rises by 50% twice. By how much does it rise altogether?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "125%"
+        },
+        {
+          "id": "B",
+          "text": "100%"
+        },
+        {
+          "id": "C",
+          "text": "150%"
+        },
+        {
+          "id": "D",
+          "text": "75%"
+        }
+      ],
+      "answer": "A",
+      "category": "AT38: Doubling and halving",
+      "explanation": "$`1.5^2 = 2.25`$, and 2.25 is 125% more."
+    },
+    {
+      "id": "at39-q1",
+      "type": "multiple-choice",
+      "prompt": "An account pays 12% a year, added monthly. What's the factor for one month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1.12"
+        },
+        {
+          "id": "B",
+          "text": "1.01"
+        },
+        {
+          "id": "C",
+          "text": "0.12"
+        },
+        {
+          "id": "D",
+          "text": "1.1"
+        }
+      ],
+      "answer": "B",
+      "category": "AT39: Interest and the number e",
+      "explanation": "A twelfth of 12% is 1%."
+    },
+    {
+      "id": "at39-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to $`(1 + \\frac{1}{n})^n`$ when $`n`$ gets larger and larger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows without a limit"
+        },
+        {
+          "id": "B",
+          "text": "It gets close to $`e`$"
+        },
+        {
+          "id": "C",
+          "text": "It gets close to 1"
+        },
+        {
+          "id": "D",
+          "text": "It gets close to 3"
+        }
+      ],
+      "answer": "B",
+      "category": "AT39: Interest and the number e",
+      "explanation": "That's where the number 2.718... comes from."
+    },
+    {
+      "id": "at39-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`K \\cdot e^{rt}`$ describe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Growth at every moment, with the yearly rate $`r`$"
+        },
+        {
+          "id": "B",
+          "text": "One payment of interest a year"
+        },
+        {
+          "id": "C",
+          "text": "Growth by the same amount each year"
+        },
+        {
+          "id": "D",
+          "text": "A loan without interest"
+        }
+      ],
+      "answer": "A",
+      "category": "AT39: Interest and the number e",
+      "explanation": "It's what's left when the payments come more and more often."
+    },
+    {
+      "id": "at39-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number, about 2.718"
+        },
+        {
+          "id": "B",
+          "text": "A letter for any base"
+        },
+        {
+          "id": "C",
+          "text": "Another name for 10"
+        },
+        {
+          "id": "D",
+          "text": "The sign of an error"
+        }
+      ],
+      "answer": "A",
+      "category": "AT39: Interest and the number e",
+      "explanation": "Like $`\\pi`$, it's a fixed number that is no fraction."
+    },
+    {
+      "id": "at40-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question does $`\\log_5 125`$ ask?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 to which power is 125?"
+        },
+        {
+          "id": "B",
+          "text": "What is 125 divided by 5?"
+        },
+        {
+          "id": "C",
+          "text": "What is 125 to the power of 5?"
+        },
+        {
+          "id": "D",
+          "text": "Which number to the power of 5 is 125?"
+        }
+      ],
+      "answer": "A",
+      "category": "AT40: The logarithm",
+      "explanation": "The answer is 3, because $`5^3 = 125`$."
+    },
+    {
+      "id": "at40-q2",
+      "type": "multiple-choice",
+      "prompt": "Which one says the same as $`4^3 = 64`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\log_4 64 = 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\log_3 64 = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\log_4 3 = 64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\log_{64} 4 = 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT40: The logarithm",
+      "explanation": "The base stays the base, and the exponent comes out."
+    },
+    {
+      "id": "at40-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\ln`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The logarithm with the base $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "The logarithm with the base 10"
+        },
+        {
+          "id": "C",
+          "text": "The logarithm with the base 2"
+        },
+        {
+          "id": "D",
+          "text": "A logarithm of a negative number"
+        }
+      ],
+      "answer": "A",
+      "category": "AT40: The logarithm",
+      "explanation": "It's the natural logarithm."
+    },
+    {
+      "id": "at40-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\log (-10)`$ have no value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No power of 10 is negative"
+        },
+        {
+          "id": "B",
+          "text": "-10 isn't a whole power of 10"
+        },
+        {
+          "id": "C",
+          "text": "The minus belongs in front"
+        },
+        {
+          "id": "D",
+          "text": "The result would be too large"
+        }
+      ],
+      "answer": "A",
+      "category": "AT40: The logarithm",
+      "explanation": "A positive base to any power is positive."
+    },
+    {
+      "id": "at41-q1",
+      "type": "multiple-choice",
+      "prompt": "Which point lies on the graph of every logarithm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT41: The graph of a logarithm",
+      "explanation": "Any base to the power of 0 is 1."
+    },
+    {
+      "id": "at41-q2",
+      "type": "multiple-choice",
+      "prompt": "Which asymptote does $`y = \\log_2 x`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The y-axis"
+        },
+        {
+          "id": "B",
+          "text": "The x-axis"
+        },
+        {
+          "id": "C",
+          "text": "The line $`y = x`$"
+        },
+        {
+          "id": "D",
+          "text": "The line $`y = 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT41: The graph of a logarithm",
+      "explanation": "There, the inside gets close to 0."
+    },
+    {
+      "id": "at41-q3",
+      "type": "multiple-choice",
+      "prompt": "A sorted list has 1,000,000 items. How many steps does a binary search need, about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1,000"
+        },
+        {
+          "id": "B",
+          "text": "500,000"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "D",
+      "category": "AT41: The graph of a logarithm",
+      "explanation": "$`\\log_2 1000000 \\approx 19.9`$"
+    },
+    {
+      "id": "at41-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the domain of $`\\ln (x - 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x \\ge 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x > 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x > 0`$"
+        },
+        {
+          "id": "D",
+          "text": "All real numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "AT41: The graph of a logarithm",
+      "explanation": "The inside has to be above 0. At 5 it's exactly 0, and that isn't enough."
+    },
+    {
+      "id": "at42-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\log u + \\log v`$, for positive numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\log (u + v)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\log u \\cdot \\log v`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\log u^v`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\log (u \\cdot v)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT42: Products become sums",
+      "explanation": "Multiplying powers adds the exponents, and logarithms are exponents."
+    },
+    {
+      "id": "at42-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\log_2 40 - \\log_2 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "35"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "$`\\log_2 35`$"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "B",
+      "category": "AT42: Products become sums",
+      "explanation": "$`\\log_2 \\frac{40}{5} = \\log_2 8`$"
+    },
+    {
+      "id": "at42-q3",
+      "type": "multiple-choice",
+      "prompt": "What can you do with $`\\log (x + 9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, there's no rule for a sum inside"
+        },
+        {
+          "id": "B",
+          "text": "Write $`\\log x + \\log 9`$"
+        },
+        {
+          "id": "C",
+          "text": "Write $`9 \\log x`$"
+        },
+        {
+          "id": "D",
+          "text": "Write $`\\log x \\cdot \\log 9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT42: Products become sums",
+      "explanation": "The rules are about products and quotients inside."
+    },
+    {
+      "id": "at42-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule for powers is behind the rule for the logarithm of a product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(b^m)^n = b^{m \\cdot n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b^0 = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`b^m \\cdot b^n = b^{m + n}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b^{-n} = \\frac{1}{b^n}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT42: Products become sums",
+      "explanation": "The exponents add up, and a logarithm is an exponent."
+    },
+    {
+      "id": "at43-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\log x^5`$, for positive $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(\\log x)^5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5 \\log x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\log 5x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\log x + 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT43: Exponents come to the front",
+      "explanation": "It's $`\\log x`$ added five times."
+    },
+    {
+      "id": "at43-q2",
+      "type": "multiple-choice",
+      "prompt": "How does $`\\ln \\sqrt{x}`$ look without the root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{\\ln x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2} \\ln x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 \\ln x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\ln \\frac{x}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT43: Exponents come to the front",
+      "explanation": "A square root is the power $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "at43-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the first step to write $`3 \\ln x + \\ln y`$ as one logarithm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Move the 3 up into the exponent"
+        },
+        {
+          "id": "B",
+          "text": "Multiply $`x`$ by 3"
+        },
+        {
+          "id": "C",
+          "text": "Add 3 to $`y`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide everything by 3"
+        }
+      ],
+      "answer": "A",
+      "category": "AT43: Exponents come to the front",
+      "explanation": "Then it's $`\\ln x^3 + \\ln y = \\ln (x^3 y)`$."
+    },
+    {
+      "id": "at43-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\log N \\approx 6.2`$. How many digits does the whole number $`N`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "62"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "B",
+      "category": "AT43: Exponents come to the front",
+      "explanation": "It's between $`10^6`$, which has 7 digits, and $`10^7`$, which has 8."
+    },
+    {
+      "id": "at44-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you type $`\\log_2 10`$ into a calculator that only has $`\\ln`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\ln 10 \\div \\ln 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\ln 2 \\div \\ln 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln 10 - \\ln 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 \\cdot \\ln 10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT44: Change the base",
+      "explanation": "The base goes below."
+    },
+    {
+      "id": "at44-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\log_8 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT44: Change the base",
+      "explanation": "With the base 2, it's 2 divided by 3."
+    },
+    {
+      "id": "at44-q3",
+      "type": "multiple-choice",
+      "prompt": "How do the graphs of $`\\log_2 x`$ and $`\\log_{10} x`$ differ?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One is the other, moved to the side"
+        },
+        {
+          "id": "B",
+          "text": "One is the other, stretched in height"
+        },
+        {
+          "id": "C",
+          "text": "They cross in ten places"
+        },
+        {
+          "id": "D",
+          "text": "One of them has no asymptote"
+        }
+      ],
+      "answer": "B",
+      "category": "AT44: Change the base",
+      "explanation": "Changing the base divides by a fixed number."
+    },
+    {
+      "id": "at44-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do programmers write $`\\log n`$ without a base when they count steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Another base only changes a constant factor"
+        },
+        {
+          "id": "B",
+          "text": "The base is always 10"
+        },
+        {
+          "id": "C",
+          "text": "The base doesn't matter for $`n = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "They only mean whole numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "AT44: Change the base",
+      "explanation": "And a constant factor doesn't change how the steps grow."
+    },
+    {
+      "id": "at45-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first step for $`7 \\cdot 2^x = 90`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the logarithm of 7"
+        },
+        {
+          "id": "B",
+          "text": "Write $`14^x = 90`$"
+        },
+        {
+          "id": "C",
+          "text": "Subtract 7"
+        },
+        {
+          "id": "D",
+          "text": "Divide by 7"
+        }
+      ],
+      "answer": "D",
+      "category": "AT45: Solve for the exponent",
+      "explanation": "The power has to stand alone before you take the logarithm."
+    },
+    {
+      "id": "at45-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the logarithm of both sides turn $`3^x = 5^{x - 1}`$ into?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A quadratic equation"
+        },
+        {
+          "id": "B",
+          "text": "An equation without $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "A system of equations"
+        },
+        {
+          "id": "D",
+          "text": "A linear equation"
+        }
+      ],
+      "answer": "D",
+      "category": "AT45: Solve for the exponent",
+      "explanation": "Both exponents come to the front, and $`\\ln 3`$ and $`\\ln 5`$ are just numbers."
+    },
+    {
+      "id": "at45-q3",
+      "type": "multiple-choice",
+      "prompt": "You divide $`x \\ln 0.8 < \\ln 0.1`$ by $`\\ln 0.8`$. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing special"
+        },
+        {
+          "id": "B",
+          "text": "The right side becomes 0"
+        },
+        {
+          "id": "C",
+          "text": "It has no solution"
+        },
+        {
+          "id": "D",
+          "text": "The sign turns around"
+        }
+      ],
+      "answer": "D",
+      "category": "AT45: Solve for the exponent",
+      "explanation": "The logarithm of a number below 1 is negative."
+    },
+    {
+      "id": "at45-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you write $`u`$ for in $`e^{2x} + e^x - 6 = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT45: Solve for the exponent",
+      "explanation": "Then $`e^{2x}`$ is $`u^2`$, and you get $`u^2 + u - 6 = 0`$."
+    },
+    {
+      "id": "at46-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you undo $`\\log_3`$ in $`\\log_3 x = 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Raise 3 to both sides"
+        },
+        {
+          "id": "B",
+          "text": "Divide both sides by 3"
+        },
+        {
+          "id": "C",
+          "text": "Raise both sides to the power 3"
+        },
+        {
+          "id": "D",
+          "text": "Take the third root"
+        }
+      ],
+      "answer": "A",
+      "category": "AT46: Equations with logarithms",
+      "explanation": "That gives $`x = 3^4 = 81`$."
+    },
+    {
+      "id": "at46-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you have to test the solutions of an equation with two logarithms?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Logarithms are always rounded"
+        },
+        {
+          "id": "B",
+          "text": "The base could be wrong"
+        },
+        {
+          "id": "C",
+          "text": "Putting them together allows numbers that weren't allowed before"
+        },
+        {
+          "id": "D",
+          "text": "There are always two solutions"
+        }
+      ],
+      "answer": "C",
+      "category": "AT46: Equations with logarithms",
+      "explanation": "A product of two negative numbers is positive, so it has a logarithm."
+    },
+    {
+      "id": "at46-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\log x + \\log (x - 9) = 1`$ leads to 10 and -1. What's the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10 and -1"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them"
+        }
+      ],
+      "answer": "B",
+      "category": "AT46: Equations with logarithms",
+      "explanation": "-1 has no logarithm."
+    },
+    {
+      "id": "at46-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\ln a = \\ln b`$. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a = e^b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a - b = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a = -b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a = b`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT46: Equations with logarithms",
+      "explanation": "Different numbers have different logarithms."
+    },
+    {
+      "id": "at47-q1",
+      "type": "multiple-choice",
+      "prompt": "What does one step on a logarithmic scale stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same amount every time"
+        },
+        {
+          "id": "B",
+          "text": "The same factor every time"
+        },
+        {
+          "id": "C",
+          "text": "A tenth of the largest value"
+        },
+        {
+          "id": "D",
+          "text": "Twice the step before it"
+        }
+      ],
+      "answer": "B",
+      "category": "AT47: Scales that count zeros",
+      "explanation": "For base 10, it's the factor 10."
+    },
+    {
+      "id": "at47-q2",
+      "type": "multiple-choice",
+      "prompt": "A sound gets 20 dB louder. By which factor does its power grow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "100"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "AT47: Scales that count zeros",
+      "explanation": "Every 10 dB are a factor of 10."
+    },
+    {
+      "id": "at47-q3",
+      "type": "multiple-choice",
+      "prompt": "How many times as acidic is pH 2 as pH 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1,000 times"
+        },
+        {
+          "id": "B",
+          "text": "3 times"
+        },
+        {
+          "id": "C",
+          "text": "2.5 times"
+        },
+        {
+          "id": "D",
+          "text": "300 times"
+        }
+      ],
+      "answer": "A",
+      "category": "AT47: Scales that count zeros",
+      "explanation": "3 steps, and each is a factor of 10."
+    },
+    {
+      "id": "at47-q4",
+      "type": "multiple-choice",
+      "prompt": "How many possibilities does one more bit of entropy give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One more"
+        },
+        {
+          "id": "B",
+          "text": "10 times as many"
+        },
+        {
+          "id": "C",
+          "text": "Twice as many"
+        },
+        {
+          "id": "D",
+          "text": "The same number"
+        }
+      ],
+      "answer": "C",
+      "category": "AT47: Scales that count zeros",
+      "explanation": "$`2^{n + 1} = 2 \\cdot 2^n`$"
+    },
+    {
+      "id": "at48-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find $`b`$ in $`y = a \\cdot b^x`$ from two points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract the heights"
+        },
+        {
+          "id": "B",
+          "text": "Multiply the heights"
+        },
+        {
+          "id": "C",
+          "text": "Divide the heights, then take a root"
+        },
+        {
+          "id": "D",
+          "text": "Divide the heights by the distance"
+        }
+      ],
+      "answer": "C",
+      "category": "AT48: How long does it take?",
+      "explanation": "$`a`$ cancels out, and $`b`$ to the power of the distance is left."
+    },
+    {
+      "id": "at48-q2",
+      "type": "multiple-choice",
+      "prompt": "Money doubles in 12 years. How long until there's 8 times as much?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48 years"
+        },
+        {
+          "id": "B",
+          "text": "96 years"
+        },
+        {
+          "id": "C",
+          "text": "36 years"
+        },
+        {
+          "id": "D",
+          "text": "24 years"
+        }
+      ],
+      "answer": "C",
+      "category": "AT48: How long does it take?",
+      "explanation": "$`8 = 2^3`$, so it doubles three times."
+    },
+    {
+      "id": "at48-q3",
+      "type": "multiple-choice",
+      "prompt": "What can you estimate with 70 divided by the percentage?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The factor for one year"
+        },
+        {
+          "id": "B",
+          "text": "The time until something doubles"
+        },
+        {
+          "id": "C",
+          "text": "The interest after 70 years"
+        },
+        {
+          "id": "D",
+          "text": "The half-life of carbon-14"
+        }
+      ],
+      "answer": "B",
+      "category": "AT48: How long does it take?",
+      "explanation": "It works because $`\\ln 2`$ is about 0.7."
+    },
+    {
+      "id": "at48-q4",
+      "type": "multiple-choice",
+      "prompt": "Coffee cools in a room of 21 °C. What shrinks by the same factor in every minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The temperature in °C"
+        },
+        {
+          "id": "B",
+          "text": "The temperature of the room"
+        },
+        {
+          "id": "C",
+          "text": "The number of minutes that are left"
+        },
+        {
+          "id": "D",
+          "text": "The difference to the temperature of the room"
+        }
+      ],
+      "answer": "D",
+      "category": "AT48: How long does it take?",
+      "explanation": "That's why the asymptote is at 21, and not at 0."
     }
   ]
 }

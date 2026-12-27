@@ -297,6 +297,24 @@ def t_simplify(e):
     return Answer(out, steps, note)
 
 
+def t_splitlogs(e):
+    return _logs_tool(e, al.split_logs)
+
+
+def t_joinlogs(e):
+    return _logs_tool(e, al.join_logs)
+
+
+def _logs_tool(e, change):
+    e = _expr(e)
+    if not any(al.log_parts(k) for k in al.walk(e)):
+        raise MathUnsolvedError("There is no logarithm in this.", hint="An example: splitlogs(ln(x^2/y)) or joinlogs(2ln(x) - ln(y)).")
+    out, steps = change(e)
+    names = letters(out)
+    note = "This is true wherever everything inside a logarithm is above 0." if names and steps else ""
+    return Answer(out, steps, note if steps else "There is nothing to change here.")
+
+
 def t_decimal(e, digits=None):
     n = _int(digits) if digits is not None else 10
     if not 1 <= n <= 15:
@@ -458,6 +476,9 @@ def t_solve(first, *rest):
         raise MathSyntaxError("This needs an equation, such as 2x + 3 = 11.")
     s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
     note = "n is any whole number." if s.periodic else ""
+    if s.ranges:
+        ends = {e.key: e for r in s.ranges for e in r[:2] if not letters(e) and any(k.kind == "f" and k.name in ("ln", "log") for k in al.walk(e))}
+        note = " and ".join(f"{to_text(tree_of(e))} is about {decimal(evalf(e), 5)}" for e in ends.values()) + ("." if ends else "")
     return Answer(s, s.steps, note)
 
 
@@ -679,7 +700,37 @@ def _two_polys(t, x: str) -> tuple[list[Q], list[Q]]:
             for _ in range(_int(n)):
                 up, down = al.poly_mul(up, top), al.poly_mul(down, low)
             return up, down
-    raise MathUnsolvedError("Asymptotes are found for a fraction of two polynomials.", hint="An example: asymptotes((2x + 1)/(x - 3)).")
+    raise MathUnsolvedError("Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.", hint="An example: asymptotes((2x + 1)/(x - 3)).")
+
+
+def _curve_line(t, x: str) -> Answer | None:
+    """The one asymptote of ``a * b^(mx + n) + c`` and of ``a * log(mx + n) + c``."""
+    try:
+        e = expand(from_tree(t))
+    except MathError:
+        return None
+    bent = [p for p in (e.args if e.kind == "+" else (e,)) if has(p, x)]
+    if len(bent) != 1:
+        return None
+    pieces = [f for f in (bent[0].args if bent[0].kind == "*" else bent) if has(f, x)]
+    if len(pieces) != 1:
+        return None
+    f = pieces[0]
+    if f.kind == "^" and not has(f.args[0], x):
+        p = al.poly_of(f.args[1], x)
+        if not p or len(p) != 2 or evalf(f.args[0]) <= 0:
+            return None
+        end = al.equation(sym("y"), simplify(sub(e, bent[0])))
+        to = "left" if (evalf(f.args[0]) > 1) == (p[1] > 0) else "right"
+        return Answer(end, [(f"Far out to the {to}, the power gets close to 0. What is left is the asymptote.", end)])
+    if f.kind == "f" and f.name in ("ln", "log") and not has(f.args[-1] if f.name == "log" else ZERO, x):
+        p = al.poly_of(f.args[0], x)
+        if not p or len(p) != 2:
+            return None
+        edge = al.equation(sym(x), num(-p[0] / p[1]))
+        return Answer(edge, [("A logarithm needs a number above 0. Where is what is inside 0?", al.equation(f.args[0], ZERO)),
+                             ("Close to that place, the logarithm goes down without end, so there is a vertical asymptote.", edge)])
+    return None
 
 
 def t_asymptotes(t):
@@ -690,6 +741,9 @@ def t_asymptotes(t):
     if len(names) > 1:
         raise MathUnsolvedError("Asymptotes are found for one letter.")
     x = names.pop() if names else "x"
+    curve = _curve_line(t, x)
+    if curve:
+        return curve
     top, low = _two_polys(t, x)
     shared = al.poly_gcd(top, low) if any(top) else al.primitive(low)[1]
     c, p = al.primitive(al.poly_div(top, shared)[0])
@@ -1543,6 +1597,8 @@ TOOLS = (
     _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", t_base, 2),
     _t(0, "contfrac(number)", "A fraction as a continued fraction.", "contfrac(415/93)", t_contfrac, 1),
     _t(1, "expand(expression)", "Brackets multiplied out.", "expand((x + 2)^3)", t_expand, 1),
+    _t(1, "splitlogs(expression)", "Logarithms of products and powers taken apart.", "splitlogs(ln(x^2/y))", t_splitlogs, 1),
+    _t(1, "joinlogs(expression)", "A sum of logarithms as one logarithm.", "joinlogs(2ln(x) - ln(y))", t_joinlogs, 1),
     _t(1, "factor(expression)", "A product of factors that can't be split further.", "factor(6x^2 + 5x - 6)", t_factor, 1),
     _t(1, "together(expression)", "One fraction, with common factors divided out.", "together(1/x + 1/(x + 1))", lambda e: al.together(_expr(e)), 1),
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),

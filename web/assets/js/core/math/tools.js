@@ -15,7 +15,7 @@ import * as nt from './numbers.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
-  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, termsOf, treeOf, writtenTerms } from './expr.js';
+  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
 import { BACK, DEFINES, MAX_MATH, parse, plainInput, same, toTex, toText } from './syntax.js';
 
@@ -372,7 +372,14 @@ function solveTool(first, ...rest) {
   const eq = isExpr(first) ? new Rel('=', first, ZERO) : first;
   if (!(eq instanceof Rel)) throw new MathSyntaxError('This needs an equation, such as 2x + 3 = 11.');
   const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
-  return new Answer(s, { steps: s.steps, note: s.periodic ? 'n is any whole number.' : '' });
+  let note = s.periodic ? 'n is any whole number.' : '';
+  if (s.ranges?.length) {
+    const isLog = (k) => k.kind === 'f' && (k.name === 'ln' || k.name === 'log');
+    const ends = new Map(s.ranges.flatMap((r) => r.slice(0, 2)).map((e) => [e.key, e]));
+    const shown = [...ends.values()].filter((e) => !letters(e).length && [...walk(e)].some(isLog));
+    note = shown.map((e) => `${toText(treeOf(e))} is about ${decimal(evalf(e), 5)}`).join(' and ') + (shown.length ? '.' : '');
+  }
+  return new Answer(s, { steps: s.steps, note });
 }
 
 function scientific(v, digits = null) {
@@ -567,7 +574,9 @@ function withoutPoints(s) {
 const BIG_POWER = 40;
 
 const notTwoPolys = () =>
-  new MathUnsolvedError('Asymptotes are found for a fraction of two polynomials.', { hint: 'An example: asymptotes((2x + 1)/(x - 3)).' });
+  new MathUnsolvedError('Asymptotes are found for a fraction of two polynomials, a power such as 2^x, and a logarithm.', {
+    hint: 'An example: asymptotes((2x + 1)/(x - 3)).',
+  });
 
 /** A tree as one polynomial over another. Nothing is canceled, so every place without a value is still there. */
 function twoPolys(t, x) {
@@ -614,12 +623,58 @@ function twoPolys(t, x) {
   throw notTwoPolys();
 }
 
+/** The one asymptote of `a * b^(mx + n) + c` and of `a * log(mx + n) + c`, or null. */
+function curveLine(t, x) {
+  let e;
+  try {
+    e = expand(fromTree(t));
+  } catch (err) {
+    if (err instanceof MathError) return null;
+    throw err;
+  }
+  const bent = (e.kind === '+' ? e.args : [e]).filter((p) => has(p, x));
+  if (bent.length !== 1) return null;
+  const pieces = (bent[0].kind === '*' ? bent[0].args : bent).filter((f) => has(f, x));
+  if (pieces.length !== 1) return null;
+  const [f] = pieces;
+  if (f.kind === '^' && !has(f.args[0], x)) {
+    const p = al.polyOf(f.args[1], x);
+    if (!p || p.length !== 2 || evalf(f.args[0]) <= 0) return null;
+    const end = al.equation(sym('y'), simplify(sub(e, bent[0])));
+    const to = evalf(f.args[0]) > 1 === p[1].sign > 0 ? 'left' : 'right';
+    return new Answer(end, { steps: [[`Far out to the ${to}, the power gets close to 0. What is left is the asymptote.`, end]] });
+  }
+  if (f.kind === 'f' && (f.name === 'ln' || (f.name === 'log' && !has(f.args[1], x)))) {
+    const p = al.polyOf(f.args[0], x);
+    if (!p || p.length !== 2) return null;
+    const edge = al.equation(sym(x), num(p[0].div(p[1]).neg()));
+    const steps = [
+      ['A logarithm needs a number above 0. Where is what is inside 0?', al.equation(f.args[0], ZERO)],
+      ['Close to that place, the logarithm goes down without end, so there is a vertical asymptote.', edge],
+    ];
+    return new Answer(edge, { steps });
+  }
+  return null;
+}
+
+function logsTool(typed, change) {
+  const e = expression(typed);
+  if (![...walk(e)].some((k) => al.logParts(k))) {
+    throw new MathUnsolvedError('There is no logarithm in this.', { hint: 'An example: splitlogs(ln(x^2/y)) or joinlogs(2ln(x) - ln(y)).' });
+  }
+  const [out, steps] = change(e);
+  if (!steps.length) return new Answer(out, { note: 'There is nothing to change here.' });
+  return new Answer(out, { steps, note: letters(out).length ? 'This is true wherever everything inside a logarithm is above 0.' : '' });
+}
+
 /** The lines a graph gets close to, and the holes in it. */
 function asymptotes(typed) {
   const t = isTool(typed) ? tree(call(typed).value) : typed;
   const names = [...new Set(lettersIn(t))];
   if (names.length > 1) throw new MathUnsolvedError('Asymptotes are found for one letter.');
   const x = names[0] ?? 'x';
+  const curve = curveLine(t, x);
+  if (curve) return curve;
   const [top, low] = twoPolys(t, x);
   const shared = top.some((c) => c.sign) ? al.polyGcd(top, low) : al.primitive(low)[1];
   let [c, p] = al.primitive(al.polyDiv(top, shared)[0]);
@@ -1274,6 +1329,8 @@ const RUN = {
   square: completeSquare,
   vertex,
   asymptotes,
+  splitlogs: (e) => logsTool(e, al.splitLogs),
+  joinlogs: (e) => logsTool(e, al.joinLogs),
   zeros: zerosTool,
   discriminant,
   degree: degreeOf,

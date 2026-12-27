@@ -30,7 +30,9 @@ FUNCTIONS = [p for p in LESSONS if p.parent.name == "algebra-2" and int(p.name[:
 #: So have the ones about complex numbers, in test_complex_lessons.py.
 COMPLEX = [p for p in LESSONS if p.parent.name == "algebra-2" and 13 <= int(p.name[:2]) <= 21]
 RATIONAL = [p for p in LESSONS if p.parent.name == "algebra-2" and 22 <= int(p.name[:2]) <= 36]
-SOLVED = [p for p in LESSONS if p not in FUNCTIONS and p not in COMPLEX and p not in RATIONAL]
+#: And the ones about exponentials and logarithms, in test_exponential_lessons.py.
+EXPONENTIAL = [p for p in LESSONS if p.parent.name == "algebra-2" and 37 <= int(p.name[:2]) <= 48]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS + COMPLEX + RATIONAL + EXPONENTIAL]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
@@ -48,6 +50,8 @@ def typed(tex: str) -> str:
     tex = re.sub(r"\^(\\circ|\{\\circ\})", "", tex)
     tex = re.sub(r"\\text\{( and | or )\}", r"\1", tex)
     tex = re.sub(r"\\text\{[^{}]*\}", "", tex)
+    tex = re.sub(r"\\log_\{(\w+)\}", r"\\log_\1", tex)
+    tex = re.sub(r"\\(log(?:_\w+)?|ln)(?![a-z])", r" \1 ", tex)
     steps = [(r"\^\{([^{}]*)\}", r"^(\1)"), (r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
              (r"\\sqrt\[(\w)\]\{([^{}]*)\}", r"((\2)^(1/\1))")]
     before = None
@@ -64,7 +68,7 @@ def typed(tex: str) -> str:
 
 
 def letters(math: str) -> set[str]:
-    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or|pi) |sqrt|sin|cos|tan", " ", math)))
+    return set(re.findall(r"[A-Za-z]", re.sub(r" (and|or|pi) |sqrt|sin|cos|tan|ln|log(_\w+)?|(?<![A-Za-z])e(?![A-Za-z])", " ", math)))
 
 
 def value(math: str) -> float:
@@ -534,7 +538,7 @@ def test_every_answer_solves_its_problem(path):
                     assert check_answer(said[0], said[0], "factored") == "right", where
 
 
-@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX], ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX + EXPONENTIAL], ids=lambda p: p.stem)
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):

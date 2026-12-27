@@ -53,6 +53,7 @@ _SUPER_RUN = re.compile("[" + "".join(_SUPER) + "]+")
 _TIMES_TEN = re.compile(r"(?<=[0-9]) ?x ?10 ?\^")  # 4.2x10^-4
 _THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])")
 _TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
+_LOG_BASE = re.compile(r"([0-9]+)(?= *\()")
 _RELS = ("=", "<", ">", "<=", ">=", "!=")
 #: ``f(x) = ``, ``g(t) = ``: the names a function can have in a line of math.
 DEFINES = re.compile(r"^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)(.+)$", re.S)
@@ -97,6 +98,12 @@ class _Parser:
                 bad = text[pos:].strip(" ")[0]
                 raise MathSyntaxError(f'"{bad}" can\'t be read as math.', details={"position": pos})
             space = m.group(0)[0] == " "
+            if m.group(2) and not m.group(3) and m.group(2).lower() in ("log", "lg") and m.group(2) not in self.names:
+                base = _LOG_BASE.match(text, m.end())
+                if base:  # log2(8)
+                    self.toks += [("fn", "log", pos, space), ("base", base.group(1), pos, False)]
+                    pos = base.end()
+                    continue
             if m.group(1):
                 self.toks.append(("num", m.group(1), pos, space))
             elif m.group(2):
@@ -139,6 +146,9 @@ class _Parser:
             i += n
             last = i >= len(word)
             found = self._name(part) if not (last and sub) else None
+            if last and not found and self._name(part) == ("fn", "log"):  # log_2(8)
+                self.toks += [("fn", "log", pos, space and i == n), ("base", sub[1:], pos, False)]
+                continue
             self.toks.append((*(found or ("sym", part + (sub if last else ""))), pos, space and i == n))
 
     def peek(self) -> tuple[str, str, int, bool]:
@@ -374,8 +384,12 @@ class _Parser:
         if self.is_op("^") and name in FUNCTIONS:
             self.take()
             power = self.unary_power()
-        if name == "log" and power is None and self.peek()[0] == "sym" and self.peek()[1][:1] == "_":
-            raise self.fail("A base goes after the number.", "Write log(8, 2) for the base-2 logarithm of 8.")
+        base = None
+        if self.peek()[0] == "base":
+            text = self.take()[1]
+            base = ("num", text) if text.isdigit() else ("const", "e") if text == "e" else ("sym", text)
+            if len(text) > 1 and not text.isdigit():
+                raise self.fail("This base can't be read.", "Write log(8, 2) for the base-2 logarithm of 8.")
         if self.is_op("("):
             _, closed, args = self.group()
             if closed != ")":
@@ -384,6 +398,10 @@ class _Parser:
             raise self.fail(f"{name} needs brackets.", f"Write {name}(...).")
         else:
             args = [self.argument(name in ("sqrt", "cbrt"))]
+        if base:
+            if len(args) != 1:
+                raise self.fail("This logarithm has two bases.", "Write log_2(8) or log(8, 2).")
+            args = [*args, base]
         if name in FUNCTIONS and name not in self.names:
             most = 2 if name in ("log", "root", "round") else 1
             if not (2 if name == "root" else 1) <= len(args) <= most:

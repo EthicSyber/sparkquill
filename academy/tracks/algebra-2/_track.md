@@ -1,10 +1,10 @@
 ---
 title: "Algebra 2 from the ground up"
 summary: "Functions first, then everything they open up. Each lesson has one new idea, and it uses only what came before."
-project: functions, complex numbers, and fractions made of polynomials
+project: functions, complex numbers, rational functions and logarithms
 school: Mathematics
 order: 102
-decks: [functions, complex-numbers, zeros-fractions-roots]
+decks: [functions, complex-numbers, zeros-fractions-roots, exponentials-and-logarithms]
 quiz: algebra-2-quiz
 tags: [algebra-2]
 ---
@@ -27,7 +27,7 @@ Sketch the graph whenever a lesson talks about a function. A rough one is enough
 
 The [math tools](/math) know functions, too. Type `f(x) = x^2 - 4x, f(-3)`, and you can check every step you do by hand.
 
-After each lesson, take its quiz. [Endless functions](/decks/generate:functions), [Endless complex numbers](/decks/generate:complex) and [Endless zeros and fractions](/decks/generate:rational) have new numbers on every run.
+After each lesson, take its quiz. [Endless functions](/decks/generate:functions), [Endless complex numbers](/decks/generate:complex), [Endless zeros and fractions](/decks/generate:rational) and [Endless logarithms](/decks/generate:logarithms) have new numbers on every run.
 
 ## The path
 
@@ -83,6 +83,23 @@ After each lesson, take its quiz. [Endless functions](/decks/generate:functions)
 | AT35 | Squaring makes a number and its opposite the same |
 | AT36 | Two roots need two squarings |
 
+### Unit 4: Exponentials and logarithms
+
+| Lesson | The new idea |
+|---|---|
+| AT37 | One step to the right multiplies the height |
+| AT38 | The exponent counts steps, such as half-lives |
+| AT39 | Interest at every moment leads to $`e`$ |
+| AT40 | A logarithm is an exponent |
+| AT41 | The graph is the mirror image, and it only exists for $`x > 0`$ |
+| AT42 | The logarithm of a product is a sum |
+| AT43 | An exponent comes to the front |
+| AT44 | One division changes the base |
+| AT45 | The logarithm brings $`x`$ down from the exponent |
+| AT46 | Putting logarithms together can add a false solution |
+| AT47 | Equal steps on a logarithmic scale are equal factors |
+| AT48 | Two points give the model, a logarithm gives the time |
+
 ### What comes next
 
-Exponentials and logarithms, where $`x`$ moves up into the exponent. After that come sequences and series.
+Sequences and series: numbers in a row, and what they add up to.

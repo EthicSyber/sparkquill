@@ -328,6 +328,10 @@ def power(b: Expr, e: Expr) -> Expr:
             logs = [f for f in e.args if f.kind == "f" and f.name == "ln"]
             if len(logs) == 1:
                 return power(logs[0].args[0], mul(*(f for f in e.args if f is not logs[0])))
+        if e.kind == "+":  # e^(2 - ln(3)) is e^2/3
+            logs = [t for t in e.args if t.kind == "f" and t.name == "ln" or t.kind == "*" and sum(f.kind == "f" and f.name == "ln" for f in t.args) == 1]
+            if logs:
+                return mul(power(E, add(*(t for t in e.args if t not in logs))), *(power(E, t) for t in logs))
     elif b.key == "1":
         return ONE
     elif b.kind == "^" and is_positive(b.args[0]):

@@ -44,7 +44,15 @@ slider b = 0 (-4..4 step 0.5)
 y = m*x + b
 point (0, b)
 show "Slope" = m`;
-const FORM_LABEL = { any: 'Any way', simplest: 'Simplest form', expanded: 'Multiplied out', factored: 'Factored', scientific: 'Scientific notation' };
+const FORM_LABEL = {
+  any: 'Any way',
+  simplest: 'Simplest form',
+  expanded: 'Multiplied out',
+  factored: 'Factored',
+  scientific: 'Scientific notation',
+  split: 'Logarithms taken apart',
+  joined: 'One logarithm',
+};
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',
   bash: 'Bash',

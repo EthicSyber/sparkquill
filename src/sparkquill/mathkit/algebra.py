@@ -647,8 +647,8 @@ def simplify(e: Expr) -> Expr:
         forms += [squares("sin", "cos"), squares("cos", "sin"), lambda: _map(e, quotient)]
     if names & {"tan"}:
         forms.append(lambda: expand(_map(e, lambda x: div(fn("sin", x.args[0]), fn("cos", x.args[0])) if x.kind == "f" and x.name == "tan" else x)))
-    if names & {"ln"}:
-        forms.append(lambda: _map(expand(e), _join_logs))
+    if names & {"ln", "log"}:
+        forms += [lambda: _map(expand(e), _join_logs), lambda: _map(e, _change_base), lambda: _map(e, _whole_front)]
     if len(letters(e)) == 1 and not names:
         forms.append(lambda: factor(e))
     for make in forms:
@@ -673,17 +673,88 @@ def _clear_root(e: Expr) -> Expr:
     return e
 
 
+def log_parts(t: Expr) -> tuple[Q, Expr, Expr] | None:
+    """The number in front, the base and what is inside, for a term such as ``3 log(x, 2)``."""
+    c, f = split_coef(t)
+    if f.kind != "f" or f.name not in ("ln", "log"):
+        return None
+    return c, E if f.name == "ln" else f.args[1], f.args[0]
+
+
 def _join_logs(x: Expr) -> Expr:
     if x.kind != "+":
         return x
-    inside, rest = [], []
+    groups: dict[str, list] = {}
+    rest = []
     for t in x.args:
-        c, f = split_coef(t)
-        if f.kind == "f" and f.name == "ln":
-            inside.append(power(f.args[0], num(c)))
+        p = log_parts(t)
+        if p:
+            groups.setdefault(p[1].key, []).append((t, p))
         else:
             rest.append(t)
-    return add(*rest, fn("ln", mul(*inside))) if len(inside) > 1 else x
+    for g in groups.values():
+        rest.append(fn("log", mul(*(power(a, num(c)) for _, (c, _, a) in g)), g[0][1][1]) if len(g) > 1 else g[0][0])
+    return add(*rest)
+
+
+def _whole_front(x: Expr) -> Expr:
+    """``ln(4)/2`` is ``ln(2)``."""
+    p = log_parts(x) if x.kind == "*" else None
+    if not p or p[0].denominator == 1 or p[2].kind != "n":
+        return x
+    a = power(p[2], num(1, p[0].denominator))
+    return mul(num(p[0].numerator), fn("log", a, p[1])) if a.kind == "n" else x
+
+
+def _change_base(x: Expr) -> Expr:
+    """``ln(8)/ln(2)`` is the logarithm of 8 with the base 2."""
+    if x.kind != "*":
+        return x
+    for low in x.args:
+        if low.kind == "^" and low.args[1].key == "-1" and (b := log_parts(low.args[0])) and b[0] == 1 and not letters(b[2]) and evalf(b[2]) != 1:
+            for top in x.args:
+                a = log_parts(top)
+                if a and a[0] == 1 and a[1].key == b[1].key:
+                    return mul(*(t for t in x.args if t is not low and t is not top), fn("log", a[2], b[2]))
+    return x
+
+
+def split_logs(e: Expr) -> tuple[Expr, list]:
+    """``ln(x^2/y)`` as ``2 ln(x) - ln(y)``, and the steps. It is true where every piece is above zero."""
+    def pieces(x: Expr) -> Expr:
+        p = log_parts(x) if x.kind == "f" else None
+        if not p:
+            return x
+        top, low = as_fraction(p[2])
+        parts = [(f, 1) for f in (top.args if top.kind == "*" else (top,))] + [(f, -1) for f in (low.args if low.kind == "*" else (low,))]
+        return add(*(mul(num(s), fn("log", f, p[1])) for f, s in parts if f.key != "1"))
+
+    def fronts(x: Expr) -> Expr:
+        p = log_parts(x) if x.kind == "f" else None
+        return mul(p[2].args[1], fn("log", p[2].args[0], p[1])) if p and p[2].kind == "^" else x
+
+    one = _map(e, pieces)
+    two = expand(_map(one, fronts))
+    steps = []
+    if one.key != e.key:
+        steps.append(("A product becomes a sum, and a quotient becomes a difference.", tree_of(one)))
+    if two.key != one.key:
+        steps.append(("An exponent comes to the front.", tree_of(two)))
+    return two, steps
+
+
+def join_logs(e: Expr) -> tuple[Expr, list]:
+    """``2 ln(x) - ln(y)`` as ``ln(x^2/y)``, and the steps."""
+    e = expand(e)
+    parts = [(t, log_parts(t)) for t in (e.args if e.kind == "+" else (e,))]
+    into = [t if not p or abs(p[0]) == 1 else mul(num(1 if p[0] > 0 else -1), fn("log", power(p[2], num(abs(p[0]))), p[1])) for t, p in parts]
+    out = _join_logs(e) if len(parts) > 1 else add(*into)
+    steps = []
+    if any(p and abs(p[0]) != 1 for _, p in parts):
+        steps.append(("A number in front goes into the exponent.", tree_of(add(*into))))
+    if len(parts) > 1 and out.key != e.key:
+        steps.append(("A sum becomes a product, and a difference becomes a quotient.", tree_of(out)))
+    return out, steps
 
 
 # --- solving ------------------------------------------------------------------
@@ -1046,6 +1117,8 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
                 out.steps.append((f"{x} = {_by(e)} makes a denominator 0, so it is left out.", None))
         out.rounded = [v for v in inner.rounded if _fits_float(left, right, x, v)]
         return out
+    if _log_equation(left, right, x, out) or _two_bases(left, right, x, out):
+        return out
     top, low = as_fraction(f)
     if has(low, x):
         top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
@@ -1075,6 +1148,127 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
     out.exact.sort(key=lambda e: (evalf(e), e.key) if not letters(e) else (math.inf, e.key))
     out.rounded = sorted(v for v in out.rounded if _fits_float(left, right, x, v))
     return out
+
+
+def _log_equation(left: Expr, right: Expr, x: str, out: Solutions) -> bool:
+    """Solve an equation where every ``x`` is inside a logarithm, when these can be put together into one."""
+    if not any(t.kind == "f" and t.name in ("ln", "log") and has(t, x) for t in walk(sub(left, right))) or _in_one_place(left, right, x):
+        return False
+    logs, rest, base = [], ZERO, None
+    for t in _terms(expand(sub(left, right))):
+        p = log_parts(t)
+        k = 1
+        if p and p[1].kind == "n":
+            b, k = _root_base(p[1].args[0])
+            p = (p[0] / k, num(b), p[2])
+        if p and (p[1].key == E.key or p[1].kind == "n") and (has(t, x) or base is None or base.key == p[1].key):
+            logs.append(p)
+            if has(t, x):
+                if has(p[1], x) or base is not None and base.key != p[1].key:
+                    return False
+                base = p[1]
+        elif has(t, x):
+            return False
+        else:
+            rest = sub(rest, t)
+    if base is None:
+        return False
+    for c, b, a in logs:
+        if b.key != base.key:
+            rest = sub(rest, mul(num(c), fn("log", a, b)))
+    logs = [p for p in logs if p[1].key == base.key]
+    size = math.lcm(*(c.denominator for c, _, _ in logs))
+    if max(abs(c * size) for c, _, _ in logs) > 12:
+        return False
+    top = mul(*(power(a, num(c * size)) for c, _, a in logs if c > 0))
+    low = mul(*(power(a, num(-c * size)) for c, _, a in logs if c < 0))
+    rest = simplify(mul(num(size), rest))
+    if not has(top, x):
+        top, low, rest = low, top, simplify(neg(rest))
+    say = out.steps.append
+    if size > 1:
+        say((f"Multiply both sides by {size}, and write every logarithm with the base {_by(base)}.", None))
+    if rest.key == "0":
+        if low.key != "1":
+            both = equation(fn("log", top, base), fn("log", low, base))
+            if both != equation(left, right):
+                say(("Put the logarithms on each side together.", both))
+            say(("The logarithms are equal, so what is inside is equal, too.", equation(top, low)))
+        else:
+            say(("Put the logarithms together.", equation(fn("log", top, base), ZERO)))
+            say(("Only the logarithm of 1 is 0.", equation(top, ONE)))
+        a, b = top, low
+    else:
+        whole = div(top, low)
+        if not letters(whole) and evalf(whole) <= 0:
+            say((f"No {x} makes everything inside the logarithms larger than 0.", None))
+            return True
+        if len(logs) > 1:
+            say(("Put the logarithms together.", equation(fn("log", whole, base), rest)))
+        value = power(base, rest)
+        say((f"Raise {_by(base)} to both sides.", equation(div(top, low), value)))
+        a, b = top, mul(value, low)
+        if low.key != "1":
+            say((f"Multiply both sides by {_by(low)}.", equation(a, b)))
+    inner = solve(a, b, x)
+    if inner.periodic:
+        raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
+    out.steps += [s for s in inner.steps if s[1] != out.steps[-1][1]]
+    if inner.everything or inner.same:
+        out.steps = []
+        _always_equal(left, right, x, out)
+        return True
+    inside = [t.args[0] for t in (*walk(left), *walk(right)) if t.kind == "f" and t.name in ("ln", "log") and has(t, x)]
+    for e in inner.exact:
+        if letters(e) or all(evalf(subs(t, {x: e})) > 1e-12 for t in inside):
+            out.exact.append(e)
+        else:
+            say((f"{x} = {_by(e)} is left out: it would need the logarithm of a number that is not above 0.", None))
+    out.rounded = [v for v in inner.rounded if all(evalf(t, {x: v}) > 1e-9 for t in inside)]
+    return True
+
+
+def _terms(e: Expr) -> tuple[Expr, ...]:
+    return e.args if e.kind == "+" else (e,)
+
+
+def _two_bases(left: Expr, right: Expr, x: str, out: Solutions) -> bool:
+    """Solve ``5 * 2^x = 3^(x + 1)``: one product of powers on each side, with ``x`` in the exponents only."""
+    f = sub(left, right)
+    if letters(f) != [x] or _in_one_place(left, right, x) or not any(t.kind == "^" and has(t.args[1], x) for t in walk(f)):
+        return False
+    if left.kind == "+" or right.kind == "+" or right.key == "0":
+        ts = _terms(expand(f))
+        if len(ts) != 2:
+            return False
+        left, right = ts[0], neg(ts[1])
+        if split_coef(left)[0] < 0:
+            left, right = neg(left), neg(right)
+    sides = []
+    for side in (left, right):
+        total = ZERO
+        for t in side.args if side.kind == "*" else (side,):
+            if has(t, x):
+                if t.kind != "^" or has(t.args[0], x):
+                    return False
+                total = add(total, mul(t.args[1], fn("ln", t.args[0])))
+            elif evalf(t) <= 0:
+                return False
+            else:
+                total = add(total, fn("ln", t))
+        sides.append(total)
+    cs = coefficients(expand(sub(*sides)), x)
+    if not cs or len(cs) != 2 or abs(evalf(cs[1])) < 1e-12:
+        return False
+    a, b = simplify(cs[1]), simplify(neg(cs[0]))
+    if evalf(a) < 0:
+        a, b = simplify(neg(cs[1])), simplify(cs[0])
+    out.steps.append(("Take the logarithm of both sides, and bring the exponents to the front.", equation(*sides)))
+    out.steps.append((f"Bring everything with {x} to one side.", equation(mul(sym(x), a), b)))
+    e = div(b, a)
+    out.steps.append((f"Divide both sides by {_by(a)}.", equation(sym(x), e)))
+    out.exact = [e]
+    return True
 
 
 def all_zeros(left: Expr, right: Expr, x: str | None = None) -> tuple[Solutions, str]:
@@ -1202,7 +1396,8 @@ def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
         return _solve_poly(p, x, out)
     cs = coefficients(f, x)
     if cs and len(cs) == 2:
-        e = simplify(div(expand(neg(cs[0])), cs[1]))
+        turn = not letters(cs[1]) and evalf(cs[1]) < 0
+        e = simplify(div(expand(cs[0]), expand(neg(cs[1])))) if turn else simplify(div(expand(neg(cs[0])), cs[1]))
         out.steps.append((f"Get {x} on its own.", equation(sym(x), e)))
         return [e]
     if cs and len(cs) == 3:
@@ -1226,14 +1421,45 @@ def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
             elif is_zero(g):
                 raise MathUnsolvedError("This equation is true for a whole range of numbers.", hint="Draw both sides to see where they meet.")
         return found
+    # 4^x and 2^x are powers of the same number
+    powers = [t for t in walk(f) if t.kind == "^" and has(t.args[1], x) and t.args[0].kind == "n" and t.args[0].args[0] > 0]
+    roots = {_root_base(t.args[0].args[0])[0] for t in powers}
+    if len(roots) == 1 and len({t.args[0].key for t in powers}) > 1:
+        root = num(roots.pop())
+        g = _map(f, lambda e: power(root, expand(mul(num(_root_base(e.args[0].args[0])[1]), e.args[1])))
+                 if e.kind == "^" and has(e.args[1], x) and e.args[0].kind == "n" and e.args[0].args[0] > 0 else e)
+        if g.key != f.key:
+            out.steps.append((f"Write every power with the base {_by(root)}.", equation(g, ZERO)))
+            return _solve_zero(g, x, out, depth + 1)
+    # 3^(x + 1) is 3 * 3^x
+    def split(e: Expr) -> Expr:
+        if e.kind != "^" or e.args[1].kind != "+" or not has(e.args[1], x) or has(e.args[0], x):
+            return e
+        still, moving = _split_exponent(e, x)
+        return mul(power(e.args[0], still), power(e.args[0], moving))
+
+    g = expand(_map(f, split))
+    if g.key != f.key:
+        out.steps.append(("A sum in an exponent is a product of powers.", equation(g, ZERO)))
+        return _solve_zero(g, x, out, depth + 1)
     # the same piece everywhere: solve for the piece first
     for t in sorted({t.key: t for t in walk(f) if t.kind in "f^" and has(t, x)}.values(), key=lambda t: (-len(t.key), t.key)):
         u = sym("u")
         g = subs(f, {t.key: u})
         if t.kind == "^" and not is_num(t.args[1]):  # e^(2x) is (e^x)^2
-            if any((_ratio(e, t) or Q(1)).denominator != 1 for e in walk(f) if e.kind == "^"):
+            still, moving = _split_exponent(t, x)
+            t = power(t.args[0], moving)
+            if t.kind != "^" or any((_ratio(power(e.args[0], _split_exponent(e, x)[1]), t) or Q(1)).denominator != 1 for e in walk(f) if e.kind == "^" and has(e.args[1], x)):
                 continue
-            g = _map(f, lambda e: power(u, num(_ratio(e, t))) if e.kind == "^" and _ratio(e, t) else e)
+
+            def swap(e: Expr) -> Expr:
+                if e.kind != "^" or not has(e.args[1], x):
+                    return e
+                still, moving = _split_exponent(e, x)
+                k = _ratio(power(e.args[0], moving), t)
+                return mul(power(e.args[0], still), power(u, num(k))) if k else e
+
+            g = _map(f, swap)
         if t.kind == "^" and is_num(t.args[1]) and t.args[1].args[0].denominator > 1:
             if t.args[0].key == x:
                 q = math.lcm(*(e.args[1].args[0].denominator for e in walk(f) if e.kind == "^" and is_num(e.args[1]) and e.args[0].key == x))
@@ -1296,6 +1522,12 @@ def _isolate_root(f: Expr, root: Expr, x: str, out: Solutions) -> Expr | None:
         g = neg(g)
     out.steps.append(("Square both sides. This can add answers that don't work, so check at the end.", equation(expand(g), ZERO)))
     return expand(g)
+
+
+def _split_exponent(e: Expr, x: str) -> tuple[Expr, Expr]:
+    """The exponent of ``b^(2x + 1)`` as the part without ``x`` and the part with it."""
+    parts = _terms(expand(e.args[1]))
+    return add(*(t for t in parts if not has(t, x))), add(*(t for t in parts if has(t, x)))
 
 
 def _ratio(e: Expr, t: Expr) -> Q | None:
@@ -1500,6 +1732,9 @@ def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
         out.steps.append(("Get the square on its own.", ("rel", "=", ("pow", left, ("num", "2")), tree_of(r))))
         if is_num(r) and r.args[0] < 0:
             out.steps.append(("The root of a negative number has an i in it." if out.every else "A square is never negative, so no real number works.", None))
+        if not is_num(r) and not letters(r) and evalf(r) < 0:
+            out.steps.append(("A square is never negative, so no real number works.", None))
+            return []
         root = power(r, HALF)
         if out.every or not has(root, "#i"):
             out.steps.append(("Take the square root of both sides. There are two: plus and minus.", ("rel", "=", left, ("pm", ("num", "0"), tree_of(root)))))
@@ -1509,8 +1744,10 @@ def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
     out.steps.append((f"Here a = {_by(a)}, b = {_by(b)} and c = {_by(c)}, so b^2 - 4ac = {_by(d)}.", None))
     if out.every and d.args[0] < 0:
         out.steps.append((f"That is negative, so its root has an i in it: {_by(power(d, HALF))}.", None))
-    elif is_num(d) and d.args[0] < 0:
+    elif not letters(d) and evalf(d) < 0:
         out.steps.append(("That is negative, and a negative number has no real square root, so no real number works.", None))
+        if not is_num(d):
+            return []
     root = power(d, HALF)
     two = mul(num(2), a)
     if all(is_num(e) for e in (a, b, c)) and (out.every or d.args[0] >= 0):
@@ -1612,6 +1849,8 @@ def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
                  if q.denominator == 1 else "Undo the power.", equation(f, v)))
         elif f.kind == "^":
             b, e = f.args
+            if has(b, x):
+                raise MathUnsolvedError("SparkQuill has no exact method for this equation.", hint="Try nsolve, or draw it.")
             if not letters(v) and evalf(v) <= 0:
                 say(("A power of a positive number is never zero or negative, so no real number works.", None))
                 return []
@@ -1771,7 +2010,7 @@ def _borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
         inner = None
         if t.kind == "^" and is_num(t.args[1]) and has(t.args[0], x) and (t.args[1].args[0] < 0 or t.args[1].args[0].denominator % 2 == 0):
             inner = t.args[0]
-        elif t.kind == "f" and t.name == "ln" and has(t, x):
+        elif t.kind == "f" and t.name in ("ln", "log") and has(t.args[0], x):
             inner = t.args[0]
         if inner is not None:
             found = solve(inner, ZERO, x)

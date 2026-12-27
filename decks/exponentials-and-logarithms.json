@@ -1,0 +1,597 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "exponentials-and-logarithms",
+  "title": "Exponentials and Logarithms",
+  "description": "Growth, half-lives and interest, what a logarithm is and how it behaves, and equations with x in the exponent. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "exp-value",
+      "type": "command",
+      "prompt": "Let $`f(x) = 5 \\cdot 2^x`$. What is $`f(-1)`$?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Exponential functions",
+      "difficulty": "entry",
+      "explanation": "$`2^{-1} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "exp-asymptote",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does $`y = 3^x + 4`$ have? Write it as y = ...",
+      "accept": [
+        "y = 4"
+      ],
+      "match": "math",
+      "category": "Exponential functions",
+      "difficulty": "entry",
+      "explanation": "Far to the left, $`3^x`$ gets close to 0."
+    },
+    {
+      "id": "exp-range",
+      "type": "command",
+      "prompt": "What's the range of $`f(x) = 2 \\cdot 5^x - 7`$? Write it like y >= 1.",
+      "accept": [
+        "y > -7"
+      ],
+      "match": "math",
+      "category": "Exponential functions",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 5^x`$ is above 0, but it gets as close as you like."
+    },
+    {
+      "id": "exp-rule",
+      "type": "command",
+      "prompt": "A curve $`y = a \\cdot b^x`$ goes through $`(0, 7)`$ and $`(1, 14)`$. What's its rule? Write it as y = ...",
+      "accept": [
+        "y = 7*2^x"
+      ],
+      "match": "math",
+      "category": "Exponential functions",
+      "difficulty": "entry",
+      "explanation": "The start is 7, and one step doubles it."
+    },
+    {
+      "id": "exp-shift",
+      "type": "command",
+      "prompt": "$`3^{x + 2}`$ is a number times $`3^x`$. Which number?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Exponential functions",
+      "difficulty": "intermediate",
+      "explanation": "$`3^{x + 2} = 3^x \\cdot 3^2`$"
+    },
+    {
+      "id": "double-count",
+      "type": "command",
+      "prompt": "40 bacteria double every 6 hours. How many are there after a day?",
+      "accept": [
+        "640"
+      ],
+      "match": "math",
+      "category": "Doubling and halving",
+      "difficulty": "entry",
+      "explanation": "A day has 4 steps: $`40 \\cdot 2^4`$."
+    },
+    {
+      "id": "double-formula",
+      "type": "command",
+      "prompt": "300 fish double every 5 years. How many are there after $`t`$ years, as a formula with $`t`$?",
+      "accept": [
+        "300*2^(t/5)"
+      ],
+      "match": "math",
+      "category": "Doubling and halving",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{t}{5}`$ counts the steps."
+    },
+    {
+      "id": "half-left",
+      "type": "command",
+      "prompt": "A substance has a half-life of 12 years. How many grams of 80 g are left after 36 years?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Doubling and halving",
+      "difficulty": "entry",
+      "explanation": "Three half-lives: 40, 20, 10."
+    },
+    {
+      "id": "half-year",
+      "type": "command",
+      "prompt": "A value falls to 49% in 2 years, by the same share each year. By how many percent does it fall in one year?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Doubling and halving",
+      "difficulty": "advanced",
+      "explanation": "$`\\sqrt{0.49} = 0.7`$, so 70% are left after each year."
+    },
+    {
+      "id": "interest-month",
+      "type": "command",
+      "prompt": "A loan costs 18% a year, and the interest is added every month. How many percent is that per month?",
+      "accept": [
+        "1.5"
+      ],
+      "match": "math",
+      "category": "Interest and e",
+      "difficulty": "entry",
+      "explanation": "$`18 \\div 12`$"
+    },
+    {
+      "id": "interest-sum",
+      "type": "command",
+      "prompt": "What does 2,000 become at 12% a year, paid monthly, after 2 years? Round to two decimals.",
+      "accept": [
+        "2539.47"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Interest and e",
+      "difficulty": "intermediate",
+      "explanation": "$`2000 \\cdot 1.01^{24}`$"
+    },
+    {
+      "id": "interest-always",
+      "type": "command",
+      "prompt": "What does 1,000 become at 4% a year with growth at every moment, after 5 years? Round to two decimals.",
+      "accept": [
+        "1221.40"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Interest and e",
+      "difficulty": "intermediate",
+      "explanation": "$`1000 \\cdot e^{0.2}`$"
+    },
+    {
+      "id": "e-power",
+      "type": "command",
+      "prompt": "Write $`\\frac{e^{5x}}{e^x}`$ as one power.",
+      "accept": [
+        "e^(4x)"
+      ],
+      "match": "math",
+      "category": "Interest and e",
+      "difficulty": "entry",
+      "explanation": "Dividing powers with the same base subtracts the exponents."
+    },
+    {
+      "id": "log-two",
+      "type": "command",
+      "prompt": "What is $`\\log_2 16`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "entry",
+      "explanation": "$`2^4 = 16`$"
+    },
+    {
+      "id": "log-below",
+      "type": "command",
+      "prompt": "What is $`\\log 0.001`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "entry",
+      "explanation": "$`10^{-3} = 0.001`$"
+    },
+    {
+      "id": "log-root",
+      "type": "command",
+      "prompt": "What is $`\\log_{25} 5`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "intermediate",
+      "explanation": "5 is the square root of 25."
+    },
+    {
+      "id": "log-e",
+      "type": "command",
+      "prompt": "What is $`\\ln \\frac{1}{e^4}`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{e^4} = e^{-4}`$"
+    },
+    {
+      "id": "log-undo",
+      "type": "command",
+      "prompt": "What is $`5^{\\log_5 9}`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "intermediate",
+      "explanation": "Raising to a power undoes the logarithm with the same base."
+    },
+    {
+      "id": "log-base",
+      "type": "command",
+      "prompt": "$`\\log_b 64 = 3`$. What is $`b`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What a logarithm is",
+      "difficulty": "advanced",
+      "explanation": "$`b^3 = 64`$"
+    },
+    {
+      "id": "log-domain",
+      "type": "command",
+      "prompt": "What's the domain of $`\\ln (x + 7)`$? Write it like x > 1.",
+      "accept": [
+        "x > -7"
+      ],
+      "match": "math",
+      "category": "Domain and inverse",
+      "difficulty": "entry",
+      "explanation": "The part inside has to be above 0."
+    },
+    {
+      "id": "log-domain-turn",
+      "type": "command",
+      "prompt": "What's the domain of $`\\log (15 - 3x)`$? Write it like x > 1.",
+      "accept": [
+        "x < 5"
+      ],
+      "match": "math",
+      "category": "Domain and inverse",
+      "difficulty": "intermediate",
+      "explanation": "$`15 - 3x > 0`$, and dividing by -3 turns the sign around."
+    },
+    {
+      "id": "log-asymptote",
+      "type": "command",
+      "prompt": "Which vertical asymptote does $`y = \\log_2 (x - 9)`$ have? Write it as x = ...",
+      "accept": [
+        "x = 9"
+      ],
+      "match": "math",
+      "category": "Domain and inverse",
+      "difficulty": "entry",
+      "explanation": "There, the inside is 0."
+    },
+    {
+      "id": "inverse-exp",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = e^x - 2`$?",
+      "accept": [
+        "ln(x + 2)"
+      ],
+      "match": "math",
+      "category": "Domain and inverse",
+      "difficulty": "intermediate",
+      "explanation": "Add 2, then take the natural logarithm."
+    },
+    {
+      "id": "inverse-log",
+      "type": "command",
+      "prompt": "What's the inverse of $`f(x) = \\log_3 (x + 1)`$?",
+      "accept": [
+        "3^x - 1"
+      ],
+      "match": "math",
+      "category": "Domain and inverse",
+      "difficulty": "advanced",
+      "explanation": "Raise 3 to both sides, then subtract 1."
+    },
+    {
+      "id": "rule-sum",
+      "type": "command",
+      "prompt": "What is $`\\log 4 + \\log 25`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rules for logarithms",
+      "difficulty": "entry",
+      "explanation": "$`\\log 100`$"
+    },
+    {
+      "id": "rule-difference",
+      "type": "command",
+      "prompt": "What is $`\\log_3 54 - \\log_3 2`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rules for logarithms",
+      "difficulty": "entry",
+      "explanation": "$`\\log_3 27`$"
+    },
+    {
+      "id": "rule-front",
+      "type": "command",
+      "prompt": "What is $`\\log_3 9^7`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Rules for logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot \\log_3 9 = 7 \\cdot 2`$"
+    },
+    {
+      "id": "rule-apart",
+      "type": "command",
+      "prompt": "Take $`\\ln \\frac{x^4}{y}`$ apart, as far as you can. All letters are positive.",
+      "accept": [
+        "4ln(x) - ln(y)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Rules for logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The quotient becomes a difference, and the 4 comes to the front."
+    },
+    {
+      "id": "rule-apart-two",
+      "type": "command",
+      "prompt": "Take $`\\log_2 (16 \\sqrt{x})`$ apart, as far as you can. All letters are positive.",
+      "accept": [
+        "4 + log_2(x)/2"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Rules for logarithms",
+      "difficulty": "advanced",
+      "explanation": "$`\\log_2 16 = 4`$, and a root is the power $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "rule-join",
+      "type": "command",
+      "prompt": "Write $`\\ln x + 3 \\ln y`$ as one logarithm. All letters are positive.",
+      "accept": [
+        "ln(x*y^3)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "Rules for logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The 3 goes back into the exponent."
+    },
+    {
+      "id": "rule-ratio",
+      "type": "command",
+      "prompt": "What is $`\\log_{16} 8`$?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Rules for logarithms",
+      "difficulty": "intermediate",
+      "explanation": "Change to the base 2: $`\\frac{3}{4}`$."
+    },
+    {
+      "id": "rule-change",
+      "type": "command",
+      "prompt": "What is $`\\log_6 50`$? Round to three decimals.",
+      "accept": [
+        "2.183"
+      ],
+      "match": "math",
+      "tolerance": 0.0011,
+      "category": "Rules for logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\ln 50}{\\ln 6}`$"
+    },
+    {
+      "id": "solve-plain",
+      "type": "command",
+      "prompt": "Solve $`6 \\cdot 2^x = 96`$. Write it as x = ...",
+      "accept": [
+        "x = 4"
+      ],
+      "match": "math",
+      "category": "Solve for the exponent",
+      "difficulty": "entry",
+      "explanation": "$`2^x = 16`$"
+    },
+    {
+      "id": "solve-log",
+      "type": "command",
+      "prompt": "Solve $`4^x = 30`$. Write it as x = ... Round to three decimals.",
+      "accept": [
+        "x = 2.453"
+      ],
+      "match": "math",
+      "tolerance": 0.0011,
+      "category": "Solve for the exponent",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\ln 30}{\\ln 4}`$"
+    },
+    {
+      "id": "solve-e",
+      "type": "command",
+      "prompt": "Solve $`3e^{x} = 21`$, exactly. Write it as x = ...",
+      "accept": [
+        "x = ln(7)"
+      ],
+      "match": "math",
+      "category": "Solve for the exponent",
+      "difficulty": "intermediate",
+      "explanation": "Divide by 3 first."
+    },
+    {
+      "id": "solve-two",
+      "type": "command",
+      "prompt": "Solve $`7^x = 3^{x + 1}`$. Write it as x = ... Round to three decimals.",
+      "accept": [
+        "x = 1.297"
+      ],
+      "match": "math",
+      "tolerance": 0.0011,
+      "category": "Solve for the exponent",
+      "difficulty": "advanced",
+      "explanation": "$`x(\\ln 7 - \\ln 3) = \\ln 3`$"
+    },
+    {
+      "id": "solve-hidden",
+      "type": "command",
+      "prompt": "Solve $`9^x - 10 \\cdot 3^x + 9 = 0`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 0 or x = 2"
+      ],
+      "match": "math",
+      "category": "Solve for the exponent",
+      "difficulty": "advanced",
+      "explanation": "With $`u = 3^x`$, it's $`(u - 1)(u - 9) = 0`$."
+    },
+    {
+      "id": "solve-none",
+      "type": "command",
+      "prompt": "Solve $`e^x + 5 = 0`$. If there's no solution, write no solution.",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Solve for the exponent",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ is never negative."
+    },
+    {
+      "id": "undo-log",
+      "type": "command",
+      "prompt": "Solve $`\\log_4 x = 3`$. Write it as x = ...",
+      "accept": [
+        "x = 64"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "entry",
+      "explanation": "$`4^3 = 64`$"
+    },
+    {
+      "id": "undo-front",
+      "type": "command",
+      "prompt": "Solve $`2 \\log x + 3 = 7`$. Write it as x = ...",
+      "accept": [
+        "x = 100"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`\\log x = 2`$"
+    },
+    {
+      "id": "undo-two",
+      "type": "command",
+      "prompt": "Solve $`\\log_6 x + \\log_6 (x - 5) = 2`$. Write it as x = ...",
+      "accept": [
+        "x = 9"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`x(x - 5) = 36`$ gives 9 and -4, and -4 is false."
+    },
+    {
+      "id": "undo-sides",
+      "type": "command",
+      "prompt": "Solve $`2 \\ln x = \\ln (2x + 15)`$. Write it as x = ...",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 - 2x - 15 = (x - 5)(x + 3)`$, and -3 is false."
+    },
+    {
+      "id": "undo-none",
+      "type": "command",
+      "prompt": "Solve $`\\ln (x - 4) = \\ln (2x - 1)`$. If there's no solution, write no solution.",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Equations with logarithms",
+      "difficulty": "advanced",
+      "explanation": "You get -3, and then both insides are -7."
+    },
+    {
+      "id": "scale-ph",
+      "type": "command",
+      "prompt": "A cleaner has $`h = 10^{-9}`$. What's its pH?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Scales and time",
+      "difficulty": "entry",
+      "explanation": "$`-\\log 10^{-9} = 9`$"
+    },
+    {
+      "id": "scale-db",
+      "type": "command",
+      "prompt": "One sound has 80 dB, another one 50 dB. How many times as large is the power of the first one?",
+      "accept": [
+        "1000"
+      ],
+      "match": "math",
+      "category": "Scales and time",
+      "difficulty": "intermediate",
+      "explanation": "The difference is 30, and every 10 are a factor of 10."
+    },
+    {
+      "id": "time-double",
+      "type": "command",
+      "prompt": "How many years does it take to double at 5% a year? Round to one decimal.",
+      "accept": [
+        "14.2"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Scales and time",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\ln 2}{\\ln 1.05}`$"
+    },
+    {
+      "id": "time-model",
+      "type": "command",
+      "prompt": "A curve $`y = a \\cdot b^x`$ with positive $`b`$ goes through $`(1, 10)`$ and $`(3, 40)`$. What's its rule? Write it as y = ...",
+      "accept": [
+        "y = 5*2^x"
+      ],
+      "match": "math",
+      "category": "Scales and time",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 = \\frac{40}{10}`$, so $`b = 2`$, and $`a \\cdot 2 = 10`$."
+    },
+    {
+      "id": "time-decay",
+      "type": "command",
+      "prompt": "A bone has 12.5% of its carbon-14 left. The half-life is 5,730 years. How many years old is it?",
+      "accept": [
+        "17190"
+      ],
+      "match": "math",
+      "category": "Scales and time",
+      "difficulty": "advanced",
+      "explanation": "12.5% is $`\\frac{1}{8}`$, so three half-lives have passed."
+    }
+  ]
+}
