@@ -210,6 +210,8 @@ The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `
 
 For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` has the base 10, and `ln(8)` the base `e`. `splitlogs(ln(x^2/y))` takes a logarithm apart, and `joinlogs(2ln(x) - ln(y))` puts them together.
 
+`unitcircle(210°)` shows where an angle ends on the unit circle, with its quadrant, its reference angle, and its sine, cosine and tangent. `coterminal(765°)`, `quadrant(200°)` and `reference(5pi/6)` answer one of those questions. An angle without the degree sign is in radians. You can write `30°` or `30 deg`. `degrees(3pi/4)` and `radians(150)` change the unit.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

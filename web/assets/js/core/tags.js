@@ -55,6 +55,7 @@ export const TAGS = Object.freeze({
   algebra: { group: 'area', label: 'Algebra', family: 'math' },
   geometry: { group: 'area', label: 'Geometry', family: 'math' },
   'algebra-2': { group: 'area', label: 'Algebra 2', family: 'math' },
+  trigonometry: { group: 'area', label: 'Trigonometry', family: 'math' },
   'cisco-ios': { group: 'system', label: 'Cisco IOS' },
   linux: { group: 'system', label: 'Linux' },
   windows: { group: 'system', label: 'Windows' },

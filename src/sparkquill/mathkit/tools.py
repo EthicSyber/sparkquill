@@ -947,6 +947,86 @@ def t_radians(e):
     return simplify(div(mul(PI, _expr(e)), num(180)))
 
 
+def _say(v) -> str:
+    return to_text(tree(v))
+
+
+def _on_circle(e) -> tuple[Expr, Expr, int, bool]:
+    """An angle, the same direction from 0 up to a full turn, its quarter (0 to 3), and whether it lies on an axis."""
+    a = simplify(_expr(e))
+    if letters(a) or has(a, "#i"):
+        raise MathDomainError("This needs an angle, such as 210° or 7pi/6.")
+    turns = simplify(div(a, mul(TWO, PI)))
+    if abs(evalf(turns)) > 1_000_000:
+        raise MathLimitError("The angle is too large.")
+    whole = math.floor(turns.args[0]) if is_num(turns) else math.floor(evalf(turns))
+    rest = simplify(sub(a, mul(num(2 * whole), PI)))
+    quarters = simplify(mul(num(4), sub(turns, num(whole))))
+    return a, rest, math.floor(quarters.args[0]) if is_num(quarters) else math.floor(evalf(quarters)), is_int(quarters)
+
+
+def _in_degrees(a: Expr) -> str:
+    size = simplify(div(mul(num(180), a), PI))
+    return (_say(size) if is_int(size) else decimal(evalf(size), 8)) + "°"
+
+
+def _less_turns(a: Expr, rest: Expr) -> list:
+    turns = simplify(div(sub(a, rest), mul(TWO, PI))).args[0].numerator
+    if not turns:
+        return []
+    many = f"{abs(turns)} full turn{'s' if abs(turns) > 1 else ''}"
+    return [(f"{'Take away' if turns > 0 else 'Add'} {many}, which leads to the same place: {_in_degrees(a)} becomes {_in_degrees(rest)}.", tree_of(rest))]
+
+
+_AXES = ("to the right", "up", "to the left", "down")
+_ORDINALS = ("first", "second", "third", "fourth")
+
+
+def _to_the_axis(rest: Expr, quarter: int, axis: bool) -> tuple[Expr, list]:
+    """The angle between a direction and the x-axis."""
+    if axis:
+        return mul(num(quarter % 2, 2), PI), []
+    if quarter == 0:
+        return rest, [("It is in the first quadrant, so it is its own reference angle.", None)]
+    words, size = (("Take it from half a turn", sub(PI, rest)), ("Take half a turn away", sub(rest, PI)),
+                   ("Take it from a full turn", sub(mul(TWO, PI), rest)))[quarter - 1]
+    size = simplify(size)
+    return size, [(f"It is in the {_ORDINALS[quarter]} quadrant. {words}: {_in_degrees(size)}.", tree_of(size))]
+
+
+def t_coterminal(e):
+    a, rest, _, _ = _on_circle(e)
+    return Answer(rest, steps=_less_turns(a, rest), note=f"In degrees: {_in_degrees(rest)}.")
+
+
+def t_quadrant(e):
+    a, rest, quarter, axis = _on_circle(e)
+    steps = _less_turns(a, rest)
+    if axis:
+        return Answer("none", steps=steps, note=f"The direction is straight {_AXES[quarter]}, on an axis between two quadrants.")
+    return Answer(num(quarter + 1), steps=steps, note=f"It is between {90 * quarter}° and {90 * quarter + 90}°.")
+
+
+def t_reference(e):
+    a, rest, quarter, axis = _on_circle(e)
+    size, steps = _to_the_axis(rest, quarter, axis)
+    return Answer(size, steps=_less_turns(a, rest) + steps, note=f"In degrees: {_in_degrees(size)}. It is the angle to the x-axis.")
+
+
+def t_unitcircle(e):
+    a, rest, quarter, axis = _on_circle(e)
+    size, steps = _to_the_axis(rest, quarter, axis)
+    x, y = (simplify(fn(name, rest)) for name in ("cos", "sin"))
+    slope = "undefined" if is_zero(x) else _say(simplify(fn("tan", rest)))
+    if not axis and quarter:
+        signs = ("a negative x and a positive y", "a negative x and a negative y", "a positive x and a negative y")[quarter - 1]
+        steps.append((f"A point there has {signs}. The sizes are those of the reference angle.", None))
+    rows = [["angle", f"{_in_degrees(rest)} = {_say(rest)}"], ["quadrant", "none" if axis else str(quarter + 1)], ["reference angle", f"{_in_degrees(size)} = {_say(size)}"],
+            ["cos", _say(x)], ["sin", _say(y)], ["tan", slope]]
+    return Answer([x, y], steps=_less_turns(a, rest) + steps, note="The point on the unit circle: the cosine across, the sine up.",
+                  table={"head": ["what", "value"], "rows": rows})
+
+
 def t_re(z):
     return simplify(parts_of(_expr(z))[0])
 
@@ -1654,6 +1734,10 @@ TOOLS = (
     _t(2, "polygon(sides)", "The angles of a polygon.", "polygon(6)", t_polygon, 1),
     _t(3, "degrees(radians)", "An angle in degrees.", "degrees(3pi/4)", t_degrees, 1),
     _t(3, "radians(degrees)", "An angle in radians.", "radians(150)", t_radians, 1),
+    _t(3, "coterminal(angle)", "The same direction, between 0 and a full turn.", "coterminal(765°)", t_coterminal, 1),
+    _t(3, "quadrant(angle)", "The quadrant in which an angle ends.", "quadrant(200°)", t_quadrant, 1),
+    _t(3, "reference(angle)", "The angle to the x-axis.", "reference(210°)", t_reference, 1),
+    _t(3, "unitcircle(angle)", "The point of an angle on the unit circle, with its sine, cosine and tangent.", "unitcircle(5pi/6)", t_unitcircle, 1),
     _t(3, "re(z)", "The real part.", "re((3 + 4i)/(1 - 2i))", t_re, 1),
     _t(3, "im(z)", "The imaginary part.", "im((2 + i)^3)", t_im, 1),
     _t(3, "conj(z)", "The conjugate.", "conj(3 + 4i)", t_conj, 1),

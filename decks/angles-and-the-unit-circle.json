@@ -1,0 +1,669 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "angles-and-the-unit-circle",
+  "title": "Angles and the Unit Circle",
+  "description": "Turns, radians, arcs, exact values in all four quadrants, and speeds. You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "start-sine",
+      "type": "command",
+      "prompt": "What is $`\\sin 45^\\circ`$? Give the exact value.",
+      "accept": [
+        "sqrt(2)/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Values from triangles",
+      "difficulty": "entry",
+      "explanation": "Half a square has the legs 1 and 1 and the hypotenuse $`\\sqrt{2}`$."
+    },
+    {
+      "id": "start-product",
+      "type": "command",
+      "prompt": "What is $`\\sin 60^\\circ \\cdot \\tan 60^\\circ`$? Give the exact value.",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Values from triangles",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\sqrt{3}}{2} \\cdot \\sqrt{3}`$"
+    },
+    {
+      "id": "start-wheel",
+      "type": "command",
+      "prompt": "A Ferris wheel has a radius of 16 m. How many meters above its center are you after a turn of 30° from the level start?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Values from triangles",
+      "difficulty": "intermediate",
+      "explanation": "$`16 \\cdot \\sin 30^\\circ`$"
+    },
+    {
+      "id": "turn-down",
+      "type": "command",
+      "prompt": "Which angle from 0° up to 360° is coterminal with 1190°? Answer in degrees.",
+      "accept": [
+        "110",
+        "110°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 3 full turns."
+    },
+    {
+      "id": "turn-up",
+      "type": "command",
+      "prompt": "Which angle from 0° up to 360° is coterminal with -75°? Answer in degrees.",
+      "accept": [
+        "285",
+        "285°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Add a full turn."
+    },
+    {
+      "id": "turn-many",
+      "type": "command",
+      "prompt": "Which angle from 0° up to 360° is coterminal with -800°? Answer in degrees.",
+      "accept": [
+        "280",
+        "280°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "intermediate",
+      "explanation": "Three full turns make 1080°, and $`1080 - 800 = 280`$."
+    },
+    {
+      "id": "turn-count",
+      "type": "command",
+      "prompt": "A screw turns by 2520°. How many full turns is that?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "intermediate",
+      "explanation": "$`2520 \\div 360`$"
+    },
+    {
+      "id": "radians-first",
+      "type": "command",
+      "prompt": "What is 240° in radians?",
+      "accept": [
+        "4pi/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{240}{180} = \\frac{4}{3}`$"
+    },
+    {
+      "id": "radians-small",
+      "type": "command",
+      "prompt": "What is 15° in radians?",
+      "accept": [
+        "pi/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{15}{180} = \\frac{1}{12}`$"
+    },
+    {
+      "id": "radians-minus",
+      "type": "command",
+      "prompt": "What is -210° in radians?",
+      "accept": [
+        "-7pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{210}{180} = \\frac{7}{6}`$, and the minus stays."
+    },
+    {
+      "id": "degrees-first",
+      "type": "command",
+      "prompt": "What is $`\\frac{5\\pi}{4}`$ in degrees? Answer in degrees.",
+      "accept": [
+        "225",
+        "225°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5 \\cdot 180}{4}`$"
+    },
+    {
+      "id": "degrees-ninths",
+      "type": "command",
+      "prompt": "What is $`\\frac{7\\pi}{9}`$ in degrees? Answer in degrees.",
+      "accept": [
+        "140",
+        "140°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi`$ is 180°, and a ninth of it is 20°."
+    },
+    {
+      "id": "radians-coterminal",
+      "type": "command",
+      "prompt": "Which angle from 0 up to $`2\\pi`$ is coterminal with $`\\frac{25\\pi}{6}`$? Answer in radians.",
+      "accept": [
+        "pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{25\\pi}{6} - \\frac{24\\pi}{6}`$, so two full turns less."
+    },
+    {
+      "id": "radians-coterminal-minus",
+      "type": "command",
+      "prompt": "Which angle from 0 up to $`2\\pi`$ is coterminal with $`-\\frac{3\\pi}{4}`$? Answer in radians.",
+      "accept": [
+        "5pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{8\\pi}{4} - \\frac{3\\pi}{4}`$"
+    },
+    {
+      "id": "arc-plain",
+      "type": "command",
+      "prompt": "A circle has the radius 7. How long is the arc of 2.5 radians?",
+      "accept": [
+        "17.5"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "entry",
+      "explanation": "$`s = r\\theta`$"
+    },
+    {
+      "id": "arc-degrees",
+      "type": "command",
+      "prompt": "A circle has the radius 18. How long is the arc of 70°? Give the exact value, with $`\\pi`$.",
+      "accept": [
+        "7pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "70° is $`\\frac{7\\pi}{18}`$."
+    },
+    {
+      "id": "arc-angle",
+      "type": "command",
+      "prompt": "An arc of 21 lies on a circle with the radius 6. How large is its angle, in radians?",
+      "accept": [
+        "3.5"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "entry",
+      "explanation": "$`\\theta = \\frac{s}{r}`$"
+    },
+    {
+      "id": "sector-area",
+      "type": "command",
+      "prompt": "A sector has the radius 10 and the angle $`\\frac{3\\pi}{5}`$. What's its area, with $`\\pi`$?",
+      "accept": [
+        "30pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 100 \\cdot \\frac{3\\pi}{5}`$"
+    },
+    {
+      "id": "sector-radius",
+      "type": "command",
+      "prompt": "A sector has the angle 2 (in radians) and the area 49. How large is the radius?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{2} \\cdot r^2 \\cdot 2 = r^2`$"
+    },
+    {
+      "id": "sector-around",
+      "type": "command",
+      "prompt": "A sector has the radius 5 and the area 20. How long is its whole edge, the arc and both radii together?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "advanced",
+      "explanation": "The angle is $`\\frac{2 \\cdot 20}{25} = 1.6`$, so the arc is 8."
+    },
+    {
+      "id": "circle-point",
+      "type": "command",
+      "prompt": "Which point on the unit circle belongs to the angle $`\\frac{3\\pi}{2}`$? Write it as (x, y).",
+      "accept": [
+        "(0, -1)"
+      ],
+      "match": "math",
+      "category": "The unit circle",
+      "difficulty": "entry",
+      "explanation": "Three quarters of a turn lead to the bottom."
+    },
+    {
+      "id": "circle-turns",
+      "type": "command",
+      "prompt": "What is $`\\cos 900^\\circ`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The unit circle",
+      "difficulty": "entry",
+      "explanation": "That's two and a half turns, so it's on the left."
+    },
+    {
+      "id": "circle-through",
+      "type": "command",
+      "prompt": "The terminal side of $`\\theta`$ goes through $`(-7, 24)`$. What is $`\\cos \\theta`$?",
+      "accept": [
+        "-7/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The unit circle",
+      "difficulty": "intermediate",
+      "explanation": "The distance from the origin is 25."
+    },
+    {
+      "id": "circle-root",
+      "type": "command",
+      "prompt": "The terminal side of $`\\theta`$ goes through $`(2, -1)`$. What is $`\\sin \\theta`$? Leave no root at the bottom.",
+      "accept": [
+        "-sqrt(5)/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The unit circle",
+      "difficulty": "advanced",
+      "explanation": "The distance from the origin is $`\\sqrt{5}`$."
+    },
+    {
+      "id": "circle-height",
+      "type": "command",
+      "prompt": "A Ferris wheel has a radius of 25 m, and its center is 27 m above the ground. How many meters above the ground are you after 210° from the level start?",
+      "accept": [
+        "14.5"
+      ],
+      "match": "math",
+      "category": "The unit circle",
+      "difficulty": "intermediate",
+      "explanation": "$`27 + 25 \\cdot \\sin 210^\\circ = 27 - 12.5`$"
+    },
+    {
+      "id": "quadrant-minus",
+      "type": "command",
+      "prompt": "In which quadrant does -230° end? Answer with its number.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Quadrants and reference angles",
+      "difficulty": "entry",
+      "explanation": "It's coterminal with 130°."
+    },
+    {
+      "id": "quadrant-radians",
+      "type": "command",
+      "prompt": "In which quadrant does 5.5 (in radians) end? Answer with its number.",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Quadrants and reference angles",
+      "difficulty": "intermediate",
+      "explanation": "It's between $`\\frac{3\\pi}{2} \\approx 4.71`$ and $`2\\pi \\approx 6.28`$."
+    },
+    {
+      "id": "quadrant-signs",
+      "type": "command",
+      "prompt": "$`\\cos \\theta`$ is negative and $`\\tan \\theta`$ is positive. In which quadrant is $`\\theta`$? Answer with its number.",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Quadrants and reference angles",
+      "difficulty": "intermediate",
+      "explanation": "Left of the axis, and the sine has the same sign as the cosine."
+    },
+    {
+      "id": "reference-first",
+      "type": "command",
+      "prompt": "What's the reference angle of 256°? Answer in degrees.",
+      "accept": [
+        "76",
+        "76°"
+      ],
+      "match": "math",
+      "category": "Quadrants and reference angles",
+      "difficulty": "entry",
+      "explanation": "Third quadrant: $`256 - 180`$"
+    },
+    {
+      "id": "reference-turns",
+      "type": "command",
+      "prompt": "What's the reference angle of 500°? Answer in degrees.",
+      "accept": [
+        "40",
+        "40°"
+      ],
+      "match": "math",
+      "category": "Quadrants and reference angles",
+      "difficulty": "intermediate",
+      "explanation": "It ends at 140°, in the second quadrant: $`180 - 140`$"
+    },
+    {
+      "id": "reference-radians",
+      "type": "command",
+      "prompt": "What's the reference angle of $`\\frac{8\\pi}{5}`$? Answer in radians.",
+      "accept": [
+        "2pi/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Quadrants and reference angles",
+      "difficulty": "intermediate",
+      "explanation": "Fourth quadrant: $`\\frac{10\\pi}{5} - \\frac{8\\pi}{5}`$"
+    },
+    {
+      "id": "exact-sin",
+      "type": "command",
+      "prompt": "What is $`\\sin 240^\\circ`$? Give the exact value.",
+      "accept": [
+        "-sqrt(3)/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is 60°, below the axis."
+    },
+    {
+      "id": "exact-cos",
+      "type": "command",
+      "prompt": "What is $`\\cos \\frac{3\\pi}{4}`$? Give the exact value.",
+      "accept": [
+        "-sqrt(2)/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is $`\\frac{\\pi}{4}`$, on the left."
+    },
+    {
+      "id": "exact-minus",
+      "type": "command",
+      "prompt": "What is $`\\cos(-\\frac{\\pi}{3})`$? Give the exact value.",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The cosine doesn't care about the minus."
+    },
+    {
+      "id": "exact-turns",
+      "type": "command",
+      "prompt": "What is $`\\sin \\frac{19\\pi}{6}`$? Give the exact value.",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "A full turn less is $`\\frac{7\\pi}{6}`$, in the third quadrant."
+    },
+    {
+      "id": "exact-tan",
+      "type": "command",
+      "prompt": "What is $`\\tan \\frac{5\\pi}{6}`$? Give the exact value.",
+      "accept": [
+        "-sqrt(3)/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is $`\\frac{\\pi}{6}`$, and the line falls."
+    },
+    {
+      "id": "exact-tan-turn",
+      "type": "command",
+      "prompt": "What is $`\\tan 240^\\circ`$? Give the exact value.",
+      "accept": [
+        "sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "Half a turn less is 60°."
+    },
+    {
+      "id": "exact-back",
+      "type": "command",
+      "prompt": "For which $`x`$ from 0 up to $`2\\pi`$ is $`\\sin x = -\\frac{\\sqrt{3}}{2}`$? Write both, as x = ... or x = ...",
+      "accept": [
+        "x = 4pi/3 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to $`\\frac{\\pi}{3}`$, and the sine is negative below the axis."
+    },
+    {
+      "id": "exact-back-tan",
+      "type": "command",
+      "prompt": "For which $`x`$ from 0 up to $`2\\pi`$ is $`\\tan x = 1`$? Write both, as x = ... or x = ...",
+      "accept": [
+        "x = pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The slope 1 is at 45°, and again half a turn later."
+    },
+    {
+      "id": "upside-sec",
+      "type": "command",
+      "prompt": "What is $`\\sec 120^\\circ`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Secant, cosecant, cotangent",
+      "difficulty": "entry",
+      "explanation": "$`\\cos 120^\\circ = -\\frac{1}{2}`$, turned over."
+    },
+    {
+      "id": "upside-csc",
+      "type": "command",
+      "prompt": "What is $`\\csc \\frac{3\\pi}{4}`$? Give the exact value.",
+      "accept": [
+        "sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Secant, cosecant, cotangent",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2}{\\sqrt{2}} = \\sqrt{2}`$"
+    },
+    {
+      "id": "upside-cot",
+      "type": "command",
+      "prompt": "What is $`\\cot \\frac{7\\pi}{6}`$? Give the exact value.",
+      "accept": [
+        "sqrt(3)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Secant, cosecant, cotangent",
+      "difficulty": "intermediate",
+      "explanation": "The cosine over the sine, and both are negative."
+    },
+    {
+      "id": "other-cos",
+      "type": "command",
+      "prompt": "$`\\sin \\theta = \\frac{20}{29}`$, and $`\\theta`$ is in the second quadrant. What is $`\\cos \\theta`$?",
+      "accept": [
+        "-21/29"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "One value gives the others",
+      "difficulty": "entry",
+      "explanation": "$`29^2 - 20^2 = 21^2`$, and on the left the cosine is negative."
+    },
+    {
+      "id": "other-tan",
+      "type": "command",
+      "prompt": "$`\\cos \\theta = \\frac{12}{13}`$, and $`\\theta`$ is in the fourth quadrant. What is $`\\tan \\theta`$?",
+      "accept": [
+        "-5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "One value gives the others",
+      "difficulty": "intermediate",
+      "explanation": "The sine is $`-\\frac{5}{13}`$, and the 13 cancels."
+    },
+    {
+      "id": "other-from-tan",
+      "type": "command",
+      "prompt": "$`\\tan \\theta = \\frac{1}{2}`$, and $`\\theta`$ is in the third quadrant. What is $`\\sin \\theta`$? Leave no root at the bottom.",
+      "accept": [
+        "-sqrt(5)/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "One value gives the others",
+      "difficulty": "advanced",
+      "explanation": "The legs are 1 and 2, so the hypotenuse is $`\\sqrt{5}`$. Below the axis, the sine is negative."
+    },
+    {
+      "id": "mirror-pi",
+      "type": "command",
+      "prompt": "Write $`\\cos(x + \\pi)`$ without a sum inside.",
+      "accept": [
+        "-cos(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Mirrors and turns",
+      "difficulty": "entry",
+      "explanation": "The opposite point has the opposite coordinates."
+    },
+    {
+      "id": "mirror-quarter",
+      "type": "command",
+      "prompt": "Write $`\\cos(\\frac{\\pi}{2} - x)`$ as one function of $`x`$.",
+      "accept": [
+        "sin(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Mirrors and turns",
+      "difficulty": "intermediate",
+      "explanation": "The cosine of an angle is the sine of its complement."
+    },
+    {
+      "id": "mirror-same-sine",
+      "type": "command",
+      "prompt": "Which other angle between 0° and 180° has the same sine as 37°? Answer in degrees.",
+      "accept": [
+        "143",
+        "143°"
+      ],
+      "match": "math",
+      "category": "Mirrors and turns",
+      "difficulty": "entry",
+      "explanation": "Angles that make 180° together have the same sine."
+    },
+    {
+      "id": "mirror-value",
+      "type": "command",
+      "prompt": "$`\\sin \\theta = 0.35`$. What is $`\\sin(-\\theta)`$?",
+      "accept": [
+        "-0.35"
+      ],
+      "match": "math",
+      "category": "Mirrors and turns",
+      "difficulty": "entry",
+      "explanation": "The sine is an odd function."
+    },
+    {
+      "id": "speed-rpm",
+      "type": "command",
+      "prompt": "A fan turns at 300 rpm. What's its angular speed in radians per second? Give the exact value, with $`\\pi`$.",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Speed",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{300 \\cdot 2\\pi}{60}`$"
+    },
+    {
+      "id": "speed-rim",
+      "type": "command",
+      "prompt": "A wheel with a radius of 0.4 m turns with 15 radians per second. How fast does its rim move, in m/s?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Speed",
+      "difficulty": "entry",
+      "explanation": "$`v = r\\omega`$"
+    },
+    {
+      "id": "speed-gears",
+      "type": "command",
+      "prompt": "A gear with a radius of 8 cm turns at 60 rpm and drives one with a radius of 3 cm. How fast does the small one turn, in rpm?",
+      "accept": [
+        "160"
+      ],
+      "match": "math",
+      "category": "Speed",
+      "difficulty": "intermediate",
+      "explanation": "The rims are equally fast: $`8 \\cdot 60 = 3 \\cdot 160`$"
+    }
+  ]
+}

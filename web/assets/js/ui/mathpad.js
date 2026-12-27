@@ -10,6 +10,7 @@ const SIGNS = [
   ['( )', 'Parentheses', '()', 1],
   ['⁄', 'Fraction', '/', 0],
   ['π', 'Pi', 'pi', 0],
+  ['°', 'Degrees', '°', 0],
   ['≤', 'Less than or equal to', '<=', 0],
   ['≥', 'Greater than or equal to', '>=', 0],
   ['or', 'Or', ' or ', 0],

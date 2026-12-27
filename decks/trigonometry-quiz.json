@@ -1,0 +1,1366 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "trigonometry-quiz",
+  "title": "Trigonometry from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Trigonometry from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "tr00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why isn't a right triangle enough to say what $`\\sin 120^\\circ`$ is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120° has no sine"
+        },
+        {
+          "id": "B",
+          "text": "The hypotenuse would be shorter than a leg"
+        },
+        {
+          "id": "C",
+          "text": "The sides would have to be whole numbers"
+        },
+        {
+          "id": "D",
+          "text": "A right triangle has no angle of 120°"
+        }
+      ],
+      "answer": "D",
+      "category": "TR0: Where triangles stop",
+      "explanation": "Next to the right angle, only 90° are left for the other two."
+    },
+    {
+      "id": "tr00-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you get the tangent from the other two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sine divided by cosine"
+        },
+        {
+          "id": "B",
+          "text": "Cosine divided by sine"
+        },
+        {
+          "id": "C",
+          "text": "Sine times cosine"
+        },
+        {
+          "id": "D",
+          "text": "Sine plus cosine"
+        }
+      ],
+      "answer": "A",
+      "category": "TR0: Where triangles stop",
+      "explanation": "The hypotenuse cancels, and opposite over adjacent is left."
+    },
+    {
+      "id": "tr00-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the exact value of $`\\cos 30^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\sqrt{2}}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\sqrt{3}}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\sqrt{3}}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR0: Where triangles stop",
+      "explanation": "It's the same number as $`\\sin 60^\\circ`$."
+    },
+    {
+      "id": "tr00-q4",
+      "type": "multiple-choice",
+      "prompt": "A wheel with a radius of 10 m has turned by 30° from the level start. How far above its center is the seat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10 m"
+        },
+        {
+          "id": "B",
+          "text": "8.66 m"
+        },
+        {
+          "id": "C",
+          "text": "5 m"
+        },
+        {
+          "id": "D",
+          "text": "3 m"
+        }
+      ],
+      "answer": "C",
+      "category": "TR0: Where triangles stop",
+      "explanation": "$`10 \\cdot \\sin 30^\\circ = 5`$"
+    },
+    {
+      "id": "tr01-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does an angle in standard position start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the positive y-axis"
+        },
+        {
+          "id": "B",
+          "text": "On the positive x-axis"
+        },
+        {
+          "id": "C",
+          "text": "Wherever its other side ends"
+        },
+        {
+          "id": "D",
+          "text": "On the negative x-axis"
+        }
+      ],
+      "answer": "B",
+      "category": "TR1: Angles that turn",
+      "explanation": "From there, counterclockwise is positive."
+    },
+    {
+      "id": "tr01-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the minus in $`-90^\\circ`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle is less than nothing"
+        },
+        {
+          "id": "B",
+          "text": "The turn starts on the left"
+        },
+        {
+          "id": "C",
+          "text": "The turn goes clockwise"
+        },
+        {
+          "id": "D",
+          "text": "The angle has to be taken from 90°"
+        }
+      ],
+      "answer": "C",
+      "category": "TR1: Angles that turn",
+      "explanation": "It ends pointing down, like 270°."
+    },
+    {
+      "id": "tr01-q3",
+      "type": "multiple-choice",
+      "prompt": "Which angle is coterminal with 30°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "150°"
+        },
+        {
+          "id": "B",
+          "text": "330°"
+        },
+        {
+          "id": "C",
+          "text": "750°"
+        },
+        {
+          "id": "D",
+          "text": "-30°"
+        }
+      ],
+      "answer": "C",
+      "category": "TR1: Angles that turn",
+      "explanation": "$`750 - 30 = 720`$, and that's two full turns."
+    },
+    {
+      "id": "tr01-q4",
+      "type": "multiple-choice",
+      "prompt": "When are two angles coterminal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they differ by whole turns"
+        },
+        {
+          "id": "B",
+          "text": "When they add up to 360°"
+        },
+        {
+          "id": "C",
+          "text": "When one is the opposite of the other"
+        },
+        {
+          "id": "D",
+          "text": "When they have the same size"
+        }
+      ],
+      "answer": "A",
+      "category": "TR1: Angles that turn",
+      "explanation": "Only the end of the turn counts, and a full turn doesn't change it."
+    },
+    {
+      "id": "tr02-q1",
+      "type": "multiple-choice",
+      "prompt": "What is one radian?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle whose chord is as long as the diameter"
+        },
+        {
+          "id": "B",
+          "text": "The angle whose arc is as long as the radius"
+        },
+        {
+          "id": "C",
+          "text": "A hundredth of a full turn"
+        },
+        {
+          "id": "D",
+          "text": "The angle of an equilateral triangle"
+        }
+      ],
+      "answer": "B",
+      "category": "TR2: Radians",
+      "explanation": "It's about 57.3°."
+    },
+    {
+      "id": "tr02-q2",
+      "type": "multiple-choice",
+      "prompt": "How many radians is a full turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{180}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR2: Radians",
+      "explanation": "The circumference is $`2\\pi`$ radii long."
+    },
+    {
+      "id": "tr02-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{\\pi}{3}`$ in degrees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "30°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "120°"
+        }
+      ],
+      "answer": "A",
+      "category": "TR2: Radians",
+      "explanation": "Put 180° in the place of $`\\pi`$."
+    },
+    {
+      "id": "tr02-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sin 30`$, without a degree sign, mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sine of 30°"
+        },
+        {
+          "id": "B",
+          "text": "30 times the sine"
+        },
+        {
+          "id": "C",
+          "text": "Half, as always"
+        },
+        {
+          "id": "D",
+          "text": "The sine of 30 radians"
+        }
+      ],
+      "answer": "D",
+      "category": "TR2: Radians",
+      "explanation": "No sign means radians. 30 radians are almost five full turns."
+    },
+    {
+      "id": "tr03-q1",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives the length of an arc, with the angle in radians?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{r}{\\theta}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r\\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2} r\\theta`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR3: Arcs and sectors",
+      "explanation": "The angle counts the radii along the arc."
+    },
+    {
+      "id": "tr03-q2",
+      "type": "multiple-choice",
+      "prompt": "You double the radius and keep the angle. What happens to the area of the sector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes four times as large"
+        },
+        {
+          "id": "B",
+          "text": "It doubles"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It becomes eight times as large"
+        }
+      ],
+      "answer": "A",
+      "category": "TR3: Arcs and sectors",
+      "explanation": "The area is $`\\frac{1}{2} r^2 \\theta`$, and the radius is squared."
+    },
+    {
+      "id": "tr03-q3",
+      "type": "multiple-choice",
+      "prompt": "An arc is 12 long, and the radius is 4. How large is the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48 radians"
+        },
+        {
+          "id": "B",
+          "text": "3°"
+        },
+        {
+          "id": "C",
+          "text": "3 radians"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$ radians"
+        }
+      ],
+      "answer": "C",
+      "category": "TR3: Arcs and sectors",
+      "explanation": "$`\\frac{12}{4} = 3`$, and an arc over a radius is always in radians."
+    },
+    {
+      "id": "tr03-q4",
+      "type": "multiple-choice",
+      "prompt": "The angle is given as 50°. What's the first step to the arc?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply it by the radius"
+        },
+        {
+          "id": "B",
+          "text": "Change it into radians"
+        },
+        {
+          "id": "C",
+          "text": "Take its sine"
+        },
+        {
+          "id": "D",
+          "text": "Subtract it from 360°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR3: Arcs and sectors",
+      "explanation": "$`s = r\\theta`$ is only true in radians."
+    },
+    {
+      "id": "tr04-q1",
+      "type": "multiple-choice",
+      "prompt": "A point on the unit circle belongs to the angle $`\\theta`$. What are its coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(\\cos \\theta, \\sin \\theta)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(\\sin \\theta, \\cos \\theta)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(\\theta, \\sin \\theta)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(\\cos \\theta, \\tan \\theta)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR4: The unit circle",
+      "explanation": "The cosine is across, the sine is up."
+    },
+    {
+      "id": "tr04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can a sine never be 1.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sines are always fractions"
+        },
+        {
+          "id": "B",
+          "text": "The point would lie outside the circle"
+        },
+        {
+          "id": "C",
+          "text": "No angle is that large"
+        },
+        {
+          "id": "D",
+          "text": "It would be a cosine then"
+        }
+      ],
+      "answer": "B",
+      "category": "TR4: The unit circle",
+      "explanation": "No point of the unit circle is higher than 1."
+    },
+    {
+      "id": "tr04-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos 270^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "It has no value"
+        }
+      ],
+      "answer": "C",
+      "category": "TR4: The unit circle",
+      "explanation": "The point is at the bottom, $`(0, -1)`$."
+    },
+    {
+      "id": "tr04-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\sin(\\theta + 2\\pi)`$ the same as $`\\sin \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A full turn ends at the same point"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$ is close to 0"
+        },
+        {
+          "id": "C",
+          "text": "The sine of $`2\\pi`$ is 1"
+        },
+        {
+          "id": "D",
+          "text": "It's only true for sharp angles"
+        }
+      ],
+      "answer": "A",
+      "category": "TR4: The unit circle",
+      "explanation": "The same point has the same height."
+    },
+    {
+      "id": "tr05-q1",
+      "type": "multiple-choice",
+      "prompt": "In which quadrants is the sine positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the first and third"
+        },
+        {
+          "id": "B",
+          "text": "In the first and fourth"
+        },
+        {
+          "id": "C",
+          "text": "Only in the first"
+        },
+        {
+          "id": "D",
+          "text": "In the first and second"
+        }
+      ],
+      "answer": "D",
+      "category": "TR5: Four quadrants",
+      "explanation": "There, the point is above the x-axis."
+    },
+    {
+      "id": "tr05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the tangent positive in the third quadrant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle is larger than 180°"
+        },
+        {
+          "id": "B",
+          "text": "Sine and cosine are both negative there"
+        },
+        {
+          "id": "C",
+          "text": "The point is close to the axis"
+        },
+        {
+          "id": "D",
+          "text": "The cosine is positive there"
+        }
+      ],
+      "answer": "B",
+      "category": "TR5: Four quadrants",
+      "explanation": "A minus divided by a minus is a plus."
+    },
+    {
+      "id": "tr05-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\cos \\theta`$ is positive and $`\\sin \\theta`$ is negative. In which quadrant is $`\\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the first"
+        },
+        {
+          "id": "B",
+          "text": "In the second"
+        },
+        {
+          "id": "C",
+          "text": "In the fourth"
+        },
+        {
+          "id": "D",
+          "text": "In the third"
+        }
+      ],
+      "answer": "C",
+      "category": "TR5: Four quadrants",
+      "explanation": "To the right, and below the axis."
+    },
+    {
+      "id": "tr05-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin 100^\\circ`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos 350^\\circ`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos 100^\\circ`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\tan 200^\\circ`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR5: Four quadrants",
+      "explanation": "100° is just past the top, so the point is on the left."
+    },
+    {
+      "id": "tr06-q1",
+      "type": "multiple-choice",
+      "prompt": "To which line do you measure the reference angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To the y-axis"
+        },
+        {
+          "id": "B",
+          "text": "To the axis that's closer"
+        },
+        {
+          "id": "C",
+          "text": "To the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "To the line $`y = x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR6: The angle to the axis",
+      "explanation": "Only then the sharp angle has the same sine and cosine, except for the signs."
+    },
+    {
+      "id": "tr06-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the reference angle of 170°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "80°"
+        },
+        {
+          "id": "B",
+          "text": "10°"
+        },
+        {
+          "id": "C",
+          "text": "170°"
+        },
+        {
+          "id": "D",
+          "text": "190°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR6: The angle to the axis",
+      "explanation": "It's 10° short of the negative x-axis."
+    },
+    {
+      "id": "tr06-q3",
+      "type": "multiple-choice",
+      "prompt": "What decides the sign of $`\\cos 220^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The reference angle"
+        },
+        {
+          "id": "B",
+          "text": "The quadrant"
+        },
+        {
+          "id": "C",
+          "text": "The number of full turns"
+        },
+        {
+          "id": "D",
+          "text": "The size of $`\\cos 40^\\circ`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR6: The angle to the axis",
+      "explanation": "The reference angle gives only the size."
+    },
+    {
+      "id": "tr06-q4",
+      "type": "multiple-choice",
+      "prompt": "Which angle has the same reference angle as 25°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "335°"
+        },
+        {
+          "id": "B",
+          "text": "65°"
+        },
+        {
+          "id": "C",
+          "text": "115°"
+        },
+        {
+          "id": "D",
+          "text": "245°"
+        }
+      ],
+      "answer": "A",
+      "category": "TR6: The angle to the axis",
+      "explanation": "$`360 - 335 = 25`$"
+    },
+    {
+      "id": "tr07-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the 6 in $`\\frac{11\\pi}{6}`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The reference angle is 60°"
+        },
+        {
+          "id": "B",
+          "text": "The angle is in the 6th part of the table"
+        },
+        {
+          "id": "C",
+          "text": "The reference angle is 30°"
+        },
+        {
+          "id": "D",
+          "text": "The sine is $`\\frac{1}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR7: The circle by heart",
+      "explanation": "A sixth of half a turn is 30°."
+    },
+    {
+      "id": "tr07-q2",
+      "type": "multiple-choice",
+      "prompt": "How many angles from 0 up to $`2\\pi`$ have the sine $`\\frac{1}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Four"
+        },
+        {
+          "id": "C",
+          "text": "As many as you like"
+        },
+        {
+          "id": "D",
+          "text": "Two"
+        }
+      ],
+      "answer": "D",
+      "category": "TR7: The circle by heart",
+      "explanation": "A level line at the height $`\\frac{1}{2}`$ meets the circle twice."
+    },
+    {
+      "id": "tr07-q3",
+      "type": "multiple-choice",
+      "prompt": "Which value does the cosine have at only one angle per turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{\\sqrt{3}}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR7: The circle by heart",
+      "explanation": "There's only one point that's farthest to the left."
+    },
+    {
+      "id": "tr07-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin \\frac{5\\pi}{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\sqrt{3}}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{\\sqrt{3}}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR7: The circle by heart",
+      "explanation": "The reference angle is 60°, and the point is below the axis."
+    },
+    {
+      "id": "tr08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the tangent say about the terminal side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its slope"
+        },
+        {
+          "id": "B",
+          "text": "Its length"
+        },
+        {
+          "id": "C",
+          "text": "Its height on the circle"
+        },
+        {
+          "id": "D",
+          "text": "How often it has turned"
+        }
+      ],
+      "answer": "A",
+      "category": "TR8: The tangent on the circle",
+      "explanation": "Up over right, from the origin to the point."
+    },
+    {
+      "id": "tr08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why has $`\\tan 90^\\circ`$ no value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sine is 0 there"
+        },
+        {
+          "id": "B",
+          "text": "The angle isn't in a triangle"
+        },
+        {
+          "id": "C",
+          "text": "The slope would be 1"
+        },
+        {
+          "id": "D",
+          "text": "The cosine is 0 there"
+        }
+      ],
+      "answer": "D",
+      "category": "TR8: The tangent on the circle",
+      "explanation": "An upright line has no slope."
+    },
+    {
+      "id": "tr08-q3",
+      "type": "multiple-choice",
+      "prompt": "After which turn does the tangent repeat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After half a turn"
+        },
+        {
+          "id": "B",
+          "text": "After a quarter turn"
+        },
+        {
+          "id": "C",
+          "text": "After a full turn"
+        },
+        {
+          "id": "D",
+          "text": "It never repeats"
+        }
+      ],
+      "answer": "A",
+      "category": "TR8: The tangent on the circle",
+      "explanation": "The side points the other way, but it lies on the same line."
+    },
+    {
+      "id": "tr08-q4",
+      "type": "multiple-choice",
+      "prompt": "How large can a tangent be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most 1"
+        },
+        {
+          "id": "B",
+          "text": "At most $`\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "As large as you like"
+        },
+        {
+          "id": "D",
+          "text": "At most 90"
+        }
+      ],
+      "answer": "C",
+      "category": "TR8: The tangent on the circle",
+      "explanation": "Close to 90°, the slope grows without end."
+    },
+    {
+      "id": "tr09-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sec \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{\\sin \\theta}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{\\cos \\theta}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos^{-1} \\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\cos \\theta}{\\sin \\theta}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR9: Three upside down",
+      "explanation": "The names cross over: the secant belongs to the cosine."
+    },
+    {
+      "id": "tr09-q2",
+      "type": "multiple-choice",
+      "prompt": "Which value is impossible for a cosecant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "-7"
+        }
+      ],
+      "answer": "B",
+      "category": "TR9: Three upside down",
+      "explanation": "It's one over a sine, and the sine is never larger than 1."
+    },
+    {
+      "id": "tr09-q3",
+      "type": "multiple-choice",
+      "prompt": "Where has the cotangent no value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the cosine is 0"
+        },
+        {
+          "id": "B",
+          "text": "Where the tangent has none"
+        },
+        {
+          "id": "C",
+          "text": "Where sine and cosine are equal"
+        },
+        {
+          "id": "D",
+          "text": "Where the sine is 0"
+        }
+      ],
+      "answer": "D",
+      "category": "TR9: Three upside down",
+      "explanation": "It's the cosine divided by the sine."
+    },
+    {
+      "id": "tr09-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\tan \\theta \\cdot \\cot \\theta`$, wherever both have a value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin \\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sec \\theta`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR9: Three upside down",
+      "explanation": "One is the other, upside down."
+    },
+    {
+      "id": "tr10-q1",
+      "type": "multiple-choice",
+      "prompt": "Which theorem is behind $`\\sin^2 \\theta + \\cos^2 \\theta = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of the angles in a triangle"
+        },
+        {
+          "id": "B",
+          "text": "The binomial theorem"
+        },
+        {
+          "id": "C",
+          "text": "The formula for the arc"
+        },
+        {
+          "id": "D",
+          "text": "The theorem of Pythagoras"
+        }
+      ],
+      "answer": "D",
+      "category": "TR10: One gives the others",
+      "explanation": "The two coordinates are the legs, and the radius 1 is the hypotenuse."
+    },
+    {
+      "id": "tr10-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sin^2 \\theta`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square of the sine of $`\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "The sine of $`\\theta^2`$"
+        },
+        {
+          "id": "C",
+          "text": "The sine of the sine of $`\\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "Twice the sine of $`\\theta`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR10: One gives the others",
+      "explanation": "First the sine, then the square."
+    },
+    {
+      "id": "tr10-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\sin \\theta = \\frac{4}{5}`$. What do you need to know to find $`\\cos \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The radius"
+        },
+        {
+          "id": "B",
+          "text": "The number of turns"
+        },
+        {
+          "id": "C",
+          "text": "Nothing more, it's $`\\frac{3}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "The quadrant"
+        }
+      ],
+      "answer": "D",
+      "category": "TR10: One gives the others",
+      "explanation": "It could be $`\\frac{3}{5}`$ or $`-\\frac{3}{5}`$."
+    },
+    {
+      "id": "tr10-q4",
+      "type": "multiple-choice",
+      "prompt": "What is an identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An equation that's true for every number you may put in"
+        },
+        {
+          "id": "B",
+          "text": "An equation with exactly one solution"
+        },
+        {
+          "id": "C",
+          "text": "Two angles that end at the same place"
+        },
+        {
+          "id": "D",
+          "text": "A function that gives back what goes in"
+        }
+      ],
+      "answer": "A",
+      "category": "TR10: One gives the others",
+      "explanation": "$`\\sin^2 \\theta + \\cos^2 \\theta = 1`$ is one, and $`\\sin \\theta = \\cos \\theta`$ isn't."
+    },
+    {
+      "id": "tr11-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos(-\\theta)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\cos \\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin \\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\sin \\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos \\theta`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR11: Mirrors and turns",
+      "explanation": "The mirror image in the x-axis is just as far across."
+    },
+    {
+      "id": "tr11-q2",
+      "type": "multiple-choice",
+      "prompt": "Which angle has the same sine as 70°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20°"
+        },
+        {
+          "id": "B",
+          "text": "160°"
+        },
+        {
+          "id": "C",
+          "text": "250°"
+        },
+        {
+          "id": "D",
+          "text": "110°"
+        }
+      ],
+      "answer": "D",
+      "category": "TR11: Mirrors and turns",
+      "explanation": "They add up to 180°, so they're equally high."
+    },
+    {
+      "id": "tr11-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\theta + \\pi`$ do to the point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves to the opposite side of the circle"
+        },
+        {
+          "id": "B",
+          "text": "It's mirrored in the y-axis"
+        },
+        {
+          "id": "C",
+          "text": "It comes back to the same place"
+        },
+        {
+          "id": "D",
+          "text": "It moves up by $`\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR11: Mirrors and turns",
+      "explanation": "Both coordinates change their sign."
+    },
+    {
+      "id": "tr11-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin(90^\\circ - \\theta)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos \\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\cos \\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin \\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 - \\sin \\theta`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR11: Mirrors and turns",
+      "explanation": "The cosine is the sine of the complement."
+    },
+    {
+      "id": "tr12-q1",
+      "type": "multiple-choice",
+      "prompt": "Two people sit on a carousel, one at the edge and one near the center. What's the same for both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The linear speed"
+        },
+        {
+          "id": "B",
+          "text": "The length of their way"
+        },
+        {
+          "id": "C",
+          "text": "The angular speed"
+        },
+        {
+          "id": "D",
+          "text": "The radius"
+        }
+      ],
+      "answer": "C",
+      "category": "TR12: How fast it turns",
+      "explanation": "Both need the same time for one turn."
+    },
+    {
+      "id": "tr12-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you change turns per minute into radians per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Times 60, divided by $`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "Times 360, divided by 60"
+        },
+        {
+          "id": "C",
+          "text": "Divided by $`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "Times $`2\\pi`$, divided by 60"
+        }
+      ],
+      "answer": "D",
+      "category": "TR12: How fast it turns",
+      "explanation": "A turn is $`2\\pi`$, and a minute has 60 seconds."
+    },
+    {
+      "id": "tr12-q3",
+      "type": "multiple-choice",
+      "prompt": "A small gear drives a gear with twice the radius. How fast does the large one turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half as fast"
+        },
+        {
+          "id": "B",
+          "text": "Twice as fast"
+        },
+        {
+          "id": "C",
+          "text": "Equally fast"
+        },
+        {
+          "id": "D",
+          "text": "A quarter as fast"
+        }
+      ],
+      "answer": "A",
+      "category": "TR12: How fast it turns",
+      "explanation": "The rims are equally fast, and the way around is twice as long."
+    },
+    {
+      "id": "tr12-q4",
+      "type": "multiple-choice",
+      "prompt": "$`v = r\\omega`$ comes from which formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the arc, $`s = r\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "From the area of a sector"
+        },
+        {
+          "id": "C",
+          "text": "From the Pythagorean identity"
+        },
+        {
+          "id": "D",
+          "text": "From the slope of a line"
+        }
+      ],
+      "answer": "A",
+      "category": "TR12: How fast it turns",
+      "explanation": "Divide both sides by the time."
+    }
+  ]
+}

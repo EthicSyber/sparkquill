@@ -15,6 +15,7 @@ from sparkquill.models import Deck
 
 from .test_math_lessons import fits, moved, slope
 from .test_sequence_lessons import plain, total
+from .test_trigonometry_lessons import plain as line_of
 
 # Each answer was worked out by hand or taken from a table, not from the code.
 FACTS = [
@@ -46,7 +47,9 @@ FACTS = [
     ("sum(3*2^(k - 1), k, 1, n)", "3*2^n - 3"), ("sum(k, k, 1, 10^9)", "500000000500000000"), ("sum(9/10^k, k, 1, inf)", "1"), ("sum(x^k, k, 0, inf)", "1/(1 - x)"),
     ("sequence(2, 5, 8, 11)", "3n - 1"), ("sequence(3, 6, 12)", "3*2^(n - 1)"), ("sequence(1, 4, 9, 16)", "n^2"), ("sequence(1, 3, 7, 15)", "2^n - 1"), ("sequence(1, -2, 3, -4)", "n*(-1)^(n + 1)"),
     ("sequence(1/2, 2/3, 3/4)", "n/(n + 1)"), ("sequence(1, 1, 2, 3, 5)", "[8, 13, 21]"), ("sequence(5, 5, 5)", "5"), ("terms(n^2, n, 3, 5)", "[9, 16, 25]"),
-    ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
+    ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("sin(30 deg)", "1/2"), ("cos((20 + 40)deg)", "1/2"), ("90 degrees", "pi/2"), ("degrees(pi)", "180"), ("2 degree(x^3)", "6"), ("unitcircle(210°)", "[-sqrt(3)/2, -1/2]"), ("unitcircle(-pi/2)", "[0, -1]"), ("coterminal(765°)", "pi/4"), ("coterminal(-10)", "4pi - 10"), ("quadrant(200°)", "3"), ("quadrant(-1)", "4"), ("quadrant(540°)", "none"),
+    ("reference(135°)", "pi/4"), ("reference(6)", "2pi - 6"), ("reference(-270°)", "pi/2"), ("simplify(sin(pi - x))", "sin(x)"), ("simplify(cos(x + pi/2))", "-sin(x)"), ("simplify(tan(x + 3pi))", "tan(x)"),
+    ("simplify(sin(x + pi)^2 + cos(-x)^2)", "1"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
 
@@ -267,6 +270,29 @@ def next_or_total(kind: str, prompt: str) -> str:
     return run(f"subs({rule}, n = {place if place == 5 else place[1]})").text
 
 
+def circle_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about the unit circle, from the math tools. An angle in degrees comes without its sign."""
+    formulas = [line_of(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
+    said = re.findall(r"(-?\d+)°", prompt)
+    if kind == "uc-degrees":
+        return run(f"degrees({formulas[0]})").text
+    if kind in ("uc-coterminal", "uc-reference"):
+        return run(f"degrees({kind[3:]}({said[-1]}°))").text
+    if kind in ("uc-arc", "uc-sector"):
+        r, angle = (part.split("=")[1] for part in formulas[0].split(","))
+        return run(f"{r}*({angle})" if kind == "uc-arc" else f"({r})^2*({angle})/2").text
+    if kind == "uc-other":
+        size = run(f"sqrt(1 - ({formulas[1].split('=')[1]})^2)").text
+        positive = ("first", "fourth") if "cos" in formulas[0] else ("first", "second")
+        return size if re.search(r"the (\w+) quadrant", prompt)[1] in positive else f"-{size}"
+    if kind == "uc-back":
+        name = "cos" if "cosine" in prompt else "sin"
+        found = [d for d in range(int(said[0]) + 1, int(said[1])) if run(f"simplify({name}({d}°) - ({formulas[0]}))").text == "0"]
+        assert len(found) == 1
+        return str(found[0])
+    return run(formulas[0]).text
+
+
 def function_answer(prompt: str) -> str:
     """The answer to a question about a function, worked out by the math tools from the words of the question alone."""
     ask, _, rule = prompt.rpartition("\n\n")
@@ -328,6 +354,13 @@ def test_generated_math_is_right(kind):
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("uc-"):
+            solved = circle_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                text = c["text"].rstrip("°") if len(asked["accept"]) == 2 else line_of(c["text"].strip("$`"))
+                assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("zf-"):
             line = [typed(tex) for tex in re.findall(r"\$`.+?`\$", q["prompt"])]
@@ -506,7 +539,7 @@ def test_a_quadratic_says_what_its_numbers_mean(line, words):
 
 
 @pytest.mark.parametrize("line", ["limit((-1)^n, n, inf)", "limit((-2)^n, n, inf)", "sum(2^k, k, 0, inf)", "sum(1/k, k, 1, inf)", "sum(k, k, 1, k)", "sum(1/k, k, 1, n)",
-                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)"])
+                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)", "unitcircle(x)", "quadrant(2i)", "reference(10^9)"])
 def test_rows_of_numbers_without_an_answer(line):
     with pytest.raises(MathError):
         run(line)
@@ -525,3 +558,12 @@ def test_a_formula_for_a_sum_is_true(term, start):
     formula = run(f"sum({term}, k, {start}, n)").text
     for last in (start, start + 1, start + 7):
         assert run(f"f(n) = {formula}, f({last})").value.key == run(f"sum({term}, k, {start}, {last})").value.key
+
+
+def test_the_unit_circle_shows_its_steps():
+    found = run("unitcircle(-840°)")
+    assert [say for say, _ in found.steps] == ["Add 3 full turns, which leads to the same place: -840° becomes 240°.", "It is in the third quadrant. Take half a turn away: 60°.",
+                                               "A point there has a negative x and a negative y. The sizes are those of the reference angle."]
+    assert dict(found.table["rows"]) == {"angle": "240° = 4pi/3", "quadrant": "3", "reference angle": "60° = pi/3", "cos": "-1/2", "sin": "-sqrt(3)/2", "tan": "sqrt(3)"}
+    assert dict(run("unitcircle(90°)").table["rows"])["tan"] == "undefined"
+    assert run("quadrant(180°)").note == "The direction is straight to the left, on an axis between two quadrants."

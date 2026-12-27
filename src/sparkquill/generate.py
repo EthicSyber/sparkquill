@@ -52,6 +52,7 @@ TOPICS = (
     Topic("rational", "Endless zeros and fractions", "Zeros, inequalities, fractions with letters, asymptotes and equations with roots.", "math"),
     Topic("logarithms", "Endless logarithms", "Logarithms and their rules, growth, domains, and equations with x in the exponent.", "math"),
     Topic("sequences", "Endless sequences", "Rules for rows of numbers, sums with and without an end, and Pascal's triangle.", "math"),
+    Topic("unit-circle", "Endless unit circle", "Turns, radians, arcs, and exact values in all four quadrants.", "math"),
 )
 
 
@@ -1694,6 +1695,147 @@ def _sq_choose(rng: Rng) -> Made:
                   f"It's the number at place {k} in row {n} of Pascal's triangle, when both counts start at 0. So many ways are there to choose {k} of {n}.")
 
 
+#: The sizes that a sine can have at the reference angles 0, 30, 45, 60 and 90 degrees, as TeX and as plain text.
+SINES = (("0", "0"), ("\\frac{1}{2}", "1/2"), ("\\frac{\\sqrt{2}}{2}", "sqrt(2)/2"), ("\\frac{\\sqrt{3}}{2}", "sqrt(3)/2"), ("1", "1"))
+TANGENTS = (("0", "0"), ("\\frac{\\sqrt{3}}{3}", "sqrt(3)/3"), ("1", "1"), ("\\sqrt{3}", "sqrt(3)"))
+REFERENCES = (0, 30, 45, 60, 90)
+SLANTED = (30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330)
+THETA = "\\theta"
+PI_TEX = "\\pi"
+ENDS = ("right end", "top", "left end", "bottom")
+QUADRANTS = ("first", "second", "third", "fourth")
+
+
+def _reference(d: int) -> int:
+    d %= 180
+    return min(d, 180 - d)
+
+
+def _with_sign(size: tuple[str, str], minus: bool) -> tuple[str, str]:
+    return (f"-{size[0]}", f"-{size[1]}") if minus and size[0] != "0" else size
+
+
+def _sine_at(d: int) -> tuple[str, str]:
+    return _with_sign(SINES[REFERENCES.index(_reference(d))], d % 360 > 180)
+
+
+def _in_radians(d: int) -> str:
+    """An angle in degrees as TeX in radians, such as 5 pi over 6."""
+    n, below = _lowest(d, 180)
+    if n == 0:
+        return "0"
+    top = "\\pi" if abs(n) == 1 else f"{abs(n)}\\pi"
+    return ("-" if n < 0 else "") + (top if below == 1 else f"\\frac{{{top}}}{{{below}}}")
+
+
+def _typed_radians(d: int) -> str:
+    n, below = _lowest(d, 180)
+    return ("-" if n < 0 else "") + (str(abs(n)) if abs(n) != 1 else "") + "pi" + (f"/{below}" if below != 1 else "")
+
+
+def _of_angle(rng: Rng, name: str, d: int) -> str:
+    """The sine of an angle, say, with the angle in degrees or in radians."""
+    angle = _in_radians(d) if rng.int(0, 1) else f"{d}^\\circ"
+    return f"\\{name}({angle})" if d < 0 else f"\\{name} {angle}"
+
+
+def _uc_value(rng: Rng) -> Made:
+    d = rng.pick((0, 90, 180, 270, *SLANTED, *SLANTED))
+    name, turn = rng.pick(("sin", "cos")), rng.pick((-360, 0, 0, 360))
+    right, other = (_sine_at(d), _sine_at(d + 90)) if name == "sin" else (_sine_at(d + 90), _sine_at(d))
+    why = f"The angle ends at {d}°. " if turn else ""
+    if d % 90 == 0:
+        why += f"The point is at the {ENDS[d // 90]} of the unit circle."
+    else:
+        where = ("below" if d > 180 else "above") + " the x-axis" if name == "sin" else ("left" if 90 < d < 270 else "right") + " of the y-axis"
+        why += f"The reference angle is {_reference(d)}°, and the point is {where}."
+    turned = [_with_sign(v, True)[0] if v[0][0] != "-" else v[0][1:] for v in (right, other)]
+    made = _math("What is the exact value?", _of_angle(rng, name, d + turn), *right, [turned[0], other[0], turned[1]], why, "simplest")
+    return {**made, "more": [_f(SINES[k][0]) for k in range(5)]}
+
+
+def _uc_tangent(rng: Rng) -> Made:
+    d = rng.pick((180, *SLANTED))
+    size = TANGENTS[REFERENCES.index(_reference(d))]
+    minus = d % 180 > 90
+    right = _with_sign(size, minus)
+    near = [_with_sign(size, not minus)[0], *(_with_sign(t, minus)[0] for t in TANGENTS)]
+    why = "The line from the center to the point is level." if d == 180 else \
+        f"The reference angle is {_reference(d)}°. In the {QUADRANTS[d // 90]} quadrant, sine and cosine have {'different signs' if minus else 'the same sign'}."
+    return _math("What is the exact value?", _of_angle(rng, "tan", d), *right, near, why, "simplest")
+
+
+def _uc_radians(rng: Rng) -> Made:
+    d = 15 * rng.int(1, 24) * rng.pick((1, 1, -1))
+    n, below = _lowest(d, 180)
+    return _math("How large is this angle in radians? Give the exact value.", f"{d}^\\circ", _in_radians(d), _typed_radians(d), [_in_radians(2 * d), _in_radians(-d), _in_radians(d + 15), _in_radians(d - 30)],
+                 f"Half a turn, 180°, is {_f(PI_TEX)}. So multiply by {_f(PI_TEX)} and divide by 180: {_f(f'{chr(92)}frac{{{d}}}{{180}} = {_frac(n, below)}')}.", "simplest")
+
+
+def _uc_degrees(rng: Rng) -> Made:
+    d = 15 * rng.int(1, 24) * rng.pick((1, 1, -1))
+    n, below = _lowest(d, 180)
+    return _degrees(f"How large is the angle {_f(_in_radians(d))}?", d, [2 * d, -d, d + 30], f"Put 180° in the place of {_f(PI_TEX)}: {_f(f'{_over(180 * n, below)} = {d}')}.")
+
+
+def _uc_coterminal(rng: Rng) -> Made:
+    d, turns = 5 * rng.int(1, 71), rng.pick((-3, -2, -1, 1, 2, 3))
+    many = f"{abs(turns)} full turn{'s' if abs(turns) > 1 else ''}"
+    return _degrees(f"Which angle between 0° and 360° ends at the same place as {d + 360 * turns}°?", d, [360 - d, (d + 180) % 360, (d + 90) % 360],
+                    f"{'Take away' if turns > 0 else 'Add'} {many}, so {360 * abs(turns)}°.")
+
+
+def _uc_reference(rng: Rng) -> Made:
+    quarter, size = rng.int(1, 3), rng.int(5, 85)
+    d = (180 - size, 180 + size, 360 - size)[quarter - 1]
+    way = (f"180 - {d}", f"{d} - 180", f"360 - {d}")[quarter - 1]
+    return _degrees(f"What is the reference angle of {d}°?", size, [90 - size, 180 - size, 360 - d if quarter == 2 else d - 90],
+                    f"The angle ends in the {QUADRANTS[quarter]} quadrant, and you measure to the x-axis: {_f(f'{way} = {size}')}.")
+
+
+def _uc_arc(rng: Rng) -> Made:
+    below = rng.pick((2, 3, 4, 6))
+    top = rng.pick(tuple(k for k in range(1, 2 * below) if math.gcd(k, below) == 1))
+    times = rng.int(1, 5)
+    r, arc = below * times, top * times
+    angle = _in_radians(180 * top // below)
+    return _math("How long is an arc with this radius and this angle? Give the exact value.", f"r = {r}, \\quad \\theta = {angle}", _in_radians(180 * arc), f"{arc}pi",
+                 [_in_radians(360 * arc), _in_radians(90 * arc), _in_radians(180 * (arc + r)), _in_radians(180 * arc + 180)], f"The arc is the radius times the angle: {_f(f'{r} {DOT} {angle}')}.")
+
+
+def _uc_sector(rng: Rng) -> Made:
+    r, below = rng.pick(((4, 4), (6, 3), (6, 6), (8, 4), (12, 3), (12, 4), (12, 6)))
+    top = rng.pick(tuple(k for k in range(1, 2 * below) if math.gcd(k, below) == 1))
+    area = r * r * top // (2 * below)
+    angle = _in_radians(180 * top // below)
+    return _math("How large is the area of a sector with this radius and this angle? Give the exact value.", f"r = {r}, \\quad \\theta = {angle}", _in_radians(180 * area), f"{area}pi",
+                 [_in_radians(360 * area), _in_radians(90 * area), _in_radians(180 * (area + r)), _in_radians(180 * area + 180)], f"{_f(f'{chr(92)}frac{{1}}{{2}} {DOT} {r}^2 {DOT} {angle}')}")
+
+
+def _uc_other(rng: Rng) -> Made:
+    (a, b, c), quarter, given_sine = rng.pick(TRIPLES), rng.int(0, 3), rng.int(0, 1) == 1
+    if rng.int(0, 1):
+        a, b = b, a
+    below, left = quarter >= 2, quarter in (1, 2)
+    given, asked = ("sin", "cos") if given_sine else ("cos", "sin")
+    a, b = (-a if (below if given_sine else left) else a), (-b if (left if given_sine else below) else b)
+    side = ("left of" if left else "right of") + " the y-axis" if given_sine else ("below" if below else "above") + " the x-axis"
+    return _math(f"The angle ends in the {QUADRANTS[quarter]} quadrant. What is {_f(f'{chr(92)}{asked} {THETA}')}?", f"\\{given} {THETA} = {_frac(a, c)}", _frac(b, c), _slash(b, c),
+                 [_frac(-b, c), _frac(a, c), _frac(-a, c), _frac(c, b)], f"{_f(f'{ROOT}{{{c}^2 - {abs(a)}^2}} = {abs(b)}')}, and the point is {side}.")
+
+
+def _uc_back(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        d, name, ends = rng.pick((120, 135, 150, 210, 225, 240)), "sine", (90, 270)
+        value, where = _sine_at(d)[0], f"{'above' if d < 180 else 'below'} the x-axis"
+    else:
+        d, name, ends = rng.pick((30, 45, 60, 120, 135, 150)), "cosine", (0, 180)
+        value, where = _sine_at(d + 90)[0], f"{'right' if d < 90 else 'left'} of the y-axis"
+    ref = _reference(d)
+    return _degrees(f"Which angle between {ends[0]}° and {ends[1]}° has the {name} {_f(value)}?", d, [180 - d if name == "cosine" else 360 - d, *(a for a in (120, 135, 150, 30, 45, 60) if a != d)],
+                    f"The size belongs to the reference angle {ref}°, and the point is {where}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1859,6 +2001,16 @@ KINDS: dict[str, Kind] = {
     "sq-factor": Kind("sequences", "Sums", "advanced", _sq_factor),
     "sq-endless": Kind("sequences", "Sums", "advanced", _sq_endless),
     "sq-choose": Kind("sequences", "Pascal's triangle", "intermediate", _sq_choose),
+    "uc-value": Kind("unit-circle", "Exact values", "entry", _uc_value),
+    "uc-tangent": Kind("unit-circle", "Exact values", "intermediate", _uc_tangent),
+    "uc-radians": Kind("unit-circle", "Radians", "entry", _uc_radians),
+    "uc-degrees": Kind("unit-circle", "Radians", "entry", _uc_degrees),
+    "uc-coterminal": Kind("unit-circle", "Angles that turn", "entry", _uc_coterminal),
+    "uc-reference": Kind("unit-circle", "Angles that turn", "entry", _uc_reference),
+    "uc-arc": Kind("unit-circle", "Arcs and sectors", "intermediate", _uc_arc),
+    "uc-sector": Kind("unit-circle", "Arcs and sectors", "intermediate", _uc_sector),
+    "uc-other": Kind("unit-circle", "One gives the others", "intermediate", _uc_other),
+    "uc-back": Kind("unit-circle", "Exact values", "advanced", _uc_back),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

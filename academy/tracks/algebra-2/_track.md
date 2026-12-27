@@ -121,4 +121,4 @@ After each lesson, take its quiz. [Endless functions](/decks/generate:functions)
 
 ### What comes next
 
-This track is complete. The next family of functions repeats, as waves do: trigonometry. After that comes calculus, which starts where AT8 and AT57 meet.
+This track is complete. The next family of functions repeats, as waves do: [Trigonometry from the ground up](/tracks/trigonometry). After that comes calculus, which starts where AT8 and AT57 meet.

@@ -1,0 +1,241 @@
+"""The lessons about trigonometry are right: every formula and every answer is worked out again.
+
+A formula with letters is tried with several angles, in all four quadrants. A formula such as ``\\sin \\theta = \\frac{3}{5}`` is a
+fact about one angle, so only what follows from it is checked. What no program can check is in :data:`BY_HAND`.
+"""
+import math
+import re
+
+import pytest
+
+from sparkquill.academy import parse_front_matter
+from sparkquill.errors import MathError
+from sparkquill.mathkit import check_answer, run
+
+from .test_math_lessons import ANSWERS, BLOCK, INLINE, ITEM, TRIGONOMETRY, rows
+
+#: Practice answers that were checked by a person: the number of the lesson, and of the problem.
+BY_HAND = {"4.9", "8.10", "10.10"}
+#: Questions in words: a line for the math tools that gives the answer.
+LINES = {
+    "0.6": "6*sin(60°)", "0.7": "20*sin(45°)", "0.8": "20", "0.9": "5/sin(30°)", "0.10": "reference(150°)",
+    "1.7": "coterminal(250°) - 360°", "1.10": "-360°*40/60", "2.8": "degrees(3)", "2.9": "coterminal(11pi/4)", "2.10": "1 < 60°",
+    "3.1": "5*3", "3.2": "12*pi/4", "3.3": "9*80°", "3.4": "4^2*1.5/2", "3.5": "6^2*(2pi/3)/2", "3.6": "14/4", "3.7": "5pi/(5pi/6)", "3.8": "2*25/5^2", "3.9": "15^2*pi/8", "3.10": "3*2pi*20/60",
+    "4.10": "14 + 12*sin(270°)", "6.10": "sin(205°)", "8.5": "pi/2", "9.8": "sin(180°)", "11.8": "180° - 115°", "11.9": "90° - 32°",
+    "12.1": "45*2pi/60", "12.2": "2pi/5", "12.3": "2*7", "12.4": "30*2pi/10", "12.5": "24/0.3", "12.6": "5*120/15", "12.7": "2pi*25/60", "12.8": "2pi/(pi/6)", "12.9": "round(6378*2pi/24)", "12.10": "sin(5pi/3)",
+}
+FUNCTION = re.compile(r"\\(sin|cos|tan|sec|csc|cot)(?![a-z])(\^2)?\s*")
+#: A name that is defined, not calculated: s = r theta.
+NAME = re.compile(r"\s*([Ahsvxyr]|w|u)\s*")
+#: One function of an angle that isn't known: it has a value only where the lesson gives one.
+GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(w\)(\^2)?\s*")
+#: Equations about one angle, and names with numbers.
+ABOUT_ONE = {r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
+ORDINALS = ("first", "second", "third", "fourth")
+#: Angles in every quadrant, with a radius, a time and an angular speed.
+PLACES = [{"w": w, "u": 1.3 + w / 7, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
+
+
+def closing(text: str, start: int) -> int:
+    """The place after the bracket that closes the one at ``start``."""
+    depth = 0
+    for k in range(start, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[k], 0)
+        if not depth:
+            return k + 1
+    raise AssertionError(f"no closing bracket in {text}")
+
+
+def plain(tex: str) -> str:
+    """One side of an equation as a line for the math tools: theta is w, and omega is u."""
+    tex = re.sub(r"\\(left|right|q?quad)(?![a-z])", "", tex).replace("&", "")
+    tex = re.sub(r"\^(\\circ|\{\\circ\})", "°", tex).replace(r"\theta", " w ").replace(r"\omega", " u ")
+    before = None
+    while before != tex:
+        before = tex
+        tex = re.sub(r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)", re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex))
+    tex = tex.replace(r"\pi", " pi ").replace(r"\cdot", "*").replace(r"\div", "/")
+    while m := FUNCTION.search(tex):
+        if tex[m.end()] == "(":
+            end = closing(tex, m.end())
+        else:
+            end = re.compile(r"[\d.]*(°|(\s*(pi|[a-z])(?![a-z]))*)").match(tex, m.end()).end()
+        inside = tex[m.end():end].strip()
+        assert inside, tex
+        tex = f"{tex[:m.start()]}{m[1]}({inside}){m[2] or ''} {tex[end:]}"
+    assert "\\" not in tex, f"no way to check {tex}"
+    return re.sub(r"(?<=\d),(?=\d{3})", "", tex).strip()
+
+
+def value(line: str, place: dict[str, float] | None = None) -> float:
+    for name, v in (place or {}).items():
+        line = re.sub(rf"(?<![A-Za-z]){name}(?![A-Za-z])", f"({v})", line)
+    return float(re.sub(r"\*10\^\(?(-?\d+)\)?", r"e\1", run(f"decimal({line})").text))
+
+
+def is_near(a: float, b: float) -> bool:
+    return abs(a - b) <= 1e-7 * max(1, abs(a))
+
+
+def check_rounding(line: str, said: str, where: str) -> None:
+    if "°" in said:  # both in degrees
+        line, said = line.replace("°", ""), said.replace("°", "")
+    assert abs(value(line) - float(said)) <= 0.5001 * 10 ** -len(said.strip().partition(".")[2]), f"{where}: {line} is {value(line)}, not {said}"
+
+
+def check_chain(tex: str, where: str) -> None:
+    """All sides of ``a = b = c`` have the same value, whatever the angle is."""
+    chain, *about = tex.split(r"\approx")
+    sides = [plain(s) for s in chain.split("=")]
+    if len(sides) > 1:
+        sides = [s for s in sides if not NAME.fullmatch(s)]
+    if any(not re.search(r"(?<![a-z])[a-z](?![a-z])", s) for s in sides):
+        sides = [s for s in sides if not GIVEN.fullmatch(s)]
+    for place in PLACES:
+        for a, b in zip(sides, sides[1:]):
+            assert is_near(value(a, place), value(b, place)), f"{where}: {a} is not {b}"
+    if about and sides:
+        check_rounding(sides[-1], plain(about[0]), where)
+
+
+def is_claim(tex: str) -> bool:
+    return bool(re.search(r"=|\\approx", tex)) and not re.search(r"\\(text|le|ge|ne|dots)(?![a-z])|[<>]", tex) and tex not in ABOUT_ONE
+
+
+@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+def test_every_formula_is_true(path):
+    text = re.sub(r"^```(?!math).*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
+    for tex in INLINE.findall(BLOCK.sub("", text)):
+        if is_claim(tex):
+            check_chain(tex, path.name)
+
+
+@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+def test_every_worked_line_follows(path):
+    for block in BLOCK.findall(path.read_text(encoding="utf-8")):
+        before = None
+        for line in rows(block):
+            for tex in re.split(r"\\qquad", line):
+                if r"\text{ or }" in tex:  # the roots of the line above
+                    for root in tex.split("=")[1].split(r"\text{ or }"):
+                        assert is_near(value(plain(root)) ** 2, before), f"{path.name}: {tex}"
+                elif is_claim(tex):
+                    check_chain(tex, path.name)
+                    side = plain(tex.split(r"\approx")[0].split("=")[-1])
+                    before = value(side) if not re.search(r"(?<![a-z])[a-z](?![a-z])", side) else None
+
+
+def solutions(function: str, size: float) -> list[float]:
+    """The angles in one full turn, in radians, with this value."""
+    if function in ("sec", "csc", "cot"):
+        function, size = {"sec": "cos", "csc": "sin", "cot": "tan"}[function], 1 / size
+    first = getattr(math, f"a{function}")(size)
+    both = (first, math.pi - first if function == "sin" else -first if function == "cos" else first + math.pi)
+    found = sorted(a % (2 * math.pi) for a in both)
+    return found if found[1] - found[0] > 1e-6 else found[:1]
+
+
+def one_angle(problem: str, before: str) -> dict[str, float] | None:
+    """The angle that a problem describes by a value and a quadrant, or by a point."""
+    if "same angle as in" in problem:
+        problem = before
+    if m := re.search(r"goes through \$`\((-?\d+), (-?\d+)\)`\$", problem):
+        return {"w": math.atan2(int(m[2]), int(m[1]))}
+    m = re.search(r"\$`\\(sin|cos|tan|sec|csc|cot) \\theta = ([^`]+)`\$", problem)
+    if not m:
+        return None
+    found = solutions(m[1], value(plain(m[2])))
+    if q := re.search(r"(first|second|third|fourth) quadrant", problem):
+        found = [a for a in found if ORDINALS[int(a // (math.pi / 2))] == q[1]]
+        assert len(found) == 1, problem
+    if both := re.search(r" and \$`\\(sin|cos|tan) \\theta = ([^`]+)`\$", problem):
+        found = [a for a in found if is_near(getattr(math, both[1])(a), value(plain(both[2])))]
+    return {"w": found[0]}
+
+
+def check_practice(key: str, problem: str, answer: str, before: str = "") -> bool:
+    """Work out one practice problem. False when no rule fits."""
+    asked, said = ([f.split(r"\approx")[0] for f in INLINE.findall(t)] for t in (problem, answer))
+    first = plain(said[0]) if said and r"\text" not in said[0] else ""
+    if key in LINES:
+        found = run(LINES[key])
+        if key == "2.10":
+            assert found.text == "true" and answer.startswith("60°"), problem
+        elif key == "9.8":
+            assert found.text == "0" and answer.startswith("No"), problem
+        elif key in ("2.8", "6.10"):
+            check_rounding(found.text, first, problem)
+        else:
+            assert check_answer(first, found.text, "any") == "right", f"{key}: it's {found.text}, not {first}"
+        return True
+    words = re.match(r"(?:The )?(first|second|third|fourth)\b", answer, re.I)
+    if words and "is $`\\theta`$" in problem:  # two signs lead to a quadrant
+        signs = {m[1]: m[2] for m in re.finditer(r"\\(sin|cos|tan) \\theta`\$ is (positive|negative)", problem)}
+        fits = [ORDINALS[q] for q in range(4) if all((getattr(math, f)(q * math.pi / 2 + 0.7) > 0) == (s == "positive") for f, s in signs.items())]
+        assert len(signs) == 2 and fits == [words[1].lower()], problem
+        return True
+    if words:
+        assert ORDINALS[int(run(f"quadrant({plain(asked[0])})").text) - 1] == words[1].lower(), problem
+        return True
+    if problem.endswith("positive or negative?"):
+        assert answer.startswith("Positive" if value(plain(asked[0])) > 0 else "Negative"), problem
+        return True
+    if problem.endswith("coterminal?") and problem.startswith("Are"):
+        a, b = (run(f"coterminal({plain(f)})").text for f in asked)
+        assert answer.startswith("Yes" if a == b else "No"), problem
+        return True
+    if problem.startswith("For which"):
+        function, size = re.fullmatch(r"\\(\w+) \\theta = (.+)", asked[-1]).groups()
+        found = [value(plain(part.split("=")[1])) for part in said[0].split(r"\text{ or }")]
+        assert len(found) == len(want := solutions(function, value(plain(size)))) and all(map(is_near, sorted(found), want)), f"{problem}: it's {want}"
+        return True
+    if re.match(r"\$`[^`]+`\$(, in radians)?$", problem) and int(key.split(".")[0]) in (1, 2, 6):
+        tool = {"1": "coterminal", "6": "reference"}.get(key.split(".")[0], "")
+        want = f"{tool}({plain(asked[0])})"
+        assert check_answer(first, run(want).text, "any") == "right", f"{key}: {want} is {run(want).text}"
+        assert key[0] != "2" or ("°" in first) != ("°" in plain(asked[0])), f"{key}: the unit stays the same"
+        return True
+    if place := one_angle(problem, before):
+        assert is_near(value(plain(asked[-1]), place), value(first)), f"{key}: it's {value(plain(asked[-1]), place)}"
+        return True
+    if asked and re.search(r"[xw]", plain(asked[0])) and re.search("Write|Simplify|only", problem) or key.startswith("11."):
+        assert all(is_near(value(plain(asked[0]), p), value(first, p)) for p in PLACES), f"{key}: it isn't {first}"
+        assert len(re.findall("sin|cos|tan|cot", first)) <= 1
+        return True
+    if problem.startswith("What is"):
+        assert check_answer(first, run(plain(asked[0])).text, "simplest") == "right", f"{key}: it's {run(plain(asked[0])).text}"
+        return True
+    return False
+
+
+@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+def test_every_practice_answer_is_right(path):
+    _, text = parse_front_matter(path.read_text(encoding="utf-8"))
+    (problems, answers), = ANSWERS.findall(text)
+    problems, answers = ITEM.findall(problems), ITEM.findall(answers)
+    assert [n for n, _ in problems] == [n for n, _ in answers] and len(problems) >= 7
+    before = ""
+    for (count, problem), (_, answer) in zip(problems, answers):
+        key = f"{int(path.name[:2])}.{count}"
+        if key not in BY_HAND:
+            assert check_practice(key, problem.strip(), answer.strip(), before), f"{key} is not checked: {problem} {answer}"
+        before = problem
+
+
+def test_a_value_that_is_missing_is_missing():
+    for line in ("tan(90°)", "tan(3pi/2)", "sec(pi/2)", "csc(180°)", "cot(0)"):
+        with pytest.raises(MathError):
+            run(line)
+    assert run("cot(pi/2)").text == "0"
+
+
+def test_the_checks_can_fail():
+    for key, problem, answer in [("6.1", "$`135^\\circ`$", "$`55^\\circ`$"), ("6.6", "What is $`\\cos 225^\\circ`$?", "$`\\frac{\\sqrt{2}}{2}`$"), ("5.1", "$`250^\\circ`$", "The second."),
+                                 ("7.7", "For which $`\\theta`$ from 0 up to $`2\\pi`$ is $`\\cos \\theta = \\frac{1}{2}`$?", "$`\\theta = \\frac{\\pi}{3}`$"),
+                                 ("10.2", "$`\\cos \\theta = \\frac{4}{5}`$, fourth quadrant. What is $`\\sin \\theta`$?", "$`\\frac{3}{5}`$"), ("11.2", "$`\\cos(\\pi - x)`$", "$`\\cos x`$"),
+                                 ("5.9", "$`\\cos \\theta`$ is negative and $`\\sin \\theta`$ is positive. In which quadrant is $`\\theta`$?", "The third.")]:
+        with pytest.raises(AssertionError):
+            check_practice(key, problem, answer)
+    for tex in (r"\sin(\pi - \theta) = -\sin \theta", r"\frac{180^\circ}{\pi} \approx 57.4^\circ", r"1000^\circ - 2 \cdot 360^\circ = 290^\circ", r"\sec^2 \theta = 2^2 + 1 = 6"):
+        with pytest.raises(AssertionError):
+            check_chain(tex, "wrong")

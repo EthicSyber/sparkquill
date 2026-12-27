@@ -58,6 +58,7 @@ const SWAP = [['\u2212', '-'], ['\u2013', '-'], ['\u00d7', '*'], ['\u00b7', '*']
 const SUPER = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 const SUPER_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g;
 const TIMES_TEN = /(?<=[0-9]) ?x ?10 ?\^/g; // 4.2x10^-4
+const DEGREES = /(?<=[0-9)]) ?deg(?:rees?)?(?![A-Za-z_]| ?\()/g; // 30 deg
 const THOUSANDS = /(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9]|,[0-9])/g;
 const TOKEN = /[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;[\]{}|!%°±]))/y;
 const RELS = ['=', '<', '>', '<=', '>=', '!='];
@@ -96,6 +97,7 @@ export function plainInput(text, thousands = true, lists = NO_NAMES) {
   for (const [a, b] of SWAP) out = out.replaceAll(a, b);
   out = out.replace(SUPER_RUN, (m) => `^(${[...m].map((c) => SUPER[c]).join('')})`);
   out = out.replace(TIMES_TEN, '*10^');
+  out = out.replace(DEGREES, '°');
   if (thousands) {
     const whole = out;
     out = whole.replace(THOUSANDS, (m, at) => (inList(whole, at, at + m.length, lists) ? m : m.replaceAll(',', '')));

@@ -727,18 +727,36 @@ export function joinLogs(typed) {
 
 const tanAsRatio = (x) => (x.kind === 'f' && x.name === 'tan' ? div(fn('sin', x.args[0]), fn('cos', x.args[0])) : x);
 
+/** `sin(pi - x)` as `sin(x)`: half and quarter turns next to a letter leave the brackets. */
+function withoutTurns(e) {
+  if (e.kind !== 'f' || !['sin', 'cos', 'tan'].includes(e.name) || e.args[0].kind !== '+') return e;
+  for (const t of e.args[0].args) {
+    const [c, rest] = splitCoef(t);
+    const twice = c.mul(new Q(2));
+    if (rest.key !== '#pi' || !twice.isInt) continue;
+    const a = sub(e.args[0], t);
+    let quarters = Number(twice.mod(new Q(4)).n);
+    if (e.name === 'tan') return quarters % 2 ? neg(power(fn('tan', a), MINUS)) : fn('tan', a);
+    if (e.name === 'cos') quarters = (quarters + 1) % 4; // a quarter turn ahead of the sine
+    const turned = fn(quarters % 2 ? 'cos' : 'sin', a);
+    return quarters >= 2 ? neg(turned) : turned;
+  }
+  return e;
+}
+
 /** The shortest of the forms SparkQuill knows how to write `e` in. */
-export function simplify(e) {
-  if (has(e, '#i')) {
+export function simplify(typed) {
+  if (has(typed, '#i')) {
     try {
-      const [re, im] = partsOf(e);
+      const [re, im] = partsOf(typed);
       return add(re, mul(im, power(num(-1), HALF)));
     } catch (err) {
       onlyThese(err, MathDomainError, MathLimitError);
     }
   }
+  const names = new Set([...walk(typed)].filter((f) => f.kind === 'f').map((f) => f.name));
+  const e = ['sin', 'cos', 'tan'].some((name) => names.has(name)) ? mapParts(typed, withoutTurns) : typed;
   const forms = [() => expand(e), () => together(e)];
-  const names = new Set([...walk(e)].filter((f) => f.kind === 'f').map((f) => f.name));
   if (e.kind !== 'n' && !letters(e).length) forms.push(() => clearRoot(e));
   if (names.has('sin') || names.has('cos')) {
     forms.push(

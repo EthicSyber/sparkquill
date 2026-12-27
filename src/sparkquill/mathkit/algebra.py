@@ -612,6 +612,25 @@ def _map(e: Expr, change) -> Expr:
     return change(rebuild(e, [_map(a, change) for a in e.args]))
 
 
+def _without_turns(e: Expr) -> Expr:
+    """``sin(pi - x)`` as ``sin(x)``: half and quarter turns next to a letter leave the brackets."""
+    if e.kind != "f" or e.name not in ("sin", "cos", "tan") or e.args[0].kind != "+":
+        return e
+    for t in e.args[0].args:
+        c, rest = split_coef(t)
+        if rest.key != "#pi" or (2 * c).denominator != 1:
+            continue
+        a = sub(e.args[0], t)
+        quarters = int(2 * c) % 4
+        if e.name == "tan":
+            return neg(power(fn("tan", a), MINUS)) if quarters % 2 else fn("tan", a)
+        if e.name == "cos":  # a quarter turn ahead of the sine
+            quarters = (quarters + 1) % 4
+        turned = fn("cos" if quarters % 2 else "sin", a)
+        return neg(turned) if quarters >= 2 else turned
+    return e
+
+
 def simplify(e: Expr) -> Expr:
     """The shortest of the forms SparkQuill knows how to write ``e`` in."""
     if has(e, "#i"):
@@ -620,9 +639,11 @@ def simplify(e: Expr) -> Expr:
             return add(re, mul(im, power(num(-1), HALF)))
         except (MathDomainError, MathLimitError):
             pass
+    names = {f.name for f in walk(e) if f.kind == "f"}
+    if names & {"sin", "cos", "tan"}:
+        e = _map(e, _without_turns)
     best = e
     forms = [lambda: expand(e), lambda: together(e)]
-    names = {f.name for f in walk(e) if f.kind == "f"}
     if e.kind != "n" and not letters(e):
         forms.append(lambda: _clear_root(e))
     if names & {"sin", "cos"}:

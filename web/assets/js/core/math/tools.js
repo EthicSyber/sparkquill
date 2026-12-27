@@ -900,6 +900,90 @@ function argument(z) {
   return simplify(add(t, evalf(im) >= 0 ? PI : neg(PI)));
 }
 
+/** An angle, the same direction from 0 up to a full turn, its quarter (0 to 3), and whether it lies on an axis. */
+function onCircle(e) {
+  const a = simplify(expression(e));
+  if (letters(a).length || has(a, '#i')) throw new MathDomainError('This needs an angle, such as 210° or 7pi/6.');
+  const turns = simplify(div(a, mul(TWO, PI)));
+  if (Math.abs(evalf(turns)) > 1_000_000) throw new MathLimitError('The angle is too large.');
+  const whole = isNum(turns) ? Number(turns.q.floor()) : Math.floor(evalf(turns));
+  const rest = simplify(sub(a, mul(num(2 * whole), PI)));
+  const quarters = simplify(mul(num(4), sub(turns, num(whole))));
+  return { a, rest, quarter: isNum(quarters) ? Number(quarters.q.floor()) : Math.floor(evalf(quarters)), axis: isInt(quarters) };
+}
+
+function inDegrees(a) {
+  const size = simplify(div(mul(num(180), a), PI));
+  return `${isInt(size) ? say(size) : decimal(evalf(size), 8)}°`;
+}
+
+function lessTurns({ a, rest }) {
+  const turns = Number(simplify(div(sub(a, rest), mul(TWO, PI))).q.n);
+  if (!turns) return [];
+  const many = `${Math.abs(turns)} full turn${Math.abs(turns) > 1 ? 's' : ''}`;
+  return [[`${turns > 0 ? 'Take away' : 'Add'} ${many}, which leads to the same place: ${inDegrees(a)} becomes ${inDegrees(rest)}.`, treeOf(rest)]];
+}
+
+const AXES = ['to the right', 'up', 'to the left', 'down'];
+const ORDINALS = ['first', 'second', 'third', 'fourth'];
+
+/** The angle between a direction and the x-axis, and the steps. */
+function toTheAxis({ rest, quarter, axis }) {
+  if (axis) return [mul(num(quarter % 2, 2), PI), []];
+  if (!quarter) return [rest, [['It is in the first quadrant, so it is its own reference angle.', null]]];
+  const [words, from] = [
+    ['Take it from half a turn', () => sub(PI, rest)],
+    ['Take half a turn away', () => sub(rest, PI)],
+    ['Take it from a full turn', () => sub(mul(TWO, PI), rest)],
+  ][quarter - 1];
+  const size = simplify(from());
+  return [size, [[`It is in the ${ORDINALS[quarter]} quadrant. ${words}: ${inDegrees(size)}.`, treeOf(size)]]];
+}
+
+function coterminal(e) {
+  const at = onCircle(e);
+  return new Answer(at.rest, { steps: lessTurns(at), note: `In degrees: ${inDegrees(at.rest)}.` });
+}
+
+function quadrant(e) {
+  const at = onCircle(e);
+  const steps = lessTurns(at);
+  const q = at.quarter;
+  if (at.axis) return new Answer('none', { steps, note: `The direction is straight ${AXES[q]}, on an axis between two quadrants.` });
+  return new Answer(num(q + 1), { steps, note: `It is between ${90 * q}° and ${90 * q + 90}°.` });
+}
+
+function reference(e) {
+  const at = onCircle(e);
+  const [size, steps] = toTheAxis(at);
+  return new Answer(size, { steps: [...lessTurns(at), ...steps], note: `In degrees: ${inDegrees(size)}. It is the angle to the x-axis.` });
+}
+
+function unitCircle(e) {
+  const at = onCircle(e);
+  const { rest, quarter, axis } = at;
+  const [size, steps] = toTheAxis(at);
+  const [x, y] = ['cos', 'sin'].map((name) => simplify(fn(name, rest)));
+  const slopeThere = isZero(x) ? 'undefined' : say(simplify(fn('tan', rest)));
+  if (!axis && quarter) {
+    const signs = ['a negative x and a positive y', 'a negative x and a negative y', 'a positive x and a negative y'][quarter - 1];
+    steps.push([`A point there has ${signs}. The sizes are those of the reference angle.`, null]);
+  }
+  const rows = [
+    ['angle', `${inDegrees(rest)} = ${say(rest)}`],
+    ['quadrant', axis ? 'none' : String(quarter + 1)],
+    ['reference angle', `${inDegrees(size)} = ${say(size)}`],
+    ['cos', say(x)],
+    ['sin', say(y)],
+    ['tan', slopeThere],
+  ];
+  return new Answer([x, y], {
+    steps: [...lessTurns(at), ...steps],
+    note: 'The point on the unit circle: the cosine across, the sine up.',
+    table: { head: ['what', 'value'], rows },
+  });
+}
+
 // --- calculus ---------------------------------------------------------------
 
 function derivative(e, x, n = ONE) {
@@ -1382,6 +1466,10 @@ const RUN = {
   polygon,
   degrees: (e) => simplify(div(mul(num(180), expression(e)), PI)),
   radians: (e) => simplify(div(mul(PI, expression(e)), num(180))),
+  coterminal,
+  quadrant,
+  reference,
+  unitcircle: unitCircle,
   re: (z) => parts(z)[0],
   im: (z) => parts(z)[1],
   conj: (z) => {

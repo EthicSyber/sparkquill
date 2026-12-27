@@ -406,6 +406,42 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "coterminal",
+    "call": "coterminal(angle)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The same direction, between 0 and a full turn.",
+    "example": "coterminal(765°)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "quadrant",
+    "call": "quadrant(angle)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The quadrant in which an angle ends.",
+    "example": "quadrant(200°)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "reference",
+    "call": "reference(angle)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The angle to the x-axis.",
+    "example": "reference(210°)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "unitcircle",
+    "call": "unitcircle(angle)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The point of an angle on the unit circle, with its sine, cosine and tangent.",
+    "example": "unitcircle(5pi/6)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "re",
     "call": "re(z)",
     "topic": "Trigonometry and complex numbers",

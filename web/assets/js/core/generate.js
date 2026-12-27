@@ -2519,6 +2519,195 @@ function sqChoose(rng) {
   );
 }
 
+/** The sizes that a sine can have at the reference angles 0, 30, 45, 60 and 90 degrees, as TeX and as plain text. */
+const SINES = [
+  ['0', '0'],
+  ['\\frac{1}{2}', '1/2'],
+  ['\\frac{\\sqrt{2}}{2}', 'sqrt(2)/2'],
+  ['\\frac{\\sqrt{3}}{2}', 'sqrt(3)/2'],
+  ['1', '1'],
+];
+const TANGENTS = [
+  ['0', '0'],
+  ['\\frac{\\sqrt{3}}{3}', 'sqrt(3)/3'],
+  ['1', '1'],
+  ['\\sqrt{3}', 'sqrt(3)'],
+];
+const REFERENCES = [0, 30, 45, 60, 90];
+const SLANTED = [30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330];
+const THETA = '\\theta';
+const ENDS = ['right end', 'top', 'left end', 'bottom'];
+const QUADRANTS = ['first', 'second', 'third', 'fourth'];
+
+const referenceOf = (d) => Math.min(mod(d, 180), 180 - mod(d, 180));
+const signed = (size, minus) => (minus && size[0] !== '0' ? size.map((s) => `-${s}`) : size);
+const sineAt = (d) => signed(SINES[REFERENCES.indexOf(referenceOf(d))], mod(d, 360) > 180);
+
+/** An angle in degrees as TeX in radians, such as 5 pi over 6. */
+function inRadians(d) {
+  const [n, below] = lowest(d, 180);
+  if (!n) return '0';
+  const top = abs(n) === 1 ? PI : `${abs(n)}${PI}`;
+  return (n < 0 ? '-' : '') + (below === 1 ? top : `\\frac{${top}}{${below}}`);
+}
+
+function typedRadians(d) {
+  const [n, below] = lowest(d, 180);
+  return `${n < 0 ? '-' : ''}${abs(n) === 1 ? '' : abs(n)}pi${below === 1 ? '' : `/${below}`}`;
+}
+
+/** The sine of an angle, say, with the angle in degrees or in radians. */
+function ofAngle(rng, name, d) {
+  const angle = rng.int(0, 1) ? inRadians(d) : `${d}^\\circ`;
+  return d < 0 ? `\\${name}(${angle})` : `\\${name} ${angle}`;
+}
+
+/** The numbers k/below of half turns, in lowest terms, that make less than a full turn. */
+const partsOfTurn = (below) => Array.from({ length: 2 * below - 1 }, (_, k) => k + 1).filter((k) => gcd(k, below) === 1);
+
+function ucValue(rng) {
+  const d = rng.pick([0, 90, 180, 270, ...SLANTED, ...SLANTED]);
+  const name = rng.pick(['sin', 'cos']);
+  const turn = rng.pick([-360, 0, 0, 360]);
+  const both = [sineAt(d), sineAt(d + 90)];
+  const [right, other] = name === 'sin' ? both : both.reverse();
+  let why = turn ? `The angle ends at ${d}°. ` : '';
+  if (d % 90 === 0) why += `The point is at the ${ENDS[d / 90]} of the unit circle.`;
+  else {
+    const where = name === 'sin' ? `${d > 180 ? 'below' : 'above'} the x-axis` : `${d > 90 && d < 270 ? 'left' : 'right'} of the y-axis`;
+    why += `The reference angle is ${referenceOf(d)}°, and the point is ${where}.`;
+  }
+  const turned = [right, other].map((v) => (v[0][0] === '-' ? v[0].slice(1) : signed(v, true)[0]));
+  const tex = ofAngle(rng, name, d + turn);
+  return { ...math('What is the exact value?', tex, ...right, [turned[0], other[0], turned[1]], why, 'simplest'), more: SINES.map(([s]) => f(s)) };
+}
+
+function ucTangent(rng) {
+  const d = rng.pick([180, ...SLANTED]);
+  const size = TANGENTS[REFERENCES.indexOf(referenceOf(d))];
+  const minus = d % 180 > 90;
+  const near = [signed(size, !minus)[0], ...TANGENTS.map((t) => signed(t, minus)[0])];
+  const quadrant = QUADRANTS[Math.floor(d / 90)];
+  const why =
+    d === 180
+      ? 'The line from the center to the point is level.'
+      : `The reference angle is ${referenceOf(d)}°. In the ${quadrant} quadrant, sine and cosine have ${minus ? 'different signs' : 'the same sign'}.`;
+  return math('What is the exact value?', ofAngle(rng, 'tan', d), ...signed(size, minus), near, why, 'simplest');
+}
+
+function ucRadians(rng) {
+  const d = 15 * rng.int(1, 24) * rng.pick([1, 1, -1]);
+  return math(
+    'How large is this angle in radians? Give the exact value.',
+    `${d}^\\circ`,
+    inRadians(d),
+    typedRadians(d),
+    [2 * d, -d, d + 15, d - 30].map(inRadians),
+    `Half a turn, 180°, is ${f(PI)}. So multiply by ${f(PI)} and divide by 180: ${f(`\\frac{${d}}{180} = ${frac(...lowest(d, 180))}`)}.`,
+    'simplest',
+  );
+}
+
+function ucDegrees(rng) {
+  const d = 15 * rng.int(1, 24) * rng.pick([1, 1, -1]);
+  const [n, below] = lowest(d, 180);
+  return degrees(
+    `How large is the angle ${f(inRadians(d))}?`,
+    d,
+    [2 * d, -d, d + 30],
+    `Put 180° in the place of ${f(PI)}: ${f(`${over(180 * n, below)} = ${d}`)}.`,
+  );
+}
+
+function ucCoterminal(rng) {
+  const [d, turns] = [5 * rng.int(1, 71), rng.pick([-3, -2, -1, 1, 2, 3])];
+  const many = `${abs(turns)} full turn${abs(turns) > 1 ? 's' : ''}`;
+  return degrees(
+    `Which angle between 0° and 360° ends at the same place as ${d + 360 * turns}°?`,
+    d,
+    [360 - d, (d + 180) % 360, (d + 90) % 360],
+    `${turns > 0 ? 'Take away' : 'Add'} ${many}, so ${360 * abs(turns)}°.`,
+  );
+}
+
+function ucReference(rng) {
+  const [quarter, size] = [rng.int(1, 3), rng.int(5, 85)];
+  const d = [180 - size, 180 + size, 360 - size][quarter - 1];
+  const way = [`180 - ${d}`, `${d} - 180`, `360 - ${d}`][quarter - 1];
+  return degrees(
+    `What is the reference angle of ${d}°?`,
+    size,
+    [90 - size, 180 - size, quarter === 2 ? 360 - d : d - 90],
+    `The angle ends in the ${QUADRANTS[quarter]} quadrant, and you measure to the x-axis: ${f(`${way} = ${size}`)}.`,
+  );
+}
+
+function ucArc(rng) {
+  const below = rng.pick([2, 3, 4, 6]);
+  const top = rng.pick(partsOfTurn(below));
+  const times = rng.int(1, 5);
+  const [r, arc] = [below * times, top * times];
+  const angle = inRadians((180 * top) / below);
+  return math(
+    'How long is an arc with this radius and this angle? Give the exact value.',
+    `r = ${r}, \\quad ${THETA} = ${angle}`,
+    inRadians(180 * arc),
+    `${arc}pi`,
+    [360 * arc, 90 * arc, 180 * (arc + r), 180 * arc + 180].map(inRadians),
+    `The arc is the radius times the angle: ${f(`${r} ${DOT} ${angle}`)}.`,
+  );
+}
+
+function ucSector(rng) {
+  // prettier-ignore
+  const [r, below] = rng.pick([[4, 4], [6, 3], [6, 6], [8, 4], [12, 3], [12, 4], [12, 6]]);
+  const top = rng.pick(partsOfTurn(below));
+  const area = (r * r * top) / (2 * below);
+  const angle = inRadians((180 * top) / below);
+  return math(
+    'How large is the area of a sector with this radius and this angle? Give the exact value.',
+    `r = ${r}, \\quad ${THETA} = ${angle}`,
+    inRadians(180 * area),
+    `${area}pi`,
+    [360 * area, 90 * area, 180 * (area + r), 180 * area + 180].map(inRadians),
+    f(`\\frac{1}{2} ${DOT} ${r}^2 ${DOT} ${angle}`),
+  );
+}
+
+function ucOther(rng) {
+  const legs = rng.pick(TRIPLES);
+  const [quarter, givenSine] = [rng.int(0, 3), rng.int(0, 1) === 1];
+  const c = legs[2];
+  const [p, q] = rng.int(0, 1) ? [legs[1], legs[0]] : legs;
+  const [below, left] = [quarter >= 2, quarter === 1 || quarter === 2];
+  const [given, asked] = givenSine ? ['sin', 'cos'] : ['cos', 'sin'];
+  const a = (givenSine ? below : left) ? -p : p;
+  const b = (givenSine ? left : below) ? -q : q;
+  const side = givenSine ? `${left ? 'left of' : 'right of'} the y-axis` : `${below ? 'below' : 'above'} the x-axis`;
+  return math(
+    `The angle ends in the ${QUADRANTS[quarter]} quadrant. What is ${f(`\\${asked} ${THETA}`)}?`,
+    `\\${given} ${THETA} = ${frac(a, c)}`,
+    frac(b, c),
+    slash(b, c),
+    [frac(-b, c), frac(a, c), frac(-a, c), frac(c, b)],
+    `${f(`${ROOT}{${c}^2 - ${p}^2} = ${q}`)}, and the point is ${side}.`,
+  );
+}
+
+function ucBack(rng) {
+  const sine = rng.int(0, 1) === 1;
+  const d = rng.pick(sine ? [120, 135, 150, 210, 225, 240] : [30, 45, 60, 120, 135, 150]);
+  const [low, high] = sine ? [90, 270] : [0, 180];
+  const [value] = sineAt(sine ? d : d + 90);
+  const where = sine ? `${d < 180 ? 'above' : 'below'} the x-axis` : `${d < 90 ? 'right' : 'left'} of the y-axis`;
+  return degrees(
+    `Which angle between ${low}° and ${high}° has the ${sine ? 'sine' : 'cosine'} ${f(value)}?`,
+    d,
+    [sine ? 360 - d : 180 - d, ...[120, 135, 150, 30, 45, 60].filter((a) => a !== d)],
+    `The size belongs to the reference angle ${referenceOf(d)}°, and the point is ${where}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -2696,6 +2885,16 @@ export const KINDS = Object.freeze({
   'sq-factor': kind('sequences', 'Sums', 'advanced', sqFactor),
   'sq-endless': kind('sequences', 'Sums', 'advanced', sqEndless),
   'sq-choose': kind('sequences', "Pascal's triangle", 'intermediate', sqChoose),
+  'uc-value': kind('unit-circle', 'Exact values', 'entry', ucValue),
+  'uc-tangent': kind('unit-circle', 'Exact values', 'intermediate', ucTangent),
+  'uc-radians': kind('unit-circle', 'Radians', 'entry', ucRadians),
+  'uc-degrees': kind('unit-circle', 'Radians', 'entry', ucDegrees),
+  'uc-coterminal': kind('unit-circle', 'Angles that turn', 'entry', ucCoterminal),
+  'uc-reference': kind('unit-circle', 'Angles that turn', 'entry', ucReference),
+  'uc-arc': kind('unit-circle', 'Arcs and sectors', 'intermediate', ucArc),
+  'uc-sector': kind('unit-circle', 'Arcs and sectors', 'intermediate', ucSector),
+  'uc-other': kind('unit-circle', 'One gives the others', 'intermediate', ucOther),
+  'uc-back': kind('unit-circle', 'Exact values', 'advanced', ucBack),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

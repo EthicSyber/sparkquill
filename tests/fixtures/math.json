@@ -727,6 +727,101 @@
       }
     },
     {
+      "line": "coterminal(765°)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(765^{\\circ}\\right)",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "Take away 2 full turns, which leads to the same place: 765° becomes 45°.",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          }
+        ],
+        "note": "In degrees: 45°."
+      }
+    },
+    {
+      "line": "quadrant(200°)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(200^{\\circ}\\right)",
+        "text": "3",
+        "tex": "3",
+        "note": "It is between 180° and 270°."
+      }
+    },
+    {
+      "line": "reference(210°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(210^{\\circ}\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "steps": [
+          {
+            "say": "It is in the third quadrant. Take half a turn away: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          }
+        ],
+        "note": "In degrees: 30°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "unitcircle(5pi/6)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(\\frac{5 \\pi}{6}\\right)",
+        "text": "[-sqrt(3)/2, 1/2]",
+        "tex": "\\left[-\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right]",
+        "decimal": "-0.8660254038, 0.5",
+        "steps": [
+          {
+            "say": "It is in the second quadrant. Take it from half a turn: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          },
+          {
+            "say": "A point there has a negative x and a positive y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "150° = 5pi/6"
+            ],
+            [
+              "quadrant",
+              "2"
+            ],
+            [
+              "reference angle",
+              "30° = pi/6"
+            ],
+            [
+              "cos",
+              "-sqrt(3)/2"
+            ],
+            [
+              "sin",
+              "1/2"
+            ],
+            [
+              "tan",
+              "-sqrt(3)/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "re((3 + 4i)/(1 - 2i))",
       "result": {
         "typed": "\\operatorname{re}\\left(\\frac{3 + 4i}{1 - 2i}\\right)",
@@ -10768,6 +10863,1358 @@
         "text": "[1000, 850, 1385/2, 4217/8]",
         "tex": "\\left[1000, 850, \\frac{1385}{2}, \\frac{4217}{8}\\right]",
         "decimal": "1000, 850, 692.5, 527.125"
+      }
+    },
+    {
+      "line": "sin(30deg)",
+      "result": {
+        "typed": "\\sin\\left(30^{\\circ}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5"
+      }
+    },
+    {
+      "line": "cos((20+40) deg)",
+      "result": {
+        "typed": "\\cos\\left(\\left(20 + 40\\right)^{\\circ}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5"
+      }
+    },
+    {
+      "line": "90 degrees",
+      "result": {
+        "typed": "90^{\\circ}",
+        "text": "pi/2",
+        "tex": "\\frac{\\pi}{2}",
+        "decimal": "1.570796327"
+      }
+    },
+    {
+      "line": "2 degree(x^3)",
+      "result": {
+        "typed": "2 \\operatorname{degree}\\left(x^{3}\\right)",
+        "text": "6",
+        "tex": "6"
+      }
+    },
+    {
+      "line": "2degrees(pi)",
+      "result": {
+        "typed": "2 \\operatorname{degrees}\\left(\\pi\\right)",
+        "text": "360",
+        "tex": "360"
+      }
+    },
+    {
+      "line": "30deg/2",
+      "result": {
+        "typed": "\\frac{30^{\\circ}}{2}",
+        "text": "pi/12",
+        "tex": "\\frac{\\pi}{12}",
+        "decimal": "0.2617993878"
+      }
+    },
+    {
+      "line": "simplify(sin(pi-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(\\pi - x\\right)\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(pi+x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(\\pi + x\\right)\\right)",
+        "text": "-cos(x)",
+        "tex": "-\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(pi/2-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(\\frac{\\pi}{2} - x\\right)\\right)",
+        "text": "cos(x)",
+        "tex": "\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(pi/2-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(\\frac{\\pi}{2} - x\\right)\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(x+2pi))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(x + 2 \\pi\\right)\\right)",
+        "text": "cos(x)",
+        "tex": "\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(tan(x+pi))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\tan\\left(x + \\pi\\right)\\right)",
+        "text": "tan(x)",
+        "tex": "\\tan\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(tan(pi/2-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\tan\\left(\\frac{\\pi}{2} - x\\right)\\right)",
+        "text": "1/tan(x)",
+        "tex": "\\frac{1}{\\tan\\left(x\\right)}"
+      }
+    },
+    {
+      "line": "simplify(tan(x+pi/2))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\tan\\left(x + \\frac{\\pi}{2}\\right)\\right)",
+        "text": "-1/tan(x)",
+        "tex": "-\\frac{1}{\\tan\\left(x\\right)}"
+      }
+    },
+    {
+      "line": "simplify(sin(x+3pi/2))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x + \\frac{3 \\pi}{2}\\right)\\right)",
+        "text": "-cos(x)",
+        "tex": "-\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(3pi/2-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(\\frac{3 \\pi}{2} - x\\right)\\right)",
+        "text": "-sin(x)",
+        "tex": "-\\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(2pi-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(2 \\pi - x\\right)\\right)",
+        "text": "cos(x)",
+        "tex": "\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(x+pi/4))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x + \\frac{\\pi}{4}\\right)\\right)",
+        "text": "sin(x + pi/4)",
+        "tex": "\\sin\\left(x + \\frac{\\pi}{4}\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(x+pi/6-pi))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x + \\frac{\\pi}{6} - \\pi\\right)\\right)",
+        "text": "-sin(5pi/6 - x)",
+        "tex": "-\\sin\\left(\\frac{5 \\pi}{6} - x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(180°-x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(180^{\\circ} - x\\right)\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(2x+7pi))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(2x + 7 \\pi\\right)\\right)",
+        "text": "-sin(2x)",
+        "tex": "-\\sin\\left(2x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(pi-x)^2+cos(x)^2)",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin^{2}\\left(\\pi - x\\right) + \\cos^{2}\\left(x\\right)\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "simplify(sin(x+pi)/cos(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\frac{\\sin\\left(x + \\pi\\right)}{\\cos\\left(x\\right)}\\right)",
+        "text": "-tan(x)",
+        "tex": "-\\tan\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(x+y-pi))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x + y - \\pi\\right)\\right)",
+        "text": "-sin(x + y)",
+        "tex": "-\\sin\\left(x + y\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(x)+i*sin(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(x\\right) + i \\sin\\left(x\\right)\\right)",
+        "text": "cos(x) + i*sin(x)",
+        "tex": "\\cos\\left(x\\right) + i \\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(cos(i*x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(i x\\right)\\right)",
+        "text": "cos(i*x)",
+        "tex": "\\cos\\left(i x\\right)"
+      }
+    },
+    {
+      "line": "unitcircle(210°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(210^{\\circ}\\right)",
+        "text": "[-sqrt(3)/2, -1/2]",
+        "tex": "\\left[-\\frac{\\sqrt{3}}{2}, -\\frac{1}{2}\\right]",
+        "decimal": "-0.8660254038, -0.5",
+        "steps": [
+          {
+            "say": "It is in the third quadrant. Take half a turn away: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          },
+          {
+            "say": "A point there has a negative x and a negative y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "210° = 7pi/6"
+            ],
+            [
+              "quadrant",
+              "3"
+            ],
+            [
+              "reference angle",
+              "30° = pi/6"
+            ],
+            [
+              "cos",
+              "-sqrt(3)/2"
+            ],
+            [
+              "sin",
+              "-1/2"
+            ],
+            [
+              "tan",
+              "sqrt(3)/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(5pi/6)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(\\frac{5 \\pi}{6}\\right)",
+        "text": "[-sqrt(3)/2, 1/2]",
+        "tex": "\\left[-\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right]",
+        "decimal": "-0.8660254038, 0.5",
+        "steps": [
+          {
+            "say": "It is in the second quadrant. Take it from half a turn: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          },
+          {
+            "say": "A point there has a negative x and a positive y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "150° = 5pi/6"
+            ],
+            [
+              "quadrant",
+              "2"
+            ],
+            [
+              "reference angle",
+              "30° = pi/6"
+            ],
+            [
+              "cos",
+              "-sqrt(3)/2"
+            ],
+            [
+              "sin",
+              "1/2"
+            ],
+            [
+              "tan",
+              "-sqrt(3)/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(-840°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(-840^{\\circ}\\right)",
+        "text": "[-1/2, -sqrt(3)/2]",
+        "tex": "\\left[-\\frac{1}{2}, -\\frac{\\sqrt{3}}{2}\\right]",
+        "decimal": "-0.5, -0.8660254038",
+        "steps": [
+          {
+            "say": "Add 3 full turns, which leads to the same place: -840° becomes 240°.",
+            "text": "4pi/3",
+            "tex": "\\frac{4 \\pi}{3}"
+          },
+          {
+            "say": "It is in the third quadrant. Take half a turn away: 60°.",
+            "text": "pi/3",
+            "tex": "\\frac{\\pi}{3}"
+          },
+          {
+            "say": "A point there has a negative x and a negative y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "240° = 4pi/3"
+            ],
+            [
+              "quadrant",
+              "3"
+            ],
+            [
+              "reference angle",
+              "60° = pi/3"
+            ],
+            [
+              "cos",
+              "-1/2"
+            ],
+            [
+              "sin",
+              "-sqrt(3)/2"
+            ],
+            [
+              "tan",
+              "sqrt(3)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(90°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(90^{\\circ}\\right)",
+        "text": "[0, 1]",
+        "tex": "\\left[0, 1\\right]",
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "90° = pi/2"
+            ],
+            [
+              "quadrant",
+              "none"
+            ],
+            [
+              "reference angle",
+              "90° = pi/2"
+            ],
+            [
+              "cos",
+              "0"
+            ],
+            [
+              "sin",
+              "1"
+            ],
+            [
+              "tan",
+              "undefined"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(270°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(270^{\\circ}\\right)",
+        "text": "[0, -1]",
+        "tex": "\\left[0, -1\\right]",
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "270° = 3pi/2"
+            ],
+            [
+              "quadrant",
+              "none"
+            ],
+            [
+              "reference angle",
+              "90° = pi/2"
+            ],
+            [
+              "cos",
+              "0"
+            ],
+            [
+              "sin",
+              "-1"
+            ],
+            [
+              "tan",
+              "undefined"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(0)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(0\\right)",
+        "text": "[1, 0]",
+        "tex": "\\left[1, 0\\right]",
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "0° = 0"
+            ],
+            [
+              "quadrant",
+              "none"
+            ],
+            [
+              "reference angle",
+              "0° = 0"
+            ],
+            [
+              "cos",
+              "1"
+            ],
+            [
+              "sin",
+              "0"
+            ],
+            [
+              "tan",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(360°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(360^{\\circ}\\right)",
+        "text": "[1, 0]",
+        "tex": "\\left[1, 0\\right]",
+        "steps": [
+          {
+            "say": "Take away 1 full turn, which leads to the same place: 360° becomes 0°.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "0° = 0"
+            ],
+            [
+              "quadrant",
+              "none"
+            ],
+            [
+              "reference angle",
+              "0° = 0"
+            ],
+            [
+              "cos",
+              "1"
+            ],
+            [
+              "sin",
+              "0"
+            ],
+            [
+              "tan",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(45°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(45^{\\circ}\\right)",
+        "text": "[sqrt(2)/2, sqrt(2)/2]",
+        "tex": "\\left[\\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{2}}{2}\\right]",
+        "decimal": "0.7071067812, 0.7071067812",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "45° = pi/4"
+            ],
+            [
+              "quadrant",
+              "1"
+            ],
+            [
+              "reference angle",
+              "45° = pi/4"
+            ],
+            [
+              "cos",
+              "sqrt(2)/2"
+            ],
+            [
+              "sin",
+              "sqrt(2)/2"
+            ],
+            [
+              "tan",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(20°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(20^{\\circ}\\right)",
+        "text": "[cos(pi/9), sin(pi/9)]",
+        "tex": "\\left[\\cos\\left(\\frac{\\pi}{9}\\right), \\sin\\left(\\frac{\\pi}{9}\\right)\\right]",
+        "decimal": "0.9396926208, 0.3420201433",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "20° = pi/9"
+            ],
+            [
+              "quadrant",
+              "1"
+            ],
+            [
+              "reference angle",
+              "20° = pi/9"
+            ],
+            [
+              "cos",
+              "cos(pi/9)"
+            ],
+            [
+              "sin",
+              "sin(pi/9)"
+            ],
+            [
+              "tan",
+              "tan(pi/9)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(2)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(2\\right)",
+        "text": "[cos(2), sin(2)]",
+        "tex": "\\left[\\cos\\left(2\\right), \\sin\\left(2\\right)\\right]",
+        "decimal": "-0.4161468365, 0.9092974268",
+        "steps": [
+          {
+            "say": "It is in the second quadrant. Take it from half a turn: 65.408441°.",
+            "text": "pi - 2",
+            "tex": "\\pi - 2"
+          },
+          {
+            "say": "A point there has a negative x and a positive y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "114.59156° = 2"
+            ],
+            [
+              "quadrant",
+              "2"
+            ],
+            [
+              "reference angle",
+              "65.408441° = pi - 2"
+            ],
+            [
+              "cos",
+              "cos(2)"
+            ],
+            [
+              "sin",
+              "sin(2)"
+            ],
+            [
+              "tan",
+              "tan(2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(-1)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(-1\\right)",
+        "text": "[cos(1), -sin(1)]",
+        "tex": "\\left[\\cos\\left(1\\right), -\\sin\\left(1\\right)\\right]",
+        "decimal": "0.5403023059, -0.8414709848",
+        "steps": [
+          {
+            "say": "Add 1 full turn, which leads to the same place: -57.29578° becomes 302.70422°.",
+            "text": "2pi - 1",
+            "tex": "2 \\pi - 1"
+          },
+          {
+            "say": "It is in the fourth quadrant. Take it from a full turn: 57.29578°.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A point there has a positive x and a negative y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "302.70422° = 2pi - 1"
+            ],
+            [
+              "quadrant",
+              "4"
+            ],
+            [
+              "reference angle",
+              "57.29578° = 1"
+            ],
+            [
+              "cos",
+              "cos(1)"
+            ],
+            [
+              "sin",
+              "-sin(1)"
+            ],
+            [
+              "tan",
+              "-tan(1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(100)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(100\\right)",
+        "text": "[cos(100), sin(100)]",
+        "tex": "\\left[\\cos\\left(100\\right), \\sin\\left(100\\right)\\right]",
+        "decimal": "0.8623188723, -0.5063656411",
+        "steps": [
+          {
+            "say": "Take away 15 full turns, which leads to the same place: 5729.578° becomes 329.57795°.",
+            "text": "100 - 30pi",
+            "tex": "100 - 30 \\pi"
+          },
+          {
+            "say": "It is in the fourth quadrant. Take it from a full turn: 30.422049°.",
+            "text": "32pi - 100",
+            "tex": "32 \\pi - 100"
+          },
+          {
+            "say": "A point there has a positive x and a negative y. The sizes are those of the reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "329.57795° = 100 - 30pi"
+            ],
+            [
+              "quadrant",
+              "4"
+            ],
+            [
+              "reference angle",
+              "30.422049° = 32pi - 100"
+            ],
+            [
+              "cos",
+              "cos(100)"
+            ],
+            [
+              "sin",
+              "sin(100)"
+            ],
+            [
+              "tan",
+              "tan(100)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an angle, such as 210° or 7pi/6.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "unitcircle(2i)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an angle, such as 210° or 7pi/6.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "unitcircle(75°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(75^{\\circ}\\right)",
+        "text": "[cos(5pi/12), sin(5pi/12)]",
+        "tex": "\\left[\\cos\\left(\\frac{5 \\pi}{12}\\right), \\sin\\left(\\frac{5 \\pi}{12}\\right)\\right]",
+        "decimal": "0.2588190451, 0.9659258263",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "75° = 5pi/12"
+            ],
+            [
+              "quadrant",
+              "1"
+            ],
+            [
+              "reference angle",
+              "75° = 5pi/12"
+            ],
+            [
+              "cos",
+              "cos(5pi/12)"
+            ],
+            [
+              "sin",
+              "sin(5pi/12)"
+            ],
+            [
+              "tan",
+              "tan(5pi/12)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unitcircle(1000000000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The angle is too large.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "unitcircle(12.5°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(12.5^{\\circ}\\right)",
+        "text": "[cos(5pi/72), sin(5pi/72)]",
+        "tex": "\\left[\\cos\\left(\\frac{5 \\pi}{72}\\right), \\sin\\left(\\frac{5 \\pi}{72}\\right)\\right]",
+        "decimal": "0.9762960071, 0.2164396139",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "12.5° = 5pi/72"
+            ],
+            [
+              "quadrant",
+              "1"
+            ],
+            [
+              "reference angle",
+              "12.5° = 5pi/72"
+            ],
+            [
+              "cos",
+              "cos(5pi/72)"
+            ],
+            [
+              "sin",
+              "sin(5pi/72)"
+            ],
+            [
+              "tan",
+              "tan(5pi/72)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "coterminal(765°)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(765^{\\circ}\\right)",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "Take away 2 full turns, which leads to the same place: 765° becomes 45°.",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          }
+        ],
+        "note": "In degrees: 45°."
+      }
+    },
+    {
+      "line": "coterminal(-45°)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(-45^{\\circ}\\right)",
+        "text": "7pi/4",
+        "tex": "\\frac{7 \\pi}{4}",
+        "decimal": "5.497787144",
+        "steps": [
+          {
+            "say": "Add 1 full turn, which leads to the same place: -45° becomes 315°.",
+            "text": "7pi/4",
+            "tex": "\\frac{7 \\pi}{4}"
+          }
+        ],
+        "note": "In degrees: 315°."
+      }
+    },
+    {
+      "line": "coterminal(17pi/3)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(\\frac{17 \\pi}{3}\\right)",
+        "text": "5pi/3",
+        "tex": "\\frac{5 \\pi}{3}",
+        "decimal": "5.235987756",
+        "steps": [
+          {
+            "say": "Take away 2 full turns, which leads to the same place: 1020° becomes 300°.",
+            "text": "5pi/3",
+            "tex": "\\frac{5 \\pi}{3}"
+          }
+        ],
+        "note": "In degrees: 300°."
+      }
+    },
+    {
+      "line": "coterminal(2pi)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(2 \\pi\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Take away 1 full turn, which leads to the same place: 360° becomes 0°.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "In degrees: 0°."
+      }
+    },
+    {
+      "line": "coterminal(30°)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(30^{\\circ}\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "note": "In degrees: 30°."
+      }
+    },
+    {
+      "line": "coterminal(-10)",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(-10\\right)",
+        "text": "4pi - 10",
+        "tex": "4 \\pi - 10",
+        "decimal": "2.566370614",
+        "steps": [
+          {
+            "say": "Add 2 full turns, which leads to the same place: -572.9578° becomes 147.0422°.",
+            "text": "4pi - 10",
+            "tex": "4 \\pi - 10"
+          }
+        ],
+        "note": "In degrees: 147.0422°."
+      }
+    },
+    {
+      "line": "coterminal(sqrt(50))",
+      "result": {
+        "typed": "\\operatorname{coterminal}\\left(\\sqrt{50}\\right)",
+        "text": "5sqrt(2) - 2pi",
+        "tex": "5 \\sqrt{2} - 2 \\pi",
+        "decimal": "0.7878825047",
+        "steps": [
+          {
+            "say": "Take away 1 full turn, which leads to the same place: 405.14234° becomes 45.142342°.",
+            "text": "5sqrt(2) - 2pi",
+            "tex": "5 \\sqrt{2} - 2 \\pi"
+          }
+        ],
+        "note": "In degrees: 45.142342°."
+      }
+    },
+    {
+      "line": "quadrant(200°)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(200^{\\circ}\\right)",
+        "text": "3",
+        "tex": "3",
+        "note": "It is between 180° and 270°."
+      }
+    },
+    {
+      "line": "quadrant(180°)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(180^{\\circ}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "note": "The direction is straight to the left, on an axis between two quadrants."
+      }
+    },
+    {
+      "line": "quadrant(-100°)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(-100^{\\circ}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Add 1 full turn, which leads to the same place: -100° becomes 260°.",
+            "text": "13pi/9",
+            "tex": "\\frac{13 \\pi}{9}"
+          }
+        ],
+        "note": "It is between 180° and 270°."
+      }
+    },
+    {
+      "line": "quadrant(5)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(5\\right)",
+        "text": "4",
+        "tex": "4",
+        "note": "It is between 270° and 360°."
+      }
+    },
+    {
+      "line": "quadrant(-3pi/2)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(-\\frac{3 \\pi}{2}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Add 1 full turn, which leads to the same place: -270° becomes 90°.",
+            "text": "pi/2",
+            "tex": "\\frac{\\pi}{2}"
+          }
+        ],
+        "note": "The direction is straight up, on an axis between two quadrants."
+      }
+    },
+    {
+      "line": "quadrant(1/2)",
+      "result": {
+        "typed": "\\operatorname{quadrant}\\left(\\frac{1}{2}\\right)",
+        "text": "1",
+        "tex": "1",
+        "note": "It is between 0° and 90°."
+      }
+    },
+    {
+      "line": "reference(210°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(210^{\\circ}\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "steps": [
+          {
+            "say": "It is in the third quadrant. Take half a turn away: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          }
+        ],
+        "note": "In degrees: 30°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(135°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(135^{\\circ}\\right)",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "It is in the second quadrant. Take it from half a turn: 45°.",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          }
+        ],
+        "note": "In degrees: 45°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(300°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(300^{\\circ}\\right)",
+        "text": "pi/3",
+        "tex": "\\frac{\\pi}{3}",
+        "decimal": "1.047197551",
+        "steps": [
+          {
+            "say": "It is in the fourth quadrant. Take it from a full turn: 60°.",
+            "text": "pi/3",
+            "tex": "\\frac{\\pi}{3}"
+          }
+        ],
+        "note": "In degrees: 60°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(11pi/6)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(\\frac{11 \\pi}{6}\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "steps": [
+          {
+            "say": "It is in the fourth quadrant. Take it from a full turn: 30°.",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          }
+        ],
+        "note": "In degrees: 30°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(3)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(3\\right)",
+        "text": "pi - 3",
+        "tex": "\\pi - 3",
+        "decimal": "0.1415926536",
+        "steps": [
+          {
+            "say": "It is in the second quadrant. Take it from half a turn: 8.1126615°.",
+            "text": "pi - 3",
+            "tex": "\\pi - 3"
+          }
+        ],
+        "note": "In degrees: 8.1126615°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(4)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(4\\right)",
+        "text": "4 - pi",
+        "tex": "4 - \\pi",
+        "decimal": "0.8584073464",
+        "steps": [
+          {
+            "say": "It is in the third quadrant. Take half a turn away: 49.183118°.",
+            "text": "4 - pi",
+            "tex": "4 - \\pi"
+          }
+        ],
+        "note": "In degrees: 49.183118°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(6)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(6\\right)",
+        "text": "2pi - 6",
+        "tex": "2 \\pi - 6",
+        "decimal": "0.2831853072",
+        "steps": [
+          {
+            "say": "It is in the fourth quadrant. Take it from a full turn: 16.225323°.",
+            "text": "2pi - 6",
+            "tex": "2 \\pi - 6"
+          }
+        ],
+        "note": "In degrees: 16.225323°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(180°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(180^{\\circ}\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "In degrees: 0°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(-270°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(-270^{\\circ}\\right)",
+        "text": "pi/2",
+        "tex": "\\frac{\\pi}{2}",
+        "decimal": "1.570796327",
+        "steps": [
+          {
+            "say": "Add 1 full turn, which leads to the same place: -270° becomes 90°.",
+            "text": "pi/2",
+            "tex": "\\frac{\\pi}{2}"
+          }
+        ],
+        "note": "In degrees: 90°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "reference(33.3°)",
+      "result": {
+        "typed": "\\operatorname{reference}\\left(33.3^{\\circ}\\right)",
+        "text": "37pi/200",
+        "tex": "\\frac{37 \\pi}{200}",
+        "decimal": "0.5811946409",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "In degrees: 33.3°. It is the angle to the x-axis."
+      }
+    },
+    {
+      "line": "sin(reference(210°))",
+      "result": {
+        "typed": "\\sin\\left(\\operatorname{reference}\\left(210^{\\circ}\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5"
+      }
+    },
+    {
+      "line": "cos(coterminal(765°))",
+      "result": {
+        "typed": "\\cos\\left(\\operatorname{coterminal}\\left(765^{\\circ}\\right)\\right)",
+        "text": "sqrt(2)/2",
+        "tex": "\\frac{\\sqrt{2}}{2}",
+        "decimal": "0.7071067812"
+      }
+    },
+    {
+      "line": "solve(sin(pi-x)=1/2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(\\pi - x\\right) = \\frac{1}{2}\\right)",
+        "text": "x = pi/6 - 2pi*n or x = 5pi/6 - 2pi*n",
+        "tex": "x = \\frac{\\pi}{6} - 2 \\pi n \\text{ or } x = \\frac{5 \\pi}{6} - 2 \\pi n",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "pi - x = 2pi*n + pi/6 or pi - x = 2pi*n + 5pi/6",
+            "tex": "\\pi - x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } \\pi - x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Subtract pi from both sides.",
+            "text": "-x = 2pi*n - 5pi/6",
+            "tex": "-x = 2 \\pi n - \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "x = 5pi/6 - 2pi*n",
+            "tex": "x = \\frac{5 \\pi}{6} - 2 \\pi n"
+          },
+          {
+            "say": "Subtract pi from both sides.",
+            "text": "-x = 2pi*n - pi/6",
+            "tex": "-x = 2 \\pi n - \\frac{\\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "x = pi/6 - 2pi*n",
+            "tex": "x = \\frac{\\pi}{6} - 2 \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(cos(x+pi)=0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(x + \\pi\\right) = 0\\right)",
+        "text": "x = pi*n - pi/2",
+        "tex": "x = \\pi n - \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x + pi = pi*n + pi/2",
+            "tex": "x + \\pi = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Subtract pi from both sides.",
+            "text": "x = pi*n - pi/2",
+            "tex": "x = \\pi n - \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "sin(x+pi)=-sin(x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "diff(sin(x+pi))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sin\\left(x + \\pi\\right)\\right)",
+        "text": "-cos(x)",
+        "tex": "-\\cos\\left(x\\right)"
       }
     },
     {

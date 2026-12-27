@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.39.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry from the ground up**, a new track in the Mathematics school. Unit 1, angles and the unit circle, has 13 lessons, TR0 to TR12: why triangles aren't enough, angles that turn, radians, arcs and sectors, the unit circle, quadrants, reference angles, exact values, the tangent as a slope, secant, cosecant and cotangent, the Pythagorean identity, mirrors and turns, and angular speed.
+- **Angles and the Unit Circle**, a deck of 52 questions with typed answers, a trigonometry lesson quiz with 52 questions, and 14 achievements.
+- **Endless unit circle**: ten kinds of questions with new numbers on every run, on the site and with `sparkquill generate unit-circle`.
+- **The unit circle in the math tools**: `unitcircle(210°)` gives the point of an angle with its quadrant, reference angle, sine, cosine and tangent. `coterminal`, `quadrant` and `reference` answer one question each, and show the steps.
+- A degree key next to the box where you type math, and `30 deg` counts the same as `30°`.
+- `simplify` takes half and quarter turns out of the brackets: `sin(pi - x)` becomes `sin(x)`, and `cos(x + pi/2)` becomes `-sin(x)`.
+
 ## [2.38.0] - 2026-12-27
 
 ### Added
@@ -2589,7 +2600,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...HEAD
+[2.39.0]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...v2.39.0
 [2.38.0]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...v2.38.0
 [2.37.0]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...v2.37.0
 [2.36.0]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...v2.36.0

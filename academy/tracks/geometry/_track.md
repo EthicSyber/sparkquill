@@ -148,4 +148,4 @@ After each lesson, take its quiz. [Endless angles](/decks/generate:angles), [End
 
 ### What comes next
 
-This track is complete. With geometry and all of [Algebra from the ground up](/tracks/algebra), you're ready for functions, in [Algebra 2 from the ground up](/tracks/algebra-2). After that comes trigonometry, where triangles and circles meet again.
+This track is complete. With geometry and all of [Algebra from the ground up](/tracks/algebra), you're ready for functions, in [Algebra 2 from the ground up](/tracks/algebra-2). After that comes [trigonometry](/tracks/trigonometry), where triangles and circles meet again.

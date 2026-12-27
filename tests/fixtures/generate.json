@@ -22098,92 +22098,1693 @@
       "explanation": "It's the number at place 5 in row 7 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 7."
     },
     {
-      "id": "angle-letter-t-9e37ae5c",
+      "id": "uc-value-t-9e37ae5c",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
+      "prompt": "What is the exact value?\n\n$`\\sin(-\\frac{5\\pi}{3})`$",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "sqrt(3)/2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The angle ends at 60°. The reference angle is 60°, and the point is above the x-axis."
     },
     {
-      "id": "angle-letter-t-3c6f280d",
+      "id": "uc-value-t-3c6f280d",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 5x - 11`$",
+      "prompt": "What is the exact value?\n\n$`\\cos 300^\\circ`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "1/2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = x - 11`$. Add $`11`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is 60°, and the point is right of the y-axis."
     },
     {
-      "id": "angle-letter-t-daa6a1be",
+      "id": "uc-value-t-daa6a1be",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 6x - 27`$",
+      "prompt": "What is the exact value?\n\n$`\\sin 90^\\circ`$",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "1"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The point is at the top of the unit circle."
     },
     {
-      "id": "angle-letter-t-78de1b6f",
+      "id": "uc-value-t-78de1b6f",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 90`$",
+      "prompt": "What is the exact value?\n\n$`\\cos 240^\\circ`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "-1/2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 90`$. Add $`90`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is 60°, and the point is left of the y-axis."
     },
     {
-      "id": "angle-letter-c-9e37ae5c",
+      "id": "uc-value-c-9e37ae5c",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
+      "prompt": "What is the exact value?\n\n$`\\sin(-\\frac{5\\pi}{3})`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -10`$"
+          "text": "$`\\frac{\\sqrt{3}}{2}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`-\\frac{\\sqrt{3}}{2}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 20`$"
+          "text": "$`-\\frac{1}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 60`$"
+          "text": "$`\\frac{1}{2}`$"
         }
       ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+      "answer": "A",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The angle ends at 60°. The reference angle is 60°, and the point is above the x-axis."
     },
     {
-      "id": "angle-letter-c-3c6f280d",
+      "id": "uc-value-c-3c6f280d",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 5x - 11`$",
+      "prompt": "What is the exact value?\n\n$`\\cos 300^\\circ`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{178}{9}`$"
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{\\sqrt{3}}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\sqrt{3}}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is 60°, and the point is right of the y-axis."
+    },
+    {
+      "id": "uc-value-c-daa6a1be",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\sin 90^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The point is at the top of the unit circle."
+    },
+    {
+      "id": "uc-value-c-78de1b6f",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\cos 240^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\sqrt{3}}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{\\sqrt{3}}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Exact values",
+      "difficulty": "entry",
+      "explanation": "The reference angle is 60°, and the point is left of the y-axis."
+    },
+    {
+      "id": "uc-tangent-t-9e37aebd",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{11\\pi}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "-sqrt(3)/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 30°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-t-3c6f286e",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan 315^\\circ`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-t-daa6a21f",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{7\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-t-78de1bd0",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{3\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the second quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-c-9e37aebd",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{11\\pi}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{\\sqrt{3}}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\sqrt{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 30°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-c-3c6f286e",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan 315^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\sqrt{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-c-daa6a21f",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{7\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\sqrt{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{\\sqrt{3}}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the fourth quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-tangent-c-78de1bd0",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan \\frac{3\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{\\sqrt{3}}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Exact values",
+      "difficulty": "intermediate",
+      "explanation": "The reference angle is 45°. In the second quadrant, sine and cosine have different signs."
+    },
+    {
+      "id": "uc-radians-t-9e37af1e",
+      "type": "command",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`45^\\circ`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{45}{180} = \\frac{1}{4}`$."
+    },
+    {
+      "id": "uc-radians-t-3c6f28cf",
+      "type": "command",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`-255^\\circ`$",
+      "shell": "answer>",
+      "accept": [
+        "-17pi/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{-255}{180} = -\\frac{17}{12}`$."
+    },
+    {
+      "id": "uc-radians-t-daa6a280",
+      "type": "command",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`60^\\circ`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{60}{180} = \\frac{1}{3}`$."
+    },
+    {
+      "id": "uc-radians-t-78de1c31",
+      "type": "command",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`150^\\circ`$",
+      "shell": "answer>",
+      "accept": [
+        "5pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{150}{180} = \\frac{5}{6}`$."
+    },
+    {
+      "id": "uc-radians-c-9e37af1e",
+      "type": "multiple-choice",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`45^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{45}{180} = \\frac{1}{4}`$."
+    },
+    {
+      "id": "uc-radians-c-3c6f28cf",
+      "type": "multiple-choice",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`-255^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{17\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{17\\pi}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{17\\pi}{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{-255}{180} = -\\frac{17}{12}`$."
+    },
+    {
+      "id": "uc-radians-c-daa6a280",
+      "type": "multiple-choice",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`60^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5\\pi}{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{60}{180} = \\frac{1}{3}`$."
+    },
+    {
+      "id": "uc-radians-c-78de1c31",
+      "type": "multiple-choice",
+      "prompt": "How large is this angle in radians? Give the exact value.\n\n$`150^\\circ`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2\\pi}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Half a turn, 180°, is $`\\pi`$. So multiply by $`\\pi`$ and divide by 180: $`\\frac{150}{180} = \\frac{5}{6}`$."
+    },
+    {
+      "id": "uc-degrees-t-9e37af7f",
+      "type": "command",
+      "prompt": "How large is the angle $`\\frac{\\pi}{6}`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "30",
+        "30°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`\\frac{180}{6} = 30`$."
+    },
+    {
+      "id": "uc-degrees-t-3c6f2930",
+      "type": "command",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "-180",
+        "-180°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-degrees-t-daa6a2e1",
+      "type": "command",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "-180",
+        "-180°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-degrees-t-78de1c92",
+      "type": "command",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "-180",
+        "-180°"
+      ],
+      "match": "math",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-degrees-c-9e37af7f",
+      "type": "multiple-choice",
+      "prompt": "How large is the angle $`\\frac{\\pi}{6}`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "40°"
+        },
+        {
+          "id": "C",
+          "text": "-30°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "D",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`\\frac{180}{6} = 30`$."
+    },
+    {
+      "id": "uc-degrees-c-3c6f2930",
+      "type": "multiple-choice",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "180°"
+        },
+        {
+          "id": "B",
+          "text": "-150°"
+        },
+        {
+          "id": "C",
+          "text": "-360°"
+        },
+        {
+          "id": "D",
+          "text": "-180°"
+        }
+      ],
+      "answer": "D",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-degrees-c-daa6a2e1",
+      "type": "multiple-choice",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-150°"
+        },
+        {
+          "id": "B",
+          "text": "-180°"
+        },
+        {
+          "id": "C",
+          "text": "-360°"
+        },
+        {
+          "id": "D",
+          "text": "180°"
+        }
+      ],
+      "answer": "B",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-degrees-c-78de1c92",
+      "type": "multiple-choice",
+      "prompt": "How large is the angle $`-\\pi`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-360°"
+        },
+        {
+          "id": "B",
+          "text": "-180°"
+        },
+        {
+          "id": "C",
+          "text": "-150°"
+        },
+        {
+          "id": "D",
+          "text": "180°"
+        }
+      ],
+      "answer": "B",
+      "category": "Radians",
+      "difficulty": "entry",
+      "explanation": "Put 180° in the place of $`\\pi`$: $`-\\frac{180}{1} = -180`$."
+    },
+    {
+      "id": "uc-coterminal-t-9e37afe0",
+      "type": "command",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 465°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "105",
+        "105°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-t-3c6f2991",
+      "type": "command",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 375°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "15",
+        "15°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-t-daa6a342",
+      "type": "command",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 450°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-t-78de1cf3",
+      "type": "command",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 385°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "25",
+        "25°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-c-9e37afe0",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 465°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "285°"
+        },
+        {
+          "id": "B",
+          "text": "195°"
+        },
+        {
+          "id": "C",
+          "text": "105°"
+        },
+        {
+          "id": "D",
+          "text": "255°"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-c-3c6f2991",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 375°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "195°"
+        },
+        {
+          "id": "B",
+          "text": "15°"
+        },
+        {
+          "id": "C",
+          "text": "105°"
+        },
+        {
+          "id": "D",
+          "text": "345°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-c-daa6a342",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 450°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "270°"
+        },
+        {
+          "id": "B",
+          "text": "180°"
+        },
+        {
+          "id": "C",
+          "text": "90°"
+        },
+        {
+          "id": "D",
+          "text": "100°"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-coterminal-c-78de1cf3",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 360° ends at the same place as 385°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25°"
+        },
+        {
+          "id": "B",
+          "text": "115°"
+        },
+        {
+          "id": "C",
+          "text": "335°"
+        },
+        {
+          "id": "D",
+          "text": "205°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "Take away 1 full turn, so 360°."
+    },
+    {
+      "id": "uc-reference-t-9e37b041",
+      "type": "command",
+      "prompt": "What is the reference angle of 204°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "24",
+        "24°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the third quadrant, and you measure to the x-axis: $`204 - 180 = 24`$."
+    },
+    {
+      "id": "uc-reference-t-3c6f29f2",
+      "type": "command",
+      "prompt": "What is the reference angle of 152°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "28",
+        "28°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the second quadrant, and you measure to the x-axis: $`180 - 152 = 28`$."
+    },
+    {
+      "id": "uc-reference-t-daa6a3a3",
+      "type": "command",
+      "prompt": "What is the reference angle of 295°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "65",
+        "65°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the fourth quadrant, and you measure to the x-axis: $`360 - 295 = 65`$."
+    },
+    {
+      "id": "uc-reference-t-78de1d54",
+      "type": "command",
+      "prompt": "What is the reference angle of 260°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "80",
+        "80°"
+      ],
+      "match": "math",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the third quadrant, and you measure to the x-axis: $`260 - 180 = 80`$."
+    },
+    {
+      "id": "uc-reference-c-9e37b041",
+      "type": "multiple-choice",
+      "prompt": "What is the reference angle of 204°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "156°"
+        },
+        {
+          "id": "B",
+          "text": "66°"
+        },
+        {
+          "id": "C",
+          "text": "24°"
+        },
+        {
+          "id": "D",
+          "text": "34°"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the third quadrant, and you measure to the x-axis: $`204 - 180 = 24`$."
+    },
+    {
+      "id": "uc-reference-c-3c6f29f2",
+      "type": "multiple-choice",
+      "prompt": "What is the reference angle of 152°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "28°"
+        },
+        {
+          "id": "B",
+          "text": "38°"
+        },
+        {
+          "id": "C",
+          "text": "62°"
+        },
+        {
+          "id": "D",
+          "text": "152°"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the second quadrant, and you measure to the x-axis: $`180 - 152 = 28`$."
+    },
+    {
+      "id": "uc-reference-c-daa6a3a3",
+      "type": "multiple-choice",
+      "prompt": "What is the reference angle of 295°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "115°"
+        },
+        {
+          "id": "B",
+          "text": "65°"
+        },
+        {
+          "id": "C",
+          "text": "205°"
+        },
+        {
+          "id": "D",
+          "text": "25°"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the fourth quadrant, and you measure to the x-axis: $`360 - 295 = 65`$."
+    },
+    {
+      "id": "uc-reference-c-78de1d54",
+      "type": "multiple-choice",
+      "prompt": "What is the reference angle of 260°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "100°"
+        },
+        {
+          "id": "C",
+          "text": "10°"
+        },
+        {
+          "id": "D",
+          "text": "80°"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles that turn",
+      "difficulty": "entry",
+      "explanation": "The angle ends in the third quadrant, and you measure to the x-axis: $`260 - 180 = 80`$."
+    },
+    {
+      "id": "uc-arc-t-9e37b0a2",
+      "type": "command",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 10, \\quad \\theta = \\frac{3\\pi}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "15pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`10 \\cdot \\frac{3\\pi}{2}`$."
+    },
+    {
+      "id": "uc-arc-t-3c6f2a53",
+      "type": "command",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 12, \\quad \\theta = \\frac{\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "3pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`12 \\cdot \\frac{\\pi}{4}`$."
+    },
+    {
+      "id": "uc-arc-t-daa6a404",
+      "type": "command",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 10, \\quad \\theta = \\frac{\\pi}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "5pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`10 \\cdot \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "uc-arc-t-78de1db5",
+      "type": "command",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{7\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "7pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`4 \\cdot \\frac{7\\pi}{4}`$."
+    },
+    {
+      "id": "uc-arc-c-9e37b0a2",
+      "type": "multiple-choice",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 10, \\quad \\theta = \\frac{3\\pi}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`10 \\cdot \\frac{3\\pi}{2}`$."
+    },
+    {
+      "id": "uc-arc-c-3c6f2a53",
+      "type": "multiple-choice",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 12, \\quad \\theta = \\frac{\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`12 \\cdot \\frac{\\pi}{4}`$."
+    },
+    {
+      "id": "uc-arc-c-daa6a404",
+      "type": "multiple-choice",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 10, \\quad \\theta = \\frac{\\pi}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5\\pi}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`10 \\cdot \\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "uc-arc-c-78de1db5",
+      "type": "multiple-choice",
+      "prompt": "How long is an arc with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{7\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "The arc is the radius times the angle: $`4 \\cdot \\frac{7\\pi}{4}`$."
+    },
+    {
+      "id": "uc-sector-t-9e37b103",
+      "type": "command",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 12, \\quad \\theta = \\frac{4\\pi}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "96pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 12^2 \\cdot \\frac{4\\pi}{3}`$"
+    },
+    {
+      "id": "uc-sector-t-3c6f2ab4",
+      "type": "command",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{7\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "14pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 4^2 \\cdot \\frac{7\\pi}{4}`$"
+    },
+    {
+      "id": "uc-sector-t-daa6a465",
+      "type": "command",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 6, \\quad \\theta = \\frac{4\\pi}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 6^2 \\cdot \\frac{4\\pi}{3}`$"
+    },
+    {
+      "id": "uc-sector-t-78de1e16",
+      "type": "command",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{3\\pi}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "6pi"
+      ],
+      "match": "math",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 4^2 \\cdot \\frac{3\\pi}{4}`$"
+    },
+    {
+      "id": "uc-sector-c-9e37b103",
+      "type": "multiple-choice",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 12, \\quad \\theta = \\frac{4\\pi}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`192\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`96\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 12^2 \\cdot \\frac{4\\pi}{3}`$"
+    },
+    {
+      "id": "uc-sector-c-3c6f2ab4",
+      "type": "multiple-choice",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{7\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 4^2 \\cdot \\frac{7\\pi}{4}`$"
+    },
+    {
+      "id": "uc-sector-c-daa6a465",
+      "type": "multiple-choice",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 6, \\quad \\theta = \\frac{4\\pi}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 6^2 \\cdot \\frac{4\\pi}{3}`$"
+    },
+    {
+      "id": "uc-sector-c-78de1e16",
+      "type": "multiple-choice",
+      "prompt": "How large is the area of a sector with this radius and this angle? Give the exact value.\n\n$`r = 4, \\quad \\theta = \\frac{3\\pi}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arcs and sectors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 4^2 \\cdot \\frac{3\\pi}{4}`$"
+    },
+    {
+      "id": "uc-other-t-9e37b164",
+      "type": "command",
+      "prompt": "The angle ends in the first quadrant. What is $`\\cos \\theta`$?\n\n$`\\sin \\theta = \\frac{40}{41}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/41"
+      ],
+      "match": "math",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{41^2 - 40^2} = 9`$, and the point is right of the y-axis."
+    },
+    {
+      "id": "uc-other-t-3c6f2b15",
+      "type": "command",
+      "prompt": "The angle ends in the first quadrant. What is $`\\sin \\theta`$?\n\n$`\\cos \\theta = \\frac{7}{25}`$",
+      "shell": "answer>",
+      "accept": [
+        "24/25"
+      ],
+      "match": "math",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{25^2 - 7^2} = 24`$, and the point is above the x-axis."
+    },
+    {
+      "id": "uc-other-t-daa6a4c6",
+      "type": "command",
+      "prompt": "The angle ends in the second quadrant. What is $`\\cos \\theta`$?\n\n$`\\sin \\theta = \\frac{8}{17}`$",
+      "shell": "answer>",
+      "accept": [
+        "-15/17"
+      ],
+      "match": "math",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{17^2 - 8^2} = 15`$, and the point is left of the y-axis."
+    },
+    {
+      "id": "uc-other-t-78de1e77",
+      "type": "command",
+      "prompt": "The angle ends in the first quadrant. What is $`\\sin \\theta`$?\n\n$`\\cos \\theta = \\frac{40}{41}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/41"
+      ],
+      "match": "math",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{41^2 - 40^2} = 9`$, and the point is above the x-axis."
+    },
+    {
+      "id": "uc-other-c-9e37b164",
+      "type": "multiple-choice",
+      "prompt": "The angle ends in the first quadrant. What is $`\\cos \\theta`$?\n\n$`\\sin \\theta = \\frac{40}{41}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{41}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{41}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{40}{41}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{40}{41}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{41^2 - 40^2} = 9`$, and the point is right of the y-axis."
+    },
+    {
+      "id": "uc-other-c-3c6f2b15",
+      "type": "multiple-choice",
+      "prompt": "The angle ends in the first quadrant. What is $`\\sin \\theta`$?\n\n$`\\cos \\theta = \\frac{7}{25}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{24}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{24}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{25}{24}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{25}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{25^2 - 7^2} = 24`$, and the point is above the x-axis."
+    },
+    {
+      "id": "uc-other-c-daa6a4c6",
+      "type": "multiple-choice",
+      "prompt": "The angle ends in the second quadrant. What is $`\\cos \\theta`$?\n\n$`\\sin \\theta = \\frac{8}{17}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{17}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{15}{17}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{15}{17}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{17}{15}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{17^2 - 8^2} = 15`$, and the point is left of the y-axis."
+    },
+    {
+      "id": "uc-other-c-78de1e77",
+      "type": "multiple-choice",
+      "prompt": "The angle ends in the first quadrant. What is $`\\sin \\theta`$?\n\n$`\\cos \\theta = \\frac{40}{41}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{40}{41}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{41}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{40}{41}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{41}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "One gives the others",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{41^2 - 40^2} = 9`$, and the point is above the x-axis."
+    },
+    {
+      "id": "uc-back-t-9e37b1c5",
+      "type": "command",
+      "prompt": "Which angle between 0° and 180° has the cosine $`-\\frac{1}{2}`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is left of the y-axis."
+    },
+    {
+      "id": "uc-back-t-3c6f2b76",
+      "type": "command",
+      "prompt": "Which angle between 90° and 270° has the sine $`-\\frac{\\sqrt{3}}{2}`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "240",
+        "240°"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is below the x-axis."
+    },
+    {
+      "id": "uc-back-t-daa6a527",
+      "type": "command",
+      "prompt": "Which angle between 0° and 180° has the cosine $`\\frac{\\sqrt{2}}{2}`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "45",
+        "45°"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 45°, and the point is right of the y-axis."
+    },
+    {
+      "id": "uc-back-t-78de1ed8",
+      "type": "command",
+      "prompt": "Which angle between 90° and 270° has the sine $`-\\frac{\\sqrt{3}}{2}`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "240",
+        "240°"
+      ],
+      "match": "math",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is below the x-axis."
+    },
+    {
+      "id": "uc-back-c-9e37b1c5",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 180° has the cosine $`-\\frac{1}{2}`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "120°"
+        },
+        {
+          "id": "D",
+          "text": "135°"
+        }
+      ],
+      "answer": "C",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is left of the y-axis."
+    },
+    {
+      "id": "uc-back-c-3c6f2b76",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 90° and 270° has the sine $`-\\frac{\\sqrt{3}}{2}`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "30°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "240°"
+        }
+      ],
+      "answer": "D",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is below the x-axis."
+    },
+    {
+      "id": "uc-back-c-daa6a527",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 0° and 180° has the cosine $`\\frac{\\sqrt{2}}{2}`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "135°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "A",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 45°, and the point is right of the y-axis."
+    },
+    {
+      "id": "uc-back-c-78de1ed8",
+      "type": "multiple-choice",
+      "prompt": "Which angle between 90° and 270° has the sine $`-\\frac{\\sqrt{3}}{2}`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "150°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "240°"
+        },
+        {
+          "id": "D",
+          "text": "135°"
+        }
+      ],
+      "answer": "C",
+      "category": "Exact values",
+      "difficulty": "advanced",
+      "explanation": "The size belongs to the reference angle 60°, and the point is below the x-axis."
+    },
+    {
+      "id": "angle-letter-t-9e37b226",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 10 = 5x - 14`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`10 = x - 14`$. Add $`14`$ to both sides: $`24 = x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f2bd7",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 141) + (2x + 9) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-daa6a588",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 48) + (4x + 7) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-78de1f39",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 5x - 31`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 3x - 31`$. Add $`31`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-9e37b226",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 10 = 5x - 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 26`$"
         },
         {
           "id": "B",
@@ -22191,22 +23792,22 @@
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
-          "text": "$`x = 37`$"
+          "text": "$`x = \\frac{184}{9}`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = x - 11`$. Add $`11`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`10 = x - 14`$. Add $`14`$ to both sides: $`24 = x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-daa6a1be",
+      "id": "angle-letter-c-3c6f2bd7",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 6x - 27`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 141) + (2x + 9) = 180`$",
       "choices": [
         {
           "id": "A",
@@ -22214,7 +23815,7 @@
         },
         {
           "id": "B",
-          "text": "$`x = -7`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "C",
@@ -22225,37 +23826,64 @@
           "text": "$`x = 12`$"
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
+      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-78de1b6f",
+      "id": "angle-letter-c-daa6a588",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 90`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 48) + (4x + 7) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "B",
-          "text": "$`x = 24`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "C",
-          "text": "$`x = 22`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "D",
-          "text": "$`x = 25`$"
+          "text": "$`x = 36`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 90`$. Add $`90`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-c-78de1f39",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 5x - 31`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{23}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 3x - 31`$. Add $`31`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
     }
   ],
   "runs": [
