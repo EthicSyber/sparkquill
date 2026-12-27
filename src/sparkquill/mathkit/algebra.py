@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError
-from .expr import (E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, as_float, compile_real, content, decimal, div, evalf, expand, fn,
+from .expr import (E, HALF, I, INF, MINUS, ONE, PI, ZERO, Expr, add, as_float, compile_real, content, decimal, div, evalf, expand, fn,
                    has, is_int, is_num, is_zero, letters, mul, neg, num, parts_of, power, rebuild, same_value, split_coef, sub, subs, sym,
                    terms_of, tree_of, walk)
 from .syntax import to_text
@@ -699,6 +699,8 @@ class Solutions:
     side: tuple[str, Expr] | None = None   # an inequality with more letters: the sign, and what stands on the other side
     everything: bool = False
     periodic: bool = False   # an answer has a whole number n in it
+    every: bool = False   # complex numbers count as well
+    complex: list[tuple[float, float]] = field(default_factory=list)   # rounded ones: real part, imaginary part
     start: str = ""   # what stood on the left when the right side was 0
     steps: list[tuple[str, tuple | None]] = field(default_factory=list)
 
@@ -715,6 +717,7 @@ class Solutions:
             return out[0] if len(out) == 1 else ("or", *out)
         out = [("rel", "=", x, tree_of(e)) for e in self.exact]
         out += [("rel", "=", x, number_tree(decimal(v))) for v in self.rounded]
+        out += [("rel", "=", x, complex_tree(*v)) for v in self.complex]
         if not out:
             return ("word", "no solution")
         return out[0] if len(out) == 1 else ("or", *out)
@@ -730,6 +733,13 @@ def number_tree(text: str):
         a, b = text.split("e")
         return ("mul", ("num", a), ("pow", ("num", "10"), number_tree(b)))
     return ("const", "inf") if text == "inf" else ("num", text)
+
+
+def complex_tree(re: float, im: float):
+    """Two decimals as ``1.5 - 2i``."""
+    size = ("mul", number_tree(decimal(abs(im))), ("const", "i"))
+    size = ("neg", size) if im < 0 else size
+    return ("add", number_tree(decimal(re)), size) if abs(re) > 1e-9 * abs(im) else size
 
 
 def _end_tree(e: Expr):
@@ -1039,6 +1049,28 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
     return out
 
 
+def all_zeros(left: Expr, right: Expr, x: str | None = None) -> tuple[Solutions, str]:
+    """Every solution of a polynomial equation, complex ones included, and a note on those that count more than once."""
+    d = expand(sub(left, right))
+    x = pick_letter(d, x)
+    p = poly_of(d, x)
+    if p is None:
+        raise MathUnsolvedError("This needs a polynomial with numbers, such as x^3 - 8.")
+    if len(p) < 2:
+        raise MathUnsolvedError("A number on its own has no zeros to look for." if p and p[0] else "Here, every number is a zero.")
+    out = Solutions(x, every=True)
+    if right.key == "0":
+        out.start = left.key
+    else:
+        out.steps.append(("Bring everything to one side.", equation(d, ZERO)))
+    found = _solve_poly(p, x, out)
+    out.exact = sorted({e.key: e for e in found}.values(), key=lambda e: (has(e, "#i"), *(round(evalf(simplify(v)), 9) for v in parts_of(e))))
+    out.rounded.sort()
+    more = [f"The factor {to_text(tree_of(poly_expr(f, x)))} is there {'twice' if k == 2 else f'{k} times'}, so {'its zero counts' if len(f) == 2 else 'each of its zeros counts'} "
+            f"{'twice' if k == 2 else f'{k} times'}." for f, k in factor_poly(p)[1] if k > 1]
+    return out, " ".join(more)
+
+
 def _in_one_place(left: Expr, right: Expr, x: str) -> tuple[Expr, Expr] | None:
     """The side with the only ``x`` first, when there is one."""
     counts = [sum(1 for t in walk(e) if t.key == x) for e in (left, right)]
@@ -1211,23 +1243,51 @@ def _solve_high(f: list[Q], x: str, out: Solutions) -> list[Expr]:
     step = math.gcd(*(k for k, c in enumerate(f) if c and k))
     if step == n:  # a*x^n + c
         v = -f[0] / f[-1]
-        if n % 2 == 0 and v < 0:
+        if out.every and n < 5:
+            return _all_roots(v, n, x, out)
+        if n % 2 == 0 and v < 0 and not out.every:
             return []
+        if out.every:
+            return _as_decimals(f, out)
         r = power(num(v), num(1, n))
         out.steps.append((f"Take the {ordinal(n)} root of both sides.", equation(power(sym(x), num(n)), num(v))))
         return [r] if n % 2 else [neg(r), r]
-    if step > 1 and n // step == 2:  # a quadratic in x^step
+    if step > 1 and n // step == 2 and not (out.every and (step > 2 or f[step] ** 2 < 4 * f[0] * f[n])):  # a quadratic in x^step
         out.steps.append((f"This is a quadratic in {x}^{step}.", equation(poly_expr(f, x), ZERO)))
         found = []
         for v in _quadratic(num(f[2 * step]), num(f[step]), num(f[0]), f"{x}^{step}", out):
-            if has(v, "#i") or (step % 2 == 0 and evalf(v) < 0):
+            if not out.every and (has(v, "#i") or step % 2 == 0 and evalf(v) < 0):
                 continue
-            r = power(v, num(1, step))
+            r = power(v, num(1, step)) if step % 2 or evalf(v) >= 0 else mul(I, simplify(power(expand(neg(v)), HALF)))
             found += [r] if step % 2 else [neg(r), r]
         return found
+    return _as_decimals(f, out)
+
+
+def _as_decimals(f: list[Q], out: Solutions) -> list[Expr]:
     out.steps.append(("There is no short exact answer, so the solutions are found as decimals.", None))
-    out.rounded += [r.real for r in poly_roots(f) if r.imag == 0]
+    roots = poly_roots(f)
+    out.rounded += [r.real for r in roots if r.imag == 0]
+    if out.every:
+        out.complex += [(r.real, r.imag) for r in roots if r.imag]
     return []
+
+
+def _all_roots(v: Q, n: int, x: str, out: Solutions) -> list[Expr]:
+    """The three solutions of ``x^3 = v``, or the four of ``x^4 = v``."""
+    out.steps.append((f"Get the {'cube' if n == 3 else 'fourth power'} on its own.", equation(power(sym(x), num(n)), num(v))))
+    r = power(num(abs(v)), num(1, n))
+    if n == 3:
+        r = r if v > 0 else neg(r)
+        side = mul(num(1, 2), power(num(3), HALF), I)
+        out.steps.append((f"One solution is the cube root. For the other two, multiply it by {_by(add(num(-1, 2), side))} and {_by(add(num(-1, 2), neg(side)))}, because the cube of both is 1.", None))
+        return [r, *(simplify(expand(mul(r, add(num(-1, 2), s)))) for s in (side, neg(side)))]
+    if v > 0:
+        out.steps.append(("One solution is the fourth root. For the others, multiply it by i again and again, because i^4 is 1.", None))
+        return [r, neg(r), mul(r, I), neg(mul(r, I))]
+    out.steps.append(("The fourth power of 1 + i is -4. So take the fourth root of a quarter of the size, times 1 + i, and multiply by i again and again.", None))
+    s = simplify(power(num(-v / 4), num(1, 4)))
+    return [add(mul(a, s), mul(b, s, I)) for a in (ONE, MINUS) for b in (ONE, MINUS)]
 
 
 def ordinal(n: int) -> str:
@@ -1343,21 +1403,23 @@ def _quadratic(a: Expr, b: Expr, c: Expr, x: str, out: Solutions) -> list[Expr]:
         r = simplify(div(neg(c), a))
         out.steps.append(("Get the square on its own.", ("rel", "=", ("pow", left, ("num", "2")), tree_of(r))))
         if is_num(r) and r.args[0] < 0:
-            out.steps.append(("A square is never negative, so no real number works.", None))
+            out.steps.append(("The root of a negative number has an i in it." if out.every else "A square is never negative, so no real number works.", None))
         root = power(r, HALF)
-        if not has(root, "#i"):
+        if out.every or not has(root, "#i"):
             out.steps.append(("Take the square root of both sides. There are two: plus and minus.", ("rel", "=", left, ("pm", ("num", "0"), tree_of(root)))))
         return [neg(root), root]
     out.steps.append(("Use the quadratic formula.", ("rel", "=", left, ("div", ("pm", ("neg", ("sym", "b")), ("call", "sqrt", (
         "add", ("pow", ("sym", "b"), ("num", "2")), ("neg", ("mul", ("num", "4"), ("sym", "a"), ("sym", "c")))))), ("mul", ("num", "2"), ("sym", "a"))))))
     out.steps.append((f"Here a = {_by(a)}, b = {_by(b)} and c = {_by(c)}, so b^2 - 4ac = {_by(d)}.", None))
-    if is_num(d) and d.args[0] < 0:
+    if out.every and d.args[0] < 0:
+        out.steps.append((f"That is negative, so its root has an i in it: {_by(power(d, HALF))}.", None))
+    elif is_num(d) and d.args[0] < 0:
         out.steps.append(("That is negative, and a negative number has no real square root, so no real number works.", None))
     root = power(d, HALF)
     two = mul(num(2), a)
-    if all(is_num(e) for e in (a, b, c)) and d.args[0] >= 0:
+    if all(is_num(e) for e in (a, b, c)) and (out.every or d.args[0] >= 0):
         size = num(abs(two.args[0]))
-        filled = ("pm", tree_of(neg(b)), ("call", "sqrt", tree_of(d)))
+        filled = ("pm", tree_of(neg(b)), tree_of(root) if d.args[0] < 0 else ("call", "sqrt", tree_of(d)))
         out.steps.append(("Put the numbers in.", ("rel", "=", left, ("div", filled, tree_of(two)))))
         short = ("pm", tree_of(simplify(div(neg(b), two))), tree_of(simplify(div(root, size))))
         if split_coef(root)[0] != 1:

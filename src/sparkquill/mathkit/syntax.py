@@ -126,7 +126,8 @@ class _Parser:
             self.toks.append((*whole, pos, space))
             return
         after = self.text[pos:].lstrip(" ")[len(word) + len(sub):].lstrip(" ")
-        if self.names and len(word) > 2 and after[:1] == "(" and not sub and not any(self._name(word[:n]) for n in range(len(word), 1, -1)):
+        root = 4 < len(word) < 7 and word[-4:] in ("sqrt", "cbrt")   # isqrt(3) is i*sqrt(3)
+        if self.names and len(word) > 2 and not root and after[:1] == "(" and not sub and not any(self._name(word[:n]) for n in range(len(word), 1, -1)):
             raise MathSyntaxError(f'There is no function called "{word}".', details={"position": pos},
                                   hint="Look it up in the list of tools, or put * between letters that are multiplied.")
         i = 0

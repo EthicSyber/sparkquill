@@ -31,7 +31,8 @@ FACTS = [
     ("2x - 3y <= 6", "y >= 2x/3 - 2"), ("solve(2x - 3y <= 6, x)", "x <= 3y/2 + 3"), ("1 < 2 < 3", "true"), ("3 < 2 or 1 = 1", "true"),
     ("4^x = 8", "x = 3/2"), ("2^(2x - 1) = 8^x", "x = -1"), ("(2/3)^x = 27/8", "x = -3"), ("2^x = 4*2^x", "no solution"), ("x^(3/2)", "x*sqrt(x)"),
     ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
-    ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
+    ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("zeros(x^2 - 4x + 13)", "x = 2 - 3i or x = 2 + 3i"), ("zeros(x^4 = 16)", "x = -2 or x = 2 or x = -2i or x = 2i"),
+    ("zeros(x^4 + 4)", "x = -1 - i or x = -1 + i or x = 1 - i or x = 1 + i"), ("sqrt(-12)", "2i*sqrt(3)"), ("isqrt(3)", "i*sqrt(3)"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
     ("extremes(x^4 - x^2 + x)", "[-0.8846461771]"),
     ("f(x) = 2x + 1, f(3)", "7"), ("f(x) = x^2, g(x) = x + 1; f(g(2))", "9"), ("f(x) = x^2, g(x) = x + 1, g(f(2))", "5"), ("f(x) = 2x + 1, f(x) = 7", "x = 3"), ("f(x) = 2x + 1, f^-1(7)", "3"),
     ("domain((x^2 - 4)/(x - 2))", "x != 2"), ("domain(sqrt(x - 2)/(x - 5))", "2 <= x < 5 or x > 5"), ("domain(1/(x^2 + 1))", "all real numbers"), ("domain(sqrt(-1 - x^2))", "no solution"),
@@ -282,6 +283,14 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
+        if kind.startswith("cx-"):
+            line = typed(q["prompt"])
+            turn = {"counterclockwise": f"i * ({line})", "clockwise": f"-i * ({line})"}.get(next(iter(re.findall(r"\w*clockwise", q["prompt"])), ""), line)
+            solved = run(f"zeros({line})" if kind == "cx-solve" else turn).text
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
         if kind.startswith(("grid-", "move-")):
             points = [tuple(p) for p in re.findall(r"\((-?\d+), (-?\d+)\)", q["prompt"])]
             if kind == "grid-circle":  # the center is the only choice that makes the left side 0
@@ -371,6 +380,17 @@ def test_large_integrals_are_not_refused(line, text):
 def test_a_shorter_fraction_names_the_forbidden_value():
     result = run("simplify((x^2 - 9)/(x^2 + 5x + 6))")
     assert result.text == "(x - 3)/(x + 2)" and "x can't be -3." in result.note
+
+
+def test_zeros_say_how_often_they_count():
+    note = run("zeros((x - 1)^2*(x^2 + 1)^3)").note
+    assert "x - 1 is there twice, so its zero counts twice" in note and "x^2 + 1 is there 3 times, so each of its zeros counts 3 times" in note
+
+
+@pytest.mark.parametrize("line", ["zeros(5)", "zeros(0)", "zeros(1/x)", "zeros(a*x^2 + 1, x)"])
+def test_what_is_no_polynomial_has_no_zeros_to_look_for(line):
+    with pytest.raises(MathUnsolvedError):
+        run(line)
 
 
 @pytest.mark.parametrize("line", ["vertex(2x + 1)", "vertex(x^3)", "discriminant(x)", "square(x^3 = 8)", "square(1/x)"])

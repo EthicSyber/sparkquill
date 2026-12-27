@@ -97,14 +97,30 @@ class Result:
         return out
 
 
+def _complex_decimals(v: Expr) -> str:
+    try:
+        parts = [simplify(p) for p in parts_of(v)]
+    except MathError:
+        return ""
+    if not any(_decimals(p) for p in parts):
+        return ""
+    re, im = (_decimals(p) or str(p) for p in parts)
+    size = im.lstrip("-")
+    size = "i" if size == "1" else size + "i"
+    minus = im.startswith("-")
+    return ("-" if minus else "") + size if re == "0" else f"{re} {'-' if minus else '+'} {size}"
+
+
 def _decimals(v) -> str:
     if isinstance(v, al.Solutions) and v.ranges is None and v.exact:
         parts = [_decimals(e) or str(e) for e in v.exact]
         return ", ".join(parts) if any(_decimals(e) for e in v.exact) else ""
     if isinstance(v, list) and v and all(isinstance(e, Expr) for e in v) and any(_decimals(e) for e in v):
         return ", ".join(_decimals(e) or str(e) for e in v)
-    if not isinstance(v, Expr) or letters(v) or has(v, "#i") or has(v, "#inf") or is_int(v):
+    if not isinstance(v, Expr) or letters(v) or has(v, "#inf") or is_int(v):
         return ""
+    if has(v, "#i"):
+        return _complex_decimals(v)
     try:
         return decimal(evalf(v))
     except MathError:
@@ -407,6 +423,12 @@ def t_discriminant(e, v=None):
                                      f"It's 0, so exactly one value of {x} makes the quadratic 0." if not d.args[0] else
                                      f"It's negative, so no real value of {x} makes the quadratic 0.")
     return Answer(d, [(f"The discriminant is b^2 - 4ac, here with a = {al._by(a)}, b = {al._by(b)} and c = {al._by(c)}.", None)], note)
+
+
+def t_zeros(e, v=None):
+    left, right = (e.left, e.right) if isinstance(e, Rel) and e.op == "=" else (_expr(e), ZERO)
+    s, note = al.all_zeros(left, right, _letter(v) if v is not None else None)
+    return Answer(s, s.steps, note)
 
 
 def t_square(e):
@@ -1436,6 +1458,7 @@ TOOLS = (
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
     _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
     _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
+    _t(1, "zeros(polynomial, letter)", "Every zero of a polynomial, complex ones included.", "zeros(x^2 - 4x + 13)", t_zeros, 1, 2),
     _t(1, "square(quadratic)", "The square completed, for a quadratic or a quadratic equation.", "square(x^2 + 6x + 5)", t_square, 1),
     _t(1, "vertex(quadratic)", "The lowest or highest point of a parabola.", "vertex(x^2 - 4x + 1)", t_vertex, 1),
     _t(1, "discriminant(quadratic, letter)", "b^2 - 4ac, which tells how many real solutions there are.", "discriminant(2x^2 - 4x - 1)", t_discriminant, 1, 2),

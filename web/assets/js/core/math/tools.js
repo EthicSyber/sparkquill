@@ -58,12 +58,30 @@ export class Answer {
   }
 }
 
+function complexDecimals(v) {
+  let parts;
+  try {
+    parts = partsOf(v).map((p) => al.simplify(p));
+  } catch (err) {
+    al.onlyThese(err, MathError);
+    return '';
+  }
+  if (!parts.some((p) => decimals(p))) return '';
+  const [re, im] = parts.map((p) => decimals(p) || String(p));
+  const minus = im[0] === '-';
+  const digits = minus ? im.slice(1) : im;
+  const size = digits === '1' ? 'i' : `${digits}i`;
+  if (re === '0') return (minus ? '-' : '') + size;
+  return `${re} ${minus ? '-' : '+'} ${size}`;
+}
+
 function decimals(v) {
   const list = v instanceof al.Solutions && !v.ranges ? v.exact : v;
   if (isList(list) && list.length && list.every(isExpr)) {
     return list.some((e) => decimals(e)) ? list.map((e) => decimals(e) || String(e)).join(', ') : '';
   }
-  if (!isExpr(v) || letters(v).length || has(v, '#i') || has(v, '#inf') || isInt(v)) return '';
+  if (!isExpr(v) || letters(v).length || has(v, '#inf') || isInt(v)) return '';
+  if (has(v, '#i')) return complexDecimals(v);
   try {
     return decimal(evalf(v));
   } catch (err) {
@@ -334,6 +352,12 @@ function completeSquare(e) {
     steps: al.squareSteps(p, x),
     note: `The ${a.sign > 0 ? 'lowest' : 'highest'} value is ${k}, at ${x} = ${h.neg()}.`,
   });
+}
+
+function zerosTool(e, v = null) {
+  const [left, right] = e instanceof Rel && e.op === '=' ? [e.left, e.right] : [expression(e), ZERO];
+  const [s, note] = al.allZeros(left, right, v ? letter(v) : null);
+  return new Answer(s, { steps: s.steps, note });
 }
 
 function solveTool(first, ...rest) {
@@ -1152,6 +1176,7 @@ const RUN = {
   },
   square: completeSquare,
   vertex,
+  zeros: zerosTool,
   discriminant,
   degree: degreeOf,
   coefficients: (e, v = null) => new Answer(coefficientsOf(e, v).reverse(), { note: 'The highest power comes first. A 0 stands for a power that is missing.' }),

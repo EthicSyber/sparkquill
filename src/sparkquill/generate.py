@@ -48,6 +48,7 @@ TOPICS = (
     Topic("area", "Endless area and volume", "Triangles, trapezoids, circles, and the surface and volume of solids.", "math"),
     Topic("coordinates", "Endless coordinates", "Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.", "math"),
     Topic("functions", "Endless functions", "Values, domain and range, graphs that move, one function after another, and the way back.", "math"),
+    Topic("complex", "Endless complex numbers", "Add, multiply and divide with i, powers of i, equations, sizes and turns.", "math"),
 )
 
 
@@ -1341,6 +1342,74 @@ def _fn_inverse(rng: Rng) -> Made:
                  f"Undo the last step first: {'subtract' if b > 0 else 'add'} {abs(b)}, then divide by {a}.")
 
 
+def _z(a: int, b: int) -> str:
+    """``3 - 2i`` from its two parts."""
+    size = "i" if abs(b) == 1 else f"{abs(b)}i"
+    if not b:
+        return str(a)
+    return f"{'-' if b < 0 else ''}{size}" if not a else f"{a} {'-' if b < 0 else '+'} {size}"
+
+
+def _complex(ask: str, tex: str, a: int, b: int, wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a + bi."""
+    near = [*wrong, (a + 1, b), (a, b + 1), (a - 1, b), (a, b - 1)]
+    return _math(ask, tex, _z(a, b), _z(a, b), [_z(*w) for w in near], why)
+
+
+def _cx_sum(rng: Rng) -> Made:
+    a, b, c, d = (_nonzero(rng, -9, 9) for _ in range(4))
+    if rng.int(0, 1):
+        return _complex("Calculate.", f"({_z(a, b)}) + ({_z(c, d)})", a + c, b + d, [(a + c, b - d), (a - c, b + d), (a + d, b + c)],
+                        f"Real parts and imaginary parts are added on their own: {_f(str(a + c))} and {_f(str(b + d))}.")
+    return _complex("Calculate.", f"({_z(a, b)}) - ({_z(c, d)})", a - c, b - d, [(a - c, b + d), (a + c, b - d), (a - d, b - c)],
+                    f"The minus sign goes to both parts, which leaves {_f(str(a - c))} and {_f(str(b - d))}.")
+
+
+def _cx_product(rng: Rng) -> Made:
+    a, b, c, d = (_nonzero(rng, -5, 5) for _ in range(4))
+    real, imaginary = a * c - b * d, a * d + b * c
+    return _complex("Calculate.", f"({_z(a, b)})({_z(c, d)})", real, imaginary, [(a * c + b * d, imaginary), (real, a * d - b * c), (a * c, b * d)],
+                    f"The product of the two imaginary terms is {_f(f'{b * d}i^2 = {-b * d}')}, so it belongs to the real part. The terms with {_f('i')} are {_f(_z(0, a * d))} and {_f(_z(0, b * c))}.")
+
+
+def _cx_power(rng: Rng) -> Made:
+    n = rng.int(5, 99)
+    powers = ["1", "i", "-1", "-i"]
+    right = powers[n % 4]
+    return _math("Calculate.", f"i^{{{n}}}", right, right, [p for p in powers if p != right], f"Divided by 4, {n} leaves the remainder {n % 4}, and {_f(f'i^{n % 4} = {right}')}.")
+
+
+def _cx_over(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(1, 4), _nonzero(rng, -4, 4)
+    top, size = _z(a * c - b * d, a * d + b * c), c * c + d * d
+    return _complex("Calculate.", f"\\frac{{{top}}}{{{_z(c, d)}}}", a, b, [(a, -b), (-a, b), (b, a)],
+                    f"Multiply above and below by {_f(_z(c, -d))}. The bottom is then {_f(str(size))} and the top {_f(_z(a * size, b * size))}.")
+
+
+def _cx_solve(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -6, 6), rng.int(1, 6)
+    show = lambda p, q: f"x = {_z(p, q)} \\text{{ or }} x = {_z(p, -q)}"  # noqa: E731
+    return _math("Solve the equation. Write both solutions, as x = ... or x = ...", f"{_poly(1, -2 * a, a * a + b * b)} = 0", show(a, b), f"x = {_z(a, b)} or x = {_z(a, -b)}",
+                 [show(-a, b), show(2 * a, 2 * b), show(a, b + 1), show(a + 1, b)],
+                 f"{_f('b^2 - 4ac')} is {_f(str(-4 * b * b))}, and its root is {_f(_z(0, 2 * b))}. Half of {_f(f'{2 * a} {PM} {_z(0, 2 * b)}')} is {_f(f'{a} {PM} {_z(0, b)}')}.")
+
+
+def _cx_size(rng: Rng) -> Made:
+    a, b, c = rng.pick(TRIPLES)
+    if rng.int(0, 1):
+        a, b = b, a
+    p, q = (a if rng.int(0, 1) else -a), (b if rng.int(0, 1) else -b)
+    return _whole("How large is the absolute value?", f"|{_z(p, q)}|", c, [a + b, abs(a - b), c * c], f"{_f(f'{ROOT}{{{a}^2 + {b}^2}} = {ROOT}{{{c * c}}} = {c}')}, with no {_f('i')} under the root.")
+
+
+def _cx_turn(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    b = b + 1 if abs(a) == abs(b) and b > 0 else b - 1 if abs(a) == abs(b) else b
+    way, p, q, by = rng.pick((("counterclockwise", -b, a, "i"), ("clockwise", b, -a, "-i")))
+    return _complex(f"This point of the complex plane is turned by 90° {way} around 0. Where does it land? Write it as a complex number.", _z(a, b), p, q, [(-p, -q), (-a, -b), (b, a)],
+                    f"The turn is a multiplication by {_f(by)}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1473,6 +1542,13 @@ KINDS: dict[str, Kind] = {
     "fn-chain": Kind("functions", "One after another", "entry", _fn_chain),
     "fn-rate": Kind("functions", "Average rate of change", "entry", _fn_rate),
     "fn-inverse": Kind("functions", "Inverse functions", "intermediate", _fn_inverse),
+    "cx-sum": Kind("complex", "Adding and subtracting", "entry", _cx_sum),
+    "cx-product": Kind("complex", "Multiplying", "entry", _cx_product),
+    "cx-power": Kind("complex", "Powers of i", "entry", _cx_power),
+    "cx-over": Kind("complex", "Dividing", "intermediate", _cx_over),
+    "cx-solve": Kind("complex", "Quadratic equations", "intermediate", _cx_solve),
+    "cx-size": Kind("complex", "The complex plane", "entry", _cx_size),
+    "cx-turn": Kind("complex", "The complex plane", "intermediate", _cx_turn),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

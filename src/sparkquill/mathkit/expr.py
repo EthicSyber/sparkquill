@@ -1070,6 +1070,9 @@ def tree_of(e: Expr):
             value *= v
         t = _pow_tree(num(value), Q(1, d))
         (lows if under else tops).insert(0, t)
+    if roots and ("const", "i") in tops:  # i*sqrt(3), so that the i doesn't seem to be under the root
+        tops.remove(("const", "i"))
+        tops.insert(0, ("const", "i"))
     if abs(coef.numerator) != 1 or not tops:
         tops.insert(0, ("num", str(abs(coef.numerator))))
     if coef.denominator != 1:

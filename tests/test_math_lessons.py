@@ -27,7 +27,9 @@ TRACKS = [p.parent for p in sorted((ROOT / "academy" / "tracks").glob("*/_track.
 LESSONS = [page for track in TRACKS for page in sorted(track.glob("[0-9]*.md"))]
 #: The lessons about functions have checks of their own in test_function_lessons.py.
 FUNCTIONS = [p for p in LESSONS if p.parent.name == "algebra-2" and int(p.name[:2]) <= 12]
-SOLVED = [p for p in LESSONS if p not in FUNCTIONS]
+#: So have the ones about complex numbers, in test_complex_lessons.py.
+COMPLEX = [p for p in LESSONS if p.parent.name == "algebra-2" and 13 <= int(p.name[:2]) <= 21]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS and p not in COMPLEX]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
@@ -531,7 +533,7 @@ def test_every_answer_solves_its_problem(path):
                     assert check_answer(said[0], said[0], "factored") == "right", where
 
 
-@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX], ids=lambda p: p.stem)
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):

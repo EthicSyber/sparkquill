@@ -181,6 +181,37 @@
       }
     },
     {
+      "line": "zeros(x^2 - 4x + 13)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{2} - 4x + 13\\right)",
+        "text": "x = 2 - 3i or x = 2 + 3i",
+        "tex": "x = 2 - 3i \\text{ or } x = 2 + 3i",
+        "steps": [
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -4 and c = 13, so b^2 - 4ac = -36."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 6i."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x = (4 ± 6i)/2",
+            "tex": "x = \\frac{4 \\pm 6i}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "x = 2 ± 3i",
+            "tex": "x = 2 \\pm 3i"
+          }
+        ]
+      }
+    },
+    {
       "line": "square(x^2 + 6x + 5)",
       "result": {
         "typed": "\\operatorname{square}\\left(x^{2} + 6x + 5\\right)",
@@ -1412,6 +1443,490 @@
         "text": "[2, 3, 1]",
         "tex": "\\left[2, 3, 1\\right]",
         "note": "The second one is done first."
+      }
+    },
+    {
+      "line": "zeros(x^2 + 9)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{2} + 9\\right)",
+        "text": "x = -3i or x = 3i",
+        "tex": "x = -3i \\text{ or } x = 3i",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -9",
+            "tex": "x^{2} = -9"
+          },
+          {
+            "say": "The root of a negative number has an i in it."
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±3i",
+            "tex": "x = \\pm 3i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^2 = 6x - 9)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{2} = 6x - 9\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 6x + 9 = 0",
+            "tex": "x^{2} - 6x + 9 = 0"
+          },
+          {
+            "say": "This is a square: x and 3 are squared, and the middle is twice their product.",
+            "text": "(x - 3)^2 = 0",
+            "tex": "\\left(x - 3\\right)^{2} = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 3 = 0",
+            "tex": "x - 3 = 0"
+          }
+        ],
+        "note": "The factor x - 3 is there twice, so its zero counts twice."
+      }
+    },
+    {
+      "line": "zeros(2x^2 + 2x + 1)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(2x^{2} + 2x + 1\\right)",
+        "text": "x = -1/2 - i/2 or x = -1/2 + i/2",
+        "tex": "x = -\\frac{1}{2} - \\frac{i}{2} \\text{ or } x = -\\frac{1}{2} + \\frac{i}{2}",
+        "decimal": "-0.5 - 0.5i, -0.5 + 0.5i",
+        "steps": [
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 2, b = 2 and c = 1, so b^2 - 4ac = -4."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 2i."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x = (-2 ± 2i)/4",
+            "tex": "x = \\frac{-2 \\pm 2i}{4}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "x = -1/2 ± i/2",
+            "tex": "x = -\\frac{1}{2} \\pm \\frac{i}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^2 + x + 1)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{2} + x + 1\\right)",
+        "text": "x = -1/2 - i*sqrt(3)/2 or x = -1/2 + i*sqrt(3)/2",
+        "tex": "x = -\\frac{1}{2} - \\frac{i \\sqrt{3}}{2} \\text{ or } x = -\\frac{1}{2} + \\frac{i \\sqrt{3}}{2}",
+        "decimal": "-0.5 - 0.8660254038i, -0.5 + 0.8660254038i",
+        "steps": [
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 1 and c = 1, so b^2 - 4ac = -3."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: i*sqrt(3)."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x = (-1 ± i*sqrt(3))/2",
+            "tex": "x = \\frac{-1 \\pm i \\sqrt{3}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 - 16)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} - 16\\right)",
+        "text": "x = -2 or x = 2 or x = -2i or x = 2i",
+        "tex": "x = -2 \\text{ or } x = 2 \\text{ or } x = -2i \\text{ or } x = 2i",
+        "steps": [
+          {
+            "say": "This is a difference of squares, of x^2 and 4.",
+            "text": "(x^2 + 4)(x^2 - 4) = 0",
+            "tex": "\\left(x^{2} + 4\\right) \\left(x^{2} - 4\\right) = 0"
+          },
+          {
+            "say": "This is a difference of squares, of x and 2.",
+            "text": "(x + 2)(x - 2)(x^2 + 4) = 0",
+            "tex": "\\left(x + 2\\right) \\left(x - 2\\right) \\left(x^{2} + 4\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x + 2 = 0 or x^2 + 4 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x + 2 = 0 \\text{ or } x^{2} + 4 = 0"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -4",
+            "tex": "x^{2} = -4"
+          },
+          {
+            "say": "The root of a negative number has an i in it."
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2i",
+            "tex": "x = \\pm 2i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^3 + 5)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{3} + 5\\right)",
+        "text": "x = -cbrt(5) or x = cbrt(5)/2 - i*sqrt(3)*cbrt(5)/2 or x = cbrt(5)/2 + i*sqrt(3)*cbrt(5)/2",
+        "tex": "x = -\\sqrt[3]{5} \\text{ or } x = \\frac{\\sqrt[3]{5}}{2} - \\frac{i \\sqrt{3} \\cdot \\sqrt[3]{5}}{2} \\text{ or } x = \\frac{\\sqrt[3]{5}}{2} + \\frac{i \\sqrt{3} \\cdot \\sqrt[3]{5}}{2}",
+        "decimal": "-1.709975947, 0.8549879733 - 1.48088261i, 0.8549879733 + 1.48088261i",
+        "steps": [
+          {
+            "say": "Get the cube on its own.",
+            "text": "x^3 = -5",
+            "tex": "x^{3} = -5"
+          },
+          {
+            "say": "One solution is the cube root. For the other two, multiply it by -1/2 + i*sqrt(3)/2 and -1/2 - i*sqrt(3)/2, because the cube of both is 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 + 1)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} + 1\\right)",
+        "text": "x = -sqrt(2)/2 - i*sqrt(2)/2 or x = -sqrt(2)/2 + i*sqrt(2)/2 or x = sqrt(2)/2 - i*sqrt(2)/2 or x = sqrt(2)/2 + i*sqrt(2)/2",
+        "tex": "x = -\\frac{\\sqrt{2}}{2} - \\frac{i \\sqrt{2}}{2} \\text{ or } x = -\\frac{\\sqrt{2}}{2} + \\frac{i \\sqrt{2}}{2} \\text{ or } x = \\frac{\\sqrt{2}}{2} - \\frac{i \\sqrt{2}}{2} \\text{ or } x = \\frac{\\sqrt{2}}{2} + \\frac{i \\sqrt{2}}{2}",
+        "decimal": "-0.7071067812 - 0.7071067812i, -0.7071067812 + 0.7071067812i, 0.7071067812 - 0.7071067812i, 0.7071067812 + 0.7071067812i",
+        "steps": [
+          {
+            "say": "Get the fourth power on its own.",
+            "text": "x^4 = -1",
+            "tex": "x^{4} = -1"
+          },
+          {
+            "say": "The fourth power of 1 + i is -4. So take the fourth root of a quarter of the size, times 1 + i, and multiply by i again and again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 - 5)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} - 5\\right)",
+        "text": "x = -5^(1/4) or x = 5^(1/4) or x = -i*5^(1/4) or x = i*5^(1/4)",
+        "tex": "x = -5^{\\frac{1}{4}} \\text{ or } x = 5^{\\frac{1}{4}} \\text{ or } x = -i \\cdot 5^{\\frac{1}{4}} \\text{ or } x = i \\cdot 5^{\\frac{1}{4}}",
+        "decimal": "-1.495348781, 1.495348781, -1.495348781i, 1.495348781i",
+        "steps": [
+          {
+            "say": "Get the fourth power on its own.",
+            "text": "x^4 = 5",
+            "tex": "x^{4} = 5"
+          },
+          {
+            "say": "One solution is the fourth root. For the others, multiply it by i again and again, because i^4 is 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 + x^2 - 6)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} + x^{2} - 6\\right)",
+        "text": "x = -sqrt(2) or x = sqrt(2) or x = -i*sqrt(3) or x = i*sqrt(3)",
+        "tex": "x = -\\sqrt{2} \\text{ or } x = \\sqrt{2} \\text{ or } x = -i \\sqrt{3} \\text{ or } x = i \\sqrt{3}",
+        "decimal": "-1.414213562, 1.414213562, -1.732050808i, 1.732050808i",
+        "steps": [
+          {
+            "say": "Read it as a quadratic in x^2. Two numbers with the product -6 and the sum 1: 3 and -2.",
+            "text": "(x^2 + 3)(x^2 - 2) = 0",
+            "tex": "\\left(x^{2} + 3\\right) \\left(x^{2} - 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x^2 - 2 = 0 or x^2 + 3 = 0",
+            "tex": "x^{2} - 2 = 0 \\text{ or } x^{2} + 3 = 0"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 2",
+            "tex": "x^{2} = 2"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±sqrt(2)",
+            "tex": "x = \\pm \\sqrt{2}"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -3",
+            "tex": "x^{2} = -3"
+          },
+          {
+            "say": "The root of a negative number has an i in it."
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±i*sqrt(3)",
+            "tex": "x = \\pm i \\sqrt{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 + 3x^2 + 1)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} + 3x^{2} + 1\\right)",
+        "text": "x = -i*sqrt(3/2 + sqrt(5)/2) or x = -i*sqrt(3/2 - sqrt(5)/2) or x = i*sqrt(3/2 - sqrt(5)/2) or x = i*sqrt(3/2 + sqrt(5)/2)",
+        "tex": "x = -i \\sqrt{\\frac{3}{2} + \\frac{\\sqrt{5}}{2}} \\text{ or } x = -i \\sqrt{\\frac{3}{2} - \\frac{\\sqrt{5}}{2}} \\text{ or } x = i \\sqrt{\\frac{3}{2} - \\frac{\\sqrt{5}}{2}} \\text{ or } x = i \\sqrt{\\frac{3}{2} + \\frac{\\sqrt{5}}{2}}",
+        "decimal": "-1.618033989i, -0.6180339887i, 0.6180339887i, 1.618033989i",
+        "steps": [
+          {
+            "say": "This is a quadratic in x^2.",
+            "text": "x^4 + 3x^2 + 1 = 0",
+            "tex": "x^{4} + 3x^{2} + 1 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x^2 = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x^{2} = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 3 and c = 1, so b^2 - 4ac = 5."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x^2 = (-3 ± sqrt(5))/2",
+            "tex": "x^{2} = \\frac{-3 \\pm \\sqrt{5}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(x^4 + x^2 + 7)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{4} + x^{2} + 7\\right)",
+        "text": "x = -1.035797111 - 1.254143395i or x = -1.035797111 + 1.254143395i or x = 1.035797111 - 1.254143395i or x = 1.035797111 + 1.254143395i",
+        "tex": "x = -1.035797111 - 1.254143395i \\text{ or } x = -1.035797111 + 1.254143395i \\text{ or } x = 1.035797111 - 1.254143395i \\text{ or } x = 1.035797111 + 1.254143395i",
+        "steps": [
+          {
+            "say": "There is no short exact answer, so the solutions are found as decimals."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros((x - 1)^2*(x^2 + 1)^3)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(\\left(x - 1\\right)^{2} \\left(x^{2} + 1\\right)^{3}\\right)",
+        "text": "x = 1 or x = -i or x = i",
+        "tex": "x = 1 \\text{ or } x = -i \\text{ or } x = i",
+        "steps": [
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 1 = 0 or x^2 + 1 = 0",
+            "tex": "x - 1 = 0 \\text{ or } x^{2} + 1 = 0"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = -1",
+            "tex": "x^{2} = -1"
+          },
+          {
+            "say": "The root of a negative number has an i in it."
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±i",
+            "tex": "x = \\pm i"
+          }
+        ],
+        "note": "The factor x - 1 is there twice, so its zero counts twice. The factor x^2 + 1 is there 3 times, so each of its zeros counts 3 times."
+      }
+    },
+    {
+      "line": "zeros(x^5 = 3)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(x^{5} = 3\\right)",
+        "text": "x = 1.24573094 or x = -1.007817501 - 0.7322222746i or x = -1.007817501 + 0.7322222746i or x = 0.3849520308 - 1.184760528i or x = 0.3849520308 + 1.184760528i",
+        "tex": "x = 1.24573094 \\text{ or } x = -1.007817501 - 0.7322222746i \\text{ or } x = -1.007817501 + 0.7322222746i \\text{ or } x = 0.3849520308 - 1.184760528i \\text{ or } x = 0.3849520308 + 1.184760528i",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^5 - 3 = 0",
+            "tex": "x^{5} - 3 = 0"
+          },
+          {
+            "say": "There is no short exact answer, so the solutions are found as decimals."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(t^2 + 2t + 5, t)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(t^{2} + 2t + 5, t\\right)",
+        "text": "t = -1 - 2i or t = -1 + 2i",
+        "tex": "t = -1 - 2i \\text{ or } t = -1 + 2i",
+        "steps": [
+          {
+            "say": "Use the quadratic formula.",
+            "text": "t = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "t = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 2 and c = 5, so b^2 - 4ac = -16."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 4i."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "t = (-2 ± 4i)/2",
+            "tex": "t = \\frac{-2 \\pm 4i}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "t = -1 ± 2i",
+            "tex": "t = -1 \\pm 2i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(5)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "A number on its own has no zeros to look for.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "zeros(0)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Here, every number is a zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "zeros(1/x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This needs a polynomial with numbers, such as x^3 - 8.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "zeros(x^2 > 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "zeros(3x + 5)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(3x + 5\\right)",
+        "text": "x = -5/3",
+        "tex": "x = -\\frac{5}{3}",
+        "decimal": "-1.666666667",
+        "steps": [
+          {
+            "say": "Get x on its own.",
+            "text": "x = -5/3",
+            "tex": "x = -\\frac{5}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sqrt(-12)",
+      "result": {
+        "typed": "\\sqrt{-12}",
+        "text": "2i*sqrt(3)",
+        "tex": "2i \\sqrt{3}",
+        "decimal": "3.464101615i"
+      }
+    },
+    {
+      "line": "1/2 + sqrt(-3)",
+      "result": {
+        "typed": "\\frac{1}{2} + \\sqrt{-3}",
+        "text": "1/2 + i*sqrt(3)",
+        "tex": "\\frac{1}{2} + i \\sqrt{3}",
+        "decimal": "0.5 + 1.732050808i"
+      }
+    },
+    {
+      "line": "isqrt(3)",
+      "result": {
+        "typed": "i \\sqrt{3}",
+        "text": "i*sqrt(3)",
+        "tex": "i \\sqrt{3}",
+        "decimal": "1.732050808i"
+      }
+    },
+    {
+      "line": "2isqrt(12)",
+      "result": {
+        "typed": "2i \\sqrt{12}",
+        "text": "4i*sqrt(3)",
+        "tex": "4i \\sqrt{3}",
+        "decimal": "6.92820323i"
+      }
+    },
+    {
+      "line": "xsqrt(x)",
+      "result": {
+        "typed": "x \\sqrt{x}",
+        "text": "x*sqrt(x)",
+        "tex": "x \\sqrt{x}"
+      }
+    },
+    {
+      "line": "(1 + i)^8",
+      "result": {
+        "typed": "\\left(1 + i\\right)^{8}",
+        "text": "16",
+        "tex": "16"
+      }
+    },
+    {
+      "line": "(5 + 10i)/(3 + 4i)",
+      "result": {
+        "typed": "\\frac{5 + 10i}{3 + 4i}",
+        "text": "11/5 + 2i/5",
+        "tex": "\\frac{11}{5} + \\frac{2i}{5}",
+        "decimal": "2.2 + 0.4i"
+      }
+    },
+    {
+      "line": "x*sqrt(-3)",
+      "result": {
+        "typed": "x \\sqrt{-3}",
+        "text": "i*sqrt(3)*x",
+        "tex": "i \\sqrt{3}x"
       }
     },
     {
@@ -7898,7 +8413,7 @@
     {
       "tex": "\\overleftrightarrow{AB} \\parallel \\overline{CD}",
       "result": [
-        "<math><mrow><mover accent=\"true\"><mrow><mi>A</mi><mi>B</mi></mrow><mo stretchy=\"true\">↔</mo></mover><mo>∥</mo><mover accent=\"true\"><mrow><mi>C</mi><mi>D</mi></mrow><mo stretchy=\"true\">¯</mo></mover></mrow></math>",
+        "<math><mrow><mover accent=\"true\"><mrow><mi>A</mi><mi>B</mi></mrow><mo stretchy=\"true\">↔</mo></mover><mo>∥</mo><mover accent=\"true\" class=\"overline\"><mrow><mi>C</mi><mi>D</mi></mrow><mo stretchy=\"true\">¯</mo></mover></mrow></math>",
         "AB∥CD"
       ]
     },

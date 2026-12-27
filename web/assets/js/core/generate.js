@@ -654,6 +654,7 @@ const SOLVE = 'Solve for x.';
 const ROOT = '\\sqrt';
 const DOT = '\\cdot';
 const OVER = '\\div';
+const PM = '\\pm';
 const PI = '\\pi';
 /** A formula in a sentence. */
 const f = (tex) => `$\`${tex}\`$`;
@@ -1955,6 +1956,148 @@ function fnInverse(rng) {
   );
 }
 
+/** `3 - 2i` from its two parts. */
+function z(a, b) {
+  const size = abs(b) === 1 ? 'i' : `${abs(b)}i`;
+  if (!b) return String(a);
+  return a ? `${a} ${b < 0 ? '-' : '+'} ${size}` : (b < 0 ? '-' : '') + size;
+}
+
+/** A question whose answer is a + bi. */
+function complex(ask, tex, [a, b], wrong, why) {
+  const near = [...wrong, [a + 1, b], [a, b + 1], [a - 1, b], [a, b - 1]];
+  return math(
+    ask,
+    tex,
+    z(a, b),
+    z(a, b),
+    near.map((w) => z(...w)),
+    why,
+  );
+}
+
+function cxSum(rng) {
+  const [a, b, c, d] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  if (rng.int(0, 1)) {
+    return complex(
+      'Calculate.',
+      `(${z(a, b)}) + (${z(c, d)})`,
+      [a + c, b + d],
+      [
+        [a + c, b - d],
+        [a - c, b + d],
+        [a + d, b + c],
+      ],
+      `Real parts and imaginary parts are added on their own: ${f(a + c)} and ${f(b + d)}.`,
+    );
+  }
+  return complex(
+    'Calculate.',
+    `(${z(a, b)}) - (${z(c, d)})`,
+    [a - c, b - d],
+    [
+      [a - c, b + d],
+      [a + c, b - d],
+      [a - d, b - c],
+    ],
+    `The minus sign goes to both parts, which leaves ${f(a - c)} and ${f(b - d)}.`,
+  );
+}
+
+function cxProduct(rng) {
+  const [a, b, c, d] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const [real, imaginary] = [a * c - b * d, a * d + b * c];
+  return complex(
+    'Calculate.',
+    `(${z(a, b)})(${z(c, d)})`,
+    [real, imaginary],
+    [
+      [a * c + b * d, imaginary],
+      [real, a * d - b * c],
+      [a * c, b * d],
+    ],
+    `The product of the two imaginary terms is ${f(`${b * d}i^2 = ${-b * d}`)}, so it belongs to the real part. The terms with ${f('i')} are ${f(z(0, a * d))} and ${f(z(0, b * c))}.`,
+  );
+}
+
+function cxPower(rng) {
+  const n = rng.int(5, 99);
+  const powers = ['1', 'i', '-1', '-i'];
+  const right = powers[n % 4];
+  return math(
+    'Calculate.',
+    `i^{${n}}`,
+    right,
+    right,
+    powers.filter((p) => p !== right),
+    `Divided by 4, ${n} leaves the remainder ${n % 4}, and ${f(`i^${n % 4} = ${right}`)}.`,
+  );
+}
+
+function cxOver(rng) {
+  const [a, b, c, d] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.int(1, 4), nonzero(rng, -4, 4)];
+  const size = c * c + d * d;
+  return complex(
+    'Calculate.',
+    `\\frac{${z(a * c - b * d, a * d + b * c)}}{${z(c, d)}}`,
+    [a, b],
+    [
+      [a, -b],
+      [-a, b],
+      [b, a],
+    ],
+    `Multiply above and below by ${f(z(c, -d))}. The bottom is then ${f(size)} and the top ${f(z(a * size, b * size))}.`,
+  );
+}
+
+function cxSolve(rng) {
+  const [a, b] = [nonzero(rng, -6, 6), rng.int(1, 6)];
+  const show = (p, q) => `x = ${z(p, q)} \\text{ or } x = ${z(p, -q)}`;
+  return math(
+    'Solve the equation. Write both solutions, as x = ... or x = ...',
+    `${poly([1, -2 * a, a * a + b * b])} = 0`,
+    show(a, b),
+    `x = ${z(a, b)} or x = ${z(a, -b)}`,
+    [show(-a, b), show(2 * a, 2 * b), show(a, b + 1), show(a + 1, b)],
+    `${f('b^2 - 4ac')} is ${f(-4 * b * b)}, and its root is ${f(z(0, 2 * b))}. Half of ${f(`${2 * a} ${PM} ${z(0, 2 * b)}`)} is ${f(`${a} ${PM} ${z(0, b)}`)}.`,
+  );
+}
+
+function cxSize(rng) {
+  let [a, b, c] = rng.pick(TRIPLES);
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const p = rng.int(0, 1) ? a : -a;
+  const q = rng.int(0, 1) ? b : -b;
+  return whole(
+    'How large is the absolute value?',
+    `|${z(p, q)}|`,
+    c,
+    [a + b, abs(a - b), c * c],
+    `${f(`${ROOT}{${a}^2 + ${b}^2} = ${ROOT}{${c * c}} = ${c}`)}, with no ${f('i')} under the root.`,
+  );
+}
+
+function cxTurn(rng) {
+  const a = nonzero(rng, -9, 9);
+  let b = nonzero(rng, -9, 9);
+  if (abs(a) === abs(b)) b += b > 0 ? 1 : -1;
+  const [way, p, q, by] = rng.pick([
+    ['counterclockwise', -b, a, 'i'],
+    ['clockwise', b, -a, '-i'],
+  ]);
+  return complex(
+    `This point of the complex plane is turned by 90° ${way} around 0. Where does it land? Write it as a complex number.`,
+    z(a, b),
+    [p, q],
+    [
+      [-p, -q],
+      [-a, -b],
+      [b, a],
+    ],
+    `The turn is a multiplication by ${f(by)}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -2099,6 +2242,13 @@ export const KINDS = Object.freeze({
   'fn-chain': kind('functions', 'One after another', 'entry', fnChain),
   'fn-rate': kind('functions', 'Average rate of change', 'entry', fnRate),
   'fn-inverse': kind('functions', 'Inverse functions', 'intermediate', fnInverse),
+  'cx-sum': kind('complex', 'Adding and subtracting', 'entry', cxSum),
+  'cx-product': kind('complex', 'Multiplying', 'entry', cxProduct),
+  'cx-power': kind('complex', 'Powers of i', 'entry', cxPower),
+  'cx-over': kind('complex', 'Dividing', 'intermediate', cxOver),
+  'cx-solve': kind('complex', 'Quadratic equations', 'intermediate', cxSolve),
+  'cx-size': kind('complex', 'The complex plane', 'entry', cxSize),
+  'cx-turn': kind('complex', 'The complex plane', 'intermediate', cxTurn),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

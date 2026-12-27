@@ -274,6 +274,8 @@ class _Tex:
         if name in ACCENTS:
             inner = self.argument()
             wide = name in ("overline", "underline", "overrightarrow", "overleftrightarrow")
+            if name == "overline":
+                return ("mover", {"accent": "true", "class": "overline"}, [inner, _mo(ACCENTS[name], stretchy="true")])
             return ("munder" if name == "underline" else "mover", {"accent": "true"} if name != "underline" else {}, [inner, _mo(ACCENTS[name], stretchy="true" if wide else "false")])
         if name == "left":
             opened = self.fence()

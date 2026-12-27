@@ -971,6 +971,8 @@ function productTree(e) {
     const { under, d, value } = roots.get(key);
     (under ? lows : tops).unshift(powTree(num(value), new Q(1n, d)));
   }
+  const at = roots.size ? tops.findIndex((t) => t[0] === 'const' && t[1] === 'i') : -1;
+  if (at > 0) tops.unshift(...tops.splice(at, 1)); // i*sqrt(3), so that the i doesn't seem to be under the root
   if (absBig(coef.n) !== 1n || !tops.length) tops.unshift(numNode(absBig(coef.n)));
   if (!coef.isInt) lows.unshift(numNode(coef.d));
   const join = (list) => (list.length === 1 ? list[0] : ['mul', ...list]);

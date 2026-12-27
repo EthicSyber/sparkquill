@@ -30,4 +30,5 @@ export const TOPICS = Object.freeze([
   { id: 'area', title: 'Endless area and volume', about: 'Triangles, trapezoids, circles, and the surface and volume of solids.' },
   { id: 'coordinates', title: 'Endless coordinates', about: 'Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.' },
   { id: 'functions', title: 'Endless functions', about: 'Values, domain and range, graphs that move, one function after another, and the way back.' },
+  { id: 'complex', title: 'Endless complex numbers', about: 'Add, multiply and divide with i, powers of i, equations, sizes and turns.' },
 ]);

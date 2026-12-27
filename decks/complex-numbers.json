@@ -1,0 +1,446 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "complex-numbers",
+  "title": "Complex Numbers",
+  "description": "Calculate with i, divide with the conjugate, solve every quadratic equation, and turn the plane. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "root-plain",
+      "type": "command",
+      "prompt": "Simplify $`\\sqrt{-81}`$.",
+      "accept": [
+        "9i"
+      ],
+      "match": "math",
+      "category": "Roots of negative numbers",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{-81} = i\\sqrt{81}`$"
+    },
+    {
+      "id": "root-left",
+      "type": "command",
+      "prompt": "Simplify $`\\sqrt{-45}`$.",
+      "accept": [
+        "3i*sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Roots of negative numbers",
+      "difficulty": "entry",
+      "explanation": "$`i\\sqrt{9 \\cdot 5} = 3i\\sqrt{5}`$"
+    },
+    {
+      "id": "root-product",
+      "type": "command",
+      "prompt": "Calculate $`\\sqrt{-3} \\cdot \\sqrt{-27}`$.",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Roots of negative numbers",
+      "difficulty": "intermediate",
+      "explanation": "First take out the $`i`$: $`i\\sqrt{3} \\cdot i\\sqrt{27} = -\\sqrt{81}`$."
+    },
+    {
+      "id": "root-solve",
+      "type": "command",
+      "prompt": "Solve $`x^2 = -36`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 6i or x = -6i"
+      ],
+      "match": "math",
+      "category": "Roots of negative numbers",
+      "difficulty": "entry",
+      "explanation": "$`(6i)^2 = -36`$, and $`(-6i)^2 = -36`$."
+    },
+    {
+      "id": "sum-plain",
+      "type": "command",
+      "prompt": "Calculate $`(9 - 4i) + (-2 + 6i)`$.",
+      "accept": [
+        "7 + 2i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Real parts: $`9 - 2`$. Imaginary parts: $`-4 + 6`$."
+    },
+    {
+      "id": "sum-minus",
+      "type": "command",
+      "prompt": "Calculate $`(1 + 3i) - (5 - 2i)`$.",
+      "accept": [
+        "-4 + 5i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus sign goes to both parts: $`1 - 5`$ and $`3 + 2`$."
+    },
+    {
+      "id": "sum-part",
+      "type": "command",
+      "prompt": "What's the imaginary part of $`6 - 11i`$?",
+      "accept": [
+        "-11"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It says how many $`i`$ there are, without the $`i`$."
+    },
+    {
+      "id": "sum-equal",
+      "type": "command",
+      "prompt": "For which real $`x`$ is $`(2x - 1) + 4i = 9 + 4i`$? Write it as x = ...",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The real parts have to be equal: $`2x - 1 = 9`$."
+    },
+    {
+      "id": "times-plain",
+      "type": "command",
+      "prompt": "Calculate $`(3 + i)(2 - 5i)`$.",
+      "accept": [
+        "11 - 13i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`6 - 15i + 2i - 5i^2 = 6 - 13i + 5`$"
+    },
+    {
+      "id": "times-i",
+      "type": "command",
+      "prompt": "Calculate $`3i(4 - 2i)`$.",
+      "accept": [
+        "6 + 12i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`12i - 6i^2 = 12i + 6`$"
+    },
+    {
+      "id": "times-square",
+      "type": "command",
+      "prompt": "Calculate $`(4 - i)^2`$.",
+      "accept": [
+        "15 - 8i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`16 - 8i + i^2 = 16 - 8i - 1`$"
+    },
+    {
+      "id": "times-conjugate",
+      "type": "command",
+      "prompt": "Calculate $`(6 + 5i)(6 - 5i)`$.",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`6^2 + 5^2 = 36 + 25`$"
+    },
+    {
+      "id": "times-back",
+      "type": "command",
+      "prompt": "$`(2 + i) \\cdot z = 5i`$. What is $`z`$?",
+      "accept": [
+        "1 + 2i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "advanced",
+      "explanation": "$`z = \\frac{5i}{2 + i} = \\frac{5i(2 - i)}{5} = 2i - i^2`$"
+    },
+    {
+      "id": "power-small",
+      "type": "command",
+      "prompt": "Calculate $`i^{15}`$.",
+      "accept": [
+        "-i"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "15 leaves the remainder 3 when you divide by 4, and $`i^3 = -i`$."
+    },
+    {
+      "id": "power-large",
+      "type": "command",
+      "prompt": "Calculate $`i^{2024}`$.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "24 can be divided by 4, so 2024 can, too."
+    },
+    {
+      "id": "power-under",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{8}{i^3}`$.",
+      "accept": [
+        "8i"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{-i} = i`$, because $`-i \\cdot i = 1`$."
+    },
+    {
+      "id": "power-sum",
+      "type": "command",
+      "prompt": "Calculate $`(1 - i)^6`$.",
+      "accept": [
+        "8i"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - i)^2 = -2i`$, and $`(-2i)^3 = -8i^3 = 8i`$."
+    },
+    {
+      "id": "over-plain",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{13}{3 - 2i}`$.",
+      "accept": [
+        "3 + 2i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{13(3 + 2i)}{9 + 4}`$"
+    },
+    {
+      "id": "over-both",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{1 + 8i}{2 + 3i}`$.",
+      "accept": [
+        "2 + i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{(1 + 8i)(2 - 3i)}{13} = \\frac{26 + 13i}{13}`$"
+    },
+    {
+      "id": "over-i",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{4 + 7i}{i}`$.",
+      "accept": [
+        "7 - 4i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`-i`$: $`-4i - 7i^2`$."
+    },
+    {
+      "id": "over-one",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{1}{1 + 2i}`$.",
+      "accept": [
+        "1/5 - 2i/5"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1 - 2i}{1 + 4}`$"
+    },
+    {
+      "id": "solve-even",
+      "type": "command",
+      "prompt": "Solve $`x^2 - 6x + 10 = 0`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 3 + i or x = 3 - i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "entry",
+      "explanation": "$`(x - 3)^2 = -1`$"
+    },
+    {
+      "id": "solve-formula",
+      "type": "command",
+      "prompt": "Solve $`x^2 + 4x + 29 = 0`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = -2 + 5i or x = -2 - 5i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{-4 \\pm \\sqrt{16 - 116}}{2} = \\frac{-4 \\pm 10i}{2}`$"
+    },
+    {
+      "id": "solve-lead",
+      "type": "command",
+      "prompt": "Solve $`4x^2 - 4x + 5 = 0`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 1/2 + i or x = 1/2 - i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{4 \\pm \\sqrt{16 - 80}}{8} = \\frac{4 \\pm 8i}{8}`$"
+    },
+    {
+      "id": "solve-discriminant",
+      "type": "command",
+      "prompt": "What's the discriminant of $`x^2 + 2x + 7`$?",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "entry",
+      "explanation": "$`2^2 - 4 \\cdot 7`$. It's negative, so both solutions are complex."
+    },
+    {
+      "id": "plane-size",
+      "type": "command",
+      "prompt": "Calculate $`|8 + 15i|`$.",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{64 + 225} = \\sqrt{289}`$"
+    },
+    {
+      "id": "plane-root",
+      "type": "command",
+      "prompt": "Calculate $`|3 - 6i|`$, simplified.",
+      "accept": [
+        "3sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{9 + 36} = \\sqrt{45}`$"
+    },
+    {
+      "id": "plane-distance",
+      "type": "command",
+      "prompt": "How far is it from $`-2 + i`$ to $`3 + 13i`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`5 + 12i`$."
+    },
+    {
+      "id": "plane-turn",
+      "type": "command",
+      "prompt": "The point $`-4 + 7i`$ is turned by 90° counterclockwise around 0. Where does it land? Write it as a complex number.",
+      "accept": [
+        "-7 - 4i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "Multiply by $`i`$: $`-4i + 7i^2`$."
+    },
+    {
+      "id": "plane-product",
+      "type": "command",
+      "prompt": "$`|z| = 4`$ and $`|w| = 9`$. What is $`|z \\cdot w|`$?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The sizes multiply."
+    },
+    {
+      "id": "plane-back",
+      "type": "command",
+      "prompt": "The point $`3 + 8i`$ is turned by 90° clockwise around 0. Where does it land? Write it as a complex number.",
+      "accept": [
+        "8 - 3i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "advanced",
+      "explanation": "Multiply by $`-i`$: $`-3i - 8i^2`$."
+    },
+    {
+      "id": "pair-other",
+      "type": "command",
+      "prompt": "An equation with real coefficients has the solution $`-3 + 8i`$. Which other solution does it have to have?",
+      "accept": [
+        "-3 - 8i"
+      ],
+      "match": "math",
+      "category": "Zeros in pairs",
+      "difficulty": "entry",
+      "explanation": "The conjugate."
+    },
+    {
+      "id": "pair-equation",
+      "type": "command",
+      "prompt": "Which equation $`x^2 + bx + c = 0`$ with real coefficients has the solution $`4 - 3i`$?",
+      "accept": [
+        "x^2 - 8x + 25 = 0"
+      ],
+      "match": "math",
+      "category": "Zeros in pairs",
+      "difficulty": "intermediate",
+      "explanation": "The sum is 8, and the product is $`16 + 9`$."
+    },
+    {
+      "id": "pair-factor",
+      "type": "command",
+      "prompt": "$`x^2 + 100`$ has the factor $`x - 10i`$. What's the other factor?",
+      "accept": [
+        "x + 10i"
+      ],
+      "match": "math",
+      "category": "Zeros in pairs",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 10i)(x + 10i) = x^2 - 100i^2 = x^2 + 100`$"
+    },
+    {
+      "id": "pair-four",
+      "type": "command",
+      "prompt": "Write all four solutions of $`x^4 = 81`$, with commas between them.",
+      "accept": [
+        "3, -3, 3i, -3i"
+      ],
+      "match": "math",
+      "category": "Zeros in pairs",
+      "difficulty": "advanced",
+      "explanation": "$`x^4 - 81 = (x^2 - 9)(x^2 + 9)`$"
+    },
+    {
+      "id": "pair-cube",
+      "type": "command",
+      "prompt": "$`x^3 - 5x^2 + 4x - 20 = 0`$ has the solution 5. What are the other two? Write both, as x = ... or x = ...",
+      "accept": [
+        "x = 2i or x = -2i"
+      ],
+      "match": "math",
+      "category": "Zeros in pairs",
+      "difficulty": "advanced",
+      "explanation": "$`x^3 - 5x^2 + 4x - 20 = (x - 5)(x^2 + 4)`$"
+    }
+  ]
+}

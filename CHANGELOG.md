@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.35.0] - 2026-12-27
+
+### Added
+
+- **Algebra 2, unit 2: complex numbers**, 9 lessons, AT13 to AT21: a root for minus one, real and imaginary parts, multiplying, powers of i, dividing with the conjugate, quadratic equations that always have a solution, the complex plane, why multiplying turns it, and zeros in pairs.
+- **Complex Numbers**, a deck of 36 questions with typed answers, 36 more questions in the algebra 2 lesson quiz, and nine achievements.
+- **Endless complex numbers**: seven kinds of questions with new numbers on every run, on the site and with `sparkquill generate complex`.
+- **`zeros` in the math tools** finds every zero of a polynomial, complex ones included, with the steps, and says which ones count more than once.
+
+### Changed
+
+- The math tools write `i*sqrt(3)` instead of `sqrt(3)*i`, so that the i never seems to stand under the root, and show complex results as decimals, too. `isqrt(3)` is read as `i*sqrt(3)`.
+- The bar over a formula, as in `\overline{a + bi}`, has the full width on devices without a math font, too.
+
 ## [2.34.0] - 2026-12-26
 
 ### Added
@@ -2509,7 +2523,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...HEAD
+[2.35.0]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...v2.35.0
 [2.34.0]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...v2.34.0
 [2.33.0]: https://github.com/EthicSyber/sparkquill/compare/v2.32.0...v2.33.0
 [2.32.0]: https://github.com/EthicSyber/sparkquill/compare/v2.31.0...v2.32.0

@@ -127,7 +127,8 @@ class Parser {
       .replace(/^ +/, '')
       .slice(word.length + sub.length)
       .replace(/^ +/, '');
-    if (this.names.size && word.length > 2 && after[0] === '(' && !sub) {
+    const root = /^..?(?:sqrt|cbrt)$/.test(word); // isqrt(3) is i*sqrt(3)
+    if (this.names.size && word.length > 2 && !root && after[0] === '(' && !sub) {
       let known = false;
       for (let n = word.length; n > 1; n -= 1) known = known || Boolean(this.name(word.slice(0, n)));
       if (!known) {

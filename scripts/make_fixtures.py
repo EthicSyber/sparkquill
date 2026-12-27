@@ -897,6 +897,9 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+zeros(x^2 + 9) | zeros(x^2 = 6x - 9) | zeros(2x^2 + 2x + 1) | zeros(x^2 + x + 1) | zeros(x^4 - 16) | zeros(x^3 + 5) | zeros(x^4 + 1) | zeros(x^4 - 5) | zeros(x^4 + x^2 - 6)
+zeros(x^4 + 3x^2 + 1) | zeros(x^4 + x^2 + 7) | zeros((x - 1)^2*(x^2 + 1)^3) | zeros(x^5 = 3) | zeros(t^2 + 2t + 5, t) | zeros(5) | zeros(0) | zeros(1/x) | zeros(x^2 > 3) | zeros(3x + 5)
+sqrt(-12) | 1/2 + sqrt(-3) | isqrt(3) | 2isqrt(12) | xsqrt(x) | (1 + i)^8 | (5 + 10i)/(3 + 4i) | x*sqrt(-3)
 2 + 3*4 | (2 + 3)*4 | 1/2 + 1/3 | 0.1 + 0.2 | 2^100 | sqrt(72) | cbrt(-8) | 20% * 50 | 7! | -3^2 | (-3)^2 | |3 - 5| | 1/0 | 0^0 | inf - inf
 2x + 3 = 11 | 3(x - 2) = 3x - 6 | 3(x - 2) = 3x | x^2 = 2 | x^2 = -4 | x^2 - 5x + 6 = 0 | x^3 - 6x^2 + 11x - 6 = 0 | sqrt(x) = -1 | |x - 2| = 5
 -2x + 1 < 7 | x^2 > 4 | 2x + y = 5, x - y = 1 | x + y = 1, 2x + 2y = 3 | sin(x) = 1/2 | e^x = 5 | ln(x) = 2 | 2^x = 32 | 3 > 2 | 1/x = 0

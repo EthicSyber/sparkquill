@@ -214,6 +214,7 @@ class Tex {
     if (Object.hasOwn(ACCENTS, name)) {
       const inner = this.argument();
       const accent = mo(ACCENTS[name], { stretchy: String(['overline', 'underline', 'overrightarrow', 'overleftrightarrow'].includes(name)) });
+      if (name === 'overline') return ['mover', { accent: 'true', class: 'overline' }, [inner, accent]];
       return name === 'underline' ? ['munder', {}, [inner, accent]] : ['mover', { accent: 'true' }, [inner, accent]];
     }
     switch (name) {

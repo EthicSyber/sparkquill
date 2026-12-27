@@ -6,7 +6,7 @@
 import { MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
 import { Q, absBig, gcdBig, sortBy } from './rational.js';
 // prettier-ignore
-import { E, HALF, INF, MINUS, ONE, PI, ZERO, Expr, add, cdiv, compileReal, content, decimal, div, evalf, expand, fn, has, isInt, isNum, isZero,
+import { E, HALF, I, INF, MINUS, ONE, PI, ZERO, Expr, add, cdiv, compileReal, content, decimal, div, evalf, expand, fn, has, isInt, isNum, isZero,
   letters, mul, neg, num, partsOf, power, rebuild, sameValue, splitCoef, sub, subs, sym, treeOf, walk, writtenTerms } from './expr.js';
 import { toText } from './syntax.js';
 
@@ -714,6 +714,8 @@ export class Solutions {
     this.side = null; // an inequality with more letters: [sign, other side]
     this.everything = false;
     this.periodic = false;
+    this.every = false; // complex numbers count as well
+    this.complex = []; // rounded ones: [real part, imaginary part]
     this.start = ''; // what stood on the left when the right side was 0
     this.steps = [];
   }
@@ -724,13 +726,24 @@ export class Solutions {
     if (this.side) return ['rel', this.side[0], x, treeOf(this.side[1])];
     const out = this.ranges
       ? this.ranges.map((r) => rangeTree(x, ...r))
-      : [...this.exact.map((e) => ['rel', '=', x, treeOf(e)]), ...this.rounded.map((v) => ['rel', '=', x, numberTree(decimal(v))])];
+      : [
+          ...this.exact.map((e) => ['rel', '=', x, treeOf(e)]),
+          ...this.rounded.map((v) => ['rel', '=', x, numberTree(decimal(v))]),
+          ...this.complex.map((v) => ['rel', '=', x, complexTree(...v)]),
+        ];
     if (!out.length) return WORD_NONE;
     return out.length === 1 ? out[0] : ['or', ...out];
   }
 }
 
 /** A decimal such as `-1.5` or `2e-7` as a tree. */
+/** Two decimals as `1.5 - 2i`. */
+function complexTree(re, im) {
+  const size = ['mul', numberTree(decimal(Math.abs(im))), ['const', 'i']];
+  const signed = im < 0 ? ['neg', size] : size;
+  return Math.abs(re) > 1e-9 * Math.abs(im) ? ['add', numberTree(decimal(re)), signed] : signed;
+}
+
 export function numberTree(text) {
   if (text === 'undefined') return ['word', text];
   if (text[0] === '-') return ['neg', numberTree(text.slice(1))];
@@ -1172,6 +1185,31 @@ function isolateRoot(f, root, x, out) {
   return expand(g);
 }
 
+/** Every solution of a polynomial equation, complex ones included, and a note on those that count more than once. */
+export function allZeros(left, right, wanted = null) {
+  const d = expand(sub(left, right));
+  const x = pickLetter(d, wanted);
+  const p = polyOf(d, x);
+  if (!p) throw new MathUnsolvedError('This needs a polynomial with numbers, such as x^3 - 8.');
+  if (p.length < 2) throw new MathUnsolvedError(p.length && p[0].sign ? 'A number on its own has no zeros to look for.' : 'Here, every number is a zero.');
+  const out = new Solutions(x);
+  out.every = true;
+  if (right.key === '0') out.start = left.key;
+  else out.steps.push(['Bring everything to one side.', equation(d, ZERO)]);
+  const found = new Map(solvePoly(p, x, out).map((e) => [e.key, e]));
+  const place = (e) => [has(e, '#i') ? 1 : 0, ...partsOf(e).map((v) => Number(evalf(simplify(v)).toFixed(9)))];
+  out.exact = sortBy([...found.values()], place);
+  out.rounded.sort((a, b) => a - b);
+  const more = factorPoly(p)[1]
+    .filter(([, k]) => k > 1)
+    .map(([f, k]) => {
+      const often = k === 2 ? 'twice' : `${k} times`;
+      const which = f.length === 2 ? 'its zero counts' : 'each of its zeros counts';
+      return `The factor ${toText(treeOf(polyExpr(f, x)))} is there ${often}, so ${which} ${often}.`;
+    });
+  return [out, more.join(' ')];
+}
+
 function solvePoly(p, x, out) {
   if (p.length === 1) return [];
   if (p.length === 2) {
@@ -1205,26 +1243,52 @@ function solveHigh(f, x, out) {
   if (step === n) {
     // a*x^n + c
     const v = f[0].div(f.at(-1)).neg();
+    if (out.every) return n < 5 ? allRoots(v, n, x, out) : asDecimals(f, out);
     if (n % 2 === 0 && v.sign < 0) return [];
     const r = power(num(v), num(1, n));
     out.steps.push([`Take the ${ordinal(n)} root of both sides.`, equation(power(sym(x), num(n)), num(v))]);
     return n % 2 ? [r] : [neg(r), r];
   }
-  if (step > 1 && n / step === 2) {
+  const real = () => step === 2 && f[step].mul(f[step]).cmp(f[0].mul(f[n]).mul(new Q(4))) >= 0;
+  if (step > 1 && n / step === 2 && (!out.every || real())) {
     out.steps.push([`This is a quadratic in ${x}^${step}.`, equation(polyExpr(f, x), ZERO)]);
     return quadratic(num(f[2 * step]), num(f[step]), num(f[0]), `${x}^${step}`, out).flatMap((v) => {
-      if (has(v, '#i') || (step % 2 === 0 && evalf(v) < 0)) return [];
-      const r = power(v, num(1, step));
+      if (!out.every && (has(v, '#i') || (step % 2 === 0 && evalf(v) < 0))) return [];
+      const r = step % 2 || evalf(v) >= 0 ? power(v, num(1, step)) : mul(I, simplify(power(expand(neg(v)), HALF)));
       return step % 2 ? [r] : [neg(r), r];
     });
   }
+  return asDecimals(f, out);
+}
+
+function asDecimals(f, out) {
   out.steps.push(['There is no short exact answer, so the solutions are found as decimals.', null]);
-  out.rounded.push(
-    ...polyRoots(f)
-      .filter((r) => r[1] === 0)
-      .map((r) => r[0]),
-  );
+  for (const root of polyRoots(f)) {
+    if (root[1] === 0) out.rounded.push(root[0]);
+    else if (out.every) out.complex.push(root);
+  }
   return [];
+}
+
+/** The three solutions of `x^3 = v`, or the four of `x^4 = v`. */
+function allRoots(v, n, x, out) {
+  const say = (text) => out.steps.push([text, null]);
+  out.steps.push([`Get the ${n === 3 ? 'cube' : 'fourth power'} on its own.`, equation(power(sym(x), num(n)), num(v))]);
+  const size = power(num(v.abs()), num(1, n));
+  if (n === 3) {
+    const r = v.sign > 0 ? size : neg(size);
+    const side = mul(num(1, 2), power(num(3), HALF), I);
+    const turns = [add(num(-1, 2), side), add(num(-1, 2), neg(side))];
+    say(`One solution is the cube root. For the other two, multiply it by ${by(turns[0])} and ${by(turns[1])}, because the cube of both is 1.`);
+    return [r, ...turns.map((t) => simplify(expand(mul(r, t))))];
+  }
+  if (v.sign > 0) {
+    say('One solution is the fourth root. For the others, multiply it by i again and again, because i^4 is 1.');
+    return [size, neg(size), mul(size, I), neg(mul(size, I))];
+  }
+  say('The fourth power of 1 + i is -4. So take the fourth root of a quarter of the size, times 1 + i, and multiply by i again and again.');
+  const s = simplify(power(num(v.neg().div(new Q(4))), num(1, 4)));
+  return [ONE, MINUS].flatMap((a) => [ONE, MINUS].map((b) => add(mul(a, s), mul(b, s, I))));
 }
 
 const ORDINALS = { 2: 'square', 3: 'cube', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth' };
@@ -1345,22 +1409,29 @@ function quadratic(a, b, c, x, out) {
   if (b.key === '0') {
     const r = simplify(div(neg(c), a));
     out.steps.push(['Get the square on its own.', ['rel', '=', ['pow', left, ['num', '2']], treeOf(r)]]);
-    if (isNum(r) && r.q.sign < 0) out.steps.push(['A square is never negative, so no real number works.', null]);
+    if (isNum(r) && r.q.sign < 0) {
+      out.steps.push([out.every ? 'The root of a negative number has an i in it.' : 'A square is never negative, so no real number works.', null]);
+    }
     const root = power(r, HALF);
-    if (!has(root, '#i')) {
+    if (out.every || !has(root, '#i')) {
       out.steps.push(['Take the square root of both sides. There are two: plus and minus.', ['rel', '=', left, ['pm', PM_ZERO, treeOf(root)]]]);
     }
     return [neg(root), root];
   }
   out.steps.push(['Use the quadratic formula.', ['rel', '=', left, FORMULA]]);
   out.steps.push([`Here a = ${by(a)}, b = ${by(b)} and c = ${by(c)}, so b^2 - 4ac = ${by(d)}.`, null]);
-  if (isNum(d) && d.q.sign < 0) {
+  if (out.every && d.q.sign < 0) {
+    out.steps.push([`That is negative, so its root has an i in it: ${by(power(d, HALF))}.`, null]);
+  } else if (isNum(d) && d.q.sign < 0) {
     out.steps.push(['That is negative, and a negative number has no real square root, so no real number works.', null]);
   }
   const root = power(d, HALF);
   const two = mul(num(2), a);
-  if ([a, b, c].every(isNum) && d.q.sign >= 0) {
-    out.steps.push(['Put the numbers in.', ['rel', '=', left, ['div', ['pm', treeOf(neg(b)), ['call', 'sqrt', treeOf(d)]], treeOf(two)]]]);
+  if ([a, b, c].every(isNum) && (out.every || d.q.sign >= 0)) {
+    out.steps.push([
+      'Put the numbers in.',
+      ['rel', '=', left, ['div', ['pm', treeOf(neg(b)), d.q.sign < 0 ? treeOf(root) : ['call', 'sqrt', treeOf(d)]], treeOf(two)]],
+    ]);
     const short = ['pm', treeOf(simplify(div(neg(b), two))), treeOf(simplify(div(root, num(two.q.abs()))))];
     if (!splitCoef(root)[0].is(1)) out.steps.push(['Divide both parts, and make the root as simple as you can.', ['rel', '=', left, short]]);
   }

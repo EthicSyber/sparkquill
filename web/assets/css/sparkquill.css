@@ -1252,6 +1252,19 @@ math .bold {
   font-weight: 700;
 }
 
+/* Without a math font, the bar over several letters stays short. So the bar is a border, except in
+   Safari, which has a math font and stretches the sign itself. */
+@supports not (font: -apple-system-body) {
+  math .overline > :first-child {
+    border-top: 0.06em solid currentcolor;
+    padding-top: 0.12em;
+  }
+
+  math .overline > mo:last-child {
+    font-size: 0;
+  }
+}
+
 math .math-aligned mtd {
   padding: 0.25em 0;
 }

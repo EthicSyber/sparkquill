@@ -16814,22 +16814,1142 @@
       "explanation": "Undo the last step first: subtract 3, then divide by 9."
     },
     {
-      "id": "angle-letter-t-9e37a1db",
+      "id": "cx-sum-t-9e37a1db",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 5x - 39`$",
+      "prompt": "Calculate.\n\n$`(-1 - 7i) + (2 - 5i)`$",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "1 - 12i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Real parts and imaginary parts are added on their own: $`1`$ and $`-12`$."
+    },
+    {
+      "id": "cx-sum-t-3c6f1b8c",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(3 + 7i) - (1 + 2i)`$",
+      "shell": "answer>",
+      "accept": [
+        "2 + 5i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus sign goes to both parts, which leaves $`2`$ and $`5`$."
+    },
+    {
+      "id": "cx-sum-t-daa6953d",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(8 + 3i) - (-4 + 7i)`$",
+      "shell": "answer>",
+      "accept": [
+        "12 - 4i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus sign goes to both parts, which leaves $`12`$ and $`-4`$."
+    },
+    {
+      "id": "cx-sum-t-78de0eee",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(-9 - 6i) + (-7 + i)`$",
+      "shell": "answer>",
+      "accept": [
+        "-16 - 5i"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Real parts and imaginary parts are added on their own: $`-16`$ and $`-5`$."
+    },
+    {
+      "id": "cx-sum-c-9e37a1db",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-1 - 7i) + (2 - 5i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3 - 12i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - 12i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 - 12i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Real parts and imaginary parts are added on their own: $`1`$ and $`-12`$."
+    },
+    {
+      "id": "cx-sum-c-3c6f1b8c",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(3 + 7i) - (1 + 2i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 + 6i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 + 5i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 + 5i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 + 4i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus sign goes to both parts, which leaves $`2`$ and $`5`$."
+    },
+    {
+      "id": "cx-sum-c-daa6953d",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(8 + 3i) - (-4 + 7i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11 - 4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 - 4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13 - 4i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12 - 4i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus sign goes to both parts, which leaves $`12`$ and $`-4`$."
+    },
+    {
+      "id": "cx-sum-c-78de0eee",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-9 - 6i) + (-7 + i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16 - 5i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16 - 6i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8 - 13i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16 - 7i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Real parts and imaginary parts are added on their own: $`-16`$ and $`-5`$."
+    },
+    {
+      "id": "cx-product-t-9e37a23c",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(-5 + i)(2 + i)`$",
+      "shell": "answer>",
+      "accept": [
+        "-11 - 3i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`1i^2 = -1`$, so it belongs to the real part. The terms with $`i`$ are $`-5i`$ and $`2i`$."
+    },
+    {
+      "id": "cx-product-t-3c6f1bed",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(-3 - 3i)(5 + 2i)`$",
+      "shell": "answer>",
+      "accept": [
+        "-9 - 21i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`-6i^2 = 6`$, so it belongs to the real part. The terms with $`i`$ are $`-6i`$ and $`-15i`$."
+    },
+    {
+      "id": "cx-product-t-daa6959e",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(-5 - 5i)(-1 + 3i)`$",
+      "shell": "answer>",
+      "accept": [
+        "20 - 10i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`-15i^2 = 15`$, so it belongs to the real part. The terms with $`i`$ are $`-15i`$ and $`5i`$."
+    },
+    {
+      "id": "cx-product-t-78de0f4f",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`(-2 + 5i)(-5 + 3i)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5 - 31i"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`15i^2 = -15`$, so it belongs to the real part. The terms with $`i`$ are $`-6i`$ and $`-25i`$."
+    },
+    {
+      "id": "cx-product-c-9e37a23c",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-5 + i)(2 + i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10 + i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11 - 3i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10 - 3i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9 - 3i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`1i^2 = -1`$, so it belongs to the real part. The terms with $`i`$ are $`-5i`$ and $`2i`$."
+    },
+    {
+      "id": "cx-product-c-3c6f1bed",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-3 - 3i)(5 + 2i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10 - 21i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9 - 21i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-21 - 21i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9 + 9i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`-6i^2 = 6`$, so it belongs to the real part. The terms with $`i`$ are $`-6i`$ and $`-15i`$."
+    },
+    {
+      "id": "cx-product-c-daa6959e",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-5 - 5i)(-1 + 3i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21 - 10i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20 - 10i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10 - 10i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20 - 20i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`-15i^2 = 15`$, so it belongs to the real part. The terms with $`i`$ are $`-15i`$ and $`5i`$."
+    },
+    {
+      "id": "cx-product-c-78de0f4f",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`(-2 + 5i)(-5 + 3i)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25 - 31i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6 - 31i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5 - 30i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5 - 31i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The product of the two imaginary terms is $`15i^2 = -15`$, so it belongs to the real part. The terms with $`i`$ are $`-6i`$ and $`-25i`$."
+    },
+    {
+      "id": "cx-power-t-9e37a29d",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`i^{65}`$",
+      "shell": "answer>",
+      "accept": [
+        "i"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 65 leaves the remainder 1, and $`i^1 = i`$."
+    },
+    {
+      "id": "cx-power-t-3c6f1c4e",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`i^{52}`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 52 leaves the remainder 0, and $`i^0 = 1`$."
+    },
+    {
+      "id": "cx-power-t-daa695ff",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`i^{74}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 74 leaves the remainder 2, and $`i^2 = -1`$."
+    },
+    {
+      "id": "cx-power-t-78de0fb0",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`i^{80}`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 80 leaves the remainder 0, and $`i^0 = 1`$."
+    },
+    {
+      "id": "cx-power-c-9e37a29d",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`i^{65}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 65 leaves the remainder 1, and $`i^1 = i`$."
+    },
+    {
+      "id": "cx-power-c-3c6f1c4e",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`i^{52}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 52 leaves the remainder 0, and $`i^0 = 1`$."
+    },
+    {
+      "id": "cx-power-c-daa695ff",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`i^{74}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 74 leaves the remainder 2, and $`i^2 = -1`$."
+    },
+    {
+      "id": "cx-power-c-78de0fb0",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`i^{80}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of i",
+      "difficulty": "entry",
+      "explanation": "Divided by 4, 80 leaves the remainder 0, and $`i^0 = 1`$."
+    },
+    {
+      "id": "cx-over-t-9e37a2fe",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`\\frac{13 - 16i}{4 - 3i}`$",
+      "shell": "answer>",
+      "accept": [
+        "4 - i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`4 + 3i`$. The bottom is then $`25`$ and the top $`100 - 25i`$."
+    },
+    {
+      "id": "cx-over-t-3c6f1caf",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`\\frac{5 - i}{2 - 3i}`$",
+      "shell": "answer>",
+      "accept": [
+        "1 + i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`2 + 3i`$. The bottom is then $`13`$ and the top $`13 + 13i`$."
+    },
+    {
+      "id": "cx-over-t-daa69660",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`\\frac{5 + 35i}{3 - 4i}`$",
+      "shell": "answer>",
+      "accept": [
+        "-5 + 5i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`3 + 4i`$. The bottom is then $`25`$ and the top $`-125 + 125i`$."
+    },
+    {
+      "id": "cx-over-t-78de1011",
+      "type": "command",
+      "prompt": "Calculate.\n\n$`\\frac{-3 - 11i}{3 + i}`$",
+      "shell": "answer>",
+      "accept": [
+        "-2 - 3i"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`3 - i`$. The bottom is then $`10`$ and the top $`-20 - 30i`$."
+    },
+    {
+      "id": "cx-over-c-9e37a2fe",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`\\frac{13 - 16i}{4 - 3i}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4 - i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1 + 4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 + i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`4 + 3i`$. The bottom is then $`25`$ and the top $`100 - 25i`$."
+    },
+    {
+      "id": "cx-over-c-3c6f1caf",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`\\frac{5 - i}{2 - 3i}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 + i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`2 + 3i`$. The bottom is then $`13`$ and the top $`13 + 13i`$."
+    },
+    {
+      "id": "cx-over-c-daa69660",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`\\frac{5 + 35i}{3 - 4i}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5 + 4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5 - 5i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5 + 5i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5 + 6i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`3 + 4i`$. The bottom is then $`25`$ and the top $`-125 + 125i`$."
+    },
+    {
+      "id": "cx-over-c-78de1011",
+      "type": "multiple-choice",
+      "prompt": "Calculate.\n\n$`\\frac{-3 - 11i}{3 + i}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2 - 3i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2 - 2i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 - 3i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3 - 3i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`3 - i`$. The bottom is then $`10`$ and the top $`-20 - 30i`$."
+    },
+    {
+      "id": "cx-solve-t-9e37a35f",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 + 4x + 29 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -2 + 5i or x = -2 - 5i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-100`$, and its root is $`10i`$. Half of $`-4 \\pm 10i`$ is $`-2 \\pm 5i`$."
+    },
+    {
+      "id": "cx-solve-t-3c6f1d10",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 + 6x + 25 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -3 + 4i or x = -3 - 4i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`-6 \\pm 8i`$ is $`-3 \\pm 4i`$."
+    },
+    {
+      "id": "cx-solve-t-daa696c1",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 - 8x + 32 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 4 + 4i or x = 4 - 4i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`8 \\pm 8i`$ is $`4 \\pm 4i`$."
+    },
+    {
+      "id": "cx-solve-t-78de1072",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 - 2x + 17 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 1 + 4i or x = 1 - 4i"
+      ],
+      "match": "math",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`2 \\pm 8i`$ is $`1 \\pm 4i`$."
+    },
+    {
+      "id": "cx-solve-c-9e37a35f",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 + 4x + 29 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1 + 5i \\text{ or } x = -1 - 5i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -4 + 10i \\text{ or } x = -4 - 10i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -2 + 6i \\text{ or } x = -2 - 6i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -2 + 5i \\text{ or } x = -2 - 5i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-100`$, and its root is $`10i`$. Half of $`-4 \\pm 10i`$ is $`-2 \\pm 5i`$."
+    },
+    {
+      "id": "cx-solve-c-3c6f1d10",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 + 6x + 25 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -6 + 8i \\text{ or } x = -6 - 8i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -3 + 4i \\text{ or } x = -3 - 4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -3 + 5i \\text{ or } x = -3 - 5i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 3 + 4i \\text{ or } x = 3 - 4i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`-6 \\pm 8i`$ is $`-3 \\pm 4i`$."
+    },
+    {
+      "id": "cx-solve-c-daa696c1",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 - 8x + 32 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5 + 4i \\text{ or } x = 5 - 4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 8 + 8i \\text{ or } x = 8 - 8i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 4 + 4i \\text{ or } x = 4 - 4i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 4 + 5i \\text{ or } x = 4 - 5i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`8 \\pm 8i`$ is $`4 \\pm 4i`$."
+    },
+    {
+      "id": "cx-solve-c-78de1072",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as x = ... or x = ...\n\n$`x^2 - 2x + 17 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -1 + 4i \\text{ or } x = -1 - 4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 2 + 4i \\text{ or } x = 2 - 4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 2 + 8i \\text{ or } x = 2 - 8i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 1 + 4i \\text{ or } x = 1 - 4i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Quadratic equations",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 - 4ac`$ is $`-64`$, and its root is $`8i`$. Half of $`2 \\pm 8i`$ is $`1 \\pm 4i`$."
+    },
+    {
+      "id": "cx-size-t-9e37a3c0",
+      "type": "command",
+      "prompt": "How large is the absolute value?\n\n$`|-20 + 21i|`$",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{20^2 + 21^2} = \\sqrt{841} = 29`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-t-3c6f1d71",
+      "type": "command",
+      "prompt": "How large is the absolute value?\n\n$`|-15 - 8i|`$",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{15^2 + 8^2} = \\sqrt{289} = 17`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-t-daa69722",
+      "type": "command",
+      "prompt": "How large is the absolute value?\n\n$`|-21 + 20i|`$",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{21^2 + 20^2} = \\sqrt{841} = 29`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-t-78de10d3",
+      "type": "command",
+      "prompt": "How large is the absolute value?\n\n$`|5 + 12i|`$",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-c-9e37a3c0",
+      "type": "multiple-choice",
+      "prompt": "How large is the absolute value?\n\n$`|-20 + 21i|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{20^2 + 21^2} = \\sqrt{841} = 29`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-c-3c6f1d71",
+      "type": "multiple-choice",
+      "prompt": "How large is the absolute value?\n\n$`|-15 - 8i|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{15^2 + 8^2} = \\sqrt{289} = 17`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-c-daa69722",
+      "type": "multiple-choice",
+      "prompt": "How large is the absolute value?\n\n$`|-21 + 20i|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{21^2 + 20^2} = \\sqrt{841} = 29`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-size-c-78de10d3",
+      "type": "multiple-choice",
+      "prompt": "How large is the absolute value?\n\n$`|5 + 12i|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`169`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The complex plane",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13`$, with no $`i`$ under the root."
+    },
+    {
+      "id": "cx-turn-t-9e37a421",
+      "type": "command",
+      "prompt": "This point of the complex plane is turned by 90° counterclockwise around 0. Where does it land? Write it as a complex number.\n\n$`9 + 4i`$",
+      "shell": "answer>",
+      "accept": [
+        "-4 + 9i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`i`$."
+    },
+    {
+      "id": "cx-turn-t-3c6f1dd2",
+      "type": "command",
+      "prompt": "This point of the complex plane is turned by 90° clockwise around 0. Where does it land? Write it as a complex number.\n\n$`8 + 9i`$",
+      "shell": "answer>",
+      "accept": [
+        "9 - 8i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`-i`$."
+    },
+    {
+      "id": "cx-turn-t-daa69783",
+      "type": "command",
+      "prompt": "This point of the complex plane is turned by 90° counterclockwise around 0. Where does it land? Write it as a complex number.\n\n$`2 + 7i`$",
+      "shell": "answer>",
+      "accept": [
+        "-7 + 2i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`i`$."
+    },
+    {
+      "id": "cx-turn-t-78de1134",
+      "type": "command",
+      "prompt": "This point of the complex plane is turned by 90° clockwise around 0. Where does it land? Write it as a complex number.\n\n$`-8 - 2i`$",
+      "shell": "answer>",
+      "accept": [
+        "-2 + 8i"
+      ],
+      "match": "math",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`-i`$."
+    },
+    {
+      "id": "cx-turn-c-9e37a421",
+      "type": "multiple-choice",
+      "prompt": "This point of the complex plane is turned by 90° counterclockwise around 0. Where does it land? Write it as a complex number.\n\n$`9 + 4i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3 + 9i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 + 9i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9 - 4i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4 + 9i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`i`$."
+    },
+    {
+      "id": "cx-turn-c-3c6f1dd2",
+      "type": "multiple-choice",
+      "prompt": "This point of the complex plane is turned by 90° clockwise around 0. Where does it land? Write it as a complex number.\n\n$`8 + 9i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9 - 7i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8 - 9i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9 - 8i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 - 8i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`-i`$."
+    },
+    {
+      "id": "cx-turn-c-daa69783",
+      "type": "multiple-choice",
+      "prompt": "This point of the complex plane is turned by 90° counterclockwise around 0. Where does it land? Write it as a complex number.\n\n$`2 + 7i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7 + 2i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7 - 2i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6 + 2i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7 + i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`i`$."
+    },
+    {
+      "id": "cx-turn-c-78de1134",
+      "type": "multiple-choice",
+      "prompt": "This point of the complex plane is turned by 90° clockwise around 0. Where does it land? Write it as a complex number.\n\n$`-8 - 2i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1 + 8i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2 + 8i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2 + 7i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2 + 9i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The complex plane",
+      "difficulty": "intermediate",
+      "explanation": "The turn is a multiplication by $`-i`$."
+    },
+    {
+      "id": "angle-letter-t-9e37a482",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 18"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 3x - 39`$. Add $`39`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`3x + 126 = 180`$. Subtract $`126`$ from both sides: $`3x = 54`$. Then divide by $`3`$: $`x = 18`$."
     },
     {
-      "id": "angle-letter-t-3c6f1b8c",
+      "id": "angle-letter-t-3c6f1e33",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (4x + 4) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 20"
@@ -16840,22 +17960,22 @@
       "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-daa6953d",
+      "id": "angle-letter-t-daa697e4",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 7) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 25"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-t-78de0eee",
+      "id": "angle-letter-t-78de1195",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 146) + (2x + 4) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 1`$",
       "shell": "answer>",
       "accept": [
         "x = 10"
@@ -16863,47 +17983,20 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 1`$. Add $`1`$ to both sides: $`20 = 2x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-9e37a1db",
+      "id": "angle-letter-c-9e37a482",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 5x - 39`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 11) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -9`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = \\frac{207}{7}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 17`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 3x - 39`$. Add $`39`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
-    },
-    {
-      "id": "angle-letter-c-3c6f1b8c",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 2`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 19`$"
+          "text": "$`x = -12`$"
         },
         {
           "id": "C",
@@ -16911,30 +18004,57 @@
         },
         {
           "id": "D",
+          "text": "$`x = 60`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 126 = 180`$. Subtract $`126`$ from both sides: $`3x = 54`$. Then divide by $`3`$: $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f1e33",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (4x + 4) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "D",
           "text": "$`x = 21`$"
         }
       ],
-      "answer": "C",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
       "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-daa6953d",
+      "id": "angle-letter-c-daa697e4",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 7) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
+          "text": "$`x = 33`$"
         },
         {
           "id": "B",
-          "text": "$`x = 45`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "C",
-          "text": "$`x = 24`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
@@ -16944,34 +18064,34 @@
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-78de0eee",
+      "id": "angle-letter-c-78de1195",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 146) + (2x + 4) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 1`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 10`$"
+          "text": "$`x = \\frac{81}{5}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 9`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "C",
-          "text": "$`x = 60`$"
+          "text": "$`x = 29`$"
         },
         {
           "id": "D",
-          "text": "$`x = -20`$"
+          "text": "$`x = 10`$"
         }
       ],
-      "answer": "A",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 1`$. Add $`1`$ to both sides: $`20 = 2x`$. So $`x = 10`$."
     }
   ],
   "runs": [

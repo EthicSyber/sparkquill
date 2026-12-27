@@ -1361,6 +1361,942 @@
       "answer": "B",
       "category": "AT12: A function for a question",
       "explanation": "Halfway between the zeros 0 and 15. The area there is 112.5."
+    },
+    {
+      "id": "at13-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`i`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A variable you solve for"
+        },
+        {
+          "id": "B",
+          "text": "The square root of 1"
+        },
+        {
+          "id": "C",
+          "text": "A very small negative number"
+        },
+        {
+          "id": "D",
+          "text": "A number whose square is -1"
+        }
+      ],
+      "answer": "D",
+      "category": "AT13: A root for minus one",
+      "explanation": "That's its whole definition. Its value is fixed."
+    },
+    {
+      "id": "at13-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does no real number solve $`x^2 = -1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The equation has no $`x`$ on the right"
+        },
+        {
+          "id": "B",
+          "text": "Only fractions could solve it"
+        },
+        {
+          "id": "C",
+          "text": "No real square is negative"
+        },
+        {
+          "id": "D",
+          "text": "-1 is too small"
+        }
+      ],
+      "answer": "C",
+      "category": "AT13: A root for minus one",
+      "explanation": "Positive times positive is positive, and so is negative times negative."
+    },
+    {
+      "id": "at13-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sqrt{-16}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT13: A root for minus one",
+      "explanation": "$`(4i)^2 = 16i^2 = -16`$"
+    },
+    {
+      "id": "at13-q4",
+      "type": "multiple-choice",
+      "prompt": "You multiply $`\\sqrt{-2} \\cdot \\sqrt{-2}`$. What comes out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-2"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "$`2i`$"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "AT13: A root for minus one",
+      "explanation": "$`i\\sqrt{2} \\cdot i\\sqrt{2} = 2i^2`$. Take out the $`i`$ before you multiply."
+    },
+    {
+      "id": "at14-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the imaginary part of $`5 - 2i`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2i`$"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "-2"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "C",
+      "category": "AT14: Two parts",
+      "explanation": "It says how many $`i`$ there are, and the sign belongs to it."
+    },
+    {
+      "id": "at14-q2",
+      "type": "multiple-choice",
+      "prompt": "Is 8 a complex number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it's a real number"
+        },
+        {
+          "id": "B",
+          "text": "Yes, with the imaginary part 0"
+        },
+        {
+          "id": "C",
+          "text": "Yes, with the real part 0"
+        },
+        {
+          "id": "D",
+          "text": "Only when you write $`8i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT14: Two parts",
+      "explanation": "Every real number is a complex number as well."
+    },
+    {
+      "id": "at14-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you subtract $`3 + 4i`$ from another number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take 7 from the real part"
+        },
+        {
+          "id": "B",
+          "text": "Take 3 from the real part and add 4 to the imaginary part"
+        },
+        {
+          "id": "C",
+          "text": "Take 4 from the real part and 3 from the imaginary part"
+        },
+        {
+          "id": "D",
+          "text": "Take 3 from the real part and 4 from the imaginary part"
+        }
+      ],
+      "answer": "D",
+      "category": "AT14: Two parts",
+      "explanation": "The minus sign goes to both parts."
+    },
+    {
+      "id": "at14-q4",
+      "type": "multiple-choice",
+      "prompt": "$`a + bi = 6 - i`$, with real $`a`$ and $`b`$. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a + b = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a = 6`$ and $`b = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a = -b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a = 6`$ and $`b = -1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT14: Two parts",
+      "explanation": "Two complex numbers are equal when both parts are."
+    },
+    {
+      "id": "at15-q1",
+      "type": "multiple-choice",
+      "prompt": "In a product, you get the term $`-7i^2`$. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-7"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "$`7i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT15: Multiply them",
+      "explanation": "$`-7 \\cdot (-1) = 7`$"
+    },
+    {
+      "id": "at15-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(1 + i)^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "$`2i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + i^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT15: Multiply them",
+      "explanation": "$`1 + 2i + i^2 = 1 + 2i - 1`$"
+    },
+    {
+      "id": "at15-q3",
+      "type": "multiple-choice",
+      "prompt": "What kind of number is $`2i \\cdot 5i`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A negative real number"
+        },
+        {
+          "id": "B",
+          "text": "A positive real number"
+        },
+        {
+          "id": "C",
+          "text": "An imaginary number"
+        },
+        {
+          "id": "D",
+          "text": "It has no value"
+        }
+      ],
+      "answer": "A",
+      "category": "AT15: Multiply them",
+      "explanation": "$`10i^2 = -10`$"
+    },
+    {
+      "id": "at15-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you check whether $`2 + i`$ solves an equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look whether it's on the number line"
+        },
+        {
+          "id": "B",
+          "text": "Put it in for $`x`$ and see whether both sides are equal"
+        },
+        {
+          "id": "C",
+          "text": "Compare it with the discriminant"
+        },
+        {
+          "id": "D",
+          "text": "Square both sides of the equation"
+        }
+      ],
+      "answer": "B",
+      "category": "AT15: Multiply them",
+      "explanation": "It works just as with real numbers."
+    },
+    {
+      "id": "at16-q1",
+      "type": "multiple-choice",
+      "prompt": "After how many steps do the powers of $`i`$ repeat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "They never do"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "category": "AT16: Powers of i",
+      "explanation": "$`i^4 = 1`$, and then it starts again."
+    },
+    {
+      "id": "at16-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`i^{30}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "$`i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT16: Powers of i",
+      "explanation": "30 leaves the remainder 2 when you divide by 4."
+    },
+    {
+      "id": "at16-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{1}{i}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`i`$"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`-i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT16: Powers of i",
+      "explanation": "$`-i \\cdot i = -i^2 = 1`$"
+    },
+    {
+      "id": "at16-q4",
+      "type": "multiple-choice",
+      "prompt": "Which power of $`i`$ is equal to 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`i^{40}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`i^{41}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`i^{42}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i^{43}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT16: Powers of i",
+      "explanation": "40 can be divided by 4."
+    },
+    {
+      "id": "at17-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the conjugate of $`-4 + 9i`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4 - 9i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 - 9i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 + 9i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9 - 4i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT17: Divide with the conjugate",
+      "explanation": "Only the imaginary part changes its sign."
+    },
+    {
+      "id": "at17-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`(2 + 3i)(2 - 3i)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-5"
+        },
+        {
+          "id": "B",
+          "text": "$`4 - 9i`$"
+        },
+        {
+          "id": "C",
+          "text": "13"
+        },
+        {
+          "id": "D",
+          "text": "$`13i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT17: Divide with the conjugate",
+      "explanation": "$`2^2 + 3^2`$, with a plus."
+    },
+    {
+      "id": "at17-q3",
+      "type": "multiple-choice",
+      "prompt": "By what do you multiply above and below to work out $`\\frac{7}{4 + i}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4 - i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 + i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4 - i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT17: Divide with the conjugate",
+      "explanation": "The conjugate of the bottom makes it real."
+    },
+    {
+      "id": "at17-q4",
+      "type": "multiple-choice",
+      "prompt": "Why may you multiply above and below by the same number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the fraction larger"
+        },
+        {
+          "id": "B",
+          "text": "It only works for conjugates"
+        },
+        {
+          "id": "C",
+          "text": "It's the same as multiplying by 1"
+        },
+        {
+          "id": "D",
+          "text": "Because $`i^2 = -1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT17: Divide with the conjugate",
+      "explanation": "So the value doesn't change."
+    },
+    {
+      "id": "at18-q1",
+      "type": "multiple-choice",
+      "prompt": "The discriminant is negative. What does that say about the solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are none of any kind"
+        },
+        {
+          "id": "B",
+          "text": "There's one real solution"
+        },
+        {
+          "id": "C",
+          "text": "They're two complex conjugates"
+        },
+        {
+          "id": "D",
+          "text": "They're both negative"
+        }
+      ],
+      "answer": "C",
+      "category": "AT18: Every quadratic equation has a solution",
+      "explanation": "The root adds a multiple of $`i`$, once with a plus and once with a minus."
+    },
+    {
+      "id": "at18-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{6 \\pm 4i}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 \\pm 4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6 \\pm 2i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 \\pm 2i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$ and $`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT18: Every quadratic equation has a solution",
+      "explanation": "Divide both parts."
+    },
+    {
+      "id": "at18-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`y = x^2 + 1`$ never meet the x-axis, although it has zeros?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The graph is drawn too small"
+        },
+        {
+          "id": "B",
+          "text": "The zeros aren't real, and the x-axis has only real numbers"
+        },
+        {
+          "id": "C",
+          "text": "The zeros are too far away"
+        },
+        {
+          "id": "D",
+          "text": "The zeros are at the vertex"
+        }
+      ],
+      "answer": "B",
+      "category": "AT18: Every quadratic equation has a solution",
+      "explanation": "They're $`i`$ and $`-i`$."
+    },
+    {
+      "id": "at18-q4",
+      "type": "multiple-choice",
+      "prompt": "Which equation has the solutions $`\\pm 5i`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - 25 = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 5 = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 + 10x = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 25 = 0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT18: Every quadratic equation has a solution",
+      "explanation": "$`(5i)^2 = -25`$"
+    },
+    {
+      "id": "at19-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does $`-3i`$ lie in the complex plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 to the left of 0"
+        },
+        {
+          "id": "B",
+          "text": "3 above 0"
+        },
+        {
+          "id": "C",
+          "text": "3 below 0"
+        },
+        {
+          "id": "D",
+          "text": "3 to the right of 0"
+        }
+      ],
+      "answer": "C",
+      "category": "AT19: A plane of numbers",
+      "explanation": "Its real part is 0, so it's on the imaginary axis."
+    },
+    {
+      "id": "at19-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`|z|`$ measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The larger one of its two parts"
+        },
+        {
+          "id": "B",
+          "text": "The distance from 0 to $`z`$"
+        },
+        {
+          "id": "C",
+          "text": "The angle of $`z`$"
+        },
+        {
+          "id": "D",
+          "text": "The sum of its two parts"
+        }
+      ],
+      "answer": "B",
+      "category": "AT19: A plane of numbers",
+      "explanation": "By the theorem of Pythagoras, it's $`\\sqrt{a^2 + b^2}`$."
+    },
+    {
+      "id": "at19-q3",
+      "type": "multiple-choice",
+      "prompt": "What do all numbers with $`|z| = 2`$ look like together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line through 2"
+        },
+        {
+          "id": "B",
+          "text": "A circle around 0"
+        },
+        {
+          "id": "C",
+          "text": "Two points"
+        },
+        {
+          "id": "D",
+          "text": "A square"
+        }
+      ],
+      "answer": "B",
+      "category": "AT19: A plane of numbers",
+      "explanation": "They all have the same distance from 0."
+    },
+    {
+      "id": "at19-q4",
+      "type": "multiple-choice",
+      "prompt": "Where do you find the conjugate of $`z`$ in the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opposite $`z`$, with the imaginary axis as a mirror"
+        },
+        {
+          "id": "B",
+          "text": "Half a turn around 0 from $`z`$"
+        },
+        {
+          "id": "C",
+          "text": "Opposite $`z`$, with the real axis as a mirror"
+        },
+        {
+          "id": "D",
+          "text": "At the same place as $`z`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT19: A plane of numbers",
+      "explanation": "Only the height changes its sign."
+    },
+    {
+      "id": "at20-q1",
+      "type": "multiple-choice",
+      "prompt": "What does multiplying by $`i`$ do to the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns it by 90° counterclockwise"
+        },
+        {
+          "id": "B",
+          "text": "It moves it up by 1"
+        },
+        {
+          "id": "C",
+          "text": "It turns it by 180°"
+        },
+        {
+          "id": "D",
+          "text": "It flips it over the real axis"
+        }
+      ],
+      "answer": "A",
+      "category": "AT20: Multiplying turns",
+      "explanation": "$`(a, b)`$ goes to $`(-b, a)`$."
+    },
+    {
+      "id": "at20-q2",
+      "type": "multiple-choice",
+      "prompt": "$`|z| = 5`$ and $`|w| = 2`$. What is $`|zw|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the angles"
+        }
+      ],
+      "answer": "A",
+      "category": "AT20: Multiplying turns",
+      "explanation": "The sizes multiply, whatever the angles are."
+    },
+    {
+      "id": "at20-q3",
+      "type": "multiple-choice",
+      "prompt": "Multiplying by $`i`$ twice is half a turn. Which equation says that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`i^4 = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`i^2 = -1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`|i| = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i + i = 2i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT20: Multiplying turns",
+      "explanation": "Times -1 takes every point to the other side of 0."
+    },
+    {
+      "id": "at20-q4",
+      "type": "multiple-choice",
+      "prompt": "Which calculation moves every point 1 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiplying by $`i`$"
+        },
+        {
+          "id": "B",
+          "text": "Adding $`i`$"
+        },
+        {
+          "id": "C",
+          "text": "Adding 1"
+        },
+        {
+          "id": "D",
+          "text": "Multiplying by 2"
+        }
+      ],
+      "answer": "B",
+      "category": "AT20: Multiplying turns",
+      "explanation": "Adding moves, and multiplying turns and stretches."
+    },
+    {
+      "id": "at21-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does $`x - i = 0`$ have only one solution, and not its conjugate as well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its coefficients aren't all real"
+        },
+        {
+          "id": "B",
+          "text": "It isn't an equation"
+        },
+        {
+          "id": "C",
+          "text": "Its solution isn't complex"
+        },
+        {
+          "id": "D",
+          "text": "It has two, the other one is 0"
+        }
+      ],
+      "answer": "A",
+      "category": "AT21: Zeros in pairs",
+      "explanation": "The rule about pairs needs real coefficients."
+    },
+    {
+      "id": "at21-q2",
+      "type": "multiple-choice",
+      "prompt": "The solutions of $`x^2 + bx + c = 0`$ add up to 6. What is $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-6"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "36"
+        }
+      ],
+      "answer": "A",
+      "category": "AT21: Zeros in pairs",
+      "explanation": "The equation is $`x^2 - (r + s)x + rs = 0`$."
+    },
+    {
+      "id": "at21-q3",
+      "type": "multiple-choice",
+      "prompt": "How does $`x^2 + 4`$ factor with complex numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x - 2)(x + 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x + 2i)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't"
+        },
+        {
+          "id": "D",
+          "text": "$`(x - 2i)(x + 2i)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT21: Zeros in pairs",
+      "explanation": "$`-(2i)^2 = 4`$"
+    },
+    {
+      "id": "at21-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the fundamental theorem of algebra say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every polynomial has a real zero"
+        },
+        {
+          "id": "B",
+          "text": "Every equation has exactly two solutions"
+        },
+        {
+          "id": "C",
+          "text": "Every polynomial that isn't just a number has a complex zero"
+        },
+        {
+          "id": "D",
+          "text": "Every polynomial has a zero that's a whole number"
+        }
+      ],
+      "answer": "C",
+      "category": "AT21: Zeros in pairs",
+      "explanation": "So after $`i`$, no further new numbers are needed."
     }
   ]
 }

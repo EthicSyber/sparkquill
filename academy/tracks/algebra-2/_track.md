@@ -1,10 +1,10 @@
 ---
 title: "Algebra 2 from the ground up"
 summary: "Functions first, then everything they open up. Each lesson has one new idea, and it uses only what came before."
-project: functions, read off graphs, moved, combined and turned around
+project: functions and complex numbers, from f(x) to a plane that turns
 school: Mathematics
 order: 102
-decks: [functions]
+decks: [functions, complex-numbers]
 quiz: algebra-2-quiz
 tags: [algebra-2]
 ---
@@ -19,7 +19,7 @@ As before, each lesson has one new idea and uses only what the lessons before it
 - **[Algebra from the ground up](/tracks/algebra)**, up to quadratic equations. You should be able to solve $`x^2 - 2x = 15`$ and to find the vertex of a parabola.
 - Paper and a pencil.
 
-You don't need geometry for this track.
+You don't need geometry for this track, except for the theorem of Pythagoras in AT19. The lesson links to it.
 
 ## How to use it
 
@@ -27,7 +27,7 @@ Sketch the graph whenever a lesson talks about a function. A rough one is enough
 
 The [math tools](/math) know functions, too. Type `f(x) = x^2 - 4x, f(-3)`, and you can check every step you do by hand.
 
-After each lesson, take its quiz. [Endless functions](/decks/generate:functions) has new numbers on every run.
+After each lesson, take its quiz. [Endless functions](/decks/generate:functions) and [Endless complex numbers](/decks/generate:complex) have new numbers on every run.
 
 ## The path
 
@@ -49,6 +49,20 @@ After each lesson, take its quiz. [Endless functions](/decks/generate:functions)
 | AT11 | Only one-to-one functions have an inverse |
 | AT12 | A question becomes a function |
 
+### Unit 2: Complex numbers
+
+| Lesson | The new idea |
+|---|---|
+| AT13 | A number $`i`$ with the square -1 |
+| AT14 | A complex number has a real part and an imaginary part |
+| AT15 | Multiply out, and $`i^2`$ becomes -1 |
+| AT16 | The powers of $`i`$ repeat every four steps |
+| AT17 | The conjugate makes a denominator real |
+| AT18 | Every quadratic equation has a solution |
+| AT19 | Complex numbers are points of a plane |
+| AT20 | Multiplying by $`i`$ is a quarter turn |
+| AT21 | With real coefficients, complex zeros come in pairs |
+
 ### What comes next
 
-New numbers: with a square root of -1, every quadratic equation has a solution. After that come polynomials and fractions with letters, exponentials and logarithms, and sequences.
+Polynomials of any degree and their zeros, and fractions with letters. After that come exponentials and logarithms, and sequences.

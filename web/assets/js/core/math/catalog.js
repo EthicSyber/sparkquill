@@ -118,6 +118,15 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "zeros",
+    "call": "zeros(polynomial, letter)",
+    "topic": "Algebra",
+    "about": "Every zero of a polynomial, complex ones included.",
+    "example": "zeros(x^2 - 4x + 13)",
+    "least": 1,
+    "most": 2
+  },
+  {
     "name": "square",
     "call": "square(quadratic)",
     "topic": "Algebra",
