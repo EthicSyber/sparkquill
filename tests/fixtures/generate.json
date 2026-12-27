@@ -31161,164 +31161,2268 @@
       "explanation": "The squares of both diagonals together are $`2(9^2 + 13^2) = 500`$. Take away $`10^2 = 100`$, and 400 is left."
     },
     {
-      "id": "angle-letter-t-9e37c394",
+      "id": "vec-between-t-9e37c394",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 7x - 40`$",
+      "prompt": "Which vector leads from $`(4, 9)`$ to $`(9, -1)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "(5, -10)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`9 - 4 = 5`$ and $`-1 - 9 = -10`$."
     },
     {
-      "id": "angle-letter-t-3c6f3d45",
+      "id": "vec-between-t-3c6f3d45",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "prompt": "Which vector leads from $`(-9, -3)`$ to $`(9, -5)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "(18, -2)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`9 - (-9) = 18`$ and $`-5 - (-3) = -2`$."
     },
     {
-      "id": "angle-letter-t-daa6b6f6",
+      "id": "vec-between-t-daa6b6f6",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 11 = 6x - 85`$",
+      "prompt": "Which vector leads from $`(8, -6)`$ to $`(-1, -5)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "(-9, 1)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`-1 - 8 = -9`$ and $`-5 - (-6) = 1`$."
     },
     {
-      "id": "angle-letter-t-78de30a7",
+      "id": "vec-between-t-78de30a7",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 6x - 25`$",
+      "prompt": "Which vector leads from $`(-4, -3)`$ to $`(6, -9)`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "(10, -6)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 3x - 25`$. Add $`25`$ to both sides: $`42 = 3x`$. So $`x = 14`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`6 - (-4) = 10`$ and $`-9 - (-3) = -6`$."
     },
     {
-      "id": "angle-letter-c-9e37c394",
+      "id": "vec-between-c-9e37c394",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 7x - 40`$",
+      "prompt": "Which vector leads from $`(4, 9)`$ to $`(9, -1)`$? Answer as (x, y).",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 40`$"
+          "text": "$`(-10, 5)`$"
         },
         {
           "id": "B",
-          "text": "$`x = -\\frac{20}{3}`$"
+          "text": "$`(-5, 10)`$"
         },
         {
           "id": "C",
-          "text": "$`x = 20`$"
+          "text": "$`(5, -10)`$"
         },
         {
           "id": "D",
-          "text": "$`x = 19`$"
+          "text": "$`(13, 8)`$"
         }
       ],
       "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`9 - 4 = 5`$ and $`-1 - 9 = -10`$."
     },
     {
-      "id": "angle-letter-c-3c6f3d45",
+      "id": "vec-between-c-3c6f3d45",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "prompt": "Which vector leads from $`(-9, -3)`$ to $`(9, -5)`$? Answer as (x, y).",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{150}{7}`$"
+          "text": "$`(-18, 2)`$"
         },
         {
           "id": "B",
-          "text": "$`x = 10`$"
+          "text": "$`(18, -2)`$"
         },
         {
           "id": "C",
-          "text": "$`x = 30`$"
+          "text": "$`(-2, 18)`$"
         },
         {
           "id": "D",
-          "text": "$`x = 11`$"
+          "text": "$`(0, -8)`$"
         }
       ],
       "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`9 - (-9) = 18`$ and $`-5 - (-3) = -2`$."
     },
     {
-      "id": "angle-letter-c-daa6b6f6",
+      "id": "vec-between-c-daa6b6f6",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 11 = 6x - 85`$",
+      "prompt": "Which vector leads from $`(8, -6)`$ to $`(-1, -5)`$? Answer as (x, y).",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{127}{4}`$"
+          "text": "$`(7, -11)`$"
         },
         {
           "id": "B",
+          "text": "$`(9, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-9, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, -9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`-1 - 8 = -9`$ and $`-5 - (-6) = 1`$."
+    },
+    {
+      "id": "vec-between-c-78de30a7",
+      "type": "multiple-choice",
+      "prompt": "Which vector leads from $`(-4, -3)`$ to $`(6, -9)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(10, -6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-6, 10)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-10, 6)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`6 - (-4) = 10`$ and $`-9 - (-3) = -6`$."
+    },
+    {
+      "id": "vec-length-t-9e37c3f5",
+      "type": "command",
+      "prompt": "How long is the vector $`(14, 48)`$?",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{14^2 + 48^2} = \\sqrt{2500} = 50`$."
+    },
+    {
+      "id": "vec-length-t-3c6f3da6",
+      "type": "command",
+      "prompt": "How long is the vector $`(-48, 36)`$?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{48^2 + 36^2} = \\sqrt{3600} = 60`$."
+    },
+    {
+      "id": "vec-length-t-daa6b757",
+      "type": "command",
+      "prompt": "How long is the vector $`(-21, -20)`$?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{21^2 + 20^2} = \\sqrt{841} = 29`$."
+    },
+    {
+      "id": "vec-length-t-78de3108",
+      "type": "command",
+      "prompt": "How long is the vector $`(-9, 12)`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{9^2 + 12^2} = \\sqrt{225} = 15`$."
+    },
+    {
+      "id": "vec-length-c-9e37c3f5",
+      "type": "multiple-choice",
+      "prompt": "How long is the vector $`(14, 48)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2500`$"
+        },
+        {
+          "id": "D",
+          "text": "$`62`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{14^2 + 48^2} = \\sqrt{2500} = 50`$."
+    },
+    {
+      "id": "vec-length-c-3c6f3da6",
+      "type": "multiple-choice",
+      "prompt": "How long is the vector $`(-48, 36)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3600`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{48^2 + 36^2} = \\sqrt{3600} = 60`$."
+    },
+    {
+      "id": "vec-length-c-daa6b757",
+      "type": "multiple-choice",
+      "prompt": "How long is the vector $`(-21, -20)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`841`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{21^2 + 20^2} = \\sqrt{841} = 29`$."
+    },
+    {
+      "id": "vec-length-c-78de3108",
+      "type": "multiple-choice",
+      "prompt": "How long is the vector $`(-9, 12)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`225`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "By the theorem of Pythagoras, $`\\sqrt{9^2 + 12^2} = \\sqrt{225} = 15`$."
+    },
+    {
+      "id": "vec-mix-t-9e37c456",
+      "type": "command",
+      "prompt": "What is $`2 \\cdot (-2, 5) + 3 \\cdot (-4, -1)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-16, 7)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-4, 10)`$ and $`(-12, -3)`$. Then add part by part."
+    },
+    {
+      "id": "vec-mix-t-3c6f3e07",
+      "type": "command",
+      "prompt": "What is $`2 \\cdot (-3, -4) - 3 \\cdot (4, 2)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-18, -14)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-6, -8)`$ and $`(12, 6)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-mix-t-daa6b7b8",
+      "type": "command",
+      "prompt": "What is $`2 \\cdot (4, -3) - 3 \\cdot (-1, -4)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(11, 6)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(8, -6)`$ and $`(-3, -12)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-mix-t-78de3169",
+      "type": "command",
+      "prompt": "What is $`4 \\cdot (-2, -3) - 2 \\cdot (4, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-16, -6)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-8, -12)`$ and $`(8, -6)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-mix-c-9e37c456",
+      "type": "multiple-choice",
+      "prompt": "What is $`2 \\cdot (-2, 5) + 3 \\cdot (-4, -1)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(8, 13)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-16, 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-16, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-12, 8)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-4, 10)`$ and $`(-12, -3)`$. Then add part by part."
+    },
+    {
+      "id": "vec-mix-c-3c6f3e07",
+      "type": "multiple-choice",
+      "prompt": "What is $`2 \\cdot (-3, -4) - 3 \\cdot (4, 2)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-18, -14)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-18, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -2)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-6, -8)`$ and $`(12, 6)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-mix-c-daa6b7b8",
+      "type": "multiple-choice",
+      "prompt": "What is $`2 \\cdot (4, -3) - 3 \\cdot (-1, -4)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(11, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(11, -7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -14)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(8, -6)`$ and $`(-3, -12)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-mix-c-78de3169",
+      "type": "multiple-choice",
+      "prompt": "What is $`4 \\cdot (-2, -3) - 2 \\cdot (4, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, -18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-15, -6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -24)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-16, -6)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "First stretch both: $`(-8, -12)`$ and $`(8, -6)`$. Then subtract part by part."
+    },
+    {
+      "id": "vec-dot-t-9e37c4b7",
+      "type": "command",
+      "prompt": "Work out the dot product.\n\n$`(-7, 7) \\cdot (-3, -6)`$",
+      "shell": "answer>",
+      "accept": [
+        "-21"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`21 - 42 = -21`$."
+    },
+    {
+      "id": "vec-dot-t-3c6f3e68",
+      "type": "command",
+      "prompt": "Work out the dot product.\n\n$`(3, -7) \\cdot (-8, 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "-38"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`-24 - 14 = -38`$."
+    },
+    {
+      "id": "vec-dot-t-daa6b819",
+      "type": "command",
+      "prompt": "Work out the dot product.\n\n$`(-1, 8) \\cdot (7, 1)`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`-7 + 8 = 1`$."
+    },
+    {
+      "id": "vec-dot-t-78de31ca",
+      "type": "command",
+      "prompt": "Work out the dot product.\n\n$`(-4, -2) \\cdot (-6, 7)`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`24 - 14 = 10`$."
+    },
+    {
+      "id": "vec-dot-c-9e37c4b7",
+      "type": "multiple-choice",
+      "prompt": "Work out the dot product.\n\n$`(-7, 7) \\cdot (-3, -6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`21 - 42 = -21`$."
+    },
+    {
+      "id": "vec-dot-c-3c6f3e68",
+      "type": "multiple-choice",
+      "prompt": "Work out the dot product.\n\n$`(3, -7) \\cdot (-8, 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-39`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`-24 - 14 = -38`$."
+    },
+    {
+      "id": "vec-dot-c-daa6b819",
+      "type": "multiple-choice",
+      "prompt": "Work out the dot product.\n\n$`(-1, 8) \\cdot (7, 1)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`-7 + 8 = 1`$."
+    },
+    {
+      "id": "vec-dot-c-78de31ca",
+      "type": "multiple-choice",
+      "prompt": "Work out the dot product.\n\n$`(-4, -2) \\cdot (-6, 7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "First times first plus second times second: $`24 - 14 = 10`$."
+    },
+    {
+      "id": "vec-right-t-9e37c518",
+      "type": "command",
+      "prompt": "For which $`k`$ are the vectors $`(3, k)`$ and $`(1, 3)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`3 + 3k = 0`$."
+    },
+    {
+      "id": "vec-right-t-3c6f3ec9",
+      "type": "command",
+      "prompt": "For which $`k`$ are the vectors $`(15, k)`$ and $`(3, 5)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`45 + 5k = 0`$."
+    },
+    {
+      "id": "vec-right-t-daa6b87a",
+      "type": "command",
+      "prompt": "For which $`k`$ are the vectors $`(-6, k)`$ and $`(3, -3)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-18 - 3k = 0`$."
+    },
+    {
+      "id": "vec-right-t-78de322b",
+      "type": "command",
+      "prompt": "For which $`k`$ are the vectors $`(-6, k)`$ and $`(-1, -3)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`6 - 3k = 0`$."
+    },
+    {
+      "id": "vec-right-c-9e37c518",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are the vectors $`(3, k)`$ and $`(1, 3)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`3 + 3k = 0`$."
+    },
+    {
+      "id": "vec-right-c-3c6f3ec9",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are the vectors $`(15, k)`$ and $`(3, 5)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`45 + 5k = 0`$."
+    },
+    {
+      "id": "vec-right-c-daa6b87a",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are the vectors $`(-6, k)`$ and $`(3, -3)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-18 - 3k = 0`$."
+    },
+    {
+      "id": "vec-right-c-78de322b",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are the vectors $`(-6, k)`$ and $`(-1, -3)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`6 - 3k = 0`$."
+    },
+    {
+      "id": "vec-angle-t-9e37c579",
+      "type": "command",
+      "prompt": "Two vectors have the lengths 6 and 4, and their dot product is 24. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "0",
+        "0°"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is $`\\frac{24}{24} = 1`$, the dot product divided by both lengths."
+    },
+    {
+      "id": "vec-angle-t-3c6f3f2a",
+      "type": "command",
+      "prompt": "Two vectors have the lengths 12 and 5, and the angle between them is 0°. What is their dot product?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "Both lengths times the cosine of the angle, and $`\\cos 0^\\circ = 1`$."
+    },
+    {
+      "id": "vec-angle-t-daa6b8db",
+      "type": "command",
+      "prompt": "Two vectors have the lengths 4 and 10, and the angle between them is 90°. What is their dot product?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "Both lengths times the cosine of the angle, and $`\\cos 90^\\circ = 0`$."
+    },
+    {
+      "id": "vec-angle-t-78de328c",
+      "type": "command",
+      "prompt": "Two vectors have the lengths 2 and 4, and their dot product is 0. How large is the angle between them? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is $`\\frac{0}{8} = 0`$, the dot product divided by both lengths."
+    },
+    {
+      "id": "vec-angle-c-9e37c579",
+      "type": "multiple-choice",
+      "prompt": "Two vectors have the lengths 6 and 4, and their dot product is 24. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0°"
+        },
+        {
+          "id": "B",
+          "text": "30°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "150°"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is $`\\frac{24}{24} = 1`$, the dot product divided by both lengths."
+    },
+    {
+      "id": "vec-angle-c-3c6f3f2a",
+      "type": "multiple-choice",
+      "prompt": "Two vectors have the lengths 12 and 5, and the angle between them is 0°. What is their dot product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "Both lengths times the cosine of the angle, and $`\\cos 0^\\circ = 1`$."
+    },
+    {
+      "id": "vec-angle-c-daa6b8db",
+      "type": "multiple-choice",
+      "prompt": "Two vectors have the lengths 4 and 10, and the angle between them is 90°. What is their dot product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "Both lengths times the cosine of the angle, and $`\\cos 90^\\circ = 0`$."
+    },
+    {
+      "id": "vec-angle-c-78de328c",
+      "type": "multiple-choice",
+      "prompt": "Two vectors have the lengths 2 and 4, and their dot product is 0. How large is the angle between them? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "90°"
+        },
+        {
+          "id": "D",
+          "text": "120°"
+        }
+      ],
+      "answer": "C",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is $`\\frac{0}{8} = 0`$, the dot product divided by both lengths."
+    },
+    {
+      "id": "vec-parts-t-9e37c5da",
+      "type": "command",
+      "prompt": "What are the rectangular coordinates of the polar point $`(2, 30^\\circ)`$? Give exact values, as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(sqrt(3), 1)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`2\\cos 30^\\circ`$, and up, it's $`2\\sin 30^\\circ`$."
+    },
+    {
+      "id": "vec-parts-t-3c6f3f8b",
+      "type": "command",
+      "prompt": "What are the rectangular coordinates of the polar point $`(10, 30^\\circ)`$? Give exact values, as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(5sqrt(3), 5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`10\\cos 30^\\circ`$, and up, it's $`10\\sin 30^\\circ`$."
+    },
+    {
+      "id": "vec-parts-t-daa6b93c",
+      "type": "command",
+      "prompt": "What are the rectangular coordinates of the polar point $`(2, 45^\\circ)`$? Give exact values, as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(sqrt(2), sqrt(2))"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`2\\cos 45^\\circ`$, and up, it's $`2\\sin 45^\\circ`$."
+    },
+    {
+      "id": "vec-parts-t-78de32ed",
+      "type": "command",
+      "prompt": "What are the rectangular coordinates of the polar point $`(10, 60^\\circ)`$? Give exact values, as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(5, 5sqrt(3))"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`10\\cos 60^\\circ`$, and up, it's $`10\\sin 60^\\circ`$."
+    },
+    {
+      "id": "vec-parts-c-9e37c5da",
+      "type": "multiple-choice",
+      "prompt": "What are the rectangular coordinates of the polar point $`(2, 30^\\circ)`$? Give exact values, as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(\\sqrt{3}, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-\\sqrt{3}, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-1, -\\sqrt{3})`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, \\sqrt{3})`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`2\\cos 30^\\circ`$, and up, it's $`2\\sin 30^\\circ`$."
+    },
+    {
+      "id": "vec-parts-c-3c6f3f8b",
+      "type": "multiple-choice",
+      "prompt": "What are the rectangular coordinates of the polar point $`(10, 30^\\circ)`$? Give exact values, as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5\\sqrt{3}, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5\\sqrt{3}, 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-5\\sqrt{3}, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5\\sqrt{3}, -5)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`10\\cos 30^\\circ`$, and up, it's $`10\\sin 30^\\circ`$."
+    },
+    {
+      "id": "vec-parts-c-daa6b93c",
+      "type": "multiple-choice",
+      "prompt": "What are the rectangular coordinates of the polar point $`(2, 45^\\circ)`$? Give exact values, as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-\\sqrt{2}, -\\sqrt{2})`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(\\sqrt{2}, -\\sqrt{2})`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-\\sqrt{2}, \\sqrt{2})`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(\\sqrt{2}, \\sqrt{2})`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`2\\cos 45^\\circ`$, and up, it's $`2\\sin 45^\\circ`$."
+    },
+    {
+      "id": "vec-parts-c-78de32ed",
+      "type": "multiple-choice",
+      "prompt": "What are the rectangular coordinates of the polar point $`(10, 60^\\circ)`$? Give exact values, as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -5\\sqrt{3})`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 5\\sqrt{3})`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 5\\sqrt{3})`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -5\\sqrt{3})`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Across, it's $`10\\cos 60^\\circ`$, and up, it's $`10\\sin 60^\\circ`$."
+    },
+    {
+      "id": "vec-direction-t-9e37c63b",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(-5, 5)`$ have, from 0° to 360°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "135",
+        "135°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives -45°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-t-3c6f3fec",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(-6\\sqrt{3}, 6)`$ have, from 0° to 360°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "150",
+        "150°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives -30°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-t-daa6b99d",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(-6, -6\\sqrt{3})`$ have, from 0° to 360°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "240",
+        "240°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives 60°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-t-78de334e",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(\\sqrt{3}, 1)`$ have, from 0° to 360°? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "30",
+        "30°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives 30°. The point is to the right and up, so that's it."
+    },
+    {
+      "id": "vec-direction-c-9e37c63b",
+      "type": "multiple-choice",
+      "prompt": "Which direction does the vector $`(-5, 5)`$ have, from 0° to 360°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "225°"
+        },
+        {
+          "id": "B",
+          "text": "315°"
+        },
+        {
+          "id": "C",
+          "text": "135°"
+        },
+        {
+          "id": "D",
+          "text": "45°"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives -45°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-c-3c6f3fec",
+      "type": "multiple-choice",
+      "prompt": "Which direction does the vector $`(-6\\sqrt{3}, 6)`$ have, from 0° to 360°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "210°"
+        },
+        {
+          "id": "B",
+          "text": "330°"
+        },
+        {
+          "id": "C",
+          "text": "240°"
+        },
+        {
+          "id": "D",
+          "text": "150°"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives -30°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-c-daa6b99d",
+      "type": "multiple-choice",
+      "prompt": "Which direction does the vector $`(-6, -6\\sqrt{3})`$ have, from 0° to 360°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "330°"
+        },
+        {
+          "id": "C",
+          "text": "240°"
+        },
+        {
+          "id": "D",
+          "text": "300°"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives 60°. The point is to the left, so add 180°."
+    },
+    {
+      "id": "vec-direction-c-78de334e",
+      "type": "multiple-choice",
+      "prompt": "Which direction does the vector $`(\\sqrt{3}, 1)`$ have, from 0° to 360°? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "330°"
+        },
+        {
+          "id": "C",
+          "text": "210°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The inverse tangent gives 30°. The point is to the right and up, so that's it."
+    },
+    {
+      "id": "vec-names-t-9e37c69c",
+      "type": "command",
+      "prompt": "The polar point $`(-3, 240^\\circ)`$ has another name with the distance 3. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-names-t-3c6f404d",
+      "type": "command",
+      "prompt": "The polar point $`(-5, 240^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-names-t-daa6b9fe",
+      "type": "command",
+      "prompt": "The polar point $`(5, 480^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "120",
+        "120°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "Add or take away full turns until the angle is in one turn."
+    },
+    {
+      "id": "vec-names-t-78de33af",
+      "type": "command",
+      "prompt": "The polar point $`(-5, 190^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "10",
+        "10°"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-names-c-9e37c69c",
+      "type": "multiple-choice",
+      "prompt": "The polar point $`(-3, 240^\\circ)`$ has another name with the distance 3. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "150°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "60°"
+        },
+        {
+          "id": "D",
+          "text": "300°"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-names-c-3c6f404d",
+      "type": "multiple-choice",
+      "prompt": "The polar point $`(-5, 240^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "150°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "300°"
+        },
+        {
+          "id": "D",
+          "text": "120°"
+        }
+      ],
+      "answer": "B",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-names-c-daa6b9fe",
+      "type": "multiple-choice",
+      "prompt": "The polar point $`(5, 480^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "210°"
+        },
+        {
+          "id": "B",
+          "text": "240°"
+        },
+        {
+          "id": "C",
+          "text": "120°"
+        },
+        {
+          "id": "D",
+          "text": "60°"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "Add or take away full turns until the angle is in one turn."
+    },
+    {
+      "id": "vec-names-c-78de33af",
+      "type": "multiple-choice",
+      "prompt": "The polar point $`(-5, 190^\\circ)`$ has another name with the distance 5. Which angle from 0° up to 360° does it have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10°"
+        },
+        {
+          "id": "B",
+          "text": "170°"
+        },
+        {
+          "id": "C",
+          "text": "350°"
+        },
+        {
+          "id": "D",
+          "text": "190°"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "A negative distance goes backwards, and that's half a turn more or less."
+    },
+    {
+      "id": "vec-curve-t-9e37c6fd",
+      "type": "command",
+      "prompt": "How many petals does the rose $`r = 5\\sin 9\\theta`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "9 is odd, so every petal is drawn twice, and there are 9."
+    },
+    {
+      "id": "vec-curve-t-3c6f40ae",
+      "type": "command",
+      "prompt": "What is the greatest distance of the curve $`r = 14 + 9\\sin \\theta`$ from the center?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The sine is at most 1, so it's $`14 + 9`$."
+    },
+    {
+      "id": "vec-curve-t-daa6ba5f",
+      "type": "command",
+      "prompt": "What is the radius of the circle $`r = 16\\sin \\theta`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The curve goes through the origin, and 16 is its diameter."
+    },
+    {
+      "id": "vec-curve-t-78de3410",
+      "type": "command",
+      "prompt": "What is the radius of the circle $`r = 18\\sin \\theta`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The curve goes through the origin, and 18 is its diameter."
+    },
+    {
+      "id": "vec-curve-c-9e37c6fd",
+      "type": "multiple-choice",
+      "prompt": "How many petals does the rose $`r = 5\\sin 9\\theta`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "9 is odd, so every petal is drawn twice, and there are 9."
+    },
+    {
+      "id": "vec-curve-c-3c6f40ae",
+      "type": "multiple-choice",
+      "prompt": "What is the greatest distance of the curve $`r = 14 + 9\\sin \\theta`$ from the center?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`126`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The sine is at most 1, so it's $`14 + 9`$."
+    },
+    {
+      "id": "vec-curve-c-daa6ba5f",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of the circle $`r = 16\\sin \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`65`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The curve goes through the origin, and 16 is its diameter."
+    },
+    {
+      "id": "vec-curve-c-78de3410",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of the circle $`r = 18\\sin \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`82`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The curve goes through the origin, and 18 is its diameter."
+    },
+    {
+      "id": "vec-turns-t-9e37c75e",
+      "type": "command",
+      "prompt": "$`z`$ has the angle 250°, and $`w`$ has the angle 345°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "265",
+        "265°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: -95°. That's the same direction as 265°."
+    },
+    {
+      "id": "vec-turns-t-3c6f410f",
+      "type": "command",
+      "prompt": "$`z`$ has the angle 165°, and $`w`$ has the angle 145°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "20",
+        "20°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: 20°."
+    },
+    {
+      "id": "vec-turns-t-daa6bac0",
+      "type": "command",
+      "prompt": "$`z`$ has the angle 95°. Which angle from 0° up to 360° does $`z^4`$ have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "20",
+        "20°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "Each of the 4 factors adds the angle once: 380°. That's the same direction as 20°."
+    },
+    {
+      "id": "vec-turns-t-78de3471",
+      "type": "command",
+      "prompt": "$`z`$ has the angle 300°, and $`w`$ has the angle 20°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "280",
+        "280°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: 280°."
+    },
+    {
+      "id": "vec-turns-c-9e37c75e",
+      "type": "multiple-choice",
+      "prompt": "$`z`$ has the angle 250°, and $`w`$ has the angle 345°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "265°"
+        },
+        {
+          "id": "B",
+          "text": "95°"
+        },
+        {
+          "id": "C",
+          "text": "235°"
+        },
+        {
+          "id": "D",
+          "text": "355°"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: -95°. That's the same direction as 265°."
+    },
+    {
+      "id": "vec-turns-c-3c6f410f",
+      "type": "multiple-choice",
+      "prompt": "$`z`$ has the angle 165°, and $`w`$ has the angle 145°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110°"
+        },
+        {
+          "id": "B",
+          "text": "200°"
+        },
+        {
+          "id": "C",
+          "text": "340°"
+        },
+        {
+          "id": "D",
+          "text": "20°"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: 20°."
+    },
+    {
+      "id": "vec-turns-c-daa6bac0",
+      "type": "multiple-choice",
+      "prompt": "$`z`$ has the angle 95°. Which angle from 0° up to 360° does $`z^4`$ have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20°"
+        },
+        {
+          "id": "B",
+          "text": "110°"
+        },
+        {
+          "id": "C",
+          "text": "340°"
+        },
+        {
+          "id": "D",
+          "text": "135°"
+        }
+      ],
+      "answer": "A",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "Each of the 4 factors adds the angle once: 380°. That's the same direction as 20°."
+    },
+    {
+      "id": "vec-turns-c-78de3471",
+      "type": "multiple-choice",
+      "prompt": "$`z`$ has the angle 300°, and $`w`$ has the angle 20°. Which angle from 0° up to 360° does $`\\frac{z}{w}`$ have? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10°"
+        },
+        {
+          "id": "B",
+          "text": "100°"
+        },
+        {
+          "id": "C",
+          "text": "80°"
+        },
+        {
+          "id": "D",
+          "text": "280°"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "When you divide, the angles are subtracted: 280°."
+    },
+    {
+      "id": "vec-power-t-9e37c7bf",
+      "type": "command",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(1 - i)^{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "-32i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(\\sqrt{2})^{10}`$, and the angle is $`10 \\cdot 315^\\circ`$, the same direction as 270°."
+    },
+    {
+      "id": "vec-power-t-3c6f4170",
+      "type": "command",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(-2 - 2i)^{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "-512i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(2\\sqrt{2})^{6}`$, and the angle is $`6 \\cdot 225^\\circ`$, the same direction as 270°."
+    },
+    {
+      "id": "vec-power-t-daa6bb21",
+      "type": "command",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(2 - 2i)^{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "512i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(2\\sqrt{2})^{6}`$, and the angle is $`6 \\cdot 315^\\circ`$, the same direction as 90°."
+    },
+    {
+      "id": "vec-power-t-78de34d2",
+      "type": "command",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(-1 - i)^{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "-8 + 8i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(\\sqrt{2})^{7}`$, and the angle is $`7 \\cdot 225^\\circ`$, the same direction as 135°."
+    },
+    {
+      "id": "vec-power-c-9e37c7bf",
+      "type": "multiple-choice",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(1 - i)^{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-31i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - 32i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-32i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(\\sqrt{2})^{10}`$, and the angle is $`10 \\cdot 315^\\circ`$, the same direction as 270°."
+    },
+    {
+      "id": "vec-power-c-3c6f4170",
+      "type": "multiple-choice",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(-2 - 2i)^{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1 - 512i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-512i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`512i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64 + 64i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(2\\sqrt{2})^{6}`$, and the angle is $`6 \\cdot 225^\\circ`$, the same direction as 270°."
+    },
+    {
+      "id": "vec-power-c-daa6bb21",
+      "type": "multiple-choice",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(2 - 2i)^{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`512`$"
+        },
+        {
+          "id": "B",
+          "text": "$`511i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`512i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1 + 512i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(2\\sqrt{2})^{6}`$, and the angle is $`6 \\cdot 315^\\circ`$, the same direction as 90°."
+    },
+    {
+      "id": "vec-power-c-78de34d2",
+      "type": "multiple-choice",
+      "prompt": "Work this out with the size and the angle. Answer as a + bi.\n\n$`(-1 - i)^{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7 + 8i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1 - i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8 + 9i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8 + 8i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "The size is $`(\\sqrt{2})^{7}`$, and the angle is $`7 \\cdot 225^\\circ`$, the same direction as 135°."
+    },
+    {
+      "id": "vec-roots-t-9e37c820",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as z = ... or z = ...\n\n$`z^2 = 16 - 30i`$",
+      "shell": "answer>",
+      "accept": [
+        "z = 5 - 3i or z = -5 + 3i"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "$`(5 - 3i)^2 = 16 - 30i`$, and the other solution lies on the opposite side of 0."
+    },
+    {
+      "id": "vec-roots-t-3c6f41d1",
+      "type": "command",
+      "prompt": "All solutions of $`z^{6} = 57`$ lie on a circle. By which angle are neighbors apart? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "60",
+        "60°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "There are 6 solutions, evenly spread: $`360 \\div 6 = 60`$."
+    },
+    {
+      "id": "vec-roots-t-daa6bb82",
+      "type": "command",
+      "prompt": "All solutions of $`z^{12} = 57`$ lie on a circle. By which angle are neighbors apart? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "30",
+        "30°"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "There are 12 solutions, evenly spread: $`360 \\div 12 = 30`$."
+    },
+    {
+      "id": "vec-roots-t-78de3533",
+      "type": "command",
+      "prompt": "Solve the equation. Write both solutions, as z = ... or z = ...\n\n$`z^2 = -72i`$",
+      "shell": "answer>",
+      "accept": [
+        "z = 6 - 6i or z = -6 + 6i"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "$`(6 - 6i)^2 = -72i`$, and the other solution lies on the opposite side of 0."
+    },
+    {
+      "id": "vec-roots-c-9e37c820",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as z = ... or z = ...\n\n$`z^2 = 16 - 30i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 6 - 3i \\text{ or } z = -6 + 3i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = 5 - 2i \\text{ or } z = -5 + 2i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = 5 - 3i \\text{ or } z = -5 + 3i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -3 + 5i \\text{ or } z = 3 - 5i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "$`(5 - 3i)^2 = 16 - 30i`$, and the other solution lies on the opposite side of 0."
+    },
+    {
+      "id": "vec-roots-c-3c6f41d1",
+      "type": "multiple-choice",
+      "prompt": "All solutions of $`z^{6} = 57`$ lie on a circle. By which angle are neighbors apart? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30°"
+        },
+        {
+          "id": "B",
+          "text": "60°"
+        },
+        {
+          "id": "C",
+          "text": "120°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "B",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "There are 6 solutions, evenly spread: $`360 \\div 6 = 60`$."
+    },
+    {
+      "id": "vec-roots-c-daa6bb82",
+      "type": "multiple-choice",
+      "prompt": "All solutions of $`z^{12} = 57`$ lie on a circle. By which angle are neighbors apart? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12°"
+        },
+        {
+          "id": "B",
+          "text": "15°"
+        },
+        {
+          "id": "C",
+          "text": "90°"
+        },
+        {
+          "id": "D",
+          "text": "30°"
+        }
+      ],
+      "answer": "D",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "There are 12 solutions, evenly spread: $`360 \\div 12 = 30`$."
+    },
+    {
+      "id": "vec-roots-c-78de3533",
+      "type": "multiple-choice",
+      "prompt": "Solve the equation. Write both solutions, as z = ... or z = ...\n\n$`z^2 = -72i`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 7 - 6i \\text{ or } z = -7 + 6i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = 6 + 6i \\text{ or } z = -6 - 6i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = 6 - 6i \\text{ or } z = -6 + 6i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = 6 - 5i \\text{ or } z = -6 + 5i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "$`(6 - 6i)^2 = -72i`$, and the other solution lies on the opposite side of 0."
+    },
+    {
+      "id": "angle-letter-t-9e37c881",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 66`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 66`$. Add $`66`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f4232",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 95) + (2x + 16) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-daa6bbe3",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 62`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 62`$. Add $`62`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-t-78de3594",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 18) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 18"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-c-9e37c881",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 66`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 66`$. Add $`66`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f4232",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 95) + (2x + 16) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = 24`$"
         },
         {
-          "id": "C",
-          "text": "$`x = 35`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = 26`$"
+          "text": "$`x = 23`$"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
     },
     {
-      "id": "angle-letter-c-78de30a7",
+      "id": "angle-letter-c-daa6bbe3",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 6x - 25`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 62`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = -\\frac{58}{3}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 14`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "C",
-          "text": "$`x = 13`$"
+          "text": "$`x = \\frac{238}{9}`$"
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{188}{9}`$"
+          "text": "$`x = 22`$"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 3x - 25`$. Add $`25`$ to both sides: $`42 = 3x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 62`$. Add $`62`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-78de3594",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 18) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{9}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
     }
   ],
   "runs": [

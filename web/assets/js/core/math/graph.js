@@ -17,6 +17,7 @@ const SLIDER = /^([a-z]) *= *(.+?) *\((.+?)\.\.(.+?)(?: +step +(.+?))?\)$/s;
 const NAMED = /^([A-Z][0-9]?) *= *(\(.*\))$/s;
 const LABEL = /^(.*?) *"([^"]*)"$/s;
 const FOR = /^(.*?) +for +(?:([a-z]) +in +)?(.+?)\.\.(.+)$/s;
+const POLAR = /^r *= *(.+)$/s;
 const MARK = /^x *(<=|>=|=|<|>) *(.+)$/s;
 const BETWEEN = /^(.+?) *(<=|<) *x *(<=|<) *(.+)$/s;
 const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'grid', 'number line'];
@@ -24,7 +25,7 @@ const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12]
 /** These can start with how many strokes the mark has. */
 const MARKS = new Set(['angle', 'equal', 'parallel']);
 /** What `dashed` can stand in front of. */
-const DASHED = ['segment', 'line', 'ray', 'curve'];
+const DASHED = ['segment', 'line', 'ray', 'curve', 'r'];
 
 const len = (s) => [...s].length;
 const strip = (s) => s.replace(/^ +| +$/g, '');
@@ -191,6 +192,13 @@ function formula(r, word, whole, label) {
     if (parts.length !== 2 || !span || !'tx'.includes(letter)) throw wrong('A curve is written like: curve (cos(t), sin(t)) for t in 0..2pi.');
     return { kind: 'curve', letter, at: parts.map((p) => r.expr(p, [letter])), span, label };
   }
+  const around = POLAR.exec(line);
+  if (around) {
+    if (!'tx'.includes(letter)) throw wrong('A curve around 0 is written like: r = 1 + cos(t) for t in 0..2pi.');
+    const size = r.expr(around[1], ['t']);
+    const at = ['cos', 'sin'].map((name) => mul(size, fn(name, sym('t'))));
+    return { kind: 'curve', letter: 't', at, span: span ?? [num(0), mul(num(2), PI)], label };
+  }
   if (word === 'area') {
     if (!span) throw wrong('An area is written like: area x^2 for 0..2.');
     return { kind: 'area', value: r.expr(line.slice(5), ['x']), span, label };
@@ -273,8 +281,8 @@ function setting(r, out, key, value) {
     if (value !== 'equal') throw wrong('The only size is equal, for the same scale on both axes.');
     out.equal = true;
   } else if (key === 'grid') {
-    if (value !== 'none') throw wrong('The only grid is none, for a drawing without axes.');
-    Object.assign(out, { bare: true, equal: true });
+    if (value !== 'none' && value !== 'polar') throw wrong('The grid is none, for a drawing without axes, or polar, for circles and rays.');
+    Object.assign(out, { [value === 'none' ? 'bare' : 'polar']: true, equal: true });
   } else {
     const step = r.expr(value);
     if (letters(step).length || evalf(step) <= 0) throw wrong('A step must be a number above zero.');
@@ -286,7 +294,7 @@ function setting(r, out, key, value) {
 export function parseGraph(text) {
   if (typeof text !== 'string' || len(text) > MAX_GRAPH) throw new GraphError(`A graph is text of at most ${MAX_GRAPH} characters.`);
   const issues = [];
-  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, line: false, bare: false, xstep: null, ystep: null, items: [] };
+  const out = { alt: '', title: '', x: [-10, 10], y: [-10, 10], equal: false, line: false, bare: false, polar: false, xstep: null, ystep: null, items: [] };
   const r = new Reader();
   let count = 0;
   for (const [n, raw] of text.replaceAll('\r\n', '\n').split('\n').entries()) {

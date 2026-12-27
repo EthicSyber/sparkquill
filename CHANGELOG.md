@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.44.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry, unit 6: vectors and polar form**, 14 lessons, TR57 to TR70: arrows, their length and direction, adding and stretching them, wind, currents and ropes, the dot product, shadows and work, polar coordinates, curves around a center, hearts, roses and spirals, complex numbers in polar form, De Moivre's formula, all the roots of a number, and all of trigonometry on one page. **The trigonometry track is complete.**
+- **Vectors and Polar Form**, a deck of 51 questions with typed answers, 56 more questions in the trigonometry lesson quiz, and 16 achievements, one of them for the whole track.
+- **Endless vectors**: thirteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate vectors`.
+- **Polar form in the math tools**: `polar` takes a point or a complex number, `frompolar(2, 60°)` goes back, `demoivre(1 + i, 10)` takes a power, and `roots(8i, 3)` finds every root, all with the steps.
+- `solve` finds every solution of equations such as `z^3 = 8i` and `z^2 = 3 + 4i`.
+- **Polar graphs**: `r = 1 + cos(t)` draws a curve around a center, and `grid: polar` gives a graph circles and rays instead of squares.
+
+### Changed
+
+- `dot`, `norm`, `unit`, `angle` and `proj` show their steps, and `|[3, 4]|` is the length of a vector.
+- One `i` is written `i` and not `1i` in rounded complex numbers.
+
+### Fixed
+
+- An equation with `i` in it said "no solution" or "That is not a real number". Now you get the solutions, or a hint what `solve` can take.
+
 ## [2.43.0] - 2026-12-27
 
 ### Added
@@ -2660,7 +2680,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...HEAD
+[2.44.0]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...v2.44.0
 [2.43.0]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...v2.43.0
 [2.42.0]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...v2.42.0
 [2.41.0]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...v2.41.0

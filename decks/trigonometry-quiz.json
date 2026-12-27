@@ -5937,6 +5937,1462 @@
       "answer": "C",
       "category": "TR56: Cut it into triangles",
       "explanation": "Two less than the number of sides."
+    },
+    {
+      "id": "tr57-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a wind a vector and a temperature not?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A wind can be negative"
+        },
+        {
+          "id": "B",
+          "text": "A wind has a unit"
+        },
+        {
+          "id": "C",
+          "text": "A temperature changes"
+        },
+        {
+          "id": "D",
+          "text": "A wind has a direction"
+        }
+      ],
+      "answer": "D",
+      "category": "TR57: Arrows",
+      "explanation": "A vector has a size and a direction. A temperature is only a number with a unit."
+    },
+    {
+      "id": "tr57-q2",
+      "type": "multiple-choice",
+      "prompt": "Two arrows start at different points, but have the same length and direction. What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same vector"
+        },
+        {
+          "id": "B",
+          "text": "Opposite vectors"
+        },
+        {
+          "id": "C",
+          "text": "Perpendicular vectors"
+        },
+        {
+          "id": "D",
+          "text": "Two vectors with the same start"
+        }
+      ],
+      "answer": "A",
+      "category": "TR57: Arrows",
+      "explanation": "A vector is a move, and a move can start anywhere."
+    },
+    {
+      "id": "tr57-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get the vector from $`P`$ to $`Q`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P - Q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P + Q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Q - P`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{P + Q}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR57: Arrows",
+      "explanation": "Where you end, minus where you start. $`P - Q`$ is the way back, and the last one is the midpoint."
+    },
+    {
+      "id": "tr57-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these vectors is the longest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6, -7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, -4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR57: Arrows",
+      "explanation": "Its square is $`36 + 49 = 85`$. The others have 81, 74 and 80. The signs don't matter."
+    },
+    {
+      "id": "tr58-q1",
+      "type": "multiple-choice",
+      "prompt": "A vector has the length $`r`$ and the direction $`\\theta`$. What's its first component?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r\\sin\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r\\cos\\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r\\tan\\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{r}{\\cos\\theta}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR58: Length and direction",
+      "explanation": "Across goes with the cosine, as on the unit circle."
+    },
+    {
+      "id": "tr58-q2",
+      "type": "multiple-choice",
+      "prompt": "Which vector's direction does $`\\tan^{-1}`$ get wrong, if you don't add anything?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, 2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR58: Length and direction",
+      "explanation": "It only gives angles between -90° and 90°. For arrows that point to the left, add 180°."
+    },
+    {
+      "id": "tr58-q3",
+      "type": "multiple-choice",
+      "prompt": "What do $`(3, 4)`$ and $`(-3, -4)`$ have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same direction"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "The same length and the same tangent"
+        },
+        {
+          "id": "D",
+          "text": "The same first component"
+        }
+      ],
+      "answer": "C",
+      "category": "TR58: Length and direction",
+      "explanation": "They point in opposite directions, and $`\\frac{4}{3} = \\frac{-4}{-3}`$."
+    },
+    {
+      "id": "tr58-q4",
+      "type": "multiple-choice",
+      "prompt": "A plane climbs at 10°. Which part of its speed takes it up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed times $`\\cos 10^\\circ`$"
+        },
+        {
+          "id": "B",
+          "text": "The speed times $`\\sin 10^\\circ`$"
+        },
+        {
+          "id": "C",
+          "text": "A tenth of the speed"
+        },
+        {
+          "id": "D",
+          "text": "The speed minus 10"
+        }
+      ],
+      "answer": "B",
+      "category": "TR58: Length and direction",
+      "explanation": "Up goes with the sine. The cosine gives the part along the ground."
+    },
+    {
+      "id": "tr59-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you add two arrows in a drawing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Start both at the same point and measure the gap"
+        },
+        {
+          "id": "B",
+          "text": "Draw a line through both tips"
+        },
+        {
+          "id": "C",
+          "text": "Make both equally long"
+        },
+        {
+          "id": "D",
+          "text": "Start the second one at the tip of the first"
+        }
+      ],
+      "answer": "D",
+      "category": "TR59: Add arrows, stretch arrows",
+      "explanation": "The sum goes from the first start to the last tip."
+    },
+    {
+      "id": "tr59-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the length of $`\\vec{a} + \\vec{b}`$ exactly the sum of both lengths?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both point in the same direction"
+        },
+        {
+          "id": "B",
+          "text": "Always"
+        },
+        {
+          "id": "C",
+          "text": "When they're perpendicular"
+        },
+        {
+          "id": "D",
+          "text": "When they're equally long"
+        }
+      ],
+      "answer": "A",
+      "category": "TR59: Add arrows, stretch arrows",
+      "explanation": "Otherwise, one after the other is a detour."
+    },
+    {
+      "id": "tr59-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the factor $`-\\frac{1}{2}`$ do to a vector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns it around and halves its length"
+        },
+        {
+          "id": "B",
+          "text": "It only halves its length"
+        },
+        {
+          "id": "C",
+          "text": "It turns it by 90°"
+        },
+        {
+          "id": "D",
+          "text": "It makes its length negative"
+        }
+      ],
+      "answer": "A",
+      "category": "TR59: Add arrows, stretch arrows",
+      "explanation": "A length is never negative. The minus is for the direction."
+    },
+    {
+      "id": "tr59-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get the unit vector in the direction of $`\\vec{v}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract 1 from both components"
+        },
+        {
+          "id": "B",
+          "text": "Divide $`\\vec{v}`$ by its length"
+        },
+        {
+          "id": "C",
+          "text": "Divide both components by the first one"
+        },
+        {
+          "id": "D",
+          "text": "Multiply $`\\vec{v}`$ by its length"
+        }
+      ],
+      "answer": "B",
+      "category": "TR59: Add arrows, stretch arrows",
+      "explanation": "Then the length is divided by itself, and that's 1."
+    },
+    {
+      "id": "tr60-q1",
+      "type": "multiple-choice",
+      "prompt": "A boat heads straight across a river. The current gets stronger. What happens to the time it takes to cross?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays the same"
+        },
+        {
+          "id": "B",
+          "text": "It gets longer"
+        },
+        {
+          "id": "C",
+          "text": "It gets shorter"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the width"
+        }
+      ],
+      "answer": "A",
+      "category": "TR60: Wind, current and ropes",
+      "explanation": "Only the part of the speed across the river counts for that."
+    },
+    {
+      "id": "tr60-q2",
+      "type": "multiple-choice",
+      "prompt": "A plane wants to go exactly north, and the wind blows to the east. Where does it have to point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly north"
+        },
+        {
+          "id": "B",
+          "text": "A little to the west of north"
+        },
+        {
+          "id": "C",
+          "text": "A little to the east of north"
+        },
+        {
+          "id": "D",
+          "text": "Exactly west"
+        }
+      ],
+      "answer": "B",
+      "category": "TR60: Wind, current and ropes",
+      "explanation": "Its own arrow has to cancel what the wind adds."
+    },
+    {
+      "id": "tr60-q3",
+      "type": "multiple-choice",
+      "prompt": "Two forces of 30 and 40 newtons pull at one thing. What can the total **not** be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10 newtons"
+        },
+        {
+          "id": "B",
+          "text": "50 newtons"
+        },
+        {
+          "id": "C",
+          "text": "5 newtons"
+        },
+        {
+          "id": "D",
+          "text": "70 newtons"
+        }
+      ],
+      "answer": "C",
+      "category": "TR60: Wind, current and ropes",
+      "explanation": "The least is 10, against each other, and the most is 70, in the same direction."
+    },
+    {
+      "id": "tr60-q4",
+      "type": "multiple-choice",
+      "prompt": "A picture hangs still on two strings. What do the three forces on it add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zero vector"
+        },
+        {
+          "id": "B",
+          "text": "The weight of the picture"
+        },
+        {
+          "id": "C",
+          "text": "Twice the weight"
+        },
+        {
+          "id": "D",
+          "text": "That depends on the strings"
+        }
+      ],
+      "answer": "A",
+      "category": "TR60: Wind, current and ropes",
+      "explanation": "If anything were left over, it would start to move."
+    },
+    {
+      "id": "tr61-q1",
+      "type": "multiple-choice",
+      "prompt": "What kind of thing is $`\\vec{a} \\cdot \\vec{b}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number"
+        },
+        {
+          "id": "B",
+          "text": "A vector"
+        },
+        {
+          "id": "C",
+          "text": "An angle"
+        },
+        {
+          "id": "D",
+          "text": "A length, so never negative"
+        }
+      ],
+      "answer": "A",
+      "category": "TR61: The dot product",
+      "explanation": "You multiply part by part and add everything up. It can be negative, too."
+    },
+    {
+      "id": "tr61-q2",
+      "type": "multiple-choice",
+      "prompt": "The dot product of two vectors is negative. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them is negative"
+        },
+        {
+          "id": "B",
+          "text": "The angle between them is more than 90°"
+        },
+        {
+          "id": "C",
+          "text": "They're perpendicular"
+        },
+        {
+          "id": "D",
+          "text": "They point in opposite directions"
+        }
+      ],
+      "answer": "B",
+      "category": "TR61: The dot product",
+      "explanation": "The lengths are positive, so the cosine has the minus. Exactly opposite is only one case of many."
+    },
+    {
+      "id": "tr61-q3",
+      "type": "multiple-choice",
+      "prompt": "Which vector is perpendicular to $`(3, 7)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, -7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-7, 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR61: The dot product",
+      "explanation": "$`-21 + 21 = 0`$. Swap both parts and change one sign."
+    },
+    {
+      "id": "tr61-q4",
+      "type": "multiple-choice",
+      "prompt": "Which law proves $`\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos\\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The law of sines"
+        },
+        {
+          "id": "B",
+          "text": "The law of cosines"
+        },
+        {
+          "id": "C",
+          "text": "Heron's formula"
+        },
+        {
+          "id": "D",
+          "text": "The double angle"
+        }
+      ],
+      "answer": "B",
+      "category": "TR61: The dot product",
+      "explanation": "It gives the length of $`\\vec{a} - \\vec{b}`$ from both sides and the angle between them."
+    },
+    {
+      "id": "tr62-q1",
+      "type": "multiple-choice",
+      "prompt": "$`\\vec{b}`$ is made twice as long. What happens to the shadow of $`\\vec{a}`$ on it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doubles"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "It halves"
+        },
+        {
+          "id": "D",
+          "text": "It turns around"
+        }
+      ],
+      "answer": "B",
+      "category": "TR62: Shadows and work",
+      "explanation": "The dot product doubles, and it's divided by a length that doubles, too."
+    },
+    {
+      "id": "tr62-q2",
+      "type": "multiple-choice",
+      "prompt": "You take the projection of $`\\vec{a}`$ onto $`\\vec{b}`$ away from $`\\vec{a}`$. What's left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zero vector"
+        },
+        {
+          "id": "B",
+          "text": "A vector parallel to $`\\vec{b}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\vec{b}`$"
+        },
+        {
+          "id": "D",
+          "text": "A vector perpendicular to $`\\vec{b}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR62: Shadows and work",
+      "explanation": "Nothing of it points along $`\\vec{b}`$ anymore."
+    },
+    {
+      "id": "tr62-q3",
+      "type": "multiple-choice",
+      "prompt": "At which angle between rope and road does the same pull do the most work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "30°"
+        },
+        {
+          "id": "D",
+          "text": "0°"
+        }
+      ],
+      "answer": "D",
+      "category": "TR62: Shadows and work",
+      "explanation": "The cosine is largest there: the whole force points along the way."
+    },
+    {
+      "id": "tr62-q4",
+      "type": "multiple-choice",
+      "prompt": "How much work does the force do that holds a bag up while you walk on level ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The weight times the way"
+        },
+        {
+          "id": "B",
+          "text": "Half of the weight times the way"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "It's negative"
+        }
+      ],
+      "answer": "C",
+      "category": "TR62: Shadows and work",
+      "explanation": "The force is perpendicular to the way, so the dot product is 0."
+    },
+    {
+      "id": "tr63-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the first number in the polar point $`(5, 30^\\circ)`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far it is to the right"
+        },
+        {
+          "id": "B",
+          "text": "How high it is"
+        },
+        {
+          "id": "C",
+          "text": "How far it is from the center"
+        },
+        {
+          "id": "D",
+          "text": "How large the angle is"
+        }
+      ],
+      "answer": "C",
+      "category": "TR63: A second address",
+      "explanation": "The distance comes first, then the direction."
+    },
+    {
+      "id": "tr63-q2",
+      "type": "multiple-choice",
+      "prompt": "Which is the same point as $`(4, 50^\\circ)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, -50^\\circ)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, 50^\\circ)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, 230^\\circ)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 230^\\circ)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR63: A second address",
+      "explanation": "Half a turn more and the other sign: both changes cancel."
+    },
+    {
+      "id": "tr63-q3",
+      "type": "multiple-choice",
+      "prompt": "How many polar addresses does one point have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one"
+        },
+        {
+          "id": "B",
+          "text": "Endlessly many"
+        },
+        {
+          "id": "C",
+          "text": "Two"
+        },
+        {
+          "id": "D",
+          "text": "Four, one for each quadrant"
+        }
+      ],
+      "answer": "B",
+      "category": "TR63: A second address",
+      "explanation": "Each full turn more gives another one."
+    },
+    {
+      "id": "tr63-q4",
+      "type": "multiple-choice",
+      "prompt": "A point has negative $`x`$ and positive $`y`$. Where is its polar angle, for $`r > 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between 0° and 90°"
+        },
+        {
+          "id": "B",
+          "text": "Between 90° and 180°"
+        },
+        {
+          "id": "C",
+          "text": "Between 180° and 270°"
+        },
+        {
+          "id": "D",
+          "text": "Between 270° and 360°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR63: A second address",
+      "explanation": "To the left and up is the second quadrant."
+    },
+    {
+      "id": "tr64-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\theta = 40^\\circ`$ look like, if $`r`$ can be any number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A point"
+        },
+        {
+          "id": "C",
+          "text": "A line through the center"
+        },
+        {
+          "id": "D",
+          "text": "A spiral"
+        }
+      ],
+      "answer": "C",
+      "category": "TR64: Curves around a center",
+      "explanation": "The direction is fixed, and the distance is free. A negative one gives the other half."
+    },
+    {
+      "id": "tr64-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the usual first step to rewrite $`r = 8\\sin\\theta`$ with $`x`$ and $`y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide both sides by 8"
+        },
+        {
+          "id": "B",
+          "text": "Square the sine"
+        },
+        {
+          "id": "C",
+          "text": "Multiply both sides by $`r`$"
+        },
+        {
+          "id": "D",
+          "text": "Set $`\\theta = 0^\\circ`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR64: Curves around a center",
+      "explanation": "Then $`r^2`$ is $`x^2 + y^2`$, and $`r\\sin\\theta`$ is $`y`$."
+    },
+    {
+      "id": "tr64-q3",
+      "type": "multiple-choice",
+      "prompt": "Where's the center of the circle $`r = 8\\cos\\theta`$, in rectangular coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(8, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR64: Curves around a center",
+      "explanation": "8 is the diameter. It starts at the origin and lies on the x-axis."
+    },
+    {
+      "id": "tr64-q4",
+      "type": "multiple-choice",
+      "prompt": "Which curve has the simplest equation in polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line that misses the origin"
+        },
+        {
+          "id": "B",
+          "text": "A parabola"
+        },
+        {
+          "id": "C",
+          "text": "A square"
+        },
+        {
+          "id": "D",
+          "text": "A circle around the origin"
+        }
+      ],
+      "answer": "D",
+      "category": "TR64: Curves around a center",
+      "explanation": "It's only $`r = a`$."
+    },
+    {
+      "id": "tr65-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these curves is a heart with its dent at the center?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r = \\cos\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r = \\cos 2\\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r = 3 + \\cos\\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r = 1 + \\cos\\theta`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR65: Hearts, roses and spirals",
+      "explanation": "The distance goes from 2 down to exactly 0, and back."
+    },
+    {
+      "id": "tr65-q2",
+      "type": "multiple-choice",
+      "prompt": "How many petals can a rose $`r = \\cos n\\theta`$ with a whole $`n`$ never have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "B",
+      "category": "TR65: Hearts, roses and spirals",
+      "explanation": "Odd $`n`$ gives $`n`$ petals, and even $`n`$ gives $`2n`$. For 6, $`n`$ would have to be 3, but 3 is odd."
+    },
+    {
+      "id": "tr65-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to a polar curve where $`r`$ is negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's drawn on the opposite side of the center"
+        },
+        {
+          "id": "B",
+          "text": "It has a gap there"
+        },
+        {
+          "id": "C",
+          "text": "It stays in the center"
+        },
+        {
+          "id": "D",
+          "text": "It turns into a line"
+        }
+      ],
+      "answer": "A",
+      "category": "TR65: Hearts, roses and spirals",
+      "explanation": "Look in the direction, and go backwards."
+    },
+    {
+      "id": "tr65-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the same all along the spiral $`r = \\theta`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distance from the center"
+        },
+        {
+          "id": "B",
+          "text": "The gap between neighboring turns"
+        },
+        {
+          "id": "C",
+          "text": "The factor from turn to turn"
+        },
+        {
+          "id": "D",
+          "text": "The length of each turn"
+        }
+      ],
+      "answer": "B",
+      "category": "TR65: Hearts, roses and spirals",
+      "explanation": "Every full turn adds the same $`2\\pi`$ to the distance."
+    },
+    {
+      "id": "tr66-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`r`$ mean in $`r(\\cos\\theta + i\\sin\\theta)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its real part"
+        },
+        {
+          "id": "B",
+          "text": "Its angle"
+        },
+        {
+          "id": "C",
+          "text": "The distance of the number from 0"
+        },
+        {
+          "id": "D",
+          "text": "Its imaginary part"
+        }
+      ],
+      "answer": "C",
+      "category": "TR66: Polar form",
+      "explanation": "It's the absolute value, so it's never negative."
+    },
+    {
+      "id": "tr66-q2",
+      "type": "multiple-choice",
+      "prompt": "Which number has the size 4 and the angle 270°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4 - 4i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR66: Polar form",
+      "explanation": "Straight down on the imaginary axis."
+    },
+    {
+      "id": "tr66-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`-3(\\cos 20^\\circ + i\\sin 20^\\circ)`$ in polar form?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle is too small"
+        },
+        {
+          "id": "B",
+          "text": "The sine has to come first"
+        },
+        {
+          "id": "C",
+          "text": "The size can't be negative"
+        },
+        {
+          "id": "D",
+          "text": "There's no $`i`$ in front"
+        }
+      ],
+      "answer": "C",
+      "category": "TR66: Polar form",
+      "explanation": "The polar form is $`3(\\cos 200^\\circ + i\\sin 200^\\circ)`$. The minus is half a turn."
+    },
+    {
+      "id": "tr66-q4",
+      "type": "multiple-choice",
+      "prompt": "You want to **add** two complex numbers. Which form is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The polar form"
+        },
+        {
+          "id": "B",
+          "text": "$`a + bi`$"
+        },
+        {
+          "id": "C",
+          "text": "Both are equally good"
+        },
+        {
+          "id": "D",
+          "text": "Neither one works"
+        }
+      ],
+      "answer": "B",
+      "category": "TR66: Polar form",
+      "explanation": "The parts are simply added. In polar form, there's no rule for sums."
+    },
+    {
+      "id": "tr67-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens when you multiply two complex numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sizes multiply, and the angles add up"
+        },
+        {
+          "id": "B",
+          "text": "The sizes add up, and the angles multiply"
+        },
+        {
+          "id": "C",
+          "text": "Both multiply"
+        },
+        {
+          "id": "D",
+          "text": "Both add up"
+        }
+      ],
+      "answer": "A",
+      "category": "TR67: Angles add",
+      "explanation": "The sum formulas for sine and cosine are behind it."
+    },
+    {
+      "id": "tr67-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you divide in polar form?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract the sizes and divide the angles"
+        },
+        {
+          "id": "B",
+          "text": "Divide both"
+        },
+        {
+          "id": "C",
+          "text": "Divide the sizes and subtract the angles"
+        },
+        {
+          "id": "D",
+          "text": "Multiply by the conjugate twice"
+        }
+      ],
+      "answer": "C",
+      "category": "TR67: Angles add",
+      "explanation": "It undoes multiplying."
+    },
+    {
+      "id": "tr67-q3",
+      "type": "multiple-choice",
+      "prompt": "Which number turns every point by 180° around 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR67: Angles add",
+      "explanation": "It has the size 1 and the angle 180°."
+    },
+    {
+      "id": "tr67-q4",
+      "type": "multiple-choice",
+      "prompt": "$`z`$ has the angle 35°. Which angle does the conjugate of $`z`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "35°"
+        },
+        {
+          "id": "B",
+          "text": "-35°"
+        },
+        {
+          "id": "C",
+          "text": "145°"
+        },
+        {
+          "id": "D",
+          "text": "55°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR67: Angles add",
+      "explanation": "It's the mirror image in the real axis. So a number times its conjugate has the angle 0°: it's real."
+    },
+    {
+      "id": "tr68-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the angle of $`z^4`$, if $`z`$ has the angle 25°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25°"
+        },
+        {
+          "id": "B",
+          "text": "29°"
+        },
+        {
+          "id": "C",
+          "text": "$`25^4`$ degrees"
+        },
+        {
+          "id": "D",
+          "text": "100°"
+        }
+      ],
+      "answer": "D",
+      "category": "TR68: De Moivre's formula",
+      "explanation": "Each factor adds 25° once more."
+    },
+    {
+      "id": "tr68-q2",
+      "type": "multiple-choice",
+      "prompt": "$`|z| = 0.9`$. What happens to $`z^n`$ as $`n`$ grows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It runs away"
+        },
+        {
+          "id": "B",
+          "text": "It spirals into 0"
+        },
+        {
+          "id": "C",
+          "text": "It stays on a circle"
+        },
+        {
+          "id": "D",
+          "text": "It stops at 0.9"
+        }
+      ],
+      "answer": "B",
+      "category": "TR68: De Moivre's formula",
+      "explanation": "The size is $`0.9^n`$, and that goes to 0."
+    },
+    {
+      "id": "tr68-q3",
+      "type": "multiple-choice",
+      "prompt": "You work out $`(\\cos\\theta + i\\sin\\theta)^2`$ in two ways. What do you get from the real parts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos 2\\theta = 2\\cos\\theta`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin 2\\theta = 2\\sin\\theta\\cos\\theta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos^2\\theta + \\sin^2\\theta = 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR68: De Moivre's formula",
+      "explanation": "Multiplied out, the real part is $`\\cos^2\\theta - \\sin^2\\theta`$. The sine of the double angle is in the imaginary parts."
+    },
+    {
+      "id": "tr68-q4",
+      "type": "multiple-choice",
+      "prompt": "Which method finds $`(1 + i)^{20}`$ fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply 20 factors"
+        },
+        {
+          "id": "B",
+          "text": "Size to the 20th power, angle times 20"
+        },
+        {
+          "id": "C",
+          "text": "Pascal's triangle"
+        },
+        {
+          "id": "D",
+          "text": "Square the real and the imaginary part"
+        }
+      ],
+      "answer": "B",
+      "category": "TR68: De Moivre's formula",
+      "explanation": "It's $`2^{10}`$ and 900°, so -1024."
+    },
+    {
+      "id": "tr69-q1",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`z^5 = 7`$ have in the complex numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "B",
+      "category": "TR69: All the roots",
+      "explanation": "A number other than 0 always has exactly $`n`$ different $`n`$-th roots."
+    },
+    {
+      "id": "tr69-q2",
+      "type": "multiple-choice",
+      "prompt": "Where do all solutions of $`z^n = w`$ lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a circle around 0"
+        },
+        {
+          "id": "B",
+          "text": "On a line through 0"
+        },
+        {
+          "id": "C",
+          "text": "On the real axis"
+        },
+        {
+          "id": "D",
+          "text": "On a spiral"
+        }
+      ],
+      "answer": "A",
+      "category": "TR69: All the roots",
+      "explanation": "They all have the same size, the $`n`$-th root of $`|w|`$."
+    },
+    {
+      "id": "tr69-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`z^3 = w`$ have more than one solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cube root can be negative"
+        },
+        {
+          "id": "B",
+          "text": "Three is odd"
+        },
+        {
+          "id": "C",
+          "text": "Angles that differ by full turns are different again after dividing by 3"
+        },
+        {
+          "id": "D",
+          "text": "Some of them are only rounded"
+        }
+      ],
+      "answer": "C",
+      "category": "TR69: All the roots",
+      "explanation": "90°, 450° and 810° are one direction, but 30°, 150° and 270° are three."
+    },
+    {
+      "id": "tr69-q4",
+      "type": "multiple-choice",
+      "prompt": "One solution of $`z^4 = w`$ is $`2 + i`$. Which one is a solution, too?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 - i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1 + 2i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 + 2i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4 + 2i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR69: All the roots",
+      "explanation": "The four solutions are a quarter turn apart, and $`(2 + i) \\cdot i = -1 + 2i`$."
+    },
+    {
+      "id": "tr70-q1",
+      "type": "multiple-choice",
+      "prompt": "Which picture is behind all six units?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A point that goes around a circle"
+        },
+        {
+          "id": "B",
+          "text": "A right triangle"
+        },
+        {
+          "id": "C",
+          "text": "A parabola"
+        },
+        {
+          "id": "D",
+          "text": "A number line"
+        }
+      ],
+      "answer": "A",
+      "category": "TR70: The whole of trigonometry",
+      "explanation": "Its coordinates are the cosine and the sine, and its height over time is a wave."
+    },
+    {
+      "id": "tr70-q2",
+      "type": "multiple-choice",
+      "prompt": "You know three sides of a triangle and want an angle. What do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The law of sines"
+        },
+        {
+          "id": "B",
+          "text": "The dot product of the sides"
+        },
+        {
+          "id": "C",
+          "text": "De Moivre's formula"
+        },
+        {
+          "id": "D",
+          "text": "The law of cosines"
+        }
+      ],
+      "answer": "D",
+      "category": "TR70: The whole of trigonometry",
+      "explanation": "There's no angle yet, so there's no pair for the law of sines."
+    },
+    {
+      "id": "tr70-q3",
+      "type": "multiple-choice",
+      "prompt": "You see $`7\\sin x + 24\\cos x`$ and want its highest value. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Factor it"
+        },
+        {
+          "id": "B",
+          "text": "Write it as one wave"
+        },
+        {
+          "id": "C",
+          "text": "Divide by 7"
+        },
+        {
+          "id": "D",
+          "text": "Use the law of sines"
+        }
+      ],
+      "answer": "B",
+      "category": "TR70: The whole of trigonometry",
+      "explanation": "Its amplitude is $`\\sqrt{49 + 576} = 25`$."
+    },
+    {
+      "id": "tr70-q4",
+      "type": "multiple-choice",
+      "prompt": "What do multiplying complex numbers and multiplying powers of 2 have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both give only positive numbers"
+        },
+        {
+          "id": "B",
+          "text": "Both need a unit circle"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "D",
+          "text": "Something is added: the angles, or the exponents"
+        }
+      ],
+      "answer": "D",
+      "category": "TR70: The whole of trigonometry",
+      "explanation": "That's a hint at $`e^{i\\theta}`$, and calculus tells the rest of the story."
     }
   ]
 }

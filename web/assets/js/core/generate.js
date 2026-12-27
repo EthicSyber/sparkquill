@@ -3277,6 +3277,205 @@ function teTime(rng) {
   return whole(ask, `d = ${a}\\cos\\left(${ofPi(2, period)}t\\right) + ${middle}`, all[which], near, why);
 }
 
+const at = ([x, y]) => f(`(${x}, ${y})`);
+/** A vector that is on neither axis. */
+const someVector = (rng, most) => [nonzero(rng, -most, most), nonzero(rng, -most, most)];
+const without = (list, right) => [...new Set(list)].filter((w) => w !== right);
+const inBrackets = (n) => (n < 0 ? `(${n})` : String(n));
+const inTurn = (d) => ((d % 360) + 360) % 360;
+
+function vecBetween(rng) {
+  const [[a, b], [c, d]] = [someVector(rng, 9), someVector(rng, 9)];
+  const near = [
+    [a - c, b - d],
+    [a + c, b + d],
+    [d - b, c - a],
+  ];
+  const why = `End minus start: ${f(`${c} - ${inBrackets(a)} = ${c - a}`)} and ${f(`${d} - ${inBrackets(b)} = ${d - b}`)}.`;
+  return point(`Which vector leads from ${at([a, b])} to ${at([c, d])}?`, [c - a, d - b], near, why);
+}
+
+function vecLength(rng) {
+  const [a, b, c] = triple(rng, 60);
+  const [p, q] = [rng.int(0, 1) ? a : -a, rng.int(0, 1) ? b : -b];
+  const why = `By the theorem of Pythagoras, ${f(`${ROOT}{${a}^2 + ${b}^2} = ${ROOT}{${c * c}} = ${c}`)}.`;
+  return length(`How long is the vector ${at([p, q])}?`, c, without([a + b, abs(a - b), c * c], c), why);
+}
+
+function vecMix(rng) {
+  const [[a, b], [c, d], k, m] = [someVector(rng, 6), someVector(rng, 6), rng.int(2, 4), rng.pick([1, -1, 2, -2, 3, -3])];
+  const line = `${k} ${DOT} (${a}, ${b}) ${m < 0 ? '-' : '+'} ${abs(m) === 1 ? '' : `${abs(m)} ${DOT} `}(${c}, ${d})`;
+  const near = [
+    [k * a - m * c, k * b - m * d],
+    [k * a + m * c, b + d],
+    [k * (a + c), k * (b + d)],
+  ];
+  const why = `First stretch both: ${at([k * a, k * b])} and ${at([abs(m) * c, abs(m) * d])}. Then ${m < 0 ? 'subtract' : 'add'} part by part.`;
+  return point(`What is ${f(line)}?`, [k * a + m * c, k * b + m * d], near, why);
+}
+
+function vecDot(rng) {
+  const [[a, b], [c, d]] = [someVector(rng, 9), someVector(rng, 9)];
+  const right = a * c + b * d;
+  const why = `First times first plus second times second: ${f(`${a * c} ${b * d > 0 ? '+' : '-'} ${abs(b * d)} = ${right}`)}.`;
+  return whole('Work out the dot product.', `(${a}, ${b}) ${DOT} (${c}, ${d})`, right, [a * c - b * d, a * d + b * c, (a + b) * (c + d)], why);
+}
+
+function vecRight(rng) {
+  const [[c, d], t] = [someVector(rng, 7), rng.int(1, 4)];
+  const [a, k] = [d * t, -c * t];
+  const why = `The dot product has to be 0: ${f(`${a * c} ${d > 0 ? '+' : '-'} ${inFront(abs(d))}k = 0`)}.`;
+  return length(`For which ${f('k')} are the vectors ${f(`(${a}, k)`)} and ${at([c, d])} perpendicular?`, k, without([-k, a, -a, c], k), why);
+}
+
+const HALF_COSINES = [
+  [60, 1],
+  [120, -1],
+  [90, 0],
+  [0, 2],
+  [180, -2],
+];
+
+function vecAngle(rng) {
+  const [angleThere, half] = rng.pick(HALF_COSINES);
+  const [even, any] = [2 * rng.int(1, 6), rng.int(2, 9)];
+  const [p, q] = rng.int(0, 1) ? [any, even] : [even, any];
+  const dot = (p * q * half) / 2 + 0;
+  const lengths = `Two vectors have the lengths ${p} and ${q}`;
+  if (rng.int(0, 1)) {
+    const why = `Both lengths times the cosine of the angle, and ${f(`\\cos ${angleThere}^\\circ = ${frac(half, 2)}`)}.`;
+    const near = without([p * q, 0 - dot, p + q, 0, 2 * dot], dot);
+    return length(`${lengths}, and the angle between them is ${angleThere}°. What is their dot product?`, dot, near, why);
+  }
+  const why = `The cosine is ${f(`${over(dot, p * q)} = ${frac(half, 2)}`)}, the dot product divided by both lengths.`;
+  return degrees(
+    `${lengths}, and their dot product is ${dot}. How large is the angle between them?`,
+    angleThere,
+    without([60, 120, 90, 30, 150, 45], angleThere),
+    why,
+  );
+}
+
+/** Twice the cosine and twice the sine of an angle: a sign, and the number below the root. */
+// prettier-ignore
+const DIRECTIONS = [[30, 3, 1], [45, 2, 2], [60, 1, 3], [120, -1, 3], [135, -2, 2], [150, -3, 1], [210, -3, -1], [225, -2, -2], [240, -1, -3], [300, 1, -3],
+  [315, 2, -2], [330, 3, -1]];
+
+/** k times the root of the size of r, with the sign of r, as TeX or as somebody types it. */
+function rooted(k, r, isTyped = false) {
+  const root = isTyped ? `sqrt(${abs(r)})` : `${ROOT}{${abs(r)}}`;
+  return (r < 0 ? '-' : '') + (abs(r) === 1 ? String(k) : inFront(k) + root);
+}
+
+function vecParts(rng) {
+  const [k, [angleThere, x, y]] = [rng.int(1, 6), rng.pick(DIRECTIONS)];
+  const pair = (p, q, isTyped) => `(${rooted(k, p, isTyped)}, ${rooted(k, q, isTyped)})`;
+  const near = [pair(y, x), pair(-x, y), pair(x, -y), pair(-x, -y), pair(-y, -x)];
+  return {
+    prompt: `What are the rectangular coordinates of the polar point ${f(`(${2 * k}, ${angleThere}^\\circ)`)}? Give exact values, as (x, y).`,
+    right: f(pair(x, y)),
+    accept: [pair(x, y, true)],
+    match: 'math',
+    form: 'simplest',
+    wrong: without(near, pair(x, y)).map(f),
+    why: `Across, it's ${f(`${2 * k}\\cos ${angleThere}^\\circ`)}, and up, it's ${f(`${2 * k}\\sin ${angleThere}^\\circ`)}.`,
+  };
+}
+
+function vecDirection(rng) {
+  const [k, [right, a, b]] = [rng.int(1, 9), rng.pick(DIRECTIONS)];
+  const [x, y] = abs(a) === 2 ? [a / 2, b / 2] : [a, b];
+  const first = { 1: 45, 3: 60, 0: 30 }[Math.floor(abs(y) / abs(x))] * (x * y > 0 ? 1 : -1);
+  let more = "The point is to the right and up, so that's it.";
+  if (y < 0) more = 'A full turn more is the same direction.';
+  if (x < 0) more = 'The point is to the left, so add 180°.';
+  const near = without([inTurn(right + 180), 360 - right, inTurn(540 - right), inTurn(right + 90)], right);
+  const ask = `Which direction does the vector ${f(`(${rooted(k, x)}, ${rooted(k, y)})`)} have, from 0° to 360°?`;
+  return degrees(ask, right, near, `The inverse tangent gives ${first}°. ${more}`);
+}
+
+function vecNames(rng) {
+  const [r, angleThere] = [rng.int(2, 9), 10 * rng.int(1, 35)];
+  const ask = (p, d) => `The polar point ${f(`(${p}, ${d}^\\circ)`)} has another name with the distance ${r}. Which angle from 0° up to 360° does it have?`;
+  if (rng.int(0, 1)) {
+    const right = inTurn(angleThere + 180);
+    const near = without([angleThere, 360 - angleThere, inTurn(540 - angleThere), inTurn(right + 90)], right);
+    return degrees(ask(-r, angleThere), right, near, "A negative distance goes backwards, and that's half a turn more or less.");
+  }
+  const turns = rng.int(1, 3);
+  const far = rng.int(0, 1) ? angleThere + 360 * turns : angleThere - 360 * turns;
+  const near = without([360 - angleThere, inTurn(angleThere + 180), inTurn(540 - angleThere), inTurn(angleThere + 90)], angleThere);
+  return degrees(ask(r, far), angleThere, near, 'Add or take away full turns until the angle is in one turn.');
+}
+
+function vecCurve(rng) {
+  const [a, n, which, name] = [rng.int(2, 9), rng.int(2, 9), rng.int(0, 2), rng.pick(['sin', 'cos'])];
+  if (which === 0) {
+    const count = n % 2 ? n : 2 * n;
+    const why = n % 2 ? `${n} is odd, so every petal is drawn twice, and there are ${n}.` : `${n} is even, so there are twice as many, ${2 * n}.`;
+    return length(`How many petals does the rose ${f(`r = ${a}\\${name} ${n}\\theta`)} have?`, count, without([n, 2 * n, a, n + 2], count), why);
+  }
+  if (which === 1) {
+    const why = `The curve goes through the origin, and ${2 * a} is its diameter.`;
+    return length(`What is the radius of the circle ${f(`r = ${2 * a}\\${name} \\theta`)}?`, a, [2 * a, 4 * a, a * a + 1], why);
+  }
+  const big = a + n;
+  const why = `The ${name === 'sin' ? 'sine' : 'cosine'} is at most 1, so it's ${f(`${big} + ${n}`)}.`;
+  const ask = `What is the greatest distance of the curve ${f(`r = ${big} + ${n}\\${name} \\theta`)} from the center?`;
+  return length(ask, big + n, without([a, big, n, big * n], big + n), why);
+}
+
+function vecTurns(rng) {
+  const [a, b, which] = [5 * rng.int(2, 70), 5 * rng.int(2, 70), rng.int(0, 2)];
+  const n = rng.int(3, 9);
+  const [tex, full, rule] = [
+    ['zw', a + b, 'When you multiply, the angles add up'],
+    ['\\frac{z}{w}', a - b, 'When you divide, the angles are subtracted'],
+    [`z^${n}`, n * a, `Each of the ${n} factors adds the angle once`],
+  ][which];
+  const given = `${f('z')} has the angle ${a}°${which === 2 ? '' : `, and ${f('w')} has the angle ${b}°`}.`;
+  const right = inTurn(full);
+  const near = without([inTurn(a + b), inTurn(a - b), inTurn(full + 180), inTurn(360 - right), inTurn(full + 90)], right);
+  const why = `${rule}: ${full}°.${full === right ? '' : ` That's the same direction as ${right}°.`}`;
+  return degrees(`${given} Which angle from 0° up to 360° does ${f(tex)} have?`, right, near, why);
+}
+
+function vecPower(rng) {
+  const [k, p, q, power] = [rng.int(1, 2), rng.pick([1, -1]), rng.pick([1, -1]), rng.int(3, 10)];
+  const n = k === 2 ? Math.min(power, 6) : power;
+  const [a, b] = [k * p, k * q];
+  let [x, y] = [1, 0];
+  for (let i = 0; i < n; i += 1) [x, y] = [x * a - y * b, x * b + y * a];
+  const start = p > 0 ? (q > 0 ? 45 : 315) : q > 0 ? 135 : 225;
+  const near = [[-x, -y], abs(x) === abs(y) ? [x, -y] : [y, x], [a ** n, b ** n]];
+  const size = f(`(${inFront(k)}${ROOT}{2})^{${n}}`);
+  const why = `The size is ${size}, and the angle is ${f(`${n} ${DOT} ${start}^\\circ`)}, the same direction as ${(n * start) % 360}°.`;
+  return { ...complex('Work this out with the size and the angle. Answer as a + bi.', `(${z(a, b)})^{${n}}`, [x, y], near, why), form: 'simplest' };
+}
+
+function vecRoots(rng) {
+  const [p, q] = [rng.int(1, 6), nonzero(rng, -6, 6)];
+  if (rng.int(0, 1)) {
+    const both = (a, b) => `z = ${z(a, b)} \\text{ or } z = ${z(-a, -b)}`;
+    const square = z(p * p - q * q, 2 * p * q);
+    return math(
+      'Solve the equation. Write both solutions, as z = ... or z = ...',
+      `z^2 = ${square}`,
+      both(p, q),
+      `z = ${z(p, q)} or z = ${z(-p, -q)}`,
+      [both(p, -q), ...(abs(q) === p ? [] : [both(q, p)]), both(p + 1, q), both(p, q + 1)],
+      `${f(`(${z(p, q)})^2 = ${square}`)}, and the other solution lies on the opposite side of 0.`,
+    );
+  }
+  let n = rng.int(3, 12);
+  const k = rng.int(2, 99);
+  while (360 % n) n -= 1;
+  const right = 360 / n;
+  const why = `There are ${n} solutions, evenly spread: ${f(`360 ${OVER} ${n} = ${right}`)}.`;
+  const near = without([Math.floor(180 / n), 720 / n, n, 90], right);
+  return degrees(`All solutions of ${f(`z^{${n}} = ${k}`)} lie on a circle. By which angle are neighbors apart?`, right, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -3725,6 +3924,19 @@ export const KINDS = Object.freeze({
   'tri-bearing': kind('triangles', 'Out in the world', 'entry', triBearing),
   'tri-course': kind('triangles', 'Out in the world', 'advanced', triCourse),
   'tri-frame': kind('triangles', 'Out in the world', 'advanced', triFrame),
+  'vec-between': kind('vectors', 'Arrows', 'entry', vecBetween),
+  'vec-length': kind('vectors', 'Arrows', 'entry', vecLength),
+  'vec-mix': kind('vectors', 'Arrows', 'intermediate', vecMix),
+  'vec-dot': kind('vectors', 'The dot product', 'entry', vecDot),
+  'vec-right': kind('vectors', 'The dot product', 'intermediate', vecRight),
+  'vec-angle': kind('vectors', 'The dot product', 'intermediate', vecAngle),
+  'vec-parts': kind('vectors', 'Polar coordinates', 'intermediate', vecParts),
+  'vec-direction': kind('vectors', 'Polar coordinates', 'intermediate', vecDirection),
+  'vec-names': kind('vectors', 'Polar coordinates', 'entry', vecNames),
+  'vec-curve': kind('vectors', 'Polar coordinates', 'intermediate', vecCurve),
+  'vec-turns': kind('vectors', 'Polar form', 'entry', vecTurns),
+  'vec-power': kind('vectors', 'Polar form', 'advanced', vecPower),
+  'vec-roots': kind('vectors', 'Polar form', 'advanced', vecRoots),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

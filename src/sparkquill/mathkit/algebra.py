@@ -847,7 +847,8 @@ def number_tree(text: str):
 
 def complex_tree(re: float, im: float):
     """Two decimals as ``1.5 - 2i``."""
-    size = ("mul", number_tree(decimal(abs(im))), ("const", "i"))
+    text = decimal(abs(im))
+    size = ("const", "i") if text == "1" else ("mul", number_tree(text), ("const", "i"))
     size = ("neg", size) if im < 0 else size
     return ("add", number_tree(decimal(re)), size) if abs(re) > 1e-9 * abs(im) else size
 

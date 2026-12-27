@@ -39,4 +39,5 @@ export const TOPICS = Object.freeze([
   { id: 'identities', title: 'Endless identities', about: 'Short forms, sums of angles, double angles, squares, products and beats.' },
   { id: 'trig-equations', title: 'Endless trigonometric equations', about: 'Inverse functions, all solutions, one turn, identities, stretches and tides.' },
   { id: 'triangles', title: 'Endless triangles', about: 'Laws of sines and cosines, two triangles or none, areas, circles and courses.' },
+  { id: 'vectors', title: 'Endless vectors', about: 'Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.' },
 ]);

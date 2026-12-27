@@ -16,7 +16,7 @@ import math
 import re
 import secrets
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 from .errors import ErrorCode, InvalidArgumentError, QuizStateError
 from .models import Deck, Question
@@ -57,6 +57,7 @@ TOPICS = (
     Topic("identities", "Endless identities", "Short forms, sums of angles, double angles, squares, products and beats.", "math"),
     Topic("trig-equations", "Endless trigonometric equations", "Inverse functions, all solutions, one turn, identities, stretches and tides.", "math"),
     Topic("triangles", "Endless triangles", "Laws of sines and cosines, two triangles or none, areas, circles and courses.", "math"),
+    Topic("vectors", "Endless vectors", "Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.", "math"),
 )
 
 
@@ -2263,6 +2264,155 @@ def _te_time(rng: Rng) -> Made:
                   f"The cosine has to be larger than {_f(_frac((1, 0, -1)[which], 2) if which != 1 else '0')}. That's from {_f(_angle(-(60, 90, 120)[which])[0])} to {_f(_angle((60, 90, 120)[which])[0])}, so for {('a third', 'half', 'two thirds')[which]} of the period of {period} hours.")
 
 
+def _at(p: tuple[int, int]) -> str:
+    return _f(f"({p[0]}, {p[1]})")
+
+
+def _without(values: Iterable, right) -> list:
+    """The different values that aren't the right one."""
+    return [w for w in dict.fromkeys(values) if w != right]
+
+
+def _some_vector(rng: Rng, most: int) -> tuple[int, int]:
+    """A vector that is on neither axis."""
+    return _nonzero(rng, -most, most), _nonzero(rng, -most, most)
+
+
+def _vec_between(rng: Rng) -> Made:
+    (a, b), (c, d) = _some_vector(rng, 9), _some_vector(rng, 9)
+    return _point(f"Which vector leads from {_at((a, b))} to {_at((c, d))}?", (c - a, d - b), [(a - c, b - d), (a + c, b + d), (d - b, c - a)], f"End minus start: {_f(f'{c} - {_signed(a)} = {c - a}')} and {_f(f'{d} - {_signed(b)} = {d - b}')}.")
+
+
+def _vec_length(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 60)
+    p, q = (a if rng.int(0, 1) else -a), (b if rng.int(0, 1) else -b)
+    return _length(f"How long is the vector {_at((p, q))}?", c, _without((a + b, abs(a - b), c * c), c), f"By the theorem of Pythagoras, {_f(f'{ROOT}{{{a}^2 + {b}^2}} = {ROOT}{{{c * c}}} = {c}')}.")
+
+
+def _vec_mix(rng: Rng) -> Made:
+    (a, b), (c, d), k, m = _some_vector(rng, 6), _some_vector(rng, 6), rng.int(2, 4), rng.pick((1, -1, 2, -2, 3, -3))
+    sign, times = "-" if m < 0 else "+", "" if abs(m) == 1 else f"{abs(m)} {DOT} "
+    line = f"{k} {DOT} ({a}, {b}) {sign} {times}({c}, {d})"
+    return _point(f"What is {_f(line)}?", (k * a + m * c, k * b + m * d), [(k * a - m * c, k * b - m * d), (k * a + m * c, b + d), (k * (a + c), k * (b + d))],
+                  f"First stretch both: {_at((k * a, k * b))} and {_at((abs(m) * c, abs(m) * d))}. Then {'subtract' if m < 0 else 'add'} part by part.")
+
+
+def _vec_dot(rng: Rng) -> Made:
+    (a, b), (c, d) = _some_vector(rng, 9), _some_vector(rng, 9)
+    return _whole("Work out the dot product.", f"({a}, {b}) {DOT} ({c}, {d})", a * c + b * d, [a * c - b * d, a * d + b * c, (a + b) * (c + d)],
+                  f"First times first plus second times second: {_f(f'{a * c} {chr(43) if b * d > 0 else chr(45)} {abs(b * d)} = {a * c + b * d}')}.")
+
+
+def _vec_right(rng: Rng) -> Made:
+    (c, d), t = _some_vector(rng, 7), rng.int(1, 4)
+    a, k = d * t, -c * t
+    return _length(f"For which {_f('k')} are the vectors {_f(f'({a}, k)')} and {_at((c, d))} perpendicular?", k, _without((-k, a, -a, c), k),
+                   f"The dot product has to be 0: {_f(f'{a * c} {chr(43) if d > 0 else chr(45)} {_in_front(abs(d))}k = 0')}.")
+
+
+def _vec_angle(rng: Rng) -> Made:
+    angle, half = rng.pick(((60, 1), (120, -1), (90, 0), (0, 2), (180, -2)))
+    p, q = 2 * rng.int(1, 6), rng.int(2, 9)
+    p, q = (q, p) if rng.int(0, 1) else (p, q)
+    dot = p * q * half // 2
+    value = f"\\cos {angle}^\\circ = {_frac(half, 2)}"
+    if rng.int(0, 1):
+        return _length(f"Two vectors have the lengths {p} and {q}, and the angle between them is {angle}°. What is their dot product?", dot, _without((p * q, -dot, p + q, 0, 2 * dot), dot),
+                       f"Both lengths times the cosine of the angle, and {_f(value)}.")
+    return _degrees(f"Two vectors have the lengths {p} and {q}, and their dot product is {dot}. How large is the angle between them?", angle, _without((60, 120, 90, 30, 150, 45), angle),
+                    f"The cosine is {_f(f'{_over(dot, p * q)} = {_frac(half, 2)}')}, the dot product divided by both lengths.")
+
+
+#: Twice the cosine and twice the sine of an angle: a sign, and the number below the root.
+DIRECTIONS = {30: (3, 1), 45: (2, 2), 60: (1, 3), 120: (-1, 3), 135: (-2, 2), 150: (-3, 1), 210: (-3, -1), 225: (-2, -2), 240: (-1, -3), 300: (1, -3), 315: (2, -2), 330: (3, -1)}
+
+
+def _rooted(k: int, r: int, *, typed: bool = False) -> str:
+    """k times the root of the size of r, with the sign of r."""
+    size = str(k) if abs(r) == 1 else f"{_in_front(k)}sqrt({abs(r)})" if typed else f"{_in_front(k)}{ROOT}{{{abs(r)}}}"
+    return f"-{size}" if r < 0 else size
+
+
+def _vec_parts(rng: Rng) -> Made:
+    k, angle = rng.int(1, 6), rng.pick(tuple(DIRECTIONS))
+    x, y = DIRECTIONS[angle]
+    pair = lambda p, q, **how: f"({_rooted(k, p, **how)}, {_rooted(k, q, **how)})"  # noqa: E731
+    near = dict.fromkeys(_f(pair(*w)) for w in ((y, x), (-x, y), (x, -y), (-x, -y), (-y, -x)))
+    right = _f(pair(x, y))
+    return {"prompt": f"What are the rectangular coordinates of the polar point {_f(f'({2 * k}, {angle}^{chr(92)}circ)')}? Give exact values, as (x, y).", "right": right, "accept": [pair(x, y, typed=True)], "match": "math", "form": "simplest",
+            "wrong": _without(near, right), "why": f"Across, it's {_f(f'{2 * k}{chr(92)}cos {angle}^{chr(92)}circ')}, and up, it's {_f(f'{2 * k}{chr(92)}sin {angle}^{chr(92)}circ')}."}
+
+
+def _vec_direction(rng: Rng) -> Made:
+    k, angle = rng.int(1, 9), rng.pick(tuple(DIRECTIONS))
+    x, y = DIRECTIONS[angle]
+    x, y = (x // 2, y // 2) if abs(x) == 2 else (x, y)
+    first = {1: 45, 3: 60, 0: 30}[abs(y) // abs(x)] * (1 if x * y > 0 else -1)
+    said = f"The inverse tangent gives {first}°. "
+    why = said + ("The point is to the left, so add 180°." if x < 0 else "A full turn more is the same direction." if y < 0 else "The point is to the right and up, so that's it.")
+    return _degrees(f"Which direction does the vector {_f(f'({_rooted(k, x)}, {_rooted(k, y)})')} have, from 0° to 360°?", angle, _without(((angle + 180) % 360, 360 - angle, (540 - angle) % 360, (angle + 90) % 360), angle), why)
+
+
+def _vec_names(rng: Rng) -> Made:
+    r, angle = rng.int(2, 9), 10 * rng.int(1, 35)
+    if rng.int(0, 1):
+        right = (angle + 180) % 360
+        return _degrees(f"The polar point {_f(f'(-{r}, {angle}^{chr(92)}circ)')} has another name with the distance {r}. Which angle from 0° up to 360° does it have?", right, _without((angle, 360 - angle, (540 - angle) % 360, (right + 90) % 360), right),
+                        "A negative distance goes backwards, and that's half a turn more or less.")
+    turns = rng.int(1, 3)
+    far = angle + 360 * turns if rng.int(0, 1) else angle - 360 * turns
+    return _degrees(f"The polar point {_f(f'({r}, {far}^{chr(92)}circ)')} has another name with the distance {r}. Which angle from 0° up to 360° does it have?", angle, _without((360 - angle, (angle + 180) % 360, (540 - angle) % 360, (angle + 90) % 360), angle),
+                    "Add or take away full turns until the angle is in one turn.")
+
+
+def _vec_curve(rng: Rng) -> Made:
+    a, n, which, name = rng.int(2, 9), rng.int(2, 9), rng.int(0, 2), rng.pick(("sin", "cos"))
+    if which == 0:
+        count = n if n % 2 else 2 * n
+        return _length(f"How many petals does the rose {_f(f'r = {a}{chr(92)}{name} {n}{chr(92)}theta')} have?", count, _without((n, 2 * n, a, n + 2), count),
+                       f"{n} is odd, so every petal is drawn twice, and there are {n}." if n % 2 else f"{n} is even, so there are twice as many, {2 * n}.")
+    if which == 1:
+        return _length(f"What is the radius of the circle {_f(f'r = {2 * a}{chr(92)}{name} {chr(92)}theta')}?", a, [2 * a, 4 * a, a * a + 1], f"The curve goes through the origin, and {2 * a} is its diameter.")
+    big = a + n
+    return _length(f"What is the greatest distance of the curve {_f(f'r = {big} + {n}{chr(92)}{name} {chr(92)}theta')} from the center?", big + n, _without((a, big, n, big * n), big + n), f"The {'sine' if name == 'sin' else 'cosine'} is at most 1, so it's {_f(f'{big} + {n}')}.")
+
+
+def _vec_turns(rng: Rng) -> Made:
+    a, b, which = 5 * rng.int(2, 70), 5 * rng.int(2, 70), rng.int(0, 2)
+    n = rng.int(3, 9)
+    tex, full, why = (("zw", a + b, "When you multiply, the angles add up"), (f"{FRAC}{{z}}{{w}}", a - b, "When you divide, the angles are subtracted"), (f"z^{n}", n * a, f"Each of the {n} factors adds the angle once"))[which]
+    given = f"{_f('z')} has the angle {a}°." if which == 2 else f"{_f('z')} has the angle {a}°, and {_f('w')} has the angle {b}°."
+    right = full % 360
+    return _degrees(f"{given} Which angle from 0° up to 360° does {_f(tex)} have?", right, _without(((a + b) % 360, (a - b) % 360, (full + 180) % 360, (360 - right) % 360, (full + 90) % 360), right),
+                    f"{why}: {full}°." + ("" if full == right else f" That's the same direction as {right}°."))
+
+
+def _vec_power(rng: Rng) -> Made:
+    k, p, q, n = rng.int(1, 2), rng.pick((1, -1)), rng.pick((1, -1)), rng.int(3, 10)
+    n = min(n, 6) if k == 2 else n
+    a, b = k * p, k * q
+    x, y = 1, 0
+    for _ in range(n):
+        x, y = x * a - y * b, x * b + y * a
+    angle = {(1, 1): 45, (-1, 1): 135, (-1, -1): 225, (1, -1): 315}[(p, q)]
+    size = f"{_in_front(k)}{ROOT}{{2}}"
+    made = _complex("Work this out with the size and the angle. Answer as a + bi.", f"({_z(a, b)})^{{{n}}}", x, y, [(-x, -y), (y, x) if abs(x) != abs(y) else (x, -y), (a ** n, b ** n)],
+                    f"The size is {_f(f'({size})^{{{n}}}')}, and the angle is {_f(f'{n} {DOT} {angle}^{chr(92)}circ')}, the same direction as {n * angle % 360}°.")
+    return {**made, "form": "simplest"}
+
+
+def _vec_roots(rng: Rng) -> Made:
+    p, q = rng.int(1, 6), _nonzero(rng, -6, 6)
+    if rng.int(0, 1):
+        both = lambda a, b: f"z = {_z(a, b)} \\text{{ or }} z = {_z(-a, -b)}"  # noqa: E731
+        return _math("Solve the equation. Write both solutions, as z = ... or z = ...", f"z^2 = {_z(p * p - q * q, 2 * p * q)}", both(p, q), f"z = {_z(p, q)} or z = {_z(-p, -q)}", [both(p, -q), *([both(q, p)] if abs(q) != p else []), both(p + 1, q), both(p, q + 1)],
+                     f"{_f(f'({_z(p, q)})^2 = {_z(p * p - q * q, 2 * p * q)}')}, and the other solution lies on the opposite side of 0.")
+    n, k = rng.int(3, 12), rng.int(2, 99)
+    while 360 % n:
+        n -= 1
+    return _degrees(f"All solutions of {_f(f'z^{{{n}}} = {k}')} lie on a circle. By which angle are neighbors apart?", 360 // n, _without((180 // n, 720 // n, n, 90), 360 // n), f"There are {n} solutions, evenly spread: {_f(f'360 {OVER} {n} = {360 // n}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -2627,6 +2777,19 @@ KINDS: dict[str, Kind] = {
     "tri-bearing": Kind("triangles", "Out in the world", "entry", _tri_bearing),
     "tri-course": Kind("triangles", "Out in the world", "advanced", _tri_course),
     "tri-frame": Kind("triangles", "Out in the world", "advanced", _tri_frame),
+    "vec-between": Kind("vectors", "Arrows", "entry", _vec_between),
+    "vec-length": Kind("vectors", "Arrows", "entry", _vec_length),
+    "vec-mix": Kind("vectors", "Arrows", "intermediate", _vec_mix),
+    "vec-dot": Kind("vectors", "The dot product", "entry", _vec_dot),
+    "vec-right": Kind("vectors", "The dot product", "intermediate", _vec_right),
+    "vec-angle": Kind("vectors", "The dot product", "intermediate", _vec_angle),
+    "vec-parts": Kind("vectors", "Polar coordinates", "intermediate", _vec_parts),
+    "vec-direction": Kind("vectors", "Polar coordinates", "intermediate", _vec_direction),
+    "vec-names": Kind("vectors", "Polar coordinates", "entry", _vec_names),
+    "vec-curve": Kind("vectors", "Polar coordinates", "intermediate", _vec_curve),
+    "vec-turns": Kind("vectors", "Polar form", "entry", _vec_turns),
+    "vec-power": Kind("vectors", "Polar form", "advanced", _vec_power),
+    "vec-roots": Kind("vectors", "Polar form", "advanced", _vec_roots),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

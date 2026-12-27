@@ -15,6 +15,7 @@ import * as nt from './numbers.js';
 import * as se from './series.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
+import * as vec from './vectors.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
@@ -150,6 +151,8 @@ function valueOf(t) {
     const v = call(t).value;
     return typeof v === 'bigint' || typeof v === 'number' ? fromTree(tree(v)) : v;
   }
+  const size = barsOf(t);
+  if (size) return size;
   if (['add', 'mul', 'neg', 'pow', 'div'].includes(kind)) {
     const kids = t.slice(1).map(valueOf);
     if (kids.some(isList)) return matrixSum(kind, kids);
@@ -157,9 +160,22 @@ function valueOf(t) {
   return numberOf(t);
 }
 
+const hasList = (t) => t[0] === 'group' || (t[0] !== 'call' && t.some((x) => Array.isArray(x) && hasList(x)));
+
+/** The length of a vector between bars, `|[3, 4]|`, or nothing for anything else. */
+function barsOf(t) {
+  if (t[0] !== 'call' || t[1] !== 'abs' || !hasList(t[2])) return null;
+  const v = valueOf(t[2]);
+  return isList(v) ? mx.norm(mx.vector(v)) : null;
+}
+
 /** The expression a tree stands for, with tools inside it worked out first. */
 function numberOf(t) {
-  const clean = (x) => (isTool(x) ? tree(call(x).value) : x.map((y) => (Array.isArray(y) ? clean(y) : y)));
+  const clean = (x) => {
+    if (isTool(x)) return tree(call(x).value);
+    const size = barsOf(x);
+    return size ? ['value', size] : x.map((y) => (Array.isArray(y) ? clean(y) : y));
+  };
   return fromTree(clean(t));
 }
 
@@ -362,7 +378,10 @@ function completeSquare(e) {
 
 function zerosTool(e, v = null) {
   const [left, right] = e instanceof Rel && e.op === '=' ? [e.left, e.right] : [expression(e), ZERO];
-  const [s, note] = al.allZeros(left, right, v ? letter(v) : null);
+  const x = v ? letter(v) : null;
+  const found = vec.solveComplex(left, right, x);
+  if (found) return explained(found);
+  const [s, note] = al.allZeros(left, right, x);
   return new Answer(s, { steps: s.steps, note });
 }
 
@@ -411,6 +430,8 @@ function solveTool(first, ...rest) {
   const x = rest.length ? letter(rest[0]) : null;
   const eq = isExpr(first) ? new Rel('=', first, ZERO) : first;
   if (!(eq instanceof Rel)) throw new MathSyntaxError('This needs an equation, such as 2x + 3 = 11.');
+  const found = eq.op === '=' && vec.solveComplex(eq.left, eq.right, x);
+  if (found) return explained(found);
   const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
   let note = s.periodic && (s.exact.length || s.ranges?.length) ? 'n is any whole number.' : '';
   if (s.periodic || inverses(s)) note = [note, inverses(s)].filter(Boolean).join(' ');
@@ -1178,18 +1199,6 @@ function polygon(n) {
 
 const parts = (z) => partsOf(expression(z)).map(simplify);
 
-function argument(z) {
-  const [re, im] = parts(z);
-  if (letters(re).length || letters(im).length) throw new MathDomainError('This needs a number.');
-  if (isZero(re)) {
-    if (isZero(im)) throw new MathDomainError('0 has no angle.');
-    return mul(num(evalf(im) > 0 ? 1 : -1, 2), PI);
-  }
-  const t = fn('atan', simplify(div(im, re)));
-  if (evalf(re) > 0) return t;
-  return simplify(add(t, evalf(im) >= 0 ? PI : neg(PI)));
-}
-
 /** An angle, the same direction from 0 up to a full turn, its quarter (0 to 3), and whether it lies on an axis. */
 function onCircle(e) {
   const a = simplify(expression(e));
@@ -1410,27 +1419,6 @@ function eigenTool(m) {
 }
 
 /** The value, unless it is zero. */
-function direction(v) {
-  if (isZero(v)) throw new MathDomainError('The zero vector has no direction.');
-  return v;
-}
-
-function unit(a) {
-  const size = direction(mx.norm(mx.vector(a)));
-  return a.map((v) => simplify(div(v, size)));
-}
-
-function angleBetween(a, b) {
-  const size = direction(mul(mx.norm(mx.vector(a)), mx.norm(mx.vector(b))));
-  return fn('acos', simplify(div(mx.dot(a, b), size)));
-}
-
-function project(a, b) {
-  const size = direction(mx.dot(mx.vector(b), b));
-  const c = div(mx.dot(mx.vector(a), b), size);
-  return b.map((v) => simplify(mul(c, v)));
-}
-
 // --- statistics -------------------------------------------------------------
 
 const sorted = (vs) => sortBy(numbers(vs), (v) => evalf(v));
@@ -1776,8 +1764,11 @@ const RUN = {
     const [re, im] = parts(z);
     return add(re, neg(mul(im, I)));
   },
-  arg: argument,
-  polar: (z) => new Answer([simplify(fn('abs', expression(z))), argument(z)], { note: 'The distance from 0, then the angle in radians.' }),
+  arg: (z) => vec.angleOf(...parts(z)),
+  polar: (z) => explained(vec.toPolar(z)),
+  frompolar: (size, angle) => explained(vec.fromPolar(size, angle)),
+  demoivre: (z, n) => explained(vec.toPower(z, n)),
+  roots: (z, n) => explained(vec.roots(z, n)),
   diff: derivative,
   integrate: integrateTool,
   nint: (e, a, b) => ca.quad(compileReal(expression(e)), al.pickLetter(e), float(a), float(b)),
@@ -1806,12 +1797,12 @@ const RUN = {
   charpoly: (m) => mx.charpoly(m),
   trace: (m) => simplify(add(...mx.check(m, true).map((r, i) => r[i]))),
   identity: (n) => mx.identity(small(n)),
-  dot: (a, b) => mx.dot(mx.vector(a), mx.vector(b)),
+  dot: (a, b) => explained(vec.dot(a, b)),
   cross: (a, b) => mx.cross(mx.vector(a), mx.vector(b)),
-  norm: (a) => mx.norm(mx.vector(a)),
-  unit,
-  angle: angleBetween,
-  proj: project,
+  norm: (a) => explained(vec.length(a)),
+  unit: (a) => explained(vec.unit(a)),
+  angle: (a, b) => explained(vec.between(a, b)),
+  proj: (a, b) => explained(vec.shadow(a, b)),
   orthonormal: (m) => mx.orthonormal(mx.check(m)),
   mean: (...vs) => mean(data(vs)),
   median: (...vs) => middle(sorted(vs)),

@@ -1134,7 +1134,121 @@
         "text": "[sqrt(2), pi/4]",
         "tex": "\\left[\\sqrt{2}, \\frac{\\pi}{4}\\right]",
         "decimal": "1.414213562, 0.7853981634",
-        "note": "The distance from 0, then the angle in radians."
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(1^2 + 1^2)",
+            "tex": "\\sqrt{1^{2} + 1^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "1/1",
+            "tex": "\\frac{1}{1}"
+          },
+          {
+            "say": "The inverse tangent gives 45°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 45°."
+      }
+    },
+    {
+      "line": "frompolar(2, 60°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(2, 60^{\\circ}\\right)",
+        "text": "[1, sqrt(3)]",
+        "tex": "\\left[1, \\sqrt{3}\\right]",
+        "decimal": "1, 1.732050808",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "2cos(60°)",
+            "tex": "2 \\cos\\left(60^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "2sin(60°)",
+            "tex": "2 \\sin\\left(60^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(1 + i, 10)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(1 + i, 10\\right)",
+        "text": "32i",
+        "tex": "32i",
+        "steps": [
+          {
+            "say": "The size is sqrt(2) and the angle is 45°.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 10.",
+            "text": "sqrt(2)^10 = 32",
+            "tex": "\\sqrt{2}^{10} = 32"
+          },
+          {
+            "say": "The angle is taken 10 times: 450°. That is the same direction as 90°.",
+            "text": "32(cos(90°) + i*sin(90°))",
+            "tex": "32 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(8i, 3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(8i, 3\\right)",
+        "text": "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i",
+        "tex": "z = \\sqrt{3} + i \\text{ or } z = -\\sqrt{3} + i \\text{ or } z = -2i",
+        "decimal": "1.732050808 + i, -1.732050808 + i, -2i",
+        "steps": [
+          {
+            "say": "The size is 8 and the angle is 90°.",
+            "text": "8(cos(90°) + i*sin(90°))",
+            "tex": "8 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 3: 30°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "30°",
+              "1.732050808 + i"
+            ],
+            [
+              "150°",
+              "-1.732050808 + i"
+            ],
+            [
+              "270°",
+              "-2i"
+            ]
+          ]
+        }
       }
     },
     {
@@ -1447,7 +1561,15 @@
       "result": {
         "typed": "\\operatorname{dot}\\left(\\left[1, 2, 3\\right], \\left[4, 5, 6\\right]\\right)",
         "text": "32",
-        "tex": "32"
+        "tex": "32",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "1*4 + 2*5 + 3*6",
+            "tex": "1 \\cdot 4 + 2 \\cdot 5 + 3 \\cdot 6"
+          }
+        ],
+        "note": "It is positive, so the angle between them is less than 90°."
       }
     },
     {
@@ -1463,7 +1585,14 @@
       "result": {
         "typed": "\\operatorname{norm}\\left(\\left[3, 4\\right]\\right)",
         "text": "5",
-        "tex": "5"
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt(3^2 + 4^2)",
+            "tex": "\\sqrt{3^{2} + 4^{2}}"
+          }
+        ]
       }
     },
     {
@@ -1472,7 +1601,17 @@
         "typed": "\\operatorname{unit}\\left(\\left[3, 4\\right]\\right)",
         "text": "[3/5, 4/5]",
         "tex": "\\left[\\frac{3}{5}, \\frac{4}{5}\\right]",
-        "decimal": "0.6, 0.8"
+        "decimal": "0.6, 0.8",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(3^2 + 4^2)",
+            "tex": "\\sqrt{3^{2} + 4^{2}}"
+          },
+          {
+            "say": "Divide each part by 5."
+          }
+        ]
       }
     },
     {
@@ -1481,7 +1620,23 @@
         "typed": "\\operatorname{angle}\\left(\\left[1, 0\\right], \\left[1, 1\\right]\\right)",
         "text": "pi/4",
         "tex": "\\frac{\\pi}{4}",
-        "decimal": "0.7853981634"
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "1*1 + 0*1 = 1",
+            "tex": "1 \\cdot 1 + 0 \\cdot 1 = 1"
+          },
+          {
+            "say": "The lengths are 1 and sqrt(2)."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "1/sqrt(2)",
+            "tex": "\\frac{1}{\\sqrt{2}}"
+          }
+        ],
+        "note": "In degrees, it is 45°."
       }
     },
     {
@@ -1489,7 +1644,24 @@
       "result": {
         "typed": "\\operatorname{proj}\\left(\\left[3, 4\\right], \\left[1, 0\\right]\\right)",
         "text": "[3, 0]",
-        "tex": "\\left[3, 0\\right]"
+        "tex": "\\left[3, 0\\right]",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "3*1 + 4*0 = 3",
+            "tex": "3 \\cdot 1 + 4 \\cdot 0 = 3"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "1*1 + 0*0 = 1",
+            "tex": "1 \\cdot 1 + 0 \\cdot 0 = 1"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, 3.",
+            "text": "3/1",
+            "tex": "\\frac{3}{1}"
+          }
+        ]
       }
     },
     {
@@ -16502,6 +16674,3947 @@
       }
     },
     {
+      "line": "polar(1+i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(1 + i\\right)",
+        "text": "[sqrt(2), pi/4]",
+        "tex": "\\left[\\sqrt{2}, \\frac{\\pi}{4}\\right]",
+        "decimal": "1.414213562, 0.7853981634",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(1^2 + 1^2)",
+            "tex": "\\sqrt{1^{2} + 1^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "1/1",
+            "tex": "\\frac{1}{1}"
+          },
+          {
+            "say": "The inverse tangent gives 45°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 45°."
+      }
+    },
+    {
+      "line": "polar(-2sqrt(3)+2i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(-2 \\sqrt{3} + 2i\\right)",
+        "text": "[4, 5pi/6]",
+        "tex": "\\left[4, \\frac{5 \\pi}{6}\\right]",
+        "decimal": "4, 2.617993878",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt((-2sqrt(3))^2 + 2^2)",
+            "tex": "\\sqrt{\\left(-2 \\sqrt{3}\\right)^{2} + 2^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "2/(-2sqrt(3))",
+            "tex": "\\frac{2}{-2 \\sqrt{3}}"
+          },
+          {
+            "say": "The inverse tangent gives -30°. But the point is to the left of 0. Add 180°: 150°."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "4(cos(150°) + i*sin(150°))",
+            "tex": "4 \\left(\\cos\\left(150^{\\circ}\\right) + i \\sin\\left(150^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 150°."
+      }
+    },
+    {
+      "line": "arg(-3-4i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-3 - 4i\\right)",
+        "text": "atan(4/3) - pi",
+        "tex": "\\tan^{-1}\\left(\\frac{4}{3}\\right) - \\pi",
+        "decimal": "-2.214297436"
+      }
+    },
+    {
+      "line": "(1+i)^10",
+      "result": {
+        "typed": "\\left(1 + i\\right)^{10}",
+        "text": "32i",
+        "tex": "32i"
+      }
+    },
+    {
+      "line": "(cos(20°)+i*sin(20°))^3",
+      "result": {
+        "typed": "\\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)^{3}",
+        "text": "cos(pi/9)^3 - 3cos(pi/9)*sin(pi/9)^2 + i*(3cos(pi/9)^2*sin(pi/9) - sin(pi/9)^3)",
+        "tex": "\\cos^{3}\\left(\\frac{\\pi}{9}\\right) - 3 \\cos\\left(\\frac{\\pi}{9}\\right) \\sin^{2}\\left(\\frac{\\pi}{9}\\right) + i \\left(3 \\cos^{2}\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{\\pi}{9}\\right) - \\sin^{3}\\left(\\frac{\\pi}{9}\\right)\\right)",
+        "decimal": "0.5 + 0.8660254038i"
+      }
+    },
+    {
+      "line": "(2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°)))",
+      "result": {
+        "typed": "2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)",
+        "text": "6cos(pi/9)*cos(2pi/9) - 6sin(pi/9)*sin(2pi/9) + i*(6cos(pi/9)*sin(2pi/9) + 6cos(2pi/9)*sin(pi/9))",
+        "tex": "6 \\cos\\left(\\frac{\\pi}{9}\\right) \\cos\\left(\\frac{2 \\pi}{9}\\right) - 6 \\sin\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + i \\left(6 \\cos\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + 6 \\cos\\left(\\frac{2 \\pi}{9}\\right) \\sin\\left(\\frac{\\pi}{9}\\right)\\right)",
+        "decimal": "3 + 5.196152423i"
+      }
+    },
+    {
+      "line": "zeros(z^3 - 8)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(z^{3} - 8\\right)",
+        "text": "z = 2 or z = -1 - i*sqrt(3) or z = -1 + i*sqrt(3)",
+        "tex": "z = 2 \\text{ or } z = -1 - i \\sqrt{3} \\text{ or } z = -1 + i \\sqrt{3}",
+        "decimal": "2, -1 - 1.732050808i, -1 + 1.732050808i",
+        "steps": [
+          {
+            "say": "This is a difference of cubes, of z and 2.",
+            "text": "(z - 2)(z^2 + 2z + 4) = 0",
+            "tex": "\\left(z - 2\\right) \\left(z^{2} + 2z + 4\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "z - 2 = 0 or z^2 + 2z + 4 = 0",
+            "tex": "z - 2 = 0 \\text{ or } z^{2} + 2z + 4 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "z = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "z = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 2 and c = 4, so b^2 - 4ac = -12."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 2i*sqrt(3)."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "z = (-2 ± 2i*sqrt(3))/2",
+            "tex": "z = \\frac{-2 \\pm 2i \\sqrt{3}}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "z = -1 ± i*sqrt(3)",
+            "tex": "z = -1 \\pm i \\sqrt{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(z^4+4)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(z^{4} + 4\\right)",
+        "text": "z = -1 - i or z = -1 + i or z = 1 - i or z = 1 + i",
+        "tex": "z = -1 - i \\text{ or } z = -1 + i \\text{ or } z = 1 - i \\text{ or } z = 1 + i",
+        "steps": [
+          {
+            "say": "No whole number and no fraction makes it 0, but it still splits.",
+            "text": "(z^2 + 2z + 2)(z^2 - 2z + 2) = 0",
+            "tex": "\\left(z^{2} + 2z + 2\\right) \\left(z^{2} - 2z + 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "z^2 - 2z + 2 = 0 or z^2 + 2z + 2 = 0",
+            "tex": "z^{2} - 2z + 2 = 0 \\text{ or } z^{2} + 2z + 2 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "z = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "z = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -2 and c = 2, so b^2 - 4ac = -4."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 2i."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "z = (2 ± 2i)/2",
+            "tex": "z = \\frac{2 \\pm 2i}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "z = 1 ± i",
+            "tex": "z = 1 \\pm i"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "z = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "z = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 2 and c = 2, so b^2 - 4ac = -4."
+          },
+          {
+            "say": "That is negative, so its root has an i in it: 2i."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "z = (-2 ± 2i)/2",
+            "tex": "z = \\frac{-2 \\pm 2i}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "z = -1 ± i",
+            "tex": "z = -1 \\pm i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(z^3-8i)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(z^{3} - 8i\\right)",
+        "text": "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i",
+        "tex": "z = \\sqrt{3} + i \\text{ or } z = -\\sqrt{3} + i \\text{ or } z = -2i",
+        "decimal": "1.732050808 + i, -1.732050808 + i, -2i",
+        "steps": [
+          {
+            "say": "Get z^3 on its own.",
+            "text": "z^3 = 8i",
+            "tex": "z^{3} = 8i"
+          },
+          {
+            "say": "The size is 8 and the angle is 90°.",
+            "text": "8(cos(90°) + i*sin(90°))",
+            "tex": "8 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 3: 30°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "30°",
+              "1.732050808 + i"
+            ],
+            [
+              "150°",
+              "-1.732050808 + i"
+            ],
+            [
+              "270°",
+              "-2i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solve(z^5=1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(z^{5} = 1\\right)",
+        "text": "z = 1",
+        "tex": "z = 1",
+        "steps": [
+          {
+            "say": "z = 1 makes it 0, so z - 1 is a factor. Divide by it.",
+            "text": "(z - 1)(z^4 + z^3 + z^2 + z + 1) = 0",
+            "tex": "\\left(z - 1\\right) \\left(z^{4} + z^{3} + z^{2} + z + 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "z - 1 = 0 or z^4 + z^3 + z^2 + z + 1 = 0",
+            "tex": "z - 1 = 0 \\text{ or } z^{4} + z^{3} + z^{2} + z + 1 = 0"
+          },
+          {
+            "say": "There is no short exact answer, so the solutions are found as decimals."
+          }
+        ]
+      }
+    },
+    {
+      "line": "(3,4)+(1,2)",
+      "result": {
+        "typed": "\\left(3, 4\\right) + \\left(1, 2\\right)",
+        "text": "[4, 6]",
+        "tex": "\\left[4, 6\\right]"
+      }
+    },
+    {
+      "line": "2*(3,4)",
+      "result": {
+        "typed": "2 \\left(3, 4\\right)",
+        "text": "[6, 8]",
+        "tex": "\\left[6, 8\\right]"
+      }
+    },
+    {
+      "line": "abs([3,4])",
+      "result": {
+        "typed": "\\left|\\left[3, 4\\right]\\right|",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "[3,4]+2*[1,-1]",
+      "result": {
+        "typed": "\\left[3, 4\\right] + 2 \\left[1, -1\\right]",
+        "text": "[5, 2]",
+        "tex": "\\left[5, 2\\right]"
+      }
+    },
+    {
+      "line": "dot((3,4),(1,2))",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left(3, 4\\right), \\left(1, 2\\right)\\right)",
+        "text": "11",
+        "tex": "11",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "3*1 + 4*2",
+            "tex": "3 \\cdot 1 + 4 \\cdot 2"
+          }
+        ],
+        "note": "It is positive, so the angle between them is less than 90°."
+      }
+    },
+    {
+      "line": "abs((3,4))",
+      "result": {
+        "typed": "\\left|\\left(3, 4\\right)\\right|",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "(3,4)",
+      "result": {
+        "typed": "\\left(3, 4\\right)",
+        "text": "[3, 4]",
+        "tex": "\\left[3, 4\\right]"
+      }
+    },
+    {
+      "line": "(1+sqrt(3)i)^6",
+      "result": {
+        "typed": "\\left(1 + \\sqrt{3}i\\right)^{6}",
+        "text": "64",
+        "tex": "64"
+      }
+    },
+    {
+      "line": "sqrt(3+4i)",
+      "result": {
+        "typed": "\\sqrt{3 + 4i}",
+        "text": "sqrt(3 + 4i)",
+        "tex": "\\sqrt{3 + 4i}"
+      }
+    },
+    {
+      "line": "sqrt(i)",
+      "result": {
+        "typed": "\\sqrt{i}",
+        "text": "sqrt(i)",
+        "tex": "\\sqrt{i}"
+      }
+    },
+    {
+      "line": "abs(3+4i)",
+      "result": {
+        "typed": "\\left|3 + 4i\\right|",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "e^(i*pi/3)",
+      "result": {
+        "typed": "e^{\\frac{i \\pi}{3}}",
+        "text": "e^(i*pi/3)",
+        "tex": "e^{\\frac{i \\pi}{3}}"
+      }
+    },
+    {
+      "line": "2e^(i*pi/3)",
+      "result": {
+        "typed": "2e^{\\frac{i \\pi}{3}}",
+        "text": "2e^(i*pi/3)",
+        "tex": "2e^{\\frac{i \\pi}{3}}"
+      }
+    },
+    {
+      "line": "|[3,4]|",
+      "result": {
+        "typed": "\\left|\\left[3, 4\\right]\\right|",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "2*|[1,2]-[3,4]|+1",
+      "result": {
+        "typed": "2 \\left|\\left[1, 2\\right] - \\left[3, 4\\right]\\right| + 1",
+        "text": "1 + 4sqrt(2)",
+        "tex": "1 + 4 \\sqrt{2}",
+        "decimal": "6.656854249"
+      }
+    },
+    {
+      "line": "|(3,4)|",
+      "result": {
+        "typed": "\\left|\\left(3, 4\\right)\\right|",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "|[[1,2],[3,4]]|",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a vector.",
+        "hint": "Write one in brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "polar([-3,4])",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\left[-3, 4\\right]\\right)",
+        "text": "[5, pi - atan(4/3)]",
+        "tex": "\\left[5, \\pi - \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right]",
+        "decimal": "5, 2.214297436",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt((-3)^2 + 4^2)",
+            "tex": "\\sqrt{\\left(-3\\right)^{2} + 4^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "4/(-3)",
+            "tex": "\\frac{4}{-3}"
+          },
+          {
+            "say": "The inverse tangent gives -53.130102°. But the point is to the left of 0. Add 180°: 126.8699°."
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about 126.8699°."
+      }
+    },
+    {
+      "line": "polar((0,-2))",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\left(0, -2\\right)\\right)",
+        "text": "[2, -pi/2]",
+        "tex": "\\left[2, -\\frac{\\pi}{2}\\right]",
+        "decimal": "2, -1.570796327",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(0^2 + (-2)^2)",
+            "tex": "\\sqrt{0^{2} + \\left(-2\\right)^{2}}"
+          },
+          {
+            "say": "It is straight below 0, so the angle is -90°."
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is -90°. The same direction is 270°."
+      }
+    },
+    {
+      "line": "polar(-5)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(-5\\right)",
+        "text": "[5, pi]",
+        "tex": "\\left[5, \\pi\\right]",
+        "decimal": "5, 3.141592654",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt((-5)^2 + 0^2)",
+            "tex": "\\sqrt{\\left(-5\\right)^{2} + 0^{2}}"
+          },
+          {
+            "say": "It is to the left of 0, so the angle is 180°."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "5(cos(180°) + i*sin(180°))",
+            "tex": "5 \\left(\\cos\\left(180^{\\circ}\\right) + i \\sin\\left(180^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 180°."
+      }
+    },
+    {
+      "line": "polar(3-4i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(3 - 4i\\right)",
+        "text": "[5, -atan(4/3)]",
+        "tex": "\\left[5, -\\tan^{-1}\\left(\\frac{4}{3}\\right)\\right]",
+        "decimal": "5, -0.927295218",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(3^2 + (-4)^2)",
+            "tex": "\\sqrt{3^{2} + \\left(-4\\right)^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "(-4)/3",
+            "tex": "\\frac{-4}{3}"
+          },
+          {
+            "say": "The inverse tangent gives -53.130102°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "5(cos(-53.130102°) + i*sin(-53.130102°))",
+            "tex": "5 \\left(\\cos\\left(-53.130102^{\\circ}\\right) + i \\sin\\left(-53.130102^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about -53.130102°. The same direction is 306.8699°."
+      }
+    },
+    {
+      "line": "polar(x+i)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "polar(cos(20°)+i*sin(20°))",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)",
+        "text": "[1, pi/9]",
+        "tex": "\\left[1, \\frac{\\pi}{9}\\right]",
+        "decimal": "1, 0.3490658504",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(cos(pi/9)^2 + sin(pi/9)^2)",
+            "tex": "\\sqrt{\\cos^{2}\\left(\\frac{\\pi}{9}\\right) + \\sin^{2}\\left(\\frac{\\pi}{9}\\right)}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "sin(pi/9)/cos(pi/9)",
+            "tex": "\\frac{\\sin\\left(\\frac{\\pi}{9}\\right)}{\\cos\\left(\\frac{\\pi}{9}\\right)}"
+          },
+          {
+            "say": "The inverse tangent gives 20°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "cos(20°) + i*sin(20°)",
+            "tex": "\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 20°."
+      }
+    },
+    {
+      "line": "polar((2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°))))",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)\\right)",
+        "text": "[6, pi/3]",
+        "tex": "\\left[6, \\frac{\\pi}{3}\\right]",
+        "decimal": "6, 1.047197551",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt((6cos(pi/9)*cos(2pi/9) - 6sin(pi/9)*sin(2pi/9))^2 + (6cos(pi/9)*sin(2pi/9) + 6cos(2pi/9)*sin(pi/9))^2)",
+            "tex": "\\sqrt{\\left(6 \\cos\\left(\\frac{\\pi}{9}\\right) \\cos\\left(\\frac{2 \\pi}{9}\\right) - 6 \\sin\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right)\\right)^{2} + \\left(6 \\cos\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + 6 \\cos\\left(\\frac{2 \\pi}{9}\\right) \\sin\\left(\\frac{\\pi}{9}\\right)\\right)^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "(6cos(pi/9)*sin(2pi/9) + 6cos(2pi/9)*sin(pi/9))/(6cos(pi/9)*cos(2pi/9) - 6sin(pi/9)*sin(2pi/9))",
+            "tex": "\\frac{6 \\cos\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + 6 \\cos\\left(\\frac{2 \\pi}{9}\\right) \\sin\\left(\\frac{\\pi}{9}\\right)}{6 \\cos\\left(\\frac{\\pi}{9}\\right) \\cos\\left(\\frac{2 \\pi}{9}\\right) - 6 \\sin\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right)}"
+          },
+          {
+            "say": "The inverse tangent gives 60°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "6(cos(60°) + i*sin(60°))",
+            "tex": "6 \\left(\\cos\\left(60^{\\circ}\\right) + i \\sin\\left(60^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 60°."
+      }
+    },
+    {
+      "line": "arg(cos(72°)+i*sin(72°))",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(\\cos\\left(72^{\\circ}\\right) + i \\sin\\left(72^{\\circ}\\right)\\right)",
+        "text": "2pi/5",
+        "tex": "\\frac{2 \\pi}{5}",
+        "decimal": "1.256637061"
+      }
+    },
+    {
+      "line": "frompolar(2,60°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(2, 60^{\\circ}\\right)",
+        "text": "[1, sqrt(3)]",
+        "tex": "\\left[1, \\sqrt{3}\\right]",
+        "decimal": "1, 1.732050808",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "2cos(60°)",
+            "tex": "2 \\cos\\left(60^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "2sin(60°)",
+            "tex": "2 \\sin\\left(60^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "frompolar(-3,pi/4)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(-3, \\frac{\\pi}{4}\\right)",
+        "text": "[-3sqrt(2)/2, -3sqrt(2)/2]",
+        "tex": "\\left[-\\frac{3 \\sqrt{2}}{2}, -\\frac{3 \\sqrt{2}}{2}\\right]",
+        "decimal": "-2.121320344, -2.121320344",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "(-3)*cos(45°)",
+            "tex": "\\left(-3\\right) \\cos\\left(45^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "(-3)*sin(45°)",
+            "tex": "\\left(-3\\right) \\sin\\left(45^{\\circ}\\right)"
+          }
+        ],
+        "note": "The distance is negative, so the point is on the other side of 0."
+      }
+    },
+    {
+      "line": "frompolar(5,2)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(5, 2\\right)",
+        "text": "[5cos(2), 5sin(2)]",
+        "tex": "\\left[5 \\cos\\left(2\\right), 5 \\sin\\left(2\\right)\\right]",
+        "decimal": "-2.080734183, 4.546487134",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "5cos(114.59156°)",
+            "tex": "5 \\cos\\left(114.59156^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "5sin(114.59156°)",
+            "tex": "5 \\sin\\left(114.59156^{\\circ}\\right)"
+          }
+        ],
+        "note": "Without the sign °, the angle is in radians: 2 is about 114.59156°."
+      }
+    },
+    {
+      "line": "frompolar(r,t)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(r, t\\right)",
+        "text": "[r*cos(t), r*sin(t)]",
+        "tex": "\\left[r \\cos\\left(t\\right), r \\sin\\left(t\\right)\\right]",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "r*cos(t)",
+            "tex": "r \\cos\\left(t\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "r*sin(t)",
+            "tex": "r \\sin\\left(t\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "frompolar(4,37°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(4, 37^{\\circ}\\right)",
+        "text": "[4cos(37pi/180), 4sin(37pi/180)]",
+        "tex": "\\left[4 \\cos\\left(\\frac{37 \\pi}{180}\\right), 4 \\sin\\left(\\frac{37 \\pi}{180}\\right)\\right]",
+        "decimal": "3.19454204, 2.407260093",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "4cos(37°)",
+            "tex": "4 \\cos\\left(37^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "4sin(37°)",
+            "tex": "4 \\sin\\left(37^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(1+i,10)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(1 + i, 10\\right)",
+        "text": "32i",
+        "tex": "32i",
+        "steps": [
+          {
+            "say": "The size is sqrt(2) and the angle is 45°.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 10.",
+            "text": "sqrt(2)^10 = 32",
+            "tex": "\\sqrt{2}^{10} = 32"
+          },
+          {
+            "say": "The angle is taken 10 times: 450°. That is the same direction as 90°.",
+            "text": "32(cos(90°) + i*sin(90°))",
+            "tex": "32 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(1-i,-3)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(1 - i, -3\\right)",
+        "text": "-1/4 + i/4",
+        "tex": "-\\frac{1}{4} + \\frac{i}{4}",
+        "decimal": "-0.25 + 0.25i",
+        "steps": [
+          {
+            "say": "The size is sqrt(2) and the angle is -45°.",
+            "text": "sqrt(2)(cos(-45°) + i*sin(-45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(-45^{\\circ}\\right) + i \\sin\\left(-45^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power -3.",
+            "text": "sqrt(2)^(-3) = sqrt(2)/4",
+            "tex": "\\sqrt{2}^{-3} = \\frac{\\sqrt{2}}{4}"
+          },
+          {
+            "say": "The angle is taken -3 times: 135°.",
+            "text": "(sqrt(2)/4)(cos(135°) + i*sin(135°))",
+            "tex": "\\frac{\\sqrt{2}}{4} \\left(\\cos\\left(135^{\\circ}\\right) + i \\sin\\left(135^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(3+4i,3)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(3 + 4i, 3\\right)",
+        "text": "-117 + 44i",
+        "tex": "-117 + 44i",
+        "steps": [
+          {
+            "say": "The size is 5 and the angle is 53.130102°.",
+            "text": "5(cos(53.130102°) + i*sin(53.130102°))",
+            "tex": "5 \\left(\\cos\\left(53.130102^{\\circ}\\right) + i \\sin\\left(53.130102^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 3.",
+            "text": "5^3 = 125",
+            "tex": "5^{3} = 125"
+          },
+          {
+            "say": "The angle is taken 3 times: 159.39031°.",
+            "text": "125(cos(159.39031°) + i*sin(159.39031°))",
+            "tex": "125 \\left(\\cos\\left(159.39031^{\\circ}\\right) + i \\sin\\left(159.39031^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(cos(20°)+i*sin(20°),3)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right), 3\\right)",
+        "text": "1/2 + i*sqrt(3)/2",
+        "tex": "\\frac{1}{2} + \\frac{i \\sqrt{3}}{2}",
+        "decimal": "0.5 + 0.8660254038i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 20°.",
+            "text": "cos(20°) + i*sin(20°)",
+            "tex": "\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)"
+          },
+          {
+            "say": "The size gets the power 3.",
+            "text": "1^3 = 1",
+            "tex": "1^{3} = 1"
+          },
+          {
+            "say": "The angle is taken 3 times: 60°.",
+            "text": "cos(60°) + i*sin(60°)",
+            "tex": "\\cos\\left(60^{\\circ}\\right) + i \\sin\\left(60^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(cos(20°)+i*sin(20°),2)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right), 2\\right)",
+        "text": "cos(2pi/9) + i*sin(2pi/9)",
+        "tex": "\\cos\\left(\\frac{2 \\pi}{9}\\right) + i \\sin\\left(\\frac{2 \\pi}{9}\\right)",
+        "decimal": "0.7660444431 + 0.6427876097i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 20°.",
+            "text": "cos(20°) + i*sin(20°)",
+            "tex": "\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)"
+          },
+          {
+            "say": "The size gets the power 2.",
+            "text": "1^2 = 1",
+            "tex": "1^{2} = 1"
+          },
+          {
+            "say": "The angle is taken 2 times: 40°.",
+            "text": "cos(40°) + i*sin(40°)",
+            "tex": "\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(sqrt(3)+i,6)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(\\sqrt{3} + i, 6\\right)",
+        "text": "-64",
+        "tex": "-64",
+        "steps": [
+          {
+            "say": "The size is 2 and the angle is 30°.",
+            "text": "2(cos(30°) + i*sin(30°))",
+            "tex": "2 \\left(\\cos\\left(30^{\\circ}\\right) + i \\sin\\left(30^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 6.",
+            "text": "2^6 = 64",
+            "tex": "2^{6} = 64"
+          },
+          {
+            "say": "The angle is taken 6 times: 180°.",
+            "text": "64(cos(180°) + i*sin(180°))",
+            "tex": "64 \\left(\\cos\\left(180^{\\circ}\\right) + i \\sin\\left(180^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(8i,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(8i, 3\\right)",
+        "text": "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i",
+        "tex": "z = \\sqrt{3} + i \\text{ or } z = -\\sqrt{3} + i \\text{ or } z = -2i",
+        "decimal": "1.732050808 + i, -1.732050808 + i, -2i",
+        "steps": [
+          {
+            "say": "The size is 8 and the angle is 90°.",
+            "text": "8(cos(90°) + i*sin(90°))",
+            "tex": "8 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 3: 30°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "30°",
+              "1.732050808 + i"
+            ],
+            [
+              "150°",
+              "-1.732050808 + i"
+            ],
+            [
+              "270°",
+              "-2i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(-4,4)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(-4, 4\\right)",
+        "text": "z = 1 + i or z = -1 + i or z = -1 - i or z = 1 - i",
+        "tex": "z = 1 + i \\text{ or } z = -1 + i \\text{ or } z = -1 - i \\text{ or } z = 1 - i",
+        "steps": [
+          {
+            "say": "The size is 4 and the angle is 180°.",
+            "text": "4(cos(180°) + i*sin(180°))",
+            "tex": "4 \\left(\\cos\\left(180^{\\circ}\\right) + i \\sin\\left(180^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 4th root of the size is the size of every root.",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Divide the angle by 4: 45°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/4 = 90°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 4 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "45°",
+              "1 + i"
+            ],
+            [
+              "135°",
+              "-1 + i"
+            ],
+            [
+              "225°",
+              "-1 - i"
+            ],
+            [
+              "315°",
+              "1 - i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(1,5)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(1, 5\\right)",
+        "text": "z = 1 or z = cos(2pi/5) + i*sin(2pi/5) or z = cos(4pi/5) + i*sin(4pi/5) or z = cos(6pi/5) + i*sin(6pi/5) or z = cos(8pi/5) + i*sin(8pi/5)",
+        "tex": "z = 1 \\text{ or } z = \\cos\\left(\\frac{2 \\pi}{5}\\right) + i \\sin\\left(\\frac{2 \\pi}{5}\\right) \\text{ or } z = \\cos\\left(\\frac{4 \\pi}{5}\\right) + i \\sin\\left(\\frac{4 \\pi}{5}\\right) \\text{ or } z = \\cos\\left(\\frac{6 \\pi}{5}\\right) + i \\sin\\left(\\frac{6 \\pi}{5}\\right) \\text{ or } z = \\cos\\left(\\frac{8 \\pi}{5}\\right) + i \\sin\\left(\\frac{8 \\pi}{5}\\right)",
+        "decimal": "1, 0.3090169944 + 0.9510565163i, -0.8090169944 + 0.5877852523i, -0.8090169944 - 0.5877852523i, 0.3090169944 - 0.9510565163i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 0°.",
+            "text": "cos(0°) + i*sin(0°)",
+            "tex": "\\cos\\left(0^{\\circ}\\right) + i \\sin\\left(0^{\\circ}\\right)"
+          },
+          {
+            "say": "The 5th root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 5: 0°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/5 = 72°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 5 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "0°",
+              "1"
+            ],
+            [
+              "72°",
+              "0.3090169944 + 0.9510565163i"
+            ],
+            [
+              "144°",
+              "-0.8090169944 + 0.5877852523i"
+            ],
+            [
+              "216°",
+              "-0.8090169944 - 0.5877852523i"
+            ],
+            [
+              "288°",
+              "0.3090169944 - 0.9510565163i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(1,8)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(1, 8\\right)",
+        "text": "z = 1 or z = sqrt(2)/2 + i*sqrt(2)/2 or z = i or z = -sqrt(2)/2 + i*sqrt(2)/2 or z = -1 or z = -sqrt(2)/2 - i*sqrt(2)/2 or z = -i or z = sqrt(2)/2 - i*sqrt(2)/2",
+        "tex": "z = 1 \\text{ or } z = \\frac{\\sqrt{2}}{2} + \\frac{i \\sqrt{2}}{2} \\text{ or } z = i \\text{ or } z = -\\frac{\\sqrt{2}}{2} + \\frac{i \\sqrt{2}}{2} \\text{ or } z = -1 \\text{ or } z = -\\frac{\\sqrt{2}}{2} - \\frac{i \\sqrt{2}}{2} \\text{ or } z = -i \\text{ or } z = \\frac{\\sqrt{2}}{2} - \\frac{i \\sqrt{2}}{2}",
+        "decimal": "1, 0.7071067812 + 0.7071067812i, i, -0.7071067812 + 0.7071067812i, -1, -0.7071067812 - 0.7071067812i, -i, 0.7071067812 - 0.7071067812i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 0°.",
+            "text": "cos(0°) + i*sin(0°)",
+            "tex": "\\cos\\left(0^{\\circ}\\right) + i \\sin\\left(0^{\\circ}\\right)"
+          },
+          {
+            "say": "The 8th root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 8: 0°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/8 = 45°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 8 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "0°",
+              "1"
+            ],
+            [
+              "45°",
+              "0.7071067812 + 0.7071067812i"
+            ],
+            [
+              "90°",
+              "i"
+            ],
+            [
+              "135°",
+              "-0.7071067812 + 0.7071067812i"
+            ],
+            [
+              "180°",
+              "-1"
+            ],
+            [
+              "225°",
+              "-0.7071067812 - 0.7071067812i"
+            ],
+            [
+              "270°",
+              "-i"
+            ],
+            [
+              "315°",
+              "0.7071067812 - 0.7071067812i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(3+4i,2)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(3 + 4i, 2\\right)",
+        "text": "z = 2 + i or z = -2 - i",
+        "tex": "z = 2 + i \\text{ or } z = -2 - i",
+        "steps": [
+          {
+            "say": "The size is 5 and the angle is 53.130102°.",
+            "text": "5(cos(53.130102°) + i*sin(53.130102°))",
+            "tex": "5 \\left(\\cos\\left(53.130102^{\\circ}\\right) + i \\sin\\left(53.130102^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "sqrt(5)",
+            "tex": "\\sqrt{5}"
+          },
+          {
+            "say": "Divide the angle by 2: 26.565051°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "26.565051°",
+              "2 + i"
+            ],
+            [
+              "206.56505°",
+              "-2 - i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(1+2i,2)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(1 + 2i, 2\\right)",
+        "text": "z = sqrt(2)*sqrt(1 + sqrt(5))/2 + i*sqrt(2)*sqrt(sqrt(5) - 1)/2 or z = -sqrt(2)*sqrt(1 + sqrt(5))/2 - i*sqrt(2)*sqrt(sqrt(5) - 1)/2",
+        "tex": "z = \\frac{\\sqrt{2} \\cdot \\sqrt{1 + \\sqrt{5}}}{2} + \\frac{i \\sqrt{2} \\cdot \\sqrt{\\sqrt{5} - 1}}{2} \\text{ or } z = -\\frac{\\sqrt{2} \\cdot \\sqrt{1 + \\sqrt{5}}}{2} - \\frac{i \\sqrt{2} \\cdot \\sqrt{\\sqrt{5} - 1}}{2}",
+        "decimal": "1.27201965 + 0.7861513778i, -1.27201965 - 0.7861513778i",
+        "steps": [
+          {
+            "say": "The size is sqrt(5) and the angle is 63.434949°.",
+            "text": "sqrt(5)(cos(63.434949°) + i*sin(63.434949°))",
+            "tex": "\\sqrt{5} \\left(\\cos\\left(63.434949^{\\circ}\\right) + i \\sin\\left(63.434949^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "5^(1/4)",
+            "tex": "5^{\\frac{1}{4}}"
+          },
+          {
+            "say": "Divide the angle by 2: 31.717474°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "31.717474°",
+              "1.27201965 + 0.7861513778i"
+            ],
+            [
+              "211.71747°",
+              "-1.27201965 - 0.7861513778i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(2+11i,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(2 + 11i, 3\\right)",
+        "text": "z = 2 + i or z = -1 - sqrt(3)/2 + i*(sqrt(3) - 1/2) or z = -1 + sqrt(3)/2 + i*(-1/2 - sqrt(3))",
+        "tex": "z = 2 + i \\text{ or } z = -1 - \\frac{\\sqrt{3}}{2} + i \\left(\\sqrt{3} - \\frac{1}{2}\\right) \\text{ or } z = -1 + \\frac{\\sqrt{3}}{2} + i \\left(-\\frac{1}{2} - \\sqrt{3}\\right)",
+        "decimal": "2 + i, -1.866025404 + 1.232050808i, -0.1339745962 - 2.232050808i",
+        "steps": [
+          {
+            "say": "The size is 5sqrt(5) and the angle is 79.695154°.",
+            "text": "5sqrt(5)(cos(79.695154°) + i*sin(79.695154°))",
+            "tex": "5 \\sqrt{5} \\left(\\cos\\left(79.695154^{\\circ}\\right) + i \\sin\\left(79.695154^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "sqrt(5)",
+            "tex": "\\sqrt{5}"
+          },
+          {
+            "say": "Divide the angle by 3: 26.565051°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "26.565051°",
+              "2 + i"
+            ],
+            [
+              "146.56505°",
+              "-1.866025404 + 1.232050808i"
+            ],
+            [
+              "266.56505°",
+              "-0.1339745962 - 2.232050808i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(1+i,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(1 + i, 3\\right)",
+        "text": "z = cbrt(4)/4 + sqrt(3)*cbrt(4)/4 + i*(sqrt(3)*cbrt(4)/4 - cbrt(4)/4) or z = -cbrt(4)/2 + i*cbrt(4)/2 or z = cbrt(4)/4 - sqrt(3)*cbrt(4)/4 + i*(-cbrt(4)/4 - sqrt(3)*cbrt(4)/4)",
+        "tex": "z = \\frac{\\sqrt[3]{4}}{4} + \\frac{\\sqrt{3} \\cdot \\sqrt[3]{4}}{4} + i \\left(\\frac{\\sqrt{3} \\cdot \\sqrt[3]{4}}{4} - \\frac{\\sqrt[3]{4}}{4}\\right) \\text{ or } z = -\\frac{\\sqrt[3]{4}}{2} + \\frac{i \\sqrt[3]{4}}{2} \\text{ or } z = \\frac{\\sqrt[3]{4}}{4} - \\frac{\\sqrt{3} \\cdot \\sqrt[3]{4}}{4} + i \\left(-\\frac{\\sqrt[3]{4}}{4} - \\frac{\\sqrt{3} \\cdot \\sqrt[3]{4}}{4}\\right)",
+        "decimal": "1.084215081 + 0.2905145555i, -0.793700526 + 0.793700526i, -0.2905145555 - 1.084215081i",
+        "steps": [
+          {
+            "say": "The size is sqrt(2) and the angle is 45°.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2^(1/6)",
+            "tex": "2^{\\frac{1}{6}}"
+          },
+          {
+            "say": "Divide the angle by 3: 15°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "15°",
+              "1.084215081 + 0.2905145555i"
+            ],
+            [
+              "135°",
+              "-0.793700526 + 0.793700526i"
+            ],
+            [
+              "255°",
+              "-0.2905145555 - 1.084215081i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(1+2i,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(1 + 2i, 3\\right)",
+        "text": "z = 1.219616508 + 0.4717112678i or z = -1.018322195 + 0.8203632449i or z = -0.2012943128 - 1.292074513i",
+        "tex": "z = 1.219616508 + 0.4717112678i \\text{ or } z = -1.018322195 + 0.8203632449i \\text{ or } z = -0.2012943128 - 1.292074513i",
+        "steps": [
+          {
+            "say": "The size is sqrt(5) and the angle is 63.434949°.",
+            "text": "sqrt(5)(cos(63.434949°) + i*sin(63.434949°))",
+            "tex": "\\sqrt{5} \\left(\\cos\\left(63.434949^{\\circ}\\right) + i \\sin\\left(63.434949^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "5^(1/6)",
+            "tex": "5^{\\frac{1}{6}}"
+          },
+          {
+            "say": "Divide the angle by 3: 21.144983°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "21.144983°",
+              "1.219616508 + 0.4717112678i"
+            ],
+            [
+              "141.14498°",
+              "-1.018322195 + 0.8203632449i"
+            ],
+            [
+              "261.14498°",
+              "-0.2012943128 - 1.292074513i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(-8,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(-8, 3\\right)",
+        "text": "z = 1 + i*sqrt(3) or z = -2 or z = 1 - i*sqrt(3)",
+        "tex": "z = 1 + i \\sqrt{3} \\text{ or } z = -2 \\text{ or } z = 1 - i \\sqrt{3}",
+        "decimal": "1 + 1.732050808i, -2, 1 - 1.732050808i",
+        "steps": [
+          {
+            "say": "The size is 8 and the angle is 180°.",
+            "text": "8(cos(180°) + i*sin(180°))",
+            "tex": "8 \\left(\\cos\\left(180^{\\circ}\\right) + i \\sin\\left(180^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 3: 60°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "60°",
+              "1 + 1.732050808i"
+            ],
+            [
+              "180°",
+              "-2"
+            ],
+            [
+              "300°",
+              "1 - 1.732050808i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(32,5)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(32, 5\\right)",
+        "text": "z = 2 or z = 2cos(2pi/5) + 2i*sin(2pi/5) or z = 2cos(4pi/5) + 2i*sin(4pi/5) or z = 2cos(6pi/5) + 2i*sin(6pi/5) or z = 2cos(8pi/5) + 2i*sin(8pi/5)",
+        "tex": "z = 2 \\text{ or } z = 2 \\cos\\left(\\frac{2 \\pi}{5}\\right) + 2i \\sin\\left(\\frac{2 \\pi}{5}\\right) \\text{ or } z = 2 \\cos\\left(\\frac{4 \\pi}{5}\\right) + 2i \\sin\\left(\\frac{4 \\pi}{5}\\right) \\text{ or } z = 2 \\cos\\left(\\frac{6 \\pi}{5}\\right) + 2i \\sin\\left(\\frac{6 \\pi}{5}\\right) \\text{ or } z = 2 \\cos\\left(\\frac{8 \\pi}{5}\\right) + 2i \\sin\\left(\\frac{8 \\pi}{5}\\right)",
+        "decimal": "2, 0.6180339887 + 1.902113033i, -1.618033989 + 1.175570505i, -1.618033989 - 1.175570505i, 0.6180339887 - 1.902113033i",
+        "steps": [
+          {
+            "say": "The size is 32 and the angle is 0°.",
+            "text": "32(cos(0°) + i*sin(0°))",
+            "tex": "32 \\left(\\cos\\left(0^{\\circ}\\right) + i \\sin\\left(0^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 5th root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 5: 0°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/5 = 72°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 5 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "0°",
+              "2"
+            ],
+            [
+              "72°",
+              "0.6180339887 + 1.902113033i"
+            ],
+            [
+              "144°",
+              "-1.618033989 + 1.175570505i"
+            ],
+            [
+              "216°",
+              "-1.618033989 - 1.175570505i"
+            ],
+            [
+              "288°",
+              "0.6180339887 - 1.902113033i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(16,1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The order of a root goes from 2 to 24 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "roots(0,2)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(0, 2\\right)",
+        "text": "z = 0",
+        "tex": "z = 0",
+        "note": "0 is the only number with one root."
+      }
+    },
+    {
+      "line": "norm([1,-2,2])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[1, -2, 2\\right]\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt(1^2 + (-2)^2 + 2^2)",
+            "tex": "\\sqrt{1^{2} + \\left(-2\\right)^{2} + 2^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "unit([3,4])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[3, 4\\right]\\right)",
+        "text": "[3/5, 4/5]",
+        "tex": "\\left[\\frac{3}{5}, \\frac{4}{5}\\right]",
+        "decimal": "0.6, 0.8",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(3^2 + 4^2)",
+            "tex": "\\sqrt{3^{2} + 4^{2}}"
+          },
+          {
+            "say": "Divide each part by 5."
+          }
+        ]
+      }
+    },
+    {
+      "line": "angle([1,2],[3,-1])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[1, 2\\right], \\left[3, -1\\right]\\right)",
+        "text": "acos(sqrt(2)/10)",
+        "tex": "\\cos^{-1}\\left(\\frac{\\sqrt{2}}{10}\\right)",
+        "decimal": "1.428899272",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "1*3 + 2(-1) = 1",
+            "tex": "1 \\cdot 3 + 2 \\left(-1\\right) = 1"
+          },
+          {
+            "say": "The lengths are sqrt(5) and sqrt(10)."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "1/(sqrt(5)*sqrt(10))",
+            "tex": "\\frac{1}{\\sqrt{5} \\cdot \\sqrt{10}}"
+          }
+        ],
+        "note": "In degrees, it is about 81.869898°."
+      }
+    },
+    {
+      "line": "angle([1,0],[1,1])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[1, 0\\right], \\left[1, 1\\right]\\right)",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "1*1 + 0*1 = 1",
+            "tex": "1 \\cdot 1 + 0 \\cdot 1 = 1"
+          },
+          {
+            "say": "The lengths are 1 and sqrt(2)."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "1/sqrt(2)",
+            "tex": "\\frac{1}{\\sqrt{2}}"
+          }
+        ],
+        "note": "In degrees, it is 45°."
+      }
+    },
+    {
+      "line": "dot([2,3],[-3,2])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[2, 3\\right], \\left[-3, 2\\right]\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "2(-3) + 3*2",
+            "tex": "2 \\left(-3\\right) + 3 \\cdot 2"
+          }
+        ],
+        "note": "It is 0, so the vectors are perpendicular."
+      }
+    },
+    {
+      "line": "proj([3,4],[1,1])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[3, 4\\right], \\left[1, 1\\right]\\right)",
+        "text": "[7/2, 7/2]",
+        "tex": "\\left[\\frac{7}{2}, \\frac{7}{2}\\right]",
+        "decimal": "3.5, 3.5",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "3*1 + 4*1 = 7",
+            "tex": "3 \\cdot 1 + 4 \\cdot 1 = 7"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "1*1 + 1*1 = 2",
+            "tex": "1 \\cdot 1 + 1 \\cdot 1 = 2"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, 7/2.",
+            "text": "7/2",
+            "tex": "\\frac{7}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "norm([a,b])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[a, b\\right]\\right)",
+        "text": "sqrt(a^2 + b^2)",
+        "tex": "\\sqrt{a^{2} + b^{2}}",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt(a^2 + b^2)",
+            "tex": "\\sqrt{a^{2} + b^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "norm([1+i,2])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[1 + i, 2\\right]\\right)",
+        "text": "sqrt(6)",
+        "tex": "\\sqrt{6}",
+        "decimal": "2.449489743"
+      }
+    },
+    {
+      "line": "polar(10^400+i)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large for a decimal.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "roots(10^400,2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large for a decimal.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "roots(10^400*i+1,2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large for a decimal.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "roots(10^400+10^400*i,3)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large for a decimal.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "roots(-1,24)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(-1, 24\\right)",
+        "text": "z = cos(pi/24) + i*sin(pi/24) or z = cos(pi/8) + i*sin(pi/8) or z = cos(5pi/24) + i*sin(5pi/24) or z = cos(7pi/24) + i*sin(7pi/24) or z = cos(3pi/8) + i*sin(3pi/8) or z = cos(11pi/24) + i*sin(11pi/24) or z = cos(13pi/24) + i*sin(13pi/24) or z = cos(5pi/8) + i*sin(5pi/8) or z = cos(17pi/24) + i*sin(17pi/24) or z = cos(19pi/24) + i*sin(19pi/24) or z = cos(7pi/8) + i*sin(7pi/8) or z = cos(23pi/24) + i*sin(23pi/24) or z = cos(25pi/24) + i*sin(25pi/24) or z = cos(9pi/8) + i*sin(9pi/8) or z = cos(29pi/24) + i*sin(29pi/24) or z = cos(31pi/24) + i*sin(31pi/24) or z = cos(11pi/8) + i*sin(11pi/8) or z = cos(35pi/24) + i*sin(35pi/24) or z = cos(37pi/24) + i*sin(37pi/24) or z = cos(13pi/8) + i*sin(13pi/8) or z = cos(41pi/24) + i*sin(41pi/24) or z = cos(43pi/24) + i*sin(43pi/24) or z = cos(15pi/8) + i*sin(15pi/8) or z = cos(47pi/24) + i*sin(47pi/24)",
+        "tex": "z = \\cos\\left(\\frac{\\pi}{24}\\right) + i \\sin\\left(\\frac{\\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{\\pi}{8}\\right) + i \\sin\\left(\\frac{\\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{5 \\pi}{24}\\right) + i \\sin\\left(\\frac{5 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{7 \\pi}{24}\\right) + i \\sin\\left(\\frac{7 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{3 \\pi}{8}\\right) + i \\sin\\left(\\frac{3 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{11 \\pi}{24}\\right) + i \\sin\\left(\\frac{11 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{13 \\pi}{24}\\right) + i \\sin\\left(\\frac{13 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{5 \\pi}{8}\\right) + i \\sin\\left(\\frac{5 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{17 \\pi}{24}\\right) + i \\sin\\left(\\frac{17 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{19 \\pi}{24}\\right) + i \\sin\\left(\\frac{19 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{7 \\pi}{8}\\right) + i \\sin\\left(\\frac{7 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{23 \\pi}{24}\\right) + i \\sin\\left(\\frac{23 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{25 \\pi}{24}\\right) + i \\sin\\left(\\frac{25 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{9 \\pi}{8}\\right) + i \\sin\\left(\\frac{9 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{29 \\pi}{24}\\right) + i \\sin\\left(\\frac{29 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{31 \\pi}{24}\\right) + i \\sin\\left(\\frac{31 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{11 \\pi}{8}\\right) + i \\sin\\left(\\frac{11 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{35 \\pi}{24}\\right) + i \\sin\\left(\\frac{35 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{37 \\pi}{24}\\right) + i \\sin\\left(\\frac{37 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{13 \\pi}{8}\\right) + i \\sin\\left(\\frac{13 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{41 \\pi}{24}\\right) + i \\sin\\left(\\frac{41 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{43 \\pi}{24}\\right) + i \\sin\\left(\\frac{43 \\pi}{24}\\right) \\text{ or } z = \\cos\\left(\\frac{15 \\pi}{8}\\right) + i \\sin\\left(\\frac{15 \\pi}{8}\\right) \\text{ or } z = \\cos\\left(\\frac{47 \\pi}{24}\\right) + i \\sin\\left(\\frac{47 \\pi}{24}\\right)",
+        "decimal": "0.9914448614 + 0.1305261922i, 0.9238795325 + 0.3826834324i, 0.7933533403 + 0.608761429i, 0.608761429 + 0.7933533403i, 0.3826834324 + 0.9238795325i, 0.1305261922 + 0.9914448614i, -0.1305261922 + 0.9914448614i, -0.3826834324 + 0.9238795325i, -0.608761429 + 0.7933533403i, -0.7933533403 + 0.608761429i, -0.9238795325 + 0.3826834324i, -0.9914448614 + 0.1305261922i, -0.9914448614 - 0.1305261922i, -0.9238795325 - 0.3826834324i, -0.7933533403 - 0.608761429i, -0.608761429 - 0.7933533403i, -0.3826834324 - 0.9238795325i, -0.1305261922 - 0.9914448614i, 0.1305261922 - 0.9914448614i, 0.3826834324 - 0.9238795325i, 0.608761429 - 0.7933533403i, 0.7933533403 - 0.608761429i, 0.9238795325 - 0.3826834324i, 0.9914448614 - 0.1305261922i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 180°.",
+            "text": "cos(180°) + i*sin(180°)",
+            "tex": "\\cos\\left(180^{\\circ}\\right) + i \\sin\\left(180^{\\circ}\\right)"
+          },
+          {
+            "say": "The 24th root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 24: 7.5°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/24 = 15°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 24 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "7.5°",
+              "0.9914448614 + 0.1305261922i"
+            ],
+            [
+              "22.5°",
+              "0.9238795325 + 0.3826834324i"
+            ],
+            [
+              "37.5°",
+              "0.7933533403 + 0.608761429i"
+            ],
+            [
+              "52.5°",
+              "0.608761429 + 0.7933533403i"
+            ],
+            [
+              "67.5°",
+              "0.3826834324 + 0.9238795325i"
+            ],
+            [
+              "82.5°",
+              "0.1305261922 + 0.9914448614i"
+            ],
+            [
+              "97.5°",
+              "-0.1305261922 + 0.9914448614i"
+            ],
+            [
+              "112.5°",
+              "-0.3826834324 + 0.9238795325i"
+            ],
+            [
+              "127.5°",
+              "-0.608761429 + 0.7933533403i"
+            ],
+            [
+              "142.5°",
+              "-0.7933533403 + 0.608761429i"
+            ],
+            [
+              "157.5°",
+              "-0.9238795325 + 0.3826834324i"
+            ],
+            [
+              "172.5°",
+              "-0.9914448614 + 0.1305261922i"
+            ],
+            [
+              "187.5°",
+              "-0.9914448614 - 0.1305261922i"
+            ],
+            [
+              "202.5°",
+              "-0.9238795325 - 0.3826834324i"
+            ],
+            [
+              "217.5°",
+              "-0.7933533403 - 0.608761429i"
+            ],
+            [
+              "232.5°",
+              "-0.608761429 - 0.7933533403i"
+            ],
+            [
+              "247.5°",
+              "-0.3826834324 - 0.9238795325i"
+            ],
+            [
+              "262.5°",
+              "-0.1305261922 - 0.9914448614i"
+            ],
+            [
+              "277.5°",
+              "0.1305261922 - 0.9914448614i"
+            ],
+            [
+              "292.5°",
+              "0.3826834324 - 0.9238795325i"
+            ],
+            [
+              "307.5°",
+              "0.608761429 - 0.7933533403i"
+            ],
+            [
+              "322.5°",
+              "0.7933533403 - 0.608761429i"
+            ],
+            [
+              "337.5°",
+              "0.9238795325 - 0.3826834324i"
+            ],
+            [
+              "352.5°",
+              "0.9914448614 - 0.1305261922i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "polar(pi+i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\pi + i\\right)",
+        "text": "[sqrt(1 + pi^2), atan(1/pi)]",
+        "tex": "\\left[\\sqrt{1 + \\pi^{2}}, \\tan^{-1}\\left(\\frac{1}{\\pi}\\right)\\right]",
+        "decimal": "3.296908309, 0.3081690711",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(pi^2 + 1^2)",
+            "tex": "\\sqrt{\\pi^{2} + 1^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "1/pi",
+            "tex": "\\frac{1}{\\pi}"
+          },
+          {
+            "say": "The inverse tangent gives 17.656787°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "sqrt(1 + pi^2)(cos(17.656787°) + i*sin(17.656787°))",
+            "tex": "\\sqrt{1 + \\pi^{2}} \\left(\\cos\\left(17.656787^{\\circ}\\right) + i \\sin\\left(17.656787^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about 17.656787°."
+      }
+    },
+    {
+      "line": "|[x,3]|",
+      "result": {
+        "typed": "\\left|\\left[x, 3\\right]\\right|",
+        "text": "sqrt(x^2 + 9)",
+        "tex": "\\sqrt{x^{2} + 9}"
+      }
+    },
+    {
+      "line": "abs([1,2])^2",
+      "result": {
+        "typed": "\\left|\\left[1, 2\\right]\\right|^{2}",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "roots(0,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(0, 3\\right)",
+        "text": "z = 0",
+        "tex": "z = 0",
+        "note": "0 is the only number with one root."
+      }
+    },
+    {
+      "line": "demoivre(0,3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "0 has no angle.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "roots(2,3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(2, 3\\right)",
+        "text": "z = cbrt(2) or z = -cbrt(2)/2 + i*sqrt(3)*cbrt(2)/2 or z = -cbrt(2)/2 - i*sqrt(3)*cbrt(2)/2",
+        "tex": "z = \\sqrt[3]{2} \\text{ or } z = -\\frac{\\sqrt[3]{2}}{2} + \\frac{i \\sqrt{3} \\cdot \\sqrt[3]{2}}{2} \\text{ or } z = -\\frac{\\sqrt[3]{2}}{2} - \\frac{i \\sqrt{3} \\cdot \\sqrt[3]{2}}{2}",
+        "decimal": "1.25992105, -0.6299605249 + 1.091123636i, -0.6299605249 - 1.091123636i",
+        "steps": [
+          {
+            "say": "The size is 2 and the angle is 0°.",
+            "text": "2(cos(0°) + i*sin(0°))",
+            "tex": "2 \\left(\\cos\\left(0^{\\circ}\\right) + i \\sin\\left(0^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "cbrt(2)",
+            "tex": "\\sqrt[3]{2}"
+          },
+          {
+            "say": "Divide the angle by 3: 0°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "0°",
+              "1.259921"
+            ],
+            [
+              "120°",
+              "-0.6299605249 + 1.091123636i"
+            ],
+            [
+              "240°",
+              "-0.6299605249 - 1.091123636i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(5i,7)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(5i, 7\\right)",
+        "text": "z = 5^(1/7)*cos(pi/14) + i*5^(1/7)*sin(pi/14) or z = 5^(1/7)*cos(5pi/14) + i*5^(1/7)*sin(5pi/14) or z = 5^(1/7)*cos(9pi/14) + i*5^(1/7)*sin(9pi/14) or z = 5^(1/7)*cos(13pi/14) + i*5^(1/7)*sin(13pi/14) or z = 5^(1/7)*cos(17pi/14) + i*5^(1/7)*sin(17pi/14) or z = -i*5^(1/7) or z = 5^(1/7)*cos(25pi/14) + i*5^(1/7)*sin(25pi/14)",
+        "tex": "z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{\\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{\\pi}{14}\\right) \\text{ or } z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{5 \\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{5 \\pi}{14}\\right) \\text{ or } z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{9 \\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{9 \\pi}{14}\\right) \\text{ or } z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{13 \\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{13 \\pi}{14}\\right) \\text{ or } z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{17 \\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{17 \\pi}{14}\\right) \\text{ or } z = -i \\cdot 5^{\\frac{1}{7}} \\text{ or } z = 5^{\\frac{1}{7}} \\cos\\left(\\frac{25 \\pi}{14}\\right) + i \\cdot 5^{\\frac{1}{7}} \\sin\\left(\\frac{25 \\pi}{14}\\right)",
+        "decimal": "1.226945754 + 0.2800423619i, 0.5460422304 + 1.133868375i, -0.5460422304 + 1.133868375i, -1.226945754 + 0.2800423619i, -0.9839341003 - 0.7846612614i, -1.258498951i, 0.9839341003 - 0.7846612614i",
+        "steps": [
+          {
+            "say": "The size is 5 and the angle is 90°.",
+            "text": "5(cos(90°) + i*sin(90°))",
+            "tex": "5 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 7th root of the size is the size of every root.",
+            "text": "5^(1/7)",
+            "tex": "5^{\\frac{1}{7}}"
+          },
+          {
+            "say": "Divide the angle by 7: 12.857143°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/7 = 51.428571°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 7 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "12.857143°",
+              "1.226945754 + 0.2800423619i"
+            ],
+            [
+              "64.285714°",
+              "0.5460422304 + 1.133868375i"
+            ],
+            [
+              "115.71429°",
+              "-0.5460422304 + 1.133868375i"
+            ],
+            [
+              "167.14286°",
+              "-1.226945754 + 0.2800423619i"
+            ],
+            [
+              "218.57143°",
+              "-0.9839341003 - 0.7846612614i"
+            ],
+            [
+              "270°",
+              "-1.258498951i"
+            ],
+            [
+              "321.42857°",
+              "0.9839341003 - 0.7846612614i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "z^2 = 3+4i",
+      "result": {
+        "typed": "z^{2} = 3 + 4i",
+        "text": "z = 2 + i or z = -2 - i",
+        "tex": "z = 2 + i \\text{ or } z = -2 - i",
+        "steps": [
+          {
+            "say": "The size is 5 and the angle is 53.130102°.",
+            "text": "5(cos(53.130102°) + i*sin(53.130102°))",
+            "tex": "5 \\left(\\cos\\left(53.130102^{\\circ}\\right) + i \\sin\\left(53.130102^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "sqrt(5)",
+            "tex": "\\sqrt{5}"
+          },
+          {
+            "say": "Divide the angle by 2: 26.565051°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "26.565051°",
+              "2 + i"
+            ],
+            [
+              "206.56505°",
+              "-2 - i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "z^2 = i",
+      "result": {
+        "typed": "z^{2} = i",
+        "text": "z = sqrt(2)/2 + i*sqrt(2)/2 or z = -sqrt(2)/2 - i*sqrt(2)/2",
+        "tex": "z = \\frac{\\sqrt{2}}{2} + \\frac{i \\sqrt{2}}{2} \\text{ or } z = -\\frac{\\sqrt{2}}{2} - \\frac{i \\sqrt{2}}{2}",
+        "decimal": "0.7071067812 + 0.7071067812i, -0.7071067812 - 0.7071067812i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 90°.",
+            "text": "cos(90°) + i*sin(90°)",
+            "tex": "\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 2: 45°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "45°",
+              "0.7071067812 + 0.7071067812i"
+            ],
+            [
+              "225°",
+              "-0.7071067812 - 0.7071067812i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "z^3 = 8i",
+      "result": {
+        "typed": "z^{3} = 8i",
+        "text": "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i",
+        "tex": "z = \\sqrt{3} + i \\text{ or } z = -\\sqrt{3} + i \\text{ or } z = -2i",
+        "decimal": "1.732050808 + i, -1.732050808 + i, -2i",
+        "steps": [
+          {
+            "say": "The size is 8 and the angle is 90°.",
+            "text": "8(cos(90°) + i*sin(90°))",
+            "tex": "8 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 3: 30°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "30°",
+              "1.732050808 + i"
+            ],
+            [
+              "150°",
+              "-1.732050808 + i"
+            ],
+            [
+              "270°",
+              "-2i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "z + 2 = 3i",
+      "result": {
+        "typed": "z + 2 = 3i",
+        "text": "z = -2 + 3i",
+        "tex": "z = -2 + 3i",
+        "steps": [
+          {
+            "say": "Get z on its own.",
+            "text": "z = -2 + 3i",
+            "tex": "z = -2 + 3i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "2i*z = 4",
+      "result": {
+        "typed": "2i z = 4",
+        "text": "z = -2i",
+        "tex": "z = -2i",
+        "steps": [
+          {
+            "say": "Get z on its own.",
+            "text": "z = -2i",
+            "tex": "z = -2i"
+          }
+        ]
+      }
+    },
+    {
+      "line": "z^2 = -4i",
+      "result": {
+        "typed": "z^{2} = -4i",
+        "text": "z = -sqrt(2) + i*sqrt(2) or z = sqrt(2) - i*sqrt(2)",
+        "tex": "z = -\\sqrt{2} + i \\sqrt{2} \\text{ or } z = \\sqrt{2} - i \\sqrt{2}",
+        "decimal": "-1.414213562 + 1.414213562i, 1.414213562 - 1.414213562i",
+        "steps": [
+          {
+            "say": "The size is 4 and the angle is 270°.",
+            "text": "4(cos(270°) + i*sin(270°))",
+            "tex": "4 \\left(\\cos\\left(270^{\\circ}\\right) + i \\sin\\left(270^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the angle by 2: 135°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "135°",
+              "-1.414213562 + 1.414213562i"
+            ],
+            [
+              "315°",
+              "1.414213562 - 1.414213562i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "z^2 = 4",
+      "result": {
+        "typed": "z^{2} = 4",
+        "text": "z = -2 or z = 2",
+        "tex": "z = -2 \\text{ or } z = 2",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "z^2 = 4",
+            "tex": "z^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "z = ±2",
+            "tex": "z = \\pm 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "z^4 = -4",
+      "result": {
+        "typed": "z^{4} = -4",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "No whole number and no fraction makes it 0, but it still splits.",
+            "text": "(z^2 + 2z + 2)(z^2 - 2z + 2) = 0",
+            "tex": "\\left(z^{2} + 2z + 2\\right) \\left(z^{2} - 2z + 2\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "z^2 - 2z + 2 = 0 or z^2 + 2z + 2 = 0",
+            "tex": "z^{2} - 2z + 2 = 0 \\text{ or } z^{2} + 2z + 2 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "z = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "z = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -2 and c = 2, so b^2 - 4ac = -4."
+          },
+          {
+            "say": "That is negative, and a negative number has no real square root, so no real number works."
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "z = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "z = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = 2 and c = 2, so b^2 - 4ac = -4."
+          },
+          {
+            "say": "That is negative, and a negative number has no real square root, so no real number works."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zeros(z^2-2i)",
+      "result": {
+        "typed": "\\operatorname{zeros}\\left(z^{2} - 2i\\right)",
+        "text": "z = 1 + i or z = -1 - i",
+        "tex": "z = 1 + i \\text{ or } z = -1 - i",
+        "steps": [
+          {
+            "say": "Get z^2 on its own.",
+            "text": "z^2 = 2i",
+            "tex": "z^{2} = 2i"
+          },
+          {
+            "say": "The size is 2 and the angle is 90°.",
+            "text": "2(cos(90°) + i*sin(90°))",
+            "tex": "2 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Divide the angle by 2: 45°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "45°",
+              "1 + i"
+            ],
+            [
+              "225°",
+              "-1 - i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "(z-1)^2 = 2i",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "z^2 + 2z = i",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "z^2 = a*i",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "i*z + 1 = i*z",
+      "result": {
+        "typed": "i z + 1 = i z",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "What is left is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "2z^3 + i = 5",
+      "result": {
+        "typed": "2z^{3} + i = 5",
+        "text": "z = -0.6037876081 + 1.225437107i or z = -0.7593658612 - 1.13561396i or z = 1.363153469 - 0.0898231463i",
+        "tex": "z = -0.6037876081 + 1.225437107i \\text{ or } z = -0.7593658612 - 1.13561396i \\text{ or } z = 1.363153469 - 0.0898231463i",
+        "steps": [
+          {
+            "say": "Get z^3 on its own.",
+            "text": "z^3 = 5/2 - i/2",
+            "tex": "z^{3} = \\frac{5}{2} - \\frac{i}{2}"
+          },
+          {
+            "say": "The size is sqrt(26)/2 and the angle is 348.69007°.",
+            "text": "(sqrt(26)/2)(cos(348.69007°) + i*sin(348.69007°))",
+            "tex": "\\frac{\\sqrt{26}}{2} \\left(\\cos\\left(348.69007^{\\circ}\\right) + i \\sin\\left(348.69007^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "416^(1/6)/2",
+            "tex": "\\frac{416^{\\frac{1}{6}}}{2}"
+          },
+          {
+            "say": "Divide the angle by 3: 116.23002°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "116.23002°",
+              "-0.6037876081 + 1.225437107i"
+            ],
+            [
+              "236.23002°",
+              "-0.7593658612 - 1.13561396i"
+            ],
+            [
+              "356.23002°",
+              "1.363153469 - 0.0898231463i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solve(z^2 = 1 + 2i, z)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(z^{2} = 1 + 2i, z\\right)",
+        "text": "z = sqrt(2)*sqrt(1 + sqrt(5))/2 + i*sqrt(2)*sqrt(sqrt(5) - 1)/2 or z = -sqrt(2)*sqrt(1 + sqrt(5))/2 - i*sqrt(2)*sqrt(sqrt(5) - 1)/2",
+        "tex": "z = \\frac{\\sqrt{2} \\cdot \\sqrt{1 + \\sqrt{5}}}{2} + \\frac{i \\sqrt{2} \\cdot \\sqrt{\\sqrt{5} - 1}}{2} \\text{ or } z = -\\frac{\\sqrt{2} \\cdot \\sqrt{1 + \\sqrt{5}}}{2} - \\frac{i \\sqrt{2} \\cdot \\sqrt{\\sqrt{5} - 1}}{2}",
+        "decimal": "1.27201965 + 0.7861513778i, -1.27201965 - 0.7861513778i",
+        "steps": [
+          {
+            "say": "The size is sqrt(5) and the angle is 63.434949°.",
+            "text": "sqrt(5)(cos(63.434949°) + i*sin(63.434949°))",
+            "tex": "\\sqrt{5} \\left(\\cos\\left(63.434949^{\\circ}\\right) + i \\sin\\left(63.434949^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "5^(1/4)",
+            "tex": "5^{\\frac{1}{4}}"
+          },
+          {
+            "say": "Divide the angle by 2: 31.717474°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "31.717474°",
+              "1.27201965 + 0.7861513778i"
+            ],
+            [
+              "211.71747°",
+              "-1.27201965 - 0.7861513778i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solve(z^2 = i, w)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "x^2 + i = i + 4",
+      "result": {
+        "typed": "x^{2} + i = i + 4",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
+          },
+          {
+            "say": "x = -2 does not work in the original equation, so it is left out."
+          },
+          {
+            "say": "x = 2 does not work in the original equation, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "z^5 = 1 + i",
+      "result": {
+        "typed": "z^{5} = 1 + i",
+        "text": "z = 2^(1/10)*cos(pi/20) + i*2^(1/10)*sin(pi/20) or z = 2^(1/10)*cos(9pi/20) + i*2^(1/10)*sin(9pi/20) or z = 2^(1/10)*cos(17pi/20) + i*2^(1/10)*sin(17pi/20) or z = -8^(1/5)/2 - i*8^(1/5)/2 or z = 2^(1/10)*cos(33pi/20) + i*2^(1/10)*sin(33pi/20)",
+        "tex": "z = 2^{\\frac{1}{10}} \\cos\\left(\\frac{\\pi}{20}\\right) + i \\cdot 2^{\\frac{1}{10}} \\sin\\left(\\frac{\\pi}{20}\\right) \\text{ or } z = 2^{\\frac{1}{10}} \\cos\\left(\\frac{9 \\pi}{20}\\right) + i \\cdot 2^{\\frac{1}{10}} \\sin\\left(\\frac{9 \\pi}{20}\\right) \\text{ or } z = 2^{\\frac{1}{10}} \\cos\\left(\\frac{17 \\pi}{20}\\right) + i \\cdot 2^{\\frac{1}{10}} \\sin\\left(\\frac{17 \\pi}{20}\\right) \\text{ or } z = -\\frac{8^{\\frac{1}{5}}}{2} - \\frac{i \\cdot 8^{\\frac{1}{5}}}{2} \\text{ or } z = 2^{\\frac{1}{10}} \\cos\\left(\\frac{33 \\pi}{20}\\right) + i \\cdot 2^{\\frac{1}{10}} \\sin\\left(\\frac{33 \\pi}{20}\\right)",
+        "decimal": "1.058578153 + 0.1676623083i, 0.1676623083 + 1.058578153i, -0.9549571476 + 0.4865749699i, -0.7578582833 - 0.7578582833i, 0.4865749699 - 0.9549571476i",
+        "steps": [
+          {
+            "say": "The size is sqrt(2) and the angle is 45°.",
+            "text": "sqrt(2)(cos(45°) + i*sin(45°))",
+            "tex": "\\sqrt{2} \\left(\\cos\\left(45^{\\circ}\\right) + i \\sin\\left(45^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 5th root of the size is the size of every root.",
+            "text": "2^(1/10)",
+            "tex": "2^{\\frac{1}{10}}"
+          },
+          {
+            "say": "Divide the angle by 5: 9°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/5 = 72°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 5 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "9°",
+              "1.058578153 + 0.1676623083i"
+            ],
+            [
+              "81°",
+              "0.1676623083 + 1.058578153i"
+            ],
+            [
+              "153°",
+              "-0.9549571476 + 0.4865749699i"
+            ],
+            [
+              "225°",
+              "-0.7578582833 - 0.7578582833i"
+            ],
+            [
+              "297°",
+              "0.4865749699 - 0.9549571476i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sin(z) = i",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "i = 2",
+      "result": {
+        "typed": "i = 2",
+        "text": "false",
+        "tex": "\\text{false}"
+      }
+    },
+    {
+      "line": "z^30 = i",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The order of a root goes from 2 to 24 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "w^2 = 3i",
+      "result": {
+        "typed": "w^{2} = 3i",
+        "text": "w = sqrt(6)/2 + i*sqrt(6)/2 or w = -sqrt(6)/2 - i*sqrt(6)/2",
+        "tex": "w = \\frac{\\sqrt{6}}{2} + \\frac{i \\sqrt{6}}{2} \\text{ or } w = -\\frac{\\sqrt{6}}{2} - \\frac{i \\sqrt{6}}{2}",
+        "decimal": "1.224744871 + 1.224744871i, -1.224744871 - 1.224744871i",
+        "steps": [
+          {
+            "say": "The size is 3 and the angle is 90°.",
+            "text": "3(cos(90°) + i*sin(90°))",
+            "tex": "3 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 2nd root of the size is the size of every root.",
+            "text": "sqrt(3)",
+            "tex": "\\sqrt{3}"
+          },
+          {
+            "say": "Divide the angle by 2: 45°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/2 = 180°."
+          }
+        ],
+        "note": "They lie opposite each other.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "45°",
+              "1.224744871 + 1.224744871i"
+            ],
+            [
+              "225°",
+              "-1.224744871 - 1.224744871i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "1/z = i",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "z^2 - 2i*z - 1 = 0",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves an equation with i in it only if there is one power of one letter.",
+        "hint": "Write it as a power of one letter, such as z^3 = 8i, or use roots, as in roots(3 + 4i, 2)."
+      }
+    },
+    {
+      "line": "|[-4, 2]-[-9, -4]|*2",
+      "result": {
+        "typed": "\\left|\\left[-4, 2\\right] - \\left[-9, -4\\right]\\right| \\cdot 2",
+        "text": "2sqrt(61)",
+        "tex": "2 \\sqrt{61}",
+        "decimal": "15.62049935"
+      }
+    },
+    {
+      "line": "proj([-6, -7, 1],[-4, 2, 8])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[-6, -7, 1\\right], \\left[-4, 2, 8\\right]\\right)",
+        "text": "[-6/7, 3/7, 12/7]",
+        "tex": "\\left[-\\frac{6}{7}, \\frac{3}{7}, \\frac{12}{7}\\right]",
+        "decimal": "-0.8571428571, 0.4285714286, 1.714285714",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "(-6)(-4) + (-7)*2 + 1*8 = 18",
+            "tex": "\\left(-6\\right) \\left(-4\\right) + \\left(-7\\right) \\cdot 2 + 1 \\cdot 8 = 18"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "(-4)(-4) + 2*2 + 8*8 = 84",
+            "tex": "\\left(-4\\right) \\left(-4\\right) + 2 \\cdot 2 + 8 \\cdot 8 = 84"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, 3/14.",
+            "text": "18/84",
+            "tex": "\\frac{18}{84}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|[1/2, -5]-[-6, 5]|*3",
+      "result": {
+        "typed": "\\left|\\left[\\frac{1}{2}, -5\\right] - \\left[-6, 5\\right]\\right| \\cdot 3",
+        "text": "3sqrt(569)/2",
+        "tex": "\\frac{3 \\sqrt{569}}{2}",
+        "decimal": "35.78058133"
+      }
+    },
+    {
+      "line": "angle([sqrt(2), pi],[4, a])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[\\sqrt{2}, \\pi\\right], \\left[4, a\\right]\\right)",
+        "text": "acos((pi*a + 4sqrt(2))/(sqrt(a^2 + 16)*sqrt(2 + pi^2)))",
+        "tex": "\\cos^{-1}\\left(\\frac{\\pi a + 4 \\sqrt{2}}{\\sqrt{a^{2} + 16} \\cdot \\sqrt{2 + \\pi^{2}}}\\right)"
+      }
+    },
+    {
+      "line": "polar(9-3i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(9 - 3i\\right)",
+        "text": "[3sqrt(10), -atan(1/3)]",
+        "tex": "\\left[3 \\sqrt{10}, -\\tan^{-1}\\left(\\frac{1}{3}\\right)\\right]",
+        "decimal": "9.486832981, -0.3217505544",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(9^2 + (-3)^2)",
+            "tex": "\\sqrt{9^{2} + \\left(-3\\right)^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "(-3)/9",
+            "tex": "\\frac{-3}{9}"
+          },
+          {
+            "say": "The inverse tangent gives -18.434949°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "3sqrt(10)(cos(-18.434949°) + i*sin(-18.434949°))",
+            "tex": "3 \\sqrt{10} \\left(\\cos\\left(-18.434949^{\\circ}\\right) + i \\sin\\left(-18.434949^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about -18.434949°. The same direction is 341.56505°."
+      }
+    },
+    {
+      "line": "unit([5, 8])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[5, 8\\right]\\right)",
+        "text": "[5sqrt(89)/89, 8sqrt(89)/89]",
+        "tex": "\\left[\\frac{5 \\sqrt{89}}{89}, \\frac{8 \\sqrt{89}}{89}\\right]",
+        "decimal": "0.52999894, 0.847998304",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(5^2 + 8^2)",
+            "tex": "\\sqrt{5^{2} + 8^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(89)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "dot([5, -7, -3],[-4, -2, 6])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[5, -7, -3\\right], \\left[-4, -2, 6\\right]\\right)",
+        "text": "-24",
+        "tex": "-24",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "5(-4) + (-7)(-2) + (-3)*6",
+            "tex": "5 \\left(-4\\right) + \\left(-7\\right) \\left(-2\\right) + \\left(-3\\right) \\cdot 6"
+          }
+        ],
+        "note": "It is negative, so the angle between them is more than 90°."
+      }
+    },
+    {
+      "line": "angle([0, -2],[9, -6])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[0, -2\\right], \\left[9, -6\\right]\\right)",
+        "text": "acos(2sqrt(13)/13)",
+        "tex": "\\cos^{-1}\\left(\\frac{2 \\sqrt{13}}{13}\\right)",
+        "decimal": "0.9827937232",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "0*9 + (-2)(-6) = 12",
+            "tex": "0 \\cdot 9 + \\left(-2\\right) \\left(-6\\right) = 12"
+          },
+          {
+            "say": "The lengths are 2 and 3sqrt(13)."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "12/(2(3sqrt(13)))",
+            "tex": "\\frac{12}{23 \\sqrt{13}}"
+          }
+        ],
+        "note": "In degrees, it is about 56.309932°."
+      }
+    },
+    {
+      "line": "angle([-1, -2, -9],[2.5, 7, 1])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[-1, -2, -9\\right], \\left[2.5, 7, 1\\right]\\right)",
+        "text": "acos(-17sqrt(86)/430)",
+        "tex": "\\cos^{-1}\\left(-\\frac{17 \\sqrt{86}}{430}\\right)",
+        "decimal": "1.946182059",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "(-1)(5/2) + (-2)*7 + (-9)*1 = -51/2",
+            "tex": "\\left(-1\\right) \\cdot \\frac{5}{2} + \\left(-2\\right) \\cdot 7 + \\left(-9\\right) \\cdot 1 = -\\frac{51}{2}"
+          },
+          {
+            "say": "The lengths are sqrt(86) and 15/2."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "(-51/2)/(sqrt(86)(15/2))",
+            "tex": "\\frac{-\\frac{51}{2}}{\\sqrt{86} \\cdot \\frac{15}{2}}"
+          }
+        ],
+        "note": "In degrees, it is about 111.50802°."
+      }
+    },
+    {
+      "line": "demoivre(-7+4i,2)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(-7 + 4i, 2\\right)",
+        "text": "33 - 56i",
+        "tex": "33 - 56i",
+        "steps": [
+          {
+            "say": "The size is sqrt(65) and the angle is 150.25512°.",
+            "text": "sqrt(65)(cos(150.25512°) + i*sin(150.25512°))",
+            "tex": "\\sqrt{65} \\left(\\cos\\left(150.25512^{\\circ}\\right) + i \\sin\\left(150.25512^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 2.",
+            "text": "sqrt(65)^2 = 65",
+            "tex": "\\sqrt{65}^{2} = 65"
+          },
+          {
+            "say": "The angle is taken 2 times: 300.51024°.",
+            "text": "65(cos(300.51024°) + i*sin(300.51024°))",
+            "tex": "65 \\left(\\cos\\left(300.51024^{\\circ}\\right) + i \\sin\\left(300.51024^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(0+9i,6)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(0 + 9i, 6\\right)",
+        "text": "z = sqrt(2)*cbrt(3)/4 + sqrt(2)*243^(1/6)/4 + i*(sqrt(2)*243^(1/6)/4 - sqrt(2)*cbrt(3)/4) or z = -sqrt(2)*cbrt(3)/4 + sqrt(2)*243^(1/6)/4 + i*(sqrt(2)*cbrt(3)/4 + sqrt(2)*243^(1/6)/4) or z = -sqrt(2)*cbrt(3)/2 + i*sqrt(2)*cbrt(3)/2 or z = -sqrt(2)*cbrt(3)/4 - sqrt(2)*243^(1/6)/4 + i*(sqrt(2)*cbrt(3)/4 - sqrt(2)*243^(1/6)/4) or z = sqrt(2)*cbrt(3)/4 - sqrt(2)*243^(1/6)/4 + i*(-sqrt(2)*cbrt(3)/4 - sqrt(2)*243^(1/6)/4) or z = sqrt(2)*cbrt(3)/2 - i*sqrt(2)*cbrt(3)/2",
+        "tex": "z = \\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} + \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4} + i \\left(\\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4} - \\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4}\\right) \\text{ or } z = -\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} + \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4} + i \\left(\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} + \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4}\\right) \\text{ or } z = -\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{2} + \\frac{i \\sqrt{2} \\cdot \\sqrt[3]{3}}{2} \\text{ or } z = -\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} - \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4} + i \\left(\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} - \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4}\\right) \\text{ or } z = \\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} - \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4} + i \\left(-\\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{4} - \\frac{\\sqrt{2} \\cdot 243^{\\frac{1}{6}}}{4}\\right) \\text{ or } z = \\frac{\\sqrt{2} \\cdot \\sqrt[3]{3}}{2} - \\frac{i \\sqrt{2} \\cdot \\sqrt[3]{3}}{2}",
+        "decimal": "1.393106108 + 0.3732816566i, 0.3732816566 + 1.393106108i, -1.019824451 + 1.019824451i, -1.393106108 - 0.3732816566i, -0.3732816566 - 1.393106108i, 1.019824451 - 1.019824451i",
+        "steps": [
+          {
+            "say": "The size is 9 and the angle is 90°.",
+            "text": "9(cos(90°) + i*sin(90°))",
+            "tex": "9 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 6th root of the size is the size of every root.",
+            "text": "cbrt(3)",
+            "tex": "\\sqrt[3]{3}"
+          },
+          {
+            "say": "Divide the angle by 6: 15°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/6 = 60°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 6 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "15°",
+              "1.393106108 + 0.3732816566i"
+            ],
+            [
+              "75°",
+              "0.3732816566 + 1.393106108i"
+            ],
+            [
+              "135°",
+              "-1.019824451 + 1.019824451i"
+            ],
+            [
+              "195°",
+              "-1.393106108 - 0.3732816566i"
+            ],
+            [
+              "255°",
+              "-0.3732816566 - 1.393106108i"
+            ],
+            [
+              "315°",
+              "1.019824451 - 1.019824451i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "proj([0, -7, 4],[-6, 4, -3/4])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[0, -7, 4\\right], \\left[-6, 4, -\\frac{3}{4}\\right]\\right)",
+        "text": "[2976/841, -1984/841, 372/841]",
+        "tex": "\\left[\\frac{2976}{841}, -\\frac{1984}{841}, \\frac{372}{841}\\right]",
+        "decimal": "3.538644471, -2.359096314, 0.4423305589",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "0(-6) + (-7)*4 + 4(-3/4) = -31",
+            "tex": "0 \\left(-6\\right) + \\left(-7\\right) \\cdot 4 + 4 \\left(-\\frac{3}{4}\\right) = -31"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "(-6)(-6) + 4*4 + (-3/4)(-3/4) = 841/16",
+            "tex": "\\left(-6\\right) \\left(-6\\right) + 4 \\cdot 4 + \\left(-\\frac{3}{4}\\right) \\left(-\\frac{3}{4}\\right) = \\frac{841}{16}"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, -496/841.",
+            "text": "(-31)/(841/16)",
+            "tex": "\\frac{-31}{\\frac{841}{16}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polar(3+7i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(3 + 7i\\right)",
+        "text": "[sqrt(58), atan(7/3)]",
+        "tex": "\\left[\\sqrt{58}, \\tan^{-1}\\left(\\frac{7}{3}\\right)\\right]",
+        "decimal": "7.615773106, 1.165904541",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(3^2 + 7^2)",
+            "tex": "\\sqrt{3^{2} + 7^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "7/3",
+            "tex": "\\frac{7}{3}"
+          },
+          {
+            "say": "The inverse tangent gives 66.801409°. The point is to the right of 0, so that is the angle."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "sqrt(58)(cos(66.801409°) + i*sin(66.801409°))",
+            "tex": "\\sqrt{58} \\left(\\cos\\left(66.801409^{\\circ}\\right) + i \\sin\\left(66.801409^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about 66.801409°."
+      }
+    },
+    {
+      "line": "unit([4, pi, -7])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[4, \\pi, -7\\right]\\right)",
+        "text": "[4/sqrt(65 + pi^2), pi/sqrt(65 + pi^2), -7/sqrt(65 + pi^2)]",
+        "tex": "\\left[\\frac{4}{\\sqrt{65 + \\pi^{2}}}, \\frac{\\pi}{\\sqrt{65 + \\pi^{2}}}, -\\frac{7}{\\sqrt{65 + \\pi^{2}}}\\right]",
+        "decimal": "0.462282254, 0.3630756333, -0.8089939445",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(4^2 + pi^2 + (-7)^2)",
+            "tex": "\\sqrt{4^{2} + \\pi^{2} + \\left(-7\\right)^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(65 + pi^2)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "unit([-8, 3])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[-8, 3\\right]\\right)",
+        "text": "[-8sqrt(73)/73, 3sqrt(73)/73]",
+        "tex": "\\left[-\\frac{8 \\sqrt{73}}{73}, \\frac{3 \\sqrt{73}}{73}\\right]",
+        "decimal": "-0.9363291776, 0.3511234416",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt((-8)^2 + 3^2)",
+            "tex": "\\sqrt{\\left(-8\\right)^{2} + 3^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(73)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "norm([-3/4, -4])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[-\\frac{3}{4}, -4\\right]\\right)",
+        "text": "sqrt(265)/4",
+        "tex": "\\frac{\\sqrt{265}}{4}",
+        "decimal": "4.069705149",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt((-3/4)^2 + (-4)^2)",
+            "tex": "\\sqrt{\\left(-\\frac{3}{4}\\right)^{2} + \\left(-4\\right)^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "frompolar(0,124°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(0, 124^{\\circ}\\right)",
+        "text": "[0, 0]",
+        "tex": "\\left[0, 0\\right]",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "0cos(124°)",
+            "tex": "0 \\cos\\left(124^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "0sin(124°)",
+            "tex": "0 \\sin\\left(124^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "unit([7, sqrt(2)])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[7, \\sqrt{2}\\right]\\right)",
+        "text": "[7sqrt(51)/51, sqrt(102)/51]",
+        "tex": "\\left[\\frac{7 \\sqrt{51}}{51}, \\frac{\\sqrt{102}}{51}\\right]",
+        "decimal": "0.9801960588, 0.1980295086",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(7^2 + sqrt(2)^2)",
+            "tex": "\\sqrt{7^{2} + \\sqrt{2}^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(51)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "angle([-5, 1/2, 4],[-7, -4, -2])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[-5, \\frac{1}{2}, 4\\right], \\left[-7, -4, -2\\right]\\right)",
+        "text": "acos(10sqrt(1265)/759)",
+        "tex": "\\cos^{-1}\\left(\\frac{10 \\sqrt{1265}}{759}\\right)",
+        "decimal": "1.083089515",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "(-5)(-7) + (1/2)(-4) + 4(-2) = 25",
+            "tex": "\\left(-5\\right) \\left(-7\\right) + \\frac{1}{2} \\left(-4\\right) + 4 \\left(-2\\right) = 25"
+          },
+          {
+            "say": "The lengths are sqrt(165)/2 and sqrt(69)."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "25/((sqrt(165)/2)*sqrt(69))",
+            "tex": "\\frac{25}{\\frac{\\sqrt{165}}{2} \\sqrt{69}}"
+          }
+        ],
+        "note": "In degrees, it is about 62.056458°."
+      }
+    },
+    {
+      "line": "dot([8, 0],[6, 1/2])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[8, 0\\right], \\left[6, \\frac{1}{2}\\right]\\right)",
+        "text": "48",
+        "tex": "48",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "8*6 + 0(1/2)",
+            "tex": "8 \\cdot 6 + 0 \\cdot \\frac{1}{2}"
+          }
+        ],
+        "note": "It is positive, so the angle between them is less than 90°."
+      }
+    },
+    {
+      "line": "polar([-1, a])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "|[-6, 7]-[3, -5]|*2",
+      "result": {
+        "typed": "\\left|\\left[-6, 7\\right] - \\left[3, -5\\right]\\right| \\cdot 2",
+        "text": "30",
+        "tex": "30"
+      }
+    },
+    {
+      "line": "demoivre(sqrt(2)-i,-1)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(\\sqrt{2} - i, -1\\right)",
+        "text": "sqrt(2)/3 + i/3",
+        "tex": "\\frac{\\sqrt{2}}{3} + \\frac{i}{3}",
+        "decimal": "0.4714045208 + 0.3333333333i",
+        "steps": [
+          {
+            "say": "The size is sqrt(3) and the angle is -35.26439°.",
+            "text": "sqrt(3)(cos(-35.26439°) + i*sin(-35.26439°))",
+            "tex": "\\sqrt{3} \\left(\\cos\\left(-35.26439^{\\circ}\\right) + i \\sin\\left(-35.26439^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power -1.",
+            "text": "sqrt(3)^(-1) = sqrt(3)/3",
+            "tex": "\\sqrt{3}^{-1} = \\frac{\\sqrt{3}}{3}"
+          },
+          {
+            "say": "The angle is taken -1 times: 35.26439°.",
+            "text": "(sqrt(3)/3)(cos(35.26439°) + i*sin(35.26439°))",
+            "tex": "\\frac{\\sqrt{3}}{3} \\left(\\cos\\left(35.26439^{\\circ}\\right) + i \\sin\\left(35.26439^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "unit([-7, -3, 3])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[-7, -3, 3\\right]\\right)",
+        "text": "[-7sqrt(67)/67, -3sqrt(67)/67, 3sqrt(67)/67]",
+        "tex": "\\left[-\\frac{7 \\sqrt{67}}{67}, -\\frac{3 \\sqrt{67}}{67}, \\frac{3 \\sqrt{67}}{67}\\right]",
+        "decimal": "-0.8551861105, -0.3665083331, 0.3665083331",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt((-7)^2 + (-3)^2 + 3^2)",
+            "tex": "\\sqrt{\\left(-7\\right)^{2} + \\left(-3\\right)^{2} + 3^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(67)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "norm([4, -2, -9])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[4, -2, -9\\right]\\right)",
+        "text": "sqrt(101)",
+        "tex": "\\sqrt{101}",
+        "decimal": "10.04987562",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt(4^2 + (-2)^2 + (-9)^2)",
+            "tex": "\\sqrt{4^{2} + \\left(-2\\right)^{2} + \\left(-9\\right)^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polar([7, 3])",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\left[7, 3\\right]\\right)",
+        "text": "[sqrt(58), atan(3/7)]",
+        "tex": "\\left[\\sqrt{58}, \\tan^{-1}\\left(\\frac{3}{7}\\right)\\right]",
+        "decimal": "7.615773106, 0.4048917863",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(7^2 + 3^2)",
+            "tex": "\\sqrt{7^{2} + 3^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "3/7",
+            "tex": "\\frac{3}{7}"
+          },
+          {
+            "say": "The inverse tangent gives 23.198591°. The point is to the right of 0, so that is the angle."
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about 23.198591°."
+      }
+    },
+    {
+      "line": "polar([7, 7])",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(\\left[7, 7\\right]\\right)",
+        "text": "[7sqrt(2), pi/4]",
+        "tex": "\\left[7 \\sqrt{2}, \\frac{\\pi}{4}\\right]",
+        "decimal": "9.899494937, 0.7853981634",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt(7^2 + 7^2)",
+            "tex": "\\sqrt{7^{2} + 7^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "7/7",
+            "tex": "\\frac{7}{7}"
+          },
+          {
+            "say": "The inverse tangent gives 45°. The point is to the right of 0, so that is the angle."
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is 45°."
+      }
+    },
+    {
+      "line": "roots(4-2i,8)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(4 - 2i, 8\\right)",
+        "text": "z = 0.9006661735 + 0.801882708i or z = 0.06985045836 + 1.203883859i or z = -0.801882708 + 0.9006661735i or z = -1.203883859 + 0.06985045836i or z = -0.9006661735 - 0.801882708i or z = -0.06985045836 - 1.203883859i or z = 0.801882708 - 0.9006661735i or z = 1.203883859 - 0.06985045836i",
+        "tex": "z = 0.9006661735 + 0.801882708i \\text{ or } z = 0.06985045836 + 1.203883859i \\text{ or } z = -0.801882708 + 0.9006661735i \\text{ or } z = -1.203883859 + 0.06985045836i \\text{ or } z = -0.9006661735 - 0.801882708i \\text{ or } z = -0.06985045836 - 1.203883859i \\text{ or } z = 0.801882708 - 0.9006661735i \\text{ or } z = 1.203883859 - 0.06985045836i",
+        "steps": [
+          {
+            "say": "The size is 2sqrt(5) and the angle is 333.43495°.",
+            "text": "2sqrt(5)(cos(333.43495°) + i*sin(333.43495°))",
+            "tex": "2 \\sqrt{5} \\left(\\cos\\left(333.43495^{\\circ}\\right) + i \\sin\\left(333.43495^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 8th root of the size is the size of every root.",
+            "text": "2^(1/8)*5^(1/16)",
+            "tex": "2^{\\frac{1}{8}} \\cdot 5^{\\frac{1}{16}}"
+          },
+          {
+            "say": "Divide the angle by 8: 41.679369°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/8 = 45°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 8 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "41.679369°",
+              "0.9006661735 + 0.801882708i"
+            ],
+            [
+              "86.679369°",
+              "0.06985045836 + 1.203883859i"
+            ],
+            [
+              "131.67937°",
+              "-0.801882708 + 0.9006661735i"
+            ],
+            [
+              "176.67937°",
+              "-1.203883859 + 0.06985045836i"
+            ],
+            [
+              "221.67937°",
+              "-0.9006661735 - 0.801882708i"
+            ],
+            [
+              "266.67937°",
+              "-0.06985045836 - 1.203883859i"
+            ],
+            [
+              "311.67937°",
+              "0.801882708 - 0.9006661735i"
+            ],
+            [
+              "356.67937°",
+              "1.203883859 - 0.06985045836i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arg(-6+5i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-6 + 5i\\right)",
+        "text": "pi - atan(5/6)",
+        "tex": "\\pi - \\tan^{-1}\\left(\\frac{5}{6}\\right)",
+        "decimal": "2.446854377"
+      }
+    },
+    {
+      "line": "demoivre(9-2i,4)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(9 - 2i, 4\\right)",
+        "text": "4633 - 5544i",
+        "tex": "4633 - 5544i",
+        "steps": [
+          {
+            "say": "The size is sqrt(85) and the angle is -12.528808°.",
+            "text": "sqrt(85)(cos(-12.528808°) + i*sin(-12.528808°))",
+            "tex": "\\sqrt{85} \\left(\\cos\\left(-12.528808^{\\circ}\\right) + i \\sin\\left(-12.528808^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The size gets the power 4.",
+            "text": "sqrt(85)^4 = 7225",
+            "tex": "\\sqrt{85}^{4} = 7225"
+          },
+          {
+            "say": "The angle is taken 4 times: -50.115231°. That is the same direction as 309.88477°.",
+            "text": "7225(cos(309.88477°) + i*sin(309.88477°))",
+            "tex": "7225 \\left(\\cos\\left(309.88477^{\\circ}\\right) + i \\sin\\left(309.88477^{\\circ}\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "proj([-3, 8, -8],[2, 2.5, 1/2])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[-3, 8, -8\\right], \\left[2, 2.5, \\frac{1}{2}\\right]\\right)",
+        "text": "[40/21, 50/21, 10/21]",
+        "tex": "\\left[\\frac{40}{21}, \\frac{50}{21}, \\frac{10}{21}\\right]",
+        "decimal": "1.904761905, 2.380952381, 0.4761904762",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "(-3)*2 + 8(5/2) + (-8)(1/2) = 10",
+            "tex": "\\left(-3\\right) \\cdot 2 + 8 \\cdot \\frac{5}{2} + \\left(-8\\right) \\cdot \\frac{1}{2} = 10"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "2*2 + (5/2)(5/2) + (1/2)(1/2) = 21/2",
+            "tex": "2 \\cdot 2 + \\frac{5}{2} \\cdot \\frac{5}{2} + \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{21}{2}"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, 20/21.",
+            "text": "10/(21/2)",
+            "tex": "\\frac{10}{\\frac{21}{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "proj([-1, 0, -4],[-9, 8, 1])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[-1, 0, -4\\right], \\left[-9, 8, 1\\right]\\right)",
+        "text": "[-45/146, 20/73, 5/146]",
+        "tex": "\\left[-\\frac{45}{146}, \\frac{20}{73}, \\frac{5}{146}\\right]",
+        "decimal": "-0.3082191781, 0.2739726027, 0.03424657534",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "(-1)(-9) + 0*8 + (-4)*1 = 5",
+            "tex": "\\left(-1\\right) \\left(-9\\right) + 0 \\cdot 8 + \\left(-4\\right) \\cdot 1 = 5"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "(-9)(-9) + 8*8 + 1*1 = 146",
+            "tex": "\\left(-9\\right) \\left(-9\\right) + 8 \\cdot 8 + 1 \\cdot 1 = 146"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, 5/146.",
+            "text": "5/146",
+            "tex": "\\frac{5}{146}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(cos(100°)+i*sin(100°),3)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right), 3\\right)",
+        "text": "z = cos(5pi/27) + i*sin(5pi/27) or z = cos(23pi/27) + i*sin(23pi/27) or z = cos(41pi/27) + i*sin(41pi/27)",
+        "tex": "z = \\cos\\left(\\frac{5 \\pi}{27}\\right) + i \\sin\\left(\\frac{5 \\pi}{27}\\right) \\text{ or } z = \\cos\\left(\\frac{23 \\pi}{27}\\right) + i \\sin\\left(\\frac{23 \\pi}{27}\\right) \\text{ or } z = \\cos\\left(\\frac{41 \\pi}{27}\\right) + i \\sin\\left(\\frac{41 \\pi}{27}\\right)",
+        "decimal": "0.8354878114 + 0.5495089781i, -0.8936326403 + 0.4487991802i, 0.05814482891 - 0.9983081583i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 100°.",
+            "text": "cos(100°) + i*sin(100°)",
+            "tex": "\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right)"
+          },
+          {
+            "say": "The 3rd root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 3: 33.333333°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/3 = 120°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 3 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "33.333333°",
+              "0.8354878114 + 0.5495089781i"
+            ],
+            [
+              "153.33333°",
+              "-0.8936326403 + 0.4487991802i"
+            ],
+            [
+              "273.33333°",
+              "0.05814482891 - 0.9983081583i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "|[-7, 8]-[8, -4]|*4",
+      "result": {
+        "typed": "\\left|\\left[-7, 8\\right] - \\left[8, -4\\right]\\right| \\cdot 4",
+        "text": "12sqrt(41)",
+        "tex": "12 \\sqrt{41}",
+        "decimal": "76.83749085"
+      }
+    },
+    {
+      "line": "unit([-6, 2.5, 1])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[-6, 2.5, 1\\right]\\right)",
+        "text": "[-12sqrt(173)/173, 5sqrt(173)/173, 2sqrt(173)/173]",
+        "tex": "\\left[-\\frac{12 \\sqrt{173}}{173}, \\frac{5 \\sqrt{173}}{173}, \\frac{2 \\sqrt{173}}{173}\\right]",
+        "decimal": "-0.9123431055, 0.3801429606, 0.1520571843",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt((-6)^2 + (5/2)^2 + 1^2)",
+            "tex": "\\sqrt{\\left(-6\\right)^{2} + \\left(\\frac{5}{2}\\right)^{2} + 1^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(173)/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "dot([6, 1/2],[3, 2.5])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[6, \\frac{1}{2}\\right], \\left[3, 2.5\\right]\\right)",
+        "text": "77/4",
+        "tex": "\\frac{77}{4}",
+        "decimal": "19.25",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "6*3 + (1/2)(5/2)",
+            "tex": "6 \\cdot 3 + \\frac{1}{2} \\cdot \\frac{5}{2}"
+          }
+        ],
+        "note": "It is positive, so the angle between them is less than 90°."
+      }
+    },
+    {
+      "line": "roots(0+9i,7)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(0 + 9i, 7\\right)",
+        "text": "z = 9^(1/7)*cos(pi/14) + i*9^(1/7)*sin(pi/14) or z = 9^(1/7)*cos(5pi/14) + i*9^(1/7)*sin(5pi/14) or z = 9^(1/7)*cos(9pi/14) + i*9^(1/7)*sin(9pi/14) or z = 9^(1/7)*cos(13pi/14) + i*9^(1/7)*sin(13pi/14) or z = 9^(1/7)*cos(17pi/14) + i*9^(1/7)*sin(17pi/14) or z = -i*9^(1/7) or z = 9^(1/7)*cos(25pi/14) + i*9^(1/7)*sin(25pi/14)",
+        "tex": "z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{\\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{\\pi}{14}\\right) \\text{ or } z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{5 \\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{5 \\pi}{14}\\right) \\text{ or } z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{9 \\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{9 \\pi}{14}\\right) \\text{ or } z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{13 \\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{13 \\pi}{14}\\right) \\text{ or } z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{17 \\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{17 \\pi}{14}\\right) \\text{ or } z = -i \\cdot 9^{\\frac{1}{7}} \\text{ or } z = 9^{\\frac{1}{7}} \\cos\\left(\\frac{25 \\pi}{14}\\right) + i \\cdot 9^{\\frac{1}{7}} \\sin\\left(\\frac{25 \\pi}{14}\\right)",
+        "decimal": "1.334420985 + 0.3045728818i, 0.5938732076 + 1.233190422i, -0.5938732076 + 1.233190422i, -1.334420985 + 0.3045728818i, -1.070122543 - 0.8533942509i, -1.368738107i, 1.070122543 - 0.8533942509i",
+        "steps": [
+          {
+            "say": "The size is 9 and the angle is 90°.",
+            "text": "9(cos(90°) + i*sin(90°))",
+            "tex": "9 \\left(\\cos\\left(90^{\\circ}\\right) + i \\sin\\left(90^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 7th root of the size is the size of every root.",
+            "text": "9^(1/7)",
+            "tex": "9^{\\frac{1}{7}}"
+          },
+          {
+            "say": "Divide the angle by 7: 12.857143°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/7 = 51.428571°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 7 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "12.857143°",
+              "1.334420985 + 0.3045728818i"
+            ],
+            [
+              "64.285714°",
+              "0.5938732076 + 1.233190422i"
+            ],
+            [
+              "115.71429°",
+              "-0.5938732076 + 1.233190422i"
+            ],
+            [
+              "167.14286°",
+              "-1.334420985 + 0.3045728818i"
+            ],
+            [
+              "218.57143°",
+              "-1.070122543 - 0.8533942509i"
+            ],
+            [
+              "270°",
+              "-1.368738107i"
+            ],
+            [
+              "321.42857°",
+              "1.070122543 - 0.8533942509i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "|[-7, 2]-[-3, -3]|*1",
+      "result": {
+        "typed": "\\left|\\left[-7, 2\\right] - \\left[-3, -3\\right]\\right| \\cdot 1",
+        "text": "sqrt(41)",
+        "tex": "\\sqrt{41}",
+        "decimal": "6.403124237"
+      }
+    },
+    {
+      "line": "proj([6, -2, -4],[a, -4, 6])",
+      "result": {
+        "typed": "\\operatorname{proj}\\left(\\left[6, -2, -4\\right], \\left[a, -4, 6\\right]\\right)",
+        "text": "[a*(6a - 16)/(a^2 + 52), -8(3a - 8)/(a^2 + 52), 6(6a - 16)/(a^2 + 52)]",
+        "tex": "\\left[\\frac{a \\left(6a - 16\\right)}{a^{2} + 52}, -\\frac{8 \\left(3a - 8\\right)}{a^{2} + 52}, \\frac{6 \\left(6a - 16\\right)}{a^{2} + 52}\\right]",
+        "steps": [
+          {
+            "say": "This is the dot product of both.",
+            "text": "6a + (-2)(-4) + (-4)*6 = 6a - 16",
+            "tex": "6a + \\left(-2\\right) \\left(-4\\right) + \\left(-4\\right) \\cdot 6 = 6a - 16"
+          },
+          {
+            "say": "This is the dot product of the second one with itself.",
+            "text": "a*a + (-4)(-4) + 6*6 = a^2 + 52",
+            "tex": "a a + \\left(-4\\right) \\left(-4\\right) + 6 \\cdot 6 = a^{2} + 52"
+          },
+          {
+            "say": "Divide them, and multiply the second vector by the result, (6a - 16)/(a^2 + 52).",
+            "text": "(6a - 16)/(a^2 + 52)",
+            "tex": "\\frac{6a - 16}{a^{2} + 52}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(5-9i,7)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(5 - 9i, 7\\right)",
+        "text": "z = 1.025054684 + 0.9466250986i or z = -0.1009901622 + 1.391631119i or z = -1.150987357 + 0.7887105223i or z = -1.334267596 - 0.4081251842i or z = -0.5128171212 - 1.297634303i or z = 0.6947951053 - 1.209998324i or z = 1.379212446 - 0.2112089283i",
+        "tex": "z = 1.025054684 + 0.9466250986i \\text{ or } z = -0.1009901622 + 1.391631119i \\text{ or } z = -1.150987357 + 0.7887105223i \\text{ or } z = -1.334267596 - 0.4081251842i \\text{ or } z = -0.5128171212 - 1.297634303i \\text{ or } z = 0.6947951053 - 1.209998324i \\text{ or } z = 1.379212446 - 0.2112089283i",
+        "steps": [
+          {
+            "say": "The size is sqrt(106) and the angle is 299.0546°.",
+            "text": "sqrt(106)(cos(299.0546°) + i*sin(299.0546°))",
+            "tex": "\\sqrt{106} \\left(\\cos\\left(299.0546^{\\circ}\\right) + i \\sin\\left(299.0546^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 7th root of the size is the size of every root.",
+            "text": "106^(1/14)",
+            "tex": "106^{\\frac{1}{14}}"
+          },
+          {
+            "say": "Divide the angle by 7: 42.722086°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/7 = 51.428571°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 7 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "42.722086°",
+              "1.025054684 + 0.9466250986i"
+            ],
+            [
+              "94.150658°",
+              "-0.1009901622 + 1.391631119i"
+            ],
+            [
+              "145.57923°",
+              "-1.150987357 + 0.7887105223i"
+            ],
+            [
+              "197.0078°",
+              "-1.334267596 - 0.4081251842i"
+            ],
+            [
+              "248.43637°",
+              "-0.5128171212 - 1.297634303i"
+            ],
+            [
+              "299.86494°",
+              "0.6947951053 - 1.209998324i"
+            ],
+            [
+              "351.29351°",
+              "1.379212446 - 0.2112089283i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arg(-3-6i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-3 - 6i\\right)",
+        "text": "atan(2) - pi",
+        "tex": "\\tan^{-1}\\left(2\\right) - \\pi",
+        "decimal": "-2.034443936"
+      }
+    },
+    {
+      "line": "|[6, pi]-[-7, 2]|*4",
+      "result": {
+        "typed": "\\left|\\left[6, \\pi\\right] - \\left[-7, 2\\right]\\right| \\cdot 4",
+        "text": "4sqrt(173 - 4pi + pi^2)",
+        "tex": "4 \\sqrt{173 - 4 \\pi + \\pi^{2}}",
+        "decimal": "52.20011246"
+      }
+    },
+    {
+      "line": "norm([7, -4, 1])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[7, -4, 1\\right]\\right)",
+        "text": "sqrt(66)",
+        "tex": "\\sqrt{66}",
+        "decimal": "8.124038405",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt(7^2 + (-4)^2 + 1^2)",
+            "tex": "\\sqrt{7^{2} + \\left(-4\\right)^{2} + 1^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "frompolar(3,345°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(3, 345^{\\circ}\\right)",
+        "text": "[3sqrt(2)/4 + 3sqrt(6)/4, 3sqrt(2)/4 - 3sqrt(6)/4]",
+        "tex": "\\left[\\frac{3 \\sqrt{2}}{4} + \\frac{3 \\sqrt{6}}{4}, \\frac{3 \\sqrt{2}}{4} - \\frac{3 \\sqrt{6}}{4}\\right]",
+        "decimal": "2.897777479, -0.7764571353",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "3cos(345°)",
+            "tex": "3 \\cos\\left(345^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "3sin(345°)",
+            "tex": "3 \\sin\\left(345^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "arg(-5-8i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-5 - 8i\\right)",
+        "text": "atan(8/5) - pi",
+        "tex": "\\tan^{-1}\\left(\\frac{8}{5}\\right) - \\pi",
+        "decimal": "-2.129395642"
+      }
+    },
+    {
+      "line": "frompolar(9,276°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(9, 276^{\\circ}\\right)",
+        "text": "[9cos(23pi/15), 9sin(23pi/15)]",
+        "tex": "\\left[9 \\cos\\left(\\frac{23 \\pi}{15}\\right), 9 \\sin\\left(\\frac{23 \\pi}{15}\\right)\\right]",
+        "decimal": "0.9407561694, -8.950697058",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "9cos(276°)",
+            "tex": "9 \\cos\\left(276^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "9sin(276°)",
+            "tex": "9 \\sin\\left(276^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|[-6, -7]-[6, -2]|*4",
+      "result": {
+        "typed": "\\left|\\left[-6, -7\\right] - \\left[6, -2\\right]\\right| \\cdot 4",
+        "text": "52",
+        "tex": "52"
+      }
+    },
+    {
+      "line": "norm([2.5, 7])",
+      "result": {
+        "typed": "\\operatorname{norm}\\left(\\left[2.5, 7\\right]\\right)",
+        "text": "sqrt(221)/2",
+        "tex": "\\frac{\\sqrt{221}}{2}",
+        "decimal": "7.433034374",
+        "steps": [
+          {
+            "say": "Square each part, add the squares and take the root.",
+            "text": "sqrt((5/2)^2 + 7^2)",
+            "tex": "\\sqrt{\\left(\\frac{5}{2}\\right)^{2} + 7^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "|[-7, 8]-[-9, -9]|*2",
+      "result": {
+        "typed": "\\left|\\left[-7, 8\\right] - \\left[-9, -9\\right]\\right| \\cdot 2",
+        "text": "2sqrt(293)",
+        "tex": "2 \\sqrt{293}",
+        "decimal": "34.23448554"
+      }
+    },
+    {
+      "line": "dot([2, 1, 5],[-7, sqrt(2), pi])",
+      "result": {
+        "typed": "\\operatorname{dot}\\left(\\left[2, 1, 5\\right], \\left[-7, \\sqrt{2}, \\pi\\right]\\right)",
+        "text": "5pi - 14 + sqrt(2)",
+        "tex": "5 \\pi - 14 + \\sqrt{2}",
+        "decimal": "3.12217683",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add.",
+            "text": "2(-7) + 1sqrt(2) + 5pi",
+            "tex": "2 \\left(-7\\right) + 1 \\sqrt{2} + 5 \\pi"
+          }
+        ],
+        "note": "It is positive, so the angle between them is less than 90°."
+      }
+    },
+    {
+      "line": "polar(-3+5i)",
+      "result": {
+        "typed": "\\operatorname{polar}\\left(-3 + 5i\\right)",
+        "text": "[sqrt(34), pi - atan(5/3)]",
+        "tex": "\\left[\\sqrt{34}, \\pi - \\tan^{-1}\\left(\\frac{5}{3}\\right)\\right]",
+        "decimal": "5.830951895, 2.111215827",
+        "steps": [
+          {
+            "say": "The distance from 0 comes from the theorem of Pythagoras.",
+            "text": "sqrt((-3)^2 + 5^2)",
+            "tex": "\\sqrt{\\left(-3\\right)^{2} + 5^{2}}"
+          },
+          {
+            "say": "The tangent of the angle is the second part, divided by the first.",
+            "text": "5/(-3)",
+            "tex": "\\frac{5}{-3}"
+          },
+          {
+            "say": "The inverse tangent gives -59.036243°. But the point is to the left of 0. Add 180°: 120.96376°."
+          },
+          {
+            "say": "This is the number in polar form.",
+            "text": "sqrt(34)(cos(120.96376°) + i*sin(120.96376°))",
+            "tex": "\\sqrt{34} \\left(\\cos\\left(120.96376^{\\circ}\\right) + i \\sin\\left(120.96376^{\\circ}\\right)\\right)"
+          }
+        ],
+        "note": "The distance from 0, then the angle in radians. In degrees, it is about 120.96376°."
+      }
+    },
+    {
+      "line": "arg(-6+4i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-6 + 4i\\right)",
+        "text": "pi - atan(2/3)",
+        "tex": "\\pi - \\tan^{-1}\\left(\\frac{2}{3}\\right)",
+        "decimal": "2.55359005"
+      }
+    },
+    {
+      "line": "unit([3, 2.5, 2.5])",
+      "result": {
+        "typed": "\\operatorname{unit}\\left(\\left[3, 2.5, 2.5\\right]\\right)",
+        "text": "[3sqrt(86)/43, 5sqrt(86)/86, 5sqrt(86)/86]",
+        "tex": "\\left[\\frac{3 \\sqrt{86}}{43}, \\frac{5 \\sqrt{86}}{86}, \\frac{5 \\sqrt{86}}{86}\\right]",
+        "decimal": "0.6469966392, 0.539163866, 0.539163866",
+        "steps": [
+          {
+            "say": "This is the length.",
+            "text": "sqrt(3^2 + (5/2)^2 + (5/2)^2)",
+            "tex": "\\sqrt{3^{2} + \\left(\\frac{5}{2}\\right)^{2} + \\left(\\frac{5}{2}\\right)^{2}}"
+          },
+          {
+            "say": "Divide each part by sqrt(86)/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "demoivre(cos(100°)+i*sin(100°),5)",
+      "result": {
+        "typed": "\\operatorname{demoivre}\\left(\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right), 5\\right)",
+        "text": "cos(7pi/9) + i*sin(7pi/9)",
+        "tex": "\\cos\\left(\\frac{7 \\pi}{9}\\right) + i \\sin\\left(\\frac{7 \\pi}{9}\\right)",
+        "decimal": "-0.7660444431 + 0.6427876097i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 100°.",
+            "text": "cos(100°) + i*sin(100°)",
+            "tex": "\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right)"
+          },
+          {
+            "say": "The size gets the power 5.",
+            "text": "1^5 = 1",
+            "tex": "1^{5} = 1"
+          },
+          {
+            "say": "The angle is taken 5 times: 500°. That is the same direction as 140°.",
+            "text": "cos(140°) + i*sin(140°)",
+            "tex": "\\cos\\left(140^{\\circ}\\right) + i \\sin\\left(140^{\\circ}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "roots(cos(100°)+i*sin(100°),8)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right), 8\\right)",
+        "text": "z = cos(5pi/72) + i*sin(5pi/72) or z = cos(23pi/72) + i*sin(23pi/72) or z = cos(41pi/72) + i*sin(41pi/72) or z = cos(59pi/72) + i*sin(59pi/72) or z = cos(77pi/72) + i*sin(77pi/72) or z = cos(95pi/72) + i*sin(95pi/72) or z = cos(113pi/72) + i*sin(113pi/72) or z = cos(131pi/72) + i*sin(131pi/72)",
+        "tex": "z = \\cos\\left(\\frac{5 \\pi}{72}\\right) + i \\sin\\left(\\frac{5 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{23 \\pi}{72}\\right) + i \\sin\\left(\\frac{23 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{41 \\pi}{72}\\right) + i \\sin\\left(\\frac{41 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{59 \\pi}{72}\\right) + i \\sin\\left(\\frac{59 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{77 \\pi}{72}\\right) + i \\sin\\left(\\frac{77 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{95 \\pi}{72}\\right) + i \\sin\\left(\\frac{95 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{113 \\pi}{72}\\right) + i \\sin\\left(\\frac{113 \\pi}{72}\\right) \\text{ or } z = \\cos\\left(\\frac{131 \\pi}{72}\\right) + i \\sin\\left(\\frac{131 \\pi}{72}\\right)",
+        "decimal": "0.9762960071 + 0.2164396139i, 0.5372996083 + 0.8433914458i, -0.2164396139 + 0.9762960071i, -0.8433914458 + 0.5372996083i, -0.9762960071 - 0.2164396139i, -0.5372996083 - 0.8433914458i, 0.2164396139 - 0.9762960071i, 0.8433914458 - 0.5372996083i",
+        "steps": [
+          {
+            "say": "The size is 1 and the angle is 100°.",
+            "text": "cos(100°) + i*sin(100°)",
+            "tex": "\\cos\\left(100^{\\circ}\\right) + i \\sin\\left(100^{\\circ}\\right)"
+          },
+          {
+            "say": "The 8th root of the size is the size of every root.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Divide the angle by 8: 12.5°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/8 = 45°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 8 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "12.5°",
+              "0.9762960071 + 0.2164396139i"
+            ],
+            [
+              "57.5°",
+              "0.5372996083 + 0.8433914458i"
+            ],
+            [
+              "102.5°",
+              "-0.2164396139 + 0.9762960071i"
+            ],
+            [
+              "147.5°",
+              "-0.8433914458 + 0.5372996083i"
+            ],
+            [
+              "192.5°",
+              "-0.9762960071 - 0.2164396139i"
+            ],
+            [
+              "237.5°",
+              "-0.5372996083 - 0.8433914458i"
+            ],
+            [
+              "282.5°",
+              "0.2164396139 - 0.9762960071i"
+            ],
+            [
+              "327.5°",
+              "0.8433914458 - 0.5372996083i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "roots(-1+sqrt(3)i,8)",
+      "result": {
+        "typed": "\\operatorname{roots}\\left(-1 + \\sqrt{3}i, 8\\right)",
+        "text": "z = 32^(1/8)/4 + sqrt(3)*32^(1/8)/4 + i*(sqrt(3)*32^(1/8)/4 - 32^(1/8)/4) or z = 2^(1/8)/2 + i*sqrt(3)*2^(1/8)/2 or z = 32^(1/8)/4 - sqrt(3)*32^(1/8)/4 + i*(32^(1/8)/4 + sqrt(3)*32^(1/8)/4) or z = -sqrt(3)*2^(1/8)/2 + i*2^(1/8)/2 or z = -32^(1/8)/4 - sqrt(3)*32^(1/8)/4 + i*(32^(1/8)/4 - sqrt(3)*32^(1/8)/4) or z = -2^(1/8)/2 - i*sqrt(3)*2^(1/8)/2 or z = -32^(1/8)/4 + sqrt(3)*32^(1/8)/4 + i*(-32^(1/8)/4 - sqrt(3)*32^(1/8)/4) or z = sqrt(3)*2^(1/8)/2 - i*2^(1/8)/2",
+        "tex": "z = \\frac{32^{\\frac{1}{8}}}{4} + \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4} + i \\left(\\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4} - \\frac{32^{\\frac{1}{8}}}{4}\\right) \\text{ or } z = \\frac{2^{\\frac{1}{8}}}{2} + \\frac{i \\sqrt{3} \\cdot 2^{\\frac{1}{8}}}{2} \\text{ or } z = \\frac{32^{\\frac{1}{8}}}{4} - \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4} + i \\left(\\frac{32^{\\frac{1}{8}}}{4} + \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4}\\right) \\text{ or } z = -\\frac{\\sqrt{3} \\cdot 2^{\\frac{1}{8}}}{2} + \\frac{i \\cdot 2^{\\frac{1}{8}}}{2} \\text{ or } z = -\\frac{32^{\\frac{1}{8}}}{4} - \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4} + i \\left(\\frac{32^{\\frac{1}{8}}}{4} - \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4}\\right) \\text{ or } z = -\\frac{2^{\\frac{1}{8}}}{2} - \\frac{i \\sqrt{3} \\cdot 2^{\\frac{1}{8}}}{2} \\text{ or } z = -\\frac{32^{\\frac{1}{8}}}{4} + \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4} + i \\left(-\\frac{32^{\\frac{1}{8}}}{4} - \\frac{\\sqrt{3} \\cdot 32^{\\frac{1}{8}}}{4}\\right) \\text{ or } z = \\frac{\\sqrt{3} \\cdot 2^{\\frac{1}{8}}}{2} - \\frac{i \\cdot 2^{\\frac{1}{8}}}{2}",
+        "decimal": "1.053349583 + 0.28224417i, 0.5452538663 + 0.9444073995i, -0.28224417 + 1.053349583i, -0.9444073995 + 0.5452538663i, -1.053349583 - 0.28224417i, -0.5452538663 - 0.9444073995i, 0.28224417 - 1.053349583i, 0.9444073995 - 0.5452538663i",
+        "steps": [
+          {
+            "say": "The size is 2 and the angle is 120°.",
+            "text": "2(cos(120°) + i*sin(120°))",
+            "tex": "2 \\left(\\cos\\left(120^{\\circ}\\right) + i \\sin\\left(120^{\\circ}\\right)\\right)"
+          },
+          {
+            "say": "The 8th root of the size is the size of every root.",
+            "text": "2^(1/8)",
+            "tex": "2^{\\frac{1}{8}}"
+          },
+          {
+            "say": "Divide the angle by 8: 15°. That is the angle of the first root."
+          },
+          {
+            "say": "The next ones follow at equal steps of 360°/8 = 45°."
+          }
+        ],
+        "note": "They are the corners of a regular shape with 8 sides, around 0.",
+        "table": {
+          "head": [
+            "angle",
+            "root"
+          ],
+          "rows": [
+            [
+              "15°",
+              "1.053349583 + 0.28224417i"
+            ],
+            [
+              "60°",
+              "0.5452538663 + 0.9444073995i"
+            ],
+            [
+              "105°",
+              "-0.28224417 + 1.053349583i"
+            ],
+            [
+              "150°",
+              "-0.9444073995 + 0.5452538663i"
+            ],
+            [
+              "195°",
+              "-1.053349583 - 0.28224417i"
+            ],
+            [
+              "240°",
+              "-0.5452538663 - 0.9444073995i"
+            ],
+            [
+              "285°",
+              "0.28224417 - 1.053349583i"
+            ],
+            [
+              "330°",
+              "0.9444073995 - 0.5452538663i"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "|[-5, -2]-[3, -6]|*1",
+      "result": {
+        "typed": "\\left|\\left[-5, -2\\right] - \\left[3, -6\\right]\\right| \\cdot 1",
+        "text": "4sqrt(5)",
+        "tex": "4 \\sqrt{5}",
+        "decimal": "8.94427191"
+      }
+    },
+    {
+      "line": "frompolar(-3,388°)",
+      "result": {
+        "typed": "\\operatorname{frompolar}\\left(-3, 388^{\\circ}\\right)",
+        "text": "[-3cos(97pi/45), -3sin(97pi/45)]",
+        "tex": "\\left[-3 \\cos\\left(\\frac{97 \\pi}{45}\\right), -3 \\sin\\left(\\frac{97 \\pi}{45}\\right)\\right]",
+        "decimal": "-2.648842779, -1.408414688",
+        "steps": [
+          {
+            "say": "The way across is the distance times the cosine of the angle.",
+            "text": "(-3)*cos(388°)",
+            "tex": "\\left(-3\\right) \\cos\\left(388^{\\circ}\\right)"
+          },
+          {
+            "say": "The way up is the distance times the sine of the angle.",
+            "text": "(-3)*sin(388°)",
+            "tex": "\\left(-3\\right) \\sin\\left(388^{\\circ}\\right)"
+          }
+        ],
+        "note": "The distance is negative, so the point is on the other side of 0."
+      }
+    },
+    {
+      "line": "arg(-7-3i)",
+      "result": {
+        "typed": "\\operatorname{arg}\\left(-7 - 3i\\right)",
+        "text": "atan(3/7) - pi",
+        "tex": "\\tan^{-1}\\left(\\frac{3}{7}\\right) - \\pi",
+        "decimal": "-2.736700867"
+      }
+    },
+    {
+      "line": "angle([1/2, -1],[4, 1/2])",
+      "result": {
+        "typed": "\\operatorname{angle}\\left(\\left[\\frac{1}{2}, -1\\right], \\left[4, \\frac{1}{2}\\right]\\right)",
+        "text": "acos(6sqrt(13)/65)",
+        "tex": "\\cos^{-1}\\left(\\frac{6 \\sqrt{13}}{65}\\right)",
+        "decimal": "1.231503712",
+        "steps": [
+          {
+            "say": "Multiply the parts that belong together, and add. That is the dot product.",
+            "text": "(1/2)*4 + (-1)(1/2) = 3/2",
+            "tex": "\\frac{1}{2} \\cdot 4 + \\left(-1\\right) \\cdot \\frac{1}{2} = \\frac{3}{2}"
+          },
+          {
+            "say": "The lengths are sqrt(5)/2 and sqrt(65)/2."
+          },
+          {
+            "say": "The dot product, divided by both lengths, is the cosine of the angle.",
+            "text": "3/2/((sqrt(5)/2)(sqrt(65)/2))",
+            "tex": "\\frac{\\frac{3}{2}}{\\frac{\\sqrt{5}}{2} \\cdot \\frac{\\sqrt{65}}{2}}"
+          }
+        ],
+        "note": "In degrees, it is about 70.559965°."
+      }
+    },
+    {
       "line": "triangle(5, 6, 7)",
       "result": {
         "typed": "\\operatorname{triangle}\\left(5, 6, 7\\right)",
@@ -22796,6 +26909,120 @@
   ],
   "graphs": [
     {
+      "lines": "alt: Polar curves.\ngrid: polar\nx: -3..3\ny: -3..3\nslider a = 1 (0..2)\nr = 1 + a*cos(t) \"heart\"\nr = t/2 for t in 0..3pi\ndashed r = 1/2\nr = 3cos(2t) for 0..pi",
+      "problem": null,
+      "result": {
+        "alt": "Polar curves.",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -3.0,
+          3.0
+        ],
+        "equal": true,
+        "line": false,
+        "bare": false,
+        "polar": true,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "cos(t)(a*cos(t) + 1)",
+              "sin(t)(a*cos(t) + 1)"
+            ],
+            "span": [
+              "0",
+              "2pi"
+            ],
+            "label": "heart"
+          },
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "t*cos(t)/2",
+              "t*sin(t)/2"
+            ],
+            "span": [
+              "0",
+              "3pi"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "cos(t)/2",
+              "sin(t)/2"
+            ],
+            "span": [
+              "0",
+              "2pi"
+            ],
+            "label": "",
+            "dashed": true
+          },
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "3cos(t)*cos(2t)",
+              "3sin(t)*cos(2t)"
+            ],
+            "span": [
+              "0",
+              "pi"
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [
+          {
+            "name": "a",
+            "value": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.02
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\ngrid: polar\nr = a + 1 for a in 0..1",
+      "problem": "line 3: A curve around 0 is written like: r = 1 + cos(t) for t in 0..2pi.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ngrid: round\nr = x",
+      "problem": "line 2: The grid is none, for a drawing without axes, or polar, for circles and rays.; line 3: \"x\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nr < 2",
+      "problem": "line 2: \"r\" does not start any line of a graph.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
       "lines": "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
       "problem": null,
       "result": {
@@ -22812,6 +27039,7 @@
         "equal": false,
         "line": false,
         "bare": false,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -22855,6 +27083,7 @@
         "equal": true,
         "line": false,
         "bare": false,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -22954,6 +27183,7 @@
         "equal": false,
         "line": false,
         "bare": false,
+        "polar": false,
         "xstep": "pi/2",
         "ystep": null,
         "items": [
@@ -23075,6 +27305,7 @@
         "equal": false,
         "line": true,
         "bare": false,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -23156,6 +27387,7 @@
         "equal": true,
         "line": false,
         "bare": true,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -23293,7 +27525,7 @@
     },
     {
       "lines": "alt: x\ngrid: some\nequal 4 (0, 0) (1, 1)\nray (0, 0)\nsegment 2 (0, 0) (1, 1)",
-      "problem": "line 2: The only grid is none, for a drawing without axes.; line 3: A point is a name such as A, or two numbers such as (1, 2).; line 4: ray needs 2 points, with spaces between them.",
+      "problem": "line 2: The grid is none, for a drawing without axes, or polar, for circles and rays.; line 3: A point is a name such as A, or two numbers such as (1, 2).; line 4: ray needs 2 points, with spaces between them.",
       "result": {
         "error": "SQ_MATH_GRAPH",
         "message": "This graph can't be drawn.",
@@ -23335,6 +27567,7 @@
         "equal": true,
         "line": false,
         "bare": true,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [
@@ -23403,6 +27636,7 @@
         "equal": false,
         "line": false,
         "bare": false,
+        "polar": false,
         "xstep": null,
         "ystep": null,
         "items": [

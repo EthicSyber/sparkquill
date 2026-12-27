@@ -571,10 +571,37 @@ export const TOOLS = [
     "name": "polar",
     "call": "polar(z)",
     "topic": "Trigonometry and complex numbers",
-    "about": "Size and angle of a complex number.",
+    "about": "Distance from 0 and angle of a complex number or a point.",
     "example": "polar(1 + i)",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "frompolar",
+    "call": "frompolar(distance, angle)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "The point with this distance from 0 in this direction.",
+    "example": "frompolar(2, 60°)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "demoivre",
+    "call": "demoivre(z, power)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "A power of a complex number through its size and angle.",
+    "example": "demoivre(1 + i, 10)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "roots",
+    "call": "roots(z, order)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "All square roots, cube roots and so on, complex ones included.",
+    "example": "roots(8i, 3)",
+    "least": 2,
+    "most": 2
   },
   {
     "name": "diff",

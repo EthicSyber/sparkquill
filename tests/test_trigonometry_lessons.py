@@ -67,6 +67,8 @@ SMALL = [{**p, "x": x} for p, x in zip(PLACES, (0.35, -0.8, 0.1, 0.92, -0.45))]
 SOLVING, UNIT_4 = 39, range(35, 47)
 #: The lessons about triangles without a right angle.
 UNIT_5 = range(47, 57)
+#: Those about vectors and polar form are checked in test_vector_lessons.py.
+LESSONS = [p for p in TRIGONOMETRY if int(p.name[:2]) < UNIT_5.stop]
 LETTER = r"(?<![a-z]){}(?![a-z])"
 
 
@@ -256,7 +258,7 @@ def check_triangle_block(block: str, where: str) -> None:
             assert abs(gap(line, y)) < 1e-6, f"{where}: {line} isn't true for {name} = {y}"
 
 
-@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
 def test_every_formula_is_true(path):
     text = re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
     text = re.sub(r"Is \$`[^`]+`\$ an identity\?|How many solutions does \$`[^`]+`\$", "", text)
@@ -265,7 +267,7 @@ def test_every_formula_is_true(path):
             (check_triangle_line if int(path.name[:2]) in UNIT_5 else check_chain)(tex, path.name)
 
 
-@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
 def test_every_worked_line_follows(path):
     for block in BLOCK.findall(path.read_text(encoding="utf-8")):
         if int(path.name[:2]) in UNIT_5:
@@ -507,7 +509,7 @@ def check_practice(key: str, problem: str, answer: str, before: str = "") -> boo
     return False
 
 
-@pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
 def test_every_practice_answer_is_right(path):
     _, text = parse_front_matter(path.read_text(encoding="utf-8"))
     (problems, answers), = ANSWERS.findall(text)

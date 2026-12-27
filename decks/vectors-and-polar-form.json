@@ -1,0 +1,662 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "vectors-and-polar-form",
+  "title": "Vectors and polar form",
+  "description": "Arrows and their lengths, forces and currents, the dot product, polar coordinates, curves around a center, and powers and roots of complex numbers. You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "arrow-between",
+      "type": "command",
+      "prompt": "Which vector leads from $`(3, -2)`$ to $`(-1, 5)`$? Write it as (x, y).",
+      "accept": [
+        "(-4, 7)",
+        "[-4, 7]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "End minus start: $`-1 - 3`$ and $`5 - (-2)`$"
+    },
+    {
+      "id": "arrow-length",
+      "type": "command",
+      "prompt": "How long is the vector $`(-15, 8)`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{225 + 64}`$"
+    },
+    {
+      "id": "arrow-root",
+      "type": "command",
+      "prompt": "How long is the vector $`(3, -6)`$? Give the exact length.",
+      "accept": [
+        "3sqrt(5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{45}`$"
+    },
+    {
+      "id": "arrow-end",
+      "type": "command",
+      "prompt": "The vector $`(-6, 1)`$ starts at $`(2, 7)`$. Where does it end? Write it as (x, y).",
+      "accept": [
+        "(-4, 8)",
+        "[-4, 8]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "Add the move to the start."
+    },
+    {
+      "id": "arrow-component",
+      "type": "command",
+      "prompt": "The vector $`(24, y)`$ has the length 25 and points down. What is $`y`$?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "$`25^2 - 24^2 = 49`$, and down is negative."
+    },
+    {
+      "id": "parts-exact",
+      "type": "command",
+      "prompt": "A vector has the length 8 and the direction 135°. What are its exact components? Write it as (x, y).",
+      "accept": [
+        "(-4sqrt(2), 4sqrt(2))",
+        "[-4sqrt(2), 4sqrt(2)]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Length and direction",
+      "difficulty": "entry",
+      "explanation": "$`8\\cos 135^\\circ`$ and $`8\\sin 135^\\circ`$"
+    },
+    {
+      "id": "parts-below",
+      "type": "command",
+      "prompt": "A vector has the length 12 and the direction 330°. What are its exact components? Write it as (x, y).",
+      "accept": [
+        "(6sqrt(3), -6)",
+        "[6sqrt(3), -6]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Length and direction",
+      "difficulty": "intermediate",
+      "explanation": "$`12\\cos 330^\\circ`$ and $`12\\sin 330^\\circ`$"
+    },
+    {
+      "id": "way-left",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(-5, 5)`$ have? Answer in degrees, from 0° to 360°.",
+      "accept": [
+        "135"
+      ],
+      "match": "math",
+      "category": "Length and direction",
+      "difficulty": "entry",
+      "explanation": "The calculator says -45°, but it points to the left, so add 180°."
+    },
+    {
+      "id": "way-below",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(-\\sqrt{3}, -1)`$ have? Answer in degrees, from 0° to 360°.",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Length and direction",
+      "difficulty": "intermediate",
+      "explanation": "The calculator says 30°, but it points to the left, so add 180°."
+    },
+    {
+      "id": "way-round",
+      "type": "command",
+      "prompt": "Which direction does the vector $`(8, -3)`$ have? Round to one decimal. Answer in degrees, from 0° to 360°.",
+      "accept": [
+        "339.4"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "Length and direction",
+      "difficulty": "intermediate",
+      "explanation": "The calculator says -20.6°, and that's the same direction as 339.4°."
+    },
+    {
+      "id": "parts-stairs",
+      "type": "command",
+      "prompt": "An escalator is 30 m long and rises at 28°. How many meters higher does it take you? Round to two decimals.",
+      "accept": [
+        "14.08"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Length and direction",
+      "difficulty": "intermediate",
+      "explanation": "$`30\\sin 28^\\circ`$"
+    },
+    {
+      "id": "sum-three",
+      "type": "command",
+      "prompt": "What is $`(4, -1) + (-7, 3) + (2, 2)`$? Write it as (x, y).",
+      "accept": [
+        "(-1, 4)",
+        "[-1, 4]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "entry",
+      "explanation": "Add all first components and all second ones."
+    },
+    {
+      "id": "sum-mixed",
+      "type": "command",
+      "prompt": "What is $`3 \\cdot (1, -2) - 2 \\cdot (4, 1)`$? Write it as (x, y).",
+      "accept": [
+        "(-5, -8)",
+        "[-5, -8]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "entry",
+      "explanation": "$`(3, -6) - (8, 2)`$"
+    },
+    {
+      "id": "unit-vector",
+      "type": "command",
+      "prompt": "What is the unit vector in the direction of $`(-5, 12)`$? Write it as (x, y).",
+      "accept": [
+        "(-5/13, 12/13)",
+        "[-5/13, 12/13]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "intermediate",
+      "explanation": "The length is 13, so divide by 13."
+    },
+    {
+      "id": "stretch",
+      "type": "command",
+      "prompt": "Which vector has the direction of $`(8, 6)`$ and the length 25? Write it as (x, y).",
+      "accept": [
+        "(20, 15)",
+        "[20, 15]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "intermediate",
+      "explanation": "The length of $`(8, 6)`$ is 10, so take it 2.5 times."
+    },
+    {
+      "id": "part-of-way",
+      "type": "command",
+      "prompt": "You go three quarters of the way from $`(-2, 3)`$ to $`(6, 11)`$. Where are you? Write it as (x, y).",
+      "accept": [
+        "(4, 9)",
+        "[4, 9]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "intermediate",
+      "explanation": "The whole way is $`(8, 8)`$."
+    },
+    {
+      "id": "river-speed",
+      "type": "command",
+      "prompt": "A boat heads straight across a river with 12 km/h. The current has 5 km/h. How fast is it over the ground, in km/h?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Calculate with arrows",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{12^2 + 5^2}`$"
+    },
+    {
+      "id": "river-aim",
+      "type": "command",
+      "prompt": "A boat can go 10 km/h, and the current has 6 km/h. It aims upstream so that it goes straight across. How fast does it get across, in km/h?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Calculate with arrows",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{10^2 - 6^2}`$"
+    },
+    {
+      "id": "ropes",
+      "type": "command",
+      "prompt": "Two ropes pull with 10 newtons each. The angle between them is 90°. How strong are they together, in newtons? Give the exact value.",
+      "accept": [
+        "10sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculate with arrows",
+      "difficulty": "advanced",
+      "explanation": "The arrows are two sides of a square, and the sum is its diagonal."
+    },
+    {
+      "id": "dot-plain",
+      "type": "command",
+      "prompt": "What is $`(5, -2) \\cdot (3, 4)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "$`15 - 8`$"
+    },
+    {
+      "id": "dot-cosine",
+      "type": "command",
+      "prompt": "$`\\vec{a}`$ has the length 6, $`\\vec{b}`$ has the length 9, and the angle between them is 60°. What is $`\\vec{a} \\cdot \\vec{b}`$?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 9 \\cdot \\frac{1}{2}`$"
+    },
+    {
+      "id": "dot-angle",
+      "type": "command",
+      "prompt": "How many degrees is the angle between $`(2, 1)`$ and $`(1, 3)`$?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product is 5, and the lengths are $`\\sqrt{5}`$ and $`\\sqrt{10}`$."
+    },
+    {
+      "id": "dot-angle-round",
+      "type": "command",
+      "prompt": "How large is the angle between $`(6, 1)`$ and $`(-2, 5)`$? Answer in degrees. Round to one decimal.",
+      "accept": [
+        "102.3"
+      ],
+      "match": "math",
+      "tolerance": 0.06,
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "The dot product is -7, so it's more than 90°."
+    },
+    {
+      "id": "dot-right",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(4, k)`$ perpendicular to $`(9, -6)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "$`36 - 6k`$ has to be 0."
+    },
+    {
+      "id": "dot-shadow",
+      "type": "command",
+      "prompt": "How long is the shadow of $`(9, 2)`$ on $`(4, 3)`$?",
+      "accept": [
+        "42/5"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{36 + 6}{5}`$"
+    },
+    {
+      "id": "dot-projection",
+      "type": "command",
+      "prompt": "What is the projection of $`(1, 7)`$ onto $`(2, 4)`$? Write it as (x, y).",
+      "accept": [
+        "(3, 6)",
+        "[3, 6]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The dot product",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{30}{20} \\cdot (2, 4)`$"
+    },
+    {
+      "id": "dot-work",
+      "type": "command",
+      "prompt": "The force $`(12, 5)`$, in newtons, moves a box along $`(6, 0)`$, in meters. How many joules of work is that?",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "The dot product",
+      "difficulty": "entry",
+      "explanation": "Only the part along the way counts: $`12 \\cdot 6 + 5 \\cdot 0`$"
+    },
+    {
+      "id": "polar-to-xy",
+      "type": "command",
+      "prompt": "What are the rectangular coordinates of the polar point $`(8, 240^\\circ)`$? Write it as (x, y).",
+      "accept": [
+        "(-4, -4sqrt(3))",
+        "[-4, -4sqrt(3)]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "$`8\\cos 240^\\circ`$ and $`8\\sin 240^\\circ`$"
+    },
+    {
+      "id": "polar-distance",
+      "type": "command",
+      "prompt": "How far is the point $`(-6, 8)`$ from the origin?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "$`r = \\sqrt{36 + 64}`$"
+    },
+    {
+      "id": "polar-angle",
+      "type": "command",
+      "prompt": "The point $`(2, -2\\sqrt{3})`$ has polar coordinates with $`r > 0`$. What is the angle, from 0° to 360°? Give the angle in degrees.",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "The calculator says -60°, and the point is to the right of the origin."
+    },
+    {
+      "id": "polar-negative",
+      "type": "command",
+      "prompt": "The polar point $`(-5, 80^\\circ)`$ is also $`(5, \\theta)`$. What is $`\\theta`$, from 0° to 360°? Give the angle in degrees.",
+      "accept": [
+        "260"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "Backwards is half a turn more."
+    },
+    {
+      "id": "polar-gap",
+      "type": "command",
+      "prompt": "How far apart are the polar points $`(3, 10^\\circ)`$ and $`(5, 130^\\circ)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "advanced",
+      "explanation": "The angle between them is 120°: $`9 + 25 + 15 = 49`$"
+    },
+    {
+      "id": "curve-circle",
+      "type": "command",
+      "prompt": "Write $`r = 7`$ as an equation with $`x`$ and $`y`$.",
+      "accept": [
+        "x^2 + y^2 = 49"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = r^2`$"
+    },
+    {
+      "id": "curve-line",
+      "type": "command",
+      "prompt": "Write $`r = \\frac{5}{\\cos\\theta}`$ as an equation with $`x`$ and $`y`$.",
+      "accept": [
+        "x = 5"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "intermediate",
+      "explanation": "$`r\\cos\\theta`$ is $`x`$."
+    },
+    {
+      "id": "curve-radius",
+      "type": "command",
+      "prompt": "What is the radius of the circle $`r = 14\\sin\\theta`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "intermediate",
+      "explanation": "14 is the diameter."
+    },
+    {
+      "id": "curve-petals",
+      "type": "command",
+      "prompt": "How many petals does the rose $`r = 4\\cos 5\\theta`$ have?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "entry",
+      "explanation": "5 is odd, so every petal is drawn twice."
+    },
+    {
+      "id": "curve-petals-even",
+      "type": "command",
+      "prompt": "How many petals does the rose $`r = 2\\sin 6\\theta`$ have?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "entry",
+      "explanation": "6 is even, so there are twice as many."
+    },
+    {
+      "id": "curve-far",
+      "type": "command",
+      "prompt": "What is the greatest distance of the curve $`r = 4 - 3\\sin\\theta`$ from the center?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Curves around a center",
+      "difficulty": "intermediate",
+      "explanation": "The sine goes down to -1, at 270°."
+    },
+    {
+      "id": "form-size",
+      "type": "command",
+      "prompt": "What is the size of $`-6 + 8i`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{36 + 64}`$"
+    },
+    {
+      "id": "form-angle",
+      "type": "command",
+      "prompt": "What is the angle of $`-4 - 4i`$, from 0° to 360°? Give the angle in degrees.",
+      "accept": [
+        "225"
+      ],
+      "match": "math",
+      "category": "Polar form",
+      "difficulty": "entry",
+      "explanation": "It's in the third quadrant, halfway between the axes."
+    },
+    {
+      "id": "form-back",
+      "type": "command",
+      "prompt": "Write $`10(\\cos 300^\\circ + i\\sin 300^\\circ)`$ without trigonometry. Write it as a + bi.",
+      "accept": [
+        "5 - 5sqrt(3)i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "intermediate",
+      "explanation": "$`10 \\cdot \\frac{1}{2}`$ and $`10 \\cdot \\left(-\\frac{\\sqrt{3}}{2}\\right)`$"
+    },
+    {
+      "id": "form-times",
+      "type": "command",
+      "prompt": "Work out $`3(\\cos 100^\\circ + i\\sin 100^\\circ) \\cdot 2(\\cos 80^\\circ + i\\sin 80^\\circ)`$.",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "intermediate",
+      "explanation": "The sizes multiply to 6, and the angles add up to 180°."
+    },
+    {
+      "id": "form-divide",
+      "type": "command",
+      "prompt": "Work out $`\\frac{10(\\cos 130^\\circ + i\\sin 130^\\circ)}{5(\\cos 40^\\circ + i\\sin 40^\\circ)}`$. Write it as a + bi.",
+      "accept": [
+        "2i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "intermediate",
+      "explanation": "The size is 2, and the angle is $`130^\\circ - 40^\\circ = 90^\\circ`$."
+    },
+    {
+      "id": "form-turn",
+      "type": "command",
+      "prompt": "The point $`(2, 4)`$ is turned by 90° counterclockwise around the origin. Where does it land? Write it as (x, y).",
+      "accept": [
+        "(-4, 2)",
+        "[-4, 2]"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Polar form",
+      "difficulty": "advanced",
+      "explanation": "$`(2 + 4i) \\cdot i = -4 + 2i`$"
+    },
+    {
+      "id": "power-sixth",
+      "type": "command",
+      "prompt": "What is $`(1 + i)^6`$? Write it as a + bi.",
+      "accept": [
+        "-8i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "entry",
+      "explanation": "The size is $`(\\sqrt{2})^6 = 8`$, and the angle is 270°."
+    },
+    {
+      "id": "power-ninth",
+      "type": "command",
+      "prompt": "What is $`(\\sqrt{3} + i)^9`$? Write it as a + bi.",
+      "accept": [
+        "-512i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "intermediate",
+      "explanation": "The size is $`2^9`$, and the angle is $`9 \\cdot 30^\\circ = 270^\\circ`$."
+    },
+    {
+      "id": "power-unit",
+      "type": "command",
+      "prompt": "What is $`(\\cos 12^\\circ + i\\sin 12^\\circ)^{15}`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "intermediate",
+      "explanation": "$`15 \\cdot 12^\\circ = 180^\\circ`$"
+    },
+    {
+      "id": "root-square",
+      "type": "command",
+      "prompt": "Find all solutions of $`z^2 = -9i`$.",
+      "accept": [
+        "z = 3sqrt(2)/2 - 3sqrt(2)/2*i or z = -3sqrt(2)/2 + 3sqrt(2)/2*i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "intermediate",
+      "explanation": "The size is 3, and the angles are 135° and 315°."
+    },
+    {
+      "id": "root-cube",
+      "type": "command",
+      "prompt": "Find all solutions of $`z^3 = 64`$, complex ones included.",
+      "accept": [
+        "z = 4 or z = -2 + 2sqrt(3)i or z = -2 - 2sqrt(3)i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "intermediate",
+      "explanation": "The size is 4, and the angles are 0°, 120° and 240°."
+    },
+    {
+      "id": "root-fourth",
+      "type": "command",
+      "prompt": "Find all solutions of $`z^4 = -4`$.",
+      "accept": [
+        "z = 1 + i or z = -1 + i or z = -1 - i or z = 1 - i"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers and roots",
+      "difficulty": "advanced",
+      "explanation": "The size is $`\\sqrt{2}`$, and the angles are 45°, 135°, 225° and 315°."
+    },
+    {
+      "id": "root-gap",
+      "type": "command",
+      "prompt": "By how many degrees are neighbors among the solutions of $`z^9 = 2`$ apart?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Powers and roots",
+      "difficulty": "entry",
+      "explanation": "$`360 \\div 9`$"
+    }
+  ]
+}

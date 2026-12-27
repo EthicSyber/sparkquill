@@ -1009,6 +1009,23 @@ solve(sin(x)^2 + sin(x)cos(2x) = cos(x)^3 + 1) | solve(x + y = 2, 0 <= x < 5) | 
 solve(2sin(3x + 1) + cos(3x + 1) = 1/2) | solve(sin(x) = 1/2, 0 <= x < 2pi, x) | solve(1/sin(x) > 2)
 solve(tan(x)^2 <= 3, -pi/2 < x < pi/2) | tan(asin(3/5) + atan(1)) | sin(asin(1/3) + acos(1/4)) | sin(12atan(1/2)) | sin(200atan(1/2))
 2.5sin(pi/6*t) + 4 >= 5.25, 0 <= t < 24
+polar(1+i) | polar(-2sqrt(3)+2i) | arg(-3-4i) | (1+i)^10 | (cos(20°)+i*sin(20°))^3 | (2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°))) | zeros(z^3 - 8) | zeros(z^4+4) | zeros(z^3-8i) | solve(z^5=1)
+(3,4)+(1,2) | 2*(3,4) | abs([3,4]) | [3,4]+2*[1,-1] | dot((3,4),(1,2)) | abs((3,4)) | (3,4) | (1+sqrt(3)i)^6 | sqrt(3+4i) | sqrt(i)
+abs(3+4i) | e^(i*pi/3) | 2e^(i*pi/3) | |[3,4]| | 2*|[1,2]-[3,4]|+1 | |(3,4)| | |[[1,2],[3,4]]| | polar([-3,4]) | polar((0,-2)) | polar(-5)
+polar(3-4i) | polar(x+i) | polar(cos(20°)+i*sin(20°)) | polar((2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°)))) | arg(cos(72°)+i*sin(72°)) | frompolar(2,60°) | frompolar(-3,pi/4) | frompolar(5,2) | frompolar(r,t) | frompolar(4,37°)
+demoivre(1+i,10) | demoivre(1-i,-3) | demoivre(3+4i,3) | demoivre(cos(20°)+i*sin(20°),3) | demoivre(cos(20°)+i*sin(20°),2) | demoivre(sqrt(3)+i,6) | roots(8i,3) | roots(-4,4) | roots(1,5) | roots(1,8)
+roots(3+4i,2) | roots(1+2i,2) | roots(2+11i,3) | roots(1+i,3) | roots(1+2i,3) | roots(-8,3) | roots(32,5) | roots(16,1) | roots(0,2) | norm([1,-2,2])
+unit([3,4]) | angle([1,2],[3,-1]) | angle([1,0],[1,1]) | dot([2,3],[-3,2]) | proj([3,4],[1,1]) | norm([a,b]) | norm([1+i,2]) | polar(10^400+i) | roots(10^400,2) | roots(10^400*i+1,2)
+roots(10^400+10^400*i,3) | roots(-1,24) | polar(pi+i) | |[x,3]| | abs([1,2])^2 | roots(0,3) | demoivre(0,3) | roots(2,3) | roots(5i,7) | z^2 = 3+4i
+z^2 = i | z^3 = 8i | z + 2 = 3i | 2i*z = 4 | z^2 = -4i | z^2 = 4 | z^4 = -4 | zeros(z^2-2i) | (z-1)^2 = 2i | z^2 + 2z = i
+z^2 = a*i | i*z + 1 = i*z | 2z^3 + i = 5 | solve(z^2 = 1 + 2i, z) | solve(z^2 = i, w) | x^2 + i = i + 4 | z^5 = 1 + i | sin(z) = i | i = 2 | z^30 = i
+w^2 = 3i | 1/z = i | z^2 - 2i*z - 1 = 0 | |[-4, 2]-[-9, -4]|*2 | proj([-6, -7, 1],[-4, 2, 8]) | |[1/2, -5]-[-6, 5]|*3 | angle([sqrt(2), pi],[4, a]) | polar(9-3i) | unit([5, 8]) | dot([5, -7, -3],[-4, -2, 6])
+angle([0, -2],[9, -6]) | angle([-1, -2, -9],[2.5, 7, 1]) | demoivre(-7+4i,2) | roots(0+9i,6) | proj([0, -7, 4],[-6, 4, -3/4]) | polar(3+7i) | unit([4, pi, -7]) | unit([-8, 3]) | norm([-3/4, -4]) | frompolar(0,124°)
+unit([7, sqrt(2)]) | angle([-5, 1/2, 4],[-7, -4, -2]) | dot([8, 0],[6, 1/2]) | polar([-1, a]) | |[-6, 7]-[3, -5]|*2 | demoivre(sqrt(2)-i,-1) | unit([-7, -3, 3]) | norm([4, -2, -9]) | polar([7, 3]) | polar([7, 7])
+roots(4-2i,8) | arg(-6+5i) | demoivre(9-2i,4) | proj([-3, 8, -8],[2, 2.5, 1/2]) | proj([-1, 0, -4],[-9, 8, 1]) | roots(cos(100°)+i*sin(100°),3) | |[-7, 8]-[8, -4]|*4 | unit([-6, 2.5, 1]) | dot([6, 1/2],[3, 2.5]) | roots(0+9i,7)
+|[-7, 2]-[-3, -3]|*1 | proj([6, -2, -4],[a, -4, 6]) | roots(5-9i,7) | arg(-3-6i) | |[6, pi]-[-7, 2]|*4 | norm([7, -4, 1]) | frompolar(3,345°) | arg(-5-8i) | frompolar(9,276°) | |[-6, -7]-[6, -2]|*4
+norm([2.5, 7]) | |[-7, 8]-[-9, -9]|*2 | dot([2, 1, 5],[-7, sqrt(2), pi]) | polar(-3+5i) | arg(-6+4i) | unit([3, 2.5, 2.5]) | demoivre(cos(100°)+i*sin(100°),5) | roots(cos(100°)+i*sin(100°),8) | roots(-1+sqrt(3)i,8) | |[-5, -2]-[3, -6]|*1
+frompolar(-3,388°) | arg(-7-3i) | angle([1/2, -1],[4, 1/2])
 triangle(5, 6, 7) | triangle(3, 4, 5) | triangle(0.1, 0.2, 0.3) | triangle(1, 1, sqrt(2)) | triangle(2, 2, 2) | triangle(1, 2, 5) | triangle(1, -2, 2) | triangle(a = 5, b = 7, C = 60°) | triangle(a = 5, b = 8, C = 60°) | triangle(b = 5, c = 8, A = 100°) | triangle(a = 10, B = 40°, C = 60°)
 triangle(a = 10, A = 30°, C = 45°) | triangle(c = 10, A = 37.5°, B = 71.2°) | triangle(a = 6, b = 8, A = 35°) | triangle(a = 4, b = 8, A = 30°) | triangle(a = 3, b = 8, A = 30°) | triangle(a = 9, b = 8, A = 30°) | triangle(a = 8, b = 8, A = 30°) | triangle(a = 5, b = 8, A = 130°) | triangle(a = 9, b = 8, A = 120°) | triangle(a = 7, b = 5sqrt(3), A = 30°) | triangle(a = 5, b = 6, c = 7)
 triangle(A = 50°, B = 60°, C = 70°) | triangle(A = 50°, B = 140°, c = 7) | triangle(a = 5, b = 7, C = 60) | triangle(a = 5, b = 7, C = 1) | triangle(a = 5, b = 7, C = 200°) | triangle(a = 5, b = 7, D = 60°) | triangle(a = 5, a = 7, C = 60°) | triangle(a = 5, b = x, C = 60°) | triangle(5, b = 7, C = 60°) | triangle(a < 5, b = 7, C = 60°) | triangle(5, 7)
@@ -1106,6 +1123,8 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Polar curves.\ngrid: polar\nx: -3..3\ny: -3..3\nslider a = 1 (0..2)\nr = 1 + a*cos(t) \"heart\"\nr = t/2 for t in 0..3pi\ndashed r = 1/2\nr = 3cos(2t) for 0..pi",
+    "alt: x\ngrid: polar\nr = a + 1 for a in 0..1", "alt: x\ngrid: round\nr = x", "alt: x\nr < 2",
     "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",
     "alt: A triangle.\nsize: equal\ndrag A = (0, 0)\ndrag B = (4, 0) step 1\npoint C = (A_x, B_y + 3)\npolygon A B C\nangle B A C\nshow \"Area\" = area(A, B, C)",
     "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",

@@ -98,7 +98,9 @@ function makeScale(graph, width) {
   else if (graph.equal) {
     height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, (width * (y[1] - y[0])) / (x[1] - x[0])));
     // The same scale both ways: show more of the axis that has room to spare.
-    const unit = Math.min(width / (x[1] - x[0]), height / (y[1] - y[0]));
+    // Circles and rays have the angles written around them.
+    const [sides, ends] = graph.polar ? [76, 52] : [0, 0];
+    const unit = Math.min((width - sides) / (x[1] - x[0]), (height - ends) / (y[1] - y[0]));
     const grow = ([a, b], pixels) => {
       const more = (pixels / unit - (b - a)) / 2;
       return [a - more, b + more];
@@ -555,9 +557,33 @@ class Drawing {
     return out;
   }
 
+  /** Circles around 0, and a ray for every 30 degrees. */
+  polarGrid() {
+    const { scale, graph } = this;
+    const out = s('g', { 'aria-hidden': 'true' });
+    const reach = Math.min(graph.x[1], -graph.x[0], graph.y[1], -graph.y[0]);
+    const circles = ticks([0, reach], scale.px(reach) - scale.px(0), graph.xstep);
+    if (circles.length < 2) return out;
+    const [x, y] = [scale.px(0), scale.py(0)];
+    const size = (at) => scale.px(at) - x;
+    const end = size(circles.at(-1).at);
+    for (const { at } of circles.slice(1)) out.append(s('circle', { class: 'graph__grid', fill: 'none', cx: x, cy: y, r: size(at).toFixed(2) }));
+    for (let turn = 0; turn < 360; turn += 30) {
+      const [cos, sin] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)];
+      out.append(s('path', { class: turn % 90 ? 'graph__grid' : 'graph__axis', d: `M${x},${y}L${(x + end * cos).toFixed(2)},${(y - end * sin).toFixed(2)}` }));
+      const anchor = Math.abs(cos) < 0.1 ? 'middle' : cos > 0 ? 'start' : 'end';
+      out.append(s('text', { class: 'graph__tick', x: x + (end + 6) * cos, y: y - (end + 11) * sin + 4, 'text-anchor': anchor }, `${turn}°`));
+    }
+    for (const { at, label } of circles.slice(1)) {
+      if (label) out.append(s('text', { class: 'graph__tick', x: x + size(at) - 4, y: y + 14, 'text-anchor': 'end' }, label));
+    }
+    return out;
+  }
+
   grid() {
     if (this.graph.bare) return s('g');
     if (this.graph.line) return this.numberLine();
+    if (this.graph.polar) return this.polarGrid();
     const { scale, graph } = this;
     const { width, height } = scale;
     const out = s('g', { 'aria-hidden': 'true' });

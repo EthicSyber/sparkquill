@@ -313,7 +313,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Trigonometry, unit 3: identities** (v2.41.0): 11 lessons, from an equation that's always true to headphones that cancel noise, a deck with typed answers, endless practice, and a tool that proves an identity
 - ✅ **Trigonometry, unit 4: inverse functions and equations** (v2.42.0): 12 lessons, from the arcsine to the hours when a ship can leave the harbor, a deck with typed answers, endless practice, and a solver that finds every angle
 - ✅ **Trigonometry, unit 5: triangles without a right angle** (v2.43.0): 10 lessons, from the law of sines to a mountain measured from far away, a deck with typed answers, endless practice, and a tool that works out any triangle from three parts
-- ⬜ **Trigonometry, unit 6**: vectors and polar form
+- ✅ **Trigonometry, unit 6: vectors and polar form** (v2.44.0): 14 lessons, from an arrow to all the roots of a number, a deck with typed answers, endless practice, and polar graphs and polar form in the math tools. The trigonometry track is complete
 - ⬜ **Precalculus**: conic sections, limits
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
 - ⬜ **Statistics and probability**

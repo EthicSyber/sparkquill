@@ -844,8 +844,9 @@ export class Solutions {
 }
 
 /** Two decimals as `1.5 - 2i`. */
-function complexTree(re, im) {
-  const size = ['mul', numberTree(decimal(Math.abs(im))), ['const', 'i']];
+export function complexTree(re, im) {
+  const text = decimal(Math.abs(im));
+  const size = text === '1' ? ['const', 'i'] : ['mul', numberTree(text), ['const', 'i']];
   const signed = im < 0 ? ['neg', size] : size;
   return Math.abs(re) > 1e-9 * Math.abs(im) ? ['add', numberTree(decimal(re)), signed] : signed;
 }

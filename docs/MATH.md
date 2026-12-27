@@ -128,6 +128,7 @@ show "Slope" = m
 | `number line: -5..5` | One line of numbers instead of two axes, for `mark` |
 | `size: equal` | The same scale on both axes, so that a circle is round |
 | `grid: none` | No axes and no grid, for shapes. The scale is equal, and names go on the outer side of the shape |
+| `grid: polar` | Circles around the origin and rays every 30° instead of squares, for polar coordinates. The scale is equal |
 | `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart |
 
 **Things to move**
@@ -147,6 +148,7 @@ show "Slope" = m
 | `mark x > 2`, `mark -1 <= x < 3`, `mark x < 0 or x = 4` | Part of a number line. A filled end counts, a hollow one doesn't |
 | `area x^2 for 0..2` | The area between a function and the x-axis |
 | `curve (cos(t), sin(t)) for t in 0..2pi` | A curve given by two functions |
+| `r = 1 + cos(t)`, `r = t/2 for t in 0..4pi` | A polar curve: how far from the origin it is at the angle t. Without an end, t goes from 0 to 2pi |
 | `point C = (A_x, 3)` | A point. The name is optional |
 | `hollow point (2, 1)` | A point that doesn't belong to the graph, such as the end of a piece |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
@@ -219,6 +221,8 @@ For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` 
 An equation with sines, cosines or tangents has either no solution or one again and again, so the answer has an `n` in it, which stands for any whole number: `solve(sin(x) = 1/2)` is `x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6`. Give a range to get plain numbers: `solve(sin(2x) = cos(x), 0 <= x < 2pi)`. For degrees, write `solve(sin(x°) = 1/2, 0 <= x < 360)`. Inequalities such as `solve(2sin(x) > 1, 0 <= x < 2pi)` work the same way. `sin(acos(3/5))` and `cos(asin(x))` are worked out without an angle.
 
 `triangle(a = 5, b = 7, C = 60°)` works out a whole triangle from any three of its parts: the sides `a`, `b`, `c` and the angles `A`, `B`, `C` across from them. You see the law it uses, and if two triangles have these parts, as with `triangle(a = 6, b = 8, A = 35°)`, you get both. Three plain numbers are the three sides: `triangle(5, 6, 7)`. `circumradius(5, 6, 7)` and `inradius(5, 6, 7)` are the circles around and inside.
+
+`polar(1 + i)` gives the size and the angle of a complex number or the polar coordinates of a point, such as `polar([-3, 4])`, and `frompolar(2, 60°)` goes back. `demoivre(1 + i, 10)` takes a power by multiplying the angle, and `roots(8i, 3)` finds all three cube roots. `z^3 = 8i` gives the same ones. For vectors, `|[3, 4]|` is the length, and `dot`, `angle`, `unit` and `proj` show their steps.
 
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 

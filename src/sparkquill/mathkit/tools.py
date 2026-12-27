@@ -20,6 +20,7 @@ from . import numbers as nt
 from . import series as se
 from . import triangle as tri
 from . import trig as tr
+from . import vectors as vec
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
@@ -176,11 +177,25 @@ def value_of(t):
     if kind == "call" and t[1] in BY_NAME:
         v = _call(t).value
         return from_tree(tree(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
+    if (size := _size(t)) is not None:
+        return size
     if kind in ("add", "mul", "neg", "pow", "div"):
         kids = [value_of(x) for x in t[1:]]
         if any(isinstance(k, list) for k in kids):
             return _matrix_sum(kind, kids)
     return _number(t)
+
+
+def _size(t) -> Expr | None:
+    """The length of a vector between bars, ``|[3, 4]|``, or nothing for anything else."""
+    if t[0] != "call" or t[1] != "abs" or not _has_list(t[2]):
+        return None
+    v = value_of(t[2])
+    return mx.norm(mx.vector(v)) if isinstance(v, list) else None
+
+
+def _has_list(t) -> bool:
+    return t[0] == "group" or t[0] != "call" and any(_has_list(x) for x in t[1:] if isinstance(x, tuple))
 
 
 def _number(t) -> Expr:
@@ -190,6 +205,8 @@ def _number(t) -> Expr:
             return x
         if x[0] == "call" and x[1] in BY_NAME:
             return tree(_call(x).value)
+        if (size := _size(x)) is not None:
+            return ("value", size)
         return tuple(clean(y) if isinstance(y, tuple) else y for y in x)
     return from_tree(clean(t))
 
@@ -454,7 +471,10 @@ def t_discriminant(e, v=None):
 
 def t_zeros(e, v=None):
     left, right = (e.left, e.right) if isinstance(e, Rel) and e.op == "=" else (_expr(e), ZERO)
-    s, note = al.all_zeros(left, right, _letter(v) if v is not None else None)
+    x = _letter(v) if v is not None else None
+    if found := vec.solve_complex(left, right, x):
+        return Answer(*found)
+    s, note = al.all_zeros(left, right, x)
     return Answer(s, s.steps, note)
 
 
@@ -517,6 +537,8 @@ def t_solve(first, *rest):
         first = Rel("=", first, ZERO)
     if not isinstance(first, Rel):
         raise MathSyntaxError("This needs an equation, such as 2x + 3 = 11.")
+    if first.op == "=" and (found := vec.solve_complex(first.left, first.right, x)):
+        return Answer(*found)
     s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
     note = "n is any whole number." if s.periodic and (s.exact or s.ranges) else ""
     if s.periodic or _inverses(s):
@@ -1348,21 +1370,23 @@ def t_conj(z):
 
 
 def t_arg(z):
-    re, im = (simplify(p) for p in parts_of(_expr(z)))
-    if letters(re) or letters(im):
-        raise MathDomainError("This needs a number.")
-    if is_zero(re) and is_zero(im):
-        raise MathDomainError("0 has no angle.")
-    if is_zero(re):
-        return mul(num(1 if evalf(im) > 0 else -1, 2), PI)
-    t = fn("atan", simplify(div(im, re)))
-    if evalf(re) > 0:
-        return t
-    return simplify(add(t, PI if evalf(im) >= 0 else neg(PI)))
+    return vec.angle_of(*(simplify(p) for p in parts_of(_expr(z))))
 
 
 def t_polar(z):
-    return Answer([simplify(fn("abs", _expr(z))), t_arg(z)], note="The distance from 0, then the angle in radians.")
+    return Answer(*vec.to_polar(z))
+
+
+def t_frompolar(size, angle):
+    return Answer(*vec.from_polar(size, angle))
+
+
+def t_demoivre(z, n):
+    return Answer(*vec.to_power(z, n))
+
+
+def t_roots(z, n):
+    return Answer(*vec.roots(z, n))
 
 
 def t_diff(e, x=None, n=ONE):
@@ -1547,7 +1571,7 @@ def t_identity(n):
 
 
 def t_dot(a, b):
-    return mx.dot(mx.vector(a), mx.vector(b))
+    return Answer(*vec.dot(a, b))
 
 
 def t_cross(a, b):
@@ -1555,31 +1579,19 @@ def t_cross(a, b):
 
 
 def t_norm(a):
-    return mx.norm(mx.vector(a))
+    return Answer(*vec.length(a))
 
 
 def t_unit(a):
-    size = mx.norm(mx.vector(a))
-    if is_zero(size):
-        raise MathDomainError("The zero vector has no direction.")
-    return [simplify(div(v, size)) for v in a]
+    return Answer(*vec.unit(a))
 
 
 def t_angle(a, b):
-    a, b = mx.vector(a), mx.vector(b)
-    size = mul(mx.norm(a), mx.norm(b))
-    if is_zero(size):
-        raise MathDomainError("The zero vector has no direction.")
-    return fn("acos", simplify(div(mx.dot(a, b), size)))
+    return Answer(*vec.between(a, b))
 
 
 def t_proj(a, b):
-    a, b = mx.vector(a), mx.vector(b)
-    size = mx.dot(b, b)
-    if is_zero(size):
-        raise MathDomainError("The zero vector has no direction.")
-    c = div(mx.dot(a, b), size)
-    return [simplify(mul(c, v)) for v in b]
+    return Answer(*vec.shadow(a, b))
 
 
 def t_orthonormal(m):
@@ -2059,7 +2071,10 @@ TOOLS = (
     _t(3, "im(z)", "The imaginary part.", "im((2 + i)^3)", t_im, 1),
     _t(3, "conj(z)", "The conjugate.", "conj(3 + 4i)", t_conj, 1),
     _t(3, "arg(z)", "The angle of a complex number.", "arg(-1 + i)", t_arg, 1),
-    _t(3, "polar(z)", "Size and angle of a complex number.", "polar(1 + i)", t_polar, 1),
+    _t(3, "polar(z)", "Distance from 0 and angle of a complex number or a point.", "polar(1 + i)", t_polar, 1),
+    _t(3, "frompolar(distance, angle)", "The point with this distance from 0 in this direction.", "frompolar(2, 60°)", t_frompolar, 2),
+    _t(3, "demoivre(z, power)", "A power of a complex number through its size and angle.", "demoivre(1 + i, 10)", t_demoivre, 2),
+    _t(3, "roots(z, order)", "All square roots, cube roots and so on, complex ones included.", "roots(8i, 3)", t_roots, 2),
     _t(4, "diff(expression, letter, times)", "The derivative.", "diff(x^2*sin(x))", t_diff, 1, 3),
     _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
     _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),

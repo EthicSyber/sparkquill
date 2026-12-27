@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -34,11 +34,12 @@ _SLIDER = re.compile(r"^([a-z])[ ]*=[ ]*(.+?)[ ]*\((.+?)\.\.(.+?)(?:[ ]+step[ ]+
 _NAMED = re.compile(r"^([A-Z][0-9]?)[ ]*=[ ]*(\(.*\))$")
 _LABEL = re.compile(r'^(.*?)[ ]*"([^"]*)"$')
 _FOR = re.compile(r"^(.*?)[ ]+for[ ]+(?:([a-z])[ ]+in[ ]+)?(.+?)\.\.(.+)$")
+_POLAR = re.compile(r"^r[ ]*=[ ]*(.+)$")
 _MARK = re.compile(r"^x[ ]*(<=|>=|=|<|>)[ ]*(.+)$")
 _BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
 _KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number line")
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
-_DASHED = ("segment", "line", "ray", "curve")   # what `dashed` can stand in front of
+_DASHED = ("segment", "line", "ray", "curve", "r")   # what `dashed` can stand in front of
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
 
@@ -242,6 +243,13 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         if len(parts) != 2 or not span or var not in ("t", "x"):
             raise MathSyntaxError("A curve is written like: curve (cos(t), sin(t)) for t in 0..2pi.")
         return {"kind": "curve", "letter": var, "at": [r.expr(p, (var,)) for p in parts], "span": span, "label": label}
+    m = _POLAR.match(line)
+    if m:
+        if var not in ("t", "x"):
+            raise MathSyntaxError("A curve around 0 is written like: r = 1 + cos(t) for t in 0..2pi.")
+        size = r.expr(m.group(1), ("t",))
+        at = [mul(size, fn(name, sym("t"))) for name in ("cos", "sin")]
+        return {"kind": "curve", "letter": "t", "at": at, "span": span or [num(0), mul(num(2), PI)], "label": label}
     if word == "area":
         if not span:
             raise MathSyntaxError("An area is written like: area x^2 for 0..2.")
@@ -260,7 +268,7 @@ def parse_graph(text: str) -> dict[str, Any]:
     if not isinstance(text, str) or len(text) > MAX_GRAPH:
         raise GraphError(f"A graph is text of at most {MAX_GRAPH} characters.")
     issues: list[dict[str, str]] = []
-    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "line": False, "bare": False, "xstep": None, "ystep": None, "items": []}
+    out: dict[str, Any] = {"alt": "", "title": "", "x": [-10.0, 10.0], "y": [-10.0, 10.0], "equal": False, "line": False, "bare": False, "polar": False, "xstep": None, "ystep": None, "items": []}
     r = _Reader()
     lines = text.replace("\r\n", "\n").split("\n")
     count = 0
@@ -289,9 +297,9 @@ def parse_graph(text: str) -> dict[str, Any]:
                         raise MathSyntaxError("The only size is equal, for the same scale on both axes.")
                     out["equal"] = True
                 elif key == "grid":
-                    if value != "none":
-                        raise MathSyntaxError("The only grid is none, for a drawing without axes.")
-                    out["bare"] = out["equal"] = True
+                    if value not in ("none", "polar"):
+                        raise MathSyntaxError("The grid is none, for a drawing without axes, or polar, for circles and rays.")
+                    out["bare" if value == "none" else "polar"] = out["equal"] = True
                 else:
                     out[key] = r.expr(value)
                     if letters(out[key]) or evalf(out[key]) <= 0:

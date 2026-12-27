@@ -1,5 +1,6 @@
 """The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
 import json
+import cmath
 import math
 import re
 
@@ -59,6 +60,9 @@ FACTS = [
     ("simplify(sin(x + pi)^2 + cos(-x)^2)", "1"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
     ("triangle(5, 6, 7)", "6sqrt(6)"), ("triangle(a = 5, b = 8, C = 60°)", "[5, 8, 7]"), ("triangle(C = 120°, b = 3, a = 5)", "[5, 3, 7]"), ("triangle(a = 10, A = 30°, B = 45°)", "[10, 10sqrt(2), 5sqrt(2) + 5sqrt(6)]"), ("triangle(a = 7, b = 5sqrt(3), A = 30°)", "[[7, 5sqrt(3), 13], [7, 5sqrt(3), 2]]"),
     ("triangle(a = 4, b = 8, A = 30°)", "[4, 8, 4sqrt(3)]"), ("triangle(a = 13, b = 14, c = 15)", "84"), ("circumradius(3, 4, 5)", "5/2"), ("inradius(13, 14, 15)", "4"),
+    ("polar(-2sqrt(3) + 2i)", "[4, 5pi/6]"), ("polar([-1, 1])", "[sqrt(2), 3pi/4]"), ("frompolar(2, 60°)", "[1, sqrt(3)]"), ("frompolar(-3, pi/2)", "[0, -3]"), ("demoivre(1 + i, 10)", "32i"), ("demoivre(sqrt(3) + i, 6)", "-64"),
+    ("roots(8i, 3)", "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i"), ("roots(3 + 4i, 2)", "z = 2 + i or z = -2 - i"), ("solve(z^2 = 3 + 4i)", "z = 2 + i or z = -2 - i"), ("2i*w = 4", "w = -2i"), ("zeros(z^2 - 2i)", "z = 1 + i or z = -1 - i"),
+    ("|[3, 4]|", "5"), ("dot([2, 3], [-3, 2])", "0"), ("unit([3, 4])", "[3/5, 4/5]"), ("proj([3, 4], [1, 1])", "[7/2, 7/2]"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
 
@@ -100,6 +104,29 @@ def test_every_part_of_a_triangle_is_found():
         assert part["A"] + part["B"] + part["C"] == pytest.approx(180)
         ratios = [part[side] / math.sin(math.radians(part[side.upper()])) for side in "abc"]
         assert ratios == pytest.approx([ratios[0]] * 3, rel=1e-6) and part["area"] == pytest.approx(math.prod(part[side] for side in "abc") / (2 * ratios[0]), rel=1e-6)
+
+
+def test_all_roots_are_there_and_right():
+    for number, k in ((8j, 3), (3 + 4j, 2), (1 + 2j, 5), (-7 - 2j, 4), (1 + 0j, 24)):
+        rows = run(f"roots({number.real:g} + {number.imag:g}i, {k})").table["rows"]
+        found = [complex(root.replace(" ", "").replace("i", "j")) for _, root in rows]
+        assert len(found) == k and all(abs(z**k - number) < 1e-5 for z in found)
+        assert [cmath.phase(z / cmath.rect(1, math.radians(float(angle.rstrip("°"))))) for z, (angle, _) in zip(found, rows)] == pytest.approx([0] * k, abs=1e-6)
+
+
+@pytest.mark.parametrize("line", ["(z - 1)^2 = 2i", "sin(z) = i", "1/z = i", "z^2 = a*i"])
+def test_an_equation_with_i_says_what_solve_can_take(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert "one power of one letter" in str(caught.value) and "roots(3 + 4i, 2)" in caught.value.hint
+
+
+def test_polar_curves_in_graphs():
+    graph = parse_graph('alt: A heart.\ngrid: polar\nr = 1 + cos(t) "heart"\ndashed r = t/2 for t in 0..3pi')
+    assert graph["polar"] and graph["equal"] and [i["kind"] for i in graph["items"]] == ["curve", "curve"]
+    with pytest.raises(MathError) as caught:
+        parse_graph("alt: x\ngrid: round\nr = q")
+    assert [i["path"] for i in caught.value.issues][:2] == ["line 2", "line 3"]
 
 
 def test_forms():
@@ -374,6 +401,53 @@ def equation_answer(kind: str, prompt: str) -> str:
     return found
 
 
+def vector_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about vectors, worked out in another way than the generator does."""
+    from .test_trigonometry_lessons import plain
+    maths = [plain(m) for m in re.findall(r"`(.+?)`", prompt)]
+    numbers = [int(n) for n in re.findall(r"-?\d+", " ".join(maths))]
+    around = lambda z: str(round(math.degrees(cmath.phase(z))) % 360)  # noqa: E731
+    if kind == "vec-between":
+        return run(f"[{numbers[2]}, {numbers[3]}] - [{numbers[0]}, {numbers[1]}]").text.replace("[", "(").replace("]", ")")
+    if kind == "vec-mix":
+        return run(re.sub(r"\((.+?, .+?)\)", r"[\1]", maths[0])).text.replace("[", "(").replace("]", ")")
+    if kind == "vec-length":
+        return str(math.hypot(*numbers)).removesuffix(".0")
+    if kind == "vec-dot":
+        return run(f"dot([{numbers[0]}, {numbers[1]}], [{numbers[2]}, {numbers[3]}])").text
+    if kind == "vec-right":
+        a, c, d = numbers
+        return run(f"solve(({a})*({c}) + k*({d}) = 0)").text.removeprefix("k = ")
+    if kind == "vec-angle":
+        p, q, third = (int(n) for n in re.findall(r"-?\d+", prompt))
+        return str(round(p * q * math.cos(math.radians(third)))) if "What is their" in prompt else str(round(math.degrees(math.acos(third / (p * q)))))
+    if kind == "vec-parts":
+        return run(f"frompolar({numbers[0]}, {numbers[1]}°)").text.replace("[", "(").replace("]", ")")
+    if kind == "vec-direction":
+        return around(complex(*(float(run(f"decimal({part})").text) for part in maths[0][1:-1].split(", "))))
+    if kind == "vec-names":
+        return around(cmath.rect(numbers[0], math.radians(numbers[1])))
+    if kind == "vec-curve":
+        rule = maths[0].split("=")[1].replace("w", "t")
+        far = [float(run(f"decimal(({rule.replace('t', f'({k}*pi/180)')}))").text) for k in range(0, 360, 5)]
+        if "greatest" in prompt or "radius" in prompt:
+            return str(round(max(map(abs, far)) / (2 if "radius" in prompt else 1)))
+        fold = numbers[-1]  # tips of the petals: r is as large as it gets, in either direction
+        tips = [math.radians((180 * k if "cos" in rule else 90 * (2 * k + 1)) / fold) for k in range(4 * fold)]
+        wave = math.cos if "cos" in rule else math.sin
+        return str(len({(round(math.cos(t) * wave(fold * t), 6) + 0.0, round(math.sin(t) * wave(fold * t), 6) + 0.0) for t in tips}))
+    if kind == "vec-turns":
+        angles = [cmath.rect(1, math.radians(int(d))) for d in re.findall(r"(\d+)°", prompt)]
+        if len(angles) == 4:
+            return around(angles[0] * angles[1] if "zw" in maths else angles[0] / angles[1])
+        return around(angles[0] ** int(maths[-1].split("^")[1]))
+    if kind == "vec-power":
+        return run(maths[0].replace("{", "").replace("}", "")).text
+    if "neighbors" in prompt:
+        return str(360 // int(re.search(r"\^\{(\d+)\}", prompt)[1]))
+    return run(f"solve({maths[0]})").text
+
+
 def triangle_answer(kind: str, prompt: str) -> str:
     """The answer to a question about any triangle, from the math tools. An angle comes without its sign."""
     from .test_trigonometry_lessons import plain
@@ -519,12 +593,12 @@ def test_generated_math_is_right(kind):
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             continue
-        if kind.startswith("tri-"):
+        if kind.startswith(("tri-", "vec-")):
             from .test_trigonometry_lessons import plain
-            solved = triangle_answer(kind, q["prompt"])
+            solved = (vector_answer if kind.startswith("vec-") else triangle_answer)(kind, q["prompt"])
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any", 1e-5) == "right", (q["prompt"], solved)
             for c in q["choices"]:
-                text = plain(c["text"].strip("$`")).rstrip("°")
+                text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } ")).rstrip("°")
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             continue
