@@ -224,6 +224,8 @@ An equation with sines, cosines or tangents has either no solution or one again 
 
 `polar(1 + i)` gives the size and the angle of a complex number or the polar coordinates of a point, such as `polar([-3, 4])`, and `frompolar(2, 60°)` goes back. `demoivre(1 + i, 10)` takes a power by multiplying the angle, and `roots(8i, 3)` finds all three cube roots. `z^3 = 8i` gives the same ones. For vectors, `|[3, 4]|` is the length, and `dot`, `angle`, `unit` and `proj` show their steps.
 
+`conic(4x^2 + 9y^2 = 36)` names a circle, an ellipse, a parabola or a hyperbola, writes it in standard form with all the steps, and lists its center, vertices, foci and asymptotes. Turned curves such as `x*y = 4` work, too. `conic((0, 1), y = -1, 1)` builds a curve from a focus, a directrix and the ratio of the distances. `solve(x*y = 12, x^2 + y^2 = 25)` finds every point where two of these curves meet.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

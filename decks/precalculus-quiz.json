@@ -1,0 +1,1470 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "precalculus-quiz",
+  "title": "Precalculus from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Precalculus from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "precalculus"
+  ],
+  "questions": [
+    {
+      "id": "pc00-q1",
+      "type": "multiple-choice",
+      "prompt": "A plane cuts a cone, tilted exactly like the cone's side. Which curve is the cut?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An ellipse"
+        },
+        {
+          "id": "B",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "C",
+          "text": "A circle"
+        },
+        {
+          "id": "D",
+          "text": "A parabola"
+        }
+      ],
+      "answer": "D",
+      "category": "PC0: Cut a cone",
+      "explanation": "It's the border case: tilted less, the curve closes, and tilted more, it has two branches."
+    },
+    {
+      "id": "pc00-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the equations of all conic sections have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They contain a circle"
+        },
+        {
+          "id": "B",
+          "text": "They have no number on its own"
+        },
+        {
+          "id": "C",
+          "text": "Their degree is 2"
+        },
+        {
+          "id": "D",
+          "text": "Both squares have a plus"
+        }
+      ],
+      "answer": "C",
+      "category": "PC0: Cut a cone",
+      "explanation": "No power is higher than 2, and at least one term has the degree 2."
+    },
+    {
+      "id": "pc00-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a hyperbola have two branches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's two parabolas"
+        },
+        {
+          "id": "B",
+          "text": "The cone is cut twice"
+        },
+        {
+          "id": "C",
+          "text": "One of them is only a mirror image that doesn't count"
+        },
+        {
+          "id": "D",
+          "text": "A steep cut meets both halves of the double cone"
+        }
+      ],
+      "answer": "D",
+      "category": "PC0: Cut a cone",
+      "explanation": "In mathematics, a cone goes on in both directions from its tip."
+    },
+    {
+      "id": "pc00-q4",
+      "type": "multiple-choice",
+      "prompt": "$`c`$ in $`x^2 + cy^2 = 4`$ shrinks from 1 toward 0. What happens to the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets wider and wider"
+        },
+        {
+          "id": "B",
+          "text": "It shrinks to a point"
+        },
+        {
+          "id": "C",
+          "text": "It gets higher and higher"
+        },
+        {
+          "id": "D",
+          "text": "It turns into a parabola"
+        }
+      ],
+      "answer": "C",
+      "category": "PC0: Cut a cone",
+      "explanation": "The smaller $`c`$ is, the larger $`y`$ has to be to reach the same sum."
+    },
+    {
+      "id": "pc01-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you add on both sides to complete the square of $`x^2 - 14x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "49"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "-49"
+        },
+        {
+          "id": "D",
+          "text": "196"
+        }
+      ],
+      "answer": "A",
+      "category": "PC1: The circle, multiplied out",
+      "explanation": "Half of 14 is 7, and its square is 49."
+    },
+    {
+      "id": "pc01-q2",
+      "type": "multiple-choice",
+      "prompt": "After completing the squares, you have $`(x - 1)^2 + (y + 3)^2 = -2`$. What does the equation draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle with the radius $`\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "The point $`(1, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "A circle with a negative radius"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "PC1: The circle, multiplied out",
+      "explanation": "Two squares never add up to a negative number."
+    },
+    {
+      "id": "pc01-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these equations draws a circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^2 + 3y^2 - 6x = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 + 2y^2 - 6x = 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x^2 - 3y^2 - 6x = 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^2 + 3y - 6x = 9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC1: The circle, multiplied out",
+      "explanation": "Both squares need the same number in front, with the same sign."
+    },
+    {
+      "id": "pc01-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do three points fix a circle, as long as they aren't on one line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They give three equations for three unknown numbers"
+        },
+        {
+          "id": "B",
+          "text": "Every circle has exactly three points"
+        },
+        {
+          "id": "C",
+          "text": "A circle has three radii"
+        },
+        {
+          "id": "D",
+          "text": "Two points already fix it"
+        }
+      ],
+      "answer": "A",
+      "category": "PC1: The circle, multiplied out",
+      "explanation": "$`D`$, $`E`$ and $`F`$ are unknown, and all three equations are linear."
+    },
+    {
+      "id": "pc02-q1",
+      "type": "multiple-choice",
+      "prompt": "What's special about the points of a parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're all equally far from the focus"
+        },
+        {
+          "id": "B",
+          "text": "They're as far from the focus as from the directrix"
+        },
+        {
+          "id": "C",
+          "text": "Their distances from two points have the same sum"
+        },
+        {
+          "id": "D",
+          "text": "They're twice as far from the directrix as from the focus"
+        }
+      ],
+      "answer": "B",
+      "category": "PC2: The parabola and its focus",
+      "explanation": "That's the definition, and the equation follows from it."
+    },
+    {
+      "id": "pc02-q2",
+      "type": "multiple-choice",
+      "prompt": "In $`x^2 = 4py`$, $`p`$ gets smaller. What happens to the parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets narrower"
+        },
+        {
+          "id": "B",
+          "text": "It gets wider"
+        },
+        {
+          "id": "C",
+          "text": "It moves up"
+        },
+        {
+          "id": "D",
+          "text": "It turns over"
+        }
+      ],
+      "answer": "A",
+      "category": "PC2: The parabola and its focus",
+      "explanation": "At the height of the focus, it's only $`4p`$ wide."
+    },
+    {
+      "id": "pc02-q3",
+      "type": "multiple-choice",
+      "prompt": "Where's the vertex of a parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the focus"
+        },
+        {
+          "id": "B",
+          "text": "Halfway between focus and directrix"
+        },
+        {
+          "id": "C",
+          "text": "On the directrix"
+        },
+        {
+          "id": "D",
+          "text": "Always at the origin"
+        }
+      ],
+      "answer": "B",
+      "category": "PC2: The parabola and its focus",
+      "explanation": "It's the point of the curve that is nearest to both."
+    },
+    {
+      "id": "pc02-q4",
+      "type": "multiple-choice",
+      "prompt": "Which parabola opens to the left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y^2 = 6x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 = -6y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y^2 = -6x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 = 6y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC2: The parabola and its focus",
+      "explanation": "$`y`$ is squared, so it lies on its side, and the minus sends it to the left."
+    },
+    {
+      "id": "pc03-q1",
+      "type": "multiple-choice",
+      "prompt": "The directrix of a parabola is $`y = 7`$, and its focus is $`(2, 1)`$. In which direction does it open?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Upward"
+        },
+        {
+          "id": "B",
+          "text": "To the left"
+        },
+        {
+          "id": "C",
+          "text": "Downward"
+        },
+        {
+          "id": "D",
+          "text": "To the right"
+        }
+      ],
+      "answer": "C",
+      "category": "PC3: Parabolas anywhere",
+      "explanation": "It always opens toward the focus and away from the directrix."
+    },
+    {
+      "id": "pc03-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you see that $`y^2 - 6x + 4y = 0`$ is a parabola on its side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a minus in it"
+        },
+        {
+          "id": "B",
+          "text": "There's no number on its own"
+        },
+        {
+          "id": "C",
+          "text": "Only $`y`$ is squared"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ comes before $`y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC3: Parabolas anywhere",
+      "explanation": "The letter without a square tells you the direction in which it opens."
+    },
+    {
+      "id": "pc03-q3",
+      "type": "multiple-choice",
+      "prompt": "$`(x - 3)^2 = 4y + 8`$. What's the vertex?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, -8)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-3, -2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC3: Parabolas anywhere",
+      "explanation": "First put 4 outside the bracket: $`4(y + 2)`$."
+    },
+    {
+      "id": "pc03-q4",
+      "type": "multiple-choice",
+      "prompt": "What stays the same when you slide a parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The directrix"
+        },
+        {
+          "id": "B",
+          "text": "The focus"
+        },
+        {
+          "id": "C",
+          "text": "$`p`$, the distance from the vertex to the focus"
+        },
+        {
+          "id": "D",
+          "text": "The vertex"
+        }
+      ],
+      "answer": "C",
+      "category": "PC3: Parabolas anywhere",
+      "explanation": "Everything moves together, so no distance changes."
+    },
+    {
+      "id": "pc04-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a ray go that comes in parallel to the axis of a dish?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Back the same way"
+        },
+        {
+          "id": "B",
+          "text": "To the vertex"
+        },
+        {
+          "id": "C",
+          "text": "To the directrix"
+        },
+        {
+          "id": "D",
+          "text": "To the focus"
+        }
+      ],
+      "answer": "D",
+      "category": "PC4: Dishes and headlights",
+      "explanation": "No matter where it hits. That's why the receiver is there."
+    },
+    {
+      "id": "pc04-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do all parts of a radio wave arrive at the receiver at the same time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The wave gets faster in the middle"
+        },
+        {
+          "id": "B",
+          "text": "The dish is very smooth"
+        },
+        {
+          "id": "C",
+          "text": "All ways have the same length"
+        },
+        {
+          "id": "D",
+          "text": "They don't, but it doesn't matter"
+        }
+      ],
+      "answer": "C",
+      "category": "PC4: Dishes and headlights",
+      "explanation": "From the dish, it's as far to the focus as to the directrix."
+    },
+    {
+      "id": "pc04-q3",
+      "type": "multiple-choice",
+      "prompt": "A dish is made deeper, but stays equally wide. What happens to its focus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves away from the vertex"
+        },
+        {
+          "id": "B",
+          "text": "It stays where it is"
+        },
+        {
+          "id": "C",
+          "text": "It moves to the side"
+        },
+        {
+          "id": "D",
+          "text": "It moves closer to the vertex"
+        }
+      ],
+      "answer": "D",
+      "category": "PC4: Dishes and headlights",
+      "explanation": "$`4p`$ is the square of half the width, divided by the depth."
+    },
+    {
+      "id": "pc04-q4",
+      "type": "multiple-choice",
+      "prompt": "Which point do you put into $`x^2 = 4py`$ for a dish that is 90 cm wide and 15 cm deep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(45, 15)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(90, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(15, 45)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(45, 7.5)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC4: Dishes and headlights",
+      "explanation": "The edge is half the width away from the axis."
+    },
+    {
+      "id": "pc05-q1",
+      "type": "multiple-choice",
+      "prompt": "What stays the same for all points of an ellipse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The difference of the distances from both foci"
+        },
+        {
+          "id": "B",
+          "text": "The distance from the center"
+        },
+        {
+          "id": "C",
+          "text": "The product of the distances from both foci"
+        },
+        {
+          "id": "D",
+          "text": "The sum of the distances from both foci"
+        }
+      ],
+      "answer": "D",
+      "category": "PC5: Two pins and a thread",
+      "explanation": "It's the length of the thread."
+    },
+    {
+      "id": "pc05-q2",
+      "type": "multiple-choice",
+      "prompt": "How long is the thread, if the long axis is 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the short axis"
+        }
+      ],
+      "answer": "A",
+      "category": "PC5: Two pins and a thread",
+      "explanation": "With the pencil at a vertex, you can see it: the thread is $`2a`$ long."
+    },
+    {
+      "id": "pc05-q3",
+      "type": "multiple-choice",
+      "prompt": "Which formula finds the foci of an ellipse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`c^2 = a^2 + b^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`c = a - b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`c^2 = b^2 - a^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`c^2 = a^2 - b^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC5: Two pins and a thread",
+      "explanation": "At the end of the short axis, $`a`$ is the longest side of a right triangle."
+    },
+    {
+      "id": "pc05-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the first step to read off the size of $`x^2 + 4y^2 = 16`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the root of everything"
+        },
+        {
+          "id": "B",
+          "text": "Divide by 16"
+        },
+        {
+          "id": "C",
+          "text": "Divide by 4"
+        },
+        {
+          "id": "D",
+          "text": "Complete the square"
+        }
+      ],
+      "answer": "B",
+      "category": "PC5: Two pins and a thread",
+      "explanation": "The standard form has 1 on the right."
+    },
+    {
+      "id": "pc06-q1",
+      "type": "multiple-choice",
+      "prompt": "Where are the foci of $`\\frac{x^2}{4} + \\frac{y^2}{20} = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "On the y-axis"
+        },
+        {
+          "id": "C",
+          "text": "One on each axis"
+        },
+        {
+          "id": "D",
+          "text": "At the vertices"
+        }
+      ],
+      "answer": "B",
+      "category": "PC6: Round or flat",
+      "explanation": "20 is larger, so the long axis is upright."
+    },
+    {
+      "id": "pc06-q2",
+      "type": "multiple-choice",
+      "prompt": "Which eccentricity belongs to the flattest ellipse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.95"
+        },
+        {
+          "id": "B",
+          "text": "0.05"
+        },
+        {
+          "id": "C",
+          "text": "0.5"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "A",
+      "category": "PC6: Round or flat",
+      "explanation": "The closer to 1, the flatter. At 0, it's a circle."
+    },
+    {
+      "id": "pc06-q3",
+      "type": "multiple-choice",
+      "prompt": "You enlarge an ellipse to twice its size. What happens to its eccentricity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doubles"
+        },
+        {
+          "id": "B",
+          "text": "It halves"
+        },
+        {
+          "id": "C",
+          "text": "It gets closer to 1"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "D",
+      "category": "PC6: Round or flat",
+      "explanation": "$`c`$ and $`a`$ both double, and the fraction doesn't change."
+    },
+    {
+      "id": "pc06-q4",
+      "type": "multiple-choice",
+      "prompt": "You complete the square in $`5(x^2 + 6x)`$. What do you really add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "36"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "45"
+        }
+      ],
+      "answer": "D",
+      "category": "PC6: Round or flat",
+      "explanation": "9 inside the bracket, and there's a 5 in front of it."
+    },
+    {
+      "id": "pc07-q1",
+      "type": "multiple-choice",
+      "prompt": "Where is the sun in the Earth's orbit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the center of the ellipse"
+        },
+        {
+          "id": "B",
+          "text": "At a vertex"
+        },
+        {
+          "id": "C",
+          "text": "It moves along the orbit, too"
+        },
+        {
+          "id": "D",
+          "text": "In a focus of the ellipse"
+        }
+      ],
+      "answer": "D",
+      "category": "PC7: Planets and whispers",
+      "explanation": "The other focus is an empty place in space."
+    },
+    {
+      "id": "pc07-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't it summer when the Earth is nearest to the sun?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Seasons come from the tilt of its axis"
+        },
+        {
+          "id": "B",
+          "text": "It is, everywhere on the Earth"
+        },
+        {
+          "id": "C",
+          "text": "The distance never changes"
+        },
+        {
+          "id": "D",
+          "text": "The orbit is a hyperbola"
+        }
+      ],
+      "answer": "A",
+      "category": "PC7: Planets and whispers",
+      "explanation": "It's nearest in early January. That's winter in the north and summer in the south."
+    },
+    {
+      "id": "pc07-q3",
+      "type": "multiple-choice",
+      "prompt": "The nearest and the farthest distance of an orbit are added. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The long axis"
+        },
+        {
+          "id": "B",
+          "text": "The short axis"
+        },
+        {
+          "id": "C",
+          "text": "Twice the eccentricity"
+        },
+        {
+          "id": "D",
+          "text": "The distance between the foci"
+        }
+      ],
+      "answer": "A",
+      "category": "PC7: Planets and whispers",
+      "explanation": "$`(a - c) + (a + c) = 2a`$"
+    },
+    {
+      "id": "pc07-q4",
+      "type": "multiple-choice",
+      "prompt": "You whisper in one focus of a hall with the shape of an ellipse. Where can people hear you well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the middle"
+        },
+        {
+          "id": "B",
+          "text": "Everywhere"
+        },
+        {
+          "id": "C",
+          "text": "In the other focus"
+        },
+        {
+          "id": "D",
+          "text": "Only next to you"
+        }
+      ],
+      "answer": "C",
+      "category": "PC7: Planets and whispers",
+      "explanation": "Every sound that hits the wall goes on to the other focus, and all of them arrive together."
+    },
+    {
+      "id": "pc08-q1",
+      "type": "multiple-choice",
+      "prompt": "What stays the same for all points on one branch of a hyperbola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The difference of the distances from both foci"
+        },
+        {
+          "id": "B",
+          "text": "The sum of the distances from both foci"
+        },
+        {
+          "id": "C",
+          "text": "The distance from the asymptotes"
+        },
+        {
+          "id": "D",
+          "text": "The distance from the center"
+        }
+      ],
+      "answer": "A",
+      "category": "PC8: The hyperbola",
+      "explanation": "It's $`2a`$, the distance between the vertices."
+    },
+    {
+      "id": "pc08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\frac{x^2}{9} - \\frac{y^2}{4} = 1`$ never cross the y-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The asymptotes are in the way"
+        },
+        {
+          "id": "B",
+          "text": "$`y`$ can't be 0"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{y^2}{4}`$ can't be 1"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$ is larger than 4"
+        }
+      ],
+      "answer": "C",
+      "category": "PC8: The hyperbola",
+      "explanation": "For $`x = 0`$, a negative number or 0 would have to be 1."
+    },
+    {
+      "id": "pc08-q3",
+      "type": "multiple-choice",
+      "prompt": "Which way does $`\\frac{y^2}{5} - \\frac{x^2}{80} = 1`$ open?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Up and down"
+        },
+        {
+          "id": "B",
+          "text": "To the left and to the right"
+        },
+        {
+          "id": "C",
+          "text": "Only up"
+        },
+        {
+          "id": "D",
+          "text": "To the right only"
+        }
+      ],
+      "answer": "A",
+      "category": "PC8: The hyperbola",
+      "explanation": "The plus is at $`y^2`$. It doesn't matter which number is larger."
+    },
+    {
+      "id": "pc08-q4",
+      "type": "multiple-choice",
+      "prompt": "What are the diagonals of the box from $`-a`$ to $`a`$ and from $`-b`$ to $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The axes of the hyperbola"
+        },
+        {
+          "id": "B",
+          "text": "The asymptotes"
+        },
+        {
+          "id": "C",
+          "text": "Two tangents at the vertices"
+        },
+        {
+          "id": "D",
+          "text": "The branches"
+        }
+      ],
+      "answer": "B",
+      "category": "PC8: The hyperbola",
+      "explanation": "Their slopes are $`\\frac{b}{a}`$ and $`-\\frac{b}{a}`$."
+    },
+    {
+      "id": "pc09-q1",
+      "type": "multiple-choice",
+      "prompt": "Two people hear a bang at different times. What do you know about its place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's on one branch of a hyperbola"
+        },
+        {
+          "id": "B",
+          "text": "It's on a circle around the first person"
+        },
+        {
+          "id": "C",
+          "text": "It's on an ellipse around both"
+        },
+        {
+          "id": "D",
+          "text": "It's halfway between them"
+        }
+      ],
+      "answer": "A",
+      "category": "PC9: Who heard it first?",
+      "explanation": "The difference of the two distances is known, and nothing else."
+    },
+    {
+      "id": "pc09-q2",
+      "type": "multiple-choice",
+      "prompt": "Two people hear a bang at exactly the same time. Where was it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly halfway between them, and nowhere else"
+        },
+        {
+          "id": "B",
+          "text": "On a circle around both"
+        },
+        {
+          "id": "C",
+          "text": "On the perpendicular bisector between them"
+        },
+        {
+          "id": "D",
+          "text": "On a hyperbola with two branches"
+        }
+      ],
+      "answer": "C",
+      "category": "PC9: Who heard it first?",
+      "explanation": "Both distances are equal, and that's true for a whole line."
+    },
+    {
+      "id": "pc09-q3",
+      "type": "multiple-choice",
+      "prompt": "What do the asymptotes of a hyperbola go through?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its foci"
+        },
+        {
+          "id": "B",
+          "text": "Its center"
+        },
+        {
+          "id": "C",
+          "text": "Its vertices"
+        },
+        {
+          "id": "D",
+          "text": "The origin, always"
+        }
+      ],
+      "answer": "B",
+      "category": "PC9: Who heard it first?",
+      "explanation": "If you slide the hyperbola, its asymptotes come along."
+    },
+    {
+      "id": "pc09-q4",
+      "type": "multiple-choice",
+      "prompt": "What can the eccentricity of a hyperbola be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any number from 0 to 1"
+        },
+        {
+          "id": "B",
+          "text": "Only 1"
+        },
+        {
+          "id": "C",
+          "text": "Any number above 1"
+        },
+        {
+          "id": "D",
+          "text": "Any number, also a negative one"
+        }
+      ],
+      "answer": "C",
+      "category": "PC9: Who heard it first?",
+      "explanation": "The foci are further out than the vertices, so $`c`$ is larger than $`a`$."
+    },
+    {
+      "id": "pc10-q1",
+      "type": "multiple-choice",
+      "prompt": "Which curve is $`4x^2 - 3x = 4y^2 + 7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "An ellipse"
+        },
+        {
+          "id": "C",
+          "text": "A parabola"
+        },
+        {
+          "id": "D",
+          "text": "A hyperbola"
+        }
+      ],
+      "answer": "D",
+      "category": "PC10: Which curve is it?",
+      "explanation": "On one side, it's $`4x^2 - 4y^2`$. The signs are opposite."
+    },
+    {
+      "id": "pc10-q2",
+      "type": "multiple-choice",
+      "prompt": "Which letters decide the kind of curve in $`Ax^2 + Cy^2 + Dx + Ey + F = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $`F`$"
+        },
+        {
+          "id": "B",
+          "text": "$`D`$ and $`E`$"
+        },
+        {
+          "id": "C",
+          "text": "Only $`A`$ and $`C`$"
+        },
+        {
+          "id": "D",
+          "text": "All five equally"
+        }
+      ],
+      "answer": "C",
+      "category": "PC10: Which curve is it?",
+      "explanation": "The others move the curve and change its size, but sometimes little or nothing of it is left."
+    },
+    {
+      "id": "pc10-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`x^2 - 25y^2 = 0`$ draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "B",
+          "text": "A single point"
+        },
+        {
+          "id": "C",
+          "text": "Two lines that cross"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "PC10: Which curve is it?",
+      "explanation": "$`(x - 5y)(x + 5y) = 0`$, so one of the brackets is 0."
+    },
+    {
+      "id": "pc10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which curve is $`2y^2 + 8y = x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola"
+        },
+        {
+          "id": "B",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "C",
+          "text": "An ellipse"
+        },
+        {
+          "id": "D",
+          "text": "A circle"
+        }
+      ],
+      "answer": "A",
+      "category": "PC10: Which curve is it?",
+      "explanation": "Only one letter is squared."
+    },
+    {
+      "id": "pc11-q1",
+      "type": "multiple-choice",
+      "prompt": "Every point of a curve is 0.7 times as far from the focus as from the directrix. Which curve is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An ellipse"
+        },
+        {
+          "id": "B",
+          "text": "A parabola"
+        },
+        {
+          "id": "C",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "D",
+          "text": "A circle"
+        }
+      ],
+      "answer": "A",
+      "category": "PC11: One rule for all",
+      "explanation": "The ratio is the eccentricity, and it's below 1."
+    },
+    {
+      "id": "pc11-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`r = \\frac{8}{4 - \\cos\\theta}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide above and below by 4"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by $`r`$"
+        },
+        {
+          "id": "C",
+          "text": "Set $`\\theta = 90^\\circ`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the root"
+        }
+      ],
+      "answer": "A",
+      "category": "PC11: One rule for all",
+      "explanation": "The denominator has to start with 1. Then the number in front of the cosine is the eccentricity."
+    },
+    {
+      "id": "pc11-q3",
+      "type": "multiple-choice",
+      "prompt": "Where's the focus in the equation $`r = \\frac{ed}{1 + e\\cos\\theta}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the origin"
+        },
+        {
+          "id": "B",
+          "text": "At $`d`$ on the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "At $`(e, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "At a vertex"
+        }
+      ],
+      "answer": "A",
+      "category": "PC11: One rule for all",
+      "explanation": "All distances $`r`$ are measured from it, like the distances from the sun."
+    },
+    {
+      "id": "pc11-q4",
+      "type": "multiple-choice",
+      "prompt": "At which angle is the curve $`r = \\frac{3}{1 + 0.5\\cos\\theta}`$ nearest to the focus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "180°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "0°"
+        }
+      ],
+      "answer": "D",
+      "category": "PC11: One rule for all",
+      "explanation": "The cosine is largest there, and so is the denominator."
+    },
+    {
+      "id": "pc12-q1",
+      "type": "multiple-choice",
+      "prompt": "In how many points can two different circles meet at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "B",
+      "category": "PC12: Where curves meet",
+      "explanation": "Subtract their equations, and a line is left. A line meets a circle in at most two points."
+    },
+    {
+      "id": "pc12-q2",
+      "type": "multiple-choice",
+      "prompt": "You put a line into the equation of an ellipse, and the discriminant is 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line misses the ellipse"
+        },
+        {
+          "id": "B",
+          "text": "The line goes through the center"
+        },
+        {
+          "id": "C",
+          "text": "The line touches the ellipse"
+        },
+        {
+          "id": "D",
+          "text": "The line cuts it in two points"
+        }
+      ],
+      "answer": "C",
+      "category": "PC12: Where curves meet",
+      "explanation": "There's exactly one solution, so exactly one shared point."
+    },
+    {
+      "id": "pc12-q3",
+      "type": "multiple-choice",
+      "prompt": "You found two values for $`x`$ with a line and a circle. Where do you put them in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Into the equation of the line"
+        },
+        {
+          "id": "B",
+          "text": "Into the equation of the circle"
+        },
+        {
+          "id": "C",
+          "text": "Into both, and take the average"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere, they're the points"
+        }
+      ],
+      "answer": "A",
+      "category": "PC12: Where curves meet",
+      "explanation": "The circle would give a second $`y`$ that isn't on the line."
+    },
+    {
+      "id": "pc12-q4",
+      "type": "multiple-choice",
+      "prompt": "How many points can an ellipse and a hyperbola share at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "A",
+      "category": "PC12: Where curves meet",
+      "explanation": "Two different conic sections meet in at most four points."
+    },
+    {
+      "id": "pc13-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a term with $`xy`$ tell you about a conic section?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a circle"
+        },
+        {
+          "id": "B",
+          "text": "It's turned"
+        },
+        {
+          "id": "C",
+          "text": "It's moved away from the origin"
+        },
+        {
+          "id": "D",
+          "text": "It's twice as large"
+        }
+      ],
+      "answer": "B",
+      "category": "PC13: Turned curves",
+      "explanation": "Its axes aren't parallel to the x-axis and the y-axis."
+    },
+    {
+      "id": "pc13-q2",
+      "type": "multiple-choice",
+      "prompt": "$`B^2 - 4AC`$ is negative. Which curve can it be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola"
+        },
+        {
+          "id": "B",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "C",
+          "text": "An ellipse"
+        },
+        {
+          "id": "D",
+          "text": "Two lines that cross"
+        }
+      ],
+      "answer": "C",
+      "category": "PC13: Turned curves",
+      "explanation": "Negative means ellipse, 0 parabola, and positive hyperbola."
+    },
+    {
+      "id": "pc13-q3",
+      "type": "multiple-choice",
+      "prompt": "By how much do you have to turn the axes if $`A = C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "30°"
+        },
+        {
+          "id": "D",
+          "text": "Not at all"
+        }
+      ],
+      "answer": "A",
+      "category": "PC13: Turned curves",
+      "explanation": "$`A - C`$ is 0, so $`\\tan 2\\theta`$ has no value, and $`2\\theta`$ is 90°."
+    },
+    {
+      "id": "pc13-q4",
+      "type": "multiple-choice",
+      "prompt": "Which curve is the graph of $`y = \\frac{1}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two parabolas"
+        },
+        {
+          "id": "B",
+          "text": "It's no conic section"
+        },
+        {
+          "id": "C",
+          "text": "Half an ellipse"
+        },
+        {
+          "id": "D",
+          "text": "A hyperbola, turned by 45°"
+        }
+      ],
+      "answer": "D",
+      "category": "PC13: Turned curves",
+      "explanation": "$`xy = 1`$ has the degree 2, and $`B^2 - 4AC = 1`$ is positive."
+    }
+  ]
+}

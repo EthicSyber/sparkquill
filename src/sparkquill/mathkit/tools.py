@@ -14,6 +14,7 @@ from typing import Any, Callable
 
 from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
 from . import algebra as al
+from . import conics
 from . import calculus as ca
 from . import matrix as mx
 from . import numbers as nt
@@ -479,6 +480,8 @@ def t_zeros(e, v=None):
 
 
 def t_square(e):
+    if _two_letters(e):
+        return t_conic(e)
     if isinstance(e, Rel) and e.op == "=":
         s = al.complete_and_solve(e.left, e.right, al.pick_letter(sub(e.left, e.right)))
         return Answer(s, s.steps)
@@ -1074,8 +1077,14 @@ def t_asymptotes(t):
     if t[0] == "call" and t[1] in BY_NAME:
         t = tree(_call(t).value)
     names = _letters_in(t)
+    if t[0] == "rel" and t[1:3] == ("=", ("sym", "y")) and names == {"x", "y"} and "y" not in _letters_in(t[3]):
+        t, names = t[3], {"x"}
+    if t[0] == "rel" and t[1] == "=" and names == {"x", "y"}:
+        found = conics.conic(from_tree(t[2]), from_tree(t[3]))
+        lines = next((row[1] for row in (found[3] or {"rows": []})["rows"] if row[0] == "asymptotes"), None)
+        return Answer(("word", lines or "none"), found[1], found[2])
     if len(names) > 1:
-        raise MathUnsolvedError("Asymptotes are found for one letter.")
+        raise MathUnsolvedError("Asymptotes are found for one letter, or for a hyperbola in x and y.")
     x = names.pop() if names else "x"
     curve = _curve_line(t, x)
     if curve:
@@ -1246,7 +1255,30 @@ def t_triangle(*parts):
     return Answer(*tri.from_parts(given))
 
 
-def t_circle(a, b, c):
+def _two_letters(e) -> bool:
+    """Whether this is an equation in x and y, as for a circle or an ellipse."""
+    return isinstance(e, Rel) and e.op == "=" and {"x", "y"} <= {*letters(e.left), *letters(e.right)}
+
+
+def t_conic(e, line=None, ratio=None):
+    if line is None:
+        e = e if isinstance(e, Rel) else Rel("=", _expr(e), ZERO)
+        if e.op != "=":
+            raise MathSyntaxError("This needs an equation, such as 4x^2 + 9y^2 = 36.")
+        return Answer(*conics.conic(e.left, e.right))
+    if not isinstance(line, Rel) or line.op != "=":
+        raise MathSyntaxError("The directrix is an equation, such as y = -1.", hint="Write the focus, the directrix and the eccentricity, as in conic((0, 1), y = -1, 1).")
+    return Answer(*conics.from_focus(_point(e), (line.left, line.right), ONE if ratio is None else _expr(ratio)))
+
+
+def t_circle(a, b=None, c=None):
+    if b is None and isinstance(a, Rel):
+        found = t_conic(a)
+        if not found.table or found.table["rows"][1][0] != "radius":
+            raise MathDomainError(f"This is no circle. {found.note}")
+        return found
+    if c is None:
+        raise MathSyntaxError("circle takes three points, or an equation such as x^2 + y^2 - 4x = 5.")
     p, q, r = _flat(a, b, c)
     x, y, k = sym("a"), sym("b"), sym("c")
     eqs = [(add(mul(v[0], x), mul(v[1], y), k), neg(add(power(v[0], TWO), power(v[1], TWO)))) for v in (p, q, r)]
@@ -2051,7 +2083,8 @@ TOOLS = (
     _t(2, "triangle(three parts)", "A triangle from three sides, or from any three parts with their names: sides a, b, c and angles A, B, C.", "triangle(a = 5, b = 7, C = 60°)", t_triangle, 3),
     _t(2, "circumradius(a, b, c)", "The radius of the circle around a triangle, from its sides.", "circumradius(5, 6, 7)", lambda *s: Answer(*tri.around(_numbers(s))), 3),
     _t(2, "inradius(a, b, c)", "The radius of the circle inside a triangle, from its sides.", "inradius(5, 6, 7)", lambda *s: Answer(*tri.inside(_numbers(s))), 3),
-    _t(2, "circle(point, point, point)", "The circle through three points.", "circle((1, 0), (0, 1), (-1, 0))", t_circle, 3),
+    _t(2, "circle(point, point, point)", "The circle through three points, or the center and the radius from an equation.", "circle((1, 0), (0, 1), (-1, 0))", t_circle, 1, 3),
+    _t(2, "conic(equation)", "The circle, ellipse, parabola or hyperbola of an equation, or of a focus, a directrix and an eccentricity.", "conic(4x^2 + 9y^2 - 16x + 18y = 11)", t_conic, 1, 3),
     _t(2, "polygon(sides)", "The angles of a polygon.", "polygon(6)", t_polygon, 1),
     _t(3, "degrees(radians)", "An angle in degrees.", "degrees(3pi/4)", t_degrees, 1),
     _t(3, "radians(degrees)", "An angle in radians.", "radians(150)", t_radians, 1),

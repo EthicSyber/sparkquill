@@ -10,6 +10,7 @@
 import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
 import * as al from './algebra.js';
 import * as ca from './calculus.js';
+import { conic, fromFocus } from './conics.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
@@ -361,7 +362,25 @@ function discriminant(e, v = null) {
   });
 }
 
+/** Whether this is an equation in x and y, as for a circle or an ellipse. */
+const isInTwo = (e) => e instanceof Rel && e.op === '=' && ['x', 'y'].every((n) => has(e.left, n) || has(e.right, n));
+
+function conicTool(e, side = null, ratio = null) {
+  if (!side) {
+    const eq = e instanceof Rel ? e : new Rel('=', expression(e), ZERO);
+    if (eq.op !== '=') throw new MathSyntaxError('This needs an equation, such as 4x^2 + 9y^2 = 36.');
+    return explained(conic(eq.left, eq.right));
+  }
+  if (!(side instanceof Rel) || side.op !== '=') {
+    throw new MathSyntaxError('The directrix is an equation, such as y = -1.', {
+      hint: 'Write the focus, the directrix and the eccentricity, as in conic((0, 1), y = -1, 1).',
+    });
+  }
+  return explained(fromFocus(e, [side.left, side.right], ratio ? expression(ratio) : ONE));
+}
+
 function completeSquare(e) {
+  if (isInTwo(e)) return conicTool(e);
   if (e instanceof Rel && e.op === '=') {
     const s = al.completeAndSolve(e.left, e.right, al.pickLetter(sub(e.left, e.right)));
     return new Answer(s, { steps: s.steps });
@@ -993,9 +1012,17 @@ function logsTool(typed, change) {
 
 /** The lines a graph gets close to, and the holes in it. */
 function asymptotes(typed) {
-  const t = isTool(typed) ? tree(call(typed).value) : typed;
-  const names = [...new Set(lettersIn(t))];
-  if (names.length > 1) throw new MathUnsolvedError('Asymptotes are found for one letter.');
+  let t = isTool(typed) ? tree(call(typed).value) : typed;
+  let names = [...new Set(lettersIn(t))].sort();
+  const isPair = t[0] === 'rel' && t[1] === '=' && names.join() === 'x,y';
+  if (isPair && t[2][0] === 'sym' && t[2][1] === 'y' && !lettersIn(t[3]).includes('y')) {
+    [t, names] = [t[3], ['x']];
+  } else if (isPair) {
+    const [, steps, note, table] = conic(fromTree(t[2]), fromTree(t[3]));
+    const found = table?.rows.find(([part]) => part === 'asymptotes');
+    return new Answer(['word', found ? found[1] : 'none'], { steps, note });
+  }
+  if (names.length > 1) throw new MathUnsolvedError('Asymptotes are found for one letter, or for a hyperbola in x and y.');
   const x = names[0] ?? 'x';
   const curve = curveLine(t, x);
   if (curve) return curve;
@@ -1171,7 +1198,13 @@ function triangle(...parts) {
   return explained(tri.fromParts(given));
 }
 
-function circleThrough(...ps) {
+function circleOf(...ps) {
+  if (ps.length === 1 && ps[0] instanceof Rel) {
+    const found = conicTool(ps[0]);
+    if (found.table?.rows[1][0] !== 'radius') throw new MathDomainError(`This is no circle. ${found.note}`);
+    return found;
+  }
+  if (ps.length < 3) throw new MathSyntaxError('circle takes three points, or an equation such as x^2 + y^2 - 4x = 5.');
   flat(...ps);
   const [x, y, k] = ['a', 'b', 'c'].map(sym);
   const eqs = ps.map((v) => [add(mul(v[0], x), mul(v[1], y), k), neg(add(power(v[0], TWO), power(v[1], TWO)))]);
@@ -1742,7 +1775,8 @@ const RUN = {
   triangle,
   circumradius: (...sides) => explained(tri.around(numbers(sides))),
   inradius: (...sides) => explained(tri.inside(numbers(sides))),
-  circle: circleThrough,
+  circle: circleOf,
+  conic: conicTool,
   polygon,
   degrees: (e) => simplify(div(mul(num(180), expression(e)), PI)),
   radians: (e) => simplify(div(mul(PI, expression(e)), num(180))),

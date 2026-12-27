@@ -33265,61 +33265,541 @@
       "explanation": "$`(6 - 6i)^2 = -72i`$, and the other solution lies on the opposite side of 0."
     },
     {
-      "id": "angle-letter-t-9e37c881",
+      "id": "conic-center-t-9e37c881",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 66`$",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 8x + 12y = 12`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "(4, -6)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 66`$. Add $`66`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 4)^2 + (y + 6)^2 = 64`$."
     },
     {
-      "id": "angle-letter-t-3c6f4232",
+      "id": "conic-center-t-3c6f4232",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 95) + (2x + 16) = 180`$",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 12x + 14y = -21`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "(6, -7)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 6)^2 + (y + 7)^2 = 64`$."
     },
     {
-      "id": "angle-letter-t-daa6bbe3",
+      "id": "conic-center-t-daa6bbe3",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 62`$",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 10x + 6y = -30`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 22"
+        "(5, -3)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 62`$. Add $`62`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 5)^2 + (y + 3)^2 = 4`$."
     },
     {
-      "id": "angle-letter-t-78de3594",
+      "id": "conic-center-t-78de3594",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 18) = 180`$",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 2x + 2y = 79`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 18"
+        "(1, -1)"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 1)^2 + (y + 1)^2 = 81`$."
     },
     {
-      "id": "angle-letter-c-9e37c881",
+      "id": "conic-center-c-9e37c881",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 66`$",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 8x + 12y = 12`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, -12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 6)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 4)^2 + (y + 6)^2 = 64`$."
+    },
+    {
+      "id": "conic-center-c-3c6f4232",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 12x + 14y = -21`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(6, -7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-6, 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(12, -14)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 7)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 6)^2 + (y + 7)^2 = 64`$."
+    },
+    {
+      "id": "conic-center-c-daa6bbe3",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 10x + 6y = -30`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(5, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(10, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 5)^2 + (y + 3)^2 = 4`$."
+    },
+    {
+      "id": "conic-center-c-78de3594",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the circle $`x^2 + y^2 - 2x + 2y = 79`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x - 1)^2 + (y + 1)^2 = 81`$."
+    },
+    {
+      "id": "conic-radius-t-9e37c8e2",
+      "type": "command",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 14x + 12y = -60`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-60 + 49 + 36 = 25`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-t-3c6f4293",
+      "type": "command",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 + 4x - 16y = -64`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-64 + 4 + 64 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-t-daa6bc44",
+      "type": "command",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 2x - 8y = -1`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-1 + 1 + 16 = 16`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-t-78de35f5",
+      "type": "command",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 2x - 4y = 59`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`59 + 1 + 4 = 64`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-c-9e37c8e2",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 14x + 12y = -60`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-60 + 49 + 36 = 25`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-c-3c6f4293",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 + 4x - 16y = -64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-64 + 4 + 64 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-c-daa6bc44",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 2x - 8y = -1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`-1 + 1 + 16 = 16`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-radius-c-78de35f5",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this circle?\n\n$`x^2 + y^2 - 2x - 4y = 59`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Complete both squares. The right side becomes $`59 + 1 + 4 = 64`$, and that's the square of the radius."
+    },
+    {
+      "id": "conic-focus-t-9e37c943",
+      "type": "command",
+      "prompt": "What is the focus of the parabola $`y^2 = -12x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, 0)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = -12`$, so $`p = -3`$, and the parabola opens to the left."
+    },
+    {
+      "id": "conic-focus-t-3c6f42f4",
+      "type": "command",
+      "prompt": "What is the focus of the parabola $`y^2 = 36x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(9, 0)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 36`$, so $`p = 9`$, and the parabola opens to the right."
+    },
+    {
+      "id": "conic-focus-t-daa6bca5",
+      "type": "command",
+      "prompt": "What is the focus of the parabola $`x^2 = 24y`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 6)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 24`$, so $`p = 6`$, and the parabola opens upward."
+    },
+    {
+      "id": "conic-focus-t-78de3656",
+      "type": "command",
+      "prompt": "What is the focus of the parabola $`y^2 = 20x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(5, 0)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 20`$, so $`p = 5`$, and the parabola opens to the right."
+    },
+    {
+      "id": "conic-focus-c-9e37c943",
+      "type": "multiple-choice",
+      "prompt": "What is the focus of the parabola $`y^2 = -12x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-12, 0)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = -12`$, so $`p = -3`$, and the parabola opens to the left."
+    },
+    {
+      "id": "conic-focus-c-3c6f42f4",
+      "type": "multiple-choice",
+      "prompt": "What is the focus of the parabola $`y^2 = 36x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(36, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 36`$, so $`p = 9`$, and the parabola opens to the right."
+    },
+    {
+      "id": "conic-focus-c-daa6bca5",
+      "type": "multiple-choice",
+      "prompt": "What is the focus of the parabola $`x^2 = 24y`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 24)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 24`$, so $`p = 6`$, and the parabola opens upward."
+    },
+    {
+      "id": "conic-focus-c-78de3656",
+      "type": "multiple-choice",
+      "prompt": "What is the focus of the parabola $`y^2 = 20x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(20, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 20`$, so $`p = 5`$, and the parabola opens to the right."
+    },
+    {
+      "id": "conic-directrix-t-9e37c9a4",
+      "type": "command",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(y + 1)^2 = -20(x - 1)`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 6"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`x = 1`$, and $`p = -5`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-t-3c6f4355",
+      "type": "command",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(y + 7)^2 = -4(x - 5)`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 6"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`x = 5`$, and $`p = -1`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-t-daa6bd06",
+      "type": "command",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(x - 7)^2 = -8(y + 5)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -3"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`y = -5`$, and $`p = -2`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-t-78de36b7",
+      "type": "command",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(x + 1)^2 = -16(y - 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 10"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`y = 6`$, and $`p = -4`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-c-9e37c9a4",
+      "type": "multiple-choice",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(y + 1)^2 = -20(x - 1)`$",
       "choices": [
         {
           "id": "A",
@@ -33327,102 +33807,1706 @@
         },
         {
           "id": "B",
-          "text": "$`x = -12`$"
+          "text": "$`x = 6`$"
         },
         {
           "id": "C",
-          "text": "$`x = 39`$"
+          "text": "$`x = -4`$"
         },
         {
           "id": "D",
-          "text": "$`x = 20`$"
+          "text": "$`x = 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`x = 1`$, and $`p = -5`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-c-3c6f4355",
+      "type": "multiple-choice",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(y + 7)^2 = -4(x - 5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`x = 5`$, and $`p = -1`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-c-daa6bd06",
+      "type": "multiple-choice",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(x - 7)^2 = -8(y + 5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`y = -5`$, and $`p = -2`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-directrix-c-78de36b7",
+      "type": "multiple-choice",
+      "prompt": "What is the directrix of this parabola? Answer with an equation.\n\n$`(x + 1)^2 = -16(y - 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex has $`y = 6`$, and $`p = -4`$. The directrix is on the other side of the vertex than the focus."
+    },
+    {
+      "id": "conic-dish-t-9e37ca05",
+      "type": "command",
+      "prompt": "A dish is 64 cm wide and 4 cm deep. How far from its vertex is its focus, in centimeters?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(32, 4)`$ lies on $`x^2 = 4py`$: $`1024 = 4p \\cdot 4`$."
+    },
+    {
+      "id": "conic-dish-t-3c6f43b6",
+      "type": "command",
+      "prompt": "A dish is 72 cm wide and 9 cm deep. How far from its vertex is its focus, in centimeters?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(36, 9)`$ lies on $`x^2 = 4py`$: $`1296 = 4p \\cdot 9`$."
+    },
+    {
+      "id": "conic-dish-t-daa6bd67",
+      "type": "command",
+      "prompt": "A dish is 40 cm wide and 5 cm deep. How far from its vertex is its focus, in centimeters?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(20, 5)`$ lies on $`x^2 = 4py`$: $`400 = 4p \\cdot 5`$."
+    },
+    {
+      "id": "conic-dish-t-78de3718",
+      "type": "command",
+      "prompt": "A dish is 80 cm wide and 5 cm deep. How far from its vertex is its focus, in centimeters?",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(40, 5)`$ lies on $`x^2 = 4py`$: $`1600 = 4p \\cdot 5`$."
+    },
+    {
+      "id": "conic-dish-c-9e37ca05",
+      "type": "multiple-choice",
+      "prompt": "A dish is 64 cm wide and 4 cm deep. How far from its vertex is its focus, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`128`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(32, 4)`$ lies on $`x^2 = 4py`$: $`1024 = 4p \\cdot 4`$."
+    },
+    {
+      "id": "conic-dish-c-3c6f43b6",
+      "type": "multiple-choice",
+      "prompt": "A dish is 72 cm wide and 9 cm deep. How far from its vertex is its focus, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`144`$"
         }
       ],
       "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 66`$. Add $`66`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(36, 9)`$ lies on $`x^2 = 4py`$: $`1296 = 4p \\cdot 9`$."
     },
     {
-      "id": "angle-letter-c-3c6f4232",
+      "id": "conic-dish-c-daa6bd67",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 95) + (2x + 16) = 180`$",
+      "prompt": "A dish is 40 cm wide and 5 cm deep. How far from its vertex is its focus, in centimeters?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 39`$"
+          "text": "$`5`$"
         },
         {
           "id": "B",
-          "text": "$`x = 25`$"
+          "text": "$`80`$"
         },
         {
           "id": "C",
-          "text": "$`x = 24`$"
+          "text": "$`20`$"
         },
         {
           "id": "D",
-          "text": "$`x = 23`$"
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(20, 5)`$ lies on $`x^2 = 4py`$: $`400 = 4p \\cdot 5`$."
+    },
+    {
+      "id": "conic-dish-c-78de3718",
+      "type": "multiple-choice",
+      "prompt": "A dish is 80 cm wide and 5 cm deep. How far from its vertex is its focus, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`320`$"
+        },
+        {
+          "id": "B",
+          "text": "$`160`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
         }
       ],
       "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(40, 5)`$ lies on $`x^2 = 4py`$: $`1600 = 4p \\cdot 5`$."
     },
     {
-      "id": "angle-letter-c-daa6bbe3",
+      "id": "conic-axis-t-9e37ca66",
+      "type": "command",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{144} + \\frac{y^2}{121} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`144 = 12^2`$. From the center to a vertex, it's 12, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-t-3c6f4417",
+      "type": "command",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{64} + \\frac{y^2}{100} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`100 = 10^2`$. From the center to a vertex, it's 10, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-t-daa6bdc8",
+      "type": "command",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{25} + \\frac{y^2}{49} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`49 = 7^2`$. From the center to a vertex, it's 7, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-t-78de3779",
+      "type": "command",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{169} + \\frac{y^2}{100} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`169 = 13^2`$. From the center to a vertex, it's 13, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-c-9e37ca66",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 6x - 62`$",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{144} + \\frac{y^2}{121} = 1`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -\\frac{58}{3}`$"
+          "text": "$`24`$"
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`144`$"
         },
         {
           "id": "C",
-          "text": "$`x = \\frac{238}{9}`$"
+          "text": "$`22`$"
         },
         {
           "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`144 = 12^2`$. From the center to a vertex, it's 12, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-c-3c6f4417",
+      "type": "multiple-choice",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{64} + \\frac{y^2}{100} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`100 = 10^2`$. From the center to a vertex, it's 10, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-c-daa6bdc8",
+      "type": "multiple-choice",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{25} + \\frac{y^2}{49} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`49 = 7^2`$. From the center to a vertex, it's 7, and the axis is twice as long."
+    },
+    {
+      "id": "conic-axis-c-78de3779",
+      "type": "multiple-choice",
+      "prompt": "How long is the long axis of this ellipse?\n\n$`\\frac{x^2}{169} + \\frac{y^2}{100} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "The larger number is $`169 = 13^2`$. From the center to a vertex, it's 13, and the axis is twice as long."
+    },
+    {
+      "id": "conic-ellipse-focus-t-9e37cac7",
+      "type": "command",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{289} + \\frac{y^2}{64} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 289 - 64 = 225`$."
+    },
+    {
+      "id": "conic-ellipse-focus-t-3c6f4478",
+      "type": "command",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{625} + \\frac{y^2}{49} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 625 - 49 = 576`$."
+    },
+    {
+      "id": "conic-ellipse-focus-t-daa6be29",
+      "type": "command",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{441} + \\frac{y^2}{841} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 841 - 441 = 400`$."
+    },
+    {
+      "id": "conic-ellipse-focus-t-78de37da",
+      "type": "command",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{1600} + \\frac{y^2}{1681} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 1681 - 1600 = 81`$."
+    },
+    {
+      "id": "conic-ellipse-focus-c-9e37cac7",
+      "type": "multiple-choice",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{289} + \\frac{y^2}{64} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 289 - 64 = 225`$."
+    },
+    {
+      "id": "conic-ellipse-focus-c-3c6f4478",
+      "type": "multiple-choice",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{625} + \\frac{y^2}{49} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 625 - 49 = 576`$."
+    },
+    {
+      "id": "conic-ellipse-focus-c-daa6be29",
+      "type": "multiple-choice",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{441} + \\frac{y^2}{841} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 841 - 441 = 400`$."
+    },
+    {
+      "id": "conic-ellipse-focus-c-78de37da",
+      "type": "multiple-choice",
+      "prompt": "How far is each focus of this ellipse from the center?\n\n$`\\frac{x^2}{1600} + \\frac{y^2}{1681} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c^2 = 1681 - 1600 = 81`$."
+    },
+    {
+      "id": "conic-flatness-t-9e37cb28",
+      "type": "command",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{225} + \\frac{y^2}{1521} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "12/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 39`$ and $`c = \\sqrt{1521 - 225} = 36`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-t-3c6f44d9",
+      "type": "command",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{1600} + \\frac{y^2}{1681} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "9/41"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 41`$ and $`c = \\sqrt{1681 - 1600} = 9`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-t-daa6be8a",
+      "type": "command",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{49} + \\frac{y^2}{625} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "24/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 25`$ and $`c = \\sqrt{625 - 49} = 24`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-t-78de383b",
+      "type": "command",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{1521} + \\frac{y^2}{1296} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "5/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 39`$ and $`c = \\sqrt{1521 - 1296} = 15`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-c-9e37cb28",
+      "type": "multiple-choice",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{225} + \\frac{y^2}{1521} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{40}{39}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{13}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 39`$ and $`c = \\sqrt{1521 - 225} = 36`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-c-3c6f44d9",
+      "type": "multiple-choice",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{1600} + \\frac{y^2}{1681} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{41}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{41}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10}{41}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{41}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 41`$ and $`c = \\sqrt{1681 - 1600} = 9`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-c-daa6be8a",
+      "type": "multiple-choice",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{49} + \\frac{y^2}{625} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{27}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{28}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{24}{25}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 25`$ and $`c = \\sqrt{625 - 49} = 24`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-flatness-c-78de383b",
+      "type": "multiple-choice",
+      "prompt": "What is the eccentricity of this ellipse?\n\n$`\\frac{x^2}{1521} + \\frac{y^2}{1296} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{19}{39}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{17}{39}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{12}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`a = 39`$ and $`c = \\sqrt{1521 - 1296} = 15`$. The eccentricity is $`\\frac{c}{a}`$."
+    },
+    {
+      "id": "conic-near-t-9e37cb89",
+      "type": "command",
+      "prompt": "The long axis of an orbit is 140 units long, and its eccentricity is 0.6. How far from the sun is its farthest point?",
+      "shell": "answer>",
+      "accept": [
+        "112"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 70, and $`70 \\cdot (1 + 0.6) = 112`$."
+    },
+    {
+      "id": "conic-near-t-3c6f453a",
+      "type": "command",
+      "prompt": "The long axis of an orbit is 40 units long, and its eccentricity is 0.4. How far from the sun is its nearest point?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 20, and $`20 \\cdot (1 - 0.4) = 12`$."
+    },
+    {
+      "id": "conic-near-t-daa6beeb",
+      "type": "command",
+      "prompt": "The long axis of an orbit is 40 units long, and its eccentricity is 0.4. How far from the sun is its farthest point?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 20, and $`20 \\cdot (1 + 0.4) = 28`$."
+    },
+    {
+      "id": "conic-near-t-78de389c",
+      "type": "command",
+      "prompt": "The long axis of an orbit is 200 units long, and its eccentricity is 0.2. How far from the sun is its nearest point?",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 100, and $`100 \\cdot (1 - 0.2) = 80`$."
+    },
+    {
+      "id": "conic-near-c-9e37cb89",
+      "type": "multiple-choice",
+      "prompt": "The long axis of an orbit is 140 units long, and its eccentricity is 0.6. How far from the sun is its farthest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`224`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`70`$"
+        },
+        {
+          "id": "D",
+          "text": "$`112`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 70, and $`70 \\cdot (1 + 0.6) = 112`$."
+    },
+    {
+      "id": "conic-near-c-3c6f453a",
+      "type": "multiple-choice",
+      "prompt": "The long axis of an orbit is 40 units long, and its eccentricity is 0.4. How far from the sun is its nearest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 20, and $`20 \\cdot (1 - 0.4) = 12`$."
+    },
+    {
+      "id": "conic-near-c-daa6beeb",
+      "type": "multiple-choice",
+      "prompt": "The long axis of an orbit is 40 units long, and its eccentricity is 0.4. How far from the sun is its farthest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 20, and $`20 \\cdot (1 + 0.4) = 28`$."
+    },
+    {
+      "id": "conic-near-c-78de389c",
+      "type": "multiple-choice",
+      "prompt": "The long axis of an orbit is 200 units long, and its eccentricity is 0.2. How far from the sun is its nearest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`120`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Half of the long axis is 100, and $`100 \\cdot (1 - 0.2) = 80`$."
+    },
+    {
+      "id": "conic-branch-focus-t-9e37cbea",
+      "type": "command",
+      "prompt": "What is the focus with positive $`y`$ of the hyperbola $`\\frac{y^2}{225} - \\frac{x^2}{1296} = 1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 39)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens up and down, because $`y^2`$ has the plus. $`c^2 = 225 + 1296 = 1521`$."
+    },
+    {
+      "id": "conic-branch-focus-t-3c6f459b",
+      "type": "command",
+      "prompt": "What is the focus with positive $`y`$ of the hyperbola $`\\frac{y^2}{900} - \\frac{x^2}{256} = 1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 34)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens up and down, because $`y^2`$ has the plus. $`c^2 = 900 + 256 = 1156`$."
+    },
+    {
+      "id": "conic-branch-focus-t-daa6bf4c",
+      "type": "command",
+      "prompt": "What is the focus with positive $`x`$ of the hyperbola $`\\frac{x^2}{576} - \\frac{y^2}{49} = 1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(25, 0)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens to the left and to the right, because $`x^2`$ has the plus. $`c^2 = 576 + 49 = 625`$."
+    },
+    {
+      "id": "conic-branch-focus-t-78de38fd",
+      "type": "command",
+      "prompt": "What is the focus with positive $`x`$ of the hyperbola $`\\frac{x^2}{576} - \\frac{y^2}{49} = 1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(25, 0)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens to the left and to the right, because $`x^2`$ has the plus. $`c^2 = 576 + 49 = 625`$."
+    },
+    {
+      "id": "conic-branch-focus-c-9e37cbea",
+      "type": "multiple-choice",
+      "prompt": "What is the focus with positive $`y`$ of the hyperbola $`\\frac{y^2}{225} - \\frac{x^2}{1296} = 1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 51)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(39, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 39)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens up and down, because $`y^2`$ has the plus. $`c^2 = 225 + 1296 = 1521`$."
+    },
+    {
+      "id": "conic-branch-focus-c-3c6f459b",
+      "type": "multiple-choice",
+      "prompt": "What is the focus with positive $`y`$ of the hyperbola $`\\frac{y^2}{900} - \\frac{x^2}{256} = 1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 46)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 34)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 30)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(34, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens up and down, because $`y^2`$ has the plus. $`c^2 = 900 + 256 = 1156`$."
+    },
+    {
+      "id": "conic-branch-focus-c-daa6bf4c",
+      "type": "multiple-choice",
+      "prompt": "What is the focus with positive $`x`$ of the hyperbola $`\\frac{x^2}{576} - \\frac{y^2}{49} = 1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 25)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(25, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(24, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(31, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens to the left and to the right, because $`x^2`$ has the plus. $`c^2 = 576 + 49 = 625`$."
+    },
+    {
+      "id": "conic-branch-focus-c-78de38fd",
+      "type": "multiple-choice",
+      "prompt": "What is the focus with positive $`x`$ of the hyperbola $`\\frac{x^2}{576} - \\frac{y^2}{49} = 1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(25, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 25)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(31, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(24, 0)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "It opens to the left and to the right, because $`x^2`$ has the plus. $`c^2 = 576 + 49 = 625`$."
+    },
+    {
+      "id": "conic-slope-t-9e37cc4b",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{100} - \\frac{x^2}{81} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "10/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 9 to each side and 10 up and down."
+    },
+    {
+      "id": "conic-slope-t-3c6f45fc",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{64} - \\frac{x^2}{36} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 6 to each side and 8 up and down."
+    },
+    {
+      "id": "conic-slope-t-daa6bfad",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{x^2}{4} - \\frac{y^2}{16} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 2 to each side and 4 up and down."
+    },
+    {
+      "id": "conic-slope-t-78de395e",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{121} - \\frac{x^2}{49} = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "11/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 7 to each side and 11 up and down."
+    },
+    {
+      "id": "conic-slope-c-9e37cc4b",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{100} - \\frac{x^2}{81} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{14}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 9 to each side and 10 up and down."
+    },
+    {
+      "id": "conic-slope-c-3c6f45fc",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{64} - \\frac{x^2}{36} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 6 to each side and 8 up and down."
+    },
+    {
+      "id": "conic-slope-c-daa6bfad",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{x^2}{4} - \\frac{y^2}{16} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 2 to each side and 4 up and down."
+    },
+    {
+      "id": "conic-slope-c-78de395e",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of the rising asymptote of this hyperbola?\n\n$`\\frac{y^2}{121} - \\frac{x^2}{49} = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{121}{49}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{49}{121}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{11}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "The asymptotes are the diagonals of the box that goes 7 to each side and 11 up and down."
+    },
+    {
+      "id": "conic-kind-t-9e37ccac",
+      "type": "command",
+      "prompt": "Which curve does this equation draw?\n\n$`9x^2 + 9x = 38 + 6y`$",
+      "shell": "answer>",
+      "accept": [
+        "A parabola"
+      ],
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "Only one letter is squared."
+    },
+    {
+      "id": "conic-kind-t-3c6f465d",
+      "type": "command",
+      "prompt": "Which curve does this equation draw?\n\n$`4x^2 + 7x = 30 + 3y^2`$",
+      "shell": "answer>",
+      "accept": [
+        "A hyperbola"
+      ],
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "With all terms on one side, the squares have opposite signs."
+    },
+    {
+      "id": "conic-kind-t-daa6c00e",
+      "type": "command",
+      "prompt": "Which curve does this equation draw?\n\n$`9x^2 - 6x = 38 - 9y^2`$",
+      "shell": "answer>",
+      "accept": [
+        "A circle"
+      ],
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "With all terms on one side, both squares have the same number in front."
+    },
+    {
+      "id": "conic-kind-t-78de39bf",
+      "type": "command",
+      "prompt": "Which curve does this equation draw?\n\n$`3x^2 + 9x = 23 + 9y`$",
+      "shell": "answer>",
+      "accept": [
+        "A parabola"
+      ],
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "Only one letter is squared."
+    },
+    {
+      "id": "conic-kind-c-9e37ccac",
+      "type": "multiple-choice",
+      "prompt": "Which curve does this equation draw?\n\n$`9x^2 + 9x = 38 + 6y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola"
+        },
+        {
+          "id": "B",
+          "text": "An ellipse"
+        },
+        {
+          "id": "C",
+          "text": "A circle"
+        },
+        {
+          "id": "D",
+          "text": "A hyperbola"
+        }
+      ],
+      "answer": "A",
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "Only one letter is squared."
+    },
+    {
+      "id": "conic-kind-c-3c6f465d",
+      "type": "multiple-choice",
+      "prompt": "Which curve does this equation draw?\n\n$`4x^2 + 7x = 30 + 3y^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola"
+        },
+        {
+          "id": "B",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "C",
+          "text": "A circle"
+        },
+        {
+          "id": "D",
+          "text": "An ellipse"
+        }
+      ],
+      "answer": "B",
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "With all terms on one side, the squares have opposite signs."
+    },
+    {
+      "id": "conic-kind-c-daa6c00e",
+      "type": "multiple-choice",
+      "prompt": "Which curve does this equation draw?\n\n$`9x^2 - 6x = 38 - 9y^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An ellipse"
+        },
+        {
+          "id": "B",
+          "text": "A circle"
+        },
+        {
+          "id": "C",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "D",
+          "text": "A parabola"
+        }
+      ],
+      "answer": "B",
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "With all terms on one side, both squares have the same number in front."
+    },
+    {
+      "id": "conic-kind-c-78de39bf",
+      "type": "multiple-choice",
+      "prompt": "Which curve does this equation draw?\n\n$`3x^2 + 9x = 23 + 9y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A hyperbola"
+        },
+        {
+          "id": "B",
+          "text": "A parabola"
+        },
+        {
+          "id": "C",
+          "text": "An ellipse"
+        },
+        {
+          "id": "D",
+          "text": "A circle"
+        }
+      ],
+      "answer": "B",
+      "category": "Which curve?",
+      "difficulty": "entry",
+      "explanation": "Only one letter is squared."
+    },
+    {
+      "id": "conic-meet-t-9e37cd0d",
+      "type": "command",
+      "prompt": "The line $`y = x - 17`$ meets the circle $`x^2 + y^2 = 625`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(24, 7)"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 24`$ and $`x = -7`$ solve the equation, and the line gives $`y = 7`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-t-3c6f46be",
+      "type": "command",
+      "prompt": "The line $`y = x - 3`$ meets the circle $`x^2 + y^2 = 225`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(12, 9)"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 12`$ and $`x = -9`$ solve the equation, and the line gives $`y = 9`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-t-daa6c06f",
+      "type": "command",
+      "prompt": "The line $`y = x - 1`$ meets the circle $`x^2 + y^2 = 841`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(21, 20)"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 21`$ and $`x = -20`$ solve the equation, and the line gives $`y = 20`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-t-78de3a20",
+      "type": "command",
+      "prompt": "The line $`y = x + 7`$ meets the circle $`x^2 + y^2 = 169`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(5, 12)"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 5`$ and $`x = -12`$ solve the equation, and the line gives $`y = 12`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-c-9e37cd0d",
+      "type": "multiple-choice",
+      "prompt": "The line $`y = x - 17`$ meets the circle $`x^2 + y^2 = 625`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(24, 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, 24)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-7, -24)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(24, -7)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 24`$ and $`x = -7`$ solve the equation, and the line gives $`y = 7`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-c-3c6f46be",
+      "type": "multiple-choice",
+      "prompt": "The line $`y = x - 3`$ meets the circle $`x^2 + y^2 = 225`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, -12)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, 12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(12, 9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(12, -9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 12`$ and $`x = -9`$ solve the equation, and the line gives $`y = 9`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-c-daa6c06f",
+      "type": "multiple-choice",
+      "prompt": "The line $`y = x - 1`$ meets the circle $`x^2 + y^2 = 841`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-20, -21)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(21, -20)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(20, 21)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(21, 20)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 21`$ and $`x = -20`$ solve the equation, and the line gives $`y = 20`$ for the positive one."
+    },
+    {
+      "id": "conic-meet-c-78de3a20",
+      "type": "multiple-choice",
+      "prompt": "The line $`y = x + 7`$ meets the circle $`x^2 + y^2 = 169`$ in two points. Which one has a positive $`x`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-12, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(5, 12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, -12)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(12, 5)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the circle. $`x = 5`$ and $`x = -12`$ solve the equation, and the line gives $`y = 12`$ for the positive one."
+    },
+    {
+      "id": "angle-letter-t-9e37cd6e",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 3x - 18`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = x - 18`$. Add $`18`$ to both sides: $`21 = x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f471f",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 4x - 14`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = x - 14`$. Add $`14`$ to both sides: $`23 = x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-daa6c0d0",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 97`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-78de3a81",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 6x - 52`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 4x - 52`$. Add $`52`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-9e37cd6e",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 3x - 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 22`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = 3x - 62`$. Add $`62`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
-    },
-    {
-      "id": "angle-letter-c-78de3594",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 18) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -\\frac{9}{2}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 17`$"
         },
         {
           "id": "C",
-          "text": "$`x = 45`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 23`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = x - 18`$. Add $`18`$ to both sides: $`21 = x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f471f",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 4x - 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = x - 14`$. Add $`14`$ to both sides: $`23 = x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-daa6c0d0",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 97`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{47}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 25`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-c-78de3a81",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 6x - 52`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{55}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 4x - 52`$. Add $`52`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
     }
   ],
   "runs": [

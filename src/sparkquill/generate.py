@@ -58,6 +58,7 @@ TOPICS = (
     Topic("trig-equations", "Endless trigonometric equations", "Inverse functions, all solutions, one turn, identities, stretches and tides.", "math"),
     Topic("triangles", "Endless triangles", "Laws of sines and cosines, two triangles or none, areas, circles and courses.", "math"),
     Topic("vectors", "Endless vectors", "Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.", "math"),
+    Topic("conics", "Endless conic sections", "Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.", "math"),
 )
 
 
@@ -2413,6 +2414,139 @@ def _vec_roots(rng: Rng) -> Made:
     return _degrees(f"All solutions of {_f(f'z^{{{n}}} = {k}')} lie on a circle. By which angle are neighbors apart?", 360 // n, _without((180 // n, 720 // n, n, 90), 360 // n), f"There are {n} solutions, evenly spread: {_f(f'360 {OVER} {n} = {360 // n}')}.")
 
 
+def _tail(k: int, what: str) -> str:
+    """A term further along in a sum: ``+ 3x``, ``- x``, or nothing for 0."""
+    return "" if k == 0 else f" {'-' if k < 0 else '+'} {_in_front(abs(k)) if what else abs(k)}{what}"
+
+
+def _over_squares(under_x: int, under_y: int, minus: str = "") -> str:
+    """The standard form around the origin. ``minus`` names the letter that is subtracted."""
+    x, y = f"\\frac{{x^2}}{{{under_x}}}", f"\\frac{{y^2}}{{{under_y}}}"
+    return {"": f"{x} + {y} = 1", "y": f"{x} - {y} = 1", "x": f"{y} - {x} = 1"}[minus]
+
+
+def _conic_circle(rng: Rng) -> tuple[int, int, int, str]:
+    """Center, radius and equation of a circle, multiplied out."""
+    h, k, r = _nonzero(rng, -8, 8), _nonzero(rng, -8, 8), rng.int(2, 9)
+    return h, k, r, f"x^2 + y^2{_tail(-2 * h, 'x')}{_tail(-2 * k, 'y')} = {r * r - h * h - k * k}"
+
+
+def _conic_center(rng: Rng) -> Made:
+    h, k, r, tex = _conic_circle(rng)
+    squares = f"(x{_tail(-h, '')})^2 + (y{_tail(-k, '')})^2 = {r * r}"
+    why = f"Complete both squares: {_f(squares)}."
+    return _point(f"What is the center of the circle {_f(tex)}?", (h, k), [(-h, -k), (h, -k), (2 * h, 2 * k)], why)
+
+
+def _conic_radius(rng: Rng) -> Made:
+    h, k, r, tex = _conic_circle(rng)
+    why = f"Complete both squares. The right side becomes {_f(f'{r * r - h * h - k * k} + {h * h} + {k * k} = {r * r}')}, and that's the square of the radius."
+    return _whole("What is the radius of this circle?", tex, r, _without([r * r, 2 * r, abs(h) + abs(k)], r), why)
+
+
+def _conic_focus(rng: Rng) -> Made:
+    p, side = _nonzero(rng, -9, 9), rng.int(0, 1)
+    tex = f"y^2 = {4 * p}x" if side else f"x^2 = {4 * p}y"
+    where = ("to the left" if p < 0 else "to the right") if side else ("downward" if p < 0 else "upward")
+    put = lambda n: (n, 0) if side else (0, n)  # noqa: E731
+    why = f"{_f(f'4p = {4 * p}')}, so {_f(f'p = {p}')}, and the parabola opens {where}."
+    return _point(f"What is the focus of the parabola {_f(tex)}?", put(p), [put(-p), put(4 * p), (0, p) if side else (p, 0)], why)
+
+
+def _conic_directrix(rng: Rng) -> Made:
+    h, k, p = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -6, 6)
+    letter, other, along, across = ("x", "y", h, k) if rng.int(0, 1) else ("y", "x", k, h)
+    tex = f"({other}{_tail(-across, '')})^2 = {4 * p}({letter}{_tail(-along, '')})"
+    wrong = [f"{letter} = {along + p}", f"{letter} = {along}", f"{letter} = {across - p}", f"{letter} = {along - 4 * p}", f"{letter} = {-along - p}"]
+    right = f"{letter} = {along - p}"
+    why = f"The vertex has {_f(f'{letter} = {along}')}, and {_f(f'p = {p}')}. The directrix is on the other side of the vertex than the focus."
+    return _math("What is the directrix of this parabola? Answer with an equation.", tex, right, right, _without(wrong, right), why)
+
+
+def _conic_axis(rng: Rng) -> Made:
+    a, b = rng.int(3, 15), rng.int(2, 14)
+    if b >= a:
+        b += 1
+    long, short = max(a, b), min(a, b)
+    why = f"The larger number is {_f(f'{long * long} = {long}^2')}. From the center to a vertex, it's {long}, and the axis is twice as long."
+    return _whole("How long is the long axis of this ellipse?", _over_squares(a * a, b * b), 2 * long, _without([long, 2 * short, long * long], 2 * long), why)
+
+
+def _conic_ellipse_focus(rng: Rng) -> Made:
+    b, c, a = _triple(rng, 41)
+    under = (b * b, a * a) if rng.int(0, 1) else (a * a, b * b)
+    why = f"{_f(f'c^2 = {a * a} - {b * b} = {c * c}')}."
+    return _whole("How far is each focus of this ellipse from the center?", _over_squares(*under), c, _without([b, a - b, a], c), why)
+
+
+def _conic_flatness(rng: Rng) -> Made:
+    b, c, a = _triple(rng, 41)
+    under = (b * b, a * a) if rng.int(0, 1) else (a * a, b * b)
+    why = f"{_f(f'a = {a}')} and {_f(f'c = {ROOT}{{{a * a} - {b * b}}} = {c}')}. The eccentricity is {_f(f'{FRAC}{{c}}{{a}}')}."
+    return _fraction_answer("What is the eccentricity of this ellipse?", _over_squares(*under), c, a, [(b, a), (b, c), (a, c)], why)
+
+
+def _conic_branch_focus(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 41)
+    up = rng.int(0, 1)
+    tex = _over_squares(b * b, a * a, "x") if up else _over_squares(a * a, b * b, "y")
+    put = lambda n: (0, n) if up else (n, 0)  # noqa: E731
+    letter, ways = ("y", "up and down") if up else ("x", "to the left and to the right")
+    why = f"It opens {ways}, because {_f(f'{letter}^2')} has the plus. {_f(f'c^2 = {a * a} + {b * b} = {c * c}')}."
+    return _point(f"What is the focus with positive {_f(letter)} of the hyperbola {_f(tex)}?", put(c), [(c, 0) if up else (0, c), put(a), put(a + b)], why)
+
+
+def _conic_slope(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(2, 11)
+    if b >= a:
+        b += 1
+    tex = _over_squares(a * a, b * b, "x" if rng.int(0, 1) else "y")
+    why = f"The asymptotes are the diagonals of the box that goes {a} to each side and {b} up and down."
+    return _fraction_answer("What is the slope of the rising asymptote of this hyperbola?", tex, b, a, [(a, b), (b * b, a * a), (a * a, b * b)], why)
+
+
+def _conic_kind(rng: Rng) -> Made:
+    which = rng.int(0, 3)
+    a, c, d, n = rng.int(2, 9), rng.int(2, 8), _nonzero(rng, -9, 9), rng.int(1, 60)
+    if c >= a:
+        c += 1
+    across = _tail(d, "x")
+    end = [f" - {a}y^2", f" - {c}y^2", f" + {c}y^2", f" + {c}y"][which]
+    names = ["A circle", "An ellipse", "A hyperbola", "A parabola"]
+    why = [
+        "With all terms on one side, both squares have the same number in front.",
+        "With all terms on one side, both squares have the same sign, but different numbers in front.",
+        "With all terms on one side, the squares have opposite signs.",
+        "Only one letter is squared.",
+    ][which]
+    return {"prompt": f"Which curve does this equation draw?\n\n{_f(f'{a}x^2{across} = {n}{end}')}", "right": names[which],
+            "wrong": [name for name in names if name != names[which]], "why": why}
+
+
+def _conic_dish(rng: Rng) -> Made:
+    d, m = rng.int(2, 9), rng.int(2, 5)
+    p, half = d * m * m, 2 * d * m
+    why = f"The point {_f(f'({half}, {d})')} lies on {_f('x^2 = 4py')}: {_f(f'{half * half} = 4p {DOT} {d}')}."
+    return _length(f"A dish is {2 * half} cm wide and {d} cm deep. How far from its vertex is its focus, in centimeters?", p, _without([4 * p, half, 2 * p, d], p), why)
+
+
+def _conic_near(rng: Rng) -> Made:
+    m, n, near = rng.int(2, 12), rng.int(1, 9), rng.int(0, 1)
+    right = m * (10 - n) if near else m * (10 + n)
+    way = "nearest" if near else "farthest"
+    sign = "-" if near else "+"
+    why = f"Half of the long axis is {10 * m}, and {_f(f'{10 * m} {DOT} (1 {sign} 0.{n}) = {right}')}."
+    return _length(f"The long axis of an orbit is {20 * m} units long, and its eccentricity is 0.{n}. How far from the sun is its {way} point?", right,
+                   _without([m * (10 + n) if near else m * (10 - n), 10 * m, 2 * right, m * n], right), why)
+
+
+def _conic_meet(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 41)
+    tex = f"y = x{_tail(b - a, '')}"
+    why = f"Put the line into the circle. {_f(f'x = {a}')} and {_f(f'x = {-b}')} solve the equation, and the line gives {_f(f'y = {b}')} for the positive one."
+    return _point(f"The line {_f(tex)} meets the circle {_f(f'x^2 + y^2 = {c * c}')} in two points. Which one has a positive {_f('x')}?", (a, b), [(b, a), (a, -b), (-b, -a)], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -2790,6 +2924,19 @@ KINDS: dict[str, Kind] = {
     "vec-turns": Kind("vectors", "Polar form", "entry", _vec_turns),
     "vec-power": Kind("vectors", "Polar form", "advanced", _vec_power),
     "vec-roots": Kind("vectors", "Polar form", "advanced", _vec_roots),
+    "conic-center": Kind("conics", "Circles", "entry", _conic_center),
+    "conic-radius": Kind("conics", "Circles", "intermediate", _conic_radius),
+    "conic-focus": Kind("conics", "Parabolas", "entry", _conic_focus),
+    "conic-directrix": Kind("conics", "Parabolas", "intermediate", _conic_directrix),
+    "conic-dish": Kind("conics", "Parabolas", "intermediate", _conic_dish),
+    "conic-axis": Kind("conics", "Ellipses", "entry", _conic_axis),
+    "conic-ellipse-focus": Kind("conics", "Ellipses", "entry", _conic_ellipse_focus),
+    "conic-flatness": Kind("conics", "Ellipses", "intermediate", _conic_flatness),
+    "conic-near": Kind("conics", "Ellipses", "intermediate", _conic_near),
+    "conic-branch-focus": Kind("conics", "Hyperbolas", "entry", _conic_branch_focus),
+    "conic-slope": Kind("conics", "Hyperbolas", "entry", _conic_slope),
+    "conic-kind": Kind("conics", "Which curve?", "entry", _conic_kind),
+    "conic-meet": Kind("conics", "Where curves meet", "advanced", _conic_meet),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -1,0 +1,612 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "conic-sections",
+  "title": "Conic sections",
+  "description": "Circles, parabolas, ellipses and hyperbolas: centers, foci and asymptotes, dishes and orbits, and where curves meet. You type every answer, and it's compared as math.",
+  "tags": [
+    "precalculus"
+  ],
+  "questions": [
+    {
+      "id": "circle-center",
+      "type": "command",
+      "prompt": "What is the center of $`x^2 + y^2 + 12x - 4y = 9`$? Write it as (x, y).",
+      "accept": [
+        "(-6, 2)"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "Complete both squares: $`(x + 6)^2 + (y - 2)^2 = 49`$"
+    },
+    {
+      "id": "circle-radius",
+      "type": "command",
+      "prompt": "What is the radius of $`x^2 + y^2 - 8x + 10y = 40`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "entry",
+      "explanation": "$`40 + 16 + 25 = 81`$"
+    },
+    {
+      "id": "circle-divide",
+      "type": "command",
+      "prompt": "What is the radius of $`2x^2 + 2y^2 + 4x - 8y = 22`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "Divide by 2 first. Then $`11 + 1 + 4 = 16`$."
+    },
+    {
+      "id": "circle-point",
+      "type": "command",
+      "prompt": "For which $`f`$ does $`x^2 + y^2 - 2x + 14y + f = 0`$ draw a single point?",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "intermediate",
+      "explanation": "The right side has to be 0 after completing the squares: $`1 + 49 - f = 0`$"
+    },
+    {
+      "id": "circle-three",
+      "type": "command",
+      "prompt": "A circle goes through $`(0, 0)`$, $`(16, 0)`$ and $`(0, 30)`$. What is its radius?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Circles",
+      "difficulty": "advanced",
+      "explanation": "The two sides are perpendicular, so the segment between the other two points is a diameter."
+    },
+    {
+      "id": "parabola-focus",
+      "type": "command",
+      "prompt": "What is the focus of $`x^2 = 28y`$? Write it as (x, y).",
+      "accept": [
+        "(0, 7)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`4p = 28`$"
+    },
+    {
+      "id": "parabola-directrix",
+      "type": "command",
+      "prompt": "What is the directrix of $`x^2 = -16y`$? Answer with an equation.",
+      "accept": [
+        "y = 4"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "$`p = -4`$, so the focus is below the vertex and the directrix above."
+    },
+    {
+      "id": "parabola-function",
+      "type": "command",
+      "prompt": "What is the focus of $`y = \\frac{1}{20}x^2`$? Write it as (x, y).",
+      "accept": [
+        "(0, 5)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 = 20y`$"
+    },
+    {
+      "id": "parabola-side",
+      "type": "command",
+      "prompt": "What is the focus of $`y^2 = 10x`$? Write it as (x, y).",
+      "accept": [
+        "(5/2, 0)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "$`y`$ is squared, so it opens to the right, and $`4p = 10`$."
+    },
+    {
+      "id": "parabola-vertex",
+      "type": "command",
+      "prompt": "What is the vertex of $`(y + 3)^2 = 5(x - 8)`$? Write it as (x, y).",
+      "accept": [
+        "(8, -3)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "entry",
+      "explanation": "The number next to $`x`$ moves it sideways, and the one next to $`y`$ up and down."
+    },
+    {
+      "id": "parabola-moved",
+      "type": "command",
+      "prompt": "What is the focus of $`x^2 + 4x - 12y - 32 = 0`$? Write it as (x, y).",
+      "accept": [
+        "(-2, 0)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "$`(x + 2)^2 = 12(y + 3)`$, so the vertex is $`(-2, -3)`$ and $`p = 3`$."
+    },
+    {
+      "id": "parabola-moved-line",
+      "type": "command",
+      "prompt": "What is the directrix of $`(y - 1)^2 = 8(x - 5)`$? Answer with an equation.",
+      "accept": [
+        "x = 3"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "$`p = 2`$, and the directrix is 2 to the left of the vertex."
+    },
+    {
+      "id": "parabola-find",
+      "type": "command",
+      "prompt": "A parabola has the focus $`(0, 3)`$ and the directrix $`y = -3`$. What is it? Answer with an equation.",
+      "accept": [
+        "x^2 = 12y"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "The vertex is halfway, at the origin, and $`p = 3`$."
+    },
+    {
+      "id": "parabola-find-moved",
+      "type": "command",
+      "prompt": "A parabola has the focus $`(4, 1)`$ and the directrix $`x = 0`$. What is it? Answer with an equation.",
+      "accept": [
+        "(y - 1)^2 = 8(x - 2)"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "advanced",
+      "explanation": "The vertex is $`(2, 1)`$, and $`p = 2`$."
+    },
+    {
+      "id": "parabola-distance",
+      "type": "command",
+      "prompt": "A point on $`x^2 = 24y`$ has the height 11. How far is it from the focus?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "It's as far as from the directrix $`y = -6`$."
+    },
+    {
+      "id": "dish-depth",
+      "type": "command",
+      "prompt": "A dish is 60 cm wide and 9 cm deep. How far from its vertex is the focus, in centimeters?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "$`30^2 = 4p \\cdot 9`$"
+    },
+    {
+      "id": "dish-cable",
+      "type": "command",
+      "prompt": "The towers of a bridge are 300 m apart and reach 45 m above the lowest point of the cable. How high above this point is the cable 50 m from the middle, in meters?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Parabolas",
+      "difficulty": "intermediate",
+      "explanation": "A third of the way to the tower means a ninth of its height."
+    },
+    {
+      "id": "ellipse-long",
+      "type": "command",
+      "prompt": "How long is the long axis of $`\\frac{x^2}{81} + \\frac{y^2}{25} = 1`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`a = 9`$, and the axis goes from end to end."
+    },
+    {
+      "id": "ellipse-focus",
+      "type": "command",
+      "prompt": "How far is each focus of $`\\frac{x^2}{289} + \\frac{y^2}{225} = 1`$ from the center?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c = \\sqrt{289 - 225}`$"
+    },
+    {
+      "id": "ellipse-upright",
+      "type": "command",
+      "prompt": "What is the higher focus of $`\\frac{x^2}{144} + \\frac{y^2}{169} = 1`$? Write it as (x, y).",
+      "accept": [
+        "(0, 5)"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "The larger number is below $`y^2`$, so the foci are on the y-axis."
+    },
+    {
+      "id": "ellipse-divide",
+      "type": "command",
+      "prompt": "What is the vertex with positive $`x`$ of $`x^2 + 9y^2 = 36`$? Write it as (x, y).",
+      "accept": [
+        "(6, 0)"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "Divide by 36 to get 1 on the right."
+    },
+    {
+      "id": "ellipse-round",
+      "type": "command",
+      "prompt": "What is the eccentricity of $`\\frac{x^2}{100} + \\frac{y^2}{64} = 1`$?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`c = 6`$ and $`a = 10`$"
+    },
+    {
+      "id": "ellipse-center",
+      "type": "command",
+      "prompt": "What is the center of $`x^2 + 4y^2 + 10x - 24y + 57 = 0`$? Write it as (x, y).",
+      "accept": [
+        "(-5, 3)"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`(x + 5)^2 + 4(y - 3)^2 = 4`$"
+    },
+    {
+      "id": "ellipse-find",
+      "type": "command",
+      "prompt": "An ellipse has the foci $`(12, 0)`$ and $`(-12, 0)`$ and the vertices $`(13, 0)`$ and $`(-13, 0)`$. What is it? Answer with an equation.",
+      "accept": [
+        "x^2/169 + y^2/25 = 1"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 = 169 - 144`$"
+    },
+    {
+      "id": "ellipse-find-moved",
+      "type": "command",
+      "prompt": "An ellipse has the foci $`(2, 1)`$ and $`(2, 9)`$ and the long axis 10. What is it? Answer with an equation.",
+      "accept": [
+        "(x - 2)^2/9 + (y - 5)^2/25 = 1"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "advanced",
+      "explanation": "The center is $`(2, 5)`$, and $`c = 4`$, so $`b^2 = 25 - 16`$."
+    },
+    {
+      "id": "ellipse-area",
+      "type": "command",
+      "prompt": "What is the area of $`\\frac{x^2}{16} + \\frac{y^2}{49} = 1`$? Give it with $`\\pi`$.",
+      "accept": [
+        "28pi"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi ab`$"
+    },
+    {
+      "id": "ellipse-thread",
+      "type": "command",
+      "prompt": "For an ellipse, the long axis is 14 and a point is 5 away from one focus. How far is it from the other one?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "Both distances add up to the long axis."
+    },
+    {
+      "id": "orbit-near",
+      "type": "command",
+      "prompt": "A comet's orbit has $`a = 30`$ and $`e = 0.8`$. How near does it get to the sun?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "entry",
+      "explanation": "$`30 \\cdot (1 - 0.8)`$"
+    },
+    {
+      "id": "orbit-round",
+      "type": "command",
+      "prompt": "A moon is 45 units away from its planet at the nearest point and 55 at the farthest. What is the eccentricity of its orbit?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "The difference divided by the sum."
+    },
+    {
+      "id": "whisper-gallery",
+      "type": "command",
+      "prompt": "A whispering gallery is 34 m long and 16 m wide. How far from its middle do you have to stand, in meters?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Ellipses",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{17^2 - 8^2}`$"
+    },
+    {
+      "id": "hyperbola-vertex",
+      "type": "command",
+      "prompt": "What is the vertex with positive $`x`$ of $`\\frac{x^2}{121} - \\frac{y^2}{4} = 1`$? Write it as (x, y).",
+      "accept": [
+        "(11, 0)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "Put in $`y = 0`$."
+    },
+    {
+      "id": "hyperbola-focus",
+      "type": "command",
+      "prompt": "What is the focus with positive $`x`$ of $`\\frac{x^2}{64} - \\frac{y^2}{225} = 1`$? Write it as (x, y).",
+      "accept": [
+        "(17, 0)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "$`c = \\sqrt{64 + 225}`$"
+    },
+    {
+      "id": "hyperbola-up",
+      "type": "command",
+      "prompt": "What is the focus with positive $`y`$ of $`\\frac{y^2}{9} - \\frac{x^2}{16} = 1`$? Write it as (x, y).",
+      "accept": [
+        "(0, 5)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "The plus is at $`y^2`$, so it opens up and down."
+    },
+    {
+      "id": "hyperbola-slope",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of $`\\frac{x^2}{25} - \\frac{y^2}{4} = 1`$?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{b}{a}`$"
+    },
+    {
+      "id": "hyperbola-slope-up",
+      "type": "command",
+      "prompt": "What is the slope of the rising asymptote of $`\\frac{y^2}{49} - \\frac{x^2}{9} = 1`$?",
+      "accept": [
+        "7/3"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "The root of the number below $`y^2`$, divided by the other one."
+    },
+    {
+      "id": "hyperbola-center",
+      "type": "command",
+      "prompt": "What is the center of $`x^2 - 4y^2 - 6x - 16y = 11`$? Write it as (x, y).",
+      "accept": [
+        "(3, -2)"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 3)^2 - 4(y + 2)^2 = 4`$"
+    },
+    {
+      "id": "hyperbola-ratio",
+      "type": "command",
+      "prompt": "What is the eccentricity of $`\\frac{x^2}{9} - \\frac{y^2}{72} = 1`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "$`c = \\sqrt{81} = 9`$, and $`a = 3`$."
+    },
+    {
+      "id": "hyperbola-find",
+      "type": "command",
+      "prompt": "A hyperbola has the vertices $`(0, 5)`$ and $`(0, -5)`$ and the foci $`(0, 13)`$ and $`(0, -13)`$. What is it? Answer with an equation.",
+      "accept": [
+        "y^2/25 - x^2/144 = 1"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "$`b^2 = 169 - 25`$"
+    },
+    {
+      "id": "hyperbola-bang",
+      "type": "command",
+      "prompt": "You hear a bang 1.5 seconds earlier than a friend. Sound travels 340 m in a second. How large is $`a`$ for the hyperbola, in meters?",
+      "accept": [
+        "255"
+      ],
+      "match": "math",
+      "category": "Hyperbolas",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`1.5 \\cdot 340 = 510`$, and that's $`2a`$."
+    },
+    {
+      "id": "polar-ratio",
+      "type": "command",
+      "prompt": "What is the eccentricity of $`r = \\frac{14}{7 + 3\\cos\\theta}`$?",
+      "accept": [
+        "3/7"
+      ],
+      "match": "math",
+      "category": "One rule for all",
+      "difficulty": "intermediate",
+      "explanation": "Divide above and below by 7, so that the denominator starts with 1."
+    },
+    {
+      "id": "polar-near",
+      "type": "command",
+      "prompt": "How near does $`r = \\frac{20}{3 + 2\\cos\\theta}`$ get to the center?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "One rule for all",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is at most 1."
+    },
+    {
+      "id": "polar-long",
+      "type": "command",
+      "prompt": "How long is the long axis of $`r = \\frac{16}{5 + 3\\cos\\theta}`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "One rule for all",
+      "difficulty": "advanced",
+      "explanation": "The distances at 0° and 180° are 2 and 8."
+    },
+    {
+      "id": "ratio-find",
+      "type": "command",
+      "prompt": "All points are half as far from $`(1, 0)`$ as from the line $`x = 4`$. What is the equation of the curve? Answer with an equation.",
+      "accept": [
+        "x^2/4 + y^2/3 = 1"
+      ],
+      "match": "math",
+      "category": "One rule for all",
+      "difficulty": "advanced",
+      "explanation": "$`4((x - 1)^2 + y^2) = (x - 4)^2`$"
+    },
+    {
+      "id": "meet-count",
+      "type": "command",
+      "prompt": "How many points do $`y = 4`$ and $`\\frac{x^2}{9} + \\frac{y^2}{16} = 1`$ have in common?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "entry",
+      "explanation": "The line touches the ellipse at its top, $`(0, 4)`$."
+    },
+    {
+      "id": "meet-count-four",
+      "type": "command",
+      "prompt": "How many points do $`x^2 + y^2 = 16`$ and $`\\frac{x^2}{25} + \\frac{y^2}{4} = 1`$ have in common?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "intermediate",
+      "explanation": "The ellipse is wider than the circle, but not as high."
+    },
+    {
+      "id": "meet-tangent",
+      "type": "command",
+      "prompt": "For which positive $`k`$ does $`y = x + k`$ touch $`x^2 + y^2 = 32`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "$`2x^2 + 2kx + k^2 - 32 = 0`$ needs the discriminant 0, so $`k^2 = 64`$."
+    },
+    {
+      "id": "meet-sides",
+      "type": "command",
+      "prompt": "A rectangle has the area 120 and the diagonal 17. How long is its longer side?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Where curves meet",
+      "difficulty": "advanced",
+      "explanation": "$`xy = 120`$ and $`x^2 + y^2 = 289`$"
+    },
+    {
+      "id": "turned-number",
+      "type": "command",
+      "prompt": "What is $`B^2 - 4AC`$ for $`2x^2 + 7xy + 3y^2 = 5`$?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Turned curves",
+      "difficulty": "intermediate",
+      "explanation": "$`49 - 4 \\cdot 2 \\cdot 3`$, and that's positive: a hyperbola."
+    },
+    {
+      "id": "turned-parabola",
+      "type": "command",
+      "prompt": "For which $`C`$ does $`x^2 + 6xy + Cy^2 = 4x`$ draw a parabola?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Turned curves",
+      "difficulty": "intermediate",
+      "explanation": "$`36 - 4C`$ has to be 0."
+    },
+    {
+      "id": "turned-vertex",
+      "type": "command",
+      "prompt": "How far are the vertices of $`xy = 2`$ from the center?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Turned curves",
+      "difficulty": "advanced",
+      "explanation": "After a turn by 45°, it's $`\\frac{u^2}{4} - \\frac{v^2}{4} = 1`$."
+    }
+  ]
+}

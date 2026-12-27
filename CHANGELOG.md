@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.45.0] - 2026-12-27
+
+### Added
+
+- **Precalculus from the ground up**, a new track. **Unit 1, conic sections**, has 14 lessons, PC0 to PC13: cutting a cone, circles, parabolas and their focus, dishes and headlights, ellipses, orbits and whispering galleries, hyperbolas, finding a bang by ear, telling the curves apart, one rule for all of them, where curves meet, and turned curves.
+- **Conic Sections**, a deck of 50 questions with typed answers, a lesson quiz with 56 questions, and 15 achievements.
+- **Endless conic sections**: thirteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate conics`.
+- **Conic sections in the math tools**: `conic(4x^2 + 9y^2 = 36)` names the curve, completes the squares with all the steps, and finds the center, the vertices, the foci, the asymptotes and more, also for turned curves such as `x*y = 4`. `conic((0, 1), y = -1, 1)` builds the curve from a focus, a directrix and a ratio.
+- `circle` takes an equation, `square` completes both squares, and `asymptotes` works for hyperbolas.
+- `solve` finds every point where two conic sections meet.
+
+### Fixed
+
+- `solve` lost solutions when large numbers canceled out, for example in `6y^2 - 4/y^2 + 32 = 0`.
+
 ## [2.44.0] - 2026-12-27
 
 ### Added
@@ -2680,7 +2695,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.45.0...HEAD
+[2.45.0]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...v2.45.0
 [2.44.0]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...v2.44.0
 [2.43.0]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...v2.43.0
 [2.42.0]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...v2.42.0

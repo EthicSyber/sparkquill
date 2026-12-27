@@ -391,9 +391,18 @@ export const TOOLS = [
     "name": "circle",
     "call": "circle(point, point, point)",
     "topic": "Geometry",
-    "about": "The circle through three points.",
+    "about": "The circle through three points, or the center and the radius from an equation.",
     "example": "circle((1, 0), (0, 1), (-1, 0))",
-    "least": 3,
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "conic",
+    "call": "conic(equation)",
+    "topic": "Geometry",
+    "about": "The circle, ellipse, parabola or hyperbola of an equation, or of a focus, a directrix and an eccentricity.",
+    "example": "conic(4x^2 + 9y^2 - 16x + 18y = 11)",
+    "least": 1,
     "most": 3
   },
   {

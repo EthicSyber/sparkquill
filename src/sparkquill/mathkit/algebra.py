@@ -2156,6 +2156,34 @@ def _borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
     return list(out.values())
 
 
+def _without_a_letter(fs: list[Expr], names: list[str]) -> tuple[int, int, str, Expr] | None:
+    """Two equations that lose a letter, or all their squares, when a multiple of one is taken away from the other."""
+    found = None
+    for i, f in enumerate(fs):
+        for j, g in enumerate(fs):
+            for n in names if i != j else ():
+                a, b = coefficients(f, n), coefficients(g, n)
+                if not a or not b or len(a) != len(b) or len(a) < 2 or not is_num(b[-1]) or not is_num(a[-1]):
+                    continue
+                left = expand(sub(f, mul(div(a[-1], b[-1]), g)))
+                if not has(left, n):
+                    return i, j, n, left
+                parts = [coefficients(left, m) for m in names]
+                if found is None and all(p and len(p) <= 2 and (len(p) < 2 or is_num(p[1])) for p in parts):
+                    found = i, j, "", left
+    return found
+
+
+def _over_a_letter(fs: list[Expr], names: list[str]):
+    """An equation such as xy = 12: neither letter can be 0, so x = 12/y."""
+    for i, f in enumerate(fs):
+        for n in names:
+            cs = coefficients(f, n)
+            if cs and len(cs) == 2 and is_num(cs[0]) and cs[0].key != "0":
+                return None, i, n, [simplify(div(neg(cs[0]), cs[1]))]
+    return None
+
+
 def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = None) -> tuple[list[dict[str, Expr]], list, list[str]]:
     """Values for several letters: a list of answers (empty when there is none), the steps, and the free letters."""
     fs = [expand(sub(a, b)) for a, b in equations]
@@ -2193,6 +2221,12 @@ def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = N
                         break
                     best = (None, i, inside[0], s.exact)
                     break
+        if best is None and depth <= 8 and (better := _without_a_letter(fs, names)):
+            i, j, n, f = better
+            steps.append((f"Take a multiple of equation {j + 1} away from equation {i + 1}, so that {f'{n} is' if n else 'the squares are'} gone.", equation(f, ZERO)))
+            return go([f if k == i else g for k, g in enumerate(fs)], known, depth + 1)
+        if best is None and depth <= 8:
+            best = _over_a_letter(fs, names)
         if best is None or depth > 8:
             raise MathUnsolvedError("SparkQuill has no exact method for this system.")
         _, i, n, values = best

@@ -63,6 +63,8 @@ FACTS = [
     ("polar(-2sqrt(3) + 2i)", "[4, 5pi/6]"), ("polar([-1, 1])", "[sqrt(2), 3pi/4]"), ("frompolar(2, 60°)", "[1, sqrt(3)]"), ("frompolar(-3, pi/2)", "[0, -3]"), ("demoivre(1 + i, 10)", "32i"), ("demoivre(sqrt(3) + i, 6)", "-64"),
     ("roots(8i, 3)", "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i"), ("roots(3 + 4i, 2)", "z = 2 + i or z = -2 - i"), ("solve(z^2 = 3 + 4i)", "z = 2 + i or z = -2 - i"), ("2i*w = 4", "w = -2i"), ("zeros(z^2 - 2i)", "z = 1 + i or z = -1 - i"),
     ("|[3, 4]|", "5"), ("dot([2, 3], [-3, 2])", "0"), ("unit([3, 4])", "[3/5, 4/5]"), ("proj([3, 4], [1, 1])", "[7/2, 7/2]"),
+    ("circle(x^2 + y^2 - 6x + 4y = 12)", "(x - 3)^2 + (y + 2)^2 = 25"), ("conic(4x^2 + 9y^2 = 36)", "x^2/9 + y^2/4 = 1"), ("conic((0, 3), y = -3, 1)", "x^2 = 12y"), ("conic((1, 0), x = 4, 1/2)", "x^2/4 + y^2/3 = 1"),
+    ("asymptotes(x^2/9 - y^2/16 = 1)", "y = 4x/3 and y = -4x/3"), ("conic(x^2 + y^2 = -1)", "no points"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
 
@@ -85,6 +87,34 @@ def test_every_failure_is_a_sparkquill_error(line):
     with pytest.raises(MathError) as caught:
         run(line)
     assert isinstance(caught.value, SparkQuillError) and caught.value.code.value.startswith("SQ_MATH")
+
+
+@pytest.mark.parametrize("line,words", [("conic(x^3 + y = 1)", "isn't an equation of degree 2"), ("conic((0, 1), y = 1)", "can't lie on the directrix"), ("asymptotes(x^2 + y^2 = 1)", "")])
+def test_what_is_no_conic_section(line, words):
+    if not words:
+        assert run(line).text == "none"
+        return
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value)
+
+
+@pytest.mark.parametrize("line,where", [("4x^2 + 9y^2 - 16x + 18y = 11", (3, 2)), ("5x^2 + 4x*y + 8y^2 = 36", (3, 2)), ("x^2/9 + y^2/25 = 1", (5, 3))])
+def test_every_point_of_an_ellipse_has_the_same_sum_of_distances(line, where):
+    rows = dict(run(f"conic({line})").table["rows"])
+    points = {name: [tuple(float(run(f"decimal({part})").text) for part in point[1:-1].split(", ")) for point in rows[name].split(" and ")] for name in ("vertices", "co-vertices", "foci")}
+    for point in points["vertices"] + points["co-vertices"]:
+        assert math.isclose(sum(math.dist(point, focus) for focus in points["foci"]), 2 * where[0], abs_tol=1e-6)
+
+
+def test_two_curves_meet_in_every_point():
+    assert run("solve(x^2 + y^2 = 25, x^2/50 + y^2/12.5 = 1)").text.count("x =") == 4
+    assert run("solve(x*y = 12, x^2 + y^2 = 25)").text.count("x =") == 4
+    assert run("solve(y = x + 10, x^2 + y^2 = 1)").text == "no solution"
+
+
+def test_large_terms_that_cancel_do_not_lose_a_solution():
+    assert run("solve(6y^2 - 4/y^2 + 32 = 0)").text.count("y =") == 2
 
 
 @pytest.mark.parametrize("line,words", [("triangle(0.1, 0.2, 0.3)", "longer than the third"), ("triangle(a = 3, b = 8, A = 30°)", "sine of B would be 1.3333333"), ("triangle(a = 5, b = 5, A = 90°)", "must be the longest side"),
@@ -484,6 +514,30 @@ def triangle_answer(kind: str, prompt: str) -> str:
     return found.text.strip("[]").split(", ")["abc".index(re.search(r"How long is ([abc])", prompt)[1])]
 
 
+def conic_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about conic sections, from the math tools or from plain distances."""
+    from .test_trigonometry_lessons import plain
+    maths = [plain(m) for m in re.findall(r"`(.+?)`", prompt)]
+    numbers = [int(n) for n in re.findall(r"\d+", prompt)]
+    if kind == "conic-dish":
+        return run(f"solve({numbers[0]}^2/4 = 4p*{numbers[1]})").text.removeprefix("p = ")
+    if kind == "conic-near":  # the sun is c away from the center
+        a, c = numbers[0] / 2, numbers[0] / 2 * numbers[2] / 10
+        return f"{a - c if 'nearest' in prompt else a + c:g}"
+    if kind == "conic-meet":
+        found = re.findall(r"x = (-?\d+), y = (-?\d+)", run(f"solve({maths[0]}, {maths[1]})").text)
+        return next(f"({x}, {y})" for x, y in found if int(x) > 0)
+    curve = next(m for m in maths if "=" in m)
+    if kind == "conic-slope":
+        return re.search(r"y = (\S+)", run(f"asymptotes({curve})").text)[1].replace("x", "(1)")
+    result = run(f"conic({curve})")
+    if kind == "conic-kind":
+        return " ".join(result.note.split()[:2]).rstrip(",")
+    cell = {"center": "center", "radius": "radius", "focus": "focus", "directrix": "directrix", "axis": "long axis", "flatness": "eccentricity"}.get(kind[6:], "foci")
+    value = dict(result.table["rows"])[cell].split(" and ")[-1]
+    return value if kind != "conic-ellipse-focus" else re.search(r"[1-9]\d*", value)[0]
+
+
 def circle_answer(kind: str, prompt: str) -> str:
     """The answer to a question about the unit circle, from the math tools. An angle in degrees comes without its sign."""
     formulas = [line_of(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
@@ -592,6 +646,16 @@ def test_generated_math_is_right(kind):
                 text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } "))
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
+            continue
+        if kind.startswith("conic-"):
+            from .test_trigonometry_lessons import plain
+            solved = conic_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4, q
+            for c in q["choices"]:
+                text = c["text"] if kind == "conic-kind" else plain(c["text"].strip("$`"))
+                same = text == solved if kind == "conic-kind" else judge(text, [solved], "any") == "right"
+                assert same == (c["id"] == q["answer"]), (q, c, solved)
+            assert kind == "conic-kind" or judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             continue
         if kind.startswith(("tri-", "vec-")):
             from .test_trigonometry_lessons import plain

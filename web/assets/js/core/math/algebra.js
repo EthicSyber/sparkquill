@@ -2200,6 +2200,37 @@ function borders(sides, x) {
   return [...out.values()];
 }
 
+const swap = (list, k, v) => list.map((x, i) => (i === k ? v : x));
+
+/** Two equations that lose a letter, or all their squares, when a multiple of one is taken away from the other. */
+function withoutLetter(fs, names) {
+  let found = null;
+  for (const [i, f] of fs.entries()) {
+    for (const [j, g] of fs.entries()) {
+      for (const n of i === j ? [] : names) {
+        const [a, b] = [coefficients(f, n), coefficients(g, n)];
+        if (!a || a.length !== b?.length || a.length < 2 || !isNum(a.at(-1)) || !isNum(b.at(-1))) continue;
+        const left = expand(sub(f, mul(div(a.at(-1), b.at(-1)), g)));
+        if (!has(left, n)) return [i, j, n, left];
+        const parts = names.map((m) => coefficients(left, m));
+        if (!found && parts.every((p) => p && p.length <= 2 && (p.length < 2 || isNum(p[1])))) found = [i, j, '', left];
+      }
+    }
+  }
+  return found;
+}
+
+/** An equation such as xy = 12: neither letter can be 0, so x = 12/y. */
+function overLetter(fs, names) {
+  for (const [i, f] of fs.entries()) {
+    for (const n of names) {
+      const cs = coefficients(f, n);
+      if (cs?.length === 2 && isNum(cs[0]) && !isZero(cs[0])) return { i, n, values: [simplify(div(neg(cs[0]), cs[1]))] };
+    }
+  }
+  return null;
+}
+
 /** Values for several letters: [answers, steps, free letters]. `equations` are [left, right] pairs. */
 export function solveSystem(equations, wanted = null) {
   const start = equations.map(([a, b]) => expand(sub(a, b)));
@@ -2235,7 +2266,14 @@ export function solveSystem(equations, wanted = null) {
     const fs = all.filter((f) => !isZero(f));
     if (fs.some((f) => !names.some((n) => has(f, n)))) return [];
     if (!fs.length) return [known];
-    const best = easiest(fs);
+    let best = easiest(fs);
+    const better = !best && depth <= 8 ? withoutLetter(fs, names) : null;
+    if (better) {
+      const [i, j, n, f] = better;
+      steps.push([`Take a multiple of equation ${j + 1} away from equation ${i + 1}, so that ${n ? `${n} is` : 'the squares are'} gone.`, equation(f, ZERO)]);
+      return go(swap(fs, i, f), known, depth + 1);
+    }
+    if (!best && depth <= 8) best = overLetter(fs, names);
     if (!best || depth > 8) throw new MathUnsolvedError('SparkQuill has no exact method for this system.');
     const { i, n, values } = best;
     const others = fs.filter((_, k) => k !== i);

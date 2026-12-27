@@ -133,4 +133,4 @@ After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-cir
 
 ### What comes next
 
-You've reached the end of this track. Next are conic sections and limits, and then calculus, where sine and cosine turn out to be each other's slope. You're ready for both.
+You've reached the end of this track. Next is [Precalculus from the ground up](/tracks/precalculus), with conic sections, and then calculus, where sine and cosine turn out to be each other's slope. You're ready for both.

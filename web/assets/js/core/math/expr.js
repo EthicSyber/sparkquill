@@ -804,6 +804,12 @@ function* samplePoints(names, bends) {
   }
 }
 
+/** How much rounding can leave over when large terms cancel, as in 1000000/3 - 999999/3 - 1/3. */
+function noise(a, b, env, imaginary) {
+  const size = (t) => (imaginary ? Math.hypot(...evalComplex(t, env)) : Math.abs(evalf(t, env)));
+  return 1e-13 * Math.max(...[...termsOf(a), ...termsOf(b)].map(size));
+}
+
 /** Whether two expressions are equal for every value of their letters; see the Python module. */
 export function sameValue(a, b) {
   if (a.key === b.key) return true;
@@ -836,7 +842,7 @@ export function sameValue(a, b) {
     }
     const size = Math.max(Math.abs(x), Math.abs(y));
     if (!Number.isFinite(size)) continue;
-    if (gap > 1e-10 * Math.max(size, 1e-3)) return false;
+    if (gap > 1e-10 * Math.max(size, 1e-3) && gap > noise(a, b, env, imaginary)) return false;
     good += 1;
   }
   return good >= (names.length ? 3 : 1);

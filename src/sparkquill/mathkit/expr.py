@@ -894,6 +894,12 @@ def _samples(names: list[str], bends: list[tuple[str, float]]) -> Iterator[dict[
             yield {name: place + step if name == letter else step * (k + 1) if not letter else SAMPLES[(n + 3 * k) % len(SAMPLES)] for k, name in enumerate(names)}
 
 
+def _noise(a: Expr, b: Expr, env: dict[str, float], imaginary: bool) -> float:
+    """How much rounding can leave over when large terms cancel, as in 1000000/3 - 999999/3 - 1/3."""
+    value = eval_complex if imaginary else evalf
+    return 1e-13 * max(abs(value(t, env)) for side in (a, b) for t in (side.args if side.kind == "+" else (side,)))
+
+
 def same_value(a: Expr, b: Expr) -> bool:
     """Whether two expressions are equal for every value of their letters.
 
@@ -924,7 +930,7 @@ def same_value(a: Expr, b: Expr) -> bool:
         size = max(abs(x), abs(y))
         if size != size or size == math.inf:
             continue
-        if abs(x - y) > 1e-10 * max(size, 1e-3):
+        if abs(x - y) > 1e-10 * max(size, 1e-3) and abs(x - y) > _noise(a, b, env, imaginary):
             return False
         good += 1
     return good >= (3 if names else 1)

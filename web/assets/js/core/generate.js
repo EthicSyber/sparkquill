@@ -3476,6 +3476,163 @@ function vecRoots(rng) {
   return degrees(`All solutions of ${f(`z^{${n}} = ${k}`)} lie on a circle. By which angle are neighbors apart?`, right, near, why);
 }
 
+/** A term further along in a sum: `+ 3x`, `- x`, or nothing for 0. */
+const tailTerm = (k, what) => (k === 0 ? '' : ` ${k < 0 ? '-' : '+'} ${what ? inFront(Math.abs(k)) : Math.abs(k)}${what}`);
+
+/** The standard form around the origin. `minus` names the letter that is subtracted. */
+function overSquares(underX, underY, minus = '') {
+  const [x, y] = [`\\frac{x^2}{${underX}}`, `\\frac{y^2}{${underY}}`];
+  return { '': `${x} + ${y} = 1`, y: `${x} - ${y} = 1`, x: `${y} - ${x} = 1` }[minus];
+}
+
+/** Center, radius and equation of a circle, multiplied out. */
+function conicCircle(rng) {
+  const [h, k, r] = [nonzero(rng, -8, 8), nonzero(rng, -8, 8), rng.int(2, 9)];
+  return [h, k, r, `x^2 + y^2${tailTerm(-2 * h, 'x')}${tailTerm(-2 * k, 'y')} = ${r * r - h * h - k * k}`];
+}
+
+function conicCenter(rng) {
+  const [h, k, r, tex] = conicCircle(rng);
+  const why = `Complete both squares: ${f(`(x${tailTerm(-h, '')})^2 + (y${tailTerm(-k, '')})^2 = ${r * r}`)}.`;
+  const wrong = [
+    [-h, -k],
+    [h, -k],
+    [2 * h, 2 * k],
+  ];
+  return point(`What is the center of the circle ${f(tex)}?`, [h, k], wrong, why);
+}
+
+function conicRadius(rng) {
+  const [h, k, r, tex] = conicCircle(rng);
+  const sum = f(`${r * r - h * h - k * k} + ${h * h} + ${k * k} = ${r * r}`);
+  const why = `Complete both squares. The right side becomes ${sum}, and that's the square of the radius.`;
+  return whole('What is the radius of this circle?', tex, r, without([r * r, 2 * r, Math.abs(h) + Math.abs(k)], r), why);
+}
+
+function conicFocus(rng) {
+  const [p, side] = [nonzero(rng, -9, 9), rng.int(0, 1)];
+  const tex = side ? `y^2 = ${4 * p}x` : `x^2 = ${4 * p}y`;
+  const [back, ahead] = side ? ['to the left', 'to the right'] : ['downward', 'upward'];
+  const put = (n) => (side ? [n, 0] : [0, n]);
+  const why = `${f(`4p = ${4 * p}`)}, so ${f(`p = ${p}`)}, and the parabola opens ${p < 0 ? back : ahead}.`;
+  return point(`What is the focus of the parabola ${f(tex)}?`, put(p), [put(-p), put(4 * p), side ? [0, p] : [p, 0]], why);
+}
+
+function conicDirectrix(rng) {
+  const [h, k, p] = [nonzero(rng, -7, 7), nonzero(rng, -7, 7), nonzero(rng, -6, 6)];
+  const [letter, other, along, across] = rng.int(0, 1) ? ['x', 'y', h, k] : ['y', 'x', k, h];
+  const tex = `(${other}${tailTerm(-across, '')})^2 = ${4 * p}(${letter}${tailTerm(-along, '')})`;
+  const right = `${letter} = ${along - p}`;
+  const wrong = [along + p, along, across - p, along - 4 * p, -along - p].map((n) => `${letter} = ${n}`);
+  const why = `The vertex has ${f(`${letter} = ${along}`)}, and ${f(`p = ${p}`)}. The directrix is on the other side of the vertex than the focus.`;
+  return math('What is the directrix of this parabola? Answer with an equation.', tex, right, right, without(wrong, right), why);
+}
+
+function conicAxis(rng) {
+  const a = rng.int(3, 15);
+  let b = rng.int(2, 14);
+  if (b >= a) b += 1;
+  const [long, short] = [Math.max(a, b), Math.min(a, b)];
+  const why = `The larger number is ${f(`${long * long} = ${long}^2`)}. From the center to a vertex, it's ${long}, and the axis is twice as long.`;
+  const wrong = without([long, 2 * short, long * long], 2 * long);
+  return whole('How long is the long axis of this ellipse?', overSquares(a * a, b * b), 2 * long, wrong, why);
+}
+
+function conicEllipseFocus(rng) {
+  const [b, c, a] = triple(rng, 41);
+  const tex = rng.int(0, 1) ? overSquares(b * b, a * a) : overSquares(a * a, b * b);
+  const why = `${f(`c^2 = ${a * a} - ${b * b} = ${c * c}`)}.`;
+  return whole('How far is each focus of this ellipse from the center?', tex, c, without([b, a - b, a], c), why);
+}
+
+function conicFlatness(rng) {
+  const [b, c, a] = triple(rng, 41);
+  const tex = rng.int(0, 1) ? overSquares(b * b, a * a) : overSquares(a * a, b * b);
+  const why = `${f(`a = ${a}`)} and ${f(`c = ${ROOT}{${a * a} - ${b * b}} = ${c}`)}. The eccentricity is ${f('\\frac{c}{a}')}.`;
+  const wrong = [
+    [b, a],
+    [b, c],
+    [a, c],
+  ];
+  return fractionOf('What is the eccentricity of this ellipse?', tex, c, a, wrong, why);
+}
+
+function conicBranchFocus(rng) {
+  const [a, b, c] = triple(rng, 41);
+  const up = rng.int(0, 1);
+  const tex = up ? overSquares(b * b, a * a, 'x') : overSquares(a * a, b * b, 'y');
+  const put = (n) => (up ? [0, n] : [n, 0]);
+  const [letter, ways] = up ? ['y', 'up and down'] : ['x', 'to the left and to the right'];
+  const why = `It opens ${ways}, because ${f(`${letter}^2`)} has the plus. ${f(`c^2 = ${a * a} + ${b * b} = ${c * c}`)}.`;
+  const ask = `What is the focus with positive ${f(letter)} of the hyperbola ${f(tex)}?`;
+  return point(ask, put(c), [up ? [c, 0] : [0, c], put(a), put(a + b)], why);
+}
+
+function conicSlope(rng) {
+  const a = rng.int(2, 12);
+  let b = rng.int(2, 11);
+  if (b >= a) b += 1;
+  const tex = overSquares(a * a, b * b, rng.int(0, 1) ? 'x' : 'y');
+  const why = `The asymptotes are the diagonals of the box that goes ${a} to each side and ${b} up and down.`;
+  const wrong = [
+    [a, b],
+    [b * b, a * a],
+    [a * a, b * b],
+  ];
+  return fractionOf('What is the slope of the rising asymptote of this hyperbola?', tex, b, a, wrong, why);
+}
+
+function conicKind(rng) {
+  const which = rng.int(0, 3);
+  const a = rng.int(2, 9);
+  let c = rng.int(2, 8);
+  const [d, n] = [nonzero(rng, -9, 9), rng.int(1, 60)];
+  if (c >= a) c += 1;
+  const end = [` - ${a}y^2`, ` - ${c}y^2`, ` + ${c}y^2`, ` + ${c}y`][which];
+  const names = ['A circle', 'An ellipse', 'A hyperbola', 'A parabola'];
+  const why = [
+    'With all terms on one side, both squares have the same number in front.',
+    'With all terms on one side, both squares have the same sign, but different numbers in front.',
+    'With all terms on one side, the squares have opposite signs.',
+    'Only one letter is squared.',
+  ][which];
+  return {
+    prompt: `Which curve does this equation draw?\n\n${f(`${a}x^2${tailTerm(d, 'x')} = ${n}${end}`)}`,
+    right: names[which],
+    wrong: names.filter((name) => name !== names[which]),
+    why,
+  };
+}
+
+function conicDish(rng) {
+  const [d, m] = [rng.int(2, 9), rng.int(2, 5)];
+  const [p, half] = [d * m * m, 2 * d * m];
+  const why = `The point ${f(`(${half}, ${d})`)} lies on ${f('x^2 = 4py')}: ${f(`${half * half} = 4p ${DOT} ${d}`)}.`;
+  const ask = `A dish is ${2 * half} cm wide and ${d} cm deep. How far from its vertex is its focus, in centimeters?`;
+  return length(ask, p, without([4 * p, half, 2 * p, d], p), why);
+}
+
+function conicNear(rng) {
+  const [m, n, near] = [rng.int(2, 12), rng.int(1, 9), rng.int(0, 1)];
+  const [right, other] = near ? [m * (10 - n), m * (10 + n)] : [m * (10 + n), m * (10 - n)];
+  const ask = `The long axis of an orbit is ${20 * m} units long, and its eccentricity is 0.${n}. How far from the sun is its ${near ? 'nearest' : 'farthest'} point?`;
+  const why = `Half of the long axis is ${10 * m}, and ${f(`${10 * m} ${DOT} (1 ${near ? '-' : '+'} 0.${n}) = ${right}`)}.`;
+  return length(ask, right, without([other, 10 * m, 2 * right, m * n], right), why);
+}
+
+function conicMeet(rng) {
+  const [a, b, c] = triple(rng, 41);
+  const solved = `${f(`x = ${a}`)} and ${f(`x = ${-b}`)} solve the equation`;
+  const why = `Put the line into the circle. ${solved}, and the line gives ${f(`y = ${b}`)} for the positive one.`;
+  const ask = `The line ${f(`y = x${tailTerm(b - a, '')}`)} meets the circle ${f(`x^2 + y^2 = ${c * c}`)} in two points. Which one has a positive ${f('x')}?`;
+  const wrong = [
+    [b, a],
+    [a, -b],
+    [-b, -a],
+  ];
+  return point(ask, [a, b], wrong, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -3937,6 +4094,19 @@ export const KINDS = Object.freeze({
   'vec-turns': kind('vectors', 'Polar form', 'entry', vecTurns),
   'vec-power': kind('vectors', 'Polar form', 'advanced', vecPower),
   'vec-roots': kind('vectors', 'Polar form', 'advanced', vecRoots),
+  'conic-center': kind('conics', 'Circles', 'entry', conicCenter),
+  'conic-radius': kind('conics', 'Circles', 'intermediate', conicRadius),
+  'conic-focus': kind('conics', 'Parabolas', 'entry', conicFocus),
+  'conic-directrix': kind('conics', 'Parabolas', 'intermediate', conicDirectrix),
+  'conic-dish': kind('conics', 'Parabolas', 'intermediate', conicDish),
+  'conic-axis': kind('conics', 'Ellipses', 'entry', conicAxis),
+  'conic-ellipse-focus': kind('conics', 'Ellipses', 'entry', conicEllipseFocus),
+  'conic-flatness': kind('conics', 'Ellipses', 'intermediate', conicFlatness),
+  'conic-near': kind('conics', 'Ellipses', 'intermediate', conicNear),
+  'conic-branch-focus': kind('conics', 'Hyperbolas', 'entry', conicBranchFocus),
+  'conic-slope': kind('conics', 'Hyperbolas', 'entry', conicSlope),
+  'conic-kind': kind('conics', 'Which curve?', 'entry', conicKind),
+  'conic-meet': kind('conics', 'Where curves meet', 'advanced', conicMeet),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
