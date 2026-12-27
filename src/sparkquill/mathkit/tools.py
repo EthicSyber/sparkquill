@@ -467,7 +467,41 @@ def t_square(e):
     return Answer(out, al.square_steps(p, x), f"The {'lowest' if p[2] > 0 else 'highest'} value is {num(p[0] - p[2] * h * h)}, at {x} = {num(-h)}.")
 
 
+def _inverses(s) -> str:
+    """The size of each ``asin(1/3)`` in the solutions."""
+    found = {f.key: f for e in [*s.exact, *(e for r in s.ranges or () for e in r[:2])] for f in al.walk(e) if f.kind == "f" and f.name in tr.INVERSE and not letters(f)}
+    return " and ".join(f"{to_text(tree_of(f))} is about {decimal(evalf(f), 5)}" for f in found.values()) + ("." if found else "")
+
+
+def _ends(t) -> tuple[str, Expr, Expr, bool, bool] | None:
+    """``0 <= x < 2pi`` as the letter, both ends, and whether they count."""
+    if not isinstance(t, tuple) or t[0] != "rel" or len(t) != 5:
+        return None
+    low, x, high = (_number(e) for e in t[2:])
+    ops = t[1].split(" ")
+    if ops[0] in (">", ">=") and ops[1] in (">", ">="):
+        low, high, ops = high, low, [ops[1].replace(">", "<"), ops[0].replace(">", "<")]
+    if x.kind != "s" or letters(low) or letters(high) or not all(op in ("<", "<=") for op in ops):
+        return None
+    if not evalf(low) < evalf(high) < math.inf or evalf(low) == -math.inf:
+        raise MathDomainError("A range needs two numbers, the smaller one first.", hint="An example: 0 <= x < 2pi.")
+    return x.name, low, high, ops[0] == "<=", ops[1] == "<="
+
+
 def t_solve(first, *rest):
+    ends = _ends(rest[-1]) if rest else None
+    if ends:
+        first = Rel("=", first, ZERO) if isinstance(first, Expr) else first
+        if not isinstance(first, Rel) or len(rest) > 1:
+            raise MathSyntaxError("This needs an equation and a range, such as solve(sin(x) = 1/2, 0 <= x < 2pi).")
+        x, *ends = ends
+        if first.op != "=":
+            s = al.solve_inequality(first.left, first.right, first.op, x, tuple(ends))
+            if not tr.has_angles(sub(first.left, first.right)):
+                s = al.combine("and", [s, al.Solutions(x, ranges=[tuple(ends)])], x)
+            return Answer(s, s.steps, _inverses(s))
+        s = al.between(al.solve(first.left, first.right, x), *ends)
+        return Answer(s, s.steps, _inverses(s))
     if isinstance(first, list) and all(isinstance(r, Rel) for r in first):
         return _system(first, [_letter(v) for v in rest])
     if len(rest) and isinstance(rest[0], Rel):
@@ -483,8 +517,10 @@ def t_solve(first, *rest):
     if not isinstance(first, Rel):
         raise MathSyntaxError("This needs an equation, such as 2x + 3 = 11.")
     s = al.solve(first.left, first.right, x) if first.op == "=" else al.solve_inequality(first.left, first.right, first.op, x)
-    note = "n is any whole number." if s.periodic else ""
-    if s.ranges:
+    note = "n is any whole number." if s.periodic and (s.exact or s.ranges) else ""
+    if s.periodic or _inverses(s):
+        note = " ".join(filter(None, (note, _inverses(s))))
+    elif s.ranges:
         ends = {e.key: e for r in s.ranges for e in r[:2] if not letters(e) and any(k.kind == "f" and k.name in ("ln", "log") for k in al.walk(e))}
         note = " and ".join(f"{to_text(tree_of(e))} is about {decimal(evalf(e), 5)}" for e in ends.values()) + ("." if ends else "")
     return Answer(s, s.steps, note)

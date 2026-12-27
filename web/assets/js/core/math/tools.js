@@ -365,7 +365,41 @@ function zerosTool(e, v = null) {
   return new Answer(s, { steps: s.steps, note });
 }
 
+/** The size of each `asin(1/3)` in the solutions. */
+function inverses(s) {
+  const all = [...s.exact, ...(s.ranges || []).flatMap((r) => r.slice(0, 2))].flatMap((e) => [...walk(e)]);
+  const found = new Map(all.filter((f) => f.kind === 'f' && tr.INVERSE.includes(f.name) && !letters(f).length).map((f) => [f.key, f]));
+  return [...found.values()].map((f) => `${toText(treeOf(f))} is about ${decimal(evalf(f), 5)}`).join(' and ') + (found.size ? '.' : '');
+}
+
+/** `0 <= x < 2pi` as the letter, both ends, and whether they count, or null. */
+function endsOf(t) {
+  if (!isTree(t) || t[0] !== 'rel' || t.length !== 5) return null;
+  let [low, x, high] = t.slice(2).map((e) => numberOf(e));
+  let ops = t[1].split(' ');
+  if (ops.every((op) => op[0] === '>')) [low, high, ops] = [high, low, [ops[1].replace('>', '<'), ops[0].replace('>', '<')]];
+  if (x.kind !== 's' || letters(low).length || letters(high).length || !ops.every((op) => op[0] === '<')) return null;
+  const [a, b] = [evalf(low), evalf(high)];
+  if (!(a < b) || a === -Infinity || b === Infinity) {
+    throw new MathDomainError('A range needs two numbers, the smaller one first.', { hint: 'An example: 0 <= x < 2pi.' });
+  }
+  return [x.name, low, high, ops[0] === '<=', ops[1] === '<='];
+}
+
+function solveBetween(eq, more, [x, ...ends]) {
+  if (!(eq instanceof Rel) || more) throw new MathSyntaxError('This needs an equation and a range, such as solve(sin(x) = 1/2, 0 <= x < 2pi).');
+  let s;
+  if (eq.op === '=') s = al.between(al.solve(eq.left, eq.right, x), ...ends);
+  else {
+    s = al.solveInequality(eq.left, eq.right, eq.op, x, ends);
+    if (!tr.hasAngles(sub(eq.left, eq.right))) s = al.combine('and', [s, new al.Solutions(x, [ends])], x);
+  }
+  return new Answer(s, { steps: s.steps, note: inverses(s) });
+}
+
 function solveTool(first, ...rest) {
+  const ends = rest.length ? endsOf(rest.at(-1)) : null;
+  if (ends) return solveBetween(isExpr(first) ? new Rel('=', first, ZERO) : first, rest.length > 1, ends);
   if (isList(first) && first.every((r) => r instanceof Rel)) return system(first, rest.map(letter));
   if (rest[0] instanceof Rel) {
     const isRel = (v) => v instanceof Rel;
@@ -377,8 +411,9 @@ function solveTool(first, ...rest) {
   const eq = isExpr(first) ? new Rel('=', first, ZERO) : first;
   if (!(eq instanceof Rel)) throw new MathSyntaxError('This needs an equation, such as 2x + 3 = 11.');
   const s = eq.op === '=' ? al.solve(eq.left, eq.right, x) : al.solveInequality(eq.left, eq.right, eq.op, x);
-  let note = s.periodic ? 'n is any whole number.' : '';
-  if (s.ranges?.length) {
+  let note = s.periodic && (s.exact.length || s.ranges?.length) ? 'n is any whole number.' : '';
+  if (s.periodic || inverses(s)) note = [note, inverses(s)].filter(Boolean).join(' ');
+  else if (s.ranges?.length) {
     const isLog = (k) => k.kind === 'f' && (k.name === 'ln' || k.name === 'log');
     const ends = new Map(s.ranges.flatMap((r) => r.slice(0, 2)).map((e) => [e.key, e]));
     const shown = [...ends.values()].filter((e) => !letters(e).length && [...walk(e)].some(isLog));

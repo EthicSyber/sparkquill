@@ -27122,164 +27122,2256 @@
       "explanation": "The number of beats is the difference: $`145 - 142 = 3`$."
     },
     {
-      "id": "angle-letter-t-9e37ba1b",
+      "id": "te-inverse-t-9e37ba1b",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (2x + 5) = 180`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\tan^{-1}\\left(-1\\right)`$",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "-pi/4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle between $`-\\frac{\\pi}{2}`$ and $`\\frac{\\pi}{2}`$ with this value."
     },
     {
-      "id": "angle-letter-t-3c6f33cc",
+      "id": "te-inverse-t-3c6f33cc",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 122) + (3x + 2) = 180`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\sin^{-1}\\left(\\frac{\\sqrt{2}}{2}\\right)`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "pi/4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$ with this value."
     },
     {
-      "id": "angle-letter-t-daa6ad7d",
+      "id": "te-inverse-t-daa6ad7d",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 2 = 7x - 98`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\tan^{-1}\\left(\\frac{\\sqrt{3}}{3}\\right)`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "pi/6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`2 = 4x - 98`$. Add $`98`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle between $`-\\frac{\\pi}{2}`$ and $`\\frac{\\pi}{2}`$ with this value."
     },
     {
-      "id": "angle-letter-t-78de272e",
+      "id": "te-inverse-t-78de272e",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 7) = 180`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\cos^{-1}\\left(-\\frac{\\sqrt{2}}{2}\\right)`$",
       "shell": "answer>",
       "accept": [
-        "x = 18"
+        "3pi/4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle from $`0`$ to $`\\pi`$ with this value."
     },
     {
-      "id": "angle-letter-c-9e37ba1b",
+      "id": "te-inverse-c-9e37ba1b",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (2x + 5) = 180`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\tan^{-1}\\left(-1\\right)`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
+          "text": "$`\\frac{3\\pi}{4}`$"
         },
         {
           "id": "B",
-          "text": "$`x = -7`$"
+          "text": "$`\\frac{\\pi}{4}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 28`$"
+          "text": "$`\\frac{5\\pi}{4}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`-\\frac{\\pi}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle between $`-\\frac{\\pi}{2}`$ and $`\\frac{\\pi}{2}`$ with this value."
+    },
+    {
+      "id": "te-inverse-c-3c6f33cc",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value in radians?\n\n$`\\sin^{-1}\\left(\\frac{\\sqrt{2}}{2}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5\\pi}{4}`$"
         }
       ],
       "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$ with this value."
     },
     {
-      "id": "angle-letter-c-3c6f33cc",
+      "id": "te-inverse-c-daa6ad7d",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 122) + (3x + 2) = 180`$",
+      "prompt": "What is the exact value in radians?\n\n$`\\tan^{-1}\\left(\\frac{\\sqrt{3}}{3}\\right)`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 45`$"
+          "text": "$`\\frac{5\\pi}{6}`$"
         },
         {
           "id": "B",
-          "text": "$`x = -\\frac{17}{2}`$"
+          "text": "$`\\frac{7\\pi}{6}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 14`$"
+          "text": "$`\\frac{\\pi}{3}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 13`$"
+          "text": "$`\\frac{\\pi}{6}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle between $`-\\frac{\\pi}{2}`$ and $`\\frac{\\pi}{2}`$ with this value."
+    },
+    {
+      "id": "te-inverse-c-78de272e",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value in radians?\n\n$`\\cos^{-1}\\left(-\\frac{\\sqrt{2}}{2}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "It's the angle from $`0`$ to $`\\pi`$ with this value."
+    },
+    {
+      "id": "te-back-t-9e37ba7c",
+      "type": "command",
+      "prompt": "What is $`\\cos^{-1}(\\cos 345^\\circ)`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "15",
+        "15°"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from 0° to 180°, and 15° has the same cosine as 345°."
+    },
+    {
+      "id": "te-back-t-3c6f342d",
+      "type": "command",
+      "prompt": "What is $`\\sin^{-1}(\\sin 175^\\circ)`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "5",
+        "5°"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from -90° to 90°, and 5° has the same sine as 175°."
+    },
+    {
+      "id": "te-back-t-daa6adde",
+      "type": "command",
+      "prompt": "What is $`\\tan^{-1}(\\tan 120^\\circ)`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "-60",
+        "-60°"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from -90° to 90°, and -60° has the same tangent as 120°."
+    },
+    {
+      "id": "te-back-t-78de278f",
+      "type": "command",
+      "prompt": "What is $`\\cos^{-1}(\\cos 220^\\circ)`$? Answer in degrees.",
+      "shell": "answer>",
+      "accept": [
+        "140",
+        "140°"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from 0° to 180°, and 140° has the same cosine as 220°."
+    },
+    {
+      "id": "te-back-c-9e37ba7c",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos^{-1}(\\cos 345^\\circ)`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "15°"
+        },
+        {
+          "id": "B",
+          "text": "-15°"
+        },
+        {
+          "id": "C",
+          "text": "345°"
+        },
+        {
+          "id": "D",
+          "text": "255°"
+        }
+      ],
+      "answer": "A",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from 0° to 180°, and 15° has the same cosine as 345°."
+    },
+    {
+      "id": "te-back-c-3c6f342d",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin^{-1}(\\sin 175^\\circ)`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-5°"
+        },
+        {
+          "id": "B",
+          "text": "85°"
+        },
+        {
+          "id": "C",
+          "text": "175°"
+        },
+        {
+          "id": "D",
+          "text": "5°"
+        }
+      ],
+      "answer": "D",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from -90° to 90°, and 5° has the same sine as 175°."
+    },
+    {
+      "id": "te-back-c-daa6adde",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\tan^{-1}(\\tan 120^\\circ)`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "30°"
+        },
+        {
+          "id": "C",
+          "text": "240°"
+        },
+        {
+          "id": "D",
+          "text": "-60°"
+        }
+      ],
+      "answer": "D",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from -90° to 90°, and -60° has the same tangent as 120°."
+    },
+    {
+      "id": "te-back-c-78de278f",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos^{-1}(\\cos 220^\\circ)`$? Answer in degrees.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-50°"
+        },
+        {
+          "id": "B",
+          "text": "140°"
+        },
+        {
+          "id": "C",
+          "text": "130°"
+        },
+        {
+          "id": "D",
+          "text": "-140°"
+        }
+      ],
+      "answer": "B",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "The answer has to be in the range from 0° to 180°, and 140° has the same cosine as 220°."
+    },
+    {
+      "id": "te-triangle-t-9e37badd",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\sin^{-1}\\frac{3}{5}\\right)`$",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 3, 4 and 5."
+    },
+    {
+      "id": "te-triangle-t-3c6f348e",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\sin^{-1}\\frac{24}{25}\\right)`$",
+      "shell": "answer>",
+      "accept": [
+        "24/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 7, 24 and 25."
+    },
+    {
+      "id": "te-triangle-t-daa6ae3f",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\cos^{-1}\\frac{12}{13}\\right)`$",
+      "shell": "answer>",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this cosine. Its sides are 5, 12 and 13."
+    },
+    {
+      "id": "te-triangle-t-78de27f0",
+      "type": "command",
+      "prompt": "What is the exact value?\n\n$`\\cos\\left(\\sin^{-1}\\frac{5}{13}\\right)`$",
+      "shell": "answer>",
+      "accept": [
+        "12/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 5, 12 and 13."
+    },
+    {
+      "id": "te-triangle-c-9e37badd",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\sin^{-1}\\frac{3}{5}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 3, 4 and 5."
+    },
+    {
+      "id": "te-triangle-c-3c6f348e",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\sin^{-1}\\frac{24}{25}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{24}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{25}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{24}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{24}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 7, 24 and 25."
+    },
+    {
+      "id": "te-triangle-c-daa6ae3f",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\tan\\left(\\cos^{-1}\\frac{12}{13}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{13}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this cosine. Its sides are 5, 12 and 13."
+    },
+    {
+      "id": "te-triangle-c-78de27f0",
+      "type": "multiple-choice",
+      "prompt": "What is the exact value?\n\n$`\\cos\\left(\\sin^{-1}\\frac{5}{13}\\right)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{15}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{12}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{12}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16}{13}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "Draw a right triangle with this sine. Its sides are 5, 12 and 13."
+    },
+    {
+      "id": "te-turn-t-9e37bb3e",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/3 or x = 2pi/3"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle."
+    },
+    {
+      "id": "te-turn-t-3c6f34ef",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/3 or x = 2pi/3"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle."
+    },
+    {
+      "id": "te-turn-t-daa6aea0",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\cos x = -\\frac{\\sqrt{2}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 3pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal cosines are at an angle and at the same angle with a minus."
+    },
+    {
+      "id": "te-turn-t-78de2851",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\tan x = -\\frac{\\sqrt{3}}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 5pi/6 or x = 11pi/6"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-turn-c-9e37bb3e",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{2\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{4\\pi}{3} \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{5\\pi}{6} \\text{ or } x = \\frac{7\\pi}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle."
+    },
+    {
+      "id": "te-turn-c-3c6f34ef",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{5\\pi}{6} \\text{ or } x = \\frac{7\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{2\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle."
+    },
+    {
+      "id": "te-turn-c-daa6aea0",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\cos x = -\\frac{\\sqrt{2}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{5\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{3\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "Equal cosines are at an angle and at the same angle with a minus."
+    },
+    {
+      "id": "te-turn-c-78de2851",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\tan x = -\\frac{\\sqrt{3}}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{5\\pi}{6} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5\\pi}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solutions",
+      "difficulty": "entry",
+      "explanation": "The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-all-t-9e37bb9f",
+      "type": "command",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\tan x = -\\sqrt{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -pi/3 + pi*n"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "The tangent has the same value half a turn later. Half turns lead to all the others."
+    },
+    {
+      "id": "te-all-t-3c6f3550",
+      "type": "command",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/3 + 2pi*n or x = 2pi/3 + 2pi*n"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle. Full turns lead to all the others."
+    },
+    {
+      "id": "te-all-t-daa6af01",
+      "type": "command",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\tan x = -1`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -pi/4 + pi*n"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "The tangent has the same value half a turn later. Half turns lead to all the others."
+    },
+    {
+      "id": "te-all-t-78de28b2",
+      "type": "command",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\sin x = -\\frac{\\sqrt{3}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x = -pi/3 + 2pi*n or x = 4pi/3 + 2pi*n"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle. Full turns lead to all the others."
+    },
+    {
+      "id": "te-all-c-9e37bb9f",
+      "type": "multiple-choice",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\tan x = -\\sqrt{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{\\pi}{3} + \\pi n \\text{ or } x = \\frac{4\\pi}{3} + \\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{4\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{\\pi}{3} + \\pi n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "The tangent has the same value half a turn later. Half turns lead to all the others."
+    },
+    {
+      "id": "te-all-c-3c6f3550",
+      "type": "multiple-choice",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\sin x = \\frac{\\sqrt{3}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{4\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{3} + 2\\pi n \\text{ or } x = -\\frac{\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{2\\pi}{3} + 2\\pi n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle. Full turns lead to all the others."
+    },
+    {
+      "id": "te-all-c-daa6af01",
+      "type": "multiple-choice",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\tan x = -1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{\\pi}{4} + \\pi n \\text{ or } x = \\frac{5\\pi}{4} + \\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{\\pi}{4} + 2\\pi n \\text{ or } x = \\frac{\\pi}{4} + 2\\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{\\pi}{4} + \\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{\\pi}{4} + 2\\pi n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "The tangent has the same value half a turn later. Half turns lead to all the others."
+    },
+    {
+      "id": "te-all-c-78de28b2",
+      "type": "multiple-choice",
+      "prompt": "Give all solutions, with $`n`$ for any whole number.\n\n$`\\sin x = -\\frac{\\sqrt{3}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{\\pi}{3} + \\pi n \\text{ or } x = \\frac{4\\pi}{3} + \\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -\\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{2\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{4\\pi}{3} + 2\\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{\\pi}{3} + 2\\pi n \\text{ or } x = \\frac{\\pi}{3} + 2\\pi n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "Equal heights are at an angle and at half a turn minus the angle. Full turns lead to all the others."
+    },
+    {
+      "id": "te-count-t-9e37bc00",
+      "type": "command",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 6x = -\\frac{11}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-t-3c6f35b1",
+      "type": "command",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 2x = -\\frac{3}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-t-daa6af62",
+      "type": "command",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\cos 2x = \\frac{11}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-t-78de2913",
+      "type": "command",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 2x = \\frac{12}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-c-9e37bc00",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 6x = -\\frac{11}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-c-3c6f35b1",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 2x = -\\frac{3}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-c-daa6af62",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\cos 2x = \\frac{11}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-count-c-78de2913",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does this equation have for $`0 \\le x < 2\\pi`$?\n\n$`\\sin 2x = \\frac{12}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solutions",
+      "difficulty": "intermediate",
+      "explanation": "No sine or cosine is that far from 0."
+    },
+    {
+      "id": "te-linear-t-9e37bc61",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`5\\tan x + 3 = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 3pi/4 or x = 7pi/4"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = -1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-linear-t-3c6f3612",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`8\\cos x - 3 = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/3 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the cosine alone first: $`\\cos x = \\frac{1}{2}`$. Equal cosines are at an angle and at the same angle with a minus."
+    },
+    {
+      "id": "te-linear-t-daa6afc3",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`2\\tan x + 1 = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = 1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-linear-t-78de2974",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`3\\tan x + 3 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 3pi/4 or x = 7pi/4"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = -1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-linear-c-9e37bc61",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`5\\tan x + 3 = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = -1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-linear-c-3c6f3612",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`8\\cos x - 3 = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{2\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the cosine alone first: $`\\cos x = \\frac{1}{2}`$. Equal cosines are at an angle and at the same angle with a minus."
+    },
+    {
+      "id": "te-linear-c-daa6afc3",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`2\\tan x + 1 = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = 1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-linear-c-78de2974",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`3\\tan x + 3 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "Get the tangent alone first: $`\\tan x = -1`$. The tangent has the same value half a turn later."
+    },
+    {
+      "id": "te-quadratic-t-9e37bcc2",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`6\\sin^2 x + 9\\sin x + 3 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 7pi/6 or x = 3pi/2 or x = 11pi/6"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = -\\frac{1}{2}`$ or $`\\sin x = -1`$."
+    },
+    {
+      "id": "te-quadratic-t-3c6f3673",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin^2 x - 6\\sin x + 2 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/6 or x = pi/2 or x = 5pi/6"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = \\frac{1}{2}`$ or $`\\sin x = 1`$."
+    },
+    {
+      "id": "te-quadratic-t-daa6b024",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`6\\cos^2 x + 9\\cos x + 3 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 2pi/3 or x = pi or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\cos x`$. Factor it, and you get $`\\cos x = -\\frac{1}{2}`$ or $`\\cos x = -1`$."
+    },
+    {
+      "id": "te-quadratic-t-78de29d5",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`2\\sin^2 x + \\sin x - 1 = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/6 or x = 5pi/6 or x = 3pi/2"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = \\frac{1}{2}`$ or $`\\sin x = -1`$."
+    },
+    {
+      "id": "te-quadratic-c-9e37bcc2",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`6\\sin^2 x + 9\\sin x + 3 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{2} \\text{ or } x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = -\\frac{1}{2}`$ or $`\\sin x = -1`$."
+    },
+    {
+      "id": "te-quadratic-c-3c6f3673",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin^2 x - 6\\sin x + 2 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{\\pi}{2} \\text{ or } x = \\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{2} \\text{ or } x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = \\frac{1}{2}`$ or $`\\sin x = 1`$."
+    },
+    {
+      "id": "te-quadratic-c-daa6b024",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`6\\cos^2 x + 9\\cos x + 3 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\pi \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{2\\pi}{3} \\text{ or } x = \\pi \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{2\\pi}{3} \\text{ or } x = \\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0 \\text{ or } x = \\frac{2\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\cos x`$. Factor it, and you get $`\\cos x = -\\frac{1}{2}`$ or $`\\cos x = -1`$."
+    },
+    {
+      "id": "te-quadratic-c-78de29d5",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`2\\sin^2 x + \\sin x - 1 = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{7\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2} \\text{ or } x = \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{\\pi}{2} \\text{ or } x = \\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5\\pi}{6} \\text{ or } x = \\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5\\pi}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Algebra first",
+      "difficulty": "advanced",
+      "explanation": "It's a quadratic equation in $`\\sin x`$. Factor it, and you get $`\\sin x = \\frac{1}{2}`$ or $`\\sin x = -1`$."
+    },
+    {
+      "id": "te-tangent-t-9e37bd23",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`9\\sin x = -9\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 3pi/4 or x = 7pi/4"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = -1`$."
+    },
+    {
+      "id": "te-tangent-t-3c6f36d4",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = 1`$."
+    },
+    {
+      "id": "te-tangent-t-daa6b085",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin x = 4\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = 1`$."
+    },
+    {
+      "id": "te-tangent-t-78de2a36",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`8\\sin x = 8\\sqrt{3}\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/3 or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = \\sqrt{3}`$."
+    },
+    {
+      "id": "te-tangent-c-9e37bd23",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`9\\sin x = -9\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = -1`$."
+    },
+    {
+      "id": "te-tangent-c-3c6f36d4",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin x = \\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = 1`$."
+    },
+    {
+      "id": "te-tangent-c-daa6b085",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin x = 4\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = 1`$."
+    },
+    {
+      "id": "te-tangent-c-78de2a36",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`8\\sin x = 8\\sqrt{3}\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{2\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{4\\pi}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "Divide by $`\\cos x`$, which isn't 0 here: $`\\tan x = \\sqrt{3}`$."
+    },
+    {
+      "id": "te-double-t-9e37bd84",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin 2x = -\\sqrt{3}\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = pi/2 or x = 4pi/3 or x = 3pi/2 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\cos x`$: it's 0, or $`\\sin x = -\\frac{\\sqrt{3}}{2}`$."
+    },
+    {
+      "id": "te-double-t-3c6f3735",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin 2x = \\sqrt{2}\\sin x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 0 or x = pi/4 or x = pi or x = 7pi/4"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = \\frac{\\sqrt{2}}{2}`$."
+    },
+    {
+      "id": "te-double-t-daa6b0e6",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin 2x = -4\\sin x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 0 or x = 2pi/3 or x = pi or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = -\\frac{1}{2}`$."
+    },
+    {
+      "id": "te-double-t-78de2a97",
+      "type": "command",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`3\\sin 2x = -3\\sqrt{2}\\sin x`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 0 or x = 3pi/4 or x = pi or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = -\\frac{\\sqrt{2}}{2}`$."
+    },
+    {
+      "id": "te-double-c-9e37bd84",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin 2x = -\\sqrt{3}\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{3} \\text{ or } x = \\frac{\\pi}{2} \\text{ or } x = \\frac{2\\pi}{3} \\text{ or } x = \\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{\\pi}{2} \\text{ or } x = \\frac{4\\pi}{3} \\text{ or } x = \\frac{3\\pi}{2} \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{2} \\text{ or } x = \\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{4\\pi}{3} \\text{ or } x = \\frac{5\\pi}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\cos x`$: it's 0, or $`\\sin x = -\\frac{\\sqrt{3}}{2}`$."
+    },
+    {
+      "id": "te-double-c-3c6f3735",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`\\sin 2x = \\sqrt{2}\\sin x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 0 \\text{ or } x = \\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4} \\text{ or } x = \\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{4} \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{4} \\text{ or } x = \\pi \\text{ or } x = \\frac{7\\pi}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = \\frac{\\sqrt{2}}{2}`$."
+    },
+    {
+      "id": "te-double-c-daa6b0e6",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`4\\sin 2x = -4\\sin x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{3} \\text{ or } x = \\pi \\text{ or } x = \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{3} \\text{ or } x = \\frac{2\\pi}{3} \\text{ or } x = \\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 0 \\text{ or } x = \\frac{2\\pi}{3} \\text{ or } x = \\pi \\text{ or } x = \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0 \\text{ or } x = \\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = -\\frac{1}{2}`$."
+    },
+    {
+      "id": "te-double-c-78de2a97",
+      "type": "multiple-choice",
+      "prompt": "Solve this equation for $`0 \\le x < 2\\pi`$. Give all solutions, as x = ... or x = ...\n\n$`3\\sin 2x = -3\\sqrt{2}\\sin x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{4} \\text{ or } x = \\pi \\text{ or } x = \\frac{7\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 0 \\text{ or } x = \\frac{\\pi}{4} \\text{ or } x = \\frac{3\\pi}{4} \\text{ or } x = \\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{3\\pi}{4} \\text{ or } x = \\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 0 \\text{ or } x = \\frac{3\\pi}{4} \\text{ or } x = \\pi \\text{ or } x = \\frac{5\\pi}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin 2x = 2\\sin x \\cos x`$. Factor out $`\\sin x`$: it's 0, or $`\\cos x = -\\frac{\\sqrt{2}}{2}`$."
+    },
+    {
+      "id": "te-reach-t-9e37bde5",
+      "type": "command",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`20\\sin x + 21\\cos x = c`$",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "te-reach-t-3c6f3796",
+      "type": "command",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`21\\sin x - 20\\cos x = c`$",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{21^2 + 20^2} = 29`$."
+    },
+    {
+      "id": "te-reach-t-daa6b147",
+      "type": "command",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`80\\sin x - 18\\cos x = c`$",
+      "shell": "answer>",
+      "accept": [
+        "82"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{80^2 + 18^2} = 82`$."
+    },
+    {
+      "id": "te-reach-t-78de2af8",
+      "type": "command",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`6\\sin x + 8\\cos x = c`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{6^2 + 8^2} = 10`$."
+    },
+    {
+      "id": "te-reach-c-9e37bde5",
+      "type": "multiple-choice",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`20\\sin x + 21\\cos x = c`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{20^2 + 21^2} = 29`$."
+    },
+    {
+      "id": "te-reach-c-3c6f3796",
+      "type": "multiple-choice",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`21\\sin x - 20\\cos x = c`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`39`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{21^2 + 20^2} = 29`$."
+    },
+    {
+      "id": "te-reach-c-daa6b147",
+      "type": "multiple-choice",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`80\\sin x - 18\\cos x = c`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`82`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`98`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "A",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{80^2 + 18^2} = 82`$."
+    },
+    {
+      "id": "te-reach-c-78de2af8",
+      "type": "multiple-choice",
+      "prompt": "What's the largest $`c`$ for which this equation has a solution?\n\n$`6\\sin x + 8\\cos x = c`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The left side is one wave, and its amplitude is $`\\sqrt{6^2 + 8^2} = 10`$."
+    },
+    {
+      "id": "te-above-t-9e37be46",
+      "type": "command",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{\\sqrt{3}}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/6 < x < 11pi/6"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{6}`$ and $`\\frac{11\\pi}{6}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-t-3c6f37f7",
+      "type": "command",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/3 < x < 5pi/3"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{3}`$ and $`\\frac{5\\pi}{3}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-t-daa6b1a8",
+      "type": "command",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "pi/3 < x < 5pi/3"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{3}`$ and $`\\frac{5\\pi}{3}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-t-78de2b59",
+      "type": "command",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\sin x < -\\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "7pi/6 < x < 11pi/6"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{7\\pi}{6}`$ and $`\\frac{11\\pi}{6}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-c-9e37be46",
+      "type": "multiple-choice",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{\\sqrt{3}}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{6} < x < \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7\\pi}{6} < x < \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{6} < x < \\frac{5\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0 < x < \\frac{\\pi}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{6}`$ and $`\\frac{11\\pi}{6}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-c-3c6f37f7",
+      "type": "multiple-choice",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4\\pi}{3} < x < \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0 < x < \\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\pi}{3} < x < \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{3} < x < \\frac{2\\pi}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{3}`$ and $`\\frac{5\\pi}{3}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-c-daa6b1a8",
+      "type": "multiple-choice",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\cos x < \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{3} < x < \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2\\pi}{3} < x < \\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4\\pi}{3} < x < \\frac{5\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{3} < x < \\frac{2\\pi}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{\\pi}{3}`$ and $`\\frac{5\\pi}{3}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-above-c-78de2b59",
+      "type": "multiple-choice",
+      "prompt": "Solve this for $`0 \\le x < 2\\pi`$. Write it as ... < x < ...\n\n$`\\sin x < -\\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{6} < x < \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7\\pi}{6} < x < \\frac{11\\pi}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0 < x < \\frac{\\pi}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{6} < x < \\frac{5\\pi}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Stretches",
+      "difficulty": "intermediate",
+      "explanation": "The two sides are equal at $`\\frac{7\\pi}{6}`$ and $`\\frac{11\\pi}{6}`$. Between them, the wave is below the line."
+    },
+    {
+      "id": "te-time-t-9e37bea7",
+      "type": "command",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 9 meters?\n\n$`d = 8\\cos\\left(\\frac{\\pi}{6}t\\right) + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`0`$. That's from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$, so for half of the period of 12 hours."
+    },
+    {
+      "id": "te-time-t-3c6f3858",
+      "type": "command",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 13 meters?\n\n$`d = 8\\cos\\left(\\frac{\\pi}{6}t\\right) + 13`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`0`$. That's from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$, so for half of the period of 12 hours."
+    },
+    {
+      "id": "te-time-t-daa6b209",
+      "type": "command",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 10 meters?\n\n$`d = 6\\cos\\left(\\frac{\\pi}{12}t\\right) + 13`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`-\\frac{1}{2}`$. That's from $`-\\frac{2\\pi}{3}`$ to $`\\frac{2\\pi}{3}`$, so for two thirds of the period of 24 hours."
+    },
+    {
+      "id": "te-time-t-78de2bba",
+      "type": "command",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 9 meters?\n\n$`d = 4\\cos\\left(\\frac{\\pi}{3}t\\right) + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`\\frac{1}{2}`$. That's from $`-\\frac{\\pi}{3}`$ to $`\\frac{\\pi}{3}`$, so for a third of the period of 6 hours."
+    },
+    {
+      "id": "te-time-c-9e37bea7",
+      "type": "multiple-choice",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 9 meters?\n\n$`d = 8\\cos\\left(\\frac{\\pi}{6}t\\right) + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`0`$. That's from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$, so for half of the period of 12 hours."
+    },
+    {
+      "id": "te-time-c-3c6f3858",
+      "type": "multiple-choice",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 13 meters?\n\n$`d = 8\\cos\\left(\\frac{\\pi}{6}t\\right) + 13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`0`$. That's from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$, so for half of the period of 12 hours."
+    },
+    {
+      "id": "te-time-c-daa6b209",
+      "type": "multiple-choice",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 10 meters?\n\n$`d = 6\\cos\\left(\\frac{\\pi}{12}t\\right) + 13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`-\\frac{1}{2}`$. That's from $`-\\frac{2\\pi}{3}`$ to $`\\frac{2\\pi}{3}`$, so for two thirds of the period of 24 hours."
+    },
+    {
+      "id": "te-time-c-78de2bba",
+      "type": "multiple-choice",
+      "prompt": "The water is d meters deep after t hours. For how many hours in a row is it deeper than 9 meters?\n\n$`d = 4\\cos\\left(\\frac{\\pi}{3}t\\right) + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Stretches",
+      "difficulty": "advanced",
+      "explanation": "The cosine has to be larger than $`\\frac{1}{2}`$. That's from $`-\\frac{\\pi}{3}`$ to $`\\frac{\\pi}{3}`$, so for a third of the period of 6 hours."
+    },
+    {
+      "id": "angle-letter-t-9e37bf08",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 81) + (4x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f38b9",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (4x + 14) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-daa6b26a",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 4`$. Subtract $`4`$ from both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-78de2c1b",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 19`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 19`$. Add $`19`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-9e37bf08",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 81) + (4x + 19) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 100 = 180`$. Subtract $`100`$ from both sides: $`5x = 80`$. Then divide by $`5`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f38b9",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 116) + (4x + 14) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -8`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
+      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-daa6ad7d",
+      "id": "angle-letter-c-daa6b26a",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 2 = 7x - 98`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 4`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 27`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "B",
-          "text": "$`x = 26`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
-          "text": "$`x = -24`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "D",
-          "text": "$`x = 25`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`2 = 4x - 98`$. Add $`98`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-78de272e",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 7) = 180`$",
-      "choices": [
-        {
-          "id": "A",
           "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 4`$. Subtract $`4`$ from both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-78de2c1b",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 19`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{179}{7}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 25`$"
+          "text": "$`x = 13`$"
         },
         {
           "id": "C",
-          "text": "$`x = -\\frac{9}{2}`$"
+          "text": "$`x = 33`$"
         },
         {
           "id": "D",
-          "text": "$`x = 20`$"
+          "text": "$`x = 12`$"
         }
       ],
-      "answer": "A",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 19`$. Add $`19`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
     }
   ],
   "runs": [

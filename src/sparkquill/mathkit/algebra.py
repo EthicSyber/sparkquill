@@ -653,6 +653,8 @@ def simplify(e: Expr) -> Expr:
             pass
     names = {f.name for f in walk(e) if f.kind == "f"}
     if names & {"sin", "cos", "tan"}:
+        if names & {"asin", "acos", "atan"}:
+            e = _map(e, trig.without_inverse)
         e = _map(e, _without_turns)
     best = e
     forms = [lambda: expand(e), lambda: together(e)]
@@ -1148,6 +1150,13 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
     if trig.has_angles(d) and trig.is_nothing(f):
         _always_equal(left, right, x, out)
         return out
+    if trig.has_angles(d) and trig.equation_answers(left, right, x, out):
+        out.exact, dropped = trig.tidy_families([trig.tidy_line(e) for e in out.exact], f, x, lambda e: _fits(left, right, x, e))
+        if dropped:
+            out.steps.append(("Leave out the angles where a side has no value.", out.tree()))
+        elif out.exact and out.steps[-1][1] != out.tree():
+            out.steps.append((f"So these are all values of {x}.", out.tree()))
+        return out
     same = _same_base(left, right, x, out) if has(left, x) and has(right, x) else None
     if same:
         inner = solve(*same, x)
@@ -1197,6 +1206,13 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         elif all(k.key != e.key for k in out.exact):
             out.exact.append(e)
     out.exact.sort(key=lambda e: (evalf(e), e.key) if not letters(e) else (math.inf, e.key))
+    if out.periodic:
+        out.exact = [trig.tidy_line(e) for e in out.exact]
+    if out.periodic and len(out.exact) > 1:
+        fewer, _ = trig.tidy_families(out.exact, f, x, lambda e: _fits(left, right, x, e))
+        if len(fewer) < len(out.exact):
+            out.exact = fewer
+            out.steps.append(("Angles that are half a turn apart go on one line.", out.tree()))
     out.rounded = sorted(v for v in out.rounded if _fits_float(left, right, x, v))
     return out
 
@@ -1973,8 +1989,44 @@ def _ranges(points: list[tuple[Expr, bool]], holds) -> list[tuple[Expr, Expr, bo
     return out
 
 
-def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> Solutions:
-    """The ranges where ``left op right`` holds."""
+def between(s: Solutions, low: Expr, high: Expr, low_in: bool, high_in: bool) -> Solutions:
+    """The solutions of an equation from ``low`` to ``high``."""
+    x = s.letter
+    out = Solutions(x, steps=s.steps)
+    if s.everything or s.ranges is not None:
+        out.ranges = share_ranges([(NEG_INF, INF, False, False)] if s.everything else s.ranges, [(low, high, low_in, high_in)])
+        return out
+    out.exact = trig.in_range(s.exact, low, high, low_in, high_in)
+    a, b = evalf(low), evalf(high)
+    out.rounded = [v for v in s.rounded if a < v < b]
+    if s.periodic:
+        out.steps.append((f"Put in whole numbers for n, and keep what is in the range for {x}.", out.tree()))
+    return out
+
+
+def _forever(marks: list[tuple[Expr, bool]], turn: Expr, holds) -> list[tuple[Expr, Expr, bool, bool]]:
+    """The ranges of one period, with ``+ 2pi*n`` at both ends."""
+    first, may = marks[0]
+    end = simplify(add(first, turn))
+    a, b = evalf(first), evalf(end)
+    found = _ranges([*marks, (end, may)], lambda v: a < v < b and holds(v))
+    if len(found) == 1 and found[0][0].key == first.key and found[0][1].key == end.key and may:
+        return [(NEG_INF, INF, False, False)]
+    if len(found) > 1 and found[0][0].key == first.key and found[-1][1].key == end.key and may:  # one range runs over the end
+        found = [*found[1:-1], (found[-1][0], simplify(add(found[0][1], turn)), found[-1][2], found[0][3])]
+    elif len(found) > 1 and found[-1][0].key == found[-1][1].key == end.key:
+        found.pop()
+    more = mul(turn, sym("n"))
+    out = []
+    for low, high, *ends in found:
+        if evalf(high) > evalf(turn) * (1 + 1e-9):
+            low, high = simplify(sub(low, turn)), simplify(sub(high, turn))
+        out.append((low, high, *ends))
+    return [(add(low, more), add(high, more), *ends) for low, high, *ends in sorted(out, key=lambda r: evalf(r[0]))]
+
+
+def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None, ends: tuple[Expr, Expr, bool, bool] | None = None) -> Solutions:
+    """The ranges where ``left op right`` holds, everywhere or between two ends."""
     f = sub(left, right)
     x = "y" if x is None and {"x", "y"} <= set(letters(f)) else pick_letter(f, x)
     if letters(f) not in ([x], []):
@@ -2002,10 +2054,8 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
     marks: dict[str, tuple[Expr, bool]] = {}
     if has(expand(f), x):
         inner = solve(left, right, x)
-        if inner.periodic:
-            raise MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", hint="Draw it to see where it holds.")
-        if inner.everything:
-            marks = {}
+        if trig.has_angles(f):
+            return _repeating(left, right, op, x, inner, ends, holds)
         for e in inner.exact:
             marks[e.key] = (e, op in ("<=", ">="))
         for v in inner.rounded:
@@ -2019,6 +2069,37 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
     out.ranges = _ranges(sorted(marks.values(), key=lambda m: evalf(m[0])), holds)
     if len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf":
         out.everything = True
+    return out
+
+
+def _repeating(left: Expr, right: Expr, op: str, x: str, inner: Solutions, ends, holds) -> Solutions:
+    """An inequality with sines, cosines or tangents."""
+    out = Solutions(x, ranges=[])
+    turn = trig.period_of(sub(left, right), x)
+    if turn is None or inner.rounded or inner.everything or inner.ranges is not None:
+        raise MathUnsolvedError("SparkQuill can't solve this inequality.", hint="Draw it to see where it holds.")
+    low, high, low_in, high_in = ends or (ZERO, turn, True, False)
+    marks = {e.key: (e, op in ("<=", ">=")) for e in trig.in_range(inner.exact, low, high, True, True)}
+    for e, may in _borders((left, right), x):
+        for v in trig.in_range([e], low, high, True, True):
+            marks.setdefault(v.key, (v, may and bool(holds(evalf(v))) and _has_value(left, right, x, v)))
+    if inner.exact:
+        out.steps += [*inner.steps, ("The two sides are equal there. Between those points, one side stays larger, so test one number in each part.", None)]
+    if ends:
+        for e, may in ((low, low_in), (high, high_in)):
+            known = marks.get(e.key)
+            marks[e.key] = (e, may and (known[1] if known else bool(holds(evalf(e)))))
+        a, b = evalf(low), evalf(high)
+        out.ranges = _ranges(sorted(marks.values(), key=lambda m: evalf(m[0])), lambda v: a < v < b and holds(v))
+        return out
+    marks.pop(turn.key, None)
+    if marks:
+        out.ranges = _forever(sorted(marks.values(), key=lambda m: evalf(m[0])), turn, holds)
+        out.everything = len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key
+    else:
+        out.everything = bool(holds(0.7310585786))
+        out.ranges = [(NEG_INF, INF, False, False)] if out.everything else []
+    out.periodic = bool(out.ranges) and not out.everything
     return out
 
 
@@ -2064,6 +2145,8 @@ def _borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
             inner = t.args[0]
         elif t.kind == "f" and t.name in ("ln", "log") and has(t.args[0], x):
             inner = t.args[0]
+        elif t.kind == "f" and t.name == "tan" and has(t.args[0], x):
+            inner = fn("cos", t.args[0])
         if inner is not None:
             found = solve(inner, ZERO, x)
             may = t.kind == "^" and t.args[1].args[0] > 0

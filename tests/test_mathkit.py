@@ -50,6 +50,7 @@ FACTS = [
     ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("sin(30 deg)", "1/2"), ("cos((20 + 40)deg)", "1/2"), ("90 degrees", "pi/2"), ("degrees(pi)", "180"), ("2 degree(x^3)", "6"), ("sin(15°)", "sqrt(6)/4 - sqrt(2)/4"), ("tan(75°)", "2 + sqrt(3)"), ("asin((sqrt(6) - sqrt(2))/4)", "pi/12"), ("expandtrig(sin(x + y))", "cos(x)*sin(y) + cos(y)*sin(x)"), ("expandtrig(tan(2x))", "2tan(x)/(1 - tan(x)^2)"),
     ("expandtrig(sin(x + pi/3))", "sqrt(3)*cos(x)/2 + sin(x)/2"), ("jointrig(cos(x)^4)", "cos(2x)/2 + cos(4x)/8 + 3/8"), ("jointrig(sin(x)cos(y) + cos(x)sin(y))", "sin(x + y)"), ("verify(tan(x)^2 + 1 = sec(x)^2)", "true"),
     ("verify(tan(x/2) = sin(x)/(1 + cos(x)))", "true"), ("verify(sin(2x) = 2sin(x))", "false"), ("verify((x + 1)^2 = x^2 + 1)", "false"), ("onewave(3sin(x) + 4cos(x))", "5sin(x + atan(4/3))"), ("onewave(-sin(2x) + cos(2x))", "sqrt(2)*sin(2x + 3pi/4)"),
+    ("solve(sin(2x) = cos(x))", "x = 2pi*n + pi/6 or x = pi*n + pi/2 or x = 2pi*n + 5pi/6"), ("solve(3sin(x) + 4cos(x) = 2)", "x = 2pi*n + asin(2/5) - atan(4/3) or x = 2pi*n + pi - asin(2/5) - atan(4/3)"), ("solve(sin(5x) = cos(2x))", "x = 2pi*n/7 + pi/14 or x = 2pi*n/3 + pi/6"), ("solve(1 + cos(x) = sin(x))", "x = 2pi*n + pi/2 or x = 2pi*n + pi"), ("solve(tan(x) = cot(x))", "x = pi*n/2 + pi/4"), ("solve(sec(x) + tan(x) = 1)", "x = 2pi*n"), ("solve(sin(x) = 1/2, 0 <= x < 2pi)", "x = pi/6 or x = 5pi/6"), ("solve(sin(x°) = 1/2, 0 <= x < 360)", "x = 30 or x = 150"), ("solve(3cos(pi/6*t) + 5 = 6.5, 0 <= t < 24)", "t = 2 or t = 10 or t = 14 or t = 22"), ("solve(x^2 = 4, 0 <= x < 5)", "x = 2"), ("solve(2sin(x) > 1)", "2pi*n + pi/6 < x < 2pi*n + 5pi/6"), ("solve(tan(x) < 1)", "pi*n - pi/2 < x < pi*n + pi/4"), ("solve(tan(x) >= 1, 0 <= x < 2pi)", "pi/4 <= x < pi/2 or 5pi/4 <= x < 3pi/2"), ("solve(sin(x) >= -1)", "all real numbers"), ("solve(sin(x) <= -1)", "x = 2pi*n + 3pi/2"), ("solve(sin(2x) < cos(x), 0 <= x <= 2pi)", "0 <= x < pi/6 or pi/2 < x < 5pi/6 or 3pi/2 < x <= 2pi"), ("sin(acos(3/5))", "4/5"), ("cos(asin(x))", "sqrt(1 - x^2)"), ("cos(asin(3/5) + acos(5/13))", "-16/65"), ("cos(2asin(x))", "1 - 2x^2"),
     ("solve(sin(2x) = 2sin(x)cos(x))", "all real numbers"), ("solve(sin(x + pi) = -sin(x))", "all real numbers"), ("simplify(sec(x)^2 - tan(x)^2)", "1"), ("simplify(sin(2x)/sin(x))", "2cos(x)"), ("wave(3sin(2x - pi/2) + 1)", "3sin(2(x - pi/4)) + 1"), ("wave(1 - 2sin(3 - x))", "2sin(x - 3) + 1"), ("wave(sin(x)/cos(x))", "tan(x)"), ("amplitude(-4cos(x) + 1)", "4"), ("midline(2sin(x) - 5)", "y = -5"),
     ("period(sin(x/2) + cos(x/3))", "12pi"), ("period(tan(3x))", "pi/3"), ("period(sin(x) + sin(pi*x))", "none"), ("period(cos(2pi*x))", "1"), ("asymptotes(tan(2x - pi/3))", "x = pi*n/2 + 5pi/12"), ("asymptotes(sec(x) + 1)", "x = pi*n + pi/2"),
     ("asymptotes(csc(pi*n))", "n = k"), ("asymptotes(5sin(x))", "none"), ("unitcircle(210°)", "[-sqrt(3)/2, -1/2]"), ("unitcircle(-pi/2)", "[0, -1]"), ("coterminal(765°)", "pi/4"), ("coterminal(-10)", "4pi - 10"), ("quadrant(200°)", "3"), ("quadrant(-1)", "4"), ("quadrant(540°)", "none"),
@@ -327,6 +328,30 @@ def identity_answer(kind: str, prompt: str) -> str:
     return line
 
 
+def equation_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about trigonometric equations, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    asked = [plain(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
+    line = asked[-1]
+    if kind == "te-back":
+        return run(f"degrees({line})").text
+    if kind in ("te-inverse", "te-triangle"):
+        return run(line).text
+    if kind == "te-reach":
+        return run(f"amplitude({line.split('=')[0]})").text
+    if kind == "te-time":
+        level = re.search(r"than (\d+) meters", prompt)[1]
+        depth = line.split("=")[1]
+        ends = [float(run(f"decimal({p.split('=')[1]})").text) for p in run(f"solve({depth} = {level}, 0 <= t < 24)").text.split(" or ")]
+        middle = float(run(f"decimal(subs({depth}, t = {(ends[0] + ends[1]) / 2}))").text)
+        period = float(run(f"decimal(period({depth}))").text)
+        return str(round(ends[1] - ends[0] if middle > float(level) else period - ends[1] + ends[0]))
+    found = run(f"solve({line})" if kind == "te-all" else f"solve({line}, 0 <= x < 2pi)").text
+    if kind == "te-count":
+        return "0" if found == "no solution" else str(found.count("="))
+    return found
+
+
 def circle_answer(kind: str, prompt: str) -> str:
     """The answer to a question about the unit circle, from the math tools. An angle in degrees comes without its sign."""
     formulas = [line_of(f) for f in re.findall(r"\$`(.+?)`\$", prompt)]
@@ -426,6 +451,15 @@ def test_generated_math_is_right(kind):
                 assert judge(plain(c["text"].strip("$`")), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             assert kind not in ("id-shorten", "id-join", "id-one", "id-square", "id-product") or judge(solved, asked["accept"], asked["form"]) == "form", (q["prompt"], "is an answer to itself")
+            continue
+        if kind.startswith("te-"):
+            from .test_trigonometry_lessons import plain
+            solved = equation_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } "))
+                assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             continue
         if kind.startswith("uc-"):
             solved = circle_answer(kind, q["prompt"])
@@ -584,6 +618,7 @@ def test_logarithms_have_two_forms():
     assert [check_answer(a, "2ln(x) + ln(y)", "split") for a in ("ln(y) + 2ln(x)", "ln(x^2) + ln(y)", "ln(x)")] == ["right", "form", "wrong"]
     assert [check_answer(a, "sin(2x)", "joined") for a in ("sin(2x)", "2sin(x)cos(x)", "sin(x)")] == ["right", "form", "wrong"]
     assert [check_answer(a, "sin(x)^2", "split") for a in ("(1 - cos(2x))/2", "1 - cos(x)^2", "cos(2x)")] == ["right", "form", "wrong"]
+    assert [check_answer(a, "pi/3", "simplest") for a in ("pi/3", "asin(sqrt(3)/2)", "pi/6")] == ["right", "form", "wrong"]
     assert [check_answer(a, "sin(x)^2", "simplest") for a in ("sin(x)^2", "1 - cos(x)^2")] == ["right", "form"]
     assert [check_answer(a, "ln(x^2*y)", "joined") for a in ("ln(y*x^2)", "2ln(x) + ln(y)", "ln(x)")] == ["right", "form", "wrong"]
 
@@ -614,7 +649,7 @@ def test_a_quadratic_says_what_its_numbers_mean(line, words):
 
 
 @pytest.mark.parametrize("line", ["limit((-1)^n, n, inf)", "limit((-2)^n, n, inf)", "sum(2^k, k, 0, inf)", "sum(1/k, k, 1, inf)", "sum(k, k, 1, k)", "sum(1/k, k, 1, n)",
-                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)", "unitcircle(x)", "quadrant(2i)", "expandtrig(sin(20x))", "jointrig(sin(x)^50)", "verify(sin(x))", "verify(sin(x) < 1)", "verify(i*x = x)", "onewave(sin(x) + sin(2x))", "onewave(tan(x))", "amplitude(tan(x))", "wave(sin(x) + sin(2x))", "wave(a*sin(x))", "wave(5)", "period(sin(x) - cos(x - pi/2))", "midline(sin(x) + cos(2x))", "reference(10^9)"])
+                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)", "unitcircle(x)", "quadrant(2i)", "expandtrig(sin(20x))", "jointrig(sin(x)^50)", "verify(sin(x))", "verify(sin(x) < 1)", "verify(i*x = x)", "onewave(sin(x) + sin(2x))", "onewave(tan(x))", "amplitude(tan(x))", "wave(sin(x) + sin(2x))", "wave(a*sin(x))", "wave(5)", "period(sin(x) - cos(x - pi/2))", "midline(sin(x) + cos(2x))", "reference(10^9)", "solve(sin(x) = x)", "solve(sin(x) = 1/2, 2 <= x < 1)", "solve(sin(x) = 1/2, 0 <= x < 5000)", "solve(cos(x) = 0, 0 < x < inf)", "solve(sin(x), 0 <= x < 5, x)"])
 def test_rows_of_numbers_without_an_answer(line):
     with pytest.raises(MathError):
         run(line)
@@ -642,3 +677,12 @@ def test_the_unit_circle_shows_its_steps():
     assert dict(found.table["rows"]) == {"angle": "240° = 4pi/3", "quadrant": "3", "reference angle": "60° = pi/3", "cos": "-1/2", "sin": "-sqrt(3)/2", "tan": "sqrt(3)"}
     assert dict(run("unitcircle(90°)").table["rows"])["tan"] == "undefined"
     assert run("quadrant(180°)").note == "The direction is straight to the left, on an axis between two quadrants."
+
+
+@pytest.mark.parametrize("typed, accepted, verdict", [
+    ("x = pi/3 + 2pi n or x = 5pi/3 + 2pi n", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "right"), ("x = ±pi/3 + 360°k", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "right"), ("x = pi/3 + pi n", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "wrong"),
+    ("5pi/4 - pi n", "x = pi*n + pi/4", "right"), ("x = pi/4", "x = pi*n + pi/4", "wrong"), ("2n + 1", "2n - 1", "wrong"), ("13pi/6 + 2pi n < x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6", "right"),
+    ("13pi/6 + 2pi n <= x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6", "wrong"), ("2pi n < x < pi/2 + 2pi n or pi + 2pi n < x < 3pi/2 + 2pi n", "pi*n < x < pi*n + pi/2", "right"),
+])
+def test_the_same_angles_can_be_written_in_many_ways(typed, accepted, verdict):
+    assert check_answer(typed, accepted) == verdict

@@ -14424,6 +14424,1994 @@
       }
     },
     {
+      "line": "solve(sin(x) = 1/2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = \\frac{1}{2}\\right)",
+        "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(2sin(x)^2 - sin(x) - 1 = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2 \\sin^{2}\\left(x\\right) - \\sin\\left(x\\right) - 1 = 0\\right)",
+        "text": "x = 2pi*n - pi/6 or x = 2pi*n + pi/2 or x = 2pi*n + 7pi/6",
+        "tex": "x = 2 \\pi n - \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{7 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Write u for sin(x).",
+            "text": "2u^2 - u - 1 = 0",
+            "tex": "2u^{2} - u - 1 = 0"
+          },
+          {
+            "say": "u = 1, so:",
+            "text": "sin(x) = 1",
+            "tex": "\\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "u = -1/2, so:",
+            "text": "sin(x) = -1/2",
+            "tex": "\\sin\\left(x\\right) = -\\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/6 or x = 2pi*n + 7pi/6",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{7 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(2x) = cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(2x\\right) = \\cos\\left(x\\right)\\right)",
+        "text": "x = 2pi*n + pi/6 or x = pi*n + pi/2 or x = 2pi*n + 5pi/6",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "2cos(x)*sin(x) - cos(x) = 0",
+            "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right) - \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "cos(x)(2sin(x) - 1) = 0",
+            "tex": "\\cos\\left(x\\right) \\left(2 \\sin\\left(x\\right) - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "2sin(x) = 1",
+            "tex": "2 \\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n + pi/6 or x = pi*n + pi/2 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(cos(2x) = sin(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(2x\\right) = \\sin\\left(x\\right)\\right)",
+        "text": "x = 2pi*n - pi/2 or x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+        "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "cos(x)^2 - sin(x)^2 - sin(x) = 0",
+            "tex": "\\cos^{2}\\left(x\\right) - \\sin^{2}\\left(x\\right) - \\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "Use cos(a)^2 = 1 - sin(a)^2, so that only one function is left.",
+            "text": "2sin(x)^2 + sin(x) - 1 = 0",
+            "tex": "2 \\sin^{2}\\left(x\\right) + \\sin\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Write u for sin(x).",
+            "text": "2u^2 + u - 1 = 0",
+            "tex": "2u^{2} + u - 1 = 0"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "sin(x) = -1",
+            "tex": "\\sin\\left(x\\right) = -1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "u = 1/2, so:",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n - pi/2 or x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x) + cos(x) = 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) + \\cos\\left(x\\right) = 1\\right)",
+        "text": "x = 2pi*n or x = 2pi*n + pi/2",
+        "tex": "x = 2 \\pi n \\text{ or } x = 2 \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "cos(x) + sin(x) - 1 = 0",
+            "tex": "\\cos\\left(x\\right) + \\sin\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Put the sine and the cosine together. They make one wave.",
+            "text": "sqrt(2)*sin(x + pi/4) = 1",
+            "tex": "\\sqrt{2} \\cdot \\sin\\left(x + \\frac{\\pi}{4}\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by sqrt(2).",
+            "text": "sin(x + pi/4) = sqrt(2)/2",
+            "tex": "\\sin\\left(x + \\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x + pi/4 = 2pi*n + pi/4 or x + pi/4 = 2pi*n + 3pi/4",
+            "tex": "x + \\frac{\\pi}{4} = 2 \\pi n + \\frac{\\pi}{4} \\text{ or } x + \\frac{\\pi}{4} = 2 \\pi n + \\frac{3 \\pi}{4}"
+          },
+          {
+            "say": "Subtract pi/4 from both sides.",
+            "text": "x = 2pi*n",
+            "tex": "x = 2 \\pi n"
+          },
+          {
+            "say": "Subtract pi/4 from both sides.",
+            "text": "x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n or x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n \\text{ or } x = 2 \\pi n + \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 = 1/4)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) = \\frac{1}{4}\\right)",
+        "text": "x = pi*n + pi/6 or x = pi*n + 5pi/6",
+        "tex": "x = \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "sin(x) = ±1/2",
+            "tex": "\\sin\\left(x\\right) = \\pm \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/6 or x = 2pi*n + 7pi/6",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{7 \\pi}{6}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Angles that are half a turn apart go on one line.",
+            "text": "x = pi*n + pi/6 or x = pi*n + 5pi/6",
+            "tex": "x = \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{5 \\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(x)^2 = 3)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan^{2}\\left(x\\right) = 3\\right)",
+        "text": "x = pi*n - pi/3 or x = pi*n + pi/3",
+        "tex": "x = \\pi n - \\frac{\\pi}{3} \\text{ or } x = \\pi n + \\frac{\\pi}{3}",
+        "steps": [
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "tan(x) = ±sqrt(3)",
+            "tex": "\\tan\\left(x\\right) = \\pm \\sqrt{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n - pi/3",
+            "tex": "x = \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/3",
+            "tex": "x = \\pi n + \\frac{\\pi}{3}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(3sin(x) + 4cos(x) = 5)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right) = 5\\right)",
+        "text": "x = 2pi*n + pi/2 - atan(4/3)",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{4}{3}\\right)",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "4cos(x) + 3sin(x) - 5 = 0",
+            "tex": "4 \\cos\\left(x\\right) + 3 \\sin\\left(x\\right) - 5 = 0"
+          },
+          {
+            "say": "Put the sine and the cosine together. They make one wave.",
+            "text": "5sin(x + atan(4/3)) = 5",
+            "tex": "5 \\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right) = 5"
+          },
+          {
+            "say": "Divide both sides by 5.",
+            "text": "sin(x + atan(4/3)) = 1",
+            "tex": "\\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right) = 1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x + atan(4/3) = 2pi*n + pi/2",
+            "tex": "x + \\tan^{-1}\\left(\\frac{4}{3}\\right) = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Subtract atan(4/3) from both sides.",
+            "text": "x = 2pi*n + pi/2 - atan(4/3)",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          }
+        ],
+        "note": "n is any whole number. atan(4/3) is about 0.9273."
+      }
+    },
+    {
+      "line": "solve(3sin(x) + 4cos(x) = 2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right) = 2\\right)",
+        "text": "x = 2pi*n + asin(2/5) - atan(4/3) or x = 2pi*n + pi - asin(2/5) - atan(4/3)",
+        "tex": "x = 2 \\pi n + \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right) \\text{ or } x = 2 \\pi n + \\pi - \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right)",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "4cos(x) + 3sin(x) - 2 = 0",
+            "tex": "4 \\cos\\left(x\\right) + 3 \\sin\\left(x\\right) - 2 = 0"
+          },
+          {
+            "say": "Put the sine and the cosine together. They make one wave.",
+            "text": "5sin(x + atan(4/3)) = 2",
+            "tex": "5 \\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right) = 2"
+          },
+          {
+            "say": "Divide both sides by 5.",
+            "text": "sin(x + atan(4/3)) = 2/5",
+            "tex": "\\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right) = \\frac{2}{5}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x + atan(4/3) = 2pi*n + asin(2/5) or x + atan(4/3) = 2pi*n + pi - asin(2/5)",
+            "tex": "x + \\tan^{-1}\\left(\\frac{4}{3}\\right) = 2 \\pi n + \\sin^{-1}\\left(\\frac{2}{5}\\right) \\text{ or } x + \\tan^{-1}\\left(\\frac{4}{3}\\right) = 2 \\pi n + \\pi - \\sin^{-1}\\left(\\frac{2}{5}\\right)"
+          },
+          {
+            "say": "Subtract atan(4/3) from both sides.",
+            "text": "x = 2pi*n + asin(2/5) - atan(4/3)",
+            "tex": "x = 2 \\pi n + \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          },
+          {
+            "say": "Subtract atan(4/3) from both sides.",
+            "text": "x = 2pi*n + pi - asin(2/5) - atan(4/3)",
+            "tex": "x = 2 \\pi n + \\pi - \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n + asin(2/5) - atan(4/3) or x = 2pi*n + pi - asin(2/5) - atan(4/3)",
+            "tex": "x = 2 \\pi n + \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right) \\text{ or } x = 2 \\pi n + \\pi - \\sin^{-1}\\left(\\frac{2}{5}\\right) - \\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          }
+        ],
+        "note": "n is any whole number. asin(2/5) is about 0.41152 and atan(4/3) is about 0.9273."
+      }
+    },
+    {
+      "line": "solve(sin(x) = cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = \\cos\\left(x\\right)\\right)",
+        "text": "x = pi*n + pi/4",
+        "tex": "x = \\pi n + \\frac{\\pi}{4}",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "sin(x) - cos(x) = 0",
+            "tex": "\\sin\\left(x\\right) - \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Divide by cos(x), which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x) - 1 = 0",
+            "tex": "\\tan\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "tan(x) = 1",
+            "tex": "\\tan\\left(x\\right) = 1"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/4",
+            "tex": "x = \\pi n + \\frac{\\pi}{4}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x)tan(x) = sin(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) \\tan\\left(x\\right) = \\sin\\left(x\\right)\\right)",
+        "text": "x = pi*n or x = pi*n + pi/4",
+        "tex": "x = \\pi n \\text{ or } x = \\pi n + \\frac{\\pi}{4}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, over one denominator. A fraction is zero when its top is zero.",
+            "text": "sin(x)^2 - cos(x)*sin(x) = 0",
+            "tex": "\\sin^{2}\\left(x\\right) - \\cos\\left(x\\right) \\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "sin(x)(sin(x) - cos(x)) = 0",
+            "tex": "\\sin\\left(x\\right) \\left(\\sin\\left(x\\right) - \\cos\\left(x\\right)\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Divide by cos(x), which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x) - 1 = 0",
+            "tex": "\\tan\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "tan(x) = 1",
+            "tex": "\\tan\\left(x\\right) = 1"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/4",
+            "tex": "x = \\pi n + \\frac{\\pi}{4}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n or x = pi*n + pi/4",
+            "tex": "x = \\pi n \\text{ or } x = \\pi n + \\frac{\\pi}{4}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(2sin(x)tan(x) = 3)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2 \\sin\\left(x\\right) \\tan\\left(x\\right) = 3\\right)",
+        "text": "x = 2pi*n - pi/3 or x = 2pi*n + pi/3",
+        "tex": "x = 2 \\pi n - \\frac{\\pi}{3} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{3}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, over one denominator. A fraction is zero when its top is zero.",
+            "text": "2sin(x)^2 - 3cos(x) = 0",
+            "tex": "2 \\sin^{2}\\left(x\\right) - 3 \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2, so that only one function is left.",
+            "text": "2cos(x)^2 + 3cos(x) - 2 = 0",
+            "tex": "2 \\cos^{2}\\left(x\\right) + 3 \\cos\\left(x\\right) - 2 = 0"
+          },
+          {
+            "say": "Write u for cos(x).",
+            "text": "2u^2 + 3u - 2 = 0",
+            "tex": "2u^{2} + 3u - 2 = 0"
+          },
+          {
+            "say": "u = -2, so:",
+            "text": "cos(x) = -2",
+            "tex": "\\cos\\left(x\\right) = -2"
+          },
+          {
+            "say": "cos is never outside -1 to 1, so no real number works."
+          },
+          {
+            "say": "u = 1/2, so:",
+            "text": "cos(x) = 1/2",
+            "tex": "\\cos\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/3 or x = 2pi*n - pi/3",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{3} \\text{ or } x = 2 \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n - pi/3 or x = 2pi*n + pi/3",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{3} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{3}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(5x) = cos(2x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(5x\\right) = \\cos\\left(2x\\right)\\right)",
+        "text": "x = 2pi*n/7 + pi/14 or x = 2pi*n/3 + pi/6",
+        "tex": "x = \\frac{2 \\pi n}{7} + \\frac{\\pi}{14} \\text{ or } x = \\frac{2 \\pi n}{3} + \\frac{\\pi}{6}",
+        "steps": [
+          {
+            "say": "Write both sides as a cosine.",
+            "text": "cos(2x) = cos(pi/2 - 5x)",
+            "tex": "\\cos\\left(2x\\right) = \\cos\\left(\\frac{\\pi}{2} - 5x\\right)"
+          },
+          {
+            "say": "Equal cosines belong to equal or opposite angles.",
+            "text": "2x = 2pi*n - 5x + pi/2 or 2x = 2pi*n + 5x - pi/2",
+            "tex": "2x = 2 \\pi n - 5x + \\frac{\\pi}{2} \\text{ or } 2x = 2 \\pi n + 5x - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n/7 + pi/14 or x = 2pi*n/3 + pi/6",
+            "tex": "x = \\frac{2 \\pi n}{7} + \\frac{\\pi}{14} \\text{ or } x = \\frac{2 \\pi n}{3} + \\frac{\\pi}{6}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(cos(4x) = cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(4x\\right) = \\cos\\left(x\\right)\\right)",
+        "text": "x = 2pi*n/3 or x = 2pi*n/5",
+        "tex": "x = \\frac{2 \\pi n}{3} \\text{ or } x = \\frac{2 \\pi n}{5}",
+        "steps": [
+          {
+            "say": "Equal cosines belong to equal or opposite angles.",
+            "text": "4x = 2pi*n + x or 4x = 2pi*n - x",
+            "tex": "4x = 2 \\pi n + x \\text{ or } 4x = 2 \\pi n - x"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n/3 or x = 2pi*n/5",
+            "tex": "x = \\frac{2 \\pi n}{3} \\text{ or } x = \\frac{2 \\pi n}{5}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(3x) + sin(x) = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(3x\\right) + \\sin\\left(x\\right) = 0\\right)",
+        "text": "x = pi*n/2",
+        "tex": "x = \\frac{\\pi n}{2}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "3cos(x)^2*sin(x) - sin(x)^3 + sin(x) = 0",
+            "tex": "3 \\cos^{2}\\left(x\\right) \\sin\\left(x\\right) - \\sin^{3}\\left(x\\right) + \\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "Use cos(a)^2 = 1 - sin(a)^2, so that only one function is left.",
+            "text": "4sin(x) - 4sin(x)^3 = 0",
+            "tex": "4 \\sin\\left(x\\right) - 4 \\sin^{3}\\left(x\\right) = 0"
+          },
+          {
+            "say": "Write u for sin(x).",
+            "text": "4u - 4u^3 = 0",
+            "tex": "4u - 4u^{3} = 0"
+          },
+          {
+            "say": "u = 0, so:",
+            "text": "sin(x) = 0",
+            "tex": "\\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "u = 1, so:",
+            "text": "sin(x) = 1",
+            "tex": "\\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "sin(x) = -1",
+            "tex": "\\sin\\left(x\\right) = -1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n/2",
+            "tex": "x = \\frac{\\pi n}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(3x) = tan(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan\\left(3x\\right) = \\tan\\left(x\\right)\\right)",
+        "text": "x = pi*n",
+        "tex": "x = \\pi n",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, over one denominator. A fraction is zero when its top is zero.",
+            "text": "2cos(x)^3*sin(x) + 2cos(x)*sin(x)^3 = 0",
+            "tex": "2 \\cos^{3}\\left(x\\right) \\sin\\left(x\\right) + 2 \\cos\\left(x\\right) \\sin^{3}\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "2cos(x)*sin(x)(cos(x)^2 + sin(x)^2) = 0",
+            "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right) \\left(\\cos^{2}\\left(x\\right) + \\sin^{2}\\left(x\\right)\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Divide by cos(x)^2, which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x)^2 + 1 = 0",
+            "tex": "\\tan^{2}\\left(x\\right) + 1 = 0"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "tan(x)^2 = -1",
+            "tex": "\\tan^{2}\\left(x\\right) = -1"
+          },
+          {
+            "say": "An even power is never negative, so no real number works."
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "Leave out the angles where a side has no value.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(x) = cot(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan\\left(x\\right) = \\cot\\left(x\\right)\\right)",
+        "text": "x = pi*n/2 + pi/4",
+        "tex": "x = \\frac{\\pi n}{2} + \\frac{\\pi}{4}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, over one denominator. A fraction is zero when its top is zero.",
+            "text": "sin(x)^2 - cos(x)^2 = 0",
+            "tex": "\\sin^{2}\\left(x\\right) - \\cos^{2}\\left(x\\right) = 0"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2, so that only one function is left.",
+            "text": "1 - 2cos(x)^2 = 0",
+            "tex": "1 - 2 \\cos^{2}\\left(x\\right) = 0"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "-2cos(x)^2 = -1",
+            "tex": "-2 \\cos^{2}\\left(x\\right) = -1"
+          },
+          {
+            "say": "Divide both sides by -2.",
+            "text": "cos(x)^2 = 1/2",
+            "tex": "\\cos^{2}\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "cos(x) = ±sqrt(2)/2",
+            "tex": "\\cos\\left(x\\right) = \\pm \\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + 3pi/4 or x = 2pi*n - 3pi/4",
+            "tex": "x = 2 \\pi n + \\frac{3 \\pi}{4} \\text{ or } x = 2 \\pi n - \\frac{3 \\pi}{4}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/4 or x = 2pi*n - pi/4",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{4} \\text{ or } x = 2 \\pi n - \\frac{\\pi}{4}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n/2 + pi/4",
+            "tex": "x = \\frac{\\pi n}{2} + \\frac{\\pi}{4}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 + 3sin(x)cos(x) = 4cos(x)^2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) + 3 \\sin\\left(x\\right) \\cos\\left(x\\right) = 4 \\cos^{2}\\left(x\\right)\\right)",
+        "text": "x = pi*n - atan(4) or x = pi*n + pi/4",
+        "tex": "x = \\pi n - \\tan^{-1}\\left(4\\right) \\text{ or } x = \\pi n + \\frac{\\pi}{4}",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "3cos(x)*sin(x) - 4cos(x)^2 + sin(x)^2 = 0",
+            "tex": "3 \\cos\\left(x\\right) \\sin\\left(x\\right) - 4 \\cos^{2}\\left(x\\right) + \\sin^{2}\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "-(4cos(x) + sin(x))(cos(x) - sin(x)) = 0",
+            "tex": "-\\left(4 \\cos\\left(x\\right) + \\sin\\left(x\\right)\\right) \\left(\\cos\\left(x\\right) - \\sin\\left(x\\right)\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Divide by cos(x), which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x) + 4 = 0",
+            "tex": "\\tan\\left(x\\right) + 4 = 0"
+          },
+          {
+            "say": "Subtract 4 from both sides.",
+            "text": "tan(x) = -4",
+            "tex": "\\tan\\left(x\\right) = -4"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n - atan(4)",
+            "tex": "x = \\pi n - \\tan^{-1}\\left(4\\right)"
+          },
+          {
+            "say": "Divide by cos(x), which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "1 - tan(x) = 0",
+            "tex": "1 - \\tan\\left(x\\right) = 0"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "-tan(x) = -1",
+            "tex": "-\\tan\\left(x\\right) = -1"
+          },
+          {
+            "say": "Divide both sides by -1.",
+            "text": "tan(x) = 1",
+            "tex": "\\tan\\left(x\\right) = 1"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/4",
+            "tex": "x = \\pi n + \\frac{\\pi}{4}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n - atan(4) or x = pi*n + pi/4",
+            "tex": "x = \\pi n - \\tan^{-1}\\left(4\\right) \\text{ or } x = \\pi n + \\frac{\\pi}{4}"
+          }
+        ],
+        "note": "n is any whole number. atan(4) is about 1.3258."
+      }
+    },
+    {
+      "line": "solve(sin(x)cos(x) = 1/4)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) \\cos\\left(x\\right) = \\frac{1}{4}\\right)",
+        "text": "x = pi*n + pi/12 or x = pi*n + 5pi/12",
+        "tex": "x = \\pi n + \\frac{\\pi}{12} \\text{ or } x = \\pi n + \\frac{5 \\pi}{12}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "4cos(x)*sin(x) - 1 = 0",
+            "tex": "4 \\cos\\left(x\\right) \\sin\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Write sin(a)^2 + cos(a)^2 for 1. Divide by cos(x)^2, which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x)^2 - 4tan(x) + 1 = 0",
+            "tex": "\\tan^{2}\\left(x\\right) - 4 \\tan\\left(x\\right) + 1 = 0"
+          },
+          {
+            "say": "Write u for tan(x).",
+            "text": "u^2 - 4u + 1 = 0",
+            "tex": "u^{2} - 4u + 1 = 0"
+          },
+          {
+            "say": "u = 2 - sqrt(3), so:",
+            "text": "tan(x) = 2 - sqrt(3)",
+            "tex": "\\tan\\left(x\\right) = 2 - \\sqrt{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/12",
+            "tex": "x = \\pi n + \\frac{\\pi}{12}"
+          },
+          {
+            "say": "u = 2 + sqrt(3), so:",
+            "text": "tan(x) = 2 + sqrt(3)",
+            "tex": "\\tan\\left(x\\right) = 2 + \\sqrt{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + 5pi/12",
+            "tex": "x = \\pi n + \\frac{5 \\pi}{12}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n + pi/12 or x = pi*n + 5pi/12",
+            "tex": "x = \\pi n + \\frac{\\pi}{12} \\text{ or } x = \\pi n + \\frac{5 \\pi}{12}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 - sin(x)cos(x) = 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) - \\sin\\left(x\\right) \\cos\\left(x\\right) = 1\\right)",
+        "text": "x = pi*n - pi/4 or x = pi*n + pi/2",
+        "tex": "x = \\pi n - \\frac{\\pi}{4} \\text{ or } x = \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "cos(x)*sin(x) - sin(x)^2 + 1 = 0",
+            "tex": "\\cos\\left(x\\right) \\sin\\left(x\\right) - \\sin^{2}\\left(x\\right) + 1 = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "cos(x)(cos(x) + sin(x)) = 0",
+            "tex": "\\cos\\left(x\\right) \\left(\\cos\\left(x\\right) + \\sin\\left(x\\right)\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Divide by cos(x), which can't be 0 here. The sine divided by the cosine is the tangent.",
+            "text": "tan(x) + 1 = 0",
+            "tex": "\\tan\\left(x\\right) + 1 = 0"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "tan(x) = -1",
+            "tex": "\\tan\\left(x\\right) = -1"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n - pi/4",
+            "tex": "x = \\pi n - \\frac{\\pi}{4}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n - pi/4 or x = pi*n + pi/2",
+            "tex": "x = \\pi n - \\frac{\\pi}{4} \\text{ or } x = \\pi n + \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(cos(x)^2 = 1 + sin(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos^{2}\\left(x\\right) = 1 + \\sin\\left(x\\right)\\right)",
+        "text": "x = 2pi*n - pi/2 or x = pi*n",
+        "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = \\pi n",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "cos(x)^2 - sin(x) - 1 = 0",
+            "tex": "\\cos^{2}\\left(x\\right) - \\sin\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Use cos(a)^2 = 1 - sin(a)^2, so that only one function is left.",
+            "text": "sin(x)^2 + sin(x) = 0",
+            "tex": "\\sin^{2}\\left(x\\right) + \\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "Write u for sin(x).",
+            "text": "u^2 + u = 0",
+            "tex": "u^{2} + u = 0"
+          },
+          {
+            "say": "u = 0, so:",
+            "text": "sin(x) = 0",
+            "tex": "\\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "sin(x) = -1",
+            "tex": "\\sin\\left(x\\right) = -1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n - pi/2 or x = pi*n",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sec(x) + tan(x) = 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sec\\left(x\\right) + \\tan\\left(x\\right) = 1\\right)",
+        "text": "x = 2pi*n",
+        "tex": "x = 2 \\pi n",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, over one denominator. A fraction is zero when its top is zero.",
+            "text": "cos(x) - sin(x) - 1 = 0",
+            "tex": "\\cos\\left(x\\right) - \\sin\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Put the sine and the cosine together. They make one wave.",
+            "text": "sqrt(2)*sin(x + 3pi/4) = 1",
+            "tex": "\\sqrt{2} \\cdot \\sin\\left(x + \\frac{3 \\pi}{4}\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by sqrt(2).",
+            "text": "sin(x + 3pi/4) = sqrt(2)/2",
+            "tex": "\\sin\\left(x + \\frac{3 \\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x + 3pi/4 = 2pi*n + pi/4 or x + 3pi/4 = 2pi*n + 3pi/4",
+            "tex": "x + \\frac{3 \\pi}{4} = 2 \\pi n + \\frac{\\pi}{4} \\text{ or } x + \\frac{3 \\pi}{4} = 2 \\pi n + \\frac{3 \\pi}{4}"
+          },
+          {
+            "say": "Subtract 3pi/4 from both sides.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Subtract 3pi/4 from both sides.",
+            "text": "x = 2pi*n",
+            "tex": "x = 2 \\pi n"
+          },
+          {
+            "say": "Leave out the angles where a side has no value.",
+            "text": "x = 2pi*n",
+            "tex": "x = 2 \\pi n"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x/2) = cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(\\frac{x}{2}\\right) = \\cos\\left(x\\right)\\right)",
+        "text": "x = 4pi*n - pi or x = 4pi*n + pi/3 or x = 4pi*n + 5pi/3",
+        "tex": "x = 4 \\pi n - \\pi \\text{ or } x = 4 \\pi n + \\frac{\\pi}{3} \\text{ or } x = 4 \\pi n + \\frac{5 \\pi}{3}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "cos(x/2)^2 - sin(x/2)^2 - sin(x/2) = 0",
+            "tex": "\\cos^{2}\\left(\\frac{x}{2}\\right) - \\sin^{2}\\left(\\frac{x}{2}\\right) - \\sin\\left(\\frac{x}{2}\\right) = 0"
+          },
+          {
+            "say": "Use cos(a)^2 = 1 - sin(a)^2, so that only one function is left.",
+            "text": "2sin(x/2)^2 + sin(x/2) - 1 = 0",
+            "tex": "2 \\sin^{2}\\left(\\frac{x}{2}\\right) + \\sin\\left(\\frac{x}{2}\\right) - 1 = 0"
+          },
+          {
+            "say": "Write u for sin(x/2).",
+            "text": "2u^2 + u - 1 = 0",
+            "tex": "2u^{2} + u - 1 = 0"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "sin(x/2) = -1",
+            "tex": "\\sin\\left(\\frac{x}{2}\\right) = -1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x/2 = 2pi*n - pi/2",
+            "tex": "\\frac{x}{2} = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Divide both sides by 1/2.",
+            "text": "x = 4pi*n - pi",
+            "tex": "x = 4 \\pi n - \\pi"
+          },
+          {
+            "say": "u = 1/2, so:",
+            "text": "sin(x/2) = 1/2",
+            "tex": "\\sin\\left(\\frac{x}{2}\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x/2 = 2pi*n + pi/6 or x/2 = 2pi*n + 5pi/6",
+            "tex": "\\frac{x}{2} = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } \\frac{x}{2} = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by 1/2.",
+            "text": "x = 4pi*n + pi/3",
+            "tex": "x = 4 \\pi n + \\frac{\\pi}{3}"
+          },
+          {
+            "say": "Divide both sides by 1/2.",
+            "text": "x = 4pi*n + 5pi/3",
+            "tex": "x = 4 \\pi n + \\frac{5 \\pi}{3}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 4pi*n - pi or x = 4pi*n + pi/3 or x = 4pi*n + 5pi/3",
+            "tex": "x = 4 \\pi n - \\pi \\text{ or } x = 4 \\pi n + \\frac{\\pi}{3} \\text{ or } x = 4 \\pi n + \\frac{5 \\pi}{3}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(cos(x) + cos(2x) + cos(3x) = 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(x\\right) + \\cos\\left(2x\\right) + \\cos\\left(3x\\right) = 0\\right)",
+        "text": "x = pi*n/2 + pi/4 or x = 2pi*n + 2pi/3 or x = 2pi*n + 4pi/3",
+        "tex": "x = \\frac{\\pi n}{2} + \\frac{\\pi}{4} \\text{ or } x = 2 \\pi n + \\frac{2 \\pi}{3} \\text{ or } x = 2 \\pi n + \\frac{4 \\pi}{3}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "3cos(x)*sin(x)^2 - cos(x)^2 - cos(x)^3 + sin(x)^2 - cos(x) = 0",
+            "tex": "3 \\cos\\left(x\\right) \\sin^{2}\\left(x\\right) - \\cos^{2}\\left(x\\right) - \\cos^{3}\\left(x\\right) + \\sin^{2}\\left(x\\right) - \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2, so that only one function is left.",
+            "text": "2cos(x)^2 + 4cos(x)^3 - 2cos(x) - 1 = 0",
+            "tex": "2 \\cos^{2}\\left(x\\right) + 4 \\cos^{3}\\left(x\\right) - 2 \\cos\\left(x\\right) - 1 = 0"
+          },
+          {
+            "say": "Write u for cos(x).",
+            "text": "4u^3 + 2u^2 - 2u - 1 = 0",
+            "tex": "4u^{3} + 2u^{2} - 2u - 1 = 0"
+          },
+          {
+            "say": "u = -1/2, so:",
+            "text": "cos(x) = -1/2",
+            "tex": "\\cos\\left(x\\right) = -\\frac{1}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + 2pi/3 or x = 2pi*n - 2pi/3",
+            "tex": "x = 2 \\pi n + \\frac{2 \\pi}{3} \\text{ or } x = 2 \\pi n - \\frac{2 \\pi}{3}"
+          },
+          {
+            "say": "u = -sqrt(2)/2, so:",
+            "text": "cos(x) = -sqrt(2)/2",
+            "tex": "\\cos\\left(x\\right) = -\\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + 3pi/4 or x = 2pi*n - 3pi/4",
+            "tex": "x = 2 \\pi n + \\frac{3 \\pi}{4} \\text{ or } x = 2 \\pi n - \\frac{3 \\pi}{4}"
+          },
+          {
+            "say": "u = sqrt(2)/2, so:",
+            "text": "cos(x) = sqrt(2)/2",
+            "tex": "\\cos\\left(x\\right) = \\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/4 or x = 2pi*n - pi/4",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{4} \\text{ or } x = 2 \\pi n - \\frac{\\pi}{4}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = pi*n/2 + pi/4 or x = 2pi*n + 2pi/3 or x = 2pi*n + 4pi/3",
+            "tex": "x = \\frac{\\pi n}{2} + \\frac{\\pi}{4} \\text{ or } x = 2 \\pi n + \\frac{2 \\pi}{3} \\text{ or } x = 2 \\pi n + \\frac{4 \\pi}{3}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(1 + cos(x) = sin(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(1 + \\cos\\left(x\\right) = \\sin\\left(x\\right)\\right)",
+        "text": "x = 2pi*n + pi/2 or x = 2pi*n + pi",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\pi",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "cos(x) - sin(x) + 1 = 0",
+            "tex": "\\cos\\left(x\\right) - \\sin\\left(x\\right) + 1 = 0"
+          },
+          {
+            "say": "Put the sine and the cosine together. They make one wave.",
+            "text": "sqrt(2)*sin(x + 3pi/4) = -1",
+            "tex": "\\sqrt{2} \\cdot \\sin\\left(x + \\frac{3 \\pi}{4}\\right) = -1"
+          },
+          {
+            "say": "Divide both sides by sqrt(2).",
+            "text": "sin(x + 3pi/4) = -sqrt(2)/2",
+            "tex": "\\sin\\left(x + \\frac{3 \\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x + 3pi/4 = 2pi*n - pi/4 or x + 3pi/4 = 2pi*n + 5pi/4",
+            "tex": "x + \\frac{3 \\pi}{4} = 2 \\pi n - \\frac{\\pi}{4} \\text{ or } x + \\frac{3 \\pi}{4} = 2 \\pi n + \\frac{5 \\pi}{4}"
+          },
+          {
+            "say": "Subtract 3pi/4 from both sides.",
+            "text": "x = 2pi*n - pi",
+            "tex": "x = 2 \\pi n - \\pi"
+          },
+          {
+            "say": "Subtract 3pi/4 from both sides.",
+            "text": "x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n + pi/2 or x = 2pi*n + pi",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\pi"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 + cos(x) = 5)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) + \\cos\\left(x\\right) = 5\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "sin(x)^2 + cos(x) - 5 = 0",
+            "tex": "\\sin^{2}\\left(x\\right) + \\cos\\left(x\\right) - 5 = 0"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2, so that only one function is left.",
+            "text": "cos(x)^2 - cos(x) + 4 = 0",
+            "tex": "\\cos^{2}\\left(x\\right) - \\cos\\left(x\\right) + 4 = 0"
+          },
+          {
+            "say": "Write u for cos(x).",
+            "text": "u^2 - u + 4 = 0",
+            "tex": "u^{2} - u + 4 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(pi*x/3) = cos(pi*x/3))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(\\frac{\\pi x}{3}\\right) = \\cos\\left(\\frac{\\pi x}{3}\\right)\\right)",
+        "text": "x = 3n + 3/4",
+        "tex": "x = 3n + \\frac{3}{4}",
+        "steps": [
+          {
+            "say": "Write both sides as a cosine.",
+            "text": "cos(pi*x/3) = cos(pi/2 - pi*x/3)",
+            "tex": "\\cos\\left(\\frac{\\pi x}{3}\\right) = \\cos\\left(\\frac{\\pi}{2} - \\frac{\\pi x}{3}\\right)"
+          },
+          {
+            "say": "Equal cosines belong to equal or opposite angles.",
+            "text": "pi*x/3 = 2pi*n - pi*x/3 + pi/2 or pi*x/3 = 2pi*n + pi*x/3 - pi/2",
+            "tex": "\\frac{\\pi x}{3} = 2 \\pi n - \\frac{\\pi x}{3} + \\frac{\\pi}{2} \\text{ or } \\frac{\\pi x}{3} = 2 \\pi n + \\frac{\\pi x}{3} - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 3n + 3/4",
+            "tex": "x = 3n + \\frac{3}{4}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x) = x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = \\frac{1}{2}, 0 \\le x < 2 \\pi\\right)",
+        "text": "x = pi/6 or x = 5pi/6",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}",
+        "decimal": "0.5235987756, 2.617993878",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = 5pi/6",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(cos(2x) = 1/2, 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(2x\\right) = \\frac{1}{2}, 0 \\le x < 2 \\pi\\right)",
+        "text": "x = pi/6 or x = 5pi/6 or x = 7pi/6 or x = 11pi/6",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6} \\text{ or } x = \\frac{7 \\pi}{6} \\text{ or } x = \\frac{11 \\pi}{6}",
+        "decimal": "0.5235987756, 2.617993878, 3.665191429, 5.759586532",
+        "steps": [
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "2x = 2pi*n + pi/3 or 2x = 2pi*n - pi/3",
+            "tex": "2x = 2 \\pi n + \\frac{\\pi}{3} \\text{ or } 2x = 2 \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = pi*n + pi/6",
+            "tex": "x = \\pi n + \\frac{\\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "x = pi*n - pi/6",
+            "tex": "x = \\pi n - \\frac{\\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = 5pi/6 or x = 7pi/6 or x = 11pi/6",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6} \\text{ or } x = \\frac{7 \\pi}{6} \\text{ or } x = \\frac{11 \\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(2x) = cos(x), 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(2x\\right) = \\cos\\left(x\\right), 0 \\le x < 2 \\pi\\right)",
+        "text": "x = pi/6 or x = pi/2 or x = 5pi/6 or x = 3pi/2",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{\\pi}{2} \\text{ or } x = \\frac{5 \\pi}{6} \\text{ or } x = \\frac{3 \\pi}{2}",
+        "decimal": "0.5235987756, 1.570796327, 2.617993878, 4.71238898",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "2cos(x)*sin(x) - cos(x) = 0",
+            "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right) - \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "cos(x)(2sin(x) - 1) = 0",
+            "tex": "\\cos\\left(x\\right) \\left(2 \\sin\\left(x\\right) - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "2sin(x) = 1",
+            "tex": "2 \\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n + pi/6 or x = pi*n + pi/2 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = pi/2 or x = 5pi/6 or x = 3pi/2",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{\\pi}{2} \\text{ or } x = \\frac{5 \\pi}{6} \\text{ or } x = \\frac{3 \\pi}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) = 0.3, 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = 0.3, 0 \\le x < 2 \\pi\\right)",
+        "text": "x = asin(3/10) or x = pi - asin(3/10)",
+        "tex": "x = \\sin^{-1}\\left(\\frac{3}{10}\\right) \\text{ or } x = \\pi - \\sin^{-1}\\left(\\frac{3}{10}\\right)",
+        "decimal": "0.304692654, 2.8369",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + asin(3/10) or x = 2pi*n + pi - asin(3/10)",
+            "tex": "x = 2 \\pi n + \\sin^{-1}\\left(\\frac{3}{10}\\right) \\text{ or } x = 2 \\pi n + \\pi - \\sin^{-1}\\left(\\frac{3}{10}\\right)"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = asin(3/10) or x = pi - asin(3/10)",
+            "tex": "x = \\sin^{-1}\\left(\\frac{3}{10}\\right) \\text{ or } x = \\pi - \\sin^{-1}\\left(\\frac{3}{10}\\right)"
+          }
+        ],
+        "note": "asin(3/10) is about 0.30469."
+      }
+    },
+    {
+      "line": "solve(3cos(pi/6*t) + 5 = 6.5, 0 <= t < 24)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(3 \\cos\\left(\\frac{\\pi}{6}t\\right) + 5 = 6.5, 0 \\le t < 24\\right)",
+        "text": "t = 2 or t = 10 or t = 14 or t = 22",
+        "tex": "t = 2 \\text{ or } t = 10 \\text{ or } t = 14 \\text{ or } t = 22",
+        "steps": [
+          {
+            "say": "Subtract 5 from both sides.",
+            "text": "3cos(pi*t/6) = 3/2",
+            "tex": "3 \\cos\\left(\\frac{\\pi t}{6}\\right) = \\frac{3}{2}"
+          },
+          {
+            "say": "Divide both sides by 3.",
+            "text": "cos(pi*t/6) = 1/2",
+            "tex": "\\cos\\left(\\frac{\\pi t}{6}\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "pi*t/6 = 2pi*n + pi/3 or pi*t/6 = 2pi*n - pi/3",
+            "tex": "\\frac{\\pi t}{6} = 2 \\pi n + \\frac{\\pi}{3} \\text{ or } \\frac{\\pi t}{6} = 2 \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "Divide both sides by pi/6.",
+            "text": "t = 12n + 2",
+            "tex": "t = 12n + 2"
+          },
+          {
+            "say": "Divide both sides by pi/6.",
+            "text": "t = 12n - 2",
+            "tex": "t = 12n - 2"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for t.",
+            "text": "t = 2 or t = 10 or t = 14 or t = 22",
+            "tex": "t = 2 \\text{ or } t = 10 \\text{ or } t = 14 \\text{ or } t = 22"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 0 <= x < 360deg)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = \\frac{1}{2}, 0 \\le x < 360^{\\circ}\\right)",
+        "text": "x = pi/6 or x = 5pi/6",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}",
+        "decimal": "0.5235987756, 2.617993878",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = 5pi/6",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(x^2 = 4, 0 <= x < 5)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(x^{2} = 4, 0 \\le x < 5\\right)",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "Get the square on its own.",
+            "text": "x^2 = 4",
+            "tex": "x^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "x = ±2",
+            "tex": "x = \\pm 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(2sin(x) > 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2 \\sin\\left(x\\right) > 1\\right)",
+        "text": "2pi*n + pi/6 < x < 2pi*n + 5pi/6",
+        "tex": "2 \\pi n + \\frac{\\pi}{6} < x < 2 \\pi n + \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(2sin(x) > 1, 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(2 \\sin\\left(x\\right) > 1, 0 \\le x < 2 \\pi\\right)",
+        "text": "pi/6 < x < 5pi/6",
+        "tex": "\\frac{\\pi}{6} < x < \\frac{5 \\pi}{6}",
+        "steps": [
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(cos(x) >= 1/2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(x\\right) \\ge \\frac{1}{2}\\right)",
+        "text": "2pi*n - pi/3 <= x <= 2pi*n + pi/3",
+        "tex": "2 \\pi n - \\frac{\\pi}{3} \\le x \\le 2 \\pi n + \\frac{\\pi}{3}",
+        "steps": [
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/3 or x = 2pi*n - pi/3",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{3} \\text{ or } x = 2 \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(x) < 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan\\left(x\\right) < 1\\right)",
+        "text": "pi*n - pi/2 < x < pi*n + pi/4",
+        "tex": "\\pi n - \\frac{\\pi}{2} < x < \\pi n + \\frac{\\pi}{4}",
+        "steps": [
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/4",
+            "tex": "x = \\pi n + \\frac{\\pi}{4}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(x) >= 1, 0 <= x < 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan\\left(x\\right) \\ge 1, 0 \\le x < 2 \\pi\\right)",
+        "text": "pi/4 <= x < pi/2 or 5pi/4 <= x < 3pi/2",
+        "tex": "\\frac{\\pi}{4} \\le x < \\frac{\\pi}{2} \\text{ or } \\frac{5 \\pi}{4} \\le x < \\frac{3 \\pi}{2}",
+        "steps": [
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/4",
+            "tex": "x = \\pi n + \\frac{\\pi}{4}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 >= 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) \\ge 0\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "sin(x) = ±0",
+            "tex": "\\sin\\left(x\\right) = \\pm 0"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = pi*n",
+            "tex": "x = \\pi n"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) >= -1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) \\ge -1\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) > -1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) > -1\\right)",
+        "text": "2pi*n - pi/2 < x < 2pi*n + 3pi/2",
+        "tex": "2 \\pi n - \\frac{\\pi}{2} < x < 2 \\pi n + \\frac{3 \\pi}{2}",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(x) <= -1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) \\le -1\\right)",
+        "text": "x = 2pi*n + 3pi/2",
+        "tex": "x = 2 \\pi n + \\frac{3 \\pi}{2}",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(sin(2x) < cos(x), 0 <= x <= 2pi)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(2x\\right) < \\cos\\left(x\\right), 0 \\le x \\le 2 \\pi\\right)",
+        "text": "0 <= x < pi/6 or pi/2 < x < 5pi/6 or 3pi/2 < x <= 2pi",
+        "tex": "0 \\le x < \\frac{\\pi}{6} \\text{ or } \\frac{\\pi}{2} < x < \\frac{5 \\pi}{6} \\text{ or } \\frac{3 \\pi}{2} < x \\le 2 \\pi",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of one angle, and bring it to one side.",
+            "text": "2cos(x)*sin(x) - cos(x) = 0",
+            "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right) - \\cos\\left(x\\right) = 0"
+          },
+          {
+            "say": "Factor.",
+            "text": "cos(x)(2sin(x) - 1) = 0",
+            "tex": "\\cos\\left(x\\right) \\left(2 \\sin\\left(x\\right) - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero."
+          },
+          {
+            "say": "Add 1 to both sides.",
+            "text": "2sin(x) = 1",
+            "tex": "2 \\sin\\left(x\\right) = 1"
+          },
+          {
+            "say": "Divide both sides by 2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "cos repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "So these are all values of x.",
+            "text": "x = 2pi*n + pi/6 or x = pi*n + pi/2 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = \\pi n + \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(cos(x) < 3)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\cos\\left(x\\right) < 3\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}"
+      }
+    },
+    {
+      "line": "solve(x^2 > 4, 0 <= x < 5)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(x^{2} > 4, 0 \\le x < 5\\right)",
+        "text": "2 < x < 5",
+        "tex": "2 < x < 5"
+      }
+    },
+    {
+      "line": "sin(x) = 1/2, 0 <= x < 2pi",
+      "result": {
+        "typed": "\\sin\\left(x\\right) = \\frac{1}{2},\\; 0 \\le x < 2 \\pi",
+        "text": "x = pi/6 or x = 5pi/6",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}",
+        "decimal": "0.5235987756, 2.617993878",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = 5pi/6",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sin(acos(3/5))",
+      "result": {
+        "typed": "\\sin\\left(\\cos^{-1}\\left(\\frac{3}{5}\\right)\\right)",
+        "text": "4/5",
+        "tex": "\\frac{4}{5}",
+        "decimal": "0.8"
+      }
+    },
+    {
+      "line": "cos(asin(x))",
+      "result": {
+        "typed": "\\cos\\left(\\sin^{-1}\\left(x\\right)\\right)",
+        "text": "sqrt(1 - x^2)",
+        "tex": "\\sqrt{1 - x^{2}}"
+      }
+    },
+    {
+      "line": "tan(acos(x))",
+      "result": {
+        "typed": "\\tan\\left(\\cos^{-1}\\left(x\\right)\\right)",
+        "text": "sqrt(1 - x^2)/x",
+        "tex": "\\frac{\\sqrt{1 - x^{2}}}{x}"
+      }
+    },
+    {
+      "line": "sin(2atan(1/3))",
+      "result": {
+        "typed": "\\sin\\left(2 \\tan^{-1}\\left(\\frac{1}{3}\\right)\\right)",
+        "text": "3/5",
+        "tex": "\\frac{3}{5}",
+        "decimal": "0.6"
+      }
+    },
+    {
+      "line": "cos(asin(3/5) + acos(5/13))",
+      "result": {
+        "typed": "\\cos\\left(\\sin^{-1}\\left(\\frac{3}{5}\\right) + \\cos^{-1}\\left(\\frac{5}{13}\\right)\\right)",
+        "text": "-16/65",
+        "tex": "-\\frac{16}{65}",
+        "decimal": "-0.2461538462"
+      }
+    },
+    {
+      "line": "sin(asin(x))",
+      "result": {
+        "typed": "\\sin\\left(\\sin^{-1}\\left(x\\right)\\right)",
+        "text": "x",
+        "tex": "x"
+      }
+    },
+    {
+      "line": "tan(asin(1/3))",
+      "result": {
+        "typed": "\\tan\\left(\\sin^{-1}\\left(\\frac{1}{3}\\right)\\right)",
+        "text": "sqrt(2)/4",
+        "tex": "\\frac{\\sqrt{2}}{4}",
+        "decimal": "0.3535533906"
+      }
+    },
+    {
+      "line": "cos(2asin(x))",
+      "result": {
+        "typed": "\\cos\\left(2 \\sin^{-1}\\left(x\\right)\\right)",
+        "text": "1 - 2x^2",
+        "tex": "1 - 2x^{2}"
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, x > 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A system needs equations, such as x + y = 5, x - y = 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "solve(asin(x) + acos(x) = 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "solve(sin(x°) = 1/2, 0 <= x < 360)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x^{\\circ}\\right) = \\frac{1}{2}, 0 \\le x < 360\\right)",
+        "text": "x = 30 or x = 150",
+        "tex": "x = 30 \\text{ or } x = 150",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "pi*x/180 = 2pi*n + pi/6 or pi*x/180 = 2pi*n + 5pi/6",
+            "tex": "\\frac{\\pi x}{180} = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } \\frac{\\pi x}{180} = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by pi/180.",
+            "text": "x = 360n + 30",
+            "tex": "x = 360n + 30"
+          },
+          {
+            "say": "Divide both sides by pi/180.",
+            "text": "x = 360n + 150",
+            "tex": "x = 360n + 150"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = 30 or x = 150",
+            "tex": "x = 30 \\text{ or } x = 150"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) >= 1/2, 0 <= x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A system needs equations, such as x + y = 5, x - y = 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 2pi >= x > 0)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x\\right) = \\frac{1}{2}, 2 \\pi \\ge x > 0\\right)",
+        "text": "x = pi/6 or x = 5pi/6",
+        "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}",
+        "decimal": "0.5235987756, 2.617993878",
+        "steps": [
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Put in whole numbers for n, and keep what is in the range for x.",
+            "text": "x = pi/6 or x = 5pi/6",
+            "tex": "x = \\frac{\\pi}{6} \\text{ or } x = \\frac{5 \\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 2 <= x < 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A range needs two numbers, the smaller one first.",
+        "hint": "An example: 0 <= x < 2pi."
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 0 <= x < 5000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "There are too many solutions in that range.",
+        "hint": "Take a shorter one."
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 + sin(x)cos(2x) = cos(x)^3 + 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "solve(x + y = 2, 0 <= x < 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The value of y is not known.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "solve(cos(x)=0, 0<x<inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A range needs two numbers, the smaller one first.",
+        "hint": "An example: 0 <= x < 2pi."
+      }
+    },
+    {
+      "line": "solve(2sin(3x + 1) + cos(3x + 1) = 1/2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "solve(sin(x) = 1/2, 0 <= x < 2pi, x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "solve takes an equation and the letter to solve for.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "solve(1/sin(x) > 2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\frac{1}{\\sin\\left(x\\right)} > 2\\right)",
+        "text": "2pi*n < x < 2pi*n + pi/6 or 2pi*n + 5pi/6 < x < 2pi*n + pi",
+        "tex": "2 \\pi n < x < 2 \\pi n + \\frac{\\pi}{6} \\text{ or } 2 \\pi n + \\frac{5 \\pi}{6} < x < 2 \\pi n + \\pi",
+        "steps": [
+          {
+            "say": "Bring everything to one side, over one denominator.",
+            "text": "(1 - 2sin(x))/sin(x) = 0",
+            "tex": "\\frac{1 - 2 \\sin\\left(x\\right)}{\\sin\\left(x\\right)} = 0"
+          },
+          {
+            "say": "A fraction is zero when its top is zero.",
+            "text": "1 - 2sin(x) = 0",
+            "tex": "1 - 2 \\sin\\left(x\\right) = 0"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "-2sin(x) = -1",
+            "tex": "-2 \\sin\\left(x\\right) = -1"
+          },
+          {
+            "say": "Divide both sides by -2.",
+            "text": "sin(x) = 1/2",
+            "tex": "\\sin\\left(x\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "solve(tan(x)^2 <= 3, -pi/2 < x < pi/2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan^{2}\\left(x\\right) \\le 3, -\\frac{\\pi}{2} < x < \\frac{\\pi}{2}\\right)",
+        "text": "-pi/3 <= x <= pi/3",
+        "tex": "-\\frac{\\pi}{3} \\le x \\le \\frac{\\pi}{3}",
+        "steps": [
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "tan(x) = ±sqrt(3)",
+            "tex": "\\tan\\left(x\\right) = \\pm \\sqrt{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n - pi/3",
+            "tex": "x = \\pi n - \\frac{\\pi}{3}"
+          },
+          {
+            "say": "tan repeats, so n can be any whole number.",
+            "text": "x = pi*n + pi/3",
+            "tex": "x = \\pi n + \\frac{\\pi}{3}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tan(asin(3/5) + atan(1))",
+      "result": {
+        "typed": "\\tan\\left(\\sin^{-1}\\left(\\frac{3}{5}\\right) + \\tan^{-1}\\left(1\\right)\\right)",
+        "text": "7",
+        "tex": "7"
+      }
+    },
+    {
+      "line": "sin(asin(1/3) + acos(1/4))",
+      "result": {
+        "typed": "\\sin\\left(\\sin^{-1}\\left(\\frac{1}{3}\\right) + \\cos^{-1}\\left(\\frac{1}{4}\\right)\\right)",
+        "text": "1/12 + sqrt(30)/6",
+        "tex": "\\frac{1}{12} + \\frac{\\sqrt{30}}{6}",
+        "decimal": "0.9962042625"
+      }
+    },
+    {
+      "line": "sin(12atan(1/2))",
+      "result": {
+        "typed": "\\sin\\left(12 \\tan^{-1}\\left(\\frac{1}{2}\\right)\\right)",
+        "text": "-10296/15625",
+        "tex": "-\\frac{10296}{15625}",
+        "decimal": "-0.658944"
+      }
+    },
+    {
+      "line": "sin(200atan(1/2))",
+      "result": {
+        "typed": "\\sin\\left(200 \\tan^{-1}\\left(\\frac{1}{2}\\right)\\right)",
+        "text": "sin(200atan(1/2))",
+        "tex": "\\sin\\left(200 \\tan^{-1}\\left(\\frac{1}{2}\\right)\\right)",
+        "decimal": "-0.9986201694"
+      }
+    },
+    {
+      "line": "2.5sin(pi/6*t) + 4 >= 5.25, 0 <= t < 24",
+      "result": {
+        "typed": "2.5 \\sin\\left(\\frac{\\pi}{6}t\\right) + 4 \\ge 5.25,\\; 0 \\le t < 24",
+        "text": "1 <= t <= 5 or 13 <= t <= 17",
+        "tex": "1 \\le t \\le 5 \\text{ or } 13 \\le t \\le 17",
+        "steps": [
+          {
+            "say": "Subtract 4 from both sides.",
+            "text": "5sin(pi*t/6)/2 = 5/4",
+            "tex": "\\frac{5 \\sin\\left(\\frac{\\pi t}{6}\\right)}{2} = \\frac{5}{4}"
+          },
+          {
+            "say": "Divide both sides by 5/2.",
+            "text": "sin(pi*t/6) = 1/2",
+            "tex": "\\sin\\left(\\frac{\\pi t}{6}\\right) = \\frac{1}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "pi*t/6 = 2pi*n + pi/6 or pi*t/6 = 2pi*n + 5pi/6",
+            "tex": "\\frac{\\pi t}{6} = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } \\frac{\\pi t}{6} = 2 \\pi n + \\frac{5 \\pi}{6}"
+          },
+          {
+            "say": "Divide both sides by pi/6.",
+            "text": "t = 12n + 1",
+            "tex": "t = 12n + 1"
+          },
+          {
+            "say": "Divide both sides by pi/6.",
+            "text": "t = 12n + 5",
+            "tex": "t = 12n + 5"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
       "line": "solve(tan(x) = sin(x)/cos(x))",
       "result": {
         "typed": "\\operatorname{solve}\\left(\\tan\\left(x\\right) = \\frac{\\sin\\left(x\\right)}{\\cos\\left(x\\right)}\\right)",
@@ -14466,8 +16454,8 @@
       "line": "solve(sin(x)^2 = 1)",
       "result": {
         "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) = 1\\right)",
-        "text": "x = 2pi*n - pi/2 or x = 2pi*n + pi/2",
-        "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{2}",
+        "text": "x = pi*n + pi/2",
+        "tex": "x = \\pi n + \\frac{\\pi}{2}",
         "steps": [
           {
             "say": "Take the square root of both sides. There are two: plus and minus.",
@@ -14483,6 +16471,11 @@
             "say": "sin repeats, so n can be any whole number.",
             "text": "x = 2pi*n + pi/2",
             "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          },
+          {
+            "say": "Angles that are half a turn apart go on one line.",
+            "text": "x = pi*n + pi/2",
+            "tex": "x = \\pi n + \\frac{\\pi}{2}"
           }
         ],
         "note": "n is any whole number."
@@ -15543,8 +17536,8 @@
       "line": "solve(sin(pi-x)=1/2)",
       "result": {
         "typed": "\\operatorname{solve}\\left(\\sin\\left(\\pi - x\\right) = \\frac{1}{2}\\right)",
-        "text": "x = pi/6 - 2pi*n or x = 5pi/6 - 2pi*n",
-        "tex": "x = \\frac{\\pi}{6} - 2 \\pi n \\text{ or } x = \\frac{5 \\pi}{6} - 2 \\pi n",
+        "text": "x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6",
+        "tex": "x = 2 \\pi n + \\frac{\\pi}{6} \\text{ or } x = 2 \\pi n + \\frac{5 \\pi}{6}",
         "steps": [
           {
             "say": "sin repeats, so n can be any whole number.",
@@ -15579,8 +17572,8 @@
       "line": "solve(cos(x+pi)=0)",
       "result": {
         "typed": "\\operatorname{solve}\\left(\\cos\\left(x + \\pi\\right) = 0\\right)",
-        "text": "x = pi*n - pi/2",
-        "tex": "x = \\pi n - \\frac{\\pi}{2}",
+        "text": "x = pi*n + pi/2",
+        "tex": "x = \\pi n + \\frac{\\pi}{2}",
         "steps": [
           {
             "say": "cos repeats, so n can be any whole number.",
@@ -17488,6 +19481,253 @@
     }
   ],
   "answers": [
+    {
+      "call": [
+        "asin(sqrt(3)/2)",
+        "pi/3",
+        "simplest"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "asin(sin(3pi/4))",
+        "pi/4",
+        "simplest"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "cos(asin(8/17))",
+        "15/17",
+        "simplest"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "asin(1/3)",
+        "asin(1/3)",
+        "simplest"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = asin(1/2)",
+        "x = pi/6",
+        "simplest"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sin(pi/7)",
+        "sin(pi/7)",
+        "simplest"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "tan(acos(x))",
+        "sqrt(1 - x^2)/x",
+        "simplest"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sqrt(1 - x^2)/x",
+        "tan(acos(x))",
+        "simplest"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "pi - asin(1/3)",
+        "pi - asin(1/3)",
+        "simplest"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/3 + 2pi n or x = 5pi/3 + 2pi n",
+        "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/3 + 2pi*k or x = -pi/3 + 2pi*k",
+        "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/3 + pi*n",
+        "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = pi/3 + 2pi*n",
+        "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = ±pi/3 + 360°n",
+        "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "5pi/4 + n pi",
+        "x = pi*n + pi/4"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/4 + 2pi*n or x = 5pi/4 + 2pi n",
+        "x = pi*n + pi/4"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/4 + pi/2*n",
+        "x = pi*n + pi/4"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = pi/4 - pi*n",
+        "x = pi*n + pi/4"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/4",
+        "x = pi*n + pi/4"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "y = pi/4 + pi n",
+        "x = pi*n + pi/4"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "3n + 2",
+        "3n - 1"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "2n + 1",
+        "2n - 1"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = atan(5) + pi*(n + 1)",
+        "x = pi*n + atan(5)"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = asin(2/3) + 2pi n or x = pi - asin(2/3) + 2pi n",
+        "x = 2pi*n + pi - asin(2/3) or x = 2pi*n + asin(2/3)"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = asin(2/3) + 2pi n or x = -asin(2/3) + 2pi n",
+        "x = 2pi*n + pi - asin(2/3) or x = 2pi*n + asin(2/3)"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "13pi/6 + 2pi n < x < 17pi/6 + 2pi n",
+        "2pi*n + pi/6 < x < 2pi*n + 5pi/6"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "13pi/6 + 2pi n <= x < 17pi/6 + 2pi n",
+        "2pi*n + pi/6 < x < 2pi*n + 5pi/6"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "pi/6 + pi n < x < 5pi/6 + pi n",
+        "2pi*n + pi/6 < x < 2pi*n + 5pi/6"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "2pi n < x < pi/2 + 2pi n or pi + 2pi n < x < 3pi/2 + 2pi n",
+        "pi*n < x < pi*n + pi/2"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "pi n < x < pi/2 + pi n",
+        "2pi*n < x < 2pi*n + pi/2 or 2pi*n + pi < x < 2pi*n + 3pi/2"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = pi/6 + 2pi n/1000 or x = pi/7 + 2pi*n/997",
+        "x = pi*n + pi/4"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = n pi/2",
+        "x = pi*n or x = pi*n + pi/2"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "pi n, pi/2 + pi n",
+        "x = pi*n/2"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = 2pi*n/3 or x = 2pi*n/5",
+        "x = 2pi*n/5 or x = 2pi*n/3 or x = 2pi*n"
+      ],
+      "result": "right"
+    },
     {
       "call": [
         "0.5",

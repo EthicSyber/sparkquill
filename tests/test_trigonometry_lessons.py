@@ -33,6 +33,8 @@ LINES = {
     "24.9": "cos(120°) - 2cos(60°)", "24.10": "1", "27.8": "3/5*12/13 + 4/5*5/13", "28.8": "3/5*12/13 + 4/5*5/13", "28.9": "4/5*12/13 - 3/5*5/13", "29.3": "(2 + 3)/(1 - 2*3)", "29.4": "(1/2 + 1/3)/(1 - 1/2*1/3)",
     "29.5": "(5 - 2)/(1 + 5*2)", "29.8": "-atan((2 + 3)/(1 - 2*3))", "29.9": "90°", "31.1": "(1 - 1/8)/2", "31.2": "(1 - 1/5)/2", "31.6": "period(jointrig(cos(x)^2))", "31.7": "amplitude(jointrig(6sin(x)^2))", "31.8": "midline(jointrig(6sin(x)^2))",
     "32.3": "sqrt((1 - 7/25)/2)", "32.4": "sqrt((1 + 7/25)/2)", "32.5": "sqrt((1 + 1/8)/2)", "32.6": "-sqrt((1 - 1/8)/2)", "32.7": "(4/5)/(1 - 3/5)", "33.8": "306 - 300", "33.9": "440 - 3",
+    "35.7": "1", "35.8": "asin(1)", "35.9": "1/2", "36.9": "atan(sqrt(3)) + pi", "44.8": "amplitude(8sin(x) + 6cos(x))", "46.1": "3cos(pi/6*4) + 8", "46.2": "3", "46.4": "14 - 10", "46.5": "15/pi*acos(-1/2)", "46.6": "30 - 2*10", "46.7": "15/pi*acos(-1)",
+    "46.8": "asin(20/40)/2", "46.9": "asin(1)/(100pi)",
     "34.1": "amplitude(8sin(x) + 6cos(x))", "34.2": "amplitude(onewave(2sin(x) - 5cos(x)))", "34.7": "10 + sqrt(3^2 + 4^2)", "34.8": "sqrt(15^2 - 9^2)", "23.1": "1/4", "23.2": "1/50", "23.3": "1/period(sin(600pi*t))", "23.4": "2pi*100", "23.5": "440*2^2",
 }
 #: Waves that a problem asks for: the name, and the amplitude, period, shift, midline, highest and lowest value.
@@ -41,17 +43,23 @@ FORMULAS = {
     "19.5": "cos(x): 4, 8, 2 to the right, y = 5, 9, 1", "19.8": "cos(x): 4, 8, none, y = 6, 10, 2", "19.9": "sin(x): 3, 4pi, none, y = 0, 3, -3",
     "22.3": "cos(t): 3/2, 3, none, y = 5/2, 4, 1", "22.6": "cos(t): 14, 24, 15 to the right, y = 24, 38, 10",
 }
-FUNCTION = re.compile(r"\\(sin|cos|tan|sec|csc|cot)(?![a-z])(\^\d)?\s*")
+FUNCTION = re.compile(r"\\(a?sin|a?cos|a?tan|sec|csc|cot)(?![a-z])(\^\d)?\s*")
 #: A name that is defined, not calculated: s = r theta.
-NAME = re.compile(r"\s*([Aabcfhksvxyr]|w|u|d(\^2)?)\s*")
+NAME = re.compile(r"\s*([Aabcfhknstvxyr]|w|u|d(\^2)?)\s*")
 #: One function of an angle that isn't known: it has a value only where the lesson gives one.
 GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(([^()]*(?<![a-z])[abwx](?![a-z])[^()]*|\(a\)/\(2\))\)(\^2)?\s*")
 #: Equations about one angle, and names with numbers.
 ABOUT_ONE = {r"\sin 2x = 2\sin x", r"\sin^2 x + \cos^2 x = 1 ", r"-1 = 1", "a + b = p", "a - b = q", r"1 + m_1 m_2 = 0", "m_1 m_2 = -1", r"\tan a \tan b = 1", r"a\sin x + b\cos x = r\sin(x + \theta)",
-             r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
+             r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25",
+             r"\frac{\sin x}{\tan x} = 1", r"a\sin x = b\cos x", r"3\sin x + 4\cos x = 6", r"2x = 90^\circ", r"g \approx 9.8"}
 ORDINALS = ("first", "second", "third", "fourth")
 #: Angles in every quadrant, with a radius, a time and an angular speed.
 PLACES = [{"w": w, "u": 1.3 + w / 7, "a": 0.8 - w / 3, "b": 0.3 + w / 5, "p": 1.1 - w, "q": 2 + w / 2, "v": 3 + w, "g": 9.8, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
+#: Numbers that an inverse sine takes in.
+SMALL = [{**p, "x": x} for p, x in zip(PLACES, (0.35, -0.8, 0.1, 0.92, -0.45))]
+#: The first lesson about equations that you solve, and those of the unit.
+SOLVING, UNIT_4 = 39, range(35, 47)
+LETTER = r"(?<![a-z]){}(?![a-z])"
 
 
 def closing(text: str, start: int) -> int:
@@ -67,6 +75,7 @@ def closing(text: str, start: int) -> int:
 def plain(tex: str) -> str:
     """One side of an equation as a line for the math tools: theta is w, and omega is u."""
     tex = re.sub(r"\\(left|right|q?quad)(?![a-z])", "", tex).replace("&", "").replace(r"\dfrac", r"\frac")
+    tex = re.sub(r"\\(sin|cos|tan)\^\{-1\}", r"\\a\1 ", tex).replace(r"\le", "<=").replace(r"\ge", ">=")
     tex = re.sub(r"\^(\\circ|\{\\circ\})", "°", tex).replace(r"\theta", " w ").replace(r"\omega", " u ")
     before = None
     while before != tex:
@@ -74,8 +83,8 @@ def plain(tex: str) -> str:
         tex = re.sub(r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)", re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex))
     tex = tex.replace(r"\pi", " pi ").replace(r"\cdot", "*").replace(r"\div", "/")
     while m := FUNCTION.search(tex):
-        if tex[m.end()] == "(":
-            end = closing(tex, m.end())
+        if opening := re.compile(r"(sqrt)?\(").match(tex, m.end()):
+            end = closing(tex, opening.end() - 1)
         else:
             end = re.compile(r"[\d.]*(°|(\s*(pi|[a-z])(?![a-z]))*)").match(tex, m.end()).end()
         inside = tex[m.end():end].strip()
@@ -102,6 +111,53 @@ def check_rounding(line: str, said: str, where: str) -> None:
     assert abs(value(line) - float(said)) <= 0.5001 * 10 ** -len(said.strip().partition(".")[2]), f"{where}: {line} is {value(line)}, not {said}"
 
 
+def linear(line: str, letter: str) -> tuple[float, float]:
+    """``k*x + m`` as m and k."""
+    start = value(line, {letter: 0})
+    return start, value(line, {letter: 1}) - start
+
+
+def points(tex: str, end: float) -> list[float]:
+    """The numbers from 0 to ``end`` that make an equation true, or that a line such as ``x = pi/6 + 2pi*n`` describes."""
+    found = []
+    for part in tex.split(r"\text{ or }"):
+        left, right = (plain(s) for s in part.split("="))
+        letter = "t" if re.search(LETTER.format("t"), left) else "x"
+        if re.search("sin|cos|tan|sec|csc|cot", left):
+            text = run(f"solve({left} = {right}, 0 <= {letter} < {end})").text
+            found += [] if text == "no solution" else [value(p.split("=")[1]) for p in text.split(" or ")]
+        else:
+            (start, k), (first, step) = linear(left, letter), linear(right, "n")
+            found += [x for n in (range(-60, 60) if step else (0,)) if -1e-9 <= (x := (first + n * step - start) / k) < end - 1e-9]
+    return sorted({round(x, 6): x for x in found}.values())
+
+
+def is_same_set(a: list[float], b: list[float]) -> bool:
+    return len(a) == len(b) and all(abs(x - y) < 1e-6 for x, y in zip(a, b))
+
+
+def is_open(tex: str) -> bool:
+    """Whether this is an equation to solve, and none that's always true."""
+    sides = [plain(s) for s in tex.split("=")]
+    if len(sides) != 2 or not re.search(r"(?<![a-z\\])[xtu](?![a-z])", tex) or NAME.fullmatch(sides[0]):
+        return False
+    return not all(is_near(*(value(s, p) for s in sides)) for p in SMALL)
+
+
+def check_solving(block: str, where: str) -> None:
+    """Every line of a worked equation has the same solutions as the one before."""
+    before, group, name = None, [], ""
+    lines = [line for line in rows(block) if "=" in line]
+    end = 24 if re.search(LETTER.format("t"), re.sub(r"\\[a-z]+", " ", block)) else 2 * math.pi
+    for line in [*lines, None]:
+        left = line and plain(line.split("=")[0])
+        if left != name or line is None or re.search("sin|cos|tan", left):
+            assert before is None or not group or is_same_set(before, sorted(group)), f"{where}: {name} {before} {group}"
+            before, group, name = group and sorted(group) or before, [], left
+        if line:
+            group += points(line, end)
+
+
 def check_chain(tex: str, where: str) -> None:
     """All sides of ``a = b = c`` have the same value, whatever the angle is."""
     chain, *about = tex.split(r"\approx")
@@ -110,7 +166,10 @@ def check_chain(tex: str, where: str) -> None:
         sides = [s for s in sides if not NAME.fullmatch(s)]
     if any(not re.search(r"(?<![a-z])[a-z](?![a-z])", s) for s in sides):
         sides = [s for s in sides if not GIVEN.fullmatch(s)]
-    for place in PLACES:
+    if int(where[:2]) >= SOLVING and len(sides) == 2 and is_open(tex):
+        assert "=" in run(f"solve({sides[0]} = {sides[1]})").text, f"{where}: {tex} has no solution"
+        return
+    for place in SMALL if int(where[:2]) in UNIT_4 else PLACES:
         for a, b in zip(sides, sides[1:]):
             assert is_near(value(a, place), value(b, place)), f"{where}: {a} is not {b}"
     if about and sides:
@@ -123,8 +182,8 @@ def is_claim(tex: str) -> bool:
 
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_formula_is_true(path):
-    text = re.sub(r"^```(?!math).*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
-    text = re.sub(r"Is \$`[^`]+`\$ an identity\?", "", text)
+    text = re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
+    text = re.sub(r"Is \$`[^`]+`\$ an identity\?|How many solutions does \$`[^`]+`\$", "", text)
     for tex in INLINE.findall(BLOCK.sub("", text)):
         if is_claim(tex):
             check_chain(tex, path.name)
@@ -133,6 +192,9 @@ def test_every_formula_is_true(path):
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_worked_line_follows(path):
     for block in BLOCK.findall(path.read_text(encoding="utf-8")):
+        if int(path.name[:2]) >= SOLVING and r"\\" in block and is_open(rows(block)[0]):
+            check_solving(block, path.name)
+            continue
         before, left = None, ""
         for line in rows(block):
             if line.startswith("&="):  # it goes on from the end of the line above
@@ -227,6 +289,42 @@ def check_identity(problem: str, asked: list[str], answer: str, first: str) -> b
     return True
 
 
+def holds(line: str, place: dict[str, float]) -> bool:
+    """Whether an inequality such as ``sin(x) > 1/2`` or ``0 <= x < pi`` is true."""
+    parts = re.split(r"\s*(<=|>=|<|>)\s*", line)
+    numbers = [value(p, place) for p in parts[::2]]
+    return all({"<": a < b - 1e-9, "<=": a <= b + 1e-9, ">": a > b + 1e-9, ">=": a >= b - 1e-9}[op] for a, op, b in zip(numbers, parts[1::2], numbers[1:]))
+
+
+def check_equation(key: str, problem: str, asked: list[str], answer: str, first: str) -> bool:
+    """Problems about inverse functions and equations. False when no rule fits."""
+    if problem.startswith("What is"):
+        assert check_answer(first, run(plain(asked[0])).text, "simplest") == "right", f"{key}: it's {run(plain(asked[0])).text}"
+    elif "without trigonometry" in problem:
+        assert not re.search("sin|cos|tan", first) and all(is_near(value(plain(asked[0]), p), value(first, p)) for p in SMALL), problem
+    elif problem.startswith("How many solutions"):
+        end = value(plain(asked[1].split("<")[-1])) if len(asked) == 2 else value(plain(asked[1])) if len(asked) > 2 else 2 * math.pi
+        assert len(points(asked[0], end)) == int(first), problem
+    elif re.match("Find all solutions of|Solve", problem):
+        said = INLINE.findall(re.match(r"\$`[^`]+`\$( or \$`[^`]+`\$)*", answer)[0])
+        end = value(plain(asked[1].split("<")[-1])) if len(asked) > 1 else 4 * math.pi
+        assert len(asked) == 1 or re.match(r"0 \\le [xt] < ", asked[1]), problem
+        if "=" in asked[0]:
+            found = points(r"\text{ or }".join(said), end)
+            assert is_same_set(found, want := points(asked[0], end)), f"{key}: it's {want}, not {found}"
+            assert len(asked) == 1 or not any(re.search(LETTER.format("n"), s) for s in said), f"{key}: one stretch needs no n"
+        else:
+            assert run(f"solve({plain(asked[0])}{', ' + plain(asked[1]) if len(asked) > 1 else ''})").text != "no solution"
+            ends = [value(p, {"n": 0}) for s in said for p in re.split("[<>]=?", plain(s)) if not re.search(LETTER.format("x"), p)]
+            for x in (0, *(k * end / 97 for k in range(1, 97)), *(e for e in ends if 0 <= e < end)):
+                is_said = any(holds(plain(s), {"x": x, "n": n}) for s in said for n in ((-1, 0, 1, 2, 3) if len(asked) == 1 else (0,)))
+                has_value = "tan" not in asked[0] or abs(math.cos(x)) > 1e-6
+                assert is_said == (has_value and holds(plain(asked[0]), {"x": x})), f"{key}: {x}"
+    else:
+        return False
+    return True
+
+
 def check_practice(key: str, problem: str, answer: str, before: str = "") -> bool:
     """Work out one practice problem. False when no rule fits."""
     asked, said = ([f.split(r"\approx")[0] for f in INLINE.findall(t)] for t in (problem, answer))
@@ -248,6 +346,8 @@ def check_practice(key: str, problem: str, answer: str, before: str = "") -> boo
         return check_wave(key, problem, asked, answer, first)
     if int(key.split(".")[0]) in range(24, 35) and r"\theta" not in problem:
         return check_identity(problem, asked, answer, first)
+    if int(key.split(".")[0]) in UNIT_4:
+        return check_equation(key, problem, asked, answer, first)
     words = re.match(r"(?:The )?(first|second|third|fourth)\b", answer, re.I)
     if words and "is $`\\theta`$" in problem:  # two signs lead to a quadrant
         signs = {m[1]: m[2] for m in re.finditer(r"\\(sin|cos|tan) \\theta`\$ is (positive|negative)", problem)}
@@ -316,7 +416,11 @@ def test_the_checks_can_fail():
                                  ("5.9", "$`\\cos \\theta`$ is negative and $`\\sin \\theta`$ is positive. In which quadrant is $`\\theta`$?", "The third.")]:
         with pytest.raises(AssertionError):
             check_practice(key, problem, answer)
-    for key, problem, answer in [("24.1", "Is $`\\cos 2x = 2\\cos x`$ an identity?", "Yes."), ("25.1", "Simplify $`1 - \\sin^2 x`$.", "$`1 - \\sin^2 x`$"), ("26.1", "Prove $`\\sin 2x = 2\\sin x`$.", "$`\\sin 2x = \\sin x + \\sin x = 2\\sin x`$"),
+    for key, problem, answer in [("37.4", "What is $`\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)`$?", "$`\\frac{2\\pi}{3}`$"), ("38.7", "Write $`\\sin(\\cos^{-1} x)`$ without trigonometry.", "$`1 - x`$"),
+                                 ("39.1", "Find all solutions of $`\\sin x = \\frac{1}{2}`$.", "$`x = \\frac{\\pi}{6} + 2\\pi n`$"), ("40.4", "Find all solutions of $`\\cos x = \\frac{1}{2}`$.", "$`x = \\frac{\\pi}{3} + \\pi n`$"),
+                                 ("41.3", "Solve $`\\cos 2x = \\frac{1}{2}`$ for $`0 \\le x < 2\\pi`$.", "$`x = \\frac{\\pi}{6}`$ or $`x = \\frac{5\\pi}{6}`$"), ("42.9", "How many solutions does $`\\sin x = 4`$ have?", "$`1`$"),
+                                 ("45.1", "Solve $`\\sin x > \\frac{1}{2}`$ for $`0 \\le x < 2\\pi`$.", "$`\\frac{\\pi}{6} \\le x < \\frac{5\\pi}{6}`$"), ("45.6", "Find all solutions of $`\\tan x > 0`$.", "$`2\\pi n < x < \\frac{\\pi}{2} + 2\\pi n`$"),
+                                 ("24.1", "Is $`\\cos 2x = 2\\cos x`$ an identity?", "Yes."), ("25.1", "Simplify $`1 - \\sin^2 x`$.", "$`1 - \\sin^2 x`$"), ("26.1", "Prove $`\\sin 2x = 2\\sin x`$.", "$`\\sin 2x = \\sin x + \\sin x = 2\\sin x`$"),
                                  ("27.3", "What is $`\\cos 80^\\circ \\cos 20^\\circ + \\sin 80^\\circ \\sin 20^\\circ`$?", "$`\\frac{\\sqrt{3}}{2}`$"), ("31.3", "Write $`\\sin^2 3x`$ without a square.", "$`\\frac{1 - \\cos 3x}{2}`$"), ("33.1", "Write $`\\cos 4x \\cos x`$ as a sum.", "$`\\cos 4x \\cos x`$"),
                                  ("34.5", "Write $`\\sin x - \\cos x`$ as one wave, with a sine.", "$`\\sqrt{2}\\sin\\left(x + \\frac{\\pi}{4}\\right)`$"), ("16.1", "What's the period of $`y = \\sin 5x`$?", "$`\\frac{\\pi}{5}`$"), ("17.3", "By how much is $`y = \\sin(3x - 6)`$ moved to the right?", "$`6`$"), ("20.6", "Which is the first asymptote of $`y = \\tan x`$ to the right of $`x = 2`$?", "$`x = \\frac{\\pi}{2}`$"),
                                  ("18.9", "What's its formula?", "$`y = 2\\cos\\left(\\frac{\\pi}{4}(x + 1)\\right)`$"), ("15.5", "What's the lowest value of $`y = 10 - 4\\sin x`$?", "$`14`$")]:
@@ -324,4 +428,7 @@ def test_the_checks_can_fail():
             check_practice(key, problem, answer)
     for tex in (r"\sin(\pi - \theta) = -\sin \theta", r"\frac{180^\circ}{\pi} \approx 57.4^\circ", r"1000^\circ - 2 \cdot 360^\circ = 290^\circ", r"\sec^2 \theta = 2^2 + 1 = 6"):
         with pytest.raises(AssertionError):
-            check_chain(tex, "wrong")
+            check_chain(tex, "00-wrong")
+    for block in ("2\\sin x &= 1 \\\\\nx &= \\frac{\\pi}{6} + 2\\pi n", "\\sin 2x &= \\cos x \\\\\n\\sin x &= \\frac{1}{2}", "\\cos 2x &= 1 \\\\\n2x &= 2\\pi n \\\\\nx &= 2\\pi n"):
+        with pytest.raises(AssertionError):
+            check_solving(block, "wrong")

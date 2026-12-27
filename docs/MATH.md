@@ -216,6 +216,8 @@ For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` 
 
 `verify(tan(x)^2 + 1 = sec(x)^2)` finds out whether an equation is true for every value. If it is, you see the proof, and if not, a place where the two sides are different. `expandtrig(sin(x + y))` takes sums and multiples of angles apart, `jointrig(sin(x)*cos(x))` turns products into sums, and `onewave(3sin(x) + 4cos(x))` makes one wave out of two.
 
+An equation with sines, cosines or tangents has either no solution or one again and again, so the answer has an `n` in it, which stands for any whole number: `solve(sin(x) = 1/2)` is `x = 2pi*n + pi/6 or x = 2pi*n + 5pi/6`. Give a range to get plain numbers: `solve(sin(2x) = cos(x), 0 <= x < 2pi)`. For degrees, write `solve(sin(x°) = 1/2, 0 <= x < 360)`. Inequalities such as `solve(2sin(x) > 1, 0 <= x < 2pi)` work the same way. `sin(acos(3/5))` and `cos(asin(x))` are worked out without an angle.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

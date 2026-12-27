@@ -3649,6 +3649,1254 @@
       "answer": "B",
       "category": "TR34: Two waves become one",
       "explanation": "$`\\sin x + \\sin(x + \\pi) = 0`$"
+    },
+    {
+      "id": "tr35-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sin^{-1} x`$ ask for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One divided by $`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "The sine of $`-x`$"
+        },
+        {
+          "id": "C",
+          "text": "The sine of $`\\frac{1}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "The angle whose sine is $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR35: Back to the angle",
+      "explanation": "The little -1 marks an inverse function. It's no exponent."
+    },
+    {
+      "id": "tr35-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the whole sine wave have no inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many angles have the same sine"
+        },
+        {
+          "id": "B",
+          "text": "The sine has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "The wave never ends"
+        },
+        {
+          "id": "D",
+          "text": "The sine can be negative"
+        }
+      ],
+      "answer": "A",
+      "category": "TR35: Back to the angle",
+      "explanation": "A function may give only one result, so you have to choose a piece."
+    },
+    {
+      "id": "tr35-q3",
+      "type": "multiple-choice",
+      "prompt": "Which angles can $`\\sin^{-1}`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From 0 to $`\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "From 0 to $`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "From -1 to 1"
+        },
+        {
+          "id": "D",
+          "text": "From $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR35: Back to the angle",
+      "explanation": "On that piece, the sine climbs from -1 to 1 exactly once."
+    },
+    {
+      "id": "tr35-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these does not exist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin^{-1}(-1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin^{-1} 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin^{-1} 1.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 1.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR35: Back to the angle",
+      "explanation": "No angle has a sine larger than 1. The sine of 1.5 radians is fine."
+    },
+    {
+      "id": "tr36-q1",
+      "type": "multiple-choice",
+      "prompt": "Which angles can $`\\cos^{-1}`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From 0 to $`\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "From $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "From 0 to $`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "Every angle"
+        }
+      ],
+      "answer": "A",
+      "category": "TR36: The other two keys",
+      "explanation": "On the upper half of the circle, the cosine takes every value once."
+    },
+    {
+      "id": "tr36-q2",
+      "type": "multiple-choice",
+      "prompt": "What kind of angle is $`\\cos^{-1}(-0.4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A negative one"
+        },
+        {
+          "id": "B",
+          "text": "A blunt one"
+        },
+        {
+          "id": "C",
+          "text": "A sharp one"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't exist"
+        }
+      ],
+      "answer": "B",
+      "category": "TR36: The other two keys",
+      "explanation": "A negative cosine is on the left, and the upper half gives an angle between 90° and 180°."
+    },
+    {
+      "id": "tr36-q3",
+      "type": "multiple-choice",
+      "prompt": "Which numbers can you put into $`\\tan^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only numbers from -1 to 1"
+        },
+        {
+          "id": "B",
+          "text": "Only positive numbers"
+        },
+        {
+          "id": "C",
+          "text": "Every number except 0"
+        },
+        {
+          "id": "D",
+          "text": "Every number"
+        }
+      ],
+      "answer": "D",
+      "category": "TR36: The other two keys",
+      "explanation": "A slope can be as steep as you like."
+    },
+    {
+      "id": "tr36-q4",
+      "type": "multiple-choice",
+      "prompt": "A point is at $`(-1, 2)`$. What do you do with $`\\tan^{-1}(-2)`$ to get its angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Change its sign"
+        },
+        {
+          "id": "B",
+          "text": "Add $`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "Subtract it from $`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR36: The other two keys",
+      "explanation": "The inverse tangent never leaves the right half, and the point is on the left."
+    },
+    {
+      "id": "tr37-q1",
+      "type": "multiple-choice",
+      "prompt": "Which one is true for every $`x`$ that you can put in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin^{-1}(\\sin x) = x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos^{-1}(\\cos x) = x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\tan^{-1}(\\tan x) = x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin(\\sin^{-1} x) = x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR37: There and back",
+      "explanation": "The others only bring you back if the angle was on the chosen piece."
+    },
+    {
+      "id": "tr37-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\sin^{-1}(\\sin 170^\\circ)`$ not 170°?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin 170^\\circ`$ doesn't exist"
+        },
+        {
+          "id": "B",
+          "text": "The sine of 170° is negative"
+        },
+        {
+          "id": "C",
+          "text": "An inverse only works in radians"
+        },
+        {
+          "id": "D",
+          "text": "It has to be between -90° and 90°"
+        }
+      ],
+      "answer": "D",
+      "category": "TR37: There and back",
+      "explanation": "It's 10°, which has the same sine."
+    },
+    {
+      "id": "tr37-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos^{-1}(\\cos(-40^\\circ))`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "40°"
+        },
+        {
+          "id": "B",
+          "text": "-40°"
+        },
+        {
+          "id": "C",
+          "text": "140°"
+        },
+        {
+          "id": "D",
+          "text": "320°"
+        }
+      ],
+      "answer": "A",
+      "category": "TR37: There and back",
+      "explanation": "The cosine doesn't notice the sign, and the answer has to be from 0° to 180°."
+    },
+    {
+      "id": "tr37-q4",
+      "type": "multiple-choice",
+      "prompt": "What do $`\\sqrt{(-3)^2}`$ and $`\\sin^{-1}(\\sin 150^\\circ)`$ have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both don't exist"
+        },
+        {
+          "id": "B",
+          "text": "Both give a negative number"
+        },
+        {
+          "id": "C",
+          "text": "Both give what you put in"
+        },
+        {
+          "id": "D",
+          "text": "You don't get back what you put in"
+        }
+      ],
+      "answer": "D",
+      "category": "TR37: There and back",
+      "explanation": "The first step forgets something, and the inverse makes its own choice."
+    },
+    {
+      "id": "tr38-q1",
+      "type": "multiple-choice",
+      "prompt": "Which triangle do you draw for $`\\cos^{-1}\\frac{5}{13}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opposite side 5, hypotenuse 13"
+        },
+        {
+          "id": "B",
+          "text": "Opposite side 5, adjacent side 13"
+        },
+        {
+          "id": "C",
+          "text": "Adjacent side 13, hypotenuse 5"
+        },
+        {
+          "id": "D",
+          "text": "Adjacent side 5, hypotenuse 13"
+        }
+      ],
+      "answer": "D",
+      "category": "TR38: Draw the triangle",
+      "explanation": "The cosine is the adjacent side over the hypotenuse."
+    },
+    {
+      "id": "tr38-q2",
+      "type": "multiple-choice",
+      "prompt": "How long is the hypotenuse of the triangle for $`\\tan^{-1} x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{1 - x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{1 + x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR38: Draw the triangle",
+      "explanation": "The legs are $`x`$ and 1."
+    },
+    {
+      "id": "tr38-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\cos(\\sin^{-1} x)`$ never negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A root is always positive"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ is never negative"
+        },
+        {
+          "id": "C",
+          "text": "The cosine is never negative"
+        },
+        {
+          "id": "D",
+          "text": "The angle is in the right half"
+        }
+      ],
+      "answer": "D",
+      "category": "TR38: Draw the triangle",
+      "explanation": "From $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$, the cosine is 0 or more."
+    },
+    {
+      "id": "tr38-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin\\left(2\\tan^{-1} 1\\right)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR38: Draw the triangle",
+      "explanation": "$`\\tan^{-1} 1`$ is 45°, and twice that is 90°."
+    },
+    {
+      "id": "tr39-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the $`n`$ in $`x = \\frac{\\pi}{6} + 2\\pi n`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any whole number, also a negative one"
+        },
+        {
+          "id": "B",
+          "text": "The number of solutions"
+        },
+        {
+          "id": "C",
+          "text": "Any real number"
+        },
+        {
+          "id": "D",
+          "text": "A positive whole number only"
+        }
+      ],
+      "answer": "A",
+      "category": "TR39: One value, many angles",
+      "explanation": "Each value of $`n`$ is one solution, some full turns away."
+    },
+    {
+      "id": "tr39-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\sin x = 0.8`$, and the calculator says 53°. What's the second angle in the same turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-53°"
+        },
+        {
+          "id": "B",
+          "text": "233°"
+        },
+        {
+          "id": "C",
+          "text": "127°"
+        },
+        {
+          "id": "D",
+          "text": "307°"
+        }
+      ],
+      "answer": "C",
+      "category": "TR39: One value, many angles",
+      "explanation": "180° minus the first one has the same height."
+    },
+    {
+      "id": "tr39-q3",
+      "type": "multiple-choice",
+      "prompt": "For which $`c`$ does $`\\sin x = c`$ have only one solution in each turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For 0"
+        },
+        {
+          "id": "B",
+          "text": "For 1 and -1"
+        },
+        {
+          "id": "C",
+          "text": "For every $`c`$ above 0"
+        },
+        {
+          "id": "D",
+          "text": "For none"
+        }
+      ],
+      "answer": "B",
+      "category": "TR39: One value, many angles",
+      "explanation": "At the top and at the bottom, the two angles become one."
+    },
+    {
+      "id": "tr39-q4",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`\\sin x = 3`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One in each turn"
+        },
+        {
+          "id": "B",
+          "text": "Two in each turn"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "D",
+      "category": "TR39: One value, many angles",
+      "explanation": "The level line at 3 runs above the wave."
+    },
+    {
+      "id": "tr40-q1",
+      "type": "multiple-choice",
+      "prompt": "$`x = 70^\\circ`$ solves $`\\cos x = c`$. Which angle does so, too?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "110°"
+        },
+        {
+          "id": "B",
+          "text": "-70°"
+        },
+        {
+          "id": "C",
+          "text": "250°"
+        },
+        {
+          "id": "D",
+          "text": "20°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR40: Mirrored, and half a turn",
+      "explanation": "The mirror image below the axis is just as far across."
+    },
+    {
+      "id": "tr40-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is one line enough for all solutions of $`\\tan x = c`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tangent has only one solution"
+        },
+        {
+          "id": "B",
+          "text": "The tangent is never negative"
+        },
+        {
+          "id": "C",
+          "text": "The tangent repeats after a quarter turn"
+        },
+        {
+          "id": "D",
+          "text": "The tangent repeats after half a turn"
+        }
+      ],
+      "answer": "D",
+      "category": "TR40: Mirrored, and half a turn",
+      "explanation": "The line through the origin meets the circle on both sides."
+    },
+    {
+      "id": "tr40-q3",
+      "type": "multiple-choice",
+      "prompt": "Which are all the solutions of $`\\cos x = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{\\pi}{2} + 2\\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\frac{\\pi}{2} + \\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 2\\pi n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR40: Mirrored, and half a turn",
+      "explanation": "The top and the bottom of the circle, half a turn apart."
+    },
+    {
+      "id": "tr40-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`\\csc x = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write $`\\sin x = \\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "Write $`\\sin x = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "Write $`\\cos x = 2`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide by 2"
+        }
+      ],
+      "answer": "A",
+      "category": "TR40: Mirrored, and half a turn",
+      "explanation": "The cosecant is the sine, turned over."
+    },
+    {
+      "id": "tr41-q1",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`\\cos 3x = 0.2`$ have in one turn of $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "TR41: More turns inside",
+      "explanation": "$`3x`$ runs through three turns, with two solutions in each."
+    },
+    {
+      "id": "tr41-q2",
+      "type": "multiple-choice",
+      "prompt": "$`3x = \\frac{\\pi}{2} + 2\\pi n`$. What is $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{6} + 2\\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{2} + \\frac{2\\pi n}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3\\pi}{2} + 6\\pi n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi}{6} + \\frac{2\\pi n}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR41: More turns inside",
+      "explanation": "Every term is divided by 3, the $`2\\pi n`$, too."
+    },
+    {
+      "id": "tr41-q3",
+      "type": "multiple-choice",
+      "prompt": "Someone solves $`\\sin 2x = \\frac{1}{2}`$, finds 30° and 150°, and halves them. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The minus signs"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "The two solutions from the second turn of $`2x`$"
+        },
+        {
+          "id": "D",
+          "text": "A check of the unit"
+        }
+      ],
+      "answer": "C",
+      "category": "TR41: More turns inside",
+      "explanation": "195° and 255° are solutions, too. Write down the full turns before you divide."
+    },
+    {
+      "id": "tr41-q4",
+      "type": "multiple-choice",
+      "prompt": "Which part do you solve for first in $`\\cos\\left(x + \\frac{\\pi}{3}\\right) = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`x`$ alone"
+        },
+        {
+          "id": "B",
+          "text": "The $`\\frac{\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "The cosine of $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "The whole $`x + \\frac{\\pi}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR41: More turns inside",
+      "explanation": "It's 0 or some full turns, and then you subtract the shift."
+    },
+    {
+      "id": "tr42-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first step for $`3\\sin x - 1 = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Get $`\\sin x`$ alone"
+        },
+        {
+          "id": "B",
+          "text": "Take the inverse sine of both sides"
+        },
+        {
+          "id": "C",
+          "text": "Divide by $`\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "Square both sides"
+        }
+      ],
+      "answer": "A",
+      "category": "TR42: Unwrap it first",
+      "explanation": "First the algebra, then the angle."
+    },
+    {
+      "id": "tr42-q2",
+      "type": "multiple-choice",
+      "prompt": "What goes wrong when you divide $`\\sin x \\cos x = \\sin x`$ by $`\\sin x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You get solutions that are false"
+        },
+        {
+          "id": "B",
+          "text": "You lose the solutions with $`\\sin x = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "Nothing goes wrong"
+        },
+        {
+          "id": "D",
+          "text": "The cosine disappears"
+        }
+      ],
+      "answer": "B",
+      "category": "TR42: Unwrap it first",
+      "explanation": "Bring everything to one side and factor instead."
+    },
+    {
+      "id": "tr42-q3",
+      "type": "multiple-choice",
+      "prompt": "With $`u = \\cos x`$, a quadratic equation gives $`u = \\frac{1}{2}`$ and $`u = -4`$. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both give solutions"
+        },
+        {
+          "id": "B",
+          "text": "There's no solution at all"
+        },
+        {
+          "id": "C",
+          "text": "Only $`\\cos x = -4`$ gives solutions"
+        },
+        {
+          "id": "D",
+          "text": "Only $`\\cos x = \\frac{1}{2}`$ gives solutions"
+        }
+      ],
+      "answer": "D",
+      "category": "TR42: Unwrap it first",
+      "explanation": "No cosine is below -1."
+    },
+    {
+      "id": "tr42-q4",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`\\sin^2 x = \\frac{1}{4}`$ have in one turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "category": "TR42: Unwrap it first",
+      "explanation": "The sine is $`\\frac{1}{2}`$ or $`-\\frac{1}{2}`$, with two angles for each."
+    },
+    {
+      "id": "tr43-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the best replacement in $`\\sin^2 x + \\cos x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x = 1 - \\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin^2 x = \\sin 2x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin^2 x = 1 - \\cos^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x = \\sin x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR43: Only one function",
+      "explanation": "Then only cosines are left. Replace the function that has the square."
+    },
+    {
+      "id": "tr43-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\cos 2x`$ stands next to $`\\sin x`$. Which form do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\cos^2 x - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - 2\\sin^2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos^2 x - \\sin^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\cos x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR43: Only one function",
+      "explanation": "It has nothing but sines, just like the rest."
+    },
+    {
+      "id": "tr43-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you solve $`2\\sin x = 5\\cos x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`\\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "Use Pythagoras"
+        },
+        {
+          "id": "C",
+          "text": "Square both sides twice"
+        },
+        {
+          "id": "D",
+          "text": "Divide by $`x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR43: Only one function",
+      "explanation": "You get $`\\tan x = \\frac{5}{2}`$."
+    },
+    {
+      "id": "tr43-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does dividing $`\\sin x = \\cos x`$ by $`\\cos x`$ lose no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cosine is never 0"
+        },
+        {
+          "id": "B",
+          "text": "A quotient is always allowed"
+        },
+        {
+          "id": "C",
+          "text": "The tangent is never 0"
+        },
+        {
+          "id": "D",
+          "text": "Where the cosine is 0, the sine isn't"
+        }
+      ],
+      "answer": "D",
+      "category": "TR43: Only one function",
+      "explanation": "At those places, the two sides are different anyway."
+    },
+    {
+      "id": "tr44-q1",
+      "type": "multiple-choice",
+      "prompt": "You squared both sides of an equation. What do you have to do at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check each solution in the first equation"
+        },
+        {
+          "id": "B",
+          "text": "Take the root of each solution"
+        },
+        {
+          "id": "C",
+          "text": "Double the solutions"
+        },
+        {
+          "id": "D",
+          "text": "Add $`\\pi`$ to each one"
+        }
+      ],
+      "answer": "A",
+      "category": "TR44: Check what comes out",
+      "explanation": "Squaring makes $`-1 = 1`$ true, so false solutions can come in."
+    },
+    {
+      "id": "tr44-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you solve $`\\sin x + \\sqrt{3}\\cos x = 1`$ without squaring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Put $`\\sin x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "Write the left side as one wave"
+        },
+        {
+          "id": "D",
+          "text": "Leave out the root"
+        }
+      ],
+      "answer": "C",
+      "category": "TR44: Check what comes out",
+      "explanation": "It's $`2\\sin\\left(x + \\frac{\\pi}{3}\\right) = 1`$."
+    },
+    {
+      "id": "tr44-q3",
+      "type": "multiple-choice",
+      "prompt": "Does $`3\\sin x + 4\\cos x = 6`$ have a solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because $`3 + 4`$ is more than 6"
+        },
+        {
+          "id": "B",
+          "text": "Yes, two in each turn"
+        },
+        {
+          "id": "C",
+          "text": "Yes, one in each turn"
+        },
+        {
+          "id": "D",
+          "text": "No, the amplitude is only 5"
+        }
+      ],
+      "answer": "D",
+      "category": "TR44: Check what comes out",
+      "explanation": "The amplitude is $`\\sqrt{9 + 16}`$."
+    },
+    {
+      "id": "tr44-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can $`x = \\frac{\\pi}{2}`$ never solve an equation with $`\\tan x`$ in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\tan x`$ is 0 there"
+        },
+        {
+          "id": "B",
+          "text": "$`\\tan x`$ is 1 there"
+        },
+        {
+          "id": "C",
+          "text": "It can, if you check it"
+        },
+        {
+          "id": "D",
+          "text": "$`\\tan x`$ has no value there"
+        }
+      ],
+      "answer": "D",
+      "category": "TR44: Check what comes out",
+      "explanation": "A solution has to make sense in the first equation."
+    },
+    {
+      "id": "tr45-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you start with $`\\cos x > 0.3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Square both sides"
+        },
+        {
+          "id": "B",
+          "text": "Divide by 0.3"
+        },
+        {
+          "id": "C",
+          "text": "Solve $`\\cos x = 0.3`$"
+        },
+        {
+          "id": "D",
+          "text": "Try whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "TR45: Above the line",
+      "explanation": "The wave can only change sides where it meets the line."
+    },
+    {
+      "id": "tr45-q2",
+      "type": "multiple-choice",
+      "prompt": "What do all solutions of $`\\sin x > 0`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0 < x < \\pi + 2\\pi n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi n < x < \\pi + 2\\pi n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi n < x < \\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x > 2\\pi n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR45: Above the line",
+      "explanation": "Both ends move on by full turns."
+    },
+    {
+      "id": "tr45-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does each stretch of $`\\tan x < 0`$ begin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At a zero of the tangent"
+        },
+        {
+          "id": "B",
+          "text": "At the origin"
+        },
+        {
+          "id": "C",
+          "text": "At an asymptote"
+        },
+        {
+          "id": "D",
+          "text": "At a top of the graph"
+        }
+      ],
+      "answer": "C",
+      "category": "TR45: Above the line",
+      "explanation": "The tangent comes up from the asymptote and reaches 0 half a branch later."
+    },
+    {
+      "id": "tr45-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these is true for every $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x > -1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x < 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos x \\ge -1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x > 0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR45: Above the line",
+      "explanation": "At $`\\pi`$, the cosine is exactly -1."
+    },
+    {
+      "id": "tr46-q1",
+      "type": "multiple-choice",
+      "prompt": "The depth of the water is a wave. What kind of question is \"When is it 4 m deep?\"",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An equation with one solution"
+        },
+        {
+          "id": "B",
+          "text": "An equation with several solutions"
+        },
+        {
+          "id": "C",
+          "text": "The value of a function"
+        },
+        {
+          "id": "D",
+          "text": "The period of the wave"
+        }
+      ],
+      "answer": "B",
+      "category": "TR46: When is it deep enough?",
+      "explanation": "The time is unknown, and the wave comes back to the same height."
+    },
+    {
+      "id": "tr46-q2",
+      "type": "multiple-choice",
+      "prompt": "A wave is a cosine with its top at midnight and a period of 12 hours. It's 5 m high at 2 o'clock. When else in the same period?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 4 o'clock"
+        },
+        {
+          "id": "B",
+          "text": "At 10 o'clock"
+        },
+        {
+          "id": "C",
+          "text": "At 8 o'clock"
+        },
+        {
+          "id": "D",
+          "text": "At 14 o'clock"
+        }
+      ],
+      "answer": "B",
+      "category": "TR46: When is it deep enough?",
+      "explanation": "2 hours before the next top is as high as 2 hours after the first one."
+    },
+    {
+      "id": "tr46-q3",
+      "type": "multiple-choice",
+      "prompt": "Your calculator is set to degrees, and the wave is $`\\cos\\left(\\frac{\\pi}{6}t\\right)`$. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The times come out wrong"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, the result is the same"
+        },
+        {
+          "id": "C",
+          "text": "The calculator shows an error"
+        },
+        {
+          "id": "D",
+          "text": "The times get exact"
+        }
+      ],
+      "answer": "A",
+      "category": "TR46: When is it deep enough?",
+      "explanation": "With $`\\pi`$ inside, the angle is in radians."
+    },
+    {
+      "id": "tr46-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find out for how long the water is deep enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the highest depth"
+        },
+        {
+          "id": "B",
+          "text": "From the two times when it's exactly at the limit"
+        },
+        {
+          "id": "C",
+          "text": "From the average depth"
+        },
+        {
+          "id": "D",
+          "text": "From the amplitude"
+        }
+      ],
+      "answer": "B",
+      "category": "TR46: When is it deep enough?",
+      "explanation": "Between them, the wave stays on one side of the limit."
     }
   ]
 }

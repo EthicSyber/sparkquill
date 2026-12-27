@@ -990,6 +990,25 @@ verify(i*x = x) | verify(sin(10x) = 2sin(5x)cos(5x)) | verify(cos(36°) = (1 + s
 onewave(sin(x) + cos(x)) | onewave(sin(x) - sqrt(3)*cos(x) + 2) | onewave(-sin(2x) + cos(2x)) | onewave(-sin(x) - cos(x))
 onewave(5cos(x)) | onewave(-cos(3x)) | onewave(sin(x) + sin(2x)) | onewave(sin(x + pi/3) + cos(x))
 onewave(sin(x) - cos(x - pi/2)) | onewave(tan(x)) | onewave(2sin(pi*t) - 5cos(pi*t)) | solve(sin(2x) = 2sin(x)cos(x))
+solve(sin(x) = 1/2) | solve(2sin(x)^2 - sin(x) - 1 = 0) | solve(sin(2x) = cos(x)) | solve(cos(2x) = sin(x))
+solve(sin(x) + cos(x) = 1) | solve(sin(x)^2 = 1/4) | solve(tan(x)^2 = 3) | solve(3sin(x) + 4cos(x) = 5)
+solve(3sin(x) + 4cos(x) = 2) | solve(sin(x) = cos(x)) | solve(sin(x)tan(x) = sin(x)) | solve(2sin(x)tan(x) = 3)
+solve(sin(5x) = cos(2x)) | solve(cos(4x) = cos(x)) | solve(sin(3x) + sin(x) = 0) | solve(tan(3x) = tan(x)) | solve(tan(x) = cot(x))
+solve(sin(x)^2 + 3sin(x)cos(x) = 4cos(x)^2) | solve(sin(x)cos(x) = 1/4) | solve(sin(x)^2 - sin(x)cos(x) = 1)
+solve(cos(x)^2 = 1 + sin(x)) | solve(sec(x) + tan(x) = 1) | solve(sin(x/2) = cos(x)) | solve(cos(x) + cos(2x) + cos(3x) = 0)
+solve(1 + cos(x) = sin(x)) | solve(sin(x)^2 + cos(x) = 5) | solve(sin(pi*x/3) = cos(pi*x/3)) | solve(sin(x) = x)
+solve(sin(x) = 1/2, 0 <= x < 2pi) | solve(cos(2x) = 1/2, 0 <= x < 2pi) | solve(sin(2x) = cos(x), 0 <= x < 2pi)
+solve(sin(x) = 0.3, 0 <= x < 2pi) | solve(3cos(pi/6*t) + 5 = 6.5, 0 <= t < 24) | solve(sin(x) = 1/2, 0 <= x < 360deg)
+solve(x^2 = 4, 0 <= x < 5) | solve(2sin(x) > 1) | solve(2sin(x) > 1, 0 <= x < 2pi) | solve(cos(x) >= 1/2) | solve(tan(x) < 1)
+solve(tan(x) >= 1, 0 <= x < 2pi) | solve(sin(x)^2 >= 0) | solve(sin(x) >= -1) | solve(sin(x) > -1) | solve(sin(x) <= -1)
+solve(sin(2x) < cos(x), 0 <= x <= 2pi) | solve(cos(x) < 3) | solve(x^2 > 4, 0 <= x < 5) | sin(x) = 1/2, 0 <= x < 2pi | sin(acos(3/5))
+cos(asin(x)) | tan(acos(x)) | sin(2atan(1/3)) | cos(asin(3/5) + acos(5/13)) | sin(asin(x)) | tan(asin(1/3)) | cos(2asin(x))
+solve(sin(x) = 1/2, x > 3) | solve(asin(x) + acos(x) = 1) | solve(sin(x°) = 1/2, 0 <= x < 360) | solve(sin(x) >= 1/2, 0 <= x)
+solve(sin(x) = 1/2, 2pi >= x > 0) | solve(sin(x) = 1/2, 2 <= x < 1) | solve(sin(x) = 1/2, 0 <= x < 5000)
+solve(sin(x)^2 + sin(x)cos(2x) = cos(x)^3 + 1) | solve(x + y = 2, 0 <= x < 5) | solve(cos(x)=0, 0<x<inf)
+solve(2sin(3x + 1) + cos(3x + 1) = 1/2) | solve(sin(x) = 1/2, 0 <= x < 2pi, x) | solve(1/sin(x) > 2)
+solve(tan(x)^2 <= 3, -pi/2 < x < pi/2) | tan(asin(3/5) + atan(1)) | sin(asin(1/3) + acos(1/4)) | sin(12atan(1/2)) | sin(200atan(1/2))
+2.5sin(pi/6*t) + 4 >= 5.25, 0 <= t < 24
 solve(tan(x) = sin(x)/cos(x)) | solve(1 + tan(x)^2 = 1/cos(x)^2) | solve(sin(x + pi) = -sin(x)) | solve(sin(x)^2 = 1)
 simplify(sin(2x) - 2sin(x)cos(x)) | simplify(sec(x)^2 - tan(x)^2) | simplify(1/(1-sin(x))+1/(1+sin(x))) | simplify(cos(x) + sin(x)*tan(x))
 simplify(sin(x)^4 - cos(x)^4) | simplify((1 - cos(x)^2)/(1 - cos(x))) | simplify(sin(2x)/sin(x)) | simplify((sin(x) + sin(x)*cos(x))/(1 + cos(x)))
@@ -1024,6 +1043,33 @@ terms(comb(n, 2), k, 0, 2) | terms(k*comb(4, 2), k, 1, 3) | sum(comb(5, k), k, 0
 
 #: (typed, right, form, tolerance)
 MATH_ANSWERS = [
+    ("asin(sqrt(3)/2)", "pi/3", "simplest"), ("asin(sin(3pi/4))", "pi/4", "simplest"), ("cos(asin(8/17))", "15/17", "simplest"), ("asin(1/3)", "asin(1/3)", "simplest"), ("x = asin(1/2)", "x = pi/6", "simplest"),
+    ("sin(pi/7)", "sin(pi/7)", "simplest"), ("tan(acos(x))", "sqrt(1 - x^2)/x", "simplest"), ("sqrt(1 - x^2)/x", "tan(acos(x))", "simplest"), ("pi - asin(1/3)", "pi - asin(1/3)", "simplest"),
+    ("x = pi/3 + 2pi n or x = 5pi/3 + 2pi n", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),
+    ("x = pi/3 + 2pi*k or x = -pi/3 + 2pi*k", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),
+    ("x = pi/3 + pi*n", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),
+    ("x = pi/3 + 2pi*n", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),
+    ("x = ±pi/3 + 360°n", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),
+    ("5pi/4 + n pi", "x = pi*n + pi/4"),
+    ("x = pi/4 + 2pi*n or x = 5pi/4 + 2pi n", "x = pi*n + pi/4"),
+    ("x = pi/4 + pi/2*n", "x = pi*n + pi/4"),
+    ("x = pi/4 - pi*n", "x = pi*n + pi/4"),
+    ("x = pi/4", "x = pi*n + pi/4"),
+    ("y = pi/4 + pi n", "x = pi*n + pi/4"),
+    ("3n + 2", "3n - 1"),
+    ("2n + 1", "2n - 1"),
+    ("x = atan(5) + pi*(n + 1)", "x = pi*n + atan(5)"),
+    ("x = asin(2/3) + 2pi n or x = pi - asin(2/3) + 2pi n", "x = 2pi*n + pi - asin(2/3) or x = 2pi*n + asin(2/3)"),
+    ("x = asin(2/3) + 2pi n or x = -asin(2/3) + 2pi n", "x = 2pi*n + pi - asin(2/3) or x = 2pi*n + asin(2/3)"),
+    ("13pi/6 + 2pi n < x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6"),
+    ("13pi/6 + 2pi n <= x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6"),
+    ("pi/6 + pi n < x < 5pi/6 + pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6"),
+    ("2pi n < x < pi/2 + 2pi n or pi + 2pi n < x < 3pi/2 + 2pi n", "pi*n < x < pi*n + pi/2"),
+    ("pi n < x < pi/2 + pi n", "2pi*n < x < 2pi*n + pi/2 or 2pi*n + pi < x < 2pi*n + 3pi/2"),
+    ("x = pi/6 + 2pi n/1000 or x = pi/7 + 2pi*n/997", "x = pi*n + pi/4"),
+    ("x = n pi/2", "x = pi*n or x = pi*n + pi/2"),
+    ("pi n, pi/2 + pi n", "x = pi*n/2"),
+    ("x = 2pi*n/3 or x = 2pi*n/5", "x = 2pi*n/5 or x = 2pi*n/3 or x = 2pi*n"),
     ("0.5", "1/2", "any", 0), ("2/4", "1/2", "any", 0), ("2/4", "1/2", "simplest", 0), ("1/2", "1/2", "simplest", 0), ("3+x", "x + 3", "any", 0),
     ("x = 5", "5", "any", 0), ("5", "x = 5", "any", 0), ("2, 3", "x = 3 or x = 2", "any", 0), ("x=2", "x = 3 or x = 2", "any", 0),
     ("x < 3", "x < 3", "any", 0), ("3 > x", "x < 3", "any", 0), ("x <= 3", "x < 3", "any", 0), ("(2, 3)", "x = 2, y = 3", "any", 0),

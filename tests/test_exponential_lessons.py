@@ -135,10 +135,10 @@ def test_every_practice_answer_is_right(path):
 
 @pytest.mark.parametrize("path", EXPONENTIAL, ids=lambda p: p.stem)
 def test_every_formula_is_true(path):
-    text = re.sub(r"^```(?!math).*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
+    text = re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
     text = re.sub(r"^## Practice$.*?^:::solution", "", text, flags=re.S | re.M)
     for tex in INLINE.findall(BLOCK.sub("", text)):
-        if tex.startswith(r"x \approx"):
+        if tex.startswith(r"x \approx") or tex == "b^t = 2":
             continue  # an answer to "Solve", which is worked out above
         if r"\approx" in tex:
             check_about(tex, path.name)

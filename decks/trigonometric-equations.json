@@ -1,0 +1,666 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "trigonometric-equations",
+  "title": "Trigonometric equations",
+  "description": "Inverse functions, all solutions of an equation, solutions in one turn, inequalities, and questions that begin with \"when\". You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "inverse-sine-root",
+      "type": "command",
+      "prompt": "What is $`\\sin^{-1}\\frac{\\sqrt{3}}{2}`$, in radians?",
+      "accept": [
+        "pi/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "The angle from $`-\\frac{\\pi}{2}`$ to $`\\frac{\\pi}{2}`$ with this sine."
+    },
+    {
+      "id": "inverse-sine-minus",
+      "type": "command",
+      "prompt": "What is $`\\sin^{-1}\\left(-\\frac{1}{2}\\right)`$, in radians?",
+      "accept": [
+        "-pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "For a negative number, the angle is negative, too."
+    },
+    {
+      "id": "inverse-cosine-minus",
+      "type": "command",
+      "prompt": "What is $`\\cos^{-1}\\left(-\\frac{\\sqrt{3}}{2}\\right)`$, in radians?",
+      "accept": [
+        "5pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "The inverse cosine is from 0 to $`\\pi`$, so it's a blunt angle."
+    },
+    {
+      "id": "inverse-cosine-zero",
+      "type": "command",
+      "prompt": "What is $`\\cos^{-1} 0`$, in radians?",
+      "accept": [
+        "pi/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "A quarter turn is 0 across."
+    },
+    {
+      "id": "inverse-tangent-minus",
+      "type": "command",
+      "prompt": "What is $`\\tan^{-1}(-1)`$, in radians?",
+      "accept": [
+        "-pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "The slope of the angle -45°."
+    },
+    {
+      "id": "inverse-tangent-degrees",
+      "type": "command",
+      "prompt": "What is $`\\tan^{-1}\\sqrt{3}`$, in degrees?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Inverse functions",
+      "difficulty": "entry",
+      "explanation": "$`\\tan 60^\\circ = \\sqrt{3}`$"
+    },
+    {
+      "id": "inverse-domain",
+      "type": "command",
+      "prompt": "What's the largest $`x`$ for which $`\\sin^{-1}(3x - 1)`$ has a value?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "intermediate",
+      "explanation": "$`3x - 1`$ can't be more than 1."
+    },
+    {
+      "id": "inverse-point",
+      "type": "command",
+      "prompt": "Which angle from 0 up to $`2\\pi`$ belongs to the point $`(-2, -2)`$?",
+      "accept": [
+        "5pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Inverse functions",
+      "difficulty": "advanced",
+      "explanation": "$`\\tan^{-1} 1 = \\frac{\\pi}{4}`$, and the point is on the left, so add $`\\pi`$."
+    },
+    {
+      "id": "back-sine-blunt",
+      "type": "command",
+      "prompt": "What is $`\\sin^{-1}\\left(\\sin\\frac{3\\pi}{4}\\right)`$?",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3\\pi}{4}`$ isn't on the piece. $`\\pi - \\frac{3\\pi}{4}`$ has the same sine."
+    },
+    {
+      "id": "back-cosine-far",
+      "type": "command",
+      "prompt": "What is $`\\cos^{-1}\\left(\\cos\\frac{5\\pi}{3}\\right)`$?",
+      "accept": [
+        "pi/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi - \\frac{5\\pi}{3}`$ has the same cosine and is between 0 and $`\\pi`$."
+    },
+    {
+      "id": "back-tangent",
+      "type": "command",
+      "prompt": "What is $`\\tan^{-1}\\left(\\tan\\frac{5\\pi}{6}\\right)`$?",
+      "accept": [
+        "-pi/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "Half a turn less has the same tangent."
+    },
+    {
+      "id": "back-exact",
+      "type": "command",
+      "prompt": "What is $`\\cos(\\cos^{-1} 0.37)`$?",
+      "accept": [
+        "0.37"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "entry",
+      "explanation": "First the inverse, then the function: that always brings you back."
+    },
+    {
+      "id": "triangle-cosine",
+      "type": "command",
+      "prompt": "What is $`\\cos\\left(\\sin^{-1}\\frac{8}{17}\\right)`$?",
+      "accept": [
+        "15/17"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "entry",
+      "explanation": "A right triangle with 8, 15 and 17."
+    },
+    {
+      "id": "triangle-tangent",
+      "type": "command",
+      "prompt": "What is $`\\tan\\left(\\sin^{-1}\\frac{5}{13}\\right)`$?",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "entry",
+      "explanation": "The third side is 12."
+    },
+    {
+      "id": "triangle-sine",
+      "type": "command",
+      "prompt": "What is $`\\sin(\\tan^{-1} 2)`$? Give the exact value.",
+      "accept": [
+        "2sqrt(5)/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "The legs are 2 and 1, and the hypotenuse is $`\\sqrt{5}`$."
+    },
+    {
+      "id": "triangle-minus",
+      "type": "command",
+      "prompt": "What is $`\\tan\\left(\\cos^{-1}\\left(-\\frac{3}{5}\\right)\\right)`$?",
+      "accept": [
+        "-4/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "The angle is in the second quadrant, where the tangent is negative."
+    },
+    {
+      "id": "triangle-letter",
+      "type": "command",
+      "prompt": "Write $`\\cos(\\sin^{-1} 2x)`$ without trigonometry.",
+      "accept": [
+        "sqrt(1 - 4x^2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "advanced",
+      "explanation": "The sides are $`2x`$, 1 and $`\\sqrt{1 - (2x)^2}`$."
+    },
+    {
+      "id": "triangle-double",
+      "type": "command",
+      "prompt": "What is $`\\cos\\left(2\\sin^{-1}\\frac{1}{4}\\right)`$?",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "advanced",
+      "explanation": "$`1 - 2 \\cdot \\frac{1}{16}`$"
+    },
+    {
+      "id": "triangle-sum",
+      "type": "command",
+      "prompt": "What is $`\\sin\\left(\\cos^{-1}\\frac{3}{5} + \\cos^{-1}\\frac{5}{13}\\right)`$?",
+      "accept": [
+        "56/65"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "There and back",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{4}{5} \\cdot \\frac{5}{13} + \\frac{3}{5} \\cdot \\frac{12}{13}`$"
+    },
+    {
+      "id": "all-sine",
+      "type": "command",
+      "prompt": "Solve $`\\sin x = \\frac{1}{2}`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi/6 + 2pi*n or x = 5pi/6 + 2pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "entry",
+      "explanation": "The second angle is $`\\pi - \\frac{\\pi}{6}`$."
+    },
+    {
+      "id": "all-sine-minus",
+      "type": "command",
+      "prompt": "Solve $`\\sin x = -\\frac{\\sqrt{2}}{2}`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = -pi/4 + 2pi*n or x = 5pi/4 + 2pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "intermediate",
+      "explanation": "The second angle is $`\\pi + \\frac{\\pi}{4}`$."
+    },
+    {
+      "id": "all-cosine",
+      "type": "command",
+      "prompt": "Solve $`\\cos x = \\frac{\\sqrt{2}}{2}`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi/4 + 2pi*n or x = -pi/4 + 2pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "entry",
+      "explanation": "The two points are above and below the axis."
+    },
+    {
+      "id": "all-cosine-minus",
+      "type": "command",
+      "prompt": "Solve $`\\cos x = -1`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi + 2pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "intermediate",
+      "explanation": "Only the point on the far left, once per turn."
+    },
+    {
+      "id": "all-tangent",
+      "type": "command",
+      "prompt": "Solve $`\\tan x = \\frac{\\sqrt{3}}{3}`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi/6 + pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "entry",
+      "explanation": "The tangent repeats after half a turn."
+    },
+    {
+      "id": "all-tangent-number",
+      "type": "command",
+      "prompt": "Solve $`\\tan x = 7`$. Give all solutions, with $`n`$ for any whole number. Write $`atan(...)`$ for the inverse tangent.",
+      "accept": [
+        "x = atan(7) + pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "intermediate",
+      "explanation": "No special angle, so the inverse tangent stays."
+    },
+    {
+      "id": "all-double",
+      "type": "command",
+      "prompt": "Solve $`\\cos 2x = 1`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`2x = 2\\pi n`$, and everything is divided by 2."
+    },
+    {
+      "id": "all-triple",
+      "type": "command",
+      "prompt": "Solve $`\\tan 3x = 1`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi/12 + pi*n/3"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "advanced",
+      "explanation": "$`3x = \\frac{\\pi}{4} + \\pi n`$, divided by 3."
+    },
+    {
+      "id": "all-square",
+      "type": "command",
+      "prompt": "Solve $`4\\cos^2 x = 3`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "x = pi/6 + pi*n or x = -pi/6 + pi*n"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "advanced",
+      "explanation": "$`\\cos x = \\pm\\frac{\\sqrt{3}}{2}`$. The four points are half turns apart, two by two."
+    },
+    {
+      "id": "turn-cosine",
+      "type": "command",
+      "prompt": "Solve $`\\cos x = \\frac{1}{2}`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/3 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "entry",
+      "explanation": "$`-\\frac{\\pi}{3}`$ is too small, but a full turn more is in the range."
+    },
+    {
+      "id": "turn-sine-top",
+      "type": "command",
+      "prompt": "Solve $`\\sin x = 1`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/2"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "entry",
+      "explanation": "Only the very top of the circle."
+    },
+    {
+      "id": "turn-tangent",
+      "type": "command",
+      "prompt": "Solve $`\\tan x = -\\sqrt{3}`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 2pi/3 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "entry",
+      "explanation": "Two points, half a turn apart."
+    },
+    {
+      "id": "turn-degrees",
+      "type": "command",
+      "prompt": "Solve $`\\sin x = -\\frac{1}{2}`$ in degrees, for $`0^\\circ \\le x < 360^\\circ`$.",
+      "accept": [
+        "x = 210° or x = 330°"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "intermediate",
+      "explanation": "30° below the axis, on the left and on the right."
+    },
+    {
+      "id": "turn-twice",
+      "type": "command",
+      "prompt": "Solve $`\\sin 2x = 1`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/4 or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "intermediate",
+      "explanation": "$`2x`$ runs through two turns, so there are two tops."
+    },
+    {
+      "id": "turn-shift",
+      "type": "command",
+      "prompt": "Solve $`\\sin\\left(x - \\frac{\\pi}{3}\\right) = 0`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/3 or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "intermediate",
+      "explanation": "$`x - \\frac{\\pi}{3}`$ is 0 or $`\\pi`$."
+    },
+    {
+      "id": "turn-count",
+      "type": "command",
+      "prompt": "How many solutions does $`\\sin 4x = \\frac{1}{5}`$ have for $`0 \\le x < 2\\pi`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Solutions in one turn",
+      "difficulty": "intermediate",
+      "explanation": "Two in each of the four periods."
+    },
+    {
+      "id": "algebra-linear",
+      "type": "command",
+      "prompt": "Solve $`2\\sin x + \\sqrt{3} = 0`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 4pi/3 or x = 5pi/3"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "entry",
+      "explanation": "$`\\sin x = -\\frac{\\sqrt{3}}{2}`$"
+    },
+    {
+      "id": "algebra-square",
+      "type": "command",
+      "prompt": "Solve $`\\tan^2 x = 1`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/4 or x = 3pi/4 or x = 5pi/4 or x = 7pi/4"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "intermediate",
+      "explanation": "The tangent is 1 or -1."
+    },
+    {
+      "id": "algebra-quadratic",
+      "type": "command",
+      "prompt": "Solve $`2\\sin^2 x + \\sin x - 1 = 0`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/6 or x = 5pi/6 or x = 3pi/2"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "intermediate",
+      "explanation": "$`(2\\sin x - 1)(\\sin x + 1) = 0`$"
+    },
+    {
+      "id": "algebra-impossible",
+      "type": "command",
+      "prompt": "Solve $`\\cos^2 x + 2\\cos x - 3 = 0`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 0"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\cos x - 1)(\\cos x + 3) = 0`$, and no cosine is -3."
+    },
+    {
+      "id": "algebra-factor",
+      "type": "command",
+      "prompt": "Solve $`\\sin x \\tan x = \\sin x`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 0 or x = pi/4 or x = pi or x = 5pi/4"
+      ],
+      "match": "math",
+      "category": "Algebra first",
+      "difficulty": "intermediate",
+      "explanation": "Factor out the sine: $`\\sin x(\\tan x - 1) = 0`$. If you divide by it, 0 and $`\\pi`$ get lost."
+    },
+    {
+      "id": "identity-pythagoras",
+      "type": "command",
+      "prompt": "Solve $`2\\cos^2 x = 1 - \\sin x`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/2 or x = 7pi/6 or x = 11pi/6"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\sin^2 x - \\sin x - 1 = 0`$"
+    },
+    {
+      "id": "identity-double",
+      "type": "command",
+      "prompt": "Solve $`\\sin 2x + \\sin x = 0`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 0 or x = 2pi/3 or x = pi or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin x(2\\cos x + 1) = 0`$"
+    },
+    {
+      "id": "identity-double-cosine",
+      "type": "command",
+      "prompt": "Solve $`\\cos 2x = \\cos x`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 0 or x = 2pi/3 or x = 4pi/3"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\cos^2 x - \\cos x - 1 = 0`$"
+    },
+    {
+      "id": "identity-divide",
+      "type": "command",
+      "prompt": "Solve $`\\sqrt{3}\\sin x = \\cos x`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = pi/6 or x = 7pi/6"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "entry",
+      "explanation": "Divide by $`\\cos x`$: $`\\tan x = \\frac{1}{\\sqrt{3}}`$"
+    },
+    {
+      "id": "identity-one-wave",
+      "type": "command",
+      "prompt": "Solve $`\\sin x - \\sqrt{3}\\cos x = 2`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 5pi/6"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`2\\sin\\left(x - \\frac{\\pi}{3}\\right) = 2`$, so it's the top of the wave."
+    },
+    {
+      "id": "identity-one-wave-two",
+      "type": "command",
+      "prompt": "Solve $`\\cos x - \\sin x = 1`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "x = 0 or x = 3pi/2"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "advanced",
+      "explanation": "$`\\sqrt{2}\\cos\\left(x + \\frac{\\pi}{4}\\right) = 1`$. If you square, check what comes out."
+    },
+    {
+      "id": "identity-reach",
+      "type": "command",
+      "prompt": "What's the largest $`c`$ for which $`7\\sin x + 24\\cos x = c`$ has a solution?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "With an identity",
+      "difficulty": "intermediate",
+      "explanation": "The amplitude of the one wave."
+    },
+    {
+      "id": "above-sine",
+      "type": "command",
+      "prompt": "Solve $`\\sin x > \\frac{\\sqrt{3}}{2}`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "pi/3 < x < 2pi/3"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "entry",
+      "explanation": "Between the two solutions of the equation."
+    },
+    {
+      "id": "below-cosine",
+      "type": "command",
+      "prompt": "Solve $`\\cos x \\le -\\frac{\\sqrt{2}}{2}`$. Take $`0 \\le x < 2\\pi`$.",
+      "accept": [
+        "3pi/4 <= x <= 5pi/4"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "intermediate",
+      "explanation": "The part of the circle on the far left. The ends count, too."
+    },
+    {
+      "id": "above-tangent",
+      "type": "command",
+      "prompt": "Solve $`\\tan x > 1`$. Give all solutions, with $`n`$ for any whole number.",
+      "accept": [
+        "pi/4 + pi*n < x < pi/2 + pi*n"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "advanced",
+      "explanation": "In every branch, from the solution up to the asymptote."
+    },
+    {
+      "id": "tide-when",
+      "type": "command",
+      "prompt": "The depth of a harbor is $`d = 2\\sin\\left(\\frac{\\pi}{6}t\\right) + 4`$ meters, $`t`$ hours after midnight. After how many hours is it 5 meters deep for the first time?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin\\left(\\frac{\\pi}{6}t\\right) = \\frac{1}{2}`$, so $`\\frac{\\pi}{6}t = \\frac{\\pi}{6}`$."
+    },
+    {
+      "id": "tide-how-long",
+      "type": "command",
+      "prompt": "The depth of a harbor is $`d = 2\\sin\\left(\\frac{\\pi}{6}t\\right) + 4`$ meters, $`t`$ hours after midnight. For how many hours in a row is it at least 5 meters deep?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "advanced",
+      "explanation": "From 1 o'clock to 5 o'clock."
+    },
+    {
+      "id": "wheel-when",
+      "type": "command",
+      "prompt": "A seat on a wheel is $`h = 11 - 10\\cos\\left(\\frac{\\pi}{20}t\\right)`$ meters high after $`t`$ seconds. After how many seconds is it 16 meters high for the first time?",
+      "accept": [
+        "40/3"
+      ],
+      "match": "math",
+      "category": "Inequalities and time",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos\\left(\\frac{\\pi}{20}t\\right) = -\\frac{1}{2}`$, so $`\\frac{\\pi}{20}t = \\frac{2\\pi}{3}`$."
+    }
+  ]
+}

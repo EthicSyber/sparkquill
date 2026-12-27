@@ -3073,6 +3073,210 @@ function idBeats(rng) {
   return whole(ask, `${low} \\text{ Hz}, \\quad ${low + step} \\text{ Hz}`, step, [2 * step, 2 * low + step, step + 2], why);
 }
 
+const TURN = '0 \\le x < 2\\pi';
+const OR = ' \\text{ or } ';
+const FOUND_BY = {
+  sin: 'Equal heights are at an angle and at half a turn minus the angle.',
+  cos: 'Equal cosines are at an angle and at the same angle with a minus.',
+  tan: 'The tangent has the same value half a turn later.',
+};
+const LONG_NAME = { sin: 'sine', cos: 'cosine', tan: 'tangent' };
+const THREE = ['sin', 'cos', 'tan'];
+
+/** The sine, cosine or tangent of an angle in degrees, as TeX and as somebody types it. */
+function sizeAt(name, d) {
+  if (name === 'tan') return signed(TANGENTS[REFERENCES.indexOf(referenceOf(d))], mod(d, 180) > 90);
+  return sineAt(name === 'sin' ? d : d + 90);
+}
+
+const inOrder = (found) => [...new Set(found)].sort((a, b) => a - b);
+
+/** The angles in one turn, in degrees, with the same value as this one. */
+const bothAt = (name, d) => inOrder([d, { sin: 180 - d, cos: -d, tan: d + 180 }[name]].map((a) => mod(a, 360)));
+
+const angleAt = (d) => (d ? [inRadians(d), typedRadians(d)] : ['0', '0']);
+
+/** `x = pi/6 or x = 5pi/6`, from angles in degrees. */
+function anglesAsX(found) {
+  const rows = inOrder(found).map(angleAt);
+  return [rows.map(([tex]) => `x = ${tex}`).join(OR), rows.map(([, line]) => `x = ${line}`).join(' or ')];
+}
+
+function inOneTurn(tex, found, wrong, why) {
+  const ask = `Solve this equation for ${f(TURN)}. Give all solutions, as x = ... or x = ...`;
+  const right = anglesAsX(found);
+  const near = wrong.map((w) => anglesAsX(w)[0]).filter((w) => w !== right[0]);
+  return math(ask, tex, ...right, near, why);
+}
+
+/** Wrong answers: half of the solutions, the pairs that belong to another function, and all of them turned. */
+function otherPairs(name, found) {
+  const first = found[0] || 180;
+  const pairs = [
+    { sin: 'cos', cos: 'tan', tan: 'sin' },
+    { sin: 'tan', cos: 'sin', tan: 'cos' },
+  ].map((next) => bothAt(next[name], first));
+  return [...pairs, found.slice(0, 1), found.map((d) => (d + 180) % 360), found.map((d) => (d + 90) % 360)];
+}
+
+function teInverse(rng) {
+  const name = rng.pick(THREE);
+  const d = rng.pick({ sin: [-90, -60, -45, -30, 30, 45, 60, 90], cos: [30, 45, 60, 90, 120, 135, 150, 180], tan: [-60, -45, -30, 30, 45, 60] }[name]);
+  const [low, high] = (name === 'cos' ? [0, 180] : [-90, 90]).map((e) => f(angleAt(e)[0]));
+  const why = `It's the angle ${name === 'tan' ? 'between' : 'from'} ${low} ${name === 'tan' ? 'and' : 'to'} ${high} with this value.`;
+  const near = [-d, 180 - d, 90 - d, d + 180, d + 90].filter((w) => w !== d).map((w) => angleAt(w)[0]);
+  return math('What is the exact value in radians?', `\\${name}^{-1}\\left(${sizeAt(name, d)[0]}\\right)`, ...angleAt(d), near, why, 'simplest');
+}
+
+function teBack(rng) {
+  const name = rng.pick(THREE);
+  const d = 5 * rng.int(...{ sin: [20, 53], cos: [37, 71], tan: [19, 53] }[name]);
+  const right = { sin: 180 - d, cos: 360 - d, tan: d - 180 }[name];
+  const ends = name === 'cos' ? '0° to 180°' : '-90° to 90°';
+  const near = [d, -right, d - 90, 90 - right, 360 - d].filter((w) => w !== right);
+  const why = `The answer has to be in the range from ${ends}, and ${right}° has the same ${LONG_NAME[name]} as ${d}°.`;
+  return degrees(`What is ${f(`\\${name}^{-1}(\\${name} ${d}^\\circ)`)}?`, right, near, why);
+}
+
+function teTriangle(rng) {
+  let [[a, b, c], given, step] = [rng.pick(TRIPLES), rng.int(0, 2), rng.int(1, 2)];
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const sizes = [
+    [a, c],
+    [b, c],
+    [a, b],
+  ];
+  const asked = (given + step) % 3;
+  const [n, d] = sizes[asked];
+  const near = [sizes[3 - given - asked], sizes[given], [d, n], [b, a]];
+  const why = `Draw a right triangle with this ${LONG_NAME[THREE[given]]}. Its sides are ${Math.min(a, b)}, ${Math.max(a, b)} and ${c}.`;
+  return fractionOf('What is the exact value?', `\\${THREE[asked]}\\left(\\${THREE[given]}^{-1}${frac(...sizes[given])}\\right)`, n, d, near, why);
+}
+
+function teTurn(rng) {
+  const [name, d] = [rng.pick(THREE), rng.pick(SLANTED)];
+  const found = bothAt(name, d);
+  return inOneTurn(`\\${name} x = ${sizeAt(name, d)[0]}`, found, otherPairs(name, found), FOUND_BY[name]);
+}
+
+function teAll(rng) {
+  const name = rng.pick(THREE);
+  const d = rng.pick(name === 'cos' ? [30, 45, 60, 120, 135, 150] : [-60, -45, -30, 30, 45, 60]);
+  const lines = (angles, turns) => {
+    const rows = angles.map(angleAt);
+    const front = inFront(turns);
+    return [rows.map(([tex]) => `x = ${tex} + ${front}${PI} n`).join(OR), rows.map(([, line]) => `x = ${line} + ${front}pi*n`).join(' or ')];
+  };
+  const right = lines(...{ sin: [[d, 180 - d], 2], cos: [[d, -d], 2], tan: [[d], 1] }[name]);
+  const near = [
+    [[d], 2],
+    [[d, 180 - d], 1],
+    [[d, d + (name === 'tan' ? 90 : 180)], 2],
+    [name === 'sin' ? [d, -d] : [d, 180 - d], 2],
+  ].map((w) => lines(...w)[0]);
+  const ask = `Give all solutions, with ${f('n')} for any whole number.`;
+  const why = `${FOUND_BY[name]} ${name === 'tan' ? 'Half' : 'Full'} turns lead to all the others.`;
+  return math(ask, `\\${name} x = ${sizeAt(name, d)[0]}`, ...right, near, why);
+}
+
+function teCount(rng) {
+  const [b, name, below] = [rng.int(1, 6), waveName(rng), rng.int(2, 7)];
+  const [n, d] = lowest(rng.int(1, 2 * below) * rng.pick([1, -1]), below);
+  let each = 2;
+  if (abs(n) >= d) each = abs(n) === d ? 1 : 0;
+  const start = `The wave has ${b} period${b > 1 ? 's' : ''} in this stretch, and it's there`;
+  const why = ['No sine or cosine is that far from 0.', `${start} once in each.`, `${start} twice in each.`][each];
+  const near = [2 * b, b, 0, 2, 4 * b, 2 * b + 1].filter((v) => v !== each * b);
+  return whole(`How many solutions does this equation have for ${f(TURN)}?`, `\\${name} ${inFront(b)}x = ${frac(n, d)}`, each * b, near, why);
+}
+
+function teLinear(rng) {
+  const [name, m, k] = [rng.pick(THREE), rng.int(1, 5), nonzero(rng, -9, 9)];
+  const d = rng.pick({ sin: [30, 210], cos: [60, 120], tan: [45, 135] }[name]);
+  const [size] = sizeAt(name, d);
+  const end = k + (size.startsWith('-') ? -m : m);
+  const found = bothAt(name, d);
+  const why = `Get the ${LONG_NAME[name]} alone first: ${f(`\\${name} x = ${size}`)}. ${FOUND_BY[name]}`;
+  return inOneTurn(`${inFront(name === 'tan' ? m : 2 * m)}\\${name} x${plusEnd(k)} = ${end}`, found, otherPairs(name, found), why);
+}
+
+function teQuadratic(rng) {
+  const [name, s, t, k] = [waveName(rng), rng.pick([1, -1]), rng.pick([1, -1]), rng.int(1, 3)];
+  const found = (half, one) => {
+    const ends = name === 'sin' ? [half > 0 ? 30 : 210, one > 0 ? 90 : 270] : [half > 0 ? 60 : 120, one > 0 ? 0 : 180];
+    return inOrder(ends.flatMap((d) => bothAt(name, d)));
+  };
+  const middle = -k * (2 * t + s);
+  const tex = `${2 * k}\\${name}^2 x ${middle > 0 ? '+' : '-'} ${inFront(abs(middle))}\\${name} x${plusEnd(k * s * t)} = 0`;
+  const [first, second] = [frac(s, 2), t].map((v) => f(`\\${name} x = ${v}`));
+  const near = [found(-s, t), found(s, -t), found(-s, -t), found(s, t).slice(0, 2)];
+  return inOneTurn(tex, found(s, t), near, `It's a quadratic equation in ${f(`\\${name} x`)}. Factor it, and you get ${first} or ${second}.`);
+}
+
+function teTangent(rng) {
+  const [d, k] = [rng.pick([30, 45, 60, 120, 135, 150]), rng.int(1, 9)];
+  const ref = referenceOf(d);
+  const [small, large] = [inFront(k), `${inFront(k)}\\sqrt{3}`];
+  const tex = `${ref === 30 ? large : small}\\sin x = ${d > 90 ? '-' : ''}${ref === 60 ? large : small}\\cos x`;
+  const found = bothAt('tan', d);
+  return inOneTurn(tex, found, otherPairs('tan', found), `Divide by ${f('\\cos x')}, which isn't 0 here: ${f(`\\tan x = ${sizeAt('tan', d)[0]}`)}.`);
+}
+
+function teDouble(rng) {
+  const [name, d, k] = [waveName(rng), rng.pick([30, 45, 60]), rng.int(1, 4)];
+  const minus = rng.int(0, 1) === 1;
+  const sine = name === 'sin';
+  const other = sine ? 'cos' : 'sin';
+  let a = sine ? d : 90 - d;
+  if (minus) a = sine ? 180 + a : 180 - a;
+  const size = `${inFront(k)}${{ 30: '', 45: '\\sqrt{2}', 60: '\\sqrt{3}' }[d]}`;
+  const always = sine ? [90, 270] : [0, 180];
+  const tex = `${inFront(k)}\\sin 2x = ${minus ? '-' : ''}${size}\\${other} x`;
+  const near = [bothAt(name, a), [...always, ...bothAt(name, a + 180)], [...always, ...bothAt(other, a)], always];
+  const why = `${f('\\sin 2x = 2\\sin x \\cos x')}. Factor out ${f(`\\${other} x`)}: it's 0, or ${f(`\\${name} x = ${sizeAt(name, a)[0]}`)}.`;
+  return inOneTurn(tex, [...always, ...bothAt(name, a)], near, why);
+}
+
+function teReach(rng) {
+  const [triple, k, sign] = [rng.pick(TRIPLES), rng.int(1, 3), rng.pick(['+', '-'])];
+  let [a, b, c] = triple.map((v) => v * k);
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const why = `The left side is one wave, and its amplitude is ${f(`${ROOT}{${a}^2 + ${b}^2} = ${c}`)}.`;
+  return whole(
+    `What's the largest ${f('c')} for which this equation has a solution?`,
+    `${a}\\sin x ${sign} ${b}\\cos x = c`,
+    c,
+    [a + b, Math.max(a, b), abs(a - b)],
+    why,
+  );
+}
+
+function teAbove(rng) {
+  const [d, name, minus] = [rng.pick([30, 45, 60]), waveName(rng), rng.int(0, 1) === 1];
+  const all = [[d, 180 - d], [180 + d, 360 - d], [d, 360 - d], [180 - d, 180 + d]]; // prettier-ignore
+  const right = all[(name === 'sin' ? 0 : 2) + Number(minus)];
+  const sign = name === 'sin' && !minus ? '>' : '<';
+  const stretch = (pair) => [0, 1].map((k) => pair.map((e) => angleAt(e)[k]).join(' < x < '));
+  const near = [...all, [0, d]].filter((p) => p !== right).map((p) => stretch(p)[0]);
+  const [one, two] = right.map((e) => f(angleAt(e)[0]));
+  const why = `The two sides are equal at ${one} and ${two}. Between them, the wave is ${sign === '>' ? 'above' : 'below'} the line.`;
+  const tex = `\\${name} x ${sign} ${minus ? '-' : ''}${sizeAt(name, d)[0]}`;
+  return math(`Solve this for ${f(TURN)}. Write it as ... < x < ...`, tex, ...stretch(right), near, why);
+}
+
+function teTime(rng) {
+  const [period, a, which] = [rng.pick([6, 12, 24]), 2 * rng.int(1, 4), rng.int(0, 2)];
+  const middle = a + rng.int(1, 9);
+  const level = middle + [a / 2, 0, -a / 2][which];
+  const all = [period / 3, period / 2, (2 * period) / 3];
+  const near = [...all, Math.floor(period / 6), period].filter((v) => v !== all[which]);
+  const ask = `The water is d meters deep after t hours. For how many hours in a row is it deeper than ${level} meters?`;
+  const [low, high] = [-1, 1].map((s) => f(angleAt(s * [60, 90, 120][which])[0]));
+  const part = `for ${['a third', 'half', 'two thirds'][which]} of the period of ${period} hours`;
+  const why = `The cosine has to be larger than ${f([frac(1, 2), '0', frac(-1, 2)][which])}. That's from ${low} to ${high}, so ${part}.`;
+  return whole(ask, `d = ${a}\\cos\\left(${ofPi(2, period)}t\\right) + ${middle}`, all[which], near, why);
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -3281,6 +3485,19 @@ export const KINDS = Object.freeze({
   'id-product': kind('identities', 'Squares and products', 'advanced', idProduct),
   'id-height': kind('identities', 'Waves together', 'advanced', idHeight),
   'id-beats': kind('identities', 'Waves together', 'entry', idBeats),
+  'te-inverse': kind('trig-equations', 'Inverse functions', 'entry', teInverse),
+  'te-back': kind('trig-equations', 'Inverse functions', 'intermediate', teBack),
+  'te-triangle': kind('trig-equations', 'Inverse functions', 'intermediate', teTriangle),
+  'te-turn': kind('trig-equations', 'Solutions', 'entry', teTurn),
+  'te-all': kind('trig-equations', 'Solutions', 'intermediate', teAll),
+  'te-count': kind('trig-equations', 'Solutions', 'intermediate', teCount),
+  'te-linear': kind('trig-equations', 'Algebra first', 'entry', teLinear),
+  'te-quadratic': kind('trig-equations', 'Algebra first', 'advanced', teQuadratic),
+  'te-tangent': kind('trig-equations', 'With an identity', 'intermediate', teTangent),
+  'te-double': kind('trig-equations', 'With an identity', 'advanced', teDouble),
+  'te-reach': kind('trig-equations', 'With an identity', 'intermediate', teReach),
+  'te-above': kind('trig-equations', 'Stretches', 'intermediate', teAbove),
+  'te-time': kind('trig-equations', 'Stretches', 'advanced', teTime),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

@@ -19,9 +19,10 @@ from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
 from .algebra import NEG_INF, _size, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges, simplify
-from .expr import (INF, Expr, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
-                   sub, sym, tree_of)
+from .expr import (INF, PI, Expr, div, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
+                   sub, sym, tree_of, walk)
 from .syntax import parse
+from .trig import INVERSE
 
 #: How an answer has to be written: any way, or in one of these forms.
 FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined")
@@ -64,7 +65,9 @@ def _read(t) -> _Read:
     if kind == "or":
         parts = [_read(p) for p in t[1:]]
         if all(p.kind == "range" for p in parts) and len({p.letter for p in parts}) == 1:
-            return _Read("range", merge_ranges([r for p in parts for r in p.data]), parts[0].letter)
+            rows = [r for p in parts for r in p.data]
+            repeats = any(letters(e) for r in rows for e in r[:2])
+            return _Read("range", rows if repeats else merge_ranges(rows), parts[0].letter)
         if all(p.kind == "letters" for p in parts):
             return _Read("cases", [p.data for p in parts])
         return _join(parts)
@@ -214,6 +217,34 @@ def _as_range(r: _Read) -> list | None:
     return None
 
 
+def _turning(e: Expr) -> tuple[float, Q] | None:
+    """``pi/6 + 2pi*n`` as its start and its step, both in half turns."""
+    names = letters(e)
+    if len(names) != 1 or names[0] not in ("k", "m", "n"):
+        return None
+    cs = coefficients(expand(e), names[0])
+    step = simplify(div(cs[1], PI)) if cs and len(cs) == 2 else None
+    if step is None or not is_num(step) or letters(cs[0]):
+        return None
+    return evalf(cs[0]) / math.pi, abs(step.args[0])
+
+
+def _same_turns(a: list, b: list) -> bool:
+    """Whether two lists describe the same angles, or the same stretches of angles: ``5pi/3 + 2pi*n`` is ``-pi/3 + 2pi*n``."""
+    rows = []
+    for row in (*a, *b):
+        ends = [_turning(e) for e in row[:2]]
+        if None in ends or ends[0][1] != ends[-1][1]:
+            return False
+        rows.append((*ends[0], (round((ends[-1][0] - ends[0][0]) * 1e6), *row[2:])))
+    whole = Q(math.lcm(*(step.numerator for _, step, _ in rows)), math.gcd(*(step.denominator for _, step, _ in rows)))
+    if sum(whole / step for _, step, _ in rows) > 400:
+        return False
+    found = [{(round(((start + k * float(step)) / float(whole) % 1) * 1e9) % 10 ** 9, kind) for start, step, kind in part for k in range(int(whole / step))}
+             for part in (rows[:len(a)], rows[len(a):])]
+    return all(any(((place + d) % 10 ** 9, kind) in other for d in (0, 1, -1)) for one, other in (found, found[::-1]) for place, kind in one)
+
+
 def _same(typed: _Read, wanted: _Read, tolerance: float) -> bool:
     a, b = typed, wanted
     if a.kind == "word" or b.kind == "word":
@@ -231,11 +262,11 @@ def _same(typed: _Read, wanted: _Read, tolerance: float) -> bool:
         x, y = _as_range(a), _as_range(b)
         if a.letter and b.letter and a.kind == b.kind and a.letter != b.letter:
             return False
-        return x is not None and y is not None and _same_ranges(x, y, tolerance)
+        return x is not None and y is not None and (_same_ranges(x, y, tolerance) or _same_turns(x, y))
     if a.kind == "values" and b.kind == "values":
         if a.letter and b.letter and a.letter != b.letter:
             return _same_equation(a, b)
-        return _same_group(a.data, b.data, tolerance) or _same_equation(a, b)
+        return _same_group(a.data, b.data, tolerance) or _same_turns([(e,) for e in a.data], [(e,) for e in b.data]) or _same_equation(a, b)
     if b.kind == "letters":
         names = sorted(b.data)
         if a.kind == "letters":
@@ -353,6 +384,8 @@ def _is_simplest(t) -> bool:
             return _is_simplest(t[2])
         if t[1] in ("sec", "csc") and v.kind == "^":  # kept as 1/cos and 1/sin
             return all(_is_simplest(x) for x in t[2:])
+        if t[1] in (*_WAVES, *INVERSE) and not any(f.kind == "f" for f in walk(simplify(v))):  # asin(1/2) is pi/6
+            return False
         return not is_num(v) and v.kind in "f*" and all(_is_simplest(x) for x in t[2:])
     if kind == "rel":
         return all(_is_simplest(x) for x in t[2:])

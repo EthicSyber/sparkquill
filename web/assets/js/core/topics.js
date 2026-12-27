@@ -37,4 +37,5 @@ export const TOPICS = Object.freeze([
   { id: 'unit-circle', title: 'Endless unit circle', about: 'Turns, radians, arcs, and exact values in all four quadrants.' },
   { id: 'waves', title: 'Endless waves', about: 'Amplitude, midline, period, shift, and formulas from pictures.' },
   { id: 'identities', title: 'Endless identities', about: 'Short forms, sums of angles, double angles, squares, products and beats.' },
+  { id: 'trig-equations', title: 'Endless trigonometric equations', about: 'Inverse functions, all solutions, one turn, identities, stretches and tides.' },
 ]);

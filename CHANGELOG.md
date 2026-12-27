@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.42.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry, unit 4: inverse functions and equations**, 12 lessons, TR35 to TR46: from a value back to the angle, the range of each inverse function, there and back, values from a triangle, all solutions of an equation, solutions in one turn, more turns inside, algebra first, equations with identities, false solutions, inequalities, and the times when a ship can leave the harbor.
+- **Trigonometric equations**, a deck of 53 questions with typed answers, 48 more questions in the trigonometry lesson quiz, and 13 achievements.
+- **Endless trigonometric equations**: thirteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate trig-equations`.
+- **Trigonometric equations in the math tools**: `solve(sin(2x) = cos(x))` finds all solutions, with the identity it uses in the steps. Different functions, different angles, products, squares, and a sine and a cosine together all work.
+- **A range for `solve`**: `solve(sin(x) = 1/2, 0 <= x < 2pi)` gives plain numbers. It works for every equation and inequality.
+- **Inequalities with waves**: `solve(2sin(x) > 1)` gives `2pi*n + pi/6 < x < 2pi*n + 5pi/6`.
+- `sin(acos(3/5))`, `cos(asin(x))` and the like are worked out without an angle, also for sums and multiples such as `cos(2asin(x))`.
+
+### Changed
+
+- Typed answers with all solutions of an equation count in every form: `x = 5pi/3 + 2pi*n` is as right as `x = -pi/3 + 2pi*n`, and so is another letter for the whole number.
+- In the answer form `simplest`, `asin(1/2)` isn't finished yet, because it's `pi/6`.
+- `solve` writes solutions that are equal steps apart on one line.
+
 ## [2.41.0] - 2026-12-27
 
 ### Added
@@ -2628,7 +2646,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...HEAD
+[2.42.0]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...v2.42.0
 [2.41.0]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...v2.41.0
 [2.40.0]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...v2.40.0
 [2.39.0]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...v2.39.0

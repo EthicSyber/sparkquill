@@ -55,6 +55,7 @@ TOPICS = (
     Topic("unit-circle", "Endless unit circle", "Turns, radians, arcs, and exact values in all four quadrants.", "math"),
     Topic("waves", "Endless waves", "Amplitude, midline, period, shift, and formulas from pictures.", "math"),
     Topic("identities", "Endless identities", "Short forms, sums of angles, double angles, squares, products and beats.", "math"),
+    Topic("trig-equations", "Endless trigonometric equations", "Inverse functions, all solutions, one turn, identities, stretches and tides.", "math"),
 )
 
 
@@ -2081,6 +2082,186 @@ def _id_beats(rng: Rng) -> Made:
                   f"The number of beats is the difference: {_f(f'{low + step} - {low} = {step}')}.")
 
 
+TURN = "0 \\le x < 2\\pi"
+OR = " \\text{ or } "
+FOUND_BY = {"sin": "Equal heights are at an angle and at half a turn minus the angle.", "cos": "Equal cosines are at an angle and at the same angle with a minus.",
+            "tan": "The tangent has the same value half a turn later."}
+
+
+def _size_at(name: str, d: int) -> tuple[str, str]:
+    """The sine, cosine or tangent of an angle in degrees, as TeX and as somebody types it."""
+    if name == "tan":
+        return _with_sign(TANGENTS[REFERENCES.index(_reference(d))], d % 180 > 90)
+    return _sine_at(d if name == "sin" else d + 90)
+
+
+def _both(name: str, d: int) -> list[int]:
+    """The angles in one turn, in degrees, with the same value as this one."""
+    return sorted({d % 360, {"sin": 180 - d, "cos": -d, "tan": d + 180}[name] % 360})
+
+
+def _angle(d: int) -> tuple[str, str]:
+    return (_in_radians(d), _typed_radians(d)) if d else ("0", "0")
+
+
+def _angles_as_x(found: list[int]) -> tuple[str, str]:
+    """``x = pi/6 or x = 5pi/6``, from angles in degrees."""
+    rows = [_angle(d) for d in sorted(found)]
+    return OR.join(f"x = {tex}" for tex, _ in rows), " or ".join(f"x = {line}" for _, line in rows)
+
+
+def _in_one_turn(tex: str, found: list[int], wrong: list[list[int]], why: str) -> Made:
+    ask = f"Solve this equation for {_f(TURN)}. Give all solutions, as x = ... or x = ..."
+    return _math(ask, tex, *_angles_as_x(found), [_angles_as_x(w)[0] for w in wrong if sorted(set(w)) != sorted(found)], why)
+
+
+def _others(name: str, found: list[int]) -> list[list[int]]:
+    """Wrong answers: half of the solutions, the pairs that belong to another function, and all of them turned."""
+    first = found[0] or 180
+    return [_both({"sin": "cos", "cos": "tan", "tan": "sin"}[name], first), _both({"sin": "tan", "cos": "sin", "tan": "cos"}[name], first), found[:1], [(d + 180) % 360 for d in found], [(d + 90) % 360 for d in found]]
+
+
+def _te_inverse(rng: Rng) -> Made:
+    name = rng.pick(("sin", "cos", "tan"))
+    d = rng.pick({"sin": (-90, -60, -45, -30, 30, 45, 60, 90), "cos": (30, 45, 60, 90, 120, 135, 150, 180), "tan": (-60, -45, -30, 30, 45, 60)}[name])
+    ends = {"sin": (-90, 90), "cos": (0, 180), "tan": (-90, 90)}[name]
+    why = f"It's the angle {'between' if name == 'tan' else 'from'} {_f(_angle(ends[0])[0])} {'and' if name == 'tan' else 'to'} {_f(_angle(ends[1])[0])} with this value."
+    return _math("What is the exact value in radians?", f"\\{name}^{{-1}}\\left({_size_at(name, d)[0]}\\right)", *_angle(d), [_angle(w)[0] for w in (-d, 180 - d, 90 - d, d + 180, d + 90) if w != d], why, "simplest")
+
+
+def _te_back(rng: Rng) -> Made:
+    name = rng.pick(("sin", "cos", "tan"))
+    d = 5 * rng.int(*{"sin": (20, 53), "cos": (37, 71), "tan": (19, 53)}[name])
+    right = {"sin": 180 - d, "cos": 360 - d, "tan": d - 180}[name]
+    ends = "0° to 180°" if name == "cos" else "-90° to 90°"
+    return _degrees(f"What is {_f(f'{chr(92)}{name}^{{-1}}({chr(92)}{name} {d}^{chr(92)}circ)')}?", right, [w for w in (d, -right, d - 90, 90 - right, 360 - d) if w != right],
+                    f"The answer has to be in the range from {ends}, and {right}° has the same {dict(sin='sine', cos='cosine', tan='tangent')[name]} as {d}°.")
+
+
+def _te_triangle(rng: Rng) -> Made:
+    (a, b, c), given, step = rng.pick(TRIPLES), rng.int(0, 2), rng.int(1, 2)
+    if rng.int(0, 1):
+        a, b = b, a
+    names, sizes = ("sin", "cos", "tan"), ((a, c), (b, c), (a, b))
+    asked = (given + step) % 3
+    n, d = sizes[asked]
+    rest = sizes[3 - given - asked]
+    return _fraction_answer("What is the exact value?", f"\\{names[asked]}\\left(\\{names[given]}^{{-1}}{_frac(*sizes[given])}\\right)", n, d, [rest, sizes[given], (d, n), (b, a)],
+                            f"Draw a right triangle with this {('sine', 'cosine', 'tangent')[given]}. Its sides are {min(a, b)}, {max(a, b)} and {c}.")
+
+
+def _te_turn(rng: Rng) -> Made:
+    name, d = rng.pick(("sin", "cos", "tan")), rng.pick(SLANTED)
+    found = _both(name, d)
+    return _in_one_turn(f"\\{name} x = {_size_at(name, d)[0]}", found, _others(name, found), FOUND_BY[name])
+
+
+def _te_all(rng: Rng) -> Made:
+    name = rng.pick(("sin", "cos", "tan"))
+    d = rng.pick((-60, -45, -30, 30, 45, 60) if name != "cos" else (30, 45, 60, 120, 135, 150))
+    full, half = f"2{PI_TEX} n", f"{PI_TEX} n"
+
+    def lines(angles: tuple[int, ...], step: str) -> tuple[str, str]:
+        rows = [_angle(a) for a in angles]
+        return OR.join(f"x = {tex} + {step}" for tex, _ in rows), " or ".join(f"x = {line} + {'2pi*n' if step == full else 'pi*n'}" for _, line in rows)
+
+    right = {"sin": ((d, 180 - d), full), "cos": ((d, -d), full), "tan": ((d,), half)}[name]
+    near = [((d,), full), ((d, 180 - d), half), ((d, d + (90 if name == "tan" else 180)), full), ((d, -d) if name == "sin" else (d, 180 - d), full)]
+    return _math(f"Give all solutions, with {_f('n')} for any whole number.", f"\\{name} x = {_size_at(name, d)[0]}", *lines(*right), [lines(*w)[0] for w in near if w != right],
+                 f"{FOUND_BY[name]} {'Half' if name == 'tan' else 'Full'} turns lead to all the others.")
+
+
+def _te_count(rng: Rng) -> Made:
+    b, name, below = rng.int(1, 6), _wave_name(rng), rng.int(2, 7)
+    top = rng.int(1, 2 * below) * rng.pick((1, -1))
+    n, d = _lowest(top, below)
+    each = 0 if abs(n) > d else 1 if abs(n) == d else 2
+    why = ("No sine or cosine is that far from 0.", f"The wave has {b} period{'s' if b > 1 else ''} in this stretch, and it's there once in each.",
+           f"The wave has {b} period{'s' if b > 1 else ''} in this stretch, and it's there twice in each.")[each]
+    return _whole(f"How many solutions does this equation have for {_f(TURN)}?", f"\\{name} {_in_front(b)}x = {_frac(n, d)}", each * b, [v for v in (2 * b, b, 0, 2, 4 * b, 2 * b + 1) if v != each * b], why)
+
+
+def _te_linear(rng: Rng) -> Made:
+    name, m, k = rng.pick(("sin", "cos", "tan")), rng.int(1, 5), _nonzero(rng, -9, 9)
+    d = rng.pick({"sin": (30, 210), "cos": (60, 120), "tan": (45, 135)}[name])
+    a = m if name == "tan" else 2 * m
+    size = _size_at(name, d)[0]
+    end = k + (-m if size[0] == "-" else m)
+    found = _both(name, d)
+    return _in_one_turn(f"{_in_front(a)}\\{name} x{_plus_end(k)} = {end}", found, _others(name, found), f"Get the {dict(sin='sine', cos='cosine', tan='tangent')[name]} alone first: {_f(f'{chr(92)}{name} x = {size}')}. {FOUND_BY[name]}")
+
+
+def _te_quadratic(rng: Rng) -> Made:
+    name, s, t, k = _wave_name(rng), rng.pick((1, -1)), rng.pick((1, -1)), rng.int(1, 3)
+
+    def roots(half: int, whole: int) -> list[int]:
+        small, large = (30 if half > 0 else 210, 90 if whole > 0 else 270) if name == "sin" else (60 if half > 0 else 120, 0 if whole > 0 else 180)
+        return sorted({*_both(name, small), *_both(name, large)})
+
+    middle = -k * (2 * t + s)
+    front = "" if abs(middle) == 1 else abs(middle)
+    tex = f"{2 * k}\\{name}^2 x {'+' if middle > 0 else '-'} {front}\\{name} x{_plus_end(k * s * t)} = 0"
+    first, second = _f(f"\\{name} x = {_frac(s, 2)}"), _f(f"\\{name} x = {t}")
+    return _in_one_turn(tex, roots(s, t), [roots(-s, t), roots(s, -t), roots(-s, -t), roots(s, t)[:2]], f"It's a quadratic equation in {_f(f'{chr(92)}{name} x')}. Factor it, and you get {first} or {second}.")
+
+
+def _te_tangent(rng: Rng) -> Made:
+    d, k = rng.pick((30, 45, 60, 120, 135, 150)), rng.int(1, 9)
+    left, right = (k, f"{_in_front(k)}\\sqrt{{3}}") if _reference(d) != 45 else (k, _in_front(k))
+    first, second = f"{_in_front(left)}\\sin x", f"{right}\\cos x"
+    if _reference(d) == 30:
+        first, second = f"{right}\\sin x", f"{_in_front(left)}\\cos x"
+    found, size = _both("tan", d), _size_at("tan", d)[0]
+    return _in_one_turn(f"{first} = {'-' if d > 90 else ''}{second}", found, _others("tan", found), f"Divide by {_f(f'{chr(92)}cos x')}, which isn't 0 here: {_f(f'{chr(92)}tan x = {size}')}.")
+
+
+def _te_double(rng: Rng) -> Made:
+    name, d, k = _wave_name(rng), rng.pick((30, 45, 60)), rng.int(1, 4)
+    minus = rng.int(0, 1) == 1
+    other = "cos" if name == "sin" else "sin"
+    angle = d if name == "sin" else 90 - d
+    angle = (180 + angle if name == "sin" else 180 - angle) if minus else angle
+    size = {30: _in_front(k), 45: f"{_in_front(k)}\\sqrt{{2}}", 60: f"{_in_front(k)}\\sqrt{{3}}"}[d]
+    always = [90, 270] if name == "sin" else [0, 180]
+    tex = f"{_in_front(k)}\\sin 2x = {'-' if minus else ''}{size}\\{other} x"
+    found = sorted({*always, *_both(name, angle)})
+    factor, second = _f(f"\\{other} x"), _f(f"\\{name} x = {_size_at(name, angle)[0]}")
+    return _in_one_turn(tex, found, [_both(name, angle), sorted({*always, *_both(name, angle + 180)}), sorted({*always, *_both(other, angle)}), always],
+                        f"{_f(f'{chr(92)}sin 2x = 2{chr(92)}sin x {chr(92)}cos x')}. Factor out {factor}: it's 0, or {second}.")
+
+
+def _te_reach(rng: Rng) -> Made:
+    (a, b, c), k, sign = rng.pick(TRIPLES), rng.int(1, 3), rng.pick(("+", "-"))
+    if rng.int(0, 1):
+        a, b = b, a
+    a, b, c = a * k, b * k, c * k
+    return _whole(f"What's the largest {_f('c')} for which this equation has a solution?", f"{a}\\sin x {sign} {b}\\cos x = c", c, [a + b, max(a, b), abs(a - b)], f"The left side is one wave, and its amplitude is {_f(f'{ROOT}{{{a}^2 + {b}^2}} = {c}')}.")
+
+
+def _te_above(rng: Rng) -> Made:
+    d, name, minus = rng.pick((30, 45, 60)), _wave_name(rng), rng.int(0, 1) == 1
+    ends = {("sin", False): (d, 180 - d), ("sin", True): (180 + d, 360 - d), ("cos", False): (d, 360 - d), ("cos", True): (180 - d, 180 + d)}
+    size = _size_at("sin", d)[0] if name == "sin" else _size_at("cos", d)[0]
+    sign = ">" if name == "sin" and not minus else "<"
+
+    def stretch(pair: tuple[int, int]) -> tuple[str, str]:
+        (one, first), (two, second) = map(_angle, pair)
+        return f"{one} < x < {two}", f"{first} < x < {second}"
+
+    right = ends[name, minus]
+    return _math(f"Solve this for {_f(TURN)}. Write it as ... < x < ...", f"\\{name} x {sign} {'-' if minus else ''}{size}", *stretch(right), [stretch(p)[0] for p in (*ends.values(), (0, d)) if p != right],
+                 f"The two sides are equal at {_f(_angle(right[0])[0])} and {_f(_angle(right[1])[0])}. Between them, the wave is {'above' if sign == '>' else 'below'} the line.")
+
+
+def _te_time(rng: Rng) -> Made:
+    period, a, which = rng.pick((6, 12, 24)), 2 * rng.int(1, 4), rng.int(0, 2)
+    middle = a + rng.int(1, 9)
+    level, hours = middle + (a // 2, 0, -a // 2)[which], (period // 3, period // 2, 2 * period // 3)[which]
+    return _whole(f"The water is d meters deep after t hours. For how many hours in a row is it deeper than {level} meters?", f"d = {a}\\cos\\left({_of_pi(2, period)}t\\right) + {middle}", hours,
+                  [v for v in (period // 3, period // 2, 2 * period // 3, period // 6, period) if v != hours],
+                  f"The cosine has to be larger than {_f(_frac((1, 0, -1)[which], 2) if which != 1 else '0')}. That's from {_f(_angle(-(60, 90, 120)[which])[0])} to {_f(_angle((60, 90, 120)[which])[0])}, so for {('a third', 'half', 'two thirds')[which]} of the period of {period} hours.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -2277,6 +2458,19 @@ KINDS: dict[str, Kind] = {
     "id-product": Kind("identities", "Squares and products", "advanced", _id_product),
     "id-height": Kind("identities", "Waves together", "advanced", _id_height),
     "id-beats": Kind("identities", "Waves together", "entry", _id_beats),
+    "te-inverse": Kind("trig-equations", "Inverse functions", "entry", _te_inverse),
+    "te-back": Kind("trig-equations", "Inverse functions", "intermediate", _te_back),
+    "te-triangle": Kind("trig-equations", "Inverse functions", "intermediate", _te_triangle),
+    "te-turn": Kind("trig-equations", "Solutions", "entry", _te_turn),
+    "te-all": Kind("trig-equations", "Solutions", "intermediate", _te_all),
+    "te-count": Kind("trig-equations", "Solutions", "intermediate", _te_count),
+    "te-linear": Kind("trig-equations", "Algebra first", "entry", _te_linear),
+    "te-quadratic": Kind("trig-equations", "Algebra first", "advanced", _te_quadratic),
+    "te-tangent": Kind("trig-equations", "With an identity", "intermediate", _te_tangent),
+    "te-double": Kind("trig-equations", "With an identity", "advanced", _te_double),
+    "te-reach": Kind("trig-equations", "With an identity", "intermediate", _te_reach),
+    "te-above": Kind("trig-equations", "Stretches", "intermediate", _te_above),
+    "te-time": Kind("trig-equations", "Stretches", "advanced", _te_time),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

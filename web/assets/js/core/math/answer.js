@@ -6,8 +6,30 @@
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
 import { Q, absBig, gcdBig } from './rational.js';
 import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges, simplify, size } from './algebra.js';
-import { INF, content, evalf, expand, fromTree, has, isInt, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym, treeOf } from './expr.js';
+import {
+  INF,
+  PI,
+  content,
+  div,
+  evalf,
+  expand,
+  fromTree,
+  has,
+  isInt,
+  isNum,
+  letters,
+  mul,
+  neg,
+  num,
+  sameValue,
+  splitCoef,
+  sub,
+  sym,
+  treeOf,
+  walk,
+} from './expr.js';
 import { parse, same } from './syntax.js';
+import { INVERSE } from './trig.js';
 
 const kids = (t) => t.slice(1).filter(Array.isArray);
 const lone = (t) => (t[0] === 'sym' ? t[1] : null);
@@ -42,7 +64,11 @@ function read(t) {
       return made('word', t[1]);
     case 'or': {
       const parts = t.slice(1).map(read);
-      if (oneLetter(parts)) return made('range', mergeRanges(parts.flatMap((p) => p.data)), parts[0].letter);
+      if (oneLetter(parts)) {
+        const rows = parts.flatMap((p) => p.data);
+        const repeats = rows.some((r) => letters(r[0]).length || letters(r[1]).length);
+        return made('range', repeats ? rows : mergeRanges(rows), parts[0].letter);
+      }
       if (parts.every((p) => p.kind === 'letters')) {
         return made(
           'cases',
@@ -215,6 +241,43 @@ function sameLetters(a, b, tolerance) {
   return a.size === b.size && [...b].every(([name, v]) => a.has(name) && close(a.get(name), v, tolerance));
 }
 
+/** `pi/6 + 2pi*n` as its start and its step, both in half turns, or null. */
+function turning(e) {
+  const names = letters(e);
+  if (names.length !== 1 || !['k', 'm', 'n'].includes(names[0])) return null;
+  const cs = coefficients(expand(e), names[0]);
+  const step = cs?.length === 2 ? simplify(div(cs[1], PI)) : null;
+  return step && isNum(step) && !letters(cs[0]).length ? [evalf(cs[0]) / Math.PI, step.q.abs()] : null;
+}
+
+/** Whether two lists describe the same angles, or the same stretches of angles: `5pi/3 + 2pi*n` is `-pi/3 + 2pi*n`. */
+function sameTurns(a, b) {
+  const rows = [];
+  for (const [low, high, ...ends] of [...a, ...b]) {
+    const from = turning(low);
+    const to = high ? turning(high) : from;
+    if (!from || !to || from[1].cmp(to[1])) return false;
+    rows.push([...from, [Math.round((to[0] - from[0]) * 1e6), ...ends].join()]);
+  }
+  const lcm = (x, y) => (x * y) / gcdBig(x, y);
+  const above = rows.reduce((n, [, step]) => lcm(n, step.n), 1n);
+  const below = rows.reduce((n, [, step]) => gcdBig(n, step.d), 0n);
+  const whole = new Q(above, below);
+  const counts = rows.map(([, step]) => Number(whole.div(step).n));
+  if (counts.reduce((n, k) => n + k, 0) > 400) return false;
+  const size = Number(above) / Number(below);
+  const [one, other] = [new Map(), new Map()];
+  rows.forEach(([start, , kind], i) => {
+    for (let k = 0; k < counts[i]; k += 1) {
+      const part = start / size + k / counts[i];
+      const place = Math.round((part - Math.floor(part)) * 1e9) % 1e9;
+      (i < a.length ? one : other).set(`${place} ${kind}`, [place, kind]);
+    }
+  });
+  const isIn = (found) => (row) => [0, 1, -1].some((d) => found.has(`${(row[0] + d + 1e9) % 1e9} ${row[1]}`));
+  return [...one.values()].every(isIn(other)) && [...other.values()].every(isIn(one));
+}
+
 const inOrder = (map) => [...map.keys()].sort().map((n) => map.get(n));
 
 function matches(a, b, tolerance) {
@@ -230,11 +293,12 @@ function matches(a, b, tolerance) {
   if (kinds.includes('range')) {
     const [x, y] = [asRange(a), asRange(b)];
     if (a.letter && b.letter && a.kind === b.kind && a.letter !== b.letter) return false;
-    return x !== null && y !== null && sameRanges(x, y, tolerance);
+    return x !== null && y !== null && (sameRanges(x, y, tolerance) || sameTurns(x, y));
   }
   if (a.kind === 'values' && b.kind === 'values') {
     if (a.letter && b.letter && a.letter !== b.letter) return sameEquation(a, b);
-    return sameGroup(a.data, b.data, tolerance) || sameEquation(a, b);
+    const rows = [a, b].map((r) => r.data.map((e) => [e]));
+    return sameGroup(a.data, b.data, tolerance) || sameTurns(...rows) || sameEquation(a, b);
   }
   if (b.kind === 'letters') {
     if (a.kind === 'letters') return sameLetters(a.data, b.data, tolerance);
@@ -322,6 +386,7 @@ function isSimplest(t) {
         const isWhole = (f) => f.kind === '^' && isInt(f.args[1]) && absBig(f.args[1].q.n) >= index; // sqrt(x^3) is x*sqrt(x)
         return !(inside.kind === '*' ? inside.args : [inside]).some(isWhole) && isSimplest(t[2]);
       }
+      if ((WAVES.has(t[1]) || INVERSE.includes(t[1])) && ![...walk(simplify(v))].some((f) => f.kind === 'f')) return false; // asin(1/2) is pi/6
       const isBelow = v.kind === '^' && ['sec', 'csc'].includes(t[1]); // kept as 1/cos and 1/sin
       return (v.kind === 'f' || v.kind === '*' || isBelow) && parts.every(isSimplest);
     }

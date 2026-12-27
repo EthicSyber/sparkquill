@@ -756,7 +756,11 @@ export function simplify(typed) {
     }
   }
   const names = new Set([...walk(typed)].filter((f) => f.kind === 'f').map((f) => f.name));
-  const e = ['sin', 'cos', 'tan'].some((name) => names.has(name)) ? mapParts(typed, withoutTurns) : typed;
+  let e = typed;
+  if (['sin', 'cos', 'tan'].some((name) => names.has(name))) {
+    if (trig.INVERSE.some((name) => names.has(name))) e = mapParts(e, trig.withoutInverse);
+    e = mapParts(e, withoutTurns);
+  }
   const forms = [() => expand(e), () => together(e)];
   if (e.kind !== 'n' && !letters(e).length) forms.push(() => clearRoot(e));
   if (names.has('sin') || names.has('cos')) {
@@ -1150,6 +1154,15 @@ export function solve(left, right, wanted = null) {
     alwaysEqual(left, right, x, out);
     return out;
   }
+  if (trig.hasAngles(d) && trig.equationAnswers(left, right, x, out)) {
+    const [found, isDropped] = trig.tidyFamilies(out.exact.map(trig.tidyLine), f, x, (e) => fits(left, right, x, e));
+    out.exact = found;
+    if (isDropped) out.steps.push(['Leave out the angles where a side has no value.', out.tree()]);
+    else if (found.length && !(out.steps.at(-1)[1] && toText(out.steps.at(-1)[1]) === toText(out.tree()))) {
+      out.steps.push([`So these are all values of ${x}.`, out.tree()]);
+    }
+    return out;
+  }
   const both = has(left, x) && has(right, x) ? sameBase(left, right, x, out) : null;
   if (both) {
     const inner = solve(...both, x);
@@ -1196,6 +1209,14 @@ export function solve(left, right, wanted = null) {
     else if (out.exact.every((k) => k.key !== e.key)) out.exact.push(e);
   }
   out.exact = sortBy(out.exact, (e) => [letters(e).length ? Infinity : evalf(e), e.key]);
+  if (out.periodic) {
+    out.exact = out.exact.map(trig.tidyLine);
+    const [fewer] = out.exact.length > 1 ? trig.tidyFamilies(out.exact, f, x, (e) => fits(left, right, x, e)) : [out.exact];
+    if (fewer.length < out.exact.length) {
+      out.exact = fewer;
+      out.steps.push(['Angles that are half a turn apart go on one line.', out.tree()]);
+    }
+  }
   out.rounded = out.rounded.filter((v) => fitsFloat(left, right, x, v)).sort((a, b) => a - b);
   return out;
 }
@@ -1447,7 +1468,7 @@ function ratio(e, t) {
 }
 
 /** What makes `f` zero. Decimals go into `out.rounded`. */
-function solveZero(f, x, out, depth) {
+export function solveZero(f, x, out, depth) {
   if (depth > 6) throw unsolved();
   const p = polyOf(f, x);
   if (p) return solvePoly(p, x, out);
@@ -1876,7 +1897,7 @@ function sameBase(left, right, x, out) {
 }
 
 /** Solve `f = v` where `x` is in one place, by undoing one thing after another. */
-function undo(f, v, x, out, depth) {
+export function undo(f, v, x, out, depth) {
   const say = (text, tree = null) => out.steps.push([text, tree]);
   const both = (a, values) => values.flatMap((w) => undo(a, w, x, out, depth + 1));
   for (let round = 0; round < 40; round += 1) {
@@ -2006,7 +2027,7 @@ function rangesOf(points, holds) {
   return out;
 }
 
-export function solveInequality(left, right, op, wanted = null) {
+export function solveInequality(left, right, op, wanted = null, ends = null) {
   const f = sub(left, right);
   const names = letters(f);
   const x = !wanted && names.includes('x') && names.includes('y') ? 'y' : pickLetter(f, wanted);
@@ -2037,9 +2058,7 @@ export function solveInequality(left, right, op, wanted = null) {
   const marks = new Map();
   if (has(expand(f), x)) {
     const inner = solve(left, right, x);
-    if (inner.periodic) {
-      throw new MathUnsolvedError("SparkQuill can't solve an inequality that repeats forever.", { hint: 'Draw it to see where it holds.' });
-    }
+    if (trig.hasAngles(f)) return repeating([left, right], op, x, inner, ends, holds);
     for (const e of [...inner.exact, ...inner.rounded.map((v) => num(Q.parse(decimal(v))))]) marks.set(e.key, [e, closed]);
     if (!lines && marks.size) {
       out.steps.push(...inner.steps, ['The two sides are equal there. Between those points, one side stays larger, so test one number in each part.', null]);
@@ -2055,6 +2074,74 @@ export function solveInequality(left, right, op, wanted = null) {
   );
   const [only] = out.ranges;
   if (out.ranges.length === 1 && only[0].key === NEG_INF.key && only[1].key === '#inf') out.everything = true;
+  return out;
+}
+
+/** An inequality with sines, cosines or tangents. */
+function repeating([left, right], op, x, inner, ends, holds) {
+  const out = new Solutions(x, []);
+  const turn = trig.periodOf(sub(left, right), x);
+  if (!turn || inner.rounded.length || inner.everything || inner.ranges) {
+    throw new MathUnsolvedError("SparkQuill can't solve this inequality.", { hint: 'Draw it to see where it holds.' });
+  }
+  const [low, high, lowIn, highIn] = ends || [ZERO, turn, true, false];
+  const marks = new Map(trig.inRange(inner.exact, low, high, true, true).map((e) => [e.key, [e, op === '<=' || op === '>=']]));
+  for (const [e, may] of borders([left, right], x)) {
+    for (const v of trig.inRange([e], low, high, true, true)) {
+      if (!marks.has(v.key)) marks.set(v.key, [v, may && holds(evalf(v)) && hasValueAt(left, right, x, v)]);
+    }
+  }
+  if (inner.exact.length) {
+    out.steps.push(...inner.steps, ['The two sides are equal there. Between those points, one side stays larger, so test one number in each part.', null]);
+  }
+  const inOrder1 = () => sortBy([...marks.values()], (m) => evalf(m[0]));
+  if (ends) {
+    // prettier-ignore
+    for (const [e, may] of [[low, lowIn], [high, highIn]]) marks.set(e.key, [e, may && (marks.get(e.key)?.[1] ?? holds(evalf(e)))]);
+    const [a, b] = [evalf(low), evalf(high)];
+    out.ranges = rangesOf(inOrder1(), (v) => a < v && v < b && holds(v));
+    return out;
+  }
+  marks.delete(turn.key);
+  if (marks.size) out.ranges = forever(inOrder1(), turn, holds);
+  else if (holds(0.7310585786)) out.ranges = [[NEG_INF, INF, false, false]];
+  out.everything = out.ranges.length === 1 && out.ranges[0][0].key === NEG_INF.key;
+  out.periodic = out.ranges.length > 0 && !out.everything;
+  return out;
+}
+
+/** The ranges of one period, with `+ 2pi*n` at both ends. */
+function forever(marks, turn, holds) {
+  const [first, may] = marks[0];
+  const end = simplify(add(first, turn));
+  const [a, b] = [evalf(first), evalf(end)];
+  let found = rangesOf([...marks, [end, may]], (v) => a < v && v < b && holds(v));
+  const last = found.at(-1);
+  const meets = found.length > 0 && found[0][0].key === first.key && last[1].key === end.key && may;
+  if (meets && found.length === 1) return [[NEG_INF, INF, false, false]];
+  // one range runs over the end
+  if (meets) found = [...found.slice(1, -1), [last[0], simplify(add(found[0][1], turn)), last[2], found[0][3]]];
+  else if (found.length > 1 && last[0].key === last[1].key && last[0].key === end.key) found.pop();
+  const more = mul(turn, sym('n'));
+  const near = found.map(([low, high, ...ends]) => {
+    const back = evalf(high) > evalf(turn) * (1 + 1e-9);
+    return [...[low, high].map((e) => (back ? simplify(sub(e, turn)) : e)), ...ends];
+  });
+  return sortBy(near, (r) => evalf(r[0])).map(([low, high, ...ends]) => [add(low, more), add(high, more), ...ends]);
+}
+
+/** The solutions of an equation from `low` to `high`. */
+export function between(s, low, high, lowIn, highIn) {
+  const x = s.letter;
+  const out = new Solutions(x);
+  out.steps = s.steps;
+  if (s.everything || s.ranges) {
+    out.ranges = shareRanges(s.everything ? [[NEG_INF, INF, false, false]] : s.ranges, [[low, high, lowIn, highIn]]);
+    return out;
+  }
+  out.exact = trig.inRange(s.exact, low, high, lowIn, highIn);
+  out.rounded = s.rounded.filter((v) => evalf(low) < v && v < evalf(high));
+  if (s.periodic) out.steps.push([`Put in whole numbers for n, and keep what is in the range for ${x}.`, out.tree()]);
   return out;
 }
 
@@ -2099,6 +2186,10 @@ function borders(sides, x) {
   const out = new Map();
   for (const t of sides.flatMap((side) => [...walk(side)])) {
     const [a, n] = t.args;
+    if (t.kind === 'f' && t.name === 'tan' && has(a, x)) {
+      for (const e of solve(fn('cos', a), ZERO, x).exact) out.set(e.key, [e, false]);
+      continue;
+    }
     const power1 = t.kind === '^' && isNum(n) && has(a, x) && (n.q.sign < 0 || n.q.d % 2n === 0n);
     if (!power1 && !(t.kind === 'f' && (t.name === 'ln' || t.name === 'log') && has(a, x))) continue;
     const found = solve(a, ZERO, x);

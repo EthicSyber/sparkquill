@@ -4,7 +4,7 @@ summary: "From a right triangle to the unit circle, and from there to everything
 project: angles that turn, and the circle that knows every sine
 school: Mathematics
 order: 103
-decks: [angles-and-the-unit-circle, waves, identities]
+decks: [angles-and-the-unit-circle, waves, identities, trigonometric-equations]
 quiz: trigonometry-quiz
 tags: [trigonometry]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what the lessons before it
 
 Draw a circle whenever a lesson talks about an angle. A rough one is enough. Most formulas of this track are something you can see on it, and then you don't have to learn them.
 
-The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart, and `verify(sin(2x) = 2sin(x)cos(x))` proves an identity.
+The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart, and `verify(sin(2x) = 2sin(x)cos(x))` proves an identity. `solve(sin(x) = 1/2, 0 <= x < 2pi)` finds all angles in one turn.
 
-After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, [Endless waves](/decks/generate:waves) has new waves, and [Endless identities](/decks/generate:identities) has expressions to shorten.
+After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, [Endless waves](/decks/generate:waves) has new waves, [Endless identities](/decks/generate:identities) has expressions to shorten, and [Endless trigonometric equations](/decks/generate:trig-equations) has equations to solve.
 
 ## The path
 
@@ -80,6 +80,23 @@ After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-cir
 | TR33 | A product of two waves is a sum, and close tones beat |
 | TR34 | A sine and a cosine with one period make one wave |
 
+### Unit 4: Inverse functions and equations
+
+| Lesson | The new idea |
+|---|---|
+| TR35 | The inverse sine gives back one angle, from a chosen piece of the wave |
+| TR36 | The cosine and the tangent need other pieces |
+| TR37 | There and back isn't always where you started |
+| TR38 | A triangle gives the cosine of an inverse sine |
+| TR39 | Two angles and full turns are all solutions of a sine equation |
+| TR40 | The cosine mirrors, and the tangent needs half a turn |
+| TR41 | With 2x inside, there are twice as many solutions |
+| TR42 | First the algebra, then the angle |
+| TR43 | An identity turns two functions into one |
+| TR44 | Squaring can bring in false solutions |
+| TR45 | An inequality has whole stretches as its solution |
+| TR46 | "When" is a question for an equation |
+
 ### What comes next
 
-From a value back to the angle: the inverse functions. After that come equations, triangles without a right angle, and at the end vectors and polar coordinates.
+Triangles without a right angle, and at the end vectors and polar coordinates.
