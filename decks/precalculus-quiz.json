@@ -4065,6 +4065,1566 @@
       "answer": "B",
       "category": "PC38: Stubborn bottoms",
       "explanation": "Always as many as the degree."
+    },
+    {
+      "id": "pc39-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the limit of a function at 5 say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What its value at 5 is"
+        },
+        {
+          "id": "B",
+          "text": "How large it can get"
+        },
+        {
+          "id": "C",
+          "text": "Where its values are heading close to 5"
+        },
+        {
+          "id": "D",
+          "text": "Where it's 0"
+        }
+      ],
+      "answer": "C",
+      "category": "PC39: As close as you like",
+      "explanation": "It only looks at the neighbors of 5."
+    },
+    {
+      "id": "pc39-q2",
+      "type": "multiple-choice",
+      "prompt": "$`g(x) = x^2`$ everywhere, except for $`g(3) = 0`$. What's the limit of $`g`$ at 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "There is none"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "D",
+      "category": "PC39: As close as you like",
+      "explanation": "The value at the place itself doesn't count."
+    },
+    {
+      "id": "pc39-q3",
+      "type": "multiple-choice",
+      "prompt": "In the game about distances, you name a tiny distance from the limit. What do I have to give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One place where the value is closer than that"
+        },
+        {
+          "id": "B",
+          "text": "The value at the place itself"
+        },
+        {
+          "id": "C",
+          "text": "A table with more rows"
+        },
+        {
+          "id": "D",
+          "text": "A stretch around the place where all values are closer than that"
+        }
+      ],
+      "answer": "D",
+      "category": "PC39: As close as you like",
+      "explanation": "One place isn't enough. It has to be true for the whole stretch, except for the place itself."
+    },
+    {
+      "id": "pc39-q4",
+      "type": "multiple-choice",
+      "prompt": "A table shows 2.9, 2.99 and 2.999. Why is that no proof that the limit is 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers are rounded"
+        },
+        {
+          "id": "B",
+          "text": "The table only shows a few places"
+        },
+        {
+          "id": "C",
+          "text": "A limit is never a whole number"
+        },
+        {
+          "id": "D",
+          "text": "The values would have to reach 3"
+        }
+      ],
+      "answer": "B",
+      "category": "PC39: As close as you like",
+      "explanation": "Between them, anything could happen."
+    },
+    {
+      "id": "pc40-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`x \\to 4^-`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$ goes to -4"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ comes from numbers a bit above 4"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$ is negative"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ comes from numbers a bit below 4"
+        }
+      ],
+      "answer": "D",
+      "category": "PC40: From two sides",
+      "explanation": "The minus behind the number means from the left."
+    },
+    {
+      "id": "pc40-q2",
+      "type": "multiple-choice",
+      "prompt": "From the left, a function goes to 2, and from the right to 5. What's its limit there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3.5"
+        },
+        {
+          "id": "B",
+          "text": "There is none"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "B",
+      "category": "PC40: From two sides",
+      "explanation": "Both sides have to go to the same number."
+    },
+    {
+      "id": "pc40-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\sin\\frac{1}{x}`$ have no limit at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows without end"
+        },
+        {
+          "id": "B",
+          "text": "It jumps once"
+        },
+        {
+          "id": "C",
+          "text": "It goes up and down again and again and never settles"
+        },
+        {
+          "id": "D",
+          "text": "It has no value anywhere near 0"
+        }
+      ],
+      "answer": "C",
+      "category": "PC40: From two sides",
+      "explanation": "It stays between -1 and 1, but it takes every value in between again and again."
+    },
+    {
+      "id": "pc40-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\frac{|x|}{x}`$ for every negative $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC40: From two sides",
+      "explanation": "For a negative number, $`|x|`$ is $`-x`$."
+    },
+    {
+      "id": "pc41-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with a limit at a number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Factor everything"
+        },
+        {
+          "id": "B",
+          "text": "Make a table"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by the conjugate"
+        },
+        {
+          "id": "D",
+          "text": "Put the number in"
+        }
+      ],
+      "answer": "D",
+      "category": "PC41: Put the number in",
+      "explanation": "Most of the time you're done with that."
+    },
+    {
+      "id": "pc41-q2",
+      "type": "multiple-choice",
+      "prompt": "The top goes to 3 and the bottom goes to 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit is 0"
+        },
+        {
+          "id": "B",
+          "text": "The limit is 3"
+        },
+        {
+          "id": "C",
+          "text": "Nothing is decided yet"
+        },
+        {
+          "id": "D",
+          "text": "There's no finite limit"
+        }
+      ],
+      "answer": "D",
+      "category": "PC41: Put the number in",
+      "explanation": "Something over nearly nothing has no end. Only $`\\frac{0}{0}`$ leaves everything open."
+    },
+    {
+      "id": "pc41-q3",
+      "type": "multiple-choice",
+      "prompt": "When is the limit of a quotient the quotient of the limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "When the limit of the bottom isn't 0"
+        },
+        {
+          "id": "C",
+          "text": "Only for polynomials"
+        },
+        {
+          "id": "D",
+          "text": "When both limits are equal"
+        }
+      ],
+      "answer": "B",
+      "category": "PC41: Put the number in",
+      "explanation": "And both limits have to exist."
+    },
+    {
+      "id": "pc41-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f(x)`$ goes to 25. What does $`\\sqrt{f(x)}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25"
+        },
+        {
+          "id": "B",
+          "text": "625"
+        },
+        {
+          "id": "C",
+          "text": "It depends on $`f`$"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "D",
+      "category": "PC41: Put the number in",
+      "explanation": "A root of something close to 25 is close to 5."
+    },
+    {
+      "id": "pc42-q1",
+      "type": "multiple-choice",
+      "prompt": "You put the number in and get $`\\frac{0}{0}`$. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "You can't tell yet"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "There is none"
+        }
+      ],
+      "answer": "B",
+      "category": "PC42: Zero over zero",
+      "explanation": "It can be anything. Both parts have a common factor, so factor and cancel."
+    },
+    {
+      "id": "pc42-q2",
+      "type": "multiple-choice",
+      "prompt": "A polynomial is 0 at 7. Which factor does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x - 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC42: Zero over zero",
+      "explanation": "That's why the same factor is above and below when it says $`\\frac{0}{0}`$."
+    },
+    {
+      "id": "pc42-q3",
+      "type": "multiple-choice",
+      "prompt": "After canceling, the new fraction has a value at the place, and the old one didn't. Why is the limit the same?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place is only a rounding error"
+        },
+        {
+          "id": "B",
+          "text": "The two agree everywhere else"
+        },
+        {
+          "id": "C",
+          "text": "Both are polynomials"
+        },
+        {
+          "id": "D",
+          "text": "Canceling never changes a function"
+        }
+      ],
+      "answer": "B",
+      "category": "PC42: Zero over zero",
+      "explanation": "A limit doesn't look at the place itself."
+    },
+    {
+      "id": "pc42-q4",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with writing $`\\frac{x^2 - 9}{x - 3} = 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit is 0"
+        },
+        {
+          "id": "B",
+          "text": "The limit is 3"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "Only the limit at 3 is 6, not the fraction"
+        }
+      ],
+      "answer": "D",
+      "category": "PC42: Zero over zero",
+      "explanation": "The fraction is $`x + 3`$ for every other $`x`$."
+    },
+    {
+      "id": "pc43-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the conjugate of $`\\sqrt{x + 1} - 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{x + 1} + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\sqrt{x + 1} - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x - 1} + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{x + 1} - \\frac{1}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC43: Roots in the way",
+      "explanation": "Only the sign in the middle changes."
+    },
+    {
+      "id": "pc43-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the conjugate help?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the bottom 0"
+        },
+        {
+          "id": "B",
+          "text": "$`(a - b)(a + b)`$ has only squares, so the root disappears"
+        },
+        {
+          "id": "C",
+          "text": "It makes the fraction smaller"
+        },
+        {
+          "id": "D",
+          "text": "It changes the limit to 1"
+        }
+      ],
+      "answer": "B",
+      "category": "PC43: Roots in the way",
+      "explanation": "$`a^2 - b^2`$ has no root any more."
+    },
+    {
+      "id": "pc43-q3",
+      "type": "multiple-choice",
+      "prompt": "After multiplying by the conjugate, what do you do with the side without the root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply it out"
+        },
+        {
+          "id": "B",
+          "text": "Leave it in brackets"
+        },
+        {
+          "id": "C",
+          "text": "Set it to 0"
+        },
+        {
+          "id": "D",
+          "text": "Leave it out"
+        }
+      ],
+      "answer": "B",
+      "category": "PC43: Roots in the way",
+      "explanation": "You want to see the factor that cancels."
+    },
+    {
+      "id": "pc43-q4",
+      "type": "multiple-choice",
+      "prompt": "The top is $`\\frac{1}{x + 4} - \\frac{1}{4}`$, and the bottom is $`x`$. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply by the conjugate"
+        },
+        {
+          "id": "B",
+          "text": "Cancel the 4"
+        },
+        {
+          "id": "C",
+          "text": "Write the top as one fraction"
+        },
+        {
+          "id": "D",
+          "text": "Divide by the highest power"
+        }
+      ],
+      "answer": "C",
+      "category": "PC43: Roots in the way",
+      "explanation": "Then a factor $`x`$ shows up above, and it cancels."
+    },
+    {
+      "id": "pc44-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that $`f`$ is continuous at 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a limit at 2"
+        },
+        {
+          "id": "B",
+          "text": "It has a value at 2"
+        },
+        {
+          "id": "C",
+          "text": "Its limit at 2 is $`f(2)`$"
+        },
+        {
+          "id": "D",
+          "text": "It isn't 0 at 2"
+        }
+      ],
+      "answer": "C",
+      "category": "PC44: Without lifting the pen",
+      "explanation": "Both have to exist, and they have to be equal."
+    },
+    {
+      "id": "pc44-q2",
+      "type": "multiple-choice",
+      "prompt": "Which break can you repair with a single point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A jump"
+        },
+        {
+          "id": "B",
+          "text": "A hole"
+        },
+        {
+          "id": "C",
+          "text": "A wall"
+        },
+        {
+          "id": "D",
+          "text": "All of them"
+        }
+      ],
+      "answer": "B",
+      "category": "PC44: Without lifting the pen",
+      "explanation": "There's a limit, so you know which value fits."
+    },
+    {
+      "id": "pc44-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is continuous over a whole day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The temperature outside"
+        },
+        {
+          "id": "B",
+          "text": "The price in a parking garage"
+        },
+        {
+          "id": "C",
+          "text": "The number of people in a room"
+        },
+        {
+          "id": "D",
+          "text": "The date on a calendar"
+        }
+      ],
+      "answer": "A",
+      "category": "PC44: Without lifting the pen",
+      "explanation": "The others jump from one value to the next."
+    },
+    {
+      "id": "pc44-q4",
+      "type": "multiple-choice",
+      "prompt": "The bottom of a fraction is 0 at 3, and the top is 5 there. What kind of break is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A wall"
+        },
+        {
+          "id": "B",
+          "text": "A hole"
+        },
+        {
+          "id": "C",
+          "text": "A jump"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "A",
+      "category": "PC44: Without lifting the pen",
+      "explanation": "It would only be a hole if the top were 0, too, and the factor canceled."
+    },
+    {
+      "id": "pc45-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you need so that different signs at both ends prove a zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function is continuous in between"
+        },
+        {
+          "id": "B",
+          "text": "The function is a polynomial of degree 1"
+        },
+        {
+          "id": "C",
+          "text": "Both values are whole numbers"
+        },
+        {
+          "id": "D",
+          "text": "The ends are close together"
+        }
+      ],
+      "answer": "A",
+      "category": "PC45: There must be a zero",
+      "explanation": "Otherwise it could jump over 0."
+    },
+    {
+      "id": "pc45-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f(1) = 4`$ and $`f(6) = 9`$, and $`f`$ is continuous. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ has no zero between 1 and 6"
+        },
+        {
+          "id": "B",
+          "text": "$`f`$ never goes above 9"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ rises all the way"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ takes the value 7 somewhere between 1 and 6"
+        }
+      ],
+      "answer": "D",
+      "category": "PC45: There must be a zero",
+      "explanation": "Every value between 4 and 9 is taken. Nothing is said about what else happens."
+    },
+    {
+      "id": "pc45-q3",
+      "type": "multiple-choice",
+      "prompt": "In bisection, which half do you keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always the left one"
+        },
+        {
+          "id": "B",
+          "text": "The one with the smaller values"
+        },
+        {
+          "id": "C",
+          "text": "The one with the larger values"
+        },
+        {
+          "id": "D",
+          "text": "The one whose ends have different signs"
+        }
+      ],
+      "answer": "D",
+      "category": "PC45: There must be a zero",
+      "explanation": "Only there you can be sure of a zero."
+    },
+    {
+      "id": "pc45-q4",
+      "type": "multiple-choice",
+      "prompt": "How many halvings make a stretch about a thousand times shorter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "100"
+        },
+        {
+          "id": "D",
+          "text": "500"
+        }
+      ],
+      "answer": "A",
+      "category": "PC45: There must be a zero",
+      "explanation": "$`2^{10} = 1024`$"
+    },
+    {
+      "id": "pc46-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\lim_{x \\to 0} \\frac{1}{x^2} = \\infty`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function has the value infinity at 0"
+        },
+        {
+          "id": "B",
+          "text": "The values get close to a very large number"
+        },
+        {
+          "id": "C",
+          "text": "The values get larger than any number you name"
+        },
+        {
+          "id": "D",
+          "text": "The function has a jump at 0"
+        }
+      ],
+      "answer": "C",
+      "category": "PC46: Up and away",
+      "explanation": "$`\\infty`$ isn't a number. It's short for growing without end."
+    },
+    {
+      "id": "pc46-q2",
+      "type": "multiple-choice",
+      "prompt": "The bottom is $`(x - 5)^4`$, and the top is positive at 5. What happens on the two sides of 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both go to $`-\\infty`$"
+        },
+        {
+          "id": "B",
+          "text": "Both go to $`\\infty`$"
+        },
+        {
+          "id": "C",
+          "text": "Left $`-\\infty`$, right $`\\infty`$"
+        },
+        {
+          "id": "D",
+          "text": "Left $`\\infty`$, right $`-\\infty`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC46: Up and away",
+      "explanation": "An even power is positive on both sides."
+    },
+    {
+      "id": "pc46-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether a side goes up or down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look at the size of the top"
+        },
+        {
+          "id": "B",
+          "text": "Put in 0"
+        },
+        {
+          "id": "C",
+          "text": "Look at the signs of the top and the bottom close by"
+        },
+        {
+          "id": "D",
+          "text": "Count the terms"
+        }
+      ],
+      "answer": "C",
+      "category": "PC46: Up and away",
+      "explanation": "The size is huge either way. Only the sign is left."
+    },
+    {
+      "id": "pc46-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{x \\to 3^-} \\frac{1}{x - 3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\infty`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\infty`$"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC46: Up and away",
+      "explanation": "A bit below 3, the bottom is a tiny negative number."
+    },
+    {
+      "id": "pc47-q1",
+      "type": "multiple-choice",
+      "prompt": "By what do you divide a fraction of polynomials to see what it does far out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest coefficient"
+        },
+        {
+          "id": "B",
+          "text": "The highest power of $`x`$ below"
+        },
+        {
+          "id": "C",
+          "text": "The number at the end"
+        },
+        {
+          "id": "D",
+          "text": "$`x - 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC47: Far, far out",
+      "explanation": "Then all the other terms turn into fractions that go to 0."
+    },
+    {
+      "id": "pc47-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\sqrt{x^2}`$ for a negative $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "It has no value"
+        }
+      ],
+      "answer": "B",
+      "category": "PC47: Far, far out",
+      "explanation": "A root is never negative. That's why the left side needs care."
+    },
+    {
+      "id": "pc47-q3",
+      "type": "multiple-choice",
+      "prompt": "How many horizontal asymptotes can the graph of a function have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most one"
+        },
+        {
+          "id": "B",
+          "text": "At most three"
+        },
+        {
+          "id": "C",
+          "text": "At most two"
+        },
+        {
+          "id": "D",
+          "text": "As many as you like"
+        }
+      ],
+      "answer": "C",
+      "category": "PC47: Far, far out",
+      "explanation": "One for each side."
+    },
+    {
+      "id": "pc47-q4",
+      "type": "multiple-choice",
+      "prompt": "Which grows fastest in the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{1000}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.01^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1000x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\ln x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC47: Far, far out",
+      "explanation": "Every exponential with a base above 1 beats every power, even if it takes a long time."
+    },
+    {
+      "id": "pc48-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the squeeze theorem need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One function above it that has a limit"
+        },
+        {
+          "id": "B",
+          "text": "A function without gaps"
+        },
+        {
+          "id": "C",
+          "text": "Two functions around it that go to the same number"
+        },
+        {
+          "id": "D",
+          "text": "A sine"
+        }
+      ],
+      "answer": "C",
+      "category": "PC48: Squeezed",
+      "explanation": "Then there's no room left for anything else."
+    },
+    {
+      "id": "pc48-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the angle have to be in radians in $`\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sine has no value in degrees"
+        },
+        {
+          "id": "B",
+          "text": "The area of the sector is $`\\frac{1}{2}x`$ only in radians"
+        },
+        {
+          "id": "C",
+          "text": "Degrees can't be close to 0"
+        },
+        {
+          "id": "D",
+          "text": "Radians are always smaller than 1"
+        }
+      ],
+      "answer": "B",
+      "category": "PC48: Squeezed",
+      "explanation": "In degrees, the limit is $`\\frac{\\pi}{180}`$."
+    },
+    {
+      "id": "pc48-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\sin 0.01`$ close to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.1"
+        },
+        {
+          "id": "B",
+          "text": "0.99"
+        },
+        {
+          "id": "C",
+          "text": "0.01"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "C",
+      "category": "PC48: Squeezed",
+      "explanation": "For small angles in radians, the sine is nearly the angle itself."
+    },
+    {
+      "id": "pc48-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you bring $`\\frac{\\sin 8x}{x}`$ into the right form?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write it as $`8 \\cdot \\frac{\\sin 8x}{8x}`$"
+        },
+        {
+          "id": "B",
+          "text": "Cancel the $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Write it as $`8 \\cdot \\frac{\\sin x}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "Write it as $`\\frac{\\sin 8}{1}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC48: Squeezed",
+      "explanation": "What's below has to be the same as what's inside the sine."
+    },
+    {
+      "id": "pc49-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't you get the speed at one moment by dividing distance by time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are 0 in a single moment"
+        },
+        {
+          "id": "B",
+          "text": "The distance is too large"
+        },
+        {
+          "id": "C",
+          "text": "Speed has no unit"
+        },
+        {
+          "id": "D",
+          "text": "A moment is always one second"
+        }
+      ],
+      "answer": "A",
+      "category": "PC49: How fast right now?",
+      "explanation": "That's $`\\frac{0}{0}`$, so you need a limit."
+    },
+    {
+      "id": "pc49-q2",
+      "type": "multiple-choice",
+      "prompt": "The water in a tank changes at the rate $`-3`$ liters per minute. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are 3 liters less than nothing"
+        },
+        {
+          "id": "B",
+          "text": "It takes 3 minutes to empty"
+        },
+        {
+          "id": "C",
+          "text": "The tank loses 3 liters per minute at that moment"
+        },
+        {
+          "id": "D",
+          "text": "It has lost 3 liters in all"
+        }
+      ],
+      "answer": "C",
+      "category": "PC49: How fast right now?",
+      "explanation": "A negative rate means that it's getting less."
+    },
+    {
+      "id": "pc49-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{f(2 + h) - f(2)}{h}`$ comes out as $`8 + 3h`$. What's the instantaneous rate of change at 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "B",
+      "category": "PC49: How fast right now?",
+      "explanation": "Let $`h`$ go to 0."
+    },
+    {
+      "id": "pc49-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the rate of change of speed called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Distance"
+        },
+        {
+          "id": "B",
+          "text": "Momentum"
+        },
+        {
+          "id": "C",
+          "text": "Acceleration"
+        },
+        {
+          "id": "D",
+          "text": "Average speed"
+        }
+      ],
+      "answer": "C",
+      "category": "PC49: How fast right now?",
+      "explanation": "It says how fast the speed itself changes."
+    },
+    {
+      "id": "pc50-q1",
+      "type": "multiple-choice",
+      "prompt": "A secant goes through two points of a curve. What happens to it when the second point slides into the first one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It disappears"
+        },
+        {
+          "id": "B",
+          "text": "It becomes upright"
+        },
+        {
+          "id": "C",
+          "text": "It becomes the axis of the curve"
+        },
+        {
+          "id": "D",
+          "text": "It becomes the tangent"
+        }
+      ],
+      "answer": "D",
+      "category": "PC50: The line that touches",
+      "explanation": "In the end it only has the direction of the curve at that point."
+    },
+    {
+      "id": "pc50-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`f'(3)`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f(3)`$ divided by 3"
+        },
+        {
+          "id": "B",
+          "text": "The slope of $`f`$ at 3"
+        },
+        {
+          "id": "C",
+          "text": "The value of $`f`$ at 3"
+        },
+        {
+          "id": "D",
+          "text": "The inverse of $`f`$ at 3"
+        }
+      ],
+      "answer": "B",
+      "category": "PC50: The line that touches",
+      "explanation": "Read it as f prime of 3."
+    },
+    {
+      "id": "pc50-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you need to write down a tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two points of the curve"
+        },
+        {
+          "id": "B",
+          "text": "The zeros of the curve"
+        },
+        {
+          "id": "C",
+          "text": "The point and the slope there"
+        },
+        {
+          "id": "D",
+          "text": "The vertex"
+        }
+      ],
+      "answer": "C",
+      "category": "PC50: The line that touches",
+      "explanation": "A point and a slope fix a line."
+    },
+    {
+      "id": "pc50-q4",
+      "type": "multiple-choice",
+      "prompt": "Can a tangent cross its curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, never"
+        },
+        {
+          "id": "B",
+          "text": "Yes, even at the point where it touches"
+        },
+        {
+          "id": "C",
+          "text": "Only if the curve is a circle"
+        },
+        {
+          "id": "D",
+          "text": "Only if the slope is 0"
+        }
+      ],
+      "answer": "B",
+      "category": "PC50: The line that touches",
+      "explanation": "$`y = 0`$ touches $`y = x^3`$ at 0, and the curve goes through it."
+    },
+    {
+      "id": "pc51-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A function that gives the slope at every place"
+        },
+        {
+          "id": "B",
+          "text": "The area under the function"
+        },
+        {
+          "id": "C",
+          "text": "The highest value of the function"
+        },
+        {
+          "id": "D",
+          "text": "The slope at one place"
+        }
+      ],
+      "answer": "A",
+      "category": "PC51: A slope for every place",
+      "explanation": "Put in a place, and you get the slope there."
+    },
+    {
+      "id": "pc51-q2",
+      "type": "multiple-choice",
+      "prompt": "The derivative is negative from 1 to 4. What does the function do there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's below 0"
+        },
+        {
+          "id": "B",
+          "text": "It falls"
+        },
+        {
+          "id": "C",
+          "text": "It rises"
+        },
+        {
+          "id": "D",
+          "text": "It's level"
+        }
+      ],
+      "answer": "B",
+      "category": "PC51: A slope for every place",
+      "explanation": "A negative slope goes down, wherever the graph is."
+    },
+    {
+      "id": "pc51-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`|x|`$ have no slope at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no value at 0"
+        },
+        {
+          "id": "B",
+          "text": "It isn't continuous at 0"
+        },
+        {
+          "id": "C",
+          "text": "The tangent stands upright there"
+        },
+        {
+          "id": "D",
+          "text": "The slopes from the left and from the right are different"
+        }
+      ],
+      "answer": "D",
+      "category": "PC51: A slope for every place",
+      "explanation": "It's $`-1`$ on the left and 1 on the right: a corner."
+    },
+    {
+      "id": "pc51-q4",
+      "type": "multiple-choice",
+      "prompt": "You add 10 to a function. What happens to its derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It grows by 10"
+        },
+        {
+          "id": "C",
+          "text": "It's 10 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It becomes 0"
+        }
+      ],
+      "answer": "A",
+      "category": "PC51: A slope for every place",
+      "explanation": "The graph only moves up, and every slope stays the same."
+    },
+    {
+      "id": "pc52-q1",
+      "type": "multiple-choice",
+      "prompt": "A curve rises. You take rectangles with the heights at the right ends. What's their total area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Too small"
+        },
+        {
+          "id": "B",
+          "text": "Exactly right"
+        },
+        {
+          "id": "C",
+          "text": "Too large"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the number of rectangles"
+        }
+      ],
+      "answer": "C",
+      "category": "PC52: Area under a curve",
+      "explanation": "Each one sticks out above the curve."
+    },
+    {
+      "id": "pc52-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do to turn the sum of $`n`$ rectangles into the exact area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in $`n = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "Divide by $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Take only the first rectangle"
+        },
+        {
+          "id": "D",
+          "text": "Let $`n`$ grow without end"
+        }
+      ],
+      "answer": "D",
+      "category": "PC52: Area under a curve",
+      "explanation": "The area under a curve is a limit."
+    },
+    {
+      "id": "pc52-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the area under a graph that shows speed against time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The acceleration"
+        },
+        {
+          "id": "B",
+          "text": "The distance"
+        },
+        {
+          "id": "C",
+          "text": "The average speed"
+        },
+        {
+          "id": "D",
+          "text": "The time"
+        }
+      ],
+      "answer": "B",
+      "category": "PC52: Area under a curve",
+      "explanation": "Speed times time, piece by piece."
+    },
+    {
+      "id": "pc52-q4",
+      "type": "multiple-choice",
+      "prompt": "What do slopes and areas have to do with each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "They are always equal"
+        },
+        {
+          "id": "C",
+          "text": "An area is twice a slope"
+        },
+        {
+          "id": "D",
+          "text": "They undo each other"
+        }
+      ],
+      "answer": "D",
+      "category": "PC52: Area under a curve",
+      "explanation": "From distance to speed with a slope, and back with an area."
+    },
+    {
+      "id": "pc53-q1",
+      "type": "multiple-choice",
+      "prompt": "A problem says after $`t`$ seconds, and something moves in a plane. What do you write down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A matrix"
+        },
+        {
+          "id": "B",
+          "text": "A partial fraction"
+        },
+        {
+          "id": "C",
+          "text": "A limit"
+        },
+        {
+          "id": "D",
+          "text": "One equation for $`x`$ and one for $`y`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC53: The whole of precalculus",
+      "explanation": "Each direction gets its own equation, with the same clock."
+    },
+    {
+      "id": "pc53-q2",
+      "type": "multiple-choice",
+      "prompt": "Which one needs a limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The average speed from 1 to 3 seconds"
+        },
+        {
+          "id": "B",
+          "text": "The distance between two points"
+        },
+        {
+          "id": "C",
+          "text": "The speed at exactly 3 seconds"
+        },
+        {
+          "id": "D",
+          "text": "The center of an ellipse"
+        }
+      ],
+      "answer": "C",
+      "category": "PC53: The whole of precalculus",
+      "explanation": "An average is only a division. A single moment isn't."
+    },
+    {
+      "id": "pc53-q3",
+      "type": "multiple-choice",
+      "prompt": "What do an ellipse and a hyperbola have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are closed curves"
+        },
+        {
+          "id": "B",
+          "text": "Both have asymptotes"
+        },
+        {
+          "id": "C",
+          "text": "Both have the eccentricity 1"
+        },
+        {
+          "id": "D",
+          "text": "Both are defined by the distances to two points"
+        }
+      ],
+      "answer": "D",
+      "category": "PC53: The whole of precalculus",
+      "explanation": "For the ellipse it's the sum, and for the hyperbola the difference."
+    },
+    {
+      "id": "pc53-q4",
+      "type": "multiple-choice",
+      "prompt": "Two moves, one after the other, are two matrices. How do you get the single matrix for both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add them"
+        },
+        {
+          "id": "B",
+          "text": "Multiply them, with the first move on the left"
+        },
+        {
+          "id": "C",
+          "text": "Take the inverse of the first one"
+        },
+        {
+          "id": "D",
+          "text": "Multiply them, with the first move on the right"
+        }
+      ],
+      "answer": "D",
+      "category": "PC53: The whole of precalculus",
+      "explanation": "The matrix next to the vector works first."
     }
   ]
 }

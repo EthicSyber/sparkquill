@@ -4072,6 +4072,188 @@ function matApart(rng) {
   return math('Take this fraction apart.', `\\frac{${top}}{${bottom(first)}${bottom(second)}}`, right, both(a, b, text), wrong, why, 'split');
 }
 
+/** A limit in TeX. */
+const lim = (to, tex) => `\\lim_{x \\to ${to}} ${tex}`;
+const tall = (top, bottom) => `\\frac{${top}}{${bottom}}`;
+const LIMIT = 'What is this limit?';
+
+function limValue(rng) {
+  const [a, b, c, p] = [nonzero(rng, -3, 3), rng.int(-6, 6), nonzero(rng, -9, 9), nonzero(rng, -4, 4)];
+  const [high, middle] = [a * p * p, b * p + 0];
+  const right = high + middle + c;
+  const sum = `${inBrackets(a)} ${DOT} ${p * p} ${nextNumber(middle)} ${nextNumber(c)} = ${right}`;
+  const wrong = without([high - middle + c, middle - high + c, a * p + middle + c, c], right);
+  return whole(LIMIT, lim(p, bracket(a, b, c)), right, wrong, `A polynomial has no gaps, so put in ${f(p)}: ${f(sum)}.`);
+}
+
+function limCancel(rng) {
+  const [p, q] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const right = p + q;
+  const top = poly([1, q - p, -p * q]);
+  const factors = `${top} = ${bracket(1, -p)}${bracket(1, q)}`;
+  const why = `It says ${f(tall(0, 0))} at ${f(p)}, so factor: ${f(factors)}. After canceling, ${f(poly([1, q]))} is left.`;
+  return whole(LIMIT, lim(p, tall(top, poly([1, -p]))), right, without([q - p, p - q, 0, 0 - right, q], right), why);
+}
+
+function limCancelTwo(rng) {
+  const p = nonzero(rng, -6, 6);
+  let [q, r] = [nonzero(rng, -8, 8), nonzero(rng, -8, 8)];
+  while (p + r === 0 || r === q || p + q === 0) [q, r] = [nonzero(rng, -8, 8), nonzero(rng, -8, 8)];
+  const [top, bottom] = [q, r].map((v) => poly([1, v - p, -p * v]));
+  const rest = f(tall(poly([1, q]), poly([1, r])));
+  const why = `Cancel ${f(poly([1, -p]))} above and below. ${rest} is left, so put in ${f(p)}.`;
+  const wrong = [
+    [p + r, p + q],
+    [q, r],
+    [q - p, r - p],
+    [1, 1],
+  ];
+  return fractionOf(LIMIT, lim(p, tall(top, bottom)), p + q, p + r, wrong, why);
+}
+
+function limRoot(rng) {
+  const [c, k] = [rng.int(2, 9), rng.int(1, 6)];
+  const root = `\\sqrt{${poly([k, c * c])}}`;
+  const why = `Multiply above and below by ${f(`${root} + ${c}`)}. Then the ${f('x')} cancels, and ${f(tall(k, `${root} + ${c}`))} is left.`;
+  const wrong = [
+    [k, c],
+    [1, 2 * c + k],
+    [k, c * c],
+    [2 * c, k],
+  ];
+  return fractionOf(LIMIT, lim(0, tall(`${root} - ${c}`, 'x')), k, 2 * c, wrong, why);
+}
+
+function limSide(rng) {
+  const [p, power, side] = [nonzero(rng, -7, 7), rng.int(1, 3), rng.pick([-1, 1])];
+  let a = nonzero(rng, -7, 7);
+  if (a + p === 0) a += a > 0 ? 1 : -1;
+  // the top goes to p + a, which isn't 0
+  const isAbove = side > 0 || power === 2;
+  const up = p + a > 0 === isAbove;
+  const bottom = power === 1 ? poly([1, -p]) : `${bracket(1, -p)}^${power}`;
+  const ends = up ? ['\\infty', '-\\infty'] : ['-\\infty', '\\infty'];
+  const why = `The top goes to ${f(p + a)}, and the bottom is a tiny ${isAbove ? 'positive' : 'negative'} number there.`;
+  const tex = lim(`${p}^${side > 0 ? '+' : '-'}`, tall(poly([1, a]), bottom));
+  return math(`${LIMIT} Type a number, inf or -inf.`, tex, ends[0], up ? 'inf' : '-inf', [ends[1], '0', String(p + a)], why);
+}
+
+function limFar(rng) {
+  const [a, d, b, c, e] = [nonzero(rng, -9, 9), rng.int(2, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const low = rng.int(0, 2); // with low = 0, the top has the lower power
+  const to = rng.pick(['\\infty', '-\\infty']);
+  const bottom = poly([d, 0, e]);
+  if (low === 0) {
+    const why = `The bottom has the higher power. Divided by ${f('x^2')}, the top goes to 0 and the bottom to ${f(d)}.`;
+    const wrong = [
+      [b, d],
+      [c, e],
+      [b, e],
+    ];
+    return fractionOf(LIMIT, lim(to, tall(poly([b, c]), bottom)), 0, 1, wrong, why);
+  }
+  const why = `Divide everything by ${f('x^2')}. All the fractions with ${f('x')} below go to 0, and ${f(over(a, d))} is left.`;
+  const wrong = [
+    [0, 1],
+    [c, e],
+    [a + b, d],
+    [d, a],
+  ];
+  return fractionOf(LIMIT, lim(to, tall(poly([a, b, c]), bottom)), a, d, wrong, why);
+}
+
+function limFarRoot(rng) {
+  const [a, b, c, side] = [rng.int(2, 9), rng.int(1, 9), rng.int(1, 6), rng.pick([-1, 1])];
+  const root = `\\sqrt{${poly([a * a, 0, b])}}`;
+  const sign = side > 0 ? 'positive' : 'negative';
+  const why = `Far out, the root is about ${f(`${a}|x|`)}. That's ${f(poly([side * a, 0]))}, because ${f('x')} is ${sign}.`;
+  const wrong = [
+    [-side * a, c],
+    [side * a * a, c],
+    [0, 1],
+  ];
+  return fractionOf(LIMIT, lim(side > 0 ? '\\infty' : '-\\infty', tall(root, poly([c, 0]))), side * a, c, wrong, why);
+}
+
+function limSine(rng) {
+  const [a, other, both] = [rng.int(2, 9), rng.int(2, 9), rng.int(0, 1)];
+  const b = other === a ? other + 1 : other;
+  const top = `\\sin ${a}x`;
+  const bottom = both ? `\\sin ${b}x` : `${b}x`;
+  const more = both ? ` and ${f(tall(`\\sin ${b}x`, `${b}x`))} both go` : ' goes';
+  const why = `${f(tall(top, `${a}x`))}${more} to 1, so ${f(tall(`${a}x`, `${b}x`))} decides.`;
+  const wrong = [
+    [b, a],
+    [1, 1],
+    [0, 1],
+    [1, a * b],
+  ];
+  return fractionOf(LIMIT, lim(0, tall(top, bottom)), a, b, wrong, why);
+}
+
+function limMeet(rng) {
+  const [p, a, b] = [rng.int(1, 5), nonzero(rng, -5, 5), rng.int(-9, 9)];
+  const left = a * p + b;
+  const right = left - p * p;
+  const why = `At ${f(p)}, the first piece is ${f(left)} and the second one ${f(`${p * p} + k`)}. They have to be equal.`;
+  const ask = `A function is ${f(poly([a, b]))} up to ${f(`x = ${p}`)}, and ${f('x^2 + k')} after that. For which ${f('k')} is it continuous?`;
+  return length(ask, right, without([left, left + p * p, 0 - right, b], right), why);
+}
+
+function limQuotient(rng) {
+  const [a, b, c] = [rng.int(1, 6), rng.int(-9, 9), nonzero(rng, -9, 9)];
+  const out = (x, h, n) => `${inFront(x)}x + ${inFront(h)}h${tailTerm(n, '')}`;
+  const right = out(2 * a, a, b);
+  const top = `${inFront(2 * a)}xh + ${inFront(a)}h^2${tailTerm(b, 'h')}`;
+  const why = `The top comes to ${f(top)}. Every term has a factor ${f('h')}, so it cancels.`;
+  const ask = `Work out ${f(tall('f(x + h) - f(x)', 'h'))} for this function, and cancel the ${f('h')}.`;
+  const wrong = [out(a, a, b), out(2 * a, 1, b), out(2 * a, 2 * a, b), out(2 * a, a, b + c), out(a, 2 * a, b)];
+  return math(ask, `f(x) = ${poly([a, b, c])}`, right, right, without(wrong, right), why, 'simplest');
+}
+
+function limRate(rng) {
+  const [a, b, t] = [rng.int(1, 6), rng.int(0, 9), rng.int(1, 8)];
+  const right = 2 * a * t + b;
+  const rule = f(`s(t) = ${poly([a, b, 0], 't')}`);
+  const why = `From ${t} to ${f(`${t} + h`)} seconds, the average speed is ${f(`${right} + ${inFront(a)}h`)}. Let ${f('h')} go to 0.`;
+  const when = `${t} second${t === 1 ? '' : 's'}`;
+  const ask = `After ${f('t')} seconds, a car has gone ${rule} meters. How fast is it after exactly ${when}, in meters per second?`;
+  return length(ask, right, without([a * t * t + b * t, a * t + b, 2 * a * t, 2 * a * t + 2 * b], right), why);
+}
+
+function limTangent(rng) {
+  const [b, c, from] = [rng.int(-6, 6), rng.int(-9, 9), rng.int(-5, 5)];
+  const p = 2 * from + b === 0 ? from + 1 : from;
+  const [y, m] = [p * p + b * p + c, 2 * p + b];
+  const line = (k, n) => `y = ${poly([k, n]) || 0}`;
+  const right = line(m, y - m * p);
+  const short = `y = ${poly([m, 0]).slice(0, -1)}${p ? bracket(1, -p) : 'x'} ${nextNumber(y)}`;
+  const why = `The slope there is ${f(m)}, and the point is ${f(`(${p}, ${y})`)}. So it's ${f(short)}.`;
+  const wrong = [line(m, y), line(m, y + m * p), line(-m, y + m * p), line(m, -y - 1), line(m + 1, y - m * p)];
+  const ask = `What is the tangent to this curve at ${f(`x = ${p}`)}? Answer with an equation.`;
+  return math(ask, `y = ${poly([1, b, c])}`, right, right, without(wrong, right), why);
+}
+
+function limArea(rng) {
+  const [a, b, n, atLeft] = [rng.int(1, 5), rng.int(0, 6), rng.int(3, 6), rng.int(0, 1) === 1];
+  const heights = Array.from({ length: n + 1 }, (_, k) => a * k * k + b);
+  const add = (list) => list.reduce((sum, v) => sum + v, 0);
+  const [left, right] = [add(heights.slice(0, -1)), add(heights.slice(1))];
+  const [out, other] = atLeft ? [left, right] : [right, left];
+  const shown = atLeft ? heights.slice(0, -1) : heights.slice(1);
+  const ask = `The stretch from 0 to ${n} is cut into ${n} equal strips. What is the area of the rectangles under this curve, with the heights at the ${atLeft ? 'left' : 'right'} ends?`;
+  const why = `Each strip is 1 wide, so add the heights: ${f(`${shown.join(' + ')} = ${out}`)}.`;
+  return whole(ask, `y = ${poly([a, 0, b])}`, out, without([other, heights.at(-1), n * heights.at(-1), left + right], out), why);
+}
+
+function limDerivative(rng) {
+  const [a, b, c, d] = [rng.int(0, 5), nonzero(rng, -7, 7), rng.int(-9, 9), nonzero(rng, -9, 9)];
+  const right = poly([3 * a, 2 * b, c]);
+  const wrong = [[3 * a, 2 * b, c + d], [a, b, c], [3 * a, b, c], [3 * a, 2 * b, c, 0], [3 * a, 2 * b, c + 1]].map((p) => poly(p)); // prettier-ignore
+  const why = `The exponent comes to the front, and then it gets 1 smaller. The ${f(d)} at the end only moves the graph, so it changes no slope.`;
+  return math('What is the derivative of this function?', `f(x) = ${poly([a, b, c, d])}`, right, right, without(wrong, right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -4573,6 +4755,20 @@ export const KINDS = Object.freeze({
   'mat-inverse': kind('matrices', 'Determinants and inverses', 'intermediate', matInverse),
   'mat-steady': kind('matrices', 'Chances and fractions', 'advanced', matSteady),
   'mat-apart': kind('matrices', 'Chances and fractions', 'intermediate', matApart),
+  'lim-value': kind('limits', 'Limits', 'entry', limValue),
+  'lim-cancel': kind('limits', 'Limits', 'entry', limCancel),
+  'lim-cancel-two': kind('limits', 'Limits', 'intermediate', limCancelTwo),
+  'lim-root': kind('limits', 'Limits', 'intermediate', limRoot),
+  'lim-side': kind('limits', 'Without end', 'entry', limSide),
+  'lim-far': kind('limits', 'Without end', 'entry', limFar),
+  'lim-far-root': kind('limits', 'Without end', 'intermediate', limFarRoot),
+  'lim-sine': kind('limits', 'Limits', 'intermediate', limSine),
+  'lim-meet': kind('limits', 'Gaps', 'intermediate', limMeet),
+  'lim-quotient': kind('limits', 'Slopes and areas', 'intermediate', limQuotient),
+  'lim-rate': kind('limits', 'Slopes and areas', 'intermediate', limRate),
+  'lim-tangent': kind('limits', 'Slopes and areas', 'intermediate', limTangent),
+  'lim-area': kind('limits', 'Slopes and areas', 'entry', limArea),
+  'lim-derivative': kind('limits', 'Slopes and areas', 'intermediate', limDerivative),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

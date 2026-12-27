@@ -8,7 +8,7 @@ from typing import Callable
 from ..errors import MathConvergenceError, MathDomainError, MathLimitError, MathUnsolvedError
 from .algebra import (NEG_INF, as_fraction, coefficients, factor_poly, poly_diff, poly_div, poly_expr, poly_mul, poly_of,
                       simplify, solve, together)
-from .expr import (E, HALF, INF, MINUS, ONE, TWO, ZERO, Expr, add, compile_real, div, evalf, expand, fn, has, is_int, is_num, letters, mul, neg,
+from .expr import (E, HALF, INF, MINUS, ONE, TWO, ZERO, Expr, add, compile_real, div, evalf, expand, fn, has, is_int, is_num, is_zero, letters, mul, neg,
                    num, power, same_value, split_coef, sub, subs, sym, walk)
 
 
@@ -351,6 +351,9 @@ def limit(e: Expr, x: str, at: Expr, side: int = 0) -> Expr:
     """What ``e`` gets close to as ``x`` goes to ``at``: exact where it can be checked, or a MathUnsolvedError."""
     out = _limit(e, x, at, 0 if has(at, "#inf") else side, 0)
     if out is None:
+        sides = [1 if split_coef(at)[0] > 0 else -1] if has(at, "#inf") else [side] if side else [-1, 1]
+        if letters(e) == [x] and not letters(at) and not any(_near(compile_real(e), x, evalf(at), s) for s in sides):
+            raise MathDomainError("There are no values close to that place, so there is no limit.")
         raise MathUnsolvedError("SparkQuill can't work out this limit.", hint="Put in values close by, or draw it.")
     if has(at, "#inf") and any(k.kind == "^" and is_num(k.args[0]) and k.args[0].args[0] < 0 and has(k.args[1], x) for k in walk(e)):
         _settles(e, x, evalf(at), out)
@@ -380,12 +383,201 @@ def _near(run: Callable[[dict], float], x: str, at: float, side: int) -> list[fl
     return out
 
 
+WAVES = "This goes up and down without end, so it doesn't get close to one number."
+APART = "There is no limit: the two sides go to different values."
+
+
+def conjugate(e: Expr) -> Expr | None:
+    """``a - b`` for ``a + b`` with a square root in it, or None."""
+    if e.kind != "+":
+        return None
+    roots = [t for t in e.args if any(f.kind == "^" and f.args[1].key == HALF.key for f in (t.args if t.kind == "*" else (t,)))]
+    rest = [t for t in e.args if t not in roots]
+    if not roots or len(roots) > 2 or len(roots) == 2 and rest:
+        return None
+    first, second = roots if len(roots) == 2 else (roots[0], add(*rest))
+    return sub(first, second) if split_coef(first)[0] > 0 else sub(second, first)
+
+
+def rationalized(e: Expr) -> tuple[Expr, Expr, Expr] | None:
+    """A fraction with a root above or below, made longer by the conjugate: what it was made longer with, the new top and the new bottom."""
+    top, low = as_fraction(e)
+    for part, other in ((top, low), (low, top)):
+        c = conjugate(part)
+        if c is not None:
+            square = expand(mul(part, c))
+            return (c, square, mul(other, c)) if part is top else (c, mul(other, c), square)
+    return None
+
+
+def _shortened(top: Expr, low: Expr, x: str, at: Expr) -> Expr | None:
+    """The limit of a fraction of polynomials in ``x``, whatever its other letters are: both without the factor ``x - at`` they share."""
+    a, b = (coefficients(subs(p, {x: add(sym(x), at)}), x) for p in (top, low))
+    if a is None or b is None:
+        return None
+    first = [next((i for i, c in enumerate(cs) if not is_zero(simplify(c))), len(cs)) for cs in (a, b)]
+    if first[0] < first[1]:
+        return None
+    return simplify(div(a[first[1]] if first[1] < len(a) else ZERO, b[first[1]]))
+
+
+def _with_letters(e: Expr, x: str, at: Expr) -> Expr | None:
+    """The limit of an expression with more letters: put the value in, if need be after making the fraction shorter."""
+    try:
+        return simplify(subs(e, {x: at}))
+    except MathDomainError:
+        pass
+    top, low = as_fraction(together(e))
+    out = _shortened(top, low, x, at)
+    made = rationalized(div(top, low)) if out is None else None
+    if made is None:
+        return out
+    for way in (div(made[1], made[2]), simplify(div(made[1], made[2]))):
+        try:
+            return simplify(subs(way, {x: at}))
+        except MathDomainError:
+            continue
+    return None
+
+
+def _at_a_gap(a: list[Q], b: list[Q], at: Q, side: int) -> Expr | None:
+    """The limit of a shortened fraction of polynomials at a zero of its bottom, or None where the bottom isn't 0."""
+    times = 0
+    while True:
+        b, rest = poly_div(b, [-at, Q(1)])
+        if rest != [0]:
+            break
+        times += 1
+    if not times:
+        return None
+    above = poly_div(a, [-at, Q(1)])[1][0] * rest[0] > 0
+    if not side and times % 2:
+        raise MathDomainError(APART)
+    return INF if above == (side >= 0 or times % 2 == 0) else NEG_INF
+
+
+def _wild(e: Expr, x: str, at: Expr, side: int) -> bool:
+    """Whether ``e`` holds a wave whose angle grows without end."""
+    for t in walk(e):
+        if t.kind == "f" and t.name in ("sin", "cos", "tan") and has(t, x):
+            if has(at, "#inf"):
+                return True
+            for s in [side] if side else [1, -1]:
+                n = _near(compile_real(t.args[0]), x, evalf(at), s)
+                if n and abs(n[2]) > abs(n[1]) * 1.05 > abs(n[0]) and abs(n[2]) > 3:
+                    return True
+    return False
+
+
+def _wave_size(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
+    """What the factors around a wave that never settles go to, or None when there is no such wave or it isn't a plain factor."""
+    factors = e.args if e.kind == "*" else (e,)
+    waves = []
+    for f in factors:
+        base = f.args[0] if f.kind == "^" and is_int(f.args[1]) and f.args[1].args[0] > 0 else f
+        if base.kind == "f" and base.name in ("sin", "cos") and _wild(f, x, at, side):
+            waves.append(f)
+    rest = mul(*(f for f in factors if f not in waves))
+    if not waves or _wild(rest, x, at, side):
+        return None
+    try:
+        return _limit(rest, x, at, side, depth + 1)
+    except MathDomainError:
+        return INF
+
+
+def _wave_limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
+    """The limit of an expression with a wave that never settles: something squeezes it, something larger wins, or there is none."""
+    if depth > 7:
+        return None
+    short = simplify(e)
+    if not _wild(short, x, at, side):
+        return _limit(short, x, at, side, depth + 1)
+    for flat in (e, expand(e)):
+        parts = flat.args if flat.kind == "+" else (flat,)
+        wild = [t for t in parts if _wild(t, x, at, side)]
+        sizes = [_wave_size(t, x, at, side, depth) for t in wild]
+        if any(v is None for v in sizes):
+            continue
+        end = _limit(add(*(t for t in parts if t not in wild)), x, at, side, depth + 1)
+        moving = [v for v in sizes if not is_zero(v)]
+        if end is None or not moving or has(end, "#inf") and not any(has(v, "#inf") for v in moving):
+            return end
+        if len(moving) == 1 and not has(end, "#inf"):
+            raise MathDomainError(WAVES)
+    return None
+
+
+def _exponential(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
+    """The limit of ``b^f(x)``, each side on its own."""
+    base, exp = e.args
+    if evalf(base) <= 0:
+        return None
+    found = []
+    for s in [side] if side or has(at, "#inf") else [-1, 1]:
+        to = _limit(exp, x, at, s, depth + 1)
+        if to is None:
+            return None
+        if not has(to, "#inf"):
+            found.append(simplify(power(base, to)))
+        elif evalf(base) == 1:
+            found.append(ONE)
+        else:
+            found.append(INF if (to.key == INF.key) == (evalf(base) > 1) else ZERO)
+    if any(f.key != found[0].key for f in found):
+        raise MathDomainError(APART)
+    return found[0]
+
+
+def _race(e: Expr, x: str, up: int) -> Expr | None:
+    """Far out, a power such as 2^x beats every polynomial."""
+    if e.kind != "*":
+        return None
+    speed, rest = 0.0, []
+    for f in e.args:
+        steps = coefficients(f.args[1], x) if f.kind == "^" and has(f.args[1], x) and not has(f.args[0], x) else None
+        if steps is None:
+            rest.append(f)
+        elif len(steps) != 2 or evalf(f.args[0]) <= 0:
+            return None
+        else:
+            speed += evalf(steps[1]) * math.log(evalf(f.args[0])) * up
+    top, low = as_fraction(together(mul(*rest)))
+    a, b = poly_of(top, x), poly_of(low, x)
+    if not a or not b or abs(speed) < 1e-9:
+        return None
+    if speed < 0:
+        return ZERO
+    return INF if (a[-1] / b[-1] > 0) == (up > 0 or (len(a) - len(b)) % 2 == 0) else NEG_INF
+
+
+def _root_race(e: Expr, x: str, up: int) -> Expr | None:
+    """Far out, ``ax + b`` against ``c*sqrt(dx^2 + ex + f)``: multiply by the conjugate."""
+    c = conjugate(e)
+    if c is None:
+        return None
+    # the conjugate has the same root or the opposite one
+    half, root = mul(HALF, sub(e, c)), mul(HALF, add(e, c))
+    if poly_of(half, x) is None:
+        half, root = root, half
+    line, inside = poly_of(half, x), poly_of(expand(mul(root, root)), x)
+    if not line or not inside or len(line) != 2 or len(inside) != 3 or inside[2] <= 0:
+        return None
+    if line[1] ** 2 != inside[2]:
+        return None
+    top = 2 * line[0] * line[1] - inside[1]
+    grows = _near(compile_real(root), x, math.inf * up, up)
+    if not grows or (grows[2] > 0) == (line[1] * up > 0):  # both have the same sign, so nothing cancels
+        return None
+    return num(top / (2 * line[1]))
+
+
 def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
     if not has(e, x):
         return e
     endless = has(at, "#inf")
-    if letters(e) != [x]:
-        return None if endless else subs(e, {x: at})
+    if letters(e) != [x] or letters(at):
+        return None if endless else _with_letters(e, x, at)
     if not endless:
         try:
             v = simplify(subs(e, {x: at}))
@@ -395,13 +587,30 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
                 return v
         except (MathDomainError, MathLimitError):
             pass
+    if _wild(e, x, at, side):
+        return _wave_limit(e, x, at, side, depth)
     if depth < 8 and e.kind == "f" and e.name in ("atan", "tanh", "sin", "cos", "ln", "abs"):
         inner = _limit(e.args[0], x, at, side, depth + 1)
+        if inner is not None and e.name in ("ln", "abs") and inner.key == INF.key:
+            return INF
+        if inner is not None and e.name == "ln" and is_zero(inner):
+            return NEG_INF if any(_near(compile_real(e), x, evalf(at), s) for s in ([side] if side else [1 if split_coef(at)[0] > 0 else -1] if endless else [-1, 1])) else None
         if inner is not None and (not has(inner, "#inf") or e.name == "atan"):
             return fn(e.name, inner)
+    if depth < 8 and e.kind == "^" and not has(e.args[0], x):
+        out = _exponential(e, x, at, side, depth)
+        if out is not None:
+            return out
     if depth < 8 and e.kind == "*" and is_num(e.args[0]):
         inner = _limit(mul(*e.args[1:]), x, at, side, depth + 1)
+        if inner is not None and has(inner, "#inf"):
+            return inner if e.args[0].args[0] > 0 else neg(inner)
         return None if inner is None else mul(e.args[0], inner)
+    if endless:
+        up = 1 if split_coef(at)[0] > 0 else -1
+        out = _race(e, x, up) or (_root_race(e, x, up) if e.kind == "+" else None)
+        if out is not None:
+            return out
     if depth < 8 and e.kind == "+" and endless:
         try:
             out = [_limit(t, x, at, side, depth + 1) for t in e.args]
@@ -409,6 +618,11 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
             out = [None]
         if all(t is not None and not has(t, "#inf") for t in out):
             return add(*out)
+        for t, end in zip(e.args, out):  # what grows fastest wins
+            if end is not None and has(end, "#inf") and all(v is not None for v in out):
+                share = _limit(expand(div(e, t)), x, at, side, depth + 2)
+                if share is not None and is_num(share) and not is_zero(share):
+                    return end if share.args[0] > 0 else neg(end)
     top, low = as_fraction(together(e))
     a, b = poly_of(top, x), poly_of(low, x)
     if a and b and endless:
@@ -420,6 +634,9 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
             return num(a[-1] / b[-1])
         grows = (a[-1] / b[-1] > 0) == (up or gap % 2 == 0)
         return at if grows == up else neg(at)
+    if a and b and is_num(at):
+        out = _at_a_gap(a, b, at.args[0], side)
+        return simplify(subs(div(top, low), {x: at})) if out is None else out
     run = compile_real(e)
     # L'Hopital: both parts go to 0, or both grow without end
     if depth < 5:
@@ -449,9 +666,6 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
         inner = _limit(mul(e.args[1], fn("ln", e.args[0])), x, at, side, depth + 1) if depth < 5 else None
         return None if inner is None else ZERO if inner.key == NEG_INF.key else inner if inner.key == "#inf" else power(E, inner)
     sides = [side] if side else [1 if split_coef(at)[0] > 0 else -1] if endless else [-1, 1]
-    waves = {t.name for t in walk(e) if t.kind == "f" and t.name in ("sin", "cos", "tan") and has(t, x)} if endless else set()
-    if "tan" in waves:
-        return None
     found = []
     for s in sides:
         near = _near(run, x, evalf(at), s)
@@ -470,10 +684,8 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
             return None
     if any(v != v for v in found):
         return None
-    if waves and (grows or found[0] != 0):  # a wave that doesn't die down
-        return None
     if len(found) == 2 and found[0] != found[1]:
-        raise MathDomainError("There is no limit: the two sides go to different values.")
+        raise MathDomainError(APART)
     if grows:
         return INF if found[0] > 0 else NEG_INF
     return num(Q(found[0]).limit_denominator(60))
@@ -575,4 +787,4 @@ def extremes(e: Expr, x: str) -> list[tuple[Expr | float, Expr | float, str]]:
     return out
 
 
-__all__ = ["definite", "diff", "extremes", "integrate", "limit", "nsolve", "ode", "quad", "taylor"]
+__all__ = ["APART", "conjugate", "definite", "diff", "extremes", "integrate", "limit", "nsolve", "ode", "quad", "rationalized", "taylor"]

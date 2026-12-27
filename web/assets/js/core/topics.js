@@ -43,4 +43,5 @@ export const TOPICS = Object.freeze([
   { id: 'conics', title: 'Endless conic sections', about: 'Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.' },
   { id: 'space', title: 'Endless curves and space', about: 'Points with a clock, wheels and throws, spheres, cross products and planes.' },
   { id: 'matrices', title: 'Endless matrices', about: 'Systems with three letters, products, moves, determinants, inverses and partial fractions.' },
+  { id: 'limits', title: 'Endless limits', about: 'Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.' },
 ]);

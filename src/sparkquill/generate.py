@@ -61,6 +61,7 @@ TOPICS = (
     Topic("conics", "Endless conic sections", "Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.", "math"),
     Topic("space", "Endless curves and space", "Points with a clock, wheels and throws, spheres, cross products and planes.", "math"),
     Topic("matrices", "Endless matrices", "Systems with three letters, products, moves, determinants, inverses and partial fractions.", "math"),
+    Topic("limits", "Endless limits", "Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.", "math"),
 )
 
 
@@ -2884,6 +2885,158 @@ def _mat_apart(rng: Rng) -> Made:
     return _math("Take this fraction apart.", f"{FRAC}{{{top}}}{{{bottom(first)}{bottom(second)}}}", both(a, b, over), both(a, b, text), _without([both(b, a, over), both(-a, -b, over), both(a, -b, over), both(-a, b, over)], both(a, b, over)), why, "split")
 
 
+def _lim(to: str, tex: str, letter: str = "x") -> str:
+    """A limit in TeX."""
+    return f"\\lim_{{{letter} \\to {to}}} {tex}"
+
+
+def _tall(top: str, bottom: str) -> str:
+    return f"\\frac{{{top}}}{{{bottom}}}"
+
+
+def _lim_value(rng: Rng) -> Made:
+    a, b, c, p = _nonzero(rng, -3, 3), rng.int(-6, 6), _nonzero(rng, -9, 9), _nonzero(rng, -4, 4)
+    right = a * p * p + b * p + c
+    why = f"A polynomial has no gaps, so put in {_f(str(p))}: {_f(f'{_signed(a)} {DOT} {p * p} {_poly_next_number(b * p)} {_poly_next_number(c)} = {right}')}."
+    return _whole("What is this limit?", _lim(str(p), _bracket(a, b, c)), right, _without([a * p * p - b * p + c, -a * p * p + b * p + c, a * p + b * p + c, c], right), why)
+
+
+def _lim_cancel(rng: Rng) -> Made:
+    p, q = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    right = p + q
+    top = _poly(1, q - p, -p * q)
+    why = f"It says {_f(_tall('0', '0'))} at {_f(str(p))}, so factor: {_f(f'{top} = {_bracket(1, -p)}{_bracket(1, q)}')}. After canceling, {_f(_poly(1, q))} is left."
+    return _whole("What is this limit?", _lim(str(p), _tall(top, _poly(1, -p))), right, _without([q - p, p - q, 0, -right, q], right), why)
+
+
+def _lim_cancel_two(rng: Rng) -> Made:
+    p = _nonzero(rng, -6, 6)
+    q = _nonzero(rng, -8, 8)
+    r = _nonzero(rng, -8, 8)
+    while p + r == 0 or r == q or p + q == 0:
+        q, r = _nonzero(rng, -8, 8), _nonzero(rng, -8, 8)
+    top, bottom = _poly(1, q - p, -p * q), _poly(1, r - p, -p * r)
+    why = f"Cancel {_f(_poly(1, -p))} above and below. {_f(_tall(_poly(1, q), _poly(1, r)))} is left, so put in {_f(str(p))}."
+    return _fraction_answer("What is this limit?", _lim(str(p), _tall(top, bottom)), p + q, p + r, [(p + r, p + q), (q, r), (q - p, r - p), (1, 1)], why)
+
+
+def _lim_root(rng: Rng) -> Made:
+    c, k = rng.int(2, 9), rng.int(1, 6)
+    root = f"\\sqrt{{{_poly(k, c * c)}}}"
+    why = f"Multiply above and below by {_f(f'{root} + {c}')}. Then the {_f('x')} cancels, and {_f(_tall(str(k), f'{root} + {c}'))} is left."
+    return _fraction_answer("What is this limit?", _lim("0", _tall(f"{root} - {c}", "x")), k, 2 * c, [(k, c), (1, 2 * c + k), (k, c * c), (2 * c, k)], why)
+
+
+def _lim_side(rng: Rng) -> Made:
+    p, power, side = _nonzero(rng, -7, 7), rng.int(1, 3), rng.pick([-1, 1])
+    a = _nonzero(rng, -7, 7)
+    if a + p == 0:
+        a += 1 if a > 0 else -1
+    # the top goes to p + a, which isn't 0
+    up = (p + a > 0) == (side > 0 or power == 2)
+    bottom = _poly(1, -p) if power == 1 else f"{_bracket(1, -p)}^{power}"
+    end, other = ("\\infty", "-\\infty") if up else ("-\\infty", "\\infty")
+    sign = "positive" if side > 0 or power == 2 else "negative"
+    why = f"The top goes to {_f(str(p + a))}, and the bottom is a tiny {sign} number there."
+    arrow = f"{p}^{'+' if side > 0 else '-'}"
+    ask = "What is this limit? Type a number, inf or -inf."
+    return _math(ask, _lim(arrow, _tall(_poly(1, a), bottom)), end, "inf" if up else "-inf", [other, "0", str(p + a)], why)
+
+
+def _lim_far(rng: Rng) -> Made:
+    a, d = _nonzero(rng, -9, 9), rng.int(2, 9)
+    b, c = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    e, low = _nonzero(rng, -9, 9), rng.int(0, 2)  # with low = 0, the top has the lower power
+    to = rng.pick(["\\infty", "-\\infty"])
+    if low == 0:
+        why = f"The bottom has the higher power. Divided by {_f('x^2')}, the top goes to 0 and the bottom to {_f(str(d))}."
+        return _fraction_answer("What is this limit?", _lim(to, _tall(_poly(b, c), _poly(d, 0, e))), 0, 1, [(b, d), (c, e), (b, e)], why)
+    why = f"Divide everything by {_f('x^2')}. All the fractions with {_f('x')} below go to 0, and {_f(_over(a, d))} is left."
+    return _fraction_answer("What is this limit?", _lim(to, _tall(_poly(a, b, c), _poly(d, 0, e))), a, d, [(0, 1), (c, e), (a + b, d), (d, a)], why)
+
+
+def _lim_far_root(rng: Rng) -> Made:
+    a, b, c, side = rng.int(2, 9), rng.int(1, 9), rng.int(1, 6), rng.pick([-1, 1])
+    root = f"\\sqrt{{{_poly(a * a, 0, b)}}}"
+    size = f"{a}|x|"
+    why = f"Far out, the root is about {_f(size)}. That's {_f(_poly(side * a, 0))}, because {_f('x')} is {'positive' if side > 0 else 'negative'}."
+    to = "\\infty" if side > 0 else "-\\infty"
+    return _fraction_answer("What is this limit?", _lim(to, _tall(root, _poly(c, 0))), side * a, c, [(-side * a, c), (side * a * a, c), (0, 1)], why)
+
+
+def _lim_sine(rng: Rng) -> Made:
+    a, b, both = rng.int(2, 9), rng.int(2, 9), rng.int(0, 1)
+    if a == b:
+        b += 1
+    top = f"\\sin {a}x"
+    bottom = f"\\sin {b}x" if both else f"{b}x"
+    low = _tall(f"\\sin {b}x", f"{b}x")
+    why = f"{_f(_tall(top, f'{a}x'))}{f' and {_f(low)} both go' if both else ' goes'} to 1, so {_f(_tall(f'{a}x', f'{b}x'))} decides."
+    return _fraction_answer("What is this limit?", _lim("0", _tall(top, bottom)), a, b, [(b, a), (1, 1), (0, 1), (1, a * b)], why)
+
+
+def _lim_meet(rng: Rng) -> Made:
+    p, a, b = rng.int(1, 5), _nonzero(rng, -5, 5), rng.int(-9, 9)
+    left = a * p + b
+    right = left - p * p
+    why = f"At {_f(str(p))}, the first piece is {_f(str(left))} and the second one {_f(f'{p * p} + k')}. They have to be equal."
+    return _length(f"A function is {_f(_poly(a, b))} up to {_f(f'x = {p}')}, and {_f('x^2 + k')} after that. For which {_f('k')} is it continuous?", right,
+                   _without([left, left + p * p, -right, b], right), why)
+
+
+def _lim_quotient(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 6), rng.int(-9, 9), _nonzero(rng, -9, 9)
+    rule = _poly(a, b, c)
+    out = lambda x, h, n: f"{_in_front(x)}x + {_in_front(h)}h{_tail(n, '')}"  # noqa: E731
+    right = out(2 * a, a, b)
+    why = f"The top comes to {_f(f'{_in_front(2 * a)}xh + {_in_front(a)}h^2{_tail(b, chr(104))}')}. Every term has a factor {_f('h')}, so it cancels."
+    ask = f"Work out {_f(_tall('f(x + h) - f(x)', 'h'))} for this function, and cancel the {_f('h')}."
+    return _math(ask, f"f(x) = {rule}", right, right, _without([out(a, a, b), out(2 * a, 1, b), out(2 * a, 2 * a, b), out(2 * a, a, b + c), out(a, 2 * a, b)], right), why, "simplest")
+
+
+def _lim_rate(rng: Rng) -> Made:
+    a, b, t = rng.int(1, 6), rng.int(0, 9), rng.int(1, 8)
+    right = 2 * a * t + b
+    rule = _f(f"s(t) = {_poly(a, b, 0, letter='t')}")
+    why = f"From {t} to {_f(f'{t} + h')} seconds, the average speed is {_f(f'{right} + {_in_front(a)}h')}. Let {_f('h')} go to 0."
+    return _length(f"After {_f('t')} seconds, a car has gone {rule} meters. How fast is it after exactly {t} second{'' if t == 1 else 's'}, in meters per second?", right,
+                   _without([a * t * t + b * t, a * t + b, 2 * a * t, 2 * a * t + 2 * b], right), why)
+
+
+def _lim_tangent(rng: Rng) -> Made:
+    b, c, p = rng.int(-6, 6), rng.int(-9, 9), rng.int(-5, 5)
+    y, m = p * p + b * p + c, 2 * p + b
+    if m == 0:
+        p, y, m = p + 1, y + 1, 2
+    line = lambda k, n: f"y = {_poly(k, n) or 0}"  # noqa: E731
+    right = line(m, y - m * p)
+    why = f"The slope there is {_f(str(m))}, and the point is {_f(f'({p}, {y})')}. So it's {_f(f'y = {_poly(m, 0)[:-1]}{_bracket(1, -p) if p else chr(120)} {_poly_next_number(y)}')}."
+    ask = f"What is the tangent to this curve at {_f(f'x = {p}')}? Answer with an equation."
+    return _math(ask, f"y = {_poly(1, b, c)}", right, right, _without([line(m, y), line(m, y + m * p), line(-m, y + m * p), line(m, -y - 1), line(m + 1, y - m * p)], right), why)
+
+
+def _lim_area(rng: Rng) -> Made:
+    a, b, n, at_left = rng.int(1, 5), rng.int(0, 6), rng.int(3, 6), rng.int(0, 1) == 1
+    heights = [a * k * k + b for k in range(n + 1)]
+    left, right = sum(heights[:-1]), sum(heights[1:])
+    out, other = (left, right) if at_left else (right, left)
+    shown = heights[:-1] if at_left else heights[1:]
+    ask = f"The stretch from 0 to {n} is cut into {n} equal strips. What is the area of the rectangles under this curve, with the heights at the {'left' if at_left else 'right'} ends?"
+    return _whole(ask, f"y = {_poly(a, 0, b)}", out, _without([other, heights[-1], n * heights[-1], left + right], out), f"Each strip is 1 wide, so add the heights: {_f(f'{_sum_of(shown)} = {out}')}.")
+
+
+def _sum_of(values: list[int]) -> str:
+    return " + ".join(map(str, values))
+
+
+def _lim_derivative(rng: Rng) -> Made:
+    a, b, c, d = rng.int(0, 5), _nonzero(rng, -7, 7), rng.int(-9, 9), _nonzero(rng, -9, 9)
+    right = _poly(3 * a, 2 * b, c)
+    wrong = [_poly(3 * a, 2 * b, c + d), _poly(a, b, c), _poly(3 * a, b, c), _poly(3 * a, 2 * b, c, 0), _poly(3 * a, 2 * b, c + 1)]
+    why = f"The exponent comes to the front, and then it gets 1 smaller. The {_f(str(d))} at the end only moves the graph, so it changes no slope."
+    return _math("What is the derivative of this function?", f"f(x) = {_poly(a, b, c, d)}", right, right, _without(wrong, right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -3301,6 +3454,20 @@ KINDS: dict[str, Kind] = {
     "mat-inverse": Kind("matrices", "Determinants and inverses", "intermediate", _mat_inverse),
     "mat-steady": Kind("matrices", "Chances and fractions", "advanced", _mat_steady),
     "mat-apart": Kind("matrices", "Chances and fractions", "intermediate", _mat_apart),
+    "lim-value": Kind("limits", "Limits", "entry", _lim_value),
+    "lim-cancel": Kind("limits", "Limits", "entry", _lim_cancel),
+    "lim-cancel-two": Kind("limits", "Limits", "intermediate", _lim_cancel_two),
+    "lim-root": Kind("limits", "Limits", "intermediate", _lim_root),
+    "lim-side": Kind("limits", "Without end", "entry", _lim_side),
+    "lim-far": Kind("limits", "Without end", "entry", _lim_far),
+    "lim-far-root": Kind("limits", "Without end", "intermediate", _lim_far_root),
+    "lim-sine": Kind("limits", "Limits", "intermediate", _lim_sine),
+    "lim-meet": Kind("limits", "Gaps", "intermediate", _lim_meet),
+    "lim-quotient": Kind("limits", "Slopes and areas", "intermediate", _lim_quotient),
+    "lim-rate": Kind("limits", "Slopes and areas", "intermediate", _lim_rate),
+    "lim-tangent": Kind("limits", "Slopes and areas", "intermediate", _lim_tangent),
+    "lim-area": Kind("limits", "Slopes and areas", "entry", _lim_area),
+    "lim-derivative": Kind("limits", "Slopes and areas", "intermediate", _lim_derivative),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

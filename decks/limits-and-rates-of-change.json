@@ -1,0 +1,711 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "limits-and-rates-of-change",
+  "title": "Limits and rates of change",
+  "description": "Limits from both sides, zero over zero, gaps, limits without end and far out, squeezed sines, slopes, tangents and areas from rectangles. You type every answer, and it's compared as math.",
+  "tags": [
+    "precalculus"
+  ],
+  "questions": [
+    {
+      "id": "lim-table",
+      "type": "command",
+      "prompt": "Close to 4, a function has the values 8.9 at 3.99, 8.99 at 3.999, 9.01 at 4.001 and 9.1 at 4.01. What's its limit at 4?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "entry",
+      "explanation": "From both sides, the values run toward 9."
+    },
+    {
+      "id": "lim-odd-one",
+      "type": "command",
+      "prompt": "$`f(x) = 3x`$ everywhere, except for $`f(2) = 100`$. What's the limit of $`f`$ at 2?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "entry",
+      "explanation": "The value at the place itself doesn't count."
+    },
+    {
+      "id": "lim-sign-left",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 5^-} \\dfrac{|x - 5|}{x - 5}`$? Type a number, inf or -inf.",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "entry",
+      "explanation": "Left of 5, $`x - 5`$ is negative, so the two parts have opposite signs."
+    },
+    {
+      "id": "lim-sign",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{3|x|}{x}`$? Type none if it doesn't exist.",
+      "accept": [
+        "none",
+        "does not exist"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "intermediate",
+      "explanation": "It's -3 from the left and 3 from the right."
+    },
+    {
+      "id": "lim-pieces",
+      "type": "command",
+      "prompt": "A function is $`x^2 - 1`$ up to 3, and $`2x + 2`$ after that. What's its limit at 3?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "intermediate",
+      "explanation": "$`3^2 - 1`$ from the left and $`2 \\cdot 3 + 2`$ from the right are the same."
+    },
+    {
+      "id": "lim-ticket",
+      "type": "command",
+      "prompt": "A ticket costs 2 dollars for every zone that you've started. What does the price go to as the distance goes to 3 zones **from the right**?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "What a limit is",
+      "difficulty": "entry",
+      "explanation": "Just after 3 zones, the fourth one has started."
+    },
+    {
+      "id": "lim-put-in",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 3} (x^3 - 5x + 2)`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in 3."
+    },
+    {
+      "id": "lim-fraction",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 2} \\dfrac{x^2 + 5}{x + 1}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "entry",
+      "explanation": "The bottom isn't 0, so put in 2."
+    },
+    {
+      "id": "lim-rules",
+      "type": "command",
+      "prompt": "$`f(x)`$ goes to 7 and $`g(x)`$ goes to -3. What does $`2f(x) - f(x) \\cdot g(x)`$ go to?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "$`14 + 21`$"
+    },
+    {
+      "id": "zero-squares",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 7} \\dfrac{x^2 - 49}{x - 7}`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "entry",
+      "explanation": "$`x + 7`$ is left."
+    },
+    {
+      "id": "zero-factor",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{x^2 - 3x}{x}`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "entry",
+      "explanation": "$`x - 3`$ is left."
+    },
+    {
+      "id": "zero-quadratics",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 2} \\dfrac{x^2 + 2x - 8}{x^2 - 4}`$?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{(x - 2)(x + 4)}{(x - 2)(x + 2)}`$"
+    },
+    {
+      "id": "zero-cube",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to -3} \\dfrac{x^3 + 27}{x + 3}`$?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - 3x + 9`$ is left."
+    },
+    {
+      "id": "zero-below",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 6} \\dfrac{x - 6}{x^2 - 36}`$?",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{x + 6}`$ is left."
+    },
+    {
+      "id": "zero-twice",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 5} \\dfrac{x^2 - 10x + 25}{x^3 - 25x}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{(x - 5)^2}{x(x - 5)(x + 5)}`$, and one factor $`x - 5`$ stays above."
+    },
+    {
+      "id": "zero-find",
+      "type": "command",
+      "prompt": "$`\\lim_{x \\to 2} \\dfrac{x^2 + ax + 6}{x - 2}`$ exists. What's $`a`$?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "advanced",
+      "explanation": "The top has to be 0 at 2, too: $`4 + 2a + 6 = 0`$"
+    },
+    {
+      "id": "root-above",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\sqrt{x + 25} - 5}{x}`$?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "With the conjugate, $`\\frac{1}{\\sqrt{x + 25} + 5}`$ is left."
+    },
+    {
+      "id": "root-below",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 16} \\dfrac{x - 16}{\\sqrt{x} - 4}`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{x} + 4`$ is left."
+    },
+    {
+      "id": "root-moved",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 3} \\dfrac{\\sqrt{2x + 3} - 3}{x - 3}`$?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{2x - 6}{(x - 3)(\\sqrt{2x + 3} + 3)}`$, and $`x - 3`$ cancels."
+    },
+    {
+      "id": "small-fractions",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\dfrac{1}{x + 5} - \\dfrac{1}{5}}{x}`$?",
+      "accept": [
+        "-1/25"
+      ],
+      "match": "math",
+      "category": "Put it in, or change it first",
+      "difficulty": "intermediate",
+      "explanation": "As one fraction, $`\\frac{-1}{5(x + 5)}`$ is left."
+    },
+    {
+      "id": "gap-where",
+      "type": "command",
+      "prompt": "At which $`x`$ does $`\\dfrac{x^2}{x + 9}`$ break?",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "entry",
+      "explanation": "The bottom is 0 there."
+    },
+    {
+      "id": "gap-fill",
+      "type": "command",
+      "prompt": "Which value at 4 closes the hole of $`\\dfrac{x^2 - 3x - 4}{x - 4}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "intermediate",
+      "explanation": "$`x + 1`$ is left, and the limit at 4 is 5."
+    },
+    {
+      "id": "gap-meet",
+      "type": "command",
+      "prompt": "A function is $`kx + 1`$ up to 3, and $`x^2 + 4`$ after that. For which $`k`$ is it continuous?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "intermediate",
+      "explanation": "$`3k + 1 = 13`$"
+    },
+    {
+      "id": "halve-length",
+      "type": "command",
+      "prompt": "You halve a stretch of length 12 three times. How long is it then?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{8}`$"
+    },
+    {
+      "id": "halve-middle",
+      "type": "command",
+      "prompt": "$`f(x) = x^2 - 7`$ has a zero between 2 and 3. You check the middle, 2.5. What's the left end of the stretch that is left?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "intermediate",
+      "explanation": "$`2.5^2 - 7`$ is below 0, and $`f(3)`$ is above. So the zero is right of the middle."
+    },
+    {
+      "id": "zero-between",
+      "type": "command",
+      "prompt": "$`x^3 + 2x = 20`$ has one solution. What's the largest whole number below it?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Gaps and zeros",
+      "difficulty": "intermediate",
+      "explanation": "At 2 the left side is 12, and at 3 it's 33."
+    },
+    {
+      "id": "wall-right",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 9^+} \\dfrac{4}{x - 9}`$? Type a number, inf or -inf.",
+      "accept": [
+        "inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "A positive number over a tiny positive one."
+    },
+    {
+      "id": "wall-left",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 3^-} \\dfrac{x - 8}{x - 3}`$? Type a number, inf or -inf.",
+      "accept": [
+        "inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "The top goes to -5, and the bottom is a tiny negative number."
+    },
+    {
+      "id": "wall-even",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 1} \\dfrac{x - 6}{(x - 1)^2}`$? Type a number, inf or -inf.",
+      "accept": [
+        "-inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "The bottom is positive on both sides, and the top goes to -5."
+    },
+    {
+      "id": "wall-odd",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 4} \\dfrac{1}{(x - 4)^3}`$? Type none if it doesn't exist.",
+      "accept": [
+        "none",
+        "does not exist"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "An odd power: the two sides go in opposite directions."
+    },
+    {
+      "id": "far-same",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\dfrac{10x^2 + x}{4x^2 - 3}`$? Type a number, inf or -inf.",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$."
+    },
+    {
+      "id": "far-low",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to -\\infty} \\dfrac{9x + 8}{x^2 + 7}`$? Type a number, inf or -inf.",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The bottom has the higher power."
+    },
+    {
+      "id": "far-high",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to -\\infty} \\dfrac{x^4 - x}{2x^3 + 1}`$? Type a number, inf or -inf.",
+      "accept": [
+        "-inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "About $`\\frac{x}{2}`$ is left, and $`x`$ is negative there."
+    },
+    {
+      "id": "far-root",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to -\\infty} \\dfrac{\\sqrt{25x^2 + 3}}{x}`$? Type a number, inf or -inf.",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "The root is about $`5|x|`$, and $`x`$ is negative."
+    },
+    {
+      "id": "far-minus",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 14x} - x\\right)`$? Type a number, inf or -inf.",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "advanced",
+      "explanation": "With the conjugate, it's $`\\frac{14x}{\\sqrt{x^2 + 14x} + x}`$."
+    },
+    {
+      "id": "far-race",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\dfrac{x^9}{3^x}`$? Type a number, inf or -inf.",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "An exponential beats every power."
+    },
+    {
+      "id": "far-growth",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\dfrac{60}{2 + 5e^{-x}}`$? Type a number, inf or -inf.",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{-x}`$ goes to 0."
+    },
+    {
+      "id": "sine-seven",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\sin 7x}{x}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Squeezed",
+      "difficulty": "entry",
+      "explanation": "$`7 \\cdot \\frac{\\sin 7x}{7x}`$"
+    },
+    {
+      "id": "sine-both",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\sin 4x}{\\sin 10x}`$?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Squeezed",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 4x}{4x} \\cdot \\frac{10x}{\\sin 10x} \\cdot \\frac{4}{10}`$"
+    },
+    {
+      "id": "sine-square",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{\\sin^2 3x}{x^2}`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Squeezed",
+      "difficulty": "advanced",
+      "explanation": "It's the square of $`\\frac{\\sin 3x}{x}`$."
+    },
+    {
+      "id": "sine-squeezed",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} x^4 \\cos \\dfrac{2}{x}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Squeezed",
+      "difficulty": "intermediate",
+      "explanation": "It's between $`-x^4`$ and $`x^4`$."
+    },
+    {
+      "id": "sine-far",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to \\infty} \\dfrac{6x + \\sin x}{2x}`$? Type a number, inf or -inf.",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Squeezed",
+      "difficulty": "intermediate",
+      "explanation": "The sine stays between -1 and 1, so divided by $`2x`$ it goes to 0."
+    },
+    {
+      "id": "rate-average",
+      "type": "command",
+      "prompt": "A ball is $`h(t) = 20t - 5t^2`$ meters high after $`t`$ seconds. What's its average speed from 0 to 1 second, in meters per second?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "entry",
+      "explanation": "It's 0 m high at the start and 15 m high after 1 second."
+    },
+    {
+      "id": "rate-moment",
+      "type": "command",
+      "prompt": "A ball is $`h(t) = 20t - 5t^2`$ meters high after $`t`$ seconds. What's its speed at exactly 1 second, in meters per second?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{h(1 + d) - h(1)}{d} = 10 - 5d`$ for a stretch $`d`$, and $`d`$ goes to 0."
+    },
+    {
+      "id": "rate-top",
+      "type": "command",
+      "prompt": "A ball is $`h(t) = 20t - 5t^2`$ meters high after $`t`$ seconds. After how many seconds is its speed 0?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`20 - 10t`$. At 2 seconds, the ball is at the top."
+    },
+    {
+      "id": "quotient-simple",
+      "type": "command",
+      "prompt": "$`f(x) = x^2 - 4x`$. What's $`\\dfrac{f(x + h) - f(x)}{h}`$, simplified?",
+      "accept": [
+        "2x + h - 4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "Every term above has a factor $`h`$ that cancels."
+    },
+    {
+      "id": "slope-cube",
+      "type": "command",
+      "prompt": "What's the slope of $`y = x^3`$ at 4?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "$`3x^2`$ with $`x = 4`$"
+    },
+    {
+      "id": "slope-one-over",
+      "type": "command",
+      "prompt": "What's the slope of $`y = \\dfrac{1}{x}`$ at 5?",
+      "accept": [
+        "-1/25"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "$`-\\frac{1}{x^2}`$"
+    },
+    {
+      "id": "tangent-parabola",
+      "type": "command",
+      "prompt": "What's the tangent to $`y = x^2`$ at $`x = 5`$? Answer with an equation.",
+      "accept": [
+        "y = 10x - 25"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 10, and the point is $`(5, 25)`$."
+    },
+    {
+      "id": "tangent-moved",
+      "type": "command",
+      "prompt": "What's the tangent to $`y = x^2 - 6x + 1`$ at $`x = 1`$? Answer with an equation.",
+      "accept": [
+        "y = -4x"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`2 - 6 = -4`$, and the point is $`(1, -4)`$."
+    },
+    {
+      "id": "derivative-sum",
+      "type": "command",
+      "prompt": "What's the derivative of $`5x^2 - 8x + 2`$?",
+      "accept": [
+        "10x - 8"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "Take each term by itself. The 2 at the end changes no slope."
+    },
+    {
+      "id": "derivative-cube",
+      "type": "command",
+      "prompt": "What's the derivative of $`2x^3 + x`$?",
+      "accept": [
+        "6x^2 + 1"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 3x^2 + 1`$"
+    },
+    {
+      "id": "level-tangent",
+      "type": "command",
+      "prompt": "At which $`x`$ does $`y = x^2 + 12x`$ have a level tangent?",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Rates of change",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 12 = 0`$"
+    },
+    {
+      "id": "area-right",
+      "type": "command",
+      "prompt": "The stretch from 0 to 4 is cut into 4 strips. What's the area of the rectangles under $`y = x^2`$ with the heights at the right ends?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 4 + 9 + 16`$"
+    },
+    {
+      "id": "area-left",
+      "type": "command",
+      "prompt": "The stretch from 1 to 3 is cut into 4 strips. What's the area of the rectangles under $`y = 6x`$ with the heights at the left ends?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "The width is $`\\frac{1}{2}`$, and the heights are 6, 9, 12 and 15."
+    },
+    {
+      "id": "area-limit",
+      "type": "command",
+      "prompt": "The sum of $`n`$ rectangles is $`\\dfrac{(n + 1)(2n + 1)}{n^2}`$. What's the exact area?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "Far out, only $`\\frac{2n^2}{n^2}`$ counts."
+    },
+    {
+      "id": "area-speed",
+      "type": "command",
+      "prompt": "A train's speed is $`v(t) = 6t`$ meters per second. How many meters does it go in the first 10 seconds?",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "intermediate",
+      "explanation": "The area under the speed is a triangle, 10 wide and 60 high."
+    },
+    {
+      "id": "area-cubic",
+      "type": "command",
+      "prompt": "What's the exact area under $`y = 3x^2`$ from 0 to 2?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Areas",
+      "difficulty": "advanced",
+      "explanation": "The sum of $`n`$ rectangles is $`\\frac{4(n + 1)(2n + 1)}{n^2}`$."
+    }
+  ]
+}

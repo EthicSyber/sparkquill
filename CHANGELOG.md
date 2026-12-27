@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.48.0] - 2026-12-27
+
+### Added
+
+- **Precalculus, unit 4: limits and rates of change**, 15 lessons, PC39 to PC53: what a limit is, limits from one side, when you may put the number in, zero over zero, roots in the way, functions without a gap, zeros you can close in on, values without end, limits far out, a function squeezed between two others, the speed of one moment, tangents, a slope for every place, the area under a curve, and all of precalculus on one page. **The precalculus track is complete.**
+- **Limits and Rates of Change**, a deck of 58 questions with typed answers, 60 more questions in the precalculus lesson quiz, and 17 achievements, one of them for the whole track.
+- **Endless limits**: fourteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate limits`.
+- **New math tools about limits**: `near` makes a table of the values close to a place, `bisect` closes in on a zero, `diffquotient` finds a slope from the difference quotient, and `rectangles` adds up rectangles under a curve, also for any number n of them.
+- `limit` shows its steps, takes `left` or `right` for one side, and says what happens on both sides when there is no limit.
+
+### Changed
+
+- `limit` gives exact answers for many more functions: fractions with roots, powers with x above and below, limits with other letters in them, and races between powers and exponentials.
+
+### Fixed
+
+- `limit(sin(1/x), x, 0, 1)` said 0, but the values go up and down without end. Now it says that there is no limit.
+- `limit` could give a rounded guess where an exact value exists, and it stumbled over logarithms at 0.
+
 ## [2.47.0] - 2026-12-27
 
 ### Added
@@ -2723,7 +2742,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.47.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.48.0...HEAD
+[2.48.0]: https://github.com/EthicSyber/sparkquill/compare/v2.47.0...v2.48.0
 [2.47.0]: https://github.com/EthicSyber/sparkquill/compare/v2.46.0...v2.47.0
 [2.46.0]: https://github.com/EthicSyber/sparkquill/compare/v2.45.0...v2.46.0
 [2.45.0]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...v2.45.0

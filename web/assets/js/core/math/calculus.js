@@ -8,7 +8,7 @@ import { Q, sortBy } from './rational.js';
 import { NEG_INF, asFraction, coefficients, factorPoly, onlyThese, polyDiff, polyDiv, polyExpr, polyMul, polyOf, simplify, solve,
   together } from './algebra.js';
 // prettier-ignore
-import { E, HALF, INF, MINUS, ONE, TWO, ZERO, add, compileReal, div, evalf, expand, fn, has, isInt, isNum, letters, mul, neg, num, power,
+import { E, HALF, INF, MINUS, ONE, TWO, ZERO, add, compileReal, div, evalf, expand, fn, has, isInt, isNum, isZero, letters, mul, neg, num, power,
   sameValue, splitCoef, sub, subs, sym, walk } from './expr.js';
 
 const Q0 = new Q(0);
@@ -413,7 +413,15 @@ export function quad(run, x, a, b) {
 /** What `e` gets close to as `x` goes to `at`: exact where it can be checked, or a MathUnsolvedError. */
 export function limit(e, x, at, side = 0) {
   const out = limitOf(e, x, at, has(at, '#inf') ? 0 : side, 0);
-  if (!out) throw new MathUnsolvedError("SparkQuill can't work out this limit.", { hint: 'Put in values close by, or draw it.' });
+  if (!out) {
+    let sides = side ? [side] : [-1, 1];
+    if (has(at, '#inf')) sides = [wayOf(at)];
+    const alone = letters(e).join() === x && !letters(at).length;
+    if (alone && !sides.some((s) => near(compileReal(e), x, evalf(at), s).length)) {
+      throw new MathDomainError('There are no values close to that place, so there is no limit.');
+    }
+    throw new MathUnsolvedError("SparkQuill can't work out this limit.", { hint: 'Put in values close by, or draw it.' });
+  }
   const flips = (k) => k.kind === '^' && isNum(k.args[0]) && k.args[0].q.sign < 0 && has(k.args[1], x);
   if (has(at, '#inf') && [...walk(e)].some(flips)) settles(e, x, evalf(at), out);
   return out;
@@ -441,10 +449,175 @@ function near(run, x, at, side) {
 
 const { abs, max } = Math;
 
+export const APART = 'There is no limit: the two sides go to different values.';
+const WAVES = "This goes up and down without end, so it doesn't get close to one number.";
+const isWave = (t) => t.kind === 'f' && ['sin', 'cos', 'tan'].includes(t.name);
+const isEndless = (e) => has(e, '#inf');
+const wayOf = (at) => (splitCoef(at)[0].sign > 0 ? 1 : -1);
+const isRoot = (f) => f.kind === '^' && f.args[1].key === HALF.key;
+
+/** `a - b` for `a + b` with a square root in it, or null. */
+export function conjugate(e) {
+  if (e.kind !== '+') return null;
+  const roots = e.args.filter((t) => (t.kind === '*' ? t.args : [t]).some(isRoot));
+  const rest = e.args.filter((t) => !roots.includes(t));
+  if (!roots.length || roots.length > 2 || (roots.length === 2 && rest.length)) return null;
+  const [first, second] = roots.length === 2 ? roots : [roots[0], add(...rest)];
+  return splitCoef(first)[0].sign > 0 ? sub(first, second) : sub(second, first);
+}
+
+/** A fraction with a root above or below, made longer by the conjugate: [what it was made longer with, top, bottom], or null. */
+export function rationalized(e) {
+  const [top, low] = asFraction(e);
+  let c = conjugate(top);
+  if (c) return [c, expand(mul(top, c)), mul(low, c)];
+  c = conjugate(low);
+  return c && [c, mul(top, c), expand(mul(low, c))];
+}
+
+/** The limit of a fraction of polynomials in `x`, whatever its other letters are: both without the factor `x - at` they share. */
+function shortened(top, low, x, at) {
+  const [a, b] = [top, low].map((p) => coefficients(subs(p, { [x]: add(sym(x), at) }), x));
+  if (!a || !b) return null;
+  const [i, j] = [a, b].map((cs) => {
+    const first = cs.findIndex((c) => !isZero(simplify(c)));
+    return first < 0 ? cs.length : first;
+  });
+  return i < j ? null : simplify(div(a[j] ?? ZERO, b[j]));
+}
+
+/** The limit of an expression with more letters: put the value in, if need be after making the fraction shorter. */
+function withLetters(e, x, at) {
+  const put = (way) => attempt(() => simplify(subs(way(), { [x]: at })), MathDomainError);
+  const now = put(() => e);
+  if (now) return now;
+  const [top, low] = asFraction(together(e));
+  const out = shortened(top, low, x, at);
+  const made = out ? null : rationalized(div(top, low));
+  if (!made) return out;
+  const longer = div(made[1], made[2]);
+  return put(() => longer) ?? put(() => simplify(longer));
+}
+
+/** The limit of a shortened fraction of polynomials at a zero of its bottom, or null where the bottom isn't 0. */
+function atAGap(a, b, at, side) {
+  const factor = [at.neg(), Q1];
+  let times = 0;
+  let rest;
+  for (;;) {
+    [b, [rest]] = polyDiv(b, factor);
+    if (rest.sign) break;
+    times += 1;
+  }
+  if (!times) return null;
+  const above = polyDiv(a, factor)[1][0].sign * rest.sign > 0;
+  if (!side && times % 2) throw new MathDomainError(APART);
+  return above === (side >= 0 || times % 2 === 0) ? INF : NEG_INF;
+}
+
+/** Whether `e` holds a wave whose angle grows without end. */
+function isWild(e, x, at, side) {
+  return [...walk(e)].some((t) => {
+    if (!isWave(t) || !has(t, x)) return false;
+    if (isEndless(at)) return true;
+    return (side ? [side] : [1, -1]).some((s) => {
+      const n = near(compileReal(t.args[0]), x, evalf(at), s).map(abs);
+      return n.length > 0 && n[2] > n[1] * 1.05 && n[1] * 1.05 > n[0] && n[2] > 3;
+    });
+  });
+}
+
+/** What the factors around a wave that never settles go to, or null when there is no such wave or it isn't a plain factor. */
+function waveSize(e, x, at, side, depth) {
+  const factors = e.kind === '*' ? e.args : [e];
+  const waves = factors.filter((f) => {
+    const base = f.kind === '^' && isInt(f.args[1]) && f.args[1].q.sign > 0 ? f.args[0] : f;
+    return isWave(base) && base.name !== 'tan' && isWild(f, x, at, side);
+  });
+  const rest = mul(...factors.filter((f) => !waves.includes(f)));
+  if (!waves.length || isWild(rest, x, at, side)) return null;
+  try {
+    return limitOf(rest, x, at, side, depth + 1);
+  } catch (err) {
+    onlyThese(err, MathDomainError);
+    return INF;
+  }
+}
+
+/** The limit of an expression with a wave that never settles: something squeezes it, something larger wins, or there is none. */
+function waveLimit(e, x, at, side, depth) {
+  if (depth > 7) return null;
+  const short = simplify(e);
+  if (!isWild(short, x, at, side)) return limitOf(short, x, at, side, depth + 1);
+  for (const flat of [e, expand(e)]) {
+    const parts = flat.kind === '+' ? flat.args : [flat];
+    const wild = parts.filter((t) => isWild(t, x, at, side));
+    const sizes = wild.map((t) => waveSize(t, x, at, side, depth));
+    if (sizes.includes(null)) continue;
+    const end = limitOf(add(...parts.filter((t) => !wild.includes(t))), x, at, side, depth + 1);
+    const moving = sizes.filter((v) => !isZero(v));
+    if (!end || !moving.length || (isEndless(end) && !moving.some(isEndless))) return end;
+    if (moving.length === 1 && !isEndless(end)) throw new MathDomainError(WAVES);
+  }
+  return null;
+}
+
+/** The limit of `b^f(x)`, each side on its own. */
+function exponential(e, x, at, side, depth) {
+  const [base, exp] = e.args;
+  const size = evalf(base);
+  if (size <= 0) return null;
+  const found = [];
+  for (const s of side || isEndless(at) ? [side] : [-1, 1]) {
+    const to = limitOf(exp, x, at, s, depth + 1);
+    if (!to) return null;
+    if (!isEndless(to)) found.push(simplify(power(base, to)));
+    else if (size === 1) found.push(ONE);
+    else found.push((to.key === INF.key) === size > 1 ? INF : ZERO);
+  }
+  if (found.some((f) => f.key !== found[0].key)) throw new MathDomainError(APART);
+  return found[0];
+}
+
+/** Far out, a power such as 2^x beats every polynomial. */
+function race(e, x, up) {
+  if (e.kind !== '*') return null;
+  let speed = 0;
+  const rest = [];
+  for (const f of e.args) {
+    const steps = f.kind === '^' && has(f.args[1], x) && !has(f.args[0], x) ? coefficients(f.args[1], x) : null;
+    if (!steps) rest.push(f);
+    else if (steps.length !== 2 || evalf(f.args[0]) <= 0) return null;
+    else speed += evalf(steps[1]) * Math.log(evalf(f.args[0])) * up;
+  }
+  const [a, b] = asFraction(together(mul(...rest))).map((p) => polyOf(p, x));
+  if (!a || !b || abs(speed) < 1e-9) return null;
+  if (speed < 0) return ZERO;
+  const above = a.at(-1).sign * b.at(-1).sign > 0;
+  return above === (up > 0 || (a.length - b.length) % 2 === 0) ? INF : NEG_INF;
+}
+
+/** Far out, `ax + b` against `c*sqrt(dx^2 + ex + f)`: multiply by the conjugate. */
+function rootRace(e, x, up) {
+  const c = conjugate(e);
+  if (!c) return null;
+  // the conjugate has the same root or the opposite one
+  let [half, root] = [mul(HALF, sub(e, c)), mul(HALF, add(e, c))];
+  if (!polyOf(half, x)) [half, root] = [root, half];
+  const line = polyOf(half, x);
+  const inside = polyOf(expand(mul(root, root)), x);
+  if (!line || !inside || line.length !== 2 || inside.length !== 3 || inside[2].sign <= 0) return null;
+  if (!line[1].mul(line[1]).eq(inside[2])) return null;
+  const top = line[0].mul(line[1]).mul(new Q(2)).sub(inside[1]);
+  const grows = near(compileReal(root), x, up * Infinity, up);
+  if (!grows.length || grows[2] > 0 === line[1].sign * up > 0) return null; // both have the same sign, so nothing cancels
+  return num(top.div(line[1].mul(new Q(2))));
+}
+
 function limitOf(e, x, at, side, depth) {
   if (!has(e, x)) return e;
   const endless = has(at, '#inf');
-  if (letters(e).length > 1) return endless ? null : subs(e, { [x]: at });
+  if (letters(e).length > 1 || letters(at).length) return endless ? null : withLetters(e, x, at);
   if (!endless) {
     const v = attempt(
       () => {
@@ -460,17 +633,40 @@ function limitOf(e, x, at, side, depth) {
     );
     if (v) return v;
   }
+  if (isWild(e, x, at, side)) return waveLimit(e, x, at, side, depth);
   if (depth < 8 && e.kind === 'f' && ['atan', 'tanh', 'sin', 'cos', 'ln', 'abs'].includes(e.name)) {
     const inner = limitOf(e.args[0], x, at, side, depth + 1);
+    if (inner?.key === INF.key && (e.name === 'ln' || e.name === 'abs')) return INF;
+    if (inner && e.name === 'ln' && isZero(inner)) {
+      let sides = side ? [side] : [-1, 1];
+      if (!side && endless) sides = [wayOf(at)];
+      return sides.some((s) => near(compileReal(e), x, evalf(at), s).length) ? NEG_INF : null;
+    }
     if (inner && (!has(inner, '#inf') || e.name === 'atan')) return fn(e.name, inner);
+  }
+  if (depth < 8 && e.kind === '^' && !has(e.args[0], x)) {
+    const out = exponential(e, x, at, side, depth);
+    if (out) return out;
   }
   if (depth < 8 && e.kind === '*' && isNum(e.args[0])) {
     const inner = limitOf(mul(...e.args.slice(1)), x, at, side, depth + 1);
+    if (inner && isEndless(inner)) return e.args[0].q.sign > 0 ? inner : neg(inner);
     return inner && mul(e.args[0], inner);
+  }
+  if (endless) {
+    const out = race(e, x, wayOf(at)) ?? (e.kind === '+' ? rootRace(e, x, wayOf(at)) : null);
+    if (out) return out;
   }
   if (depth < 8 && e.kind === '+' && endless) {
     const out = attempt(() => e.args.map((t) => limitOf(t, x, at, side, depth + 1)), MathDomainError);
     if (out && out.every((t) => t && !has(t, '#inf'))) return add(...out);
+    if (out && out.every((t) => t)) {
+      for (const [i, end] of out.entries()) {
+        if (!isEndless(end)) continue;
+        const share = limitOf(expand(div(e, e.args[i])), x, at, side, depth + 2); // what grows fastest wins
+        if (share && isNum(share) && !isZero(share)) return share.q.sign > 0 ? end : neg(end);
+      }
+    }
   }
   let [top, low] = asFraction(together(e));
   const [a, b] = [polyOf(top, x), polyOf(low, x)];
@@ -483,6 +679,7 @@ function limitOf(e, x, at, side, depth) {
     const more = lead.sign > 0 === (up || gap % 2 === 0);
     return more === up ? at : neg(at);
   }
+  if (a && b && isNum(at)) return atAGap(a, b, at.q, side) ?? simplify(subs(div(top, low), { [x]: at }));
   const run = compileReal(e);
   // L'Hopital: both parts go to 0, or both grow without end
   if (depth < 5) {
@@ -519,8 +716,6 @@ function limitOf(e, x, at, side, depth) {
   }
   let sides = [side];
   if (!side) sides = endless ? [up ? 1 : -1] : [-1, 1];
-  const waves = endless ? [...walk(e)].filter((t) => t.kind === 'f' && ['sin', 'cos', 'tan'].includes(t.name) && has(t, x)) : [];
-  if (waves.some((t) => t.name === 'tan')) return null;
   const found = [];
   let grows = false;
   for (const s of sides) {
@@ -536,8 +731,7 @@ function limitOf(e, x, at, side, depth) {
       found.push(q);
     } else return null;
   }
-  if (waves.length && (grows || found[0] !== 0)) return null; // a wave that doesn't die down
-  if (found.length === 2 && found[0] !== found[1]) throw new MathDomainError('There is no limit: the two sides go to different values.');
+  if (found.length === 2 && found[0] !== found[1]) throw new MathDomainError(APART);
   if (grows) return found[0] > 0 ? INF : NEG_INF;
   return num(Q.from(found[0]).limitDenominator(60));
 }

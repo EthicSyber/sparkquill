@@ -317,7 +317,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Precalculus, unit 1: conic sections** (v2.45.0): 14 lessons, from a cut cone to turned curves, a deck with typed answers, endless practice, and conic sections in the math tools
 - ✅ **Precalculus, unit 2: curves that move and points in space** (v2.46.0): 13 lessons, from a point with a clock to planes and distances, a deck with typed answers, endless practice, and planes and spheres in the math tools
 - ✅ **Precalculus, unit 3: systems and matrices** (v2.47.0): 12 lessons, from three unknowns to partial fractions, a deck with typed answers, endless practice, and row moves, determinants and partial fractions with steps in the math tools
-- ⬜ **Precalculus, unit 4**: limits and rates of change
+- ✅ **Precalculus, unit 4: limits and rates of change** (v2.48.0): 15 lessons, from getting closer and closer to the area under a curve, a deck with typed answers, endless practice, and limits with steps in the math tools. The precalculus track is complete
 - ⬜ **Calculus**: derivatives, integrals, series, several variables, differential equations
 - ⬜ **Statistics and probability**
 - ⬜ **Linear algebra, discrete math and number theory**

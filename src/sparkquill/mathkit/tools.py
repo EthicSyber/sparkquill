@@ -16,6 +16,7 @@ from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError,
 from . import algebra as al
 from . import conics
 from . import calculus as ca
+from . import limits as li
 from . import matrix as mx
 from . import numbers as nt
 from . import series as se
@@ -1492,12 +1493,34 @@ def t_limit(e, x, at=None, side=None):
     e = _expr(e)
     if at is None or (side is None and not (isinstance(x, Expr) and x.kind == "s")):
         x, at, side = sym(al.pick_letter(e)), x, at
-    s = 0
-    if side is not None:
-        s = _int(side)
-        if s not in (1, -1):
-            raise MathDomainError("The side is 1 for from above or -1 for from below.")
-    return ca.limit(e, _letter(x), _expr(at), s)
+    return Answer(*li.limit(e, _letter(x), _expr(at), 0 if side is None else _side(side, "left", "right")))
+
+
+_SIDES = {"left": -1, "middle": 0, "right": 1}
+
+
+def _side(v, *words):
+    """``left`` or -1, ``right`` or 1, and ``middle`` or 0. A word is read as a product of its letters."""
+    for w in words:
+        if isinstance(v, Expr) and v.key in (from_tree(parse(w)).key, num(_SIDES[w]).key):
+            return _SIDES[w]
+    raise MathDomainError(f"The side is {', '.join(words[:-1])} or {words[-1]}.")
+
+
+def t_near(e, at):
+    return Answer(*li.near(_expr(e), _expr(at)))
+
+
+def t_bisect(e, low, high, times=num(5)):
+    return Answer(*li.bisect(_expr(e), _expr(low), _expr(high), _int(times)))
+
+
+def t_diffquotient(e, at=None):
+    return Answer(*li.difference_quotient(_expr(e), None if at is None else _expr(at)))
+
+
+def t_rectangles(e, a, b, n, side=ONE):
+    return Answer(*li.rectangles(_expr(e), _expr(a), _expr(b), _expr(n), _side(side, "left", "middle", "right")))
 
 
 def t_taylor(e, at, order):
@@ -2180,6 +2203,10 @@ TOOLS = (
     _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
     _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),
     _t(4, "limit(expression, letter, value, side)", "What it gets close to.", "limit(sin(x)/x, x, 0)", t_limit, 2, 4),
+    _t(4, "near(expression, value)", "A table of the values close to a place, from both sides.", "near(sin(x)/x, 0)", t_near, 2),
+    _t(4, "bisect(expression, from, to, times)", "Closes in on a zero by halving, with a table.", "bisect(x^2 - 2, 1, 2)", t_bisect, 3, 4),
+    _t(4, "diffquotient(expression, at)", "The slope of a curve from two places that move together, step by step.", "diffquotient(x^2)", t_diffquotient, 1, 2),
+    _t(4, "rectangles(expression, from, to, number, side)", "The area under a curve with rectangles. With n for the number, you get a formula.", "rectangles(x^2, 0, 3, 6)", t_rectangles, 4, 5),
     _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
     _t(4, "extremes(expression)", "Where the slope is zero: minimum, maximum or flat.", "extremes(x^3 - 3x)", t_extremes, 1),
     _t(4, "tangent(expression, at)", "The line that touches a curve at a point.", "tangent(x^2, 3)", t_tangent, 2),

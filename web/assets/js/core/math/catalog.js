@@ -685,6 +685,42 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "near",
+    "call": "near(expression, value)",
+    "topic": "Calculus",
+    "about": "A table of the values close to a place, from both sides.",
+    "example": "near(sin(x)/x, 0)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bisect",
+    "call": "bisect(expression, from, to, times)",
+    "topic": "Calculus",
+    "about": "Closes in on a zero by halving, with a table.",
+    "example": "bisect(x^2 - 2, 1, 2)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "diffquotient",
+    "call": "diffquotient(expression, at)",
+    "topic": "Calculus",
+    "about": "The slope of a curve from two places that move together, step by step.",
+    "example": "diffquotient(x^2)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "rectangles",
+    "call": "rectangles(expression, from, to, number, side)",
+    "topic": "Calculus",
+    "about": "The area under a curve with rectangles. With n for the number, you get a formula.",
+    "example": "rectangles(x^2, 0, 3, 6)",
+    "least": 4,
+    "most": 5
+  },
+  {
     "name": "taylor",
     "call": "taylor(expression, at, order)",
     "topic": "Calculus",

@@ -1172,6 +1172,24 @@ apart(((1)x^0 + (-5)x^1)/((x - 4)^2*(x^2 + 1)^3*(x - 3))) | cramer((4)x + (1)y =
 inverse([[6, -2/3, a], [4, 3/2, 3], [-1, -5, a]]) | inverse([[1, 5, -6], [-3, 4, -3], [-4, -4/5, -6]]) | det([[3, 6], [6, 6]])
 apart(((4)x^0 + (0)x^1)/((x + 3)*(x^2 + x + 2)^3*(x^2 + x + 3))) | inverse([[6, -4, 6], [6, -5, -5], [4, -4, 3]]) | inv([[4, 3], [0, 5/3]])
 matmul([[4, -1], [-3, 0]], [-5, 0]) | gauss((2)x + (0)y = 2, 2((2)x + (0)y) = 4) | matmul([[2, -5], [-4, -2]], [[4, -3, -1], [-1, 3, 4]])
+limit((x^2-4)/(x-2), x, 2) | limit((sqrt(x+9)-3)/x, x, 0) | limit((x-9)/(sqrt(x)-3), x, 9) | limit((1/(2+x)-1/2)/x, x, 0) | limit(1/(x-1)-2/(x^2-1), x, 1) | limit((x+1)/(x-2), x, 2) | limit((x+1)/(x-2), x, 2, left) | limit(5/(x-1)^2, x, 1)
+limit((x^2-4)/(x-2)^3, x, 2) | limit((3x^2-5x+1)/(6x^2+7), x, inf) | limit((5x+1)/(x^2-3), x, -inf) | limit((x^3+1)/(x^2-3), x, -inf) | limit(4x^3-x, x, inf) | limit(sin(x)/x, x, 0) | limit(x^2+1, x, 3) | limit(abs(x)/x, x, 0)
+limit(floor(x), x, 2) | limit(1/x, x, 0, up) | limit(((x+h)^2-x^2)/h, h, 0) | limit(e^(1/x), x, 0) | limit((sqrt(x+3)-2)/(x-1), x, 1) | near(sin(x)/x, 0) | near((x^2-4)/(x-2), 2) | near((2x+1)/x, inf)
+near(abs(x)/x, 0) | near(ln(x), 0) | near(1/x, 0) | bisect(x^2-2, 1, 2) | bisect(x^3-x-1, 1, 2, 3) | bisect(x^2-1, 0, 2) | bisect(x^2+1, 0, 2) | bisect(x-3, 3, 4)
+bisect(cos(x)-x, 0, 1, 20) | diffquotient(x^2) | diffquotient(x^2, 3) | diffquotient(1/x) | diffquotient(sqrt(x)) | diffquotient(x^3-2x) | diffquotient(sin(x)) | diffquotient(5)
+diffquotient(3x-1) | diffquotient(1/(x+1), 2) | diffquotient(sqrt(x), 4) | diffquotient(abs(x), 0) | diffquotient(sqrt(x), 0) | rectangles(x^2, 0, 3, 6) | rectangles(x^2, 0, 3, 6, left) | rectangles(x^2, 0, 3, 3, middle)
+rectangles(x^2, 0, 3, n) | rectangles(x^2, 0, 3, n, left) | rectangles(2x+1, 1, 4, n) | rectangles(sqrt(x), 0, 1, 100) | rectangles(sqrt(x), 0, 1, 4) | rectangles(4-x^2, -2, 2, 4) | rectangles(5, 0, 2, n) | rectangles(sin(x), 0, pi, 4)
+rectangles(1/x, 0, 1, 4, left) | rectangles(1/x, 1, 2, n) | sin(1/x),x,0,1 | sin(x),x,inf | cos(1/x),x,0 | x*sin(1/x),x,0 | x-sqrt(x^2+4x),x,inf | x+sqrt(x^2+4x),x,-inf
+sqrt(4x^2-3x)+2x-1,x,-inf | 2x-sqrt(4x^2+x+1),x,inf | sqrt(x^2+1)/x,x,-inf | sqrt(4x^2+1)/(x+3),x,inf | (x+1)/(x-2),x,2 | (x+1)/(x-2),x,2,-1 | (x+1)/(x-2),x,2,1 | -3/(x-2)^2,x,2
+(1+1/x)^x,x,inf | tan(x),x,pi/2,-1 | floor(x),x,2,-1 | sin(x)/x,x,inf | x^2*sin(1/x),x,0 | (5x+sin(x))/x,x,inf | ln(x),x,0,1 | ln(x),x,0
+ln(x),x,inf | ln(2-x),x,2,-1 | e^(1/x),x,0 | e^(1/x),x,0,-1 | e^(-1/x^2),x,0 | 1/(1+2^(1/x)),x,0,1 | e^x/x^3,x,inf | x^20/e^x,x,inf
+x^3*2^x,x,-inf | 2^x/3^x,x,inf | (x^2-1)/(x-1)+1/1000000000*x,x,1 | ((x+h)^2-x^2)/h,h,0 | (1/(x+h)-1/x)/h,h,0 | (sqrt(x+h)-sqrt(x))/h,h,0 | (3(x+h)^2-2(x+h)-3x^2+2x)/h,h,0 | (x^2-a^2)/(x-a),x,a
+x^2+3,x,a | (x^2-2)/(x-sqrt(2)),x,sqrt(2) | sin(5x)/(3x),x,0 | (1-cos(x))/x,x,0 | (1-cos(x))/x^2,x,0 | sin(x)*ln(x),x,0,1 | x*ln(x),x,0 | x^x,x,0,1
+3+sin(x),x,inf | 2x+sin(x),x,inf | sin(x)^2+cos(x)^2,x,inf | e^(-x)*sin(x),x,inf | sin(x)/(2x)+4,x,inf | cos(1/x)*(x^2-x),x,0 | abs(x^2-4)/(x-2),x,2 | (x^2-4)/(x^2-4x+4),x,2
+(x-1)^3/(x-1)^2,x,1 | atan(1/x),x,0 | atan(x),x,inf | 1/x-1/x^2,x,0 | ln(x)/x,x,inf | e^x-x^3,x,inf | x^2-x,x,inf | sin(1/x)*cos(1/x),x,0
+sin(x)*x,x,inf | sin(1/x)/x,x,0 | sin(x+1/x)-sin(x),x,inf | 2x-ln(x),x,inf | 3e^x-e^(2x),x,inf | (x^2-4)/(x-2)^3,x,2 | 5/(x-1)^2,x,1 | ((x+h)^2*(x+h)-x^3)/h,h,0
+(1/(x+h)^2-1/x^2)/h,h,0 | (sqrt(2x+2h+1)-sqrt(2x+1))/h,h,0 | sin(x+h),h,0 | (sin(x+h)-sin(x))/h,h,0 | (a*x^2-a)/(x-1),x,1 | 1/h+x,h,0 | sqrt(x),x,0,-1 | 1/x,x,0,1
+1/(x^2-1),x,1,-1 | x/sqrt(x^2+1),x,-inf | (sqrt(x+9)-3)/x,x,0 | (sqrt(x)-2)/(x-4),x,4 | abs(x),x,-inf
 """
 
 #: (typed, right, form, tolerance)

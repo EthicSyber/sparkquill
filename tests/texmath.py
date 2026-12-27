@@ -1,7 +1,8 @@
 r"""Work out the TeX of a lesson with numbers for its letters, without SparkQuill's own math, so that both can be compared.
 
 ``value(r"\frac{|\vec{a} \times \vec{b}|}{2}", {"a>": (1, 2, 3), "b>": (0, 1, 0)})`` is a number. A letter with an arrow has ``>`` at the end
-of its name, an index stands behind it (``x_0`` is ``"x0"``), and a tuple is a point or a vector. A matrix is a :class:`Grid`.
+of its name, an index stands behind it (``x_0`` is ``"x0"``), and a tuple is a point or a vector. A matrix is a :class:`Grid`. The value of
+a letter can be a function, so that ``f(x + h)`` and ``f'(x)`` work.
 """
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import re
 
 from sparkquill.errors import MathError
 
-_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z](?:_(?:\w|\{\w+\}))?)|\S")
+_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z]'?(?:_(?:\w|\{\w+\}))?)|\S")
 
 
 class Grid(tuple):
@@ -160,7 +161,8 @@ class _Reader:
             return math.pi
         if m["name"]:
             name = re.sub(r"[_{}]", "", m[0])
-            return math.e if name == "e" and "e" not in self.places else self.places[name]
+            found = math.e if name == "e" and "e" not in self.places else self.places[name]
+            return found(self.atom()) if callable(found) else found
         if m[0] in (r"\btable", r"\vtable"):
             bars, self.bars = self.bars, 0
             out = self.table()

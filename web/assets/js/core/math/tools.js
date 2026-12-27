@@ -11,6 +11,7 @@ import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxE
 import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
+import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
@@ -1386,9 +1387,16 @@ function integrateTool(e, x, a, b) {
 function limitTool(e, x, at, side) {
   expression(e);
   if (!at || (!side && !(isExpr(x) && x.kind === 's'))) [x, at, side] = [sym(al.pickLetter(e)), x, at];
-  const s = side ? small(side) : 0;
-  if (side && Math.abs(s) !== 1) throw new MathDomainError('The side is 1 for from above or -1 for from below.');
-  return ca.limit(e, letter(x), expression(at), s);
+  return explained(li.limit(e, letter(x), expression(at), side ? sideOf(side, 'left', 'right') : 0));
+}
+
+const SIDES = { left: -1, middle: 0, right: 1 };
+
+/** `left` or -1, `right` or 1, and `middle` or 0. A word is read as a product of its letters. */
+function sideOf(v, ...words) {
+  const word = words.find((w) => isExpr(v) && [fromTree(parse(w)).key, num(SIDES[w]).key].includes(v.key));
+  if (!word) throw new MathDomainError(`The side is ${words.slice(0, -1).join(', ')} or ${words.at(-1)}.`);
+  return SIDES[word];
 }
 
 function extremesTool(e) {
@@ -1848,6 +1856,11 @@ const RUN = {
   integrate: integrateTool,
   nint: (e, a, b) => ca.quad(compileReal(expression(e)), al.pickLetter(e), float(a), float(b)),
   limit: limitTool,
+  near: (e, at) => explained(li.near(expression(e), expression(at))),
+  bisect: (e, low, high, times) => explained(li.bisect(expression(e), expression(low), expression(high), times ? small(times) : 5)),
+  diffquotient: (e, at) => explained(li.differenceQuotient(expression(e), at && expression(at))),
+  rectangles: (e, a, b, n, side) =>
+    explained(li.rectangles(expression(e), expression(a), expression(b), expression(n), side ? sideOf(side, 'left', 'middle', 'right') : 1)),
   taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
   extremes: extremesTool,
   tangent,

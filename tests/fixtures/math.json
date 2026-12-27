@@ -1544,7 +1544,188 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
         "text": "1",
-        "tex": "1"
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.9983342 at x = 0.1; 0.9999833 at x = 0.01; 0.9999998 at x = 0.001."
+          }
+        ]
+      }
+    },
+    {
+      "line": "near(sin(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{\\sin\\left(x\\right)}{x}, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "table": {
+          "head": [
+            "x",
+            "sin(x)/x"
+          ],
+          "rows": [
+            [
+              "-0.1",
+              "0.9983342"
+            ],
+            [
+              "-0.01",
+              "0.9999833"
+            ],
+            [
+              "-0.001",
+              "0.9999998"
+            ],
+            [
+              "0",
+              "undefined"
+            ],
+            [
+              "0.001",
+              "0.9999998"
+            ],
+            [
+              "0.01",
+              "0.9999833"
+            ],
+            [
+              "0.1",
+              "0.9983342"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bisect(x^2 - 2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(x^{2} - 2, 1, 2\\right)",
+        "text": "1.421875",
+        "tex": "1.421875",
+        "note": "If the graph has no gap, a zero is between 1.40625 and 1.4375.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "middle",
+            "value there"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "1.5",
+              "0.25"
+            ],
+            [
+              "1",
+              "1.5",
+              "1.25",
+              "-0.4375"
+            ],
+            [
+              "1.25",
+              "1.5",
+              "1.375",
+              "-0.109375"
+            ],
+            [
+              "1.375",
+              "1.5",
+              "1.4375",
+              "0.06640625"
+            ],
+            [
+              "1.375",
+              "1.4375",
+              "1.40625",
+              "-0.02246094"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diffquotient(x^2)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(x^{2}\\right)",
+        "text": "2x",
+        "tex": "2x",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "h^2 + 2h*x + x^2",
+            "tex": "h^{2} + 2h x + x^{2}"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(h^2 + 2h*x)/h",
+            "tex": "\\frac{h^{2} + 2h x}{h}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "h + 2x",
+            "tex": "h + 2x"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "2x",
+            "tex": "2x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, 6\\right)",
+        "text": "91/8",
+        "tex": "\\frac{91}{8}",
+        "decimal": "11.375",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (3 - 0)/6",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width.",
+            "text": "91/8",
+            "tex": "\\frac{91}{8}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/4"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "3/2",
+              "9/4"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "5/2",
+              "25/4"
+            ],
+            [
+              "3",
+              "9"
+            ]
+          ]
+        }
       }
     },
     {
@@ -5514,7 +5695,7 @@
       "line": "integrate(1/x, x, 0, 1)",
       "result": {
         "error": "SQ_MATH_DOMAIN",
-        "message": "The logarithm of 0 is not defined: it needs a number above zero.",
+        "message": "This integral does not settle on a value: it grows without end.",
         "hint": ""
       }
     },
@@ -5539,7 +5720,12 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
         "text": "1",
-        "tex": "1"
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.9983342 at x = 0.1; 0.9999833 at x = 0.01; 0.9999998 at x = 0.001."
+          }
+        ]
       }
     },
     {
@@ -5548,7 +5734,12 @@
         "typed": "\\operatorname{limit}\\left(\\left(1 + \\frac{1}{x}\\right)^{x}, x, \\infty\\right)",
         "text": "e",
         "tex": "e",
-        "decimal": "2.718281828"
+        "decimal": "2.718281828",
+        "steps": [
+          {
+            "say": "Values on the way there: 2.593742 at x = 10; 2.704814 at x = 100; 2.716924 at x = 1000; 2.718146 at x = 10000."
+          }
+        ]
       }
     },
     {
@@ -23960,7 +24151,12 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(\\left(-\\frac{1}{2}\\right)^{n}, n, \\infty\\right)",
         "text": "0",
-        "tex": "0"
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.0009765625 at n = 10; 7.888609e-31 at n = 100; 9.332636e-302 at n = 1000; 0 at n = 10000."
+          }
+        ]
       }
     },
     {
@@ -23968,7 +24164,12 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(2 + \\left(-\\frac{1}{2}\\right)^{n}, n, \\infty\\right)",
         "text": "2",
-        "tex": "2"
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Values on the way there: 2.000977 at n = 10; 2 at n = 100; 2 at n = 1000; 2 at n = 10000."
+          }
+        ]
       }
     },
     {
@@ -23976,7 +24177,12 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(\\frac{\\left(-1\\right)^{n}}{n}, n, \\infty\\right)",
         "text": "0",
-        "tex": "0"
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.1 at n = 10; 0.01 at n = 100; 0.001 at n = 1000; 0.0001 at n = 10000."
+          }
+        ]
       }
     },
     {
@@ -23992,7 +24198,12 @@
       "result": {
         "typed": "\\operatorname{limit}\\left(5 \\left(1 - \\left(\\frac{1}{2}\\right)^{n}\\right), n, \\infty\\right)",
         "text": "5",
-        "tex": "5"
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Values on the way there: 4.995117 at n = 10; 5 at n = 100; 5 at n = 1000; 5 at n = 10000."
+          }
+        ]
       }
     },
     {
@@ -39827,6 +40038,2307 @@
           }
         ],
         "note": "2 by 2 times 2 by 3 is 2 by 3."
+      }
+    },
+    {
+      "line": "limit((x^2-4)/(x-2), x, 2)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{x^{2} - 4}{x - 2}, x, 2\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Put in x = 2, and it says 0/0. That can be anything, so the fraction has to change first."
+          },
+          {
+            "say": "Factor above and below.",
+            "text": "(x + 2)(x - 2)/(x - 2)",
+            "tex": "\\frac{\\left(x + 2\\right) \\left(x - 2\\right)}{x - 2}"
+          },
+          {
+            "say": "Cancel what is the same. Only x = 2 gets lost, and a limit doesn't look there.",
+            "text": "x + 2",
+            "tex": "x + 2"
+          },
+          {
+            "say": "Now put in x = 2.",
+            "text": "4",
+            "tex": "4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((sqrt(x+9)-3)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\sqrt{x + 9} - 3}{x}, x, 0\\right)",
+        "text": "1/6",
+        "tex": "\\frac{1}{6}",
+        "decimal": "0.1666666667",
+        "steps": [
+          {
+            "say": "Put in x = 0, and it says 0/0. That can be anything, so the fraction has to change first."
+          },
+          {
+            "say": "Multiply above and below by sqrt(x + 9) + 3, so that the root disappears.",
+            "text": "x/(x*(sqrt(x + 9) + 3))",
+            "tex": "\\frac{x}{x \\left(\\sqrt{x + 9} + 3\\right)}"
+          },
+          {
+            "say": "Cancel what is the same.",
+            "text": "1/(sqrt(x + 9) + 3)",
+            "tex": "\\frac{1}{\\sqrt{x + 9} + 3}"
+          },
+          {
+            "say": "Now put in x = 0.",
+            "text": "1/6",
+            "tex": "\\frac{1}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((x-9)/(sqrt(x)-3), x, 9)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{x - 9}{\\sqrt{x} - 3}, x, 9\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Put in x = 9, and it says 0/0. That can be anything, so the fraction has to change first."
+          },
+          {
+            "say": "Multiply above and below by sqrt(x) + 3, so that the root disappears.",
+            "text": "(x - 9)(sqrt(x) + 3)/(x - 9)",
+            "tex": "\\frac{\\left(x - 9\\right) \\left(\\sqrt{x} + 3\\right)}{x - 9}"
+          },
+          {
+            "say": "Cancel what is the same.",
+            "text": "sqrt(x) + 3",
+            "tex": "\\sqrt{x} + 3"
+          },
+          {
+            "say": "Now put in x = 9.",
+            "text": "6",
+            "tex": "6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((1/(2+x)-1/2)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\frac{1}{2 + x} - \\frac{1}{2}}{x}, x, 0\\right)",
+        "text": "-1/4",
+        "tex": "-\\frac{1}{4}",
+        "decimal": "-0.25",
+        "steps": [
+          {
+            "say": "Write it as one fraction, and cancel what is the same.",
+            "text": "-1/(2(x + 2))",
+            "tex": "-\\frac{1}{2 \\left(x + 2\\right)}"
+          },
+          {
+            "say": "Now put in x = 0.",
+            "text": "-1/4",
+            "tex": "-\\frac{1}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(1/(x-1)-2/(x^2-1), x, 1)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{1}{x - 1} - \\frac{2}{x^{2} - 1}, x, 1\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "Write it as one fraction, and cancel what is the same.",
+            "text": "1/(x + 1)",
+            "tex": "\\frac{1}{x + 1}"
+          },
+          {
+            "say": "Now put in x = 1.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((x+1)/(x-2), x, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: from the left it falls without end, and from the right it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit((x+1)/(x-2), x, 2, left)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{x + 1}{x - 2}, x, 2, l e f t\\right)",
+        "text": "-inf",
+        "tex": "-\\infty",
+        "steps": [
+          {
+            "say": "At x = 2, the bottom is 0 and the top isn't, so the values grow without end. Close by, they are below 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(5/(x-1)^2, x, 1)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{5}{\\left(x - 1\\right)^{2}}, x, 1\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "At x = 1, the bottom is 0 and the top isn't, so the values grow without end. Close by, they are above 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((x^2-4)/(x-2)^3, x, 2)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{x^{2} - 4}{\\left(x - 2\\right)^{3}}, x, 2\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "Put in x = 2, and it says 0/0. That can be anything, so the fraction has to change first."
+          },
+          {
+            "say": "Factor above and below.",
+            "text": "(x + 2)(x - 2)/(x - 2)^3",
+            "tex": "\\frac{\\left(x + 2\\right) \\left(x - 2\\right)}{\\left(x - 2\\right)^{3}}"
+          },
+          {
+            "say": "Cancel what is the same. Only x = 2 gets lost, and a limit doesn't look there.",
+            "text": "(x + 2)/(x - 2)^2",
+            "tex": "\\frac{x + 2}{\\left(x - 2\\right)^{2}}"
+          },
+          {
+            "say": "At x = 2, the bottom is 0 and the top isn't, so the values grow without end. Close by, they are above 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((3x^2-5x+1)/(6x^2+7), x, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{3x^{2} - 5x + 1}{6x^{2} + 7}, x, \\infty\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "Divide everything above and below by x^2, the highest power below.",
+            "text": "(3 - 5/x + 1/x^2)/(6 + 7/x^2)",
+            "tex": "\\frac{3 - \\frac{5}{x} + \\frac{1}{x^{2}}}{6 + \\frac{7}{x^{2}}}"
+          },
+          {
+            "say": "A number divided by a power of x goes to 0. This is left:",
+            "text": "3/6",
+            "tex": "\\frac{3}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((5x+1)/(x^2-3), x, -inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{5x + 1}{x^{2} - 3}, x, -\\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Divide everything above and below by x^2, the highest power below.",
+            "text": "(5/x + 1/x^2)/(1 - 3/x^2)",
+            "tex": "\\frac{\\frac{5}{x} + \\frac{1}{x^{2}}}{1 - \\frac{3}{x^{2}}}"
+          },
+          {
+            "say": "A number divided by a power of x goes to 0. This is left:",
+            "text": "0/1",
+            "tex": "\\frac{0}{1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((x^3+1)/(x^2-3), x, -inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{x^{3} + 1}{x^{2} - 3}, x, -\\infty\\right)",
+        "text": "-inf",
+        "tex": "-\\infty",
+        "steps": [
+          {
+            "say": "Divide everything above and below by x^2, the highest power below.",
+            "text": "(x + 1/x^2)/(1 - 3/x^2)",
+            "tex": "\\frac{x + \\frac{1}{x^{2}}}{1 - \\frac{3}{x^{2}}}"
+          },
+          {
+            "say": "The bottom goes to 1, and the top doesn't stop."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(4x^3-x, x, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(4x^{3} - x, x, \\infty\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "Far out, only the highest power counts.",
+            "text": "4x^3",
+            "tex": "4x^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(sin(x)/x, x, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\sin\\left(x\\right)}{x}, x, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.9983342 at x = 0.1; 0.9999833 at x = 0.01; 0.9999998 at x = 0.001."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(x^2+1, x, 3)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(x^{2} + 1, x, 3\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The graph has no gap at x = 3, so put the number in.",
+            "text": "10",
+            "tex": "10"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(abs(x)/x, x, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: from the left it goes to -1, and from the right it goes to 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit(floor(x), x, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: from the left it goes to 1, and from the right it goes to 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit(1/x, x, 0, up)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The side is left or right.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit(((x+h)^2-x^2)/h, h, 0)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\left(x + h\\right)^{2} - x^{2}}{h}, h, 0\\right)",
+        "text": "2x",
+        "tex": "2x",
+        "steps": [
+          {
+            "say": "Cancel the h.",
+            "text": "h + 2x",
+            "tex": "h + 2x"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "2x",
+            "tex": "2x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(e^(1/x), x, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: from the left it goes to 0, and from the right it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit((sqrt(x+3)-2)/(x-1), x, 1)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\sqrt{x + 3} - 2}{x - 1}, x, 1\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "Put in x = 1, and it says 0/0. That can be anything, so the fraction has to change first."
+          },
+          {
+            "say": "Multiply above and below by sqrt(x + 3) + 2, so that the root disappears.",
+            "text": "(x - 1)/((x - 1)(sqrt(x + 3) + 2))",
+            "tex": "\\frac{x - 1}{\\left(x - 1\\right) \\left(\\sqrt{x + 3} + 2\\right)}"
+          },
+          {
+            "say": "Cancel what is the same.",
+            "text": "1/(sqrt(x + 3) + 2)",
+            "tex": "\\frac{1}{\\sqrt{x + 3} + 2}"
+          },
+          {
+            "say": "Now put in x = 1.",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "near(sin(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{\\sin\\left(x\\right)}{x}, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "table": {
+          "head": [
+            "x",
+            "sin(x)/x"
+          ],
+          "rows": [
+            [
+              "-0.1",
+              "0.9983342"
+            ],
+            [
+              "-0.01",
+              "0.9999833"
+            ],
+            [
+              "-0.001",
+              "0.9999998"
+            ],
+            [
+              "0",
+              "undefined"
+            ],
+            [
+              "0.001",
+              "0.9999998"
+            ],
+            [
+              "0.01",
+              "0.9999833"
+            ],
+            [
+              "0.1",
+              "0.9983342"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "near((x^2-4)/(x-2), 2)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{x^{2} - 4}{x - 2}, 2\\right)",
+        "text": "4",
+        "tex": "4",
+        "table": {
+          "head": [
+            "x",
+            "(x^2 - 4)/(x - 2)"
+          ],
+          "rows": [
+            [
+              "1.9",
+              "3.9"
+            ],
+            [
+              "1.99",
+              "3.99"
+            ],
+            [
+              "1.999",
+              "3.999"
+            ],
+            [
+              "2",
+              "undefined"
+            ],
+            [
+              "2.001",
+              "4.001"
+            ],
+            [
+              "2.01",
+              "4.01"
+            ],
+            [
+              "2.1",
+              "4.1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "near((2x+1)/x, inf)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{2x + 1}{x}, \\infty\\right)",
+        "text": "2",
+        "tex": "2",
+        "table": {
+          "head": [
+            "x",
+            "(2x + 1)/x"
+          ],
+          "rows": [
+            [
+              "10",
+              "2.1"
+            ],
+            [
+              "100",
+              "2.01"
+            ],
+            [
+              "1000",
+              "2.001"
+            ],
+            [
+              "10000",
+              "2.0001"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "near(abs(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{\\left|x\\right|}{x}, 0\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "note": "There is no limit: from the left it goes to -1, and from the right it goes to 1.",
+        "table": {
+          "head": [
+            "x",
+            "abs(x)/x"
+          ],
+          "rows": [
+            [
+              "-0.1",
+              "-1"
+            ],
+            [
+              "-0.01",
+              "-1"
+            ],
+            [
+              "-0.001",
+              "-1"
+            ],
+            [
+              "0",
+              "undefined"
+            ],
+            [
+              "0.001",
+              "1"
+            ],
+            [
+              "0.01",
+              "1"
+            ],
+            [
+              "0.1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "near(ln(x), 0)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\ln\\left(x\\right), 0\\right)",
+        "text": "-inf",
+        "tex": "-\\infty",
+        "table": {
+          "head": [
+            "x",
+            "ln(x)"
+          ],
+          "rows": [
+            [
+              "-0.1",
+              "undefined"
+            ],
+            [
+              "-0.01",
+              "undefined"
+            ],
+            [
+              "-0.001",
+              "undefined"
+            ],
+            [
+              "0",
+              "undefined"
+            ],
+            [
+              "0.001",
+              "-6.907755"
+            ],
+            [
+              "0.01",
+              "-4.60517"
+            ],
+            [
+              "0.1",
+              "-2.302585"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "near(1/x, 0)",
+      "result": {
+        "typed": "\\operatorname{near}\\left(\\frac{1}{x}, 0\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "note": "There is no limit: from the left it falls without end, and from the right it grows without end.",
+        "table": {
+          "head": [
+            "x",
+            "1/x"
+          ],
+          "rows": [
+            [
+              "-0.1",
+              "-10"
+            ],
+            [
+              "-0.01",
+              "-100"
+            ],
+            [
+              "-0.001",
+              "-1000"
+            ],
+            [
+              "0",
+              "undefined"
+            ],
+            [
+              "0.001",
+              "1000"
+            ],
+            [
+              "0.01",
+              "100"
+            ],
+            [
+              "0.1",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bisect(x^2-2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(x^{2} - 2, 1, 2\\right)",
+        "text": "1.421875",
+        "tex": "1.421875",
+        "note": "If the graph has no gap, a zero is between 1.40625 and 1.4375.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "middle",
+            "value there"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "1.5",
+              "0.25"
+            ],
+            [
+              "1",
+              "1.5",
+              "1.25",
+              "-0.4375"
+            ],
+            [
+              "1.25",
+              "1.5",
+              "1.375",
+              "-0.109375"
+            ],
+            [
+              "1.375",
+              "1.5",
+              "1.4375",
+              "0.06640625"
+            ],
+            [
+              "1.375",
+              "1.4375",
+              "1.40625",
+              "-0.02246094"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bisect(x^3-x-1, 1, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(x^{3} - x - 1, 1, 2, 3\\right)",
+        "text": "1.3125",
+        "tex": "1.3125",
+        "note": "If the graph has no gap, a zero is between 1.25 and 1.375.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "middle",
+            "value there"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "1.5",
+              "0.875"
+            ],
+            [
+              "1",
+              "1.5",
+              "1.25",
+              "-0.296875"
+            ],
+            [
+              "1.25",
+              "1.5",
+              "1.375",
+              "0.2246094"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bisect(x^2-1, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(x^{2} - 1, 0, 2\\right)",
+        "text": "1",
+        "tex": "1",
+        "note": "It is exactly 0 at x = 1.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "middle",
+            "value there"
+          ],
+          "rows": [
+            [
+              "0",
+              "2",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bisect(x^2+1, 0, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The values at both ends have the same sign, so there may be no zero between them.",
+        "hint": "Choose two places where one value is below 0 and the other one above."
+      }
+    },
+    {
+      "line": "bisect(x-3, 3, 4)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(x - 3, 3, 4\\right)",
+        "text": "3",
+        "tex": "3",
+        "note": "It is 0 at x = 3 already."
+      }
+    },
+    {
+      "line": "bisect(cos(x)-x, 0, 1, 20)",
+      "result": {
+        "typed": "\\operatorname{bisect}\\left(\\cos\\left(x\\right) - x, 0, 1, 20\\right)",
+        "text": "0.7390847206",
+        "tex": "0.7390847206",
+        "note": "If the graph has no gap, a zero is between 0.7390842438 and 0.7390851974.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "middle",
+            "value there"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0.5",
+              "0.3775826"
+            ],
+            [
+              "0.5",
+              "1",
+              "0.75",
+              "-0.01831113"
+            ],
+            [
+              "0.5",
+              "0.75",
+              "0.625",
+              "0.1859631"
+            ],
+            [
+              "0.625",
+              "0.75",
+              "0.6875",
+              "0.08533495"
+            ],
+            [
+              "0.6875",
+              "0.75",
+              "0.71875",
+              "0.03387937"
+            ],
+            [
+              "0.71875",
+              "0.75",
+              "0.734375",
+              "0.007874725"
+            ],
+            [
+              "0.734375",
+              "0.75",
+              "0.7421875",
+              "-0.005195712"
+            ],
+            [
+              "0.734375",
+              "0.7421875",
+              "0.73828125",
+              "0.00134515"
+            ],
+            [
+              "0.73828125",
+              "0.7421875",
+              "0.740234375",
+              "-0.001923873"
+            ],
+            [
+              "0.73828125",
+              "0.740234375",
+              "0.7392578125",
+              "-0.0002890091"
+            ],
+            [
+              "0.73828125",
+              "0.7392578125",
+              "0.7387695313",
+              "0.0005281584"
+            ],
+            [
+              "0.7387695313",
+              "0.7392578125",
+              "0.7390136719",
+              "0.0001195967"
+            ],
+            [
+              "0.7390136719",
+              "0.7392578125",
+              "0.7391357422",
+              "-0.00008470073"
+            ],
+            [
+              "0.7390136719",
+              "0.7391357422",
+              "0.739074707",
+              "0.00001744935"
+            ],
+            [
+              "0.739074707",
+              "0.7391357422",
+              "0.7391052246",
+              "-0.00003362535"
+            ],
+            [
+              "0.739074707",
+              "0.7391052246",
+              "0.7390899658",
+              "-0.000008087915"
+            ],
+            [
+              "0.739074707",
+              "0.7390899658",
+              "0.7390823364",
+              "0.000004680737"
+            ],
+            [
+              "0.7390823364",
+              "0.7390899658",
+              "0.7390861511",
+              "-0.000001703583"
+            ],
+            [
+              "0.7390823364",
+              "0.7390861511",
+              "0.7390842438",
+              "0.000001488578"
+            ],
+            [
+              "0.7390842438",
+              "0.7390861511",
+              "0.7390851974",
+              "-1.075021e-7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diffquotient(x^2)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(x^{2}\\right)",
+        "text": "2x",
+        "tex": "2x",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "h^2 + 2h*x + x^2",
+            "tex": "h^{2} + 2h x + x^{2}"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(h^2 + 2h*x)/h",
+            "tex": "\\frac{h^{2} + 2h x}{h}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "h + 2x",
+            "tex": "h + 2x"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "2x",
+            "tex": "2x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(x^{2}, 3\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "h^2 + 6h + 9",
+            "tex": "h^{2} + 6h + 9"
+          },
+          {
+            "say": "Subtract the value at 3, and divide by h:",
+            "text": "(h^2 + 6h)/h",
+            "tex": "\\frac{h^{2} + 6h}{h}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "h + 6",
+            "tex": "h + 6"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "6",
+            "tex": "6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(1/x)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(\\frac{1}{x}\\right)",
+        "text": "-1/x^2",
+        "tex": "-\\frac{1}{x^{2}}",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "1/(h + x)",
+            "tex": "\\frac{1}{h + x}"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(-h/(h*x + x^2))/h",
+            "tex": "\\frac{-\\frac{h}{h x + x^{2}}}{h}"
+          },
+          {
+            "say": "Write it as one fraction, and cancel the h.",
+            "text": "-1/(h*x + x^2)",
+            "tex": "-\\frac{1}{h x + x^{2}}"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "-1/x^2",
+            "tex": "-\\frac{1}{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(sqrt(x))",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(\\sqrt{x}\\right)",
+        "text": "1/(2sqrt(x))",
+        "tex": "\\frac{1}{2 \\sqrt{x}}",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "sqrt(h + x)",
+            "tex": "\\sqrt{h + x}"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(sqrt(h + x) - sqrt(x))/h",
+            "tex": "\\frac{\\sqrt{h + x} - \\sqrt{x}}{h}"
+          },
+          {
+            "say": "Multiply above and below by sqrt(h + x) + sqrt(x), so that the roots disappear above.",
+            "text": "h/(h*(sqrt(h + x) + sqrt(x)))",
+            "tex": "\\frac{h}{h \\left(\\sqrt{h + x} + \\sqrt{x}\\right)}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "1/(sqrt(h + x) + sqrt(x))",
+            "tex": "\\frac{1}{\\sqrt{h + x} + \\sqrt{x}}"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(x^3-2x)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(x^{3} - 2x\\right)",
+        "text": "3x^2 - 2",
+        "tex": "3x^{2} - 2",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "h^3 + 3h^2*x + 3h*x^2 + x^3 - 2h - 2x",
+            "tex": "h^{3} + 3h^{2}x + 3h x^{2} + x^{3} - 2h - 2x"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(h^3 + 3h^2*x + 3h*x^2 - 2h)/h",
+            "tex": "\\frac{h^{3} + 3h^{2}x + 3h x^{2} - 2h}{h}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "h^2 + 3h*x + 3x^2 - 2",
+            "tex": "h^{2} + 3h x + 3x^{2} - 2"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "3x^2 - 2",
+            "tex": "3x^{2} - 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(sin(x))",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "cos(x)",
+        "tex": "\\cos\\left(x\\right)",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "sin(h + x)",
+            "tex": "\\sin\\left(h + x\\right)"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "(sin(h + x) - sin(x))/h",
+            "tex": "\\frac{\\sin\\left(h + x\\right) - \\sin\\left(x\\right)}{h}"
+          }
+        ],
+        "note": "Here the h can't be canceled with algebra alone. The result comes from the rules of calculus."
+      }
+    },
+    {
+      "line": "diffquotient(5)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(5\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "The value doesn't change, so the slope is 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(3x-1)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(3x - 1\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "3h + 3x - 1",
+            "tex": "3h + 3x - 1"
+          },
+          {
+            "say": "Subtract the value at x, and divide by h:",
+            "text": "3h/h",
+            "tex": "\\frac{3h}{h}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "3",
+            "tex": "3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(1/(x+1), 2)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(\\frac{1}{x + 1}, 2\\right)",
+        "text": "-1/9",
+        "tex": "-\\frac{1}{9}",
+        "decimal": "-0.1111111111",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "1/(h + 3)",
+            "tex": "\\frac{1}{h + 3}"
+          },
+          {
+            "say": "Subtract the value at 2, and divide by h:",
+            "text": "(-h/(3(h + 3)))/h",
+            "tex": "\\frac{-\\frac{h}{3 \\left(h + 3\\right)}}{h}"
+          },
+          {
+            "say": "Write it as one fraction, and cancel the h.",
+            "text": "-1/(3h + 9)",
+            "tex": "-\\frac{1}{3h + 9}"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "-1/9",
+            "tex": "-\\frac{1}{9}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(sqrt(x), 4)",
+      "result": {
+        "typed": "\\operatorname{diffquotient}\\left(\\sqrt{x}, 4\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "Go h further:",
+            "text": "sqrt(h + 4)",
+            "tex": "\\sqrt{h + 4}"
+          },
+          {
+            "say": "Subtract the value at 4, and divide by h:",
+            "text": "(sqrt(h + 4) - 2)/h",
+            "tex": "\\frac{\\sqrt{h + 4} - 2}{h}"
+          },
+          {
+            "say": "Multiply above and below by sqrt(h + 4) + 2, so that the roots disappear above.",
+            "text": "h/(h*(sqrt(h + 4) + 2))",
+            "tex": "\\frac{h}{h \\left(\\sqrt{h + 4} + 2\\right)}"
+          },
+          {
+            "say": "Cancel the h.",
+            "text": "1/(sqrt(h + 4) + 2)",
+            "tex": "\\frac{1}{\\sqrt{h + 4} + 2}"
+          },
+          {
+            "say": "Let h go to 0.",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffquotient(abs(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no slope at x = 0.",
+        "hint": "Perhaps the graph has a gap or a corner there, or it goes straight up."
+      }
+    },
+    {
+      "line": "diffquotient(sqrt(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no slope at x = 0.",
+        "hint": "Perhaps the graph has a gap or a corner there, or it goes straight up."
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, 6\\right)",
+        "text": "91/8",
+        "tex": "\\frac{91}{8}",
+        "decimal": "11.375",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (3 - 0)/6",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width.",
+            "text": "91/8",
+            "tex": "\\frac{91}{8}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/4"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "3/2",
+              "9/4"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "5/2",
+              "25/4"
+            ],
+            [
+              "3",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, 6, left)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, 6, l e f t\\right)",
+        "text": "55/8",
+        "tex": "\\frac{55}{8}",
+        "decimal": "6.875",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (3 - 0)/6",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Take each height at the left end, add the heights, and multiply by the width.",
+            "text": "55/8",
+            "tex": "\\frac{55}{8}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/4"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "3/2",
+              "9/4"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "5/2",
+              "25/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, 3, middle)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, 3, m i d d l e\\right)",
+        "text": "35/4",
+        "tex": "\\frac{35}{4}",
+        "decimal": "8.75",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (3 - 0)/3",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take each height at the middle, add the heights, and multiply by the width.",
+            "text": "35/4",
+            "tex": "\\frac{35}{4}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/4"
+            ],
+            [
+              "3/2",
+              "9/4"
+            ],
+            [
+              "5/2",
+              "25/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, n)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, n\\right)",
+        "text": "9(n + 1)(2n + 1)/(2n^2)",
+        "tex": "\\frac{9 \\left(n + 1\\right) \\left(2n + 1\\right)}{2n^{2}}",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide:",
+            "text": "3/n",
+            "tex": "\\frac{3}{n}"
+          },
+          {
+            "say": "The right end of rectangle number k:",
+            "text": "3k/n",
+            "tex": "\\frac{3k}{n}"
+          },
+          {
+            "say": "The height there times the width is the area of rectangle number k:",
+            "text": "27k^2/n^3",
+            "tex": "\\frac{27k^{2}}{n^{3}}"
+          },
+          {
+            "say": "Add them up for k from 1 to n.",
+            "text": "9(n + 1)(2n + 1)/(2n^2)",
+            "tex": "\\frac{9 \\left(n + 1\\right) \\left(2n + 1\\right)}{2n^{2}}"
+          }
+        ],
+        "note": "As n grows without end, this goes to 9, the exact area."
+      }
+    },
+    {
+      "line": "rectangles(x^2, 0, 3, n, left)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(x^{2}, 0, 3, n, l e f t\\right)",
+        "text": "9(n - 1)(2n - 1)/(2n^2)",
+        "tex": "\\frac{9 \\left(n - 1\\right) \\left(2n - 1\\right)}{2n^{2}}",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide:",
+            "text": "3/n",
+            "tex": "\\frac{3}{n}"
+          },
+          {
+            "say": "The left end of rectangle number k:",
+            "text": "3k/n - 3/n",
+            "tex": "\\frac{3k}{n} - \\frac{3}{n}"
+          },
+          {
+            "say": "The height there times the width is the area of rectangle number k:",
+            "text": "27k^2/n^3 - 54k/n^3 + 27/n^3",
+            "tex": "\\frac{27k^{2}}{n^{3}} - \\frac{54k}{n^{3}} + \\frac{27}{n^{3}}"
+          },
+          {
+            "say": "Add them up for k from 1 to n.",
+            "text": "9(n - 1)(2n - 1)/(2n^2)",
+            "tex": "\\frac{9 \\left(n - 1\\right) \\left(2n - 1\\right)}{2n^{2}}"
+          }
+        ],
+        "note": "As n grows without end, this goes to 9, the exact area."
+      }
+    },
+    {
+      "line": "rectangles(2x+1, 1, 4, n)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(2x + 1, 1, 4, n\\right)",
+        "text": "9(2n + 1)/n",
+        "tex": "\\frac{9 \\left(2n + 1\\right)}{n}",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide:",
+            "text": "3/n",
+            "tex": "\\frac{3}{n}"
+          },
+          {
+            "say": "The right end of rectangle number k:",
+            "text": "3k/n + 1",
+            "tex": "\\frac{3k}{n} + 1"
+          },
+          {
+            "say": "The height there times the width is the area of rectangle number k:",
+            "text": "9/n + 18k/n^2",
+            "tex": "\\frac{9}{n} + \\frac{18k}{n^{2}}"
+          },
+          {
+            "say": "Add them up for k from 1 to n.",
+            "text": "9(2n + 1)/n",
+            "tex": "\\frac{9 \\left(2n + 1\\right)}{n}"
+          }
+        ],
+        "note": "As n grows without end, this goes to 18, the exact area."
+      }
+    },
+    {
+      "line": "rectangles(sqrt(x), 0, 1, 100)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(\\sqrt{x}, 0, 1, 100\\right)",
+        "text": "0.6714629471",
+        "tex": "0.6714629471",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (1 - 0)/100",
+            "text": "1/100",
+            "tex": "\\frac{1}{100}"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width."
+          }
+        ]
+      }
+    },
+    {
+      "line": "rectangles(sqrt(x), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(\\sqrt{x}, 0, 1, 4\\right)",
+        "text": "(3 + sqrt(2) + sqrt(3))/8",
+        "tex": "\\frac{3 + \\sqrt{2} + \\sqrt{3}}{8}",
+        "decimal": "0.7682830462",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (1 - 0)/4",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width.",
+            "text": "(3 + sqrt(2) + sqrt(3))/8",
+            "tex": "\\frac{3 + \\sqrt{2} + \\sqrt{3}}{8}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "1/4",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "sqrt(2)/2"
+            ],
+            [
+              "3/4",
+              "sqrt(3)/2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(4-x^2, -2, 2, 4)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(4 - x^{2}, -2, 2, 4\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (2 - (-2))/4",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width.",
+            "text": "10",
+            "tex": "10"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "-1",
+              "3"
+            ],
+            [
+              "0",
+              "4"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(5, 0, 2, n)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(5, 0, 2, n\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide:",
+            "text": "2/n",
+            "tex": "\\frac{2}{n}"
+          },
+          {
+            "say": "The right end of rectangle number k:",
+            "text": "2k/n",
+            "tex": "\\frac{2k}{n}"
+          },
+          {
+            "say": "The height there times the width is the area of rectangle number k:",
+            "text": "10/n",
+            "tex": "\\frac{10}{n}"
+          },
+          {
+            "say": "Add them up for k from 1 to n.",
+            "text": "10",
+            "tex": "10"
+          }
+        ],
+        "note": "As n grows without end, this goes to 10, the exact area."
+      }
+    },
+    {
+      "line": "rectangles(sin(x), 0, pi, 4)",
+      "result": {
+        "typed": "\\operatorname{rectangles}\\left(\\sin\\left(x\\right), 0, \\pi, 4\\right)",
+        "text": "pi*(1 + sqrt(2))/4",
+        "tex": "\\frac{\\pi \\left(1 + \\sqrt{2}\\right)}{4}",
+        "decimal": "1.896118898",
+        "steps": [
+          {
+            "say": "Each rectangle is this wide: (pi - 0)/4",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          },
+          {
+            "say": "Take each height at the right end, add the heights, and multiply by the width.",
+            "text": "pi*(1 + sqrt(2))/4",
+            "tex": "\\frac{\\pi \\left(1 + \\sqrt{2}\\right)}{4}"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "height"
+          ],
+          "rows": [
+            [
+              "pi/4",
+              "sqrt(2)/2"
+            ],
+            [
+              "pi/2",
+              "1"
+            ],
+            [
+              "3pi/4",
+              "sqrt(2)/2"
+            ],
+            [
+              "pi",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rectangles(1/x, 0, 1, 4, left)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rectangles(1/x, 1, 2, n)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "A formula for any number of rectangles needs a polynomial.",
+        "hint": "An example: rectangles(x^2, 0, 3, n)."
+      }
+    },
+    {
+      "line": "sin(1/x),x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "cos(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x*sin(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x-sqrt(x^2+4x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x+sqrt(x^2+4x),x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sqrt(4x^2-3x)+2x-1,x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "2x-sqrt(4x^2+x+1),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sqrt(x^2+1)/x,x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sqrt(4x^2+1)/(x+3),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x+1)/(x-2),x,2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x+1)/(x-2),x,2,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x+1)/(x-2),x,2,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "-3/(x-2)^2,x,2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(1+1/x)^x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "tan(x),x,pi/2,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "floor(x),x,2,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x)/x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^2*sin(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(5x+sin(x))/x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "ln(x),x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "ln(x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "ln(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "ln(2-x),x,2,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^(1/x),x,0,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^(-1/x^2),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "1/(1+2^(1/x)),x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^x/x^3,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^20/e^x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^3*2^x,x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "2^x/3^x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x^2-1)/(x-1)+1/1000000000*x,x,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "((x+h)^2-x^2)/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(1/(x+h)-1/x)/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(sqrt(x+h)-sqrt(x))/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(3(x+h)^2-2(x+h)-3x^2+2x)/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x^2-a^2)/(x-a),x,a",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^2+3,x,a",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x^2-2)/(x-sqrt(2)),x,sqrt(2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(5x)/(3x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(1-cos(x))/x,x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(1-cos(x))/x^2,x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x)*ln(x),x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x*ln(x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^x,x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "3+sin(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "2x+sin(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x)^2+cos(x)^2,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^(-x)*sin(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x)/(2x)+4,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "cos(1/x)*(x^2-x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "abs(x^2-4)/(x-2),x,2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x^2-4)/(x^2-4x+4),x,2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x-1)^3/(x-1)^2,x,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "atan(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "atan(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "1/x-1/x^2,x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "ln(x)/x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "e^x-x^3,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x^2-x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(1/x)*cos(1/x),x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x)*x,x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(1/x)/x,x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x+1/x)-sin(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "2x-ln(x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "3e^x-e^(2x),x,inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(x^2-4)/(x-2)^3,x,2",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "5/(x-1)^2,x,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "((x+h)^2*(x+h)-x^3)/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(1/(x+h)^2-1/x^2)/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(sqrt(2x+2h+1)-sqrt(2x+1))/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sin(x+h),h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(sin(x+h)-sin(x))/h,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(a*x^2-a)/(x-1),x,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "1/h+x,h,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "sqrt(x),x,0,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "1/x,x,0,1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "1/(x^2-1),x,1,-1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "x/sqrt(x^2+1),x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(sqrt(x+9)-3)/x,x,0",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "(sqrt(x)-2)/(x-4),x,4",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "abs(x),x,-inf",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Type one thing at a time.",
+        "hint": "For a list, use brackets: [1, 2, 3]."
       }
     }
   ],

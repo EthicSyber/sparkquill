@@ -39677,164 +39677,2428 @@
       "explanation": "Put in $`x = 3`$ and $`x = 7`$ after multiplying by the bottom. Each time, only one number is left: -6 and -2."
     },
     {
-      "id": "angle-letter-t-9e37d7a9",
+      "id": "lim-value-t-9e37d7a9",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 3`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -3} (-3x^2 + 4x + 3)`$",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "-36"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 3`$. Subtract $`3`$ from both sides: $`11 = x`$. So $`x = 11`$."
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`-3`$: $`(-3) \\cdot 9 - 12 + 3 = -36`$."
     },
     {
-      "id": "angle-letter-t-3c6f515a",
+      "id": "lim-value-t-3c6f515a",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 12) = 180`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 1} (2x^2 - 6x + 1)`$",
       "shell": "answer>",
       "accept": [
-        "x = 22"
+        "-3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`1`$: $`2 \\cdot 1 - 6 + 1 = -3`$."
     },
     {
-      "id": "angle-letter-t-daa6cb0b",
+      "id": "lim-value-t-daa6cb0b",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 28`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -2} (-x^2 - 3x + 9)`$",
       "shell": "answer>",
       "accept": [
-        "x = 16"
+        "11"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 28`$. Add $`28`$ to both sides: $`48 = 3x`$. So $`x = 16`$."
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`-2`$: $`(-1) \\cdot 4 + 6 + 9 = 11`$."
     },
     {
-      "id": "angle-letter-t-78de44bc",
+      "id": "lim-value-t-78de44bc",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 15) = 180`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 2} (2x^2 - 5x + 4)`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`2`$: $`2 \\cdot 4 - 10 + 4 = 2`$."
     },
     {
-      "id": "angle-letter-c-9e37d7a9",
+      "id": "lim-value-c-9e37d7a9",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 5x + 3`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -3} (-3x^2 + 4x + 3)`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 12`$"
+          "text": "$`3`$"
         },
         {
           "id": "B",
-          "text": "$`x = 17`$"
+          "text": "$`-26`$"
         },
         {
           "id": "C",
-          "text": "$`x = 11`$"
+          "text": "$`-36`$"
         },
         {
           "id": "D",
-          "text": "$`x = 10`$"
+          "text": "$`-35`$"
         }
       ],
       "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = x + 3`$. Subtract $`3`$ from both sides: $`11 = x`$. So $`x = 11`$."
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`-3`$: $`(-3) \\cdot 9 - 12 + 3 = -36`$."
     },
     {
-      "id": "angle-letter-c-3c6f515a",
+      "id": "lim-value-c-3c6f515a",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 12) = 180`$",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 1} (2x^2 - 6x + 1)`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 21`$"
+          "text": "$`-4`$"
         },
         {
           "id": "B",
-          "text": "$`x = 60`$"
+          "text": "$`9`$"
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`1`$: $`2 \\cdot 1 - 6 + 1 = -3`$."
+    },
+    {
+      "id": "lim-value-c-daa6cb0b",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -2} (-x^2 - 3x + 9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`-2`$: $`(-1) \\cdot 4 + 6 + 9 = 11`$."
+    },
+    {
+      "id": "lim-value-c-78de44bc",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 2} (2x^2 - 5x + 4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "A polynomial has no gaps, so put in $`2`$: $`2 \\cdot 4 - 10 + 4 = 2`$."
+    },
+    {
+      "id": "lim-cancel-t-9e37d80a",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 4} \\frac{x^2 - 2x - 8}{x - 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`4`$, so factor: $`x^2 - 2x - 8 = (x - 4)(x + 2)`$. After canceling, $`x + 2`$ is left."
+    },
+    {
+      "id": "lim-cancel-t-3c6f51bb",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -9} \\frac{x^2 + 17x + 72}{x + 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-9`$, so factor: $`x^2 + 17x + 72 = (x + 9)(x + 8)`$. After canceling, $`x + 8`$ is left."
+    },
+    {
+      "id": "lim-cancel-t-daa6cb6c",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -9} \\frac{x^2 + 13x + 36}{x + 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-9`$, so factor: $`x^2 + 13x + 36 = (x + 9)(x + 4)`$. After canceling, $`x + 4`$ is left."
+    },
+    {
+      "id": "lim-cancel-t-78de451d",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -6} \\frac{x^2 - 2x - 48}{x + 6}`$",
+      "shell": "answer>",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-6`$, so factor: $`x^2 - 2x - 48 = (x + 6)(x - 8)`$. After canceling, $`x - 8`$ is left."
+    },
+    {
+      "id": "lim-cancel-c-9e37d80a",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 4} \\frac{x^2 - 2x - 8}{x - 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`4`$, so factor: $`x^2 - 2x - 8 = (x - 4)(x + 2)`$. After canceling, $`x + 2`$ is left."
+    },
+    {
+      "id": "lim-cancel-c-3c6f51bb",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -9} \\frac{x^2 + 17x + 72}{x + 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-9`$, so factor: $`x^2 + 17x + 72 = (x + 9)(x + 8)`$. After canceling, $`x + 8`$ is left."
+    },
+    {
+      "id": "lim-cancel-c-daa6cb6c",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -9} \\frac{x^2 + 13x + 36}{x + 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-9`$, so factor: $`x^2 + 13x + 36 = (x + 9)(x + 4)`$. After canceling, $`x + 4`$ is left."
+    },
+    {
+      "id": "lim-cancel-c-78de451d",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -6} \\frac{x^2 - 2x - 48}{x + 6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "It says $`\\frac{0}{0}`$ at $`-6`$, so factor: $`x^2 - 2x - 48 = (x + 6)(x - 8)`$. After canceling, $`x - 8`$ is left."
+    },
+    {
+      "id": "lim-cancel-two-t-9e37d86b",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -2} \\frac{x^2 - x - 6}{x^2 - 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x + 2`$ above and below. $`\\frac{x - 3}{x - 2}`$ is left, so put in $`-2`$."
+    },
+    {
+      "id": "lim-cancel-two-t-3c6f521c",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -5} \\frac{x^2 + 13x + 40}{x^2 + 7x + 10}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x + 5`$ above and below. $`\\frac{x + 8}{x + 2}`$ is left, so put in $`-5`$."
+    },
+    {
+      "id": "lim-cancel-two-t-daa6cbcd",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 3} \\frac{x^2 + 3x - 18}{x^2 - 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x - 3`$ above and below. $`\\frac{x + 6}{x + 3}`$ is left, so put in $`3`$."
+    },
+    {
+      "id": "lim-cancel-two-t-78de457e",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 6} \\frac{x^2 - 36}{x^2 - 14x + 48}`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x - 6`$ above and below. $`\\frac{x + 6}{x - 8}`$ is left, so put in $`6`$."
+    },
+    {
+      "id": "lim-cancel-two-c-9e37d86b",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -2} \\frac{x^2 - x - 6}{x^2 - 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x + 2`$ above and below. $`\\frac{x - 3}{x - 2}`$ is left, so put in $`-2`$."
+    },
+    {
+      "id": "lim-cancel-two-c-3c6f521c",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -5} \\frac{x^2 + 13x + 40}{x^2 + 7x + 10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{13}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x + 5`$ above and below. $`\\frac{x + 8}{x + 2}`$ is left, so put in $`-5`$."
+    },
+    {
+      "id": "lim-cancel-two-c-daa6cbcd",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 3} \\frac{x^2 + 3x - 18}{x^2 - 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x - 3`$ above and below. $`\\frac{x + 6}{x + 3}`$ is left, so put in $`3`$."
+    },
+    {
+      "id": "lim-cancel-two-c-78de457e",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 6} \\frac{x^2 - 36}{x^2 - 14x + 48}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{13}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Cancel $`x - 6`$ above and below. $`\\frac{x + 6}{x - 8}`$ is left, so put in $`6`$."
+    },
+    {
+      "id": "lim-root-t-9e37d8cc",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{x + 25} - 5}{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{x + 25} + 5`$. Then the $`x`$ cancels, and $`\\frac{1}{\\sqrt{x + 25} + 5}`$ is left."
+    },
+    {
+      "id": "lim-root-t-3c6f527d",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{5x + 64} - 8}{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{5x + 64} + 8`$. Then the $`x`$ cancels, and $`\\frac{5}{\\sqrt{5x + 64} + 8}`$ is left."
+    },
+    {
+      "id": "lim-root-t-daa6cc2e",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{2x + 81} - 9}{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{2x + 81} + 9`$. Then the $`x`$ cancels, and $`\\frac{2}{\\sqrt{2x + 81} + 9}`$ is left."
+    },
+    {
+      "id": "lim-root-t-78de45df",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{4x + 64} - 8}{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{4x + 64} + 8`$. Then the $`x`$ cancels, and $`\\frac{4}{\\sqrt{4x + 64} + 8}`$ is left."
+    },
+    {
+      "id": "lim-root-c-9e37d8cc",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{x + 25} - 5}{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{x + 25} + 5`$. Then the $`x`$ cancels, and $`\\frac{1}{\\sqrt{x + 25} + 5}`$ is left."
+    },
+    {
+      "id": "lim-root-c-3c6f527d",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{5x + 64} - 8}{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{21}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{5x + 64} + 8`$. Then the $`x`$ cancels, and $`\\frac{5}{\\sqrt{5x + 64} + 8}`$ is left."
+    },
+    {
+      "id": "lim-root-c-daa6cc2e",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{2x + 81} - 9}{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{81}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{9}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{2x + 81} + 9`$. Then the $`x`$ cancels, and $`\\frac{2}{\\sqrt{2x + 81} + 9}`$ is left."
+    },
+    {
+      "id": "lim-root-c-78de45df",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sqrt{4x + 64} - 8}{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`\\sqrt{4x + 64} + 8`$. Then the $`x`$ cancels, and $`\\frac{4}{\\sqrt{4x + 64} + 8}`$ is left."
+    },
+    {
+      "id": "lim-side-t-9e37d92d",
+      "type": "command",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to 5^+} \\frac{x + 6}{(x - 5)^3}`$",
+      "shell": "answer>",
+      "accept": [
+        "inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`11`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-side-t-3c6f52de",
+      "type": "command",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to -4^+} \\frac{x - 4}{(x + 4)^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "-inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`-8`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-side-t-daa6cc8f",
+      "type": "command",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to 4^-} \\frac{x - 6}{(x - 4)^3}`$",
+      "shell": "answer>",
+      "accept": [
+        "inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`-2`$, and the bottom is a tiny negative number there."
+    },
+    {
+      "id": "lim-side-t-78de4640",
+      "type": "command",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to -2^+} \\frac{x + 7}{(x + 2)^3}`$",
+      "shell": "answer>",
+      "accept": [
+        "inf"
+      ],
+      "match": "math",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`5`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-side-c-9e37d92d",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to 5^+} \\frac{x + 6}{(x - 5)^3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\infty`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\infty`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`11`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-side-c-3c6f52de",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to -4^+} \\frac{x - 4}{(x + 4)^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\infty`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\infty`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`-8`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-side-c-daa6cc8f",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to 4^-} \\frac{x - 6}{(x - 4)^3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\infty`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\infty`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`-2`$, and the bottom is a tiny negative number there."
+    },
+    {
+      "id": "lim-side-c-78de4640",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Type a number, inf or -inf.\n\n$`\\lim_{x \\to -2^+} \\frac{x + 7}{(x + 2)^3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\infty`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\infty`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "The top goes to $`5`$, and the bottom is a tiny positive number there."
+    },
+    {
+      "id": "lim-far-t-9e37d98e",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -\\infty} \\frac{-6x^2 + 4x + 9}{7x^2 - 1}`$",
+      "shell": "answer>",
+      "accept": [
+        "-6/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`-\\frac{6}{7}`$ is left."
+    },
+    {
+      "id": "lim-far-t-3c6f533f",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{-2x^2 - 2x - 5}{4x^2 - 5}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`-\\frac{2}{4}`$ is left."
+    },
+    {
+      "id": "lim-far-t-daa6ccf0",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{7x^2 + 2x + 1}{9x^2 - 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`\\frac{7}{9}`$ is left."
+    },
+    {
+      "id": "lim-far-t-78de46a1",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{x^2 + 9x + 3}{4x^2 - 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`\\frac{1}{4}`$ is left."
+    },
+    {
+      "id": "lim-far-c-9e37d98e",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to -\\infty} \\frac{-6x^2 + 4x + 9}{7x^2 - 1}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{6}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`-\\frac{6}{7}`$ is left."
+    },
+    {
+      "id": "lim-far-c-3c6f533f",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{-2x^2 - 2x - 5}{4x^2 - 5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`-\\frac{2}{4}`$ is left."
+    },
+    {
+      "id": "lim-far-c-daa6ccf0",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{7x^2 + 2x + 1}{9x^2 - 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`\\frac{7}{9}`$ is left."
+    },
+    {
+      "id": "lim-far-c-78de46a1",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{x^2 + 9x + 3}{4x^2 - 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without end",
+      "difficulty": "entry",
+      "explanation": "Divide everything by $`x^2`$. All the fractions with $`x`$ below go to 0, and $`\\frac{1}{4}`$ is left."
+    },
+    {
+      "id": "lim-far-root-t-9e37d9ef",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 7}}{5x}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-t-3c6f53a0",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{49x^2 + 9}}{4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`7|x|`$. That's $`7x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-t-daa6cd51",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 8}}{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-t-78de4702",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 9}}{3x}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-c-9e37d9ef",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 7}}{5x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{81}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{12}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-c-3c6f53a0",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{49x^2 + 9}}{4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{7}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`7|x|`$. That's $`7x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-c-daa6cd51",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 8}}{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-far-root-c-78de4702",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to \\infty} \\frac{\\sqrt{81x^2 + 9}}{3x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without end",
+      "difficulty": "intermediate",
+      "explanation": "Far out, the root is about $`9|x|`$. That's $`9x`$, because $`x`$ is positive."
+    },
+    {
+      "id": "lim-sine-t-9e37da50",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 8x}{7x}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 8x}{8x}`$ goes to 1, so $`\\frac{8x}{7x}`$ decides."
+    },
+    {
+      "id": "lim-sine-t-3c6f5401",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 5x}{7x}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 5x}{5x}`$ goes to 1, so $`\\frac{5x}{7x}`$ decides."
+    },
+    {
+      "id": "lim-sine-t-daa6cdb2",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 3x}{4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 3x}{3x}`$ goes to 1, so $`\\frac{3x}{4x}`$ decides."
+    },
+    {
+      "id": "lim-sine-t-78de4763",
+      "type": "command",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 4x}{\\sin 5x}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 4x}{4x}`$ and $`\\frac{\\sin 5x}{5x}`$ both go to 1, so $`\\frac{4x}{5x}`$ decides."
+    },
+    {
+      "id": "lim-sine-c-9e37da50",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 8x}{7x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{56}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 8x}{8x}`$ goes to 1, so $`\\frac{8x}{7x}`$ decides."
+    },
+    {
+      "id": "lim-sine-c-3c6f5401",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 5x}{7x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 5x}{5x}`$ goes to 1, so $`\\frac{5x}{7x}`$ decides."
+    },
+    {
+      "id": "lim-sine-c-daa6cdb2",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 3x}{4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 3x}{3x}`$ goes to 1, so $`\\frac{3x}{4x}`$ decides."
+    },
+    {
+      "id": "lim-sine-c-78de4763",
+      "type": "multiple-choice",
+      "prompt": "What is this limit?\n\n$`\\lim_{x \\to 0} \\frac{\\sin 4x}{\\sin 5x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin 4x}{4x}`$ and $`\\frac{\\sin 5x}{5x}`$ both go to 1, so $`\\frac{4x}{5x}`$ decides."
+    },
+    {
+      "id": "lim-meet-t-9e37dab1",
+      "type": "command",
+      "prompt": "A function is $`x - 3`$ up to $`x = 3`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`3`$, the first piece is $`0`$ and the second one $`9 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-t-3c6f5462",
+      "type": "command",
+      "prompt": "A function is $`3x - 9`$ up to $`x = 5`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "shell": "answer>",
+      "accept": [
+        "-19"
+      ],
+      "match": "math",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`5`$, the first piece is $`6`$ and the second one $`25 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-t-daa6ce13",
+      "type": "command",
+      "prompt": "A function is $`x + 2`$ up to $`x = 4`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`4`$, the first piece is $`6`$ and the second one $`16 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-t-78de47c4",
+      "type": "command",
+      "prompt": "A function is $`3x - 8`$ up to $`x = 3`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`3`$, the first piece is $`1`$ and the second one $`9 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-c-9e37dab1",
+      "type": "multiple-choice",
+      "prompt": "A function is $`x - 3`$ up to $`x = 3`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`3`$, the first piece is $`0`$ and the second one $`9 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-c-3c6f5462",
+      "type": "multiple-choice",
+      "prompt": "A function is $`3x - 9`$ up to $`x = 5`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`5`$, the first piece is $`6`$ and the second one $`25 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-c-daa6ce13",
+      "type": "multiple-choice",
+      "prompt": "A function is $`x + 2`$ up to $`x = 4`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`4`$, the first piece is $`6`$ and the second one $`16 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-meet-c-78de47c4",
+      "type": "multiple-choice",
+      "prompt": "A function is $`3x - 8`$ up to $`x = 3`$, and $`x^2 + k`$ after that. For which $`k`$ is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Gaps",
+      "difficulty": "intermediate",
+      "explanation": "At $`3`$, the first piece is $`1`$ and the second one $`9 + k`$. They have to be equal."
+    },
+    {
+      "id": "lim-quotient-t-9e37db12",
+      "type": "command",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 2x^2 + 2x + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "4x + 2h + 2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`4xh + 2h^2 + 2h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-t-3c6f54c3",
+      "type": "command",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 2x^2 + 4x + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "4x + 2h + 4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`4xh + 2h^2 + 4h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-t-daa6ce74",
+      "type": "command",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = x^2 + 4x + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "2x + h + 4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`2xh + h^2 + 4h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-t-78de4825",
+      "type": "command",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 3x^2 - 6x + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "6x + 3h - 6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`6xh + 3h^2 - 6h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-c-9e37db12",
+      "type": "multiple-choice",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 2x^2 + 2x + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x + 2h + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x + 4h + 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x + h + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 4h + 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`4xh + 2h^2 + 2h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-c-3c6f54c3",
+      "type": "multiple-choice",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 2x^2 + 4x + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x + h + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + 4h + 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + 2h + 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x + 2h + 4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`4xh + 2h^2 + 4h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-c-daa6ce74",
+      "type": "multiple-choice",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = x^2 + 4x + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 2h + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + h + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + h + 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + 2h + 4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`2xh + h^2 + 4h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-quotient-c-78de4825",
+      "type": "multiple-choice",
+      "prompt": "Work out $`\\frac{f(x + h) - f(x)}{h}`$ for this function, and cancel the $`h`$.\n\n$`f(x) = 3x^2 - 6x + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x + 3h - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x + h - 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x + 6h - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x + 3h - 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The top comes to $`6xh + 3h^2 - 6h`$. Every term has a factor $`h`$, so it cancels."
+    },
+    {
+      "id": "lim-rate-t-9e37db73",
+      "type": "command",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = t^2 + 3t`$ meters. How fast is it after exactly 4 seconds, in meters per second?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 4 to $`4 + h`$ seconds, the average speed is $`11 + h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-t-3c6f5524",
+      "type": "command",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = t^2 + 8t`$ meters. How fast is it after exactly 5 seconds, in meters per second?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 5 to $`5 + h`$ seconds, the average speed is $`18 + h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-t-daa6ced5",
+      "type": "command",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = 3t^2 + 5t`$ meters. How fast is it after exactly 1 second, in meters per second?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 1 to $`1 + h`$ seconds, the average speed is $`11 + 3h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-t-78de4886",
+      "type": "command",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = 5t^2 + 9t`$ meters. How fast is it after exactly 2 seconds, in meters per second?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 2 to $`2 + h`$ seconds, the average speed is $`29 + 5h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-c-9e37db73",
+      "type": "multiple-choice",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = t^2 + 3t`$ meters. How fast is it after exactly 4 seconds, in meters per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 4 to $`4 + h`$ seconds, the average speed is $`11 + h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-c-3c6f5524",
+      "type": "multiple-choice",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = t^2 + 8t`$ meters. How fast is it after exactly 5 seconds, in meters per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 5 to $`5 + h`$ seconds, the average speed is $`18 + h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-c-daa6ced5",
+      "type": "multiple-choice",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = 3t^2 + 5t`$ meters. How fast is it after exactly 1 second, in meters per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 1 to $`1 + h`$ seconds, the average speed is $`11 + 3h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-rate-c-78de4886",
+      "type": "multiple-choice",
+      "prompt": "After $`t`$ seconds, a car has gone $`s(t) = 5t^2 + 9t`$ meters. How fast is it after exactly 2 seconds, in meters per second?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "From 2 to $`2 + h`$ seconds, the average speed is $`29 + 5h`$. Let $`h`$ go to 0."
+    },
+    {
+      "id": "lim-tangent-t-9e37dbd4",
+      "type": "command",
+      "prompt": "What is the tangent to this curve at $`x = 1`$? Answer with an equation.\n\n$`y = x^2 + 4x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 6x - 8"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`6`$, and the point is $`(1, -2)`$. So it's $`y = 6(x - 1) - 2`$."
+    },
+    {
+      "id": "lim-tangent-t-3c6f5585",
+      "type": "command",
+      "prompt": "What is the tangent to this curve at $`x = 0`$? Answer with an equation.\n\n$`y = x^2 + 2x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 2x - 6"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`2`$, and the point is $`(0, -6)`$. So it's $`y = 2x - 6`$."
+    },
+    {
+      "id": "lim-tangent-t-daa6cf36",
+      "type": "command",
+      "prompt": "What is the tangent to this curve at $`x = 2`$? Answer with an equation.\n\n$`y = x^2 - 3x + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "y = x + 2"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`1`$, and the point is $`(2, 4)`$. So it's $`y = (x - 2) + 4`$."
+    },
+    {
+      "id": "lim-tangent-t-78de48e7",
+      "type": "command",
+      "prompt": "What is the tangent to this curve at $`x = 5`$? Answer with an equation.\n\n$`y = x^2 + 2x + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 12x - 24"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`12`$, and the point is $`(5, 36)`$. So it's $`y = 12(x - 5) + 36`$."
+    },
+    {
+      "id": "lim-tangent-c-9e37dbd4",
+      "type": "multiple-choice",
+      "prompt": "What is the tangent to this curve at $`x = 1`$? Answer with an equation.\n\n$`y = x^2 + 4x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 6x + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 6x - 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 6x - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -6x + 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`6`$, and the point is $`(1, -2)`$. So it's $`y = 6(x - 1) - 2`$."
+    },
+    {
+      "id": "lim-tangent-c-3c6f5585",
+      "type": "multiple-choice",
+      "prompt": "What is the tangent to this curve at $`x = 0`$? Answer with an equation.\n\n$`y = x^2 + 2x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -2x - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 2x + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3x - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2x - 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`2`$, and the point is $`(0, -6)`$. So it's $`y = 2x - 6`$."
+    },
+    {
+      "id": "lim-tangent-c-daa6cf36",
+      "type": "multiple-choice",
+      "prompt": "What is the tangent to this curve at $`x = 2`$? Answer with an equation.\n\n$`y = x^2 - 3x + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = x + 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2x + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = x + 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`1`$, and the point is $`(2, 4)`$. So it's $`y = (x - 2) + 4`$."
+    },
+    {
+      "id": "lim-tangent-c-78de48e7",
+      "type": "multiple-choice",
+      "prompt": "What is the tangent to this curve at $`x = 5`$? Answer with an equation.\n\n$`y = x^2 + 2x + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 12x + 96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 12x - 24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -12x + 96`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 12x + 36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The slope there is $`12`$, and the point is $`(5, 36)`$. So it's $`y = 12(x - 5) + 36`$."
+    },
+    {
+      "id": "lim-area-t-9e37dc35",
+      "type": "command",
+      "prompt": "The stretch from 0 to 5 is cut into 5 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "135"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`7 + 13 + 23 + 37 + 55 = 135`$."
+    },
+    {
+      "id": "lim-area-t-3c6f55e6",
+      "type": "command",
+      "prompt": "The stretch from 0 to 6 is cut into 6 equal strips. What is the area of the rectangles under this curve, with the heights at the left ends?\n\n$`y = 5x^2 + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "281"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`1 + 6 + 21 + 46 + 81 + 126 = 281`$."
+    },
+    {
+      "id": "lim-area-t-daa6cf97",
+      "type": "command",
+      "prompt": "The stretch from 0 to 4 is cut into 4 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "76"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`6 + 12 + 22 + 36 = 76`$."
+    },
+    {
+      "id": "lim-area-t-78de4948",
+      "type": "command",
+      "prompt": "The stretch from 0 to 6 is cut into 6 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`5 + 11 + 21 + 35 + 53 + 75 = 200`$."
+    },
+    {
+      "id": "lim-area-c-9e37dc35",
+      "type": "multiple-choice",
+      "prompt": "The stretch from 0 to 5 is cut into 5 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`136`$"
+        },
+        {
+          "id": "B",
+          "text": "$`275`$"
+        },
+        {
+          "id": "C",
+          "text": "$`135`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`7 + 13 + 23 + 37 + 55 = 135`$."
+    },
+    {
+      "id": "lim-area-c-3c6f55e6",
+      "type": "multiple-choice",
+      "prompt": "The stretch from 0 to 6 is cut into 6 equal strips. What is the area of the rectangles under this curve, with the heights at the left ends?\n\n$`y = 5x^2 + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1086`$"
+        },
+        {
+          "id": "B",
+          "text": "$`461`$"
+        },
+        {
+          "id": "C",
+          "text": "$`281`$"
+        },
+        {
+          "id": "D",
+          "text": "$`291`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`1 + 6 + 21 + 46 + 81 + 126 = 281`$."
+    },
+    {
+      "id": "lim-area-c-daa6cf97",
+      "type": "multiple-choice",
+      "prompt": "The stretch from 0 to 4 is cut into 4 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`86`$"
+        },
+        {
+          "id": "D",
+          "text": "$`76`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`6 + 12 + 22 + 36 = 76`$."
+    },
+    {
+      "id": "lim-area-c-78de4948",
+      "type": "multiple-choice",
+      "prompt": "The stretch from 0 to 6 is cut into 6 equal strips. What is the area of the rectangles under this curve, with the heights at the right ends?\n\n$`y = 2x^2 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`199`$"
+        },
+        {
+          "id": "B",
+          "text": "$`328`$"
+        },
+        {
+          "id": "C",
+          "text": "$`200`$"
+        },
+        {
+          "id": "D",
+          "text": "$`201`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and areas",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`5 + 11 + 21 + 35 + 53 + 75 = 200`$."
+    },
+    {
+      "id": "lim-derivative-t-9e37dc96",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 5x^3 - 5x^2 - 2x + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "15x^2 - 10x - 2"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`1`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-t-3c6f5647",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 4x^3 + 5x^2 - 9x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 + 10x - 9"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`3`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-t-daa6cff8",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 4x^3 + 7x^2 + 3x + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 + 14x + 3"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`9`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-t-78de49a9",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 3x^3 - x^2 - 6x + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "9x^2 - 2x - 6"
+      ],
+      "match": "math",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`6`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-c-9e37dc96",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 5x^3 - 5x^2 - 2x + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15x^2 - 10x - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x^2 - 5x - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15x^3 - 10x^2 - 2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15x^2 - 5x - 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`1`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-c-3c6f5647",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 4x^3 + 5x^2 - 9x + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12x^2 + 10x - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12x^2 + 10x - 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12x^2 + 5x - 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12x^2 + 10x - 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`3`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-c-daa6cff8",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 4x^3 + 7x^2 + 3x + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12x^2 + 14x + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12x^2 + 14x + 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x^2 + 7x + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12x^3 + 14x^2 + 3x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`9`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "lim-derivative-c-78de49a9",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`f(x) = 3x^3 - x^2 - 6x + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x^2 - 2x - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 - x - 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9x^3 - 2x^2 - 6x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9x^2 - 2x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and areas",
+      "difficulty": "intermediate",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`6`$ at the end only moves the graph, so it changes no slope."
+    },
+    {
+      "id": "angle-letter-t-9e37dcf7",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 16`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 16`$. Add $`16`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f56a8",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-daa6d059",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-78de4a0a",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-c-9e37dcf7",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{94}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 16`$. Add $`16`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f56a8",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 21`$"
         },
         {
           "id": "D",
           "text": "$`x = 22`$"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
+      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-daa6cb0b",
+      "id": "angle-letter-c-daa6d059",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 5x - 28`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 36`$"
+          "text": "$`x = 7`$"
         },
         {
           "id": "B",
-          "text": "$`x = 18`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "C",
-          "text": "$`x = 16`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
-          "text": "$`x = -\\frac{8}{3}`$"
+          "text": "$`x = 36`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 3x - 28`$. Add $`28`$ to both sides: $`48 = 3x`$. So $`x = 16`$."
+      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-78de44bc",
+      "id": "angle-letter-c-78de4a0a",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (2x + 15) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 20`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "B",
-          "text": "$`x = 60`$"
+          "text": "$`x = \\frac{5}{2}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "D",
-          "text": "$`x = 21`$"
+          "text": "$`x = 45`$"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     }
   ],
   "runs": [

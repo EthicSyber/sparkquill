@@ -4,7 +4,7 @@ summary: "The last stop before calculus: the curves you get from a cone, motion 
 project: orbits, dishes, and the question what happens as you get closer
 school: Mathematics
 order: 104
-decks: [conic-sections, curves-and-space, systems-and-matrices]
+decks: [conic-sections, curves-and-space, systems-and-matrices, limits-and-rates-of-change]
 quiz: precalculus-quiz
 tags: [precalculus]
 ---
@@ -18,15 +18,15 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 - **[Algebra from the ground up](/tracks/algebra)**, above all completing the square and quadratic equations.
 - **[Algebra 2 from the ground up](/tracks/algebra-2)**, unit 1 about functions, and the lessons about asymptotes.
-- **[Trigonometry from the ground up](/tracks/trigonometry)**. Unit 1 needs sine and cosine and the lessons about polar coordinates. Unit 2 needs the lessons about vectors, too. Unit 3 needs systems with two letters from algebra, and fractions with letters from algebra 2.
+- **[Trigonometry from the ground up](/tracks/trigonometry)**. Unit 1 needs sine and cosine and the lessons about polar coordinates. Unit 2 needs the lessons about vectors, too. Unit 3 needs systems with two letters from algebra, and fractions with letters from algebra 2. Unit 4 needs factoring, asymptotes and the graph of the sine.
 
 ## How to use it
 
 Draw every curve you meet, at least roughly. A center, two vertices and a few lines are enough, and you'll see many answers before you calculate them.
 
-The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet. For unit 2 there are `eliminate(x = 2t + 1, y = t^2)`, `sphere`, `plane` and `cross`, and for unit 3 `gauss`, `matmul`, `det`, `inv` and `apart`.
+The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet. For unit 2 there are `eliminate(x = 2t + 1, y = t^2)`, `sphere`, `plane` and `cross`, and for unit 3 `gauss`, `matmul`, `det`, `inv` and `apart`. In unit 4, `limit((x^2 - 4)/(x - 2), x, 2)` shows each step, and `near`, `bisect`, `diffquotient` and `rectangles` let you watch a limit happen.
 
-After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run, and [endless curves and space](/decks/generate:space) does the same for unit 2. For unit 3, there are [endless matrices](/decks/generate:matrices).
+After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run, and [endless curves and space](/decks/generate:space) does the same for unit 2. For unit 3, there are [endless matrices](/decks/generate:matrices), and for unit 4 [endless limits](/decks/generate:limits).
 
 ## The path
 
@@ -84,6 +84,26 @@ After each lesson, take its quiz. [Endless conic sections](/decks/generate:conic
 | PC37 | One hard fraction is a sum of easy ones |
 | PC38 | Squares and quadratics below need more letters |
 
+### Unit 4: Limits and rates of change
+
+| Lesson | The new idea |
+|---|---|
+| PC39 | A limit is where the values are heading |
+| PC40 | There's only a limit if both sides agree |
+| PC41 | Where nothing breaks, the limit is the value |
+| PC42 | Zero over zero means: cancel something first |
+| PC43 | The conjugate moves a root out of the way |
+| PC44 | No gap means that the limit is the value |
+| PC45 | Without a gap, you can't get past 0 unseen |
+| PC46 | A tiny number below makes a huge value |
+| PC47 | Far out, only the highest powers count |
+| PC48 | Between two functions with the same limit, there's no way out |
+| PC49 | The speed of one moment is a limit of average speeds |
+| PC50 | A secant turns into a tangent |
+| PC51 | One limit with x gives all the slopes at once |
+| PC52 | More and thinner rectangles give the exact area |
+| PC53 | All of precalculus gets you ready for one idea |
+
 ### What comes next
 
-Unit 4 is about limits: what happens as you get closer and closer. That's the door to calculus.
+You've reached the end of this track. Next is calculus. It takes the last lessons of unit 4, the slope at a place and the area under a curve, and finds rules that make both of them quick. You're ready for it.

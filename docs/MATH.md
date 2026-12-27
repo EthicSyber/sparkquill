@@ -234,6 +234,10 @@ Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `
 
 `apart((5x - 1)/(x^2 - 1))` takes a fraction apart into partial fractions, and `together` goes back.
 
+`limit((x^2 - 4)/(x - 2), x, 2)` shows how the zeros cancel, and `limit((x + 1)/(x - 2), x, 2, left)` looks from one side only. When there is no limit, the message says what happens on each side. `near(sin(x)/x, 0)` makes a table of the values close to 0. `near((2x + 1)/x, inf)` does it for far out. `bisect(x^2 - 2, 1, 2)` closes in on a zero between 1 and 2.
+
+`diffquotient(x^2)` finds the slope at every place from the difference quotient, and `diffquotient(x^2, 3)` at one place. `rectangles(x^2, 0, 3, 6)` adds up 6 rectangles under a curve. A `left`, `right` or `middle` at the end says where the heights come from, and with `n` for the number, you get a formula.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

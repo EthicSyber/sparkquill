@@ -68,6 +68,10 @@ FACTS = [
     ("matmul([[1, 2], [3, 4]], [5, 6])", "[17, 39]"), ("augmented(y - 2x = 1, x = 4)", "[[-2, 1, 1], [1, 0, 4]]"), ("gauss(x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2)", "x = 1, y = 2, z = 3"), ("gauss(x + y = 1, x + y = 2)", "no solution"),
     ("cramer(2x + y = 5, x - 3y = -1)", "x = 2, y = 1"), ("apart((x + 7)/(x^2 - x - 6))", "2/(x - 3) - 1/(x + 2)"), ("apart((2x + 3)/(x + 1)^2)", "2/(x + 1) + 1/(x + 1)^2"),
     ("apart((3x^2 + 2x - 1)/((x - 1)(x^2 + 1)))", "2/(x - 1) + (x + 3)/(x^2 + 1)"), ("apart(x^3/(x^2 - 4))", "x + 2/(x - 2) + 2/(x + 2)"), ("apart((x + 1)/(x^2 + x))", "1/x"),
+    ("limit((x^2 - 4)/(x - 2), x, 2)", "4"), ("limit((sqrt(x + 9) - 3)/x, x, 0)", "1/6"), ("limit((x + 1)/(x - 2), x, 2, left)", "-inf"), ("limit((3x^2 - 5x + 1)/(6x^2 + 7), x, -inf)", "1/2"),
+    ("limit(((x + h)^2 - x^2)/h, h, 0)", "2x"), ("limit(x^2/e^x, x, inf)", "0"), ("limit((x^2 - a^2)/(x - a), x, a)", "2a"), ("limit(sqrt(4x^2 + 1)/x, x, -inf)", "-2"), ("near((x^2 - 4)/(x - 2), 2)", "4"), ("near((2x + 1)/x, inf)", "2"),
+    ("bisect(x^2 - 1, 0, 2)", "1"), ("bisect(x^3 - x - 1, 1, 2, 3)", "21/16"), ("diffquotient(x^3 - 2x)", "3x^2 - 2"), ("diffquotient(sqrt(x))", "1/(2sqrt(x))"), ("diffquotient(1/(x + 1), 2)", "-1/9"),
+    ("rectangles(x^2, 0, 3, 6)", "91/8"), ("rectangles(x^2, 0, 3, 3, middle)", "35/4"), ("rectangles(x^2, 0, 3, n)", "9(n + 1)(2n + 1)/(2n^2)"), ("rectangles(4 - x^2, -2, 2, 4)", "10"),
     ("eliminate(x = 2t + 1, y = t^2)", "y = (x - 1)^2/4"), ("eliminate(x = 2 + 3cos(t), y = 3sin(t) - 1)", "(x - 2)^2 + (y + 1)^2 = 9"), ("eliminate(x = t^2, y = 2t)", "x = y^2/4"), ("eliminate(x = cos(t), y = cos(2t))", "y = 2x^2 - 1"),
     ("plane((1, 0, 0), (0, 2, 0), (0, 0, 3))", "6x + 3y + 2z = 6"), ("plane((2, 1, 3), [4, 5, 2])", "4x + 5y + 2z = 19"), ("sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)", "(x - 1)^2 + y^2 + (z + 2)^2 = 9"), ("sphere((0, 0, 1), 2)", "x^2 + y^2 + (z - 1)^2 = 4"),
     ("dist((5, 4, 6), 2x + 2y + z = 9)", "5"), ("dist((3, 5), 3x + 4y = 4)", "5"), ("dist((1, 2), y = 2x)", "0"), ("line((1, 2, 3), (3, 2, 7))", "x = 2t + 1, y = 2, z = 4t + 3"), ("area((1, 0, 0), (0, 2, 0), (0, 0, 2))", "sqrt(6)"),
@@ -131,6 +135,23 @@ def test_row_moves_are_told():
                                         ("cramer(x + y = 1, x + y = 2)", "determinant is 0"), ("inv([[1, 2], [2, 4]])", "no inverse"), ("det([[1, 2, 3]])", "square matrix"), ("matmul([[1, 2]], [[1, 2]])", "can't be multiplied"), ("apart(x/y)", "one letter"),
                                         ("apart(sin(x)/x)", "polynomials"), ("apart(1/(x + 1)^11)", "at most degree 10")])
 def test_what_is_wrong_with_a_system(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value)
+
+
+def test_a_limit_is_told_step_by_step():
+    said = [step for step, _ in run("limit((x^2 - 4)/(x - 2), x, 2)").steps]
+    assert len(said) == 4 and "0/0" in said[0]
+    assert run("near(abs(x)/x, 0)").note == "There is no limit: from the left it goes to -1, and from the right it goes to 1."
+    assert run("rectangles(x^2, 0, 3, n)").note == "As n grows without end, this goes to 9, the exact area."
+    assert run("bisect(x^2 - 2, 1, 2)").note == "If the graph has no gap, a zero is between 1.40625 and 1.4375."
+
+
+@pytest.mark.parametrize("line,words", [("limit((x + 1)/(x - 2), x, 2)", "from the left it falls without end, and from the right it grows"), ("limit(floor(x), x, 2)", "to 1, and from the right it goes to 2"), ("limit(1/x, x, 0, up)", "left or right"),
+                                        ("limit(sin(1/x), x, 0, right)", "up and down without end"), ("bisect(x^2 + 1, 0, 2)", "same sign"), ("diffquotient(abs(x), 0)", "no slope at x = 0"),
+                                        ("rectangles(1/x, 1, 2, n)", "needs a polynomial"), ("rectangles(1/x, 0, 1, 4, left)", "divide by zero")])
+def test_what_is_wrong_with_a_limit(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value)
@@ -606,6 +627,31 @@ def matrix_answer(kind: str, prompt: str) -> str:
     return run(f"apart(({top})/({bottom.replace('x(', 'x*(')}))").text
 
 
+def limit_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about limits, slopes and areas, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+    if prompt.startswith("What is this limit?"):
+        place, side, body = re.fullmatch(r"\\lim_\{x \\to (.+?)(?:\^([+-]))?\} (.+)", maths[-1]).groups()
+        side = {"+": ", right", "-": ", left"}.get(side, "")
+        return run(f"limit({plain(body)}, x, {place.replace(chr(92) + 'infty', 'inf')}{side})").text
+    if kind == "lim-meet":
+        place = maths[1].split(" = ")[1]
+        return run(f"solve(subs({plain(maths[0])}, x = {place}) = ({place})^2 + k)").text.split(" = ")[1]
+    rule = plain(maths[-1].split(" = ")[1])
+    if kind == "lim-quotient":
+        return run(f"expand((({rule.replace('x', '(x + h)')}) - ({rule}))/h)").text
+    if kind == "lim-rate":
+        rule, seconds = plain(maths[1].split(" = ")[1]), re.search(r"exactly (\d+)", prompt)[1]
+        return run(f"diffquotient({rule.replace('t', 'x')}, {seconds})").text
+    if kind == "lim-tangent":
+        return run(f"tangent({rule}, {maths[0].split(' = ')[1]})").text
+    if kind == "lim-area":
+        strips, side = re.search(r"cut into (\d+) .* at the (\w+) ends", prompt).groups()
+        return run(f"rectangles({rule}, 0, {strips}, {strips}, {side})").text
+    return run(f"diffquotient({rule})").text
+
+
 def space_answer(kind: str, prompt: str) -> str:
     """The answer to a question about curves with a clock and about space, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -783,6 +829,14 @@ def test_generated_math_is_right(kind):
                 text = " or ".join(plain(part) for part in c["text"].strip("$`").split(r" \text{ or } "))
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
+            continue
+        if kind.startswith("lim-"):
+            from .test_trigonometry_lessons import plain
+            solved = limit_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                choice = plain(c["text"].strip("$`").replace(r"\infty", "inf"))
+                assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("mat-"):
             from .texmath import is_near, value
