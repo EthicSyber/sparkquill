@@ -4,7 +4,7 @@ summary: "How fast, and how much? Two questions, a few short rules, and the math
 project: rockets, cooling coffee, and the shape of everything that moves
 school: Mathematics
 order: 105
-decks: [derivatives, derivatives-at-work, integrals]
+decks: [derivatives, derivatives-at-work, integrals, integrals-at-work]
 quiz: calculus-quiz
 tags: [calculus]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 Do the practice problems on paper. Derivatives are like scales on a piano: after fifty of them, your hand knows the way, and your head is free for the real question.
 
-The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves.
+The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves. `byparts` integrates by parts, `simpson` measures an area without a formula, and `volume`, `shells`, `arclength` and `centroid` measure solids, curves and balance points.
 
-After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes) and [Endless integrals](/decks/generate:integrals) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work) and [Integrals](/decks/integrals) decks you type your answers.
+After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes), [Endless integrals](/decks/generate:integrals) and [Endless integration](/decks/generate:integration) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work), [Integrals](/decks/integrals) and [Integrals at work](/decks/integrals-at-work) decks you type your answers.
 
 ## The path
 
@@ -89,6 +89,27 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 | CA42 | A rate, added up, is a change |
 | CA43 | How fast and how much undo each other |
 
+### Unit 4: More ways to integrate
+
+| Lesson | The new idea |
+|---|---|
+| CA44 | The product rule, read backwards, trades one integral for another |
+| CA45 | Trade again, until nothing is left or the start comes back |
+| CA46 | Odd powers give one factor away, even powers double the angle |
+| CA47 | A right triangle makes a root disappear |
+| CA48 | A fraction falls apart into logarithms |
+| CA49 | Look first, then choose the method |
+| CA50 | Slanted strips and parabolas, when no formula helps |
+| CA51 | An endless shape can have a finite area |
+| CA52 | Stop at the wall, and look at both sides |
+| CA53 | A volume is the sum of its slices |
+| CA54 | Rings have holes, and shells unroll |
+| CA55 | Pythagoras measures a curve, piece by piece |
+| CA56 | Work adds up a force that changes |
+| CA57 | A balance point is an average of places |
+| CA58 | Around the pole, the pieces are triangles |
+| CA59 | Cut, describe one piece, add up |
+
 ### What comes next
 
-Unit 4 brings more ways to integrate, for products and fractions, and puts integrals to work on volumes and lengths. Then come series and equations about change.
+Unit 5 adds up endless lists of numbers, and turns functions into polynomials that never stop. Then come equations about change.

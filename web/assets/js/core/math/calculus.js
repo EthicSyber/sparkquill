@@ -377,6 +377,10 @@ function limitOf(e, x, at, side, depth) {
     const out = exponential(e, x, at, side, depth);
     if (out) return out;
   }
+  if (depth < 8 && e.kind === '^' && isNum(e.args[1]) && e.args[1].q.sign < 0) {
+    const inner = attempt(() => limitOf(e.args[0], x, at, side, depth + 1), MathDomainError); // 1 over something endless
+    if (inner && has(inner, '#inf')) return ZERO;
+  }
   if (depth < 8 && e.kind === '*' && isNum(e.args[0])) {
     const inner = limitOf(mul(...e.args.slice(1)), x, at, side, depth + 1);
     if (inner && isEndless(inner)) return e.args[0].q.sign > 0 ? inner : neg(inner);

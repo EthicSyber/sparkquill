@@ -1637,6 +1637,35 @@
       }
     },
     {
+      "line": "byparts(x*e^x, x)",
+      "result": {
+        "typed": "\\operatorname{byparts}\\left(x e^{x}, x\\right)",
+        "text": "x*e^x - e^x + C",
+        "tex": "x e^{x} - e^{x} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = e^x. So f' = 1 and g = e^x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*e^x - integrate(e^x, x)",
+            "tex": "x e^{x} - \\int e^{x} \\, dx"
+          },
+          {
+            "say": "The derivative of e^x is e^x, so this is the way back.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*e^x - e^x",
+            "tex": "x e^{x} - e^{x}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
       "line": "avgvalue(x^2, 0, 3)",
       "result": {
         "typed": "\\operatorname{avgvalue}\\left(x^{2}, 0, 3\\right)",
@@ -1712,6 +1741,433 @@
           }
         ],
         "note": "No antiderivative was needed."
+      }
+    },
+    {
+      "line": "trapezoid(x^2, 0, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{trapezoid}\\left(x^{2}, 0, 3, 6\\right)",
+        "text": "73/8",
+        "tex": "\\frac{73}{8}",
+        "decimal": "9.125",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (3 - 0)/6",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Add the heights. The first and the last one count once, the others twice, because they belong to two trapezoids. Together that makes 73/2."
+          },
+          {
+            "say": "Multiply by the width and divide by 2.",
+            "text": "73/8",
+            "tex": "\\frac{73}{8}"
+          }
+        ],
+        "note": "The area is 9, so this is off by about 0.1.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "once"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "2 times"
+            ],
+            [
+              "1",
+              "1",
+              "2 times"
+            ],
+            [
+              "3/2",
+              "9/4",
+              "2 times"
+            ],
+            [
+              "2",
+              "4",
+              "2 times"
+            ],
+            [
+              "5/2",
+              "25/4",
+              "2 times"
+            ],
+            [
+              "3",
+              "9",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simpson(e^(-x^2), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{simpson}\\left(e^{-x^{2}}, 0, 1, 4\\right)",
+        "text": "0.7468553798",
+        "tex": "0.7468553798",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (1 - 0)/4",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "Add the heights. They count 1, 4, 2, 4, and so on, and 1 at the end. Together that makes 8.962264557."
+          },
+          {
+            "say": "Multiply by the width and divide by 3.",
+            "text": "0.7468553798",
+            "tex": "0.7468553798"
+          }
+        ],
+        "note": "The area is 0.7468241328.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "once"
+            ],
+            [
+              "1/4",
+              "0.9394130628",
+              "4 times"
+            ],
+            [
+              "1/2",
+              "0.7788007831",
+              "2 times"
+            ],
+            [
+              "3/4",
+              "0.5697828247",
+              "4 times"
+            ],
+            [
+              "1",
+              "0.3678794412",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "volume(sqrt(x), 0, 4)",
+      "result": {
+        "typed": "\\operatorname{volume}\\left(\\sqrt{x}, 0, 4\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "A slice is a disc with the radius sqrt(x). Its area is:",
+            "text": "pi*x",
+            "tex": "\\pi x"
+          },
+          {
+            "say": "Add up all the slices from 0 to 4.",
+            "text": "integrate(pi*x, x, 0, 4) = 8pi",
+            "tex": "\\int_{0}^{4} \\pi x \\, dx = 8 \\pi"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "pi*x^2/2",
+            "tex": "\\frac{\\pi x^{2}}{2}"
+          },
+          {
+            "say": "Put in the limits: at x = 4 it is 8pi, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shells(x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{shells}\\left(x^{2}, 0, 2\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "A shell has the radius x and the height x^2. Cut it open and roll it out: 2pi times the radius, times the height.",
+            "text": "2pi*x^3",
+            "tex": "2 \\pi x^{3}"
+          },
+          {
+            "say": "Add up all the shells from 0 to 2.",
+            "text": "integrate(2pi*x^3, x, 0, 2) = 8pi",
+            "tex": "\\int_{0}^{2} 2 \\pi x^{3} \\, dx = 8 \\pi"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "pi*x^4/2",
+            "tex": "\\frac{\\pi x^{4}}{2}"
+          },
+          {
+            "say": "Put in the limits: at x = 2 it is 8pi, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "arclength(x^(3/2), 0, 4)",
+      "result": {
+        "typed": "\\operatorname{arclength}\\left(x^{\\frac{3}{2}}, 0, 4\\right)",
+        "text": "(80sqrt(10) - 8)/27",
+        "tex": "\\frac{80 \\sqrt{10} - 8}{27}",
+        "decimal": "9.073415289",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "3sqrt(x)/2",
+            "tex": "\\frac{3 \\sqrt{x}}{2}"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(9x + 4)/2",
+            "tex": "\\frac{\\sqrt{9x + 4}}{2}"
+          },
+          {
+            "say": "Add up the pieces from 0 to 4.",
+            "text": "integrate(sqrt(9x + 4)/2, x, 0, 4) = (80sqrt(10) - 8)/27",
+            "tex": "\\int_{0}^{4} \\frac{\\sqrt{9x + 4}}{2} \\, dx = \\frac{80 \\sqrt{10} - 8}{27}"
+          },
+          {
+            "say": "Inside is u = 9x + 4. An antiderivative of sqrt(u) is 2u*sqrt(u)/3."
+          },
+          {
+            "say": "The slope of the inside is 9, so divide by 9.",
+            "text": "2(9x + 4)^(3/2)/27",
+            "tex": "\\frac{2 \\left(9x + 4\\right)^{\\frac{3}{2}}}{27}"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "(9x + 4)^(3/2)/27",
+            "tex": "\\frac{\\left(9x + 4\\right)^{\\frac{3}{2}}}{27}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "(9x + 4)^(3/2)/27",
+            "tex": "\\frac{\\left(9x + 4\\right)^{\\frac{3}{2}}}{27}"
+          },
+          {
+            "say": "Put in the limits: at x = 4 it is 80sqrt(10)/27, and at x = 0 it is 8/27."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "(80sqrt(10) - 8)/27",
+            "tex": "\\frac{80 \\sqrt{10} - 8}{27}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surface(sqrt(x), 0, 2)",
+      "result": {
+        "typed": "\\operatorname{surface}\\left(\\sqrt{x}, 0, 2\\right)",
+        "text": "13pi/3",
+        "tex": "\\frac{13 \\pi}{3}",
+        "decimal": "13.61356817",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(4 + 1/x)/2",
+            "tex": "\\frac{\\sqrt{4 + \\frac{1}{x}}}{2}"
+          },
+          {
+            "say": "Simplify it.",
+            "text": "sqrt(4x + 1)/(2sqrt(x))",
+            "tex": "\\frac{\\sqrt{4x + 1}}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "It sweeps out a ring with the radius sqrt(x). Multiply by 2pi times the radius.",
+            "text": "pi*sqrt(4x + 1)",
+            "tex": "\\pi \\sqrt{4x + 1}"
+          },
+          {
+            "say": "Add up the rings from 0 to 2.",
+            "text": "integrate(pi*sqrt(4x + 1), x, 0, 2) = 13pi/3",
+            "tex": "\\int_{0}^{2} \\pi \\sqrt{4x + 1} \\, dx = \\frac{13 \\pi}{3}"
+          },
+          {
+            "say": "Inside is u = 4x + 1. An antiderivative of sqrt(u) is 2u*sqrt(u)/3."
+          },
+          {
+            "say": "The slope of the inside is 4, so divide by 4.",
+            "text": "(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "The factor pi in front stays.",
+            "text": "pi*(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\pi \\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "pi*(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\pi \\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "Put in the limits: at x = 2 it is 9pi/2, and at x = 0 it is pi/6."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "13pi/3",
+            "tex": "\\frac{13 \\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "centroid(4 - x^2, 0)",
+      "result": {
+        "typed": "\\operatorname{centroid}\\left(4 - x^{2}, 0\\right)",
+        "text": "(0, 8/5)",
+        "tex": "\\left(0, \\frac{8}{5}\\right)",
+        "steps": [
+          {
+            "say": "The area comes from upper minus lower:",
+            "text": "32/3",
+            "tex": "\\frac{32}{3}"
+          },
+          {
+            "say": "Give every strip its distance from the y-axis, x, as a weight:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The middle of a strip is at (upper + lower)/2. With that as the weight you get half of upper^2 - lower^2:",
+            "text": "256/15",
+            "tex": "\\frac{256}{15}"
+          },
+          {
+            "say": "Divide both by the area.",
+            "text": "(0, 8/5)",
+            "tex": "\\left(0, \\frac{8}{5}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polararea(1 + cos(t), 0, 2pi)",
+      "result": {
+        "typed": "\\operatorname{polararea}\\left(1 + \\cos\\left(t\\right), 0, 2 \\pi\\right)",
+        "text": "3pi/2",
+        "tex": "\\frac{3 \\pi}{2}",
+        "decimal": "4.71238898",
+        "steps": [
+          {
+            "say": "A thin slice is a triangle with the long sides r = cos(t) + 1 and a tiny arc, r*dt. So its area is r^2/2, times dt:",
+            "text": "(cos(t) + 1)^2/2",
+            "tex": "\\frac{\\left(\\cos\\left(t\\right) + 1\\right)^{2}}{2}"
+          },
+          {
+            "say": "Add up the slices from 0 to 2pi.",
+            "text": "integrate((cos(t) + 1)^2/2, t, 0, 2pi) = 3pi/2",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{\\left(\\cos\\left(t\\right) + 1\\right)^{2}}{2} \\, dt = \\frac{3 \\pi}{2}"
+          },
+          {
+            "say": "Multiply out.",
+            "text": "cos(t)^2 + 2cos(t) + 1",
+            "tex": "\\cos^{2}\\left(t\\right) + 2 \\cos\\left(t\\right) + 1"
+          },
+          {
+            "say": "Go term by term. 1 becomes t."
+          },
+          {
+            "say": "Write it as a sum of waves, without products.",
+            "text": "cos(2t)/2 + 1/2",
+            "tex": "\\frac{\\cos\\left(2t\\right)}{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Go term by term. 1/2 becomes t/2."
+          },
+          {
+            "say": "Inside is u = 2t. An antiderivative of cos(u) is sin(u)."
+          },
+          {
+            "say": "The slope of the inside is 2, so divide by 2.",
+            "text": "sin(2t)/2",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{2}"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "sin(2t)/4",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "t/2 + sin(2t)/4",
+            "tex": "\\frac{t}{2} + \\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "The derivative of sin(t) is cos(t), so this is the way back.",
+            "text": "sin(t)",
+            "tex": "\\sin\\left(t\\right)"
+          },
+          {
+            "say": "The factor 2 in front stays.",
+            "text": "2sin(t)",
+            "tex": "2 \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "3t/2 + sin(2t)/4 + 2sin(t)",
+            "tex": "\\frac{3t}{2} + \\frac{\\sin\\left(2t\\right)}{4} + 2 \\sin\\left(t\\right)"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "3t/4 + sin(2t)/8 + sin(t)",
+            "tex": "\\frac{3t}{4} + \\frac{\\sin\\left(2t\\right)}{8} + \\sin\\left(t\\right)"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "3t/4 + sin(2t)/8 + sin(t)",
+            "tex": "\\frac{3t}{4} + \\frac{\\sin\\left(2t\\right)}{8} + \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Put in the limits: at t = 2pi it is 3pi/2, and at t = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "3pi/2",
+            "tex": "\\frac{3 \\pi}{2}"
+          }
+        ]
       }
     },
     {
@@ -46785,7 +47241,53 @@
         "decimal": "6.283185307",
         "steps": [
           {
-            "say": "Find an antiderivative.",
+            "say": "The root is a side of a right triangle. Substitute x = 2sin(w). Then dx = 2cos(w)*dw, and sqrt(4 - x^2) becomes 2cos(w).",
+            "text": "integrate(4cos(w)^2, w)",
+            "tex": "\\int 4 \\cos^{2}\\left(w\\right) \\, dw"
+          },
+          {
+            "say": "Write it as a sum of waves, without products.",
+            "text": "cos(2w)/2 + 1/2",
+            "tex": "\\frac{\\cos\\left(2w\\right)}{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Go term by term. 1/2 becomes w/2."
+          },
+          {
+            "say": "Inside is u = 2w. An antiderivative of cos(u) is sin(u)."
+          },
+          {
+            "say": "The slope of the inside is 2, so divide by 2.",
+            "text": "sin(2w)/2",
+            "tex": "\\frac{\\sin\\left(2w\\right)}{2}"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "sin(2w)/4",
+            "tex": "\\frac{\\sin\\left(2w\\right)}{4}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "w/2 + sin(2w)/4",
+            "tex": "\\frac{w}{2} + \\frac{\\sin\\left(2w\\right)}{4}"
+          },
+          {
+            "say": "The factor 4 in front stays.",
+            "text": "2w + sin(2w)",
+            "tex": "2w + \\sin\\left(2w\\right)"
+          },
+          {
+            "say": "Take the double angles apart.",
+            "text": "2cos(w)*sin(w) + 2w",
+            "tex": "2 \\cos\\left(w\\right) \\sin\\left(w\\right) + 2w"
+          },
+          {
+            "say": "In the triangle, sin(w) = x/2 and cos(w) = sqrt(4 - x^2)/2. Put them back in.",
+            "text": "x*sqrt(4 - x^2)/2 + 2asin(x/2)",
+            "tex": "\\frac{x \\sqrt{4 - x^{2}}}{2} + 2 \\sin^{-1}\\left(\\frac{x}{2}\\right)"
+          },
+          {
+            "say": "This is an antiderivative:",
             "text": "x*sqrt(4 - x^2)/2 + 2asin(x/2)",
             "tex": "\\frac{x \\sqrt{4 - x^{2}}}{2} + 2 \\sin^{-1}\\left(\\frac{x}{2}\\right)"
           },
@@ -47402,6 +47904,1341 @@
         "error": "SQ_MATH_UNSOLVED",
         "message": "SparkQuill has no exact method for this equation.",
         "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "byparts(x*e^x, x)",
+      "result": {
+        "typed": "\\operatorname{byparts}\\left(x e^{x}, x\\right)",
+        "text": "x*e^x - e^x + C",
+        "tex": "x e^{x} - e^{x} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = e^x. So f' = 1 and g = e^x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*e^x - integrate(e^x, x)",
+            "tex": "x e^{x} - \\int e^{x} \\, dx"
+          },
+          {
+            "say": "The derivative of e^x is e^x, so this is the way back.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*e^x - e^x",
+            "tex": "x e^{x} - e^{x}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "byparts(x^2*ln(x), ln(x))",
+      "result": {
+        "typed": "\\operatorname{byparts}\\left(x^{2} \\ln\\left(x\\right), \\ln\\left(x\\right)\\right)",
+        "text": "x^3*ln(x)/3 - x^3/9 + C",
+        "tex": "\\frac{x^{3} \\ln\\left(x\\right)}{3} - \\frac{x^{3}}{9} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = ln(x) and g' = x^2. So f' = 1/x and g = x^3/3."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x^3*ln(x)/3 - integrate(x^2/3, x)",
+            "tex": "\\frac{x^{3} \\ln\\left(x\\right)}{3} - \\int \\frac{x^{2}}{3} \\, dx"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "x^3/9",
+            "tex": "\\frac{x^{3}}{9}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x^3*ln(x)/3 - x^3/9",
+            "tex": "\\frac{x^{3} \\ln\\left(x\\right)}{3} - \\frac{x^{3}}{9}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "byparts(x*cos(x), x, 0, pi)",
+      "result": {
+        "typed": "\\operatorname{byparts}\\left(x \\cos\\left(x\\right), x, 0, \\pi\\right)",
+        "text": "-2",
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = cos(x). So f' = 1 and g = sin(x)."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*sin(x) - integrate(sin(x), x)",
+            "tex": "x \\sin\\left(x\\right) - \\int \\sin\\left(x\\right) \\, dx"
+          },
+          {
+            "say": "The derivative of -cos(x) is sin(x), so this is the way back.",
+            "text": "-cos(x)",
+            "tex": "-\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*sin(x) + cos(x)",
+            "tex": "x \\sin\\left(x\\right) + \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Put in the limits: at x = pi it is -1, and at x = 0 it is 1."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "-2",
+            "tex": "-2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "byparts(x*e^x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "byparts got 1 value.",
+        "hint": "Write byparts(expression, part, from, to), for example byparts(x*e^x, x)."
+      }
+    },
+    {
+      "line": "byparts(ln(x), 1, e)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Give both limits or none.",
+        "hint": "An example: byparts(x*e^x, x, 0, 1)."
+      }
+    },
+    {
+      "line": "trapezoid(x^2, 0, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{trapezoid}\\left(x^{2}, 0, 3, 6\\right)",
+        "text": "73/8",
+        "tex": "\\frac{73}{8}",
+        "decimal": "9.125",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (3 - 0)/6",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Add the heights. The first and the last one count once, the others twice, because they belong to two trapezoids. Together that makes 73/2."
+          },
+          {
+            "say": "Multiply by the width and divide by 2.",
+            "text": "73/8",
+            "tex": "\\frac{73}{8}"
+          }
+        ],
+        "note": "The area is 9, so this is off by about 0.1.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "once"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "2 times"
+            ],
+            [
+              "1",
+              "1",
+              "2 times"
+            ],
+            [
+              "3/2",
+              "9/4",
+              "2 times"
+            ],
+            [
+              "2",
+              "4",
+              "2 times"
+            ],
+            [
+              "5/2",
+              "25/4",
+              "2 times"
+            ],
+            [
+              "3",
+              "9",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "trapezoid(x, 0, 4, 2)",
+      "result": {
+        "typed": "\\operatorname{trapezoid}\\left(x, 0, 4, 2\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (4 - 0)/2",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Add the heights. The first and the last one count once, the others twice, because they belong to two trapezoids. Together that makes 8."
+          },
+          {
+            "say": "Multiply by the width and divide by 2.",
+            "text": "8",
+            "tex": "8"
+          }
+        ],
+        "note": "This is the exact area.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "once"
+            ],
+            [
+              "2",
+              "2",
+              "2 times"
+            ],
+            [
+              "4",
+              "4",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simpson(e^(-x^2), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{simpson}\\left(e^{-x^{2}}, 0, 1, 4\\right)",
+        "text": "0.7468553798",
+        "tex": "0.7468553798",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (1 - 0)/4",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "Add the heights. They count 1, 4, 2, 4, and so on, and 1 at the end. Together that makes 8.962264557."
+          },
+          {
+            "say": "Multiply by the width and divide by 3.",
+            "text": "0.7468553798",
+            "tex": "0.7468553798"
+          }
+        ],
+        "note": "The area is 0.7468241328.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "once"
+            ],
+            [
+              "1/4",
+              "0.9394130628",
+              "4 times"
+            ],
+            [
+              "1/2",
+              "0.7788007831",
+              "2 times"
+            ],
+            [
+              "3/4",
+              "0.5697828247",
+              "4 times"
+            ],
+            [
+              "1",
+              "0.3678794412",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simpson(x^3, 0, 2, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Simpson's rule needs an even number of pieces, because each parabola covers two.",
+        "hint": "An example: simpson(e^(-x^2), 0, 1, 4)."
+      }
+    },
+    {
+      "line": "simpson(1/x, 1, 2, 4)",
+      "result": {
+        "typed": "\\operatorname{simpson}\\left(\\frac{1}{x}, 1, 2, 4\\right)",
+        "text": "1747/2520",
+        "tex": "\\frac{1747}{2520}",
+        "decimal": "0.6932539683",
+        "steps": [
+          {
+            "say": "Each piece is this wide: (2 - 1)/4",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "Add the heights. They count 1, 4, 2, 4, and so on, and 1 at the end. Together that makes 1747/210."
+          },
+          {
+            "say": "Multiply by the width and divide by 3.",
+            "text": "1747/2520",
+            "tex": "\\frac{1747}{2520}"
+          }
+        ],
+        "note": "The area is 0.6931471806, so this is off by about 0.0001.",
+        "table": {
+          "head": [
+            "x",
+            "height",
+            "counts"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "once"
+            ],
+            [
+              "5/4",
+              "4/5",
+              "4 times"
+            ],
+            [
+              "3/2",
+              "2/3",
+              "2 times"
+            ],
+            [
+              "7/4",
+              "4/7",
+              "4 times"
+            ],
+            [
+              "2",
+              "1/2",
+              "once"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "trapezoid(1/x, 0, 1, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "volume(sqrt(x), 0, 4)",
+      "result": {
+        "typed": "\\operatorname{volume}\\left(\\sqrt{x}, 0, 4\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "A slice is a disc with the radius sqrt(x). Its area is:",
+            "text": "pi*x",
+            "tex": "\\pi x"
+          },
+          {
+            "say": "Add up all the slices from 0 to 4.",
+            "text": "integrate(pi*x, x, 0, 4) = 8pi",
+            "tex": "\\int_{0}^{4} \\pi x \\, dx = 8 \\pi"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "pi*x^2/2",
+            "tex": "\\frac{\\pi x^{2}}{2}"
+          },
+          {
+            "say": "Put in the limits: at x = 4 it is 8pi, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "volume(x, x^2)",
+      "result": {
+        "typed": "\\operatorname{volume}\\left(x, x^{2}\\right)",
+        "text": "2pi/15",
+        "tex": "\\frac{2 \\pi}{15}",
+        "decimal": "0.4188790205",
+        "steps": [
+          {
+            "say": "The curves cross at these places:",
+            "text": "0, 1",
+            "tex": "0,\\; 1"
+          },
+          {
+            "say": "A slice is a ring, with the radius x outside and x^2 inside. Its area is:",
+            "text": "pi*(x^2 - x^4)",
+            "tex": "\\pi \\left(x^{2} - x^{4}\\right)"
+          },
+          {
+            "say": "Add up all the slices from 0 to 1.",
+            "text": "integrate(pi*(x^2 - x^4), x, 0, 1) = 2pi/15",
+            "tex": "\\int_{0}^{1} \\pi \\left(x^{2} - x^{4}\\right) \\, dx = \\frac{2 \\pi}{15}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "x^3/3 - x^5/5",
+            "tex": "\\frac{x^{3}}{3} - \\frac{x^{5}}{5}"
+          },
+          {
+            "say": "The factor pi in front stays.",
+            "text": "pi*(x^3/3 - x^5/5)",
+            "tex": "\\pi \\left(\\frac{x^{3}}{3} - \\frac{x^{5}}{5}\\right)"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "pi*(x^3/3 - x^5/5)",
+            "tex": "\\pi \\left(\\frac{x^{3}}{3} - \\frac{x^{5}}{5}\\right)"
+          },
+          {
+            "say": "Put in the limits: at x = 1 it is 2pi/15, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "2pi/15",
+            "tex": "\\frac{2 \\pi}{15}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "volume(1/x, 1, inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Both ends have to be numbers here, not infinity.",
+        "hint": "Write the integral yourself, such as integrate(pi/x^2, 1, inf)."
+      }
+    },
+    {
+      "line": "volume(x, x^2 - 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The x-axis runs through the shape, so parts of the solid would overlap.",
+        "hint": "Use one side at a time."
+      }
+    },
+    {
+      "line": "shells(x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{shells}\\left(x^{2}, 0, 2\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "A shell has the radius x and the height x^2. Cut it open and roll it out: 2pi times the radius, times the height.",
+            "text": "2pi*x^3",
+            "tex": "2 \\pi x^{3}"
+          },
+          {
+            "say": "Add up all the shells from 0 to 2.",
+            "text": "integrate(2pi*x^3, x, 0, 2) = 8pi",
+            "tex": "\\int_{0}^{2} 2 \\pi x^{3} \\, dx = 8 \\pi"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "pi*x^4/2",
+            "tex": "\\frac{\\pi x^{4}}{2}"
+          },
+          {
+            "say": "Put in the limits: at x = 2 it is 8pi, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shells(x, x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{shells}\\left(x, x^{2}, 0, 1\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "steps": [
+          {
+            "say": "A shell has the radius x and the height x - x^2. Cut it open and roll it out: 2pi times the radius, times the height.",
+            "text": "2pi*x*(x - x^2)",
+            "tex": "2 \\pi x \\left(x - x^{2}\\right)"
+          },
+          {
+            "say": "Add up all the shells from 0 to 1.",
+            "text": "integrate(2pi*x*(x - x^2), x, 0, 1) = pi/6",
+            "tex": "\\int_{0}^{1} 2 \\pi x \\left(x - x^{2}\\right) \\, dx = \\frac{\\pi}{6}"
+          },
+          {
+            "say": "Multiply out.",
+            "text": "x^2 - x^3",
+            "tex": "x^{2} - x^{3}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "x^3/3 - x^4/4",
+            "tex": "\\frac{x^{3}}{3} - \\frac{x^{4}}{4}"
+          },
+          {
+            "say": "The factor 2pi in front stays.",
+            "text": "2pi*(x^3/3 - x^4/4)",
+            "tex": "2 \\pi \\left(\\frac{x^{3}}{3} - \\frac{x^{4}}{4}\\right)"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "2pi*(x^3/3 - x^4/4)",
+            "tex": "2 \\pi \\left(\\frac{x^{3}}{3} - \\frac{x^{4}}{4}\\right)"
+          },
+          {
+            "say": "Put in the limits: at x = 1 it is pi/6, and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "pi/6",
+            "tex": "\\frac{\\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shells(x^2, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The y-axis runs through the shape, so parts of the solid would overlap.",
+        "hint": "Use one side at a time."
+      }
+    },
+    {
+      "line": "arclength(cosh(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{arclength}\\left(\\cosh\\left(x\\right), 0, 1\\right)",
+        "text": "sinh(1)",
+        "tex": "\\sinh\\left(1\\right)",
+        "decimal": "1.175201194",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "sinh(x)",
+            "tex": "\\sinh\\left(x\\right)"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(sinh(x)^2 + 1)",
+            "tex": "\\sqrt{\\sinh^{2}\\left(x\\right) + 1}"
+          },
+          {
+            "say": "Simplify it.",
+            "text": "cosh(x)",
+            "tex": "\\cosh\\left(x\\right)"
+          },
+          {
+            "say": "Add up the pieces from 0 to 1.",
+            "text": "integrate(cosh(x), x, 0, 1) = sinh(1)",
+            "tex": "\\int_{0}^{1} \\cosh\\left(x\\right) \\, dx = \\sinh\\left(1\\right)"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "sinh(x)",
+            "tex": "\\sinh\\left(x\\right)"
+          },
+          {
+            "say": "Put in the limits: at x = 1 it is sinh(1), and at x = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "sinh(1)",
+            "tex": "\\sinh\\left(1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "arclength(2x^(3/2)/3, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{arclength}\\left(\\frac{2x^{\\frac{3}{2}}}{3}, 0, 3\\right)",
+        "text": "14/3",
+        "tex": "\\frac{14}{3}",
+        "decimal": "4.666666667",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "sqrt(x)",
+            "tex": "\\sqrt{x}"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(x + 1)",
+            "tex": "\\sqrt{x + 1}"
+          },
+          {
+            "say": "Add up the pieces from 0 to 3.",
+            "text": "integrate(sqrt(x + 1), x, 0, 3) = 14/3",
+            "tex": "\\int_{0}^{3} \\sqrt{x + 1} \\, dx = \\frac{14}{3}"
+          },
+          {
+            "say": "Inside is u = x + 1. An antiderivative of sqrt(u) is 2u*sqrt(u)/3."
+          },
+          {
+            "say": "The slope of the inside is 1, so nothing else changes.",
+            "text": "2(x + 1)^(3/2)/3",
+            "tex": "\\frac{2 \\left(x + 1\\right)^{\\frac{3}{2}}}{3}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "2(x + 1)^(3/2)/3",
+            "tex": "\\frac{2 \\left(x + 1\\right)^{\\frac{3}{2}}}{3}"
+          },
+          {
+            "say": "Put in the limits: at x = 3 it is 16/3, and at x = 0 it is 2/3."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "14/3",
+            "tex": "\\frac{14}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "arclength(cos(t), sin(t), 0, 2pi)",
+      "result": {
+        "typed": "\\operatorname{arclength}\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), 0, 2 \\pi\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "Take both derivatives.",
+            "text": "x' = -sin(t), y' = cos(t)",
+            "tex": "x' = -\\sin\\left(t\\right),\\; y' = \\cos\\left(t\\right)"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt((x')^2 + (y')^2)*dt long.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Add up the pieces from 0 to 2pi.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          },
+          {
+            "say": "Find an antiderivative.",
+            "text": "t",
+            "tex": "t"
+          },
+          {
+            "say": "Put in the limits: at t = 2pi it is 2pi, and at t = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "arclength(sin(x), 0, pi)",
+      "result": {
+        "typed": "\\operatorname{arclength}\\left(\\sin\\left(x\\right), 0, \\pi\\right)",
+        "text": "3.820197789",
+        "tex": "3.820197789",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(cos(x)^2 + 1)",
+            "tex": "\\sqrt{\\cos^{2}\\left(x\\right) + 1}"
+          },
+          {
+            "say": "Add up the pieces from 0 to pi.",
+            "text": "integrate(sqrt(cos(x)^2 + 1), x, 0, pi) = 3.820197789",
+            "tex": "\\int_{0}^{\\pi} \\sqrt{\\cos^{2}\\left(x\\right) + 1} \\, dx = 3.820197789"
+          },
+          {
+            "say": "So the integral is:",
+            "text": "3.820197789",
+            "tex": "3.820197789"
+          }
+        ],
+        "note": "SparkQuill has no exact formula for this integral, so this is a decimal."
+      }
+    },
+    {
+      "line": "surface(sqrt(x), 0, 2)",
+      "result": {
+        "typed": "\\operatorname{surface}\\left(\\sqrt{x}, 0, 2\\right)",
+        "text": "13pi/3",
+        "tex": "\\frac{13 \\pi}{3}",
+        "decimal": "13.61356817",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "A tiny piece of the curve is the long side of a right triangle, sqrt(1 + (y')^2)*dx long.",
+            "text": "sqrt(4 + 1/x)/2",
+            "tex": "\\frac{\\sqrt{4 + \\frac{1}{x}}}{2}"
+          },
+          {
+            "say": "Simplify it.",
+            "text": "sqrt(4x + 1)/(2sqrt(x))",
+            "tex": "\\frac{\\sqrt{4x + 1}}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "It sweeps out a ring with the radius sqrt(x). Multiply by 2pi times the radius.",
+            "text": "pi*sqrt(4x + 1)",
+            "tex": "\\pi \\sqrt{4x + 1}"
+          },
+          {
+            "say": "Add up the rings from 0 to 2.",
+            "text": "integrate(pi*sqrt(4x + 1), x, 0, 2) = 13pi/3",
+            "tex": "\\int_{0}^{2} \\pi \\sqrt{4x + 1} \\, dx = \\frac{13 \\pi}{3}"
+          },
+          {
+            "say": "Inside is u = 4x + 1. An antiderivative of sqrt(u) is 2u*sqrt(u)/3."
+          },
+          {
+            "say": "The slope of the inside is 4, so divide by 4.",
+            "text": "(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "The factor pi in front stays.",
+            "text": "pi*(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\pi \\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "pi*(4x + 1)^(3/2)/6",
+            "tex": "\\frac{\\pi \\left(4x + 1\\right)^{\\frac{3}{2}}}{6}"
+          },
+          {
+            "say": "Put in the limits: at x = 2 it is 9pi/2, and at x = 0 it is pi/6."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "13pi/3",
+            "tex": "\\frac{13 \\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surface(x, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve crosses the x-axis between the ends.",
+        "hint": "Take the part on each side alone, and add the two surfaces."
+      }
+    },
+    {
+      "line": "centroid(4 - x^2, 0)",
+      "result": {
+        "typed": "\\operatorname{centroid}\\left(4 - x^{2}, 0\\right)",
+        "text": "(0, 8/5)",
+        "tex": "\\left(0, \\frac{8}{5}\\right)",
+        "steps": [
+          {
+            "say": "The area comes from upper minus lower:",
+            "text": "32/3",
+            "tex": "\\frac{32}{3}"
+          },
+          {
+            "say": "Give every strip its distance from the y-axis, x, as a weight:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The middle of a strip is at (upper + lower)/2. With that as the weight you get half of upper^2 - lower^2:",
+            "text": "256/15",
+            "tex": "\\frac{256}{15}"
+          },
+          {
+            "say": "Divide both by the area.",
+            "text": "(0, 8/5)",
+            "tex": "\\left(0, \\frac{8}{5}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "centroid(x, x^2)",
+      "result": {
+        "typed": "\\operatorname{centroid}\\left(x, x^{2}\\right)",
+        "text": "(1/2, 2/5)",
+        "tex": "\\left(\\frac{1}{2}, \\frac{2}{5}\\right)",
+        "steps": [
+          {
+            "say": "The area comes from upper minus lower:",
+            "text": "1/6",
+            "tex": "\\frac{1}{6}"
+          },
+          {
+            "say": "Give every strip its distance from the y-axis, x, as a weight:",
+            "text": "1/12",
+            "tex": "\\frac{1}{12}"
+          },
+          {
+            "say": "The middle of a strip is at (upper + lower)/2. With that as the weight you get half of upper^2 - lower^2:",
+            "text": "1/15",
+            "tex": "\\frac{1}{15}"
+          },
+          {
+            "say": "Divide both by the area.",
+            "text": "(1/2, 2/5)",
+            "tex": "\\left(\\frac{1}{2}, \\frac{2}{5}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "centroid(x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{centroid}\\left(x^{2}, 0, 2\\right)",
+        "text": "(3/2, 6/5)",
+        "tex": "\\left(\\frac{3}{2}, \\frac{6}{5}\\right)",
+        "steps": [
+          {
+            "say": "The area comes from upper minus lower:",
+            "text": "8/3",
+            "tex": "\\frac{8}{3}"
+          },
+          {
+            "say": "Give every strip its distance from the y-axis, x, as a weight:",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "The middle of a strip is at (upper + lower)/2. With that as the weight you get half of upper^2 - lower^2:",
+            "text": "16/5",
+            "tex": "\\frac{16}{5}"
+          },
+          {
+            "say": "Divide both by the area.",
+            "text": "(3/2, 6/5)",
+            "tex": "\\left(\\frac{3}{2}, \\frac{6}{5}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polararea(1 + cos(t), 0, 2pi)",
+      "result": {
+        "typed": "\\operatorname{polararea}\\left(1 + \\cos\\left(t\\right), 0, 2 \\pi\\right)",
+        "text": "3pi/2",
+        "tex": "\\frac{3 \\pi}{2}",
+        "decimal": "4.71238898",
+        "steps": [
+          {
+            "say": "A thin slice is a triangle with the long sides r = cos(t) + 1 and a tiny arc, r*dt. So its area is r^2/2, times dt:",
+            "text": "(cos(t) + 1)^2/2",
+            "tex": "\\frac{\\left(\\cos\\left(t\\right) + 1\\right)^{2}}{2}"
+          },
+          {
+            "say": "Add up the slices from 0 to 2pi.",
+            "text": "integrate((cos(t) + 1)^2/2, t, 0, 2pi) = 3pi/2",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{\\left(\\cos\\left(t\\right) + 1\\right)^{2}}{2} \\, dt = \\frac{3 \\pi}{2}"
+          },
+          {
+            "say": "Multiply out.",
+            "text": "cos(t)^2 + 2cos(t) + 1",
+            "tex": "\\cos^{2}\\left(t\\right) + 2 \\cos\\left(t\\right) + 1"
+          },
+          {
+            "say": "Go term by term. 1 becomes t."
+          },
+          {
+            "say": "Write it as a sum of waves, without products.",
+            "text": "cos(2t)/2 + 1/2",
+            "tex": "\\frac{\\cos\\left(2t\\right)}{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Go term by term. 1/2 becomes t/2."
+          },
+          {
+            "say": "Inside is u = 2t. An antiderivative of cos(u) is sin(u)."
+          },
+          {
+            "say": "The slope of the inside is 2, so divide by 2.",
+            "text": "sin(2t)/2",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{2}"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "sin(2t)/4",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "t/2 + sin(2t)/4",
+            "tex": "\\frac{t}{2} + \\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "The derivative of sin(t) is cos(t), so this is the way back.",
+            "text": "sin(t)",
+            "tex": "\\sin\\left(t\\right)"
+          },
+          {
+            "say": "The factor 2 in front stays.",
+            "text": "2sin(t)",
+            "tex": "2 \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "3t/2 + sin(2t)/4 + 2sin(t)",
+            "tex": "\\frac{3t}{2} + \\frac{\\sin\\left(2t\\right)}{4} + 2 \\sin\\left(t\\right)"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "3t/4 + sin(2t)/8 + sin(t)",
+            "tex": "\\frac{3t}{4} + \\frac{\\sin\\left(2t\\right)}{8} + \\sin\\left(t\\right)"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "3t/4 + sin(2t)/8 + sin(t)",
+            "tex": "\\frac{3t}{4} + \\frac{\\sin\\left(2t\\right)}{8} + \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Put in the limits: at t = 2pi it is 3pi/2, and at t = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "3pi/2",
+            "tex": "\\frac{3 \\pi}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "polararea(2cos(t), 0, pi)",
+      "result": {
+        "typed": "\\operatorname{polararea}\\left(2 \\cos\\left(t\\right), 0, \\pi\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "A thin slice is a triangle with the long sides r = 2cos(t) and a tiny arc, r*dt. So its area is r^2/2, times dt:",
+            "text": "2cos(t)^2",
+            "tex": "2 \\cos^{2}\\left(t\\right)"
+          },
+          {
+            "say": "Add up the slices from 0 to pi.",
+            "text": "integrate(2cos(t)^2, t, 0, pi) = pi",
+            "tex": "\\int_{0}^{\\pi} 2 \\cos^{2}\\left(t\\right) \\, dt = \\pi"
+          },
+          {
+            "say": "Write it as a sum of waves, without products.",
+            "text": "cos(2t)/2 + 1/2",
+            "tex": "\\frac{\\cos\\left(2t\\right)}{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Go term by term. 1/2 becomes t/2."
+          },
+          {
+            "say": "Inside is u = 2t. An antiderivative of cos(u) is sin(u)."
+          },
+          {
+            "say": "The slope of the inside is 2, so divide by 2.",
+            "text": "sin(2t)/2",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{2}"
+          },
+          {
+            "say": "The factor 1/2 in front stays.",
+            "text": "sin(2t)/4",
+            "tex": "\\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "t/2 + sin(2t)/4",
+            "tex": "\\frac{t}{2} + \\frac{\\sin\\left(2t\\right)}{4}"
+          },
+          {
+            "say": "The factor 2 in front stays.",
+            "text": "t + sin(2t)/2",
+            "tex": "t + \\frac{\\sin\\left(2t\\right)}{2}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "t + sin(2t)/2",
+            "tex": "t + \\frac{\\sin\\left(2t\\right)}{2}"
+          },
+          {
+            "say": "Put in the limits: at t = pi it is pi, and at t = 0 it is 0."
+          },
+          {
+            "say": "So the integral is:",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(1/x^2, 1, inf)",
+      "result": {
+        "typed": "\\int_{1}^{\\infty} \\frac{1}{x^{2}} \\, dx",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(-2)",
+            "tex": "x^{-2}"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "-1/x",
+            "tex": "-\\frac{1}{x}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "-1/x",
+            "tex": "-\\frac{1}{x}"
+          },
+          {
+            "say": "Put in the limits: toward x = inf it goes to 0, and at x = 1 it is -1."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(1/x, 1, inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This integral does not settle on a value: it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "integrate(1/sqrt(x), 0, 1)",
+      "result": {
+        "typed": "\\int_{0}^{1} \\frac{1}{\\sqrt{x}} \\, dx",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(-1/2)",
+            "tex": "x^{-\\frac{1}{2}}"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "2sqrt(x)",
+            "tex": "2 \\sqrt{x}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "2sqrt(x)",
+            "tex": "2 \\sqrt{x}"
+          },
+          {
+            "say": "Put in the limits: at x = 1 it is 2, and at x = 0 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "2",
+            "tex": "2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(1/(x*ln(x)^2), e, inf)",
+      "result": {
+        "typed": "\\int_{e}^{\\infty} \\frac{1}{x \\ln^{2}\\left(x\\right)} \\, dx",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Substitute u = ln(x). Its derivative gives du = dx/x.",
+            "text": "integrate(1/u^2, u)",
+            "tex": "\\int \\frac{1}{u^{2}} \\, du"
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "u^(-2)",
+            "tex": "u^{-2}"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "-1/u",
+            "tex": "-\\frac{1}{u}"
+          },
+          {
+            "say": "Put ln(x) back in for u.",
+            "text": "-1/ln(x)",
+            "tex": "-\\frac{1}{\\ln\\left(x\\right)}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "-1/ln(x)",
+            "tex": "-\\frac{1}{\\ln\\left(x\\right)}"
+          },
+          {
+            "say": "Put in the limits: toward x = inf it goes to 0, and at x = e it is -1."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(x*(x - ln(x)))",
+      "result": {
+        "typed": "\\int x \\left(x - \\ln\\left(x\\right)\\right) \\, dx",
+        "text": "x^3/3 - x^2*ln(x)/2 + x^2/4 + C",
+        "tex": "\\frac{x^{3}}{3} - \\frac{x^{2} \\ln\\left(x\\right)}{2} + \\frac{x^{2}}{4} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = x - ln(x). So f' = 1 and g = x^2/2 - x*ln(x) + x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*(x^2/2 - x*ln(x) + x) - integrate(x^2/2 - x*ln(x) + x, x)",
+            "tex": "x \\left(\\frac{x^{2}}{2} - x \\ln\\left(x\\right) + x\\right) - \\int \\left(\\frac{x^{2}}{2} - x \\ln\\left(x\\right) + x\\right) \\, dx"
+          },
+          {
+            "say": "Go term by term. x^2/2 + x becomes x^3/6 + x^2/2."
+          },
+          {
+            "say": "Read this as f*g' with f = ln(x) and g' = x. So f' = 1/x and g = x^2/2."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x^2*ln(x)/2 - integrate(x/2, x)",
+            "tex": "\\frac{x^{2} \\ln\\left(x\\right)}{2} - \\int \\frac{x}{2} \\, dx"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "x^2/4",
+            "tex": "\\frac{x^{2}}{4}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x^2*ln(x)/2 - x^2/4",
+            "tex": "\\frac{x^{2} \\ln\\left(x\\right)}{2} - \\frac{x^{2}}{4}"
+          },
+          {
+            "say": "The factor -1 in front stays.",
+            "text": "x^2/4 - x^2*ln(x)/2",
+            "tex": "\\frac{x^{2}}{4} - \\frac{x^{2} \\ln\\left(x\\right)}{2}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "x^3/6 - x^2*ln(x)/2 + 3x^2/4",
+            "tex": "\\frac{x^{3}}{6} - \\frac{x^{2} \\ln\\left(x\\right)}{2} + \\frac{3x^{2}}{4}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x^3/3 - x^2*ln(x)/2 + x^2/4",
+            "tex": "\\frac{x^{3}}{3} - \\frac{x^{2} \\ln\\left(x\\right)}{2} + \\frac{x^{2}}{4}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(tan(x)^4)",
+      "result": {
+        "typed": "\\int \\tan^{4}\\left(x\\right) \\, dx",
+        "text": "x + tan(x)^3/3 - tan(x) + C",
+        "tex": "x + \\frac{\\tan^{3}\\left(x\\right)}{3} - \\tan\\left(x\\right) + C",
+        "steps": [
+          {
+            "say": "tan(u)^2 is 1/cos(u)^2 - 1.",
+            "text": "tan(x)^2/cos(x)^2 - tan(x)^2",
+            "tex": "\\frac{\\tan^{2}\\left(x\\right)}{\\cos^{2}\\left(x\\right)} - \\tan^{2}\\left(x\\right)"
+          },
+          {
+            "say": "Substitute u = tan(x). Its derivative gives du = dx/cos(x)^2.",
+            "text": "integrate(u^2, u)",
+            "tex": "\\int u^{2} \\, du"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "u^3/3",
+            "tex": "\\frac{u^{3}}{3}"
+          },
+          {
+            "say": "Put tan(x) back in for u.",
+            "text": "tan(x)^3/3",
+            "tex": "\\frac{\\tan^{3}\\left(x\\right)}{3}"
+          },
+          {
+            "say": "tan(u)^2 is 1/cos(u)^2 - 1.",
+            "text": "1/cos(x)^2 - 1",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)} - 1"
+          },
+          {
+            "say": "Go term by term. -1 becomes -x."
+          },
+          {
+            "say": "The derivative of tan(x) is 1/cos(x)^2, so this is the way back.",
+            "text": "tan(x)",
+            "tex": "\\tan\\left(x\\right)"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "tan(x) - x",
+            "tex": "\\tan\\left(x\\right) - x"
+          },
+          {
+            "say": "The factor -1 in front stays.",
+            "text": "x - tan(x)",
+            "tex": "x - \\tan\\left(x\\right)"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "x + tan(x)^3/3 - tan(x)",
+            "tex": "x + \\frac{\\tan^{3}\\left(x\\right)}{3} - \\tan\\left(x\\right)"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(sin(x)^2/cos(x)^2)",
+      "result": {
+        "typed": "\\int \\frac{\\sin^{2}\\left(x\\right)}{\\cos^{2}\\left(x\\right)} \\, dx",
+        "text": "tan(x) - x + C",
+        "tex": "\\tan\\left(x\\right) - x + C",
+        "steps": [
+          {
+            "say": "sin(u)^2 is 1 - cos(u)^2.",
+            "text": "1/cos(x)^2 - 1",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)} - 1"
+          },
+          {
+            "say": "Go term by term. -1 becomes -x."
+          },
+          {
+            "say": "The derivative of tan(x) is 1/cos(x)^2, so this is the way back.",
+            "text": "tan(x)",
+            "tex": "\\tan\\left(x\\right)"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "tan(x) - x",
+            "tex": "\\tan\\left(x\\right) - x"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "limit(1/ln(x), x, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{1}{\\ln\\left(x\\right)}, x, \\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Values on the way there: 0.4342945 at x = 10; 0.2171472 at x = 100; 0.1447648 at x = 1000; 0.1085736 at x = 10000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(1/tan(x), x, pi/2)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{1}{\\tan\\left(x\\right)}, x, \\frac{\\pi}{2}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Values on the way there: -0.1003347 at x = 1.670796327; -0.01000033 at x = 1.580796327; -0.001 at x = 1.571796327."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sinh(-1)",
+      "result": {
+        "typed": "\\sinh\\left(-1\\right)",
+        "text": "-sinh(1)",
+        "tex": "-\\sinh\\left(1\\right)",
+        "decimal": "-1.175201194"
+      }
+    },
+    {
+      "line": "tanh(-x)",
+      "result": {
+        "typed": "\\tanh\\left(-x\\right)",
+        "text": "-tanh(x)",
+        "tex": "-\\tanh\\left(x\\right)"
+      }
+    },
+    {
+      "line": "cosh(-x)",
+      "result": {
+        "typed": "\\cosh\\left(-x\\right)",
+        "text": "cosh(x)",
+        "tex": "\\cosh\\left(x\\right)"
       }
     }
   ],

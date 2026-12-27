@@ -19,6 +19,7 @@ from . import calculus as ca
 from . import derivatives as de
 from . import shape as sh
 from . import integrals as it
+from . import measures as me
 from . import limits as li
 from . import matrix as mx
 from . import numbers as nt
@@ -1561,6 +1562,21 @@ def t_rectangles(e, a, b, n, side=ONE):
     return Answer(*li.rectangles(_expr(e), _expr(a), _expr(b), _expr(n), _side(side, "left", "middle", "right")))
 
 
+def t_byparts(e, f, a=None, b=None):
+    if (a is None) != (b is None):
+        raise MathSyntaxError("Give both limits or none.", hint="An example: byparts(x*e^x, x, 0, 1).")
+    return Answer(*it.by_parts(*(None if v is None else _expr(v) for v in (e, f, a, b))))
+
+
+def _measure(tool):
+    """A tool that takes one or two functions, and the ends."""
+    return lambda *args: Answer(*tool(*map(_expr, args)))
+
+
+def _pieces(tool):
+    return lambda e, a, b, n: Answer(*tool(_expr(e), _expr(a), _expr(b), _int(n, "a whole number of pieces")))
+
+
 def t_taylor(e, at, order):
     e = _expr(e)
     return ca.taylor(e, al.pick_letter(e), _expr(at), _int(order))
@@ -2311,9 +2327,18 @@ TOOLS = (
     _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
     _t(4, "usub(expression, part, from, to)", "Integration by substitution, with a new letter for one part.", "usub(2x*cos(x^2), x^2)", t_usub, 1, 4),
     _t(4, "areabetween(expression, expression, from, to)", "The area between two curves. Without ends, from their first crossing to the last.", "areabetween(x + 2, x^2)", t_areabetween, 2, 4),
+    _t(4, "byparts(expression, part, from, to)", "Integration by parts. The part is what you take the derivative of.", "byparts(x*e^x, x)", t_byparts, 2, 4),
     _t(4, "avgvalue(expression, from, to)", "How high a function is on average.", "avgvalue(x^2, 0, 3)", t_avgvalue, 3),
     _t(4, "fromslope(derivative, at, value)", "The function with this derivative and this value at a place.", "fromslope(2x, 1, 5)", t_fromslope, 3),
     _t(4, "diffint(expression, letter, from, to)", "The derivative of an integral with a letter in its limits.", "diffint(sin(t^2), t, 0, x)", t_diffint, 4),
+    _t(4, "trapezoid(expression, from, to, pieces)", "The area from slanted strips, with a table of the heights.", "trapezoid(x^2, 0, 3, 6)", _pieces(me.trapezoids), 4),
+    _t(4, "simpson(expression, from, to, pieces)", "The area from arcs of parabolas, with a table of the heights.", "simpson(e^(-x^2), 0, 1, 4)", _pieces(me.simpson), 4),
+    _t(4, "volume(expression, expression, from, to)", "The solid you get when a shape spins around the x-axis. For a shape above the axis, one function is enough.", "volume(sqrt(x), 0, 4)", _measure(me.volume), 2, 4),
+    _t(4, "shells(expression, expression, from, to)", "The solid you get when a shape spins around the y-axis.", "shells(x^2, 0, 2)", _measure(me.shells), 2, 4),
+    _t(4, "arclength(expression, from, to)", "How long a curve is. Two functions of t work, too.", "arclength(x^(3/2), 0, 4)", _measure(me.arc_length), 3, 4),
+    _t(4, "surface(expression, from, to)", "The outside of the solid you get when a curve spins around the x-axis.", "surface(sqrt(x), 0, 2)", _measure(me.surface), 3),
+    _t(4, "centroid(expression, expression, from, to)", "Where a flat shape balances.", "centroid(4 - x^2, 0)", _measure(me.balance_point), 2, 4),
+    _t(4, "polararea(radius, from, to)", "The area inside a curve in polar coordinates.", "polararea(1 + cos(t), 0, 2pi)", _measure(me.polar_area), 3),
     _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),
     _t(4, "limit(expression, letter, value, side)", "What it gets close to.", "limit(sin(x)/x, x, 0)", t_limit, 2, 4),
     _t(4, "near(expression, value)", "A table of the values close to a place, from both sides.", "near(sin(x)/x, 0)", t_near, 2),

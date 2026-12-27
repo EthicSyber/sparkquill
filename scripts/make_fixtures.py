@@ -1214,6 +1214,13 @@ avgvalue(x^2, 0, 3) | avgvalue(sin(x), 0, 2pi) | avgvalue(1/x, -1, 1) | avgvalue
 fromslope(2x, 1, 5) | fromslope(1/x, 1, 2) | fromslope(1/x, 0, 2) | fromslope(e^(-x^2), 0, 1)
 diffint(cos(t^3), t, 0, x^2) | diffint(e^(t^2), t, x, 4) | diffint(1/t, t, x, 2x)
 solve(atan(x^2 + 1)*ln(sin(x)) = cos(x))
+byparts(x*e^x, x) | byparts(x^2*ln(x), ln(x)) | byparts(x*cos(x), x, 0, pi) | byparts(x*e^x) | byparts(ln(x), 1, e)
+trapezoid(x^2, 0, 3, 6) | trapezoid(x, 0, 4, 2) | simpson(e^(-x^2), 0, 1, 4) | simpson(x^3, 0, 2, 3) | simpson(1/x, 1, 2, 4) | trapezoid(1/x, 0, 1, 4)
+volume(sqrt(x), 0, 4) | volume(x, x^2) | volume(1/x, 1, inf) | volume(x, x^2 - 1) | shells(x^2, 0, 2) | shells(x, x^2, 0, 1) | shells(x^2, -1, 1)
+arclength(cosh(x), 0, 1) | arclength(2x^(3/2)/3, 0, 3) | arclength(cos(t), sin(t), 0, 2pi) | arclength(sin(x), 0, pi) | surface(sqrt(x), 0, 2) | surface(x, -1, 1)
+centroid(4 - x^2, 0) | centroid(x, x^2) | centroid(x^2, 0, 2) | polararea(1 + cos(t), 0, 2pi) | polararea(2cos(t), 0, pi)
+integrate(1/x^2, 1, inf) | integrate(1/x, 1, inf) | integrate(1/sqrt(x), 0, 1) | integrate(1/(x*ln(x)^2), e, inf) | integrate(x*(x - ln(x))) | integrate(tan(x)^4) | integrate(sin(x)^2/cos(x)^2)
+limit(1/ln(x), x, inf) | limit(1/tan(x), x, pi/2) | sinh(-1) | tanh(-x) | cosh(-x)
 """
 
 #: (typed, right, form, tolerance)

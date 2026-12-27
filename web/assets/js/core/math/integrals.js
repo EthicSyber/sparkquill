@@ -18,7 +18,7 @@ import { HALF, MINUS, ONE, TWO, ZERO, add, compileReal, decimal, div, evalf, exp
 import { Q, sortBy } from './rational.js';
 import { toText } from './syntax.js';
 import { apart } from './systems.js';
-import { inRange, putTogether } from './trig.js';
+import { inRange, putTogether, takeApart } from './trig.js';
 
 const MAX_STEPS = 40;
 const MAX_DEPTH = 5;
@@ -26,6 +26,7 @@ const MAX_TRIES = 60;
 const MULTIPLY_UP_TO = 6; // polynomials up to this degree are multiplied out
 const NAMES = 'uvwpqrsmnk'; // for the inside of a function, one for each level
 const [LOOK, LOOKS] = [20, 997]; // how far and how closely to look for crossings that have no exact form
+const FAR = 7; // and how far out to compare, in powers of 10, when a limit is infinity
 const NOT_THERE = 'The function has no value somewhere between the limits, so this integral does not exist.';
 const Q0 = new Q(0);
 const Q1 = new Q(1);
@@ -142,6 +143,24 @@ function rewritten(e, words, x, way) {
   return inner && found(inner.value, 'rewrite', words, e, inner);
 }
 
+/** A sine and a cosine of the same angle, each with a whole number as its exponent. */
+function isPair(fs) {
+  const names = fs.map(([b]) => b.kind === 'f' && b.name);
+  return fs.length === 2 && names.includes('sin') && names.includes('cos') && fs[0][0].args[0].key === fs[1][0].args[0].key && fs.every(([, p]) => isInt(p));
+}
+
+/** `1/(sin(x)*cos(x))` and `sin(x)^2/cos(x)`. */
+function fractionOfWaves(e, fs, x, way) {
+  const isLow = (p) => p.q.n < 0n && p.q.n >= -8n;
+  if (fs.every(([, p]) => isLow(p))) {
+    return rewritten(add(...fs.map(([b]) => mul(e, power(b, TWO)))), 'The 1 on top is sin(u)^2 + cos(u)^2.', x, way);
+  }
+  const [[b, n], [low, m]] = fs[0][1].q.n > 0n ? fs : [fs[1], fs[0]];
+  if (!isLow(m) || n.q.n <= 0n || n.q.n > 8n || n.q.n % 2n) return null;
+  const rest = power(sub(ONE, power(low, TWO)), num(n.q.n / 2n));
+  return rewritten(expand(mul(rest, power(low, m))), `${b.name}(u)^2 is 1 - ${low.name}(u)^2.`, x, way);
+}
+
 /** Powers and products of sines, cosines and tangents, written in another way first. */
 function waves(e, x, way) {
   const isWave = (f) => f.kind === 'f' && (f.name === 'sin' || f.name === 'cos');
@@ -162,6 +181,10 @@ function waves(e, x, way) {
     }
   }
   const fs = factorsOf(e).map((f) => (f.kind === '^' ? f.args : [f, ONE]));
+  const isMixed = fs.length > 1 && fs.every(([b, p]) => b.kind === 'f' && ['sin', 'cos', 'tan'].includes(b.name) && isInt(p));
+  if (isMixed && fs.some(([b]) => b.name === 'tan')) return rewritten(withoutTangents(e), 'tan(u) is sin(u)/cos(u).', x, way);
+  const below = isPair(fs) && fractionOfWaves(e, fs, x, way);
+  if (below) return below;
   if (!fs.every(([b, p]) => isWave(b) && isSmall(p, 1n))) return null;
   const odd = fs.find(([, p]) => p.q.n % 2n);
   if (fs.length === 2 && odd && fs[0][0].args[0].key === fs[1][0].args[0].key) {
@@ -180,6 +203,89 @@ const withoutTangents = (e) => {
   for (const t of walk(e)) if (t.kind === 'f' && t.name === 'tan') changes[t.key] = div(fn('sin', t.args[0]), fn('cos', t.args[0]));
   return subs(e, changes);
 };
+
+/** `1/cos(u)^3` and the like: integration by parts lowers the power by 2. */
+function lower(e, x, way) {
+  if (e.kind !== '^' || e.args[0].kind !== 'f' || !['sin', 'cos'].includes(e.args[0].name) || !isInt(e.args[1])) return null;
+  const [b, p] = e.args;
+  const n = -p.q.n;
+  const a = n >= 3n && n <= 12n ? linear(b.args[0], x) : null;
+  if (!a) return null;
+  const other = b.name === 'cos' ? fn('sin', b.args[0]) : neg(fn('cos', b.args[0]));
+  const first = div(mul(other, power(b, num(1n - n))), mul(a, num(n - 1n)));
+  const k = num(n - 2n, n - 1n);
+  const rest = power(b, num(2n - n));
+  const inner = plan(rest, x, way.deeper());
+  return inner && found(add(first, mul(k, inner.value)), 'lower', first, k, rest, inner);
+}
+
+const isRoot = (f) => f.kind === '^' && isNum(f.args[1]) && f.args[1].q.d === 2n;
+
+/** What to put in place of `front*x/side`, for each of the three triangles, and the way back. */
+function triangleFor(cs, side, front, name, x, plain) {
+  const w = sym(name);
+  const [s, c] = [fn('sin', w), fn('cos', w)];
+  const size = div(side, front);
+  const long = mul(front, sym(x));
+  const t = div(long, side);
+  if (cs[2].sign < 0) {
+    return { place: mul(size, s), other: mul(side, c), step: mul(size, c), sine: t, cosine: div(plain, side), angle: fn('asin', t) };
+  }
+  if (cs[0].sign > 0) {
+    const step = div(size, power(c, TWO));
+    return { place: div(mul(size, s), c), other: div(side, c), step, sine: div(long, plain), cosine: div(side, plain), angle: fn('atan', t) };
+  }
+  const step = div(mul(size, s), power(c, TWO));
+  const [cosine, angle] = [power(t, MINUS), fn('acos', power(fn('abs', t), MINUS))];
+  return { place: div(size, c), other: div(mul(side, s), c), step, sine: div(plain, long), cosine, angle };
+}
+
+/** `sqrt(a^2 - x^2)` and the like, times a power of the letter: the root is a side of a right triangle. */
+function triangle(e, x, way) {
+  const fs = factorsOf(e);
+  const root = fs.find((f) => isRoot(f) && f.args[0].kind === '+');
+  const cs = root && polyOf(root.args[0], x);
+  if (!cs || cs.length !== 3 || fs.some((f) => f !== root && !coefficients(f, x) && !isPower(f, x))) return null;
+  const others = fs.filter((f) => f !== root);
+  const [inside, half] = root.args;
+  const name = way.letter;
+  const w = sym(name);
+  if (cs[1].sign) {
+    // complete the square first
+    const h = num(new Q(0).sub(cs[1]).div(new Q(2).mul(cs[2])));
+    const moved = { [x]: add(w, h) };
+    const under = power(expand(subs(inside, moved)), half);
+    return put(sub(sym(x), h), expand(mul(under, ...others.map((f) => subs(f, moved)))), x, way);
+  }
+  if (cs[0].sign <= 0 && cs[2].sign <= 0) return null;
+  const side = power(num(cs[0].abs()), HALF);
+  const front = power(num(cs[2].abs()), HALF);
+  const plain = power(inside, HALF);
+  const { place, other, step, sine, cosine, angle } = triangleFor(cs, side, front, name, x, plain);
+  const rest = simplify(mul(power(other, num(half.q.mul(new Q(2)))), step, ...others.map((f) => subs(f, { [x]: place }))));
+  const inner = plan(rest, name, way.deeper());
+  if (!inner) return null;
+  const [s, c] = [fn('sin', w), fn('cos', w)];
+  const [whole] = takeApart(inner.value);
+  let flat;
+  if (cs[2].sign < 0) {
+    // only one cosine, so that everything has the same root
+    const changes = {};
+    for (const t of walk(whole)) {
+      if (t.kind !== '^' || t.args[0].key !== c.key || !isInt(t.args[1]) || t.args[1].q.n <= 1n) continue;
+      const { n } = t.args[1].q;
+      changes[t.key] = mul(power(sub(ONE, power(s, TWO)), num(n / 2n)), power(c, num(n % 2n)));
+    }
+    flat = expand(subs(whole, changes));
+  } else {
+    // these logarithms are shorter without a number that goes into C
+    const [p, q] = [lnAbs(div(add(ONE, s), c)), lnAbs(div(sub(ONE, c), s))];
+    const [apartOne] = takeApart(subs(inner.value, { [p.key]: sym('#p'), [q.key]: sym('#q') }));
+    flat = subs(apartOne, { '#p': lnAbs(add(mul(front, sym(x)), plain)), '#q': lnAbs(div(sub(plain, side), sym(x))) });
+  }
+  const value = subs(withoutTangents(flat), { [s.key]: sine, [c.key]: cosine, [name]: angle });
+  return found(value, 'triangle', place, simplify(step), other, plain, rest, name, inner, simplify(sine), simplify(cosine), whole);
+}
 
 /** `e` over the derivative of `t`, with `u` for `t`, or null if `x` doesn't go away. */
 function swapIn(e, t, x, u) {
@@ -209,7 +315,7 @@ function swapIn(e, t, x, u) {
     if (has(rest, x)) rest = shorten(div(subs(e, changes), d));
     if (!has(rest, x)) break;
   }
-  if (has(rest, x) && moving.length && moving[0].key === x) rest = subs(rest, { [x]: back });
+  if (has(rest, x) && moving.length === 1 && moving[0].key === x) rest = subs(rest, { [x]: back });
   if (has(rest, x)) return null;
   const flat = termsOf(expand(rest));
   return flat.length <= MULTIPLY_UP_TO + 1 && flat.every((s) => isPower(s, u.key)) ? expand(rest) : rest;
@@ -314,7 +420,7 @@ function search(e, x, way) {
     const inner = plan(rest, x, way);
     return inner && found(mul(front, inner.value), 'factor', front, rest, inner);
   }
-  const known = table(e, x);
+  const known = (isRoot(e) && e.args[1].key === '1/2' && triangle(e, x, way)) || table(e, x) || lower(e, x, way);
   if (known) return known;
   const list = swaps(e, x, sym(way.letter));
   const easy = easySwap(ONE, list, x, way);
@@ -327,14 +433,14 @@ function search(e, x, way) {
       return inner && found(inner.value, 'expand', flat, inner);
     }
   }
-  const out = rational(e, x) || waves(e, x, way) || firstPut(list, x, way) || byParts(e, x, way);
+  const out = rational(e, x) || waves(e, x, way) || firstPut(list, x, way) || triangle(e, x, way) || partsOf(e, x, way);
   if (out || flat.kind !== '+') return out;
   const inner = plan(flat, x, way.deeper());
   return inner && found(inner.value, 'expand', flat, inner);
 }
 
 /** A logarithm, an inverse function or a polynomial, times something with a known integral. */
-function byParts(e, x, way) {
+function partsOf(e, x, way) {
   const fs = factorsOf(e);
   for (const first of ['ln', 'log', 'asin', 'acos', 'atan', 'poly']) {
     for (const f of fs) {
@@ -442,6 +548,13 @@ function tidy(value, e, x) {
   const out = termsOf(e).every((t) => isPower(t, x)) ? expand(value) : simplify(value);
   const sure = {};
   for (const t of walk(out)) if (t.kind === 'f' && t.name === 'abs' && isAboveZero(t.args[0], x)) [sure[t.key]] = t.args;
+  for (const t of walk(out)) {
+    // a square that was completed is multiplied out again under a root
+    const isSquare = (v) => v.kind === '^' && v.args[0].kind === '+';
+    if (isRoot(t) && termsOf(t.args[0]).some((v) => isSquare(splitCoef(v)[1])) && coefficients(t.args[0], x)) {
+      sure[t.key] = power(expand(t.args[0]), t.args[1]);
+    }
+  }
   return Object.keys(sure).length ? subs(out, sure) : out;
 }
 
@@ -522,6 +635,16 @@ function explain(e, way, x, names) {
         ['Put it together.', value],
       ];
     }
+    case 'lower': {
+      const [first, k, rest, inner] = parts;
+      return [
+        ['Integration by parts lowers the power by 2:', ['add', treeOf(first), times(treeOf(k), integralOf(rest, x))]],
+        ...explain(rest, inner, x, names),
+        ['Put it together.', value],
+      ];
+    }
+    case 'triangle':
+      return explainTriangle(parts, x, names, value);
     case 'twice':
       return [['Integration by parts, done twice, brings the same integral back. Solve for it.', value]];
     case 'apart': {
@@ -569,6 +692,22 @@ function explainSwap([t, inside, name, inner], x, names, value) {
   return [substitute(t, rest, u, x), ...explain(rest, renamed(inner, { [name]: u }), u, names.slice(1)), [`Put ${say(t)} back in for ${u}.`, value]];
 }
 
+function explainTriangle([place, step, other, plain, inside, name, inner, sine, cosine, whole], x, names, value) {
+  const w = names.includes('w') ? 'w' : names[0];
+  const seen = { [name]: w };
+  const show = (e) => say(shown(e, seen));
+  const rest = shown(inside, seen);
+  const isWave = (t) => t.kind === 'f' && (t.name === 'sin' || t.name === 'cos');
+  const isDouble = [...walk(inner.value)].some((t) => isWave(t) && t.args[0].key !== name);
+  const start = `The root is a side of a right triangle. Substitute ${x} = ${show(place)}. Then d${x} = ${show(step)}*d${w}`;
+  return [
+    [`${start}, and ${say(plain)} becomes ${show(simplify(other))}.`, integralOf(rest, w)],
+    ...explain(rest, renamed(inner, seen), w, names.replace(w, '')),
+    ...(isDouble ? [['Take the double angles apart.', treeOf(shown(whole, seen))]] : []),
+    [`In the triangle, sin(${w}) = ${say(sine)} and cos(${w}) = ${say(cosine)}. Put them back in.`, value],
+  ];
+}
+
 const freeNames = (e) => [...NAMES].filter((n) => !has(e, n)).join('');
 
 function howTo(e, f, way, x) {
@@ -587,6 +726,16 @@ function endOf(f, x, at, side) {
   return [near, `toward ${x} = ${say(at)} it goes to ${say(near)}`];
 }
 
+/** `ln(2)` for `-ln(1/2)`. */
+function upright(e) {
+  const turned = termsOf(e).map((t) => {
+    const [c, log] = splitCoef(t);
+    const turn = c.sign < 0 && log.kind === 'f' && log.name === 'ln' && isNum(log.args[0]) && log.args[0].q.cmp(Q1) < 0;
+    return turn ? mul(num(c.abs()), fn('ln', power(log.args[0], MINUS))) : t;
+  });
+  return add(...turned);
+}
+
 /** The exact integral from `a` to `b` with its steps, checked against a numeric one. */
 export function definite(e, x, a, b) {
   const made = attempt(() => backwards(e, x), MathUnsolvedError);
@@ -599,10 +748,11 @@ export function definite(e, x, a, b) {
   const [low, one] = endOf(f, x, a, 1);
   const [high, two] = endOf(f, x, b, -1);
   if (isEndless(low) || isEndless(high)) throw new MathDomainError('This integral does not settle on a value: it grows without end.');
-  const out = simplify(sub(high, low));
+  const out = upright(simplify(sub(high, low)));
   // a polynomial has a value everywhere
   if (![out, a, b].some((v) => letters(v).length) && !coefficients(e, x)) {
-    const guess = attempt(() => quad(compileReal(e), x, evalf(a), evalf(b)), MathDomainError, MathConvergenceError);
+    let guess = attempt(() => quad(compileReal(e), x, evalf(a), evalf(b)), MathDomainError, MathConvergenceError);
+    if (guess === null && isRightInside(e, f, x, a, b)) guess = evalf(out);
     if (guess === null || Math.abs(guess - evalf(out)) > 1e-4 * Math.max(1, Math.abs(guess))) throw new MathDomainError(NOT_THERE);
   }
   const steps = howTo(e, f, way, x);
@@ -616,6 +766,22 @@ export function definite(e, x, a, b) {
       ['Subtract the value at the lower limit from the one at the upper limit.', treeOf(out)],
     ],
   ];
+}
+
+/** Whether the antiderivative fits everywhere but at the very ends, where a function such as 1/sqrt(1 - x^2) may have no value. */
+function isRightInside(e, f, x, a, b) {
+  const [low, high] = [evalf(a), evalf(b)].sort((p, q) => p - q);
+  if (low === -Infinity) return false;
+  let spots = [low + (high - low) * 1e-4, high - (high - low) * 1e-4];
+  if (high === Infinity) spots = [low + 1e-4, ...Array.from({ length: FAR }, (_, k) => low + 10 ** k)]; // a long way, in pieces that get longer
+  const works = () => {
+    const [run, height] = [compileReal(f), compileReal(e)];
+    return spots.slice(1).every((q, i) => {
+      const gain = run({ [x]: q }) - run({ [x]: spots[i] });
+      return Math.abs(quad(height, x, spots[i], q) - gain) <= 1e-6 * Math.max(1, Math.abs(gain));
+    });
+  };
+  return attempt(works, MathDomainError, MathConvergenceError) || false;
 }
 
 /** Splits the integral where the inside of an absolute value is 0. */
@@ -663,6 +829,30 @@ const plusC = (f) => {
 export function antiderivative(e, x) {
   const [f, way] = backwards(e, x);
   return [plusC(f), howTo(e, f, way, x), 'C is any number.', null];
+}
+
+/** Integration by parts with the factor to take the derivative of. The rest is read as g'. */
+export function byParts(e, f, a = null, b = null) {
+  const x = pickLetter(e);
+  if (!has(f, x)) throw new MathDomainError(`The part to take the derivative of needs an ${x}.`, { hint: 'An example: byparts(x*e^x, x).' });
+  const other = simplify(div(e, f));
+  const inner = plan(other, x);
+  if (!inner) {
+    throw new MathUnsolvedError(`SparkQuill can't find an antiderivative of the rest, ${say(other)}.`, { hint: 'Take the derivative of another part.' });
+  }
+  const g = tidy(inner.value, other, x);
+  const left = simplify(mul(g, diff(f, x)));
+  const steps = [
+    said(`Read this as f*g' with f = ${say(f)} and g' = ${say(other)}. So f' = ${say(simplify(diff(f, x)))} and g = ${say(g)}.`),
+    ["Integration by parts gives f*g minus the integral of f'*g:", ['add', treeOf(mul(f, g)), ['neg', integralOf(left, x)]]],
+  ];
+  const [out] = backwards(e, x);
+  const rest = attempt(() => backwards(expand(left), x), MathUnsolvedError);
+  if (rest) steps.push(...howTo(expand(left), ...rest, x), ['Put it together.', treeOf(out)]);
+  else steps.push(['This choice makes it harder. Another one leads to:', treeOf(out)]);
+  if (!a || !b) return [plusC(out), steps, 'C is any number.', null];
+  const [value, more] = definite(e, x, a, b);
+  return [value, [...steps, ...more.slice(-2)], '', null];
 }
 
 /** The inside of a single function of `a*x + b`. */
@@ -737,10 +927,12 @@ function crossings(d, x, a, b) {
   return out;
 }
 
-function partBetween(d, x, p, q) {
+export function partBetween(d, x, p, q) {
   const exact = isFloat(p) || isFloat(q) ? null : attempt(() => definite(d, x, p, q)[0], MathUnsolvedError);
   return exact ?? quad(compileReal(d), x, sizeOf(p), sizeOf(q));
 }
+
+export const totalOf = (parts) => (parts.some(isFloat) ? parts.reduce((sum, v) => sum + sizeOf(v), 0) : simplify(add(...parts)));
 
 const needsNumbers = (a, b, example) => {
   if ([a, b].some((v) => letters(v).length || isEndless(v)) || sameValue(a, b)) {
@@ -749,14 +941,18 @@ const needsNumbers = (a, b, example) => {
   return evalf(a) < evalf(b) ? [a, b] : [b, a];
 };
 
-/** The area between two curves, always counted as positive. Without ends, it is between the outer places where they cross. */
-export function areaBetween(f, g, a = null, b = null) {
+/**
+ * The letter, and `[from, to, upper, lower]` for each stretch where one curve stays above the other.
+ * Without ends, it is between the outer places where they cross.
+ */
+export function piecesBetween(f, g, a, b, example) {
   const d = simplify(sub(f, g));
   if (isZero(d)) throw new MathDomainError('Both curves are the same, so there is no area between them.');
-  const x = pickLetter(has(f, 'x') || has(g, 'x') ? add(f, mul(num(2), g)) : d);
+  const both = add(f, mul(num(2), g));
+  const x = letters(both).length ? pickLetter(has(f, 'x') || has(g, 'x') ? both : d) : 'x';
   const other = letters(d).length > 1 && letters(d).find((v) => v !== x);
   if (other) throw new MathDomainError(`The value of ${other} is not known.`, { hint: 'Put a number in its place.' });
-  const ends = a && b && needsNumbers(a, b, 'areabetween(x^2, 0, 0, 3)');
+  const ends = a && b && needsNumbers(a, b, example);
   const zeros = has(d, x) ? crossings(d, x, a, b) : new Solutions(x);
   let spots;
   if (ends) {
@@ -765,7 +961,7 @@ export function areaBetween(f, g, a = null, b = null) {
   } else {
     spots = zeros.periodic ? [] : [...zeros.exact, ...zeros.rounded];
     if (spots.length < 2) {
-      throw new MathDomainError("The curves don't enclose anything between two crossings.", { hint: 'Give the two ends: areabetween(x^2, 0, 0, 3).' });
+      throw new MathDomainError("The curves don't enclose anything between two crossings.", { hint: `Give the two ends: ${example}.` });
     }
   }
   spots = sortBy(spots, (v) => [sizeOf(v)]);
@@ -775,27 +971,36 @@ export function areaBetween(f, g, a = null, b = null) {
   const turns = signs.map((s, i) => i).filter((i) => i && signs[i] !== signs[i - 1]);
   const cuts = [spots[0], ...turns.map((i) => spots[i]), spots.at(-1)];
   const ups = [signs[0], ...turns.map((i) => signs[i])];
+  return [x, ups.map((up, i) => [cuts[i], cuts[i + 1], ...(up ? [f, g] : [g, f])])];
+}
+
+export function crossingSteps(pieces, given) {
+  const starts = pieces.map(([p]) => p);
+  const cuts = given ? starts.slice(1) : [...starts, pieces.at(-1)[1]];
+  return cuts.length ? [['The curves cross at these places:', ['seq', ...cuts.map(treeFor)]]] : [];
+}
+
+/** The area between two curves, always counted as positive. Without ends, it is between the outer places where they cross. */
+export function areaBetween(f, g, a = null, b = null) {
+  const [x, pieces] = piecesBetween(f, g, a, b, 'areabetween(x^2, 0, 0, 3)');
   const called = (e) => (isZero(e) ? 'the x-axis' : say(e));
-  const crossed = ends ? cuts.slice(1, -1) : cuts;
-  const steps = crossed.length ? [['The curves cross at these places:', ['seq', ...crossed.map(treeFor)]]] : [];
+  const steps = crossingSteps(pieces, Boolean(a));
   const rows = [];
-  const parts = ups.map((up, i) => {
-    const [p, q] = [cuts[i], cuts[i + 1]];
-    const height = up ? d : neg(d);
+  const parts = pieces.map(([p, q, top, low]) => {
+    const height = simplify(sub(top, low));
     const value = partBetween(height, x, p, q);
-    const [top, low] = up ? [f, g] : [g, f];
     rows.push([say(p), say(q), called(top), say(value)]);
     const words = `From ${say(p)} to ${say(q)}, ${called(top)} is above ${called(low)}.`;
-    steps.push([`${words} Integrate the upper one minus the lower one, ${say(up ? d : simplify(height))}.`, treeFor(value)]);
+    steps.push([`${words} Integrate the upper one minus the lower one, ${say(height)}.`, treeFor(value)]);
     return value;
   });
-  const out = parts.some(isFloat) ? parts.reduce((sum, v) => sum + sizeOf(v), 0) : simplify(add(...parts));
+  const out = totalOf(parts);
   let note = '';
   if (parts.length > 1) {
     steps.push(['Add the parts.', treeFor(out)]);
     if (!isFloat(out)) {
       const less = isZero(g) ? '' : ` - ${g.kind === '+' ? `(${say(g)})` : say(g)}`;
-      const signed = simplify(add(...parts.map((v, i) => (ups[i] ? v : neg(v)))));
+      const signed = simplify(add(...parts.map((v, i) => (pieces[i][2] === f ? v : neg(v)))));
       note = `The integral of ${say(f)}${less} counts what is below as negative, so it is ${say(signed)}.`;
     }
   }

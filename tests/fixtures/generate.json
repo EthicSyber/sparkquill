@@ -50325,9 +50325,3746 @@
       "explanation": "Until $`t = 2`$ you walk 4 m forward, and then 16 m back. Both count."
     },
     {
-      "id": "angle-letter-t-9e37f0ab",
+      "id": "itg-exp-t-9e37f0ab",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 13) = 180`$",
+      "prompt": "What is this integral?\n\n$`\\int (3x - 7)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(3x - 10)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`3x - 7`$ gets the derivative, and $`e^x`$ stays as it is: $`(3x - 7)e^x - \\int 3e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-t-3c6f6a5c",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (-x - 8)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(-x - 7)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`-x - 8`$ gets the derivative, and $`e^x`$ stays as it is: $`(-x - 8)e^x - \\int -e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-t-daa6e40d",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (2x - 7)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(2x - 9)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`2x - 7`$ gets the derivative, and $`e^x`$ stays as it is: $`(2x - 7)e^x - \\int 2e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-t-78de5dbe",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (-2x - 6)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(-2x - 4)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`-2x - 6`$ gets the derivative, and $`e^x`$ stays as it is: $`(-2x - 6)e^x - \\int -2e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-c-9e37f0ab",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (3x - 7)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3x - 4)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3x - 10)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3x - 7)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3x - 1)e^x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`3x - 7`$ gets the derivative, and $`e^x`$ stays as it is: $`(3x - 7)e^x - \\int 3e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-c-3c6f6a5c",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (-x - 8)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-x - 7)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-x - 9)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2x - 8)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-x - 10)e^x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`-x - 8`$ gets the derivative, and $`e^x`$ stays as it is: $`(-x - 8)e^x - \\int -e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-c-daa6e40d",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (2x - 7)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4x - 7)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2x - 9)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2x - 7)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2x - 3)e^x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`2x - 7`$ gets the derivative, and $`e^x`$ stays as it is: $`(2x - 7)e^x - \\int 2e^x \\, dx`$."
+    },
+    {
+      "id": "itg-exp-c-78de5dbe",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (-2x - 6)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4x - 6)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2x - 4)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2x - 2)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2x - 10)e^x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "By parts. $`-2x - 6`$ gets the derivative, and $`e^x`$ stays as it is: $`(-2x - 6)e^x - \\int -2e^x \\, dx`$."
+    },
+    {
+      "id": "itg-wave-t-9e37f10c",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int x\\sin x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-1x*cos(x) + sin(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-t-3c6f6abd",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 64x\\sin 4x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-16x*cos(4x) + 4sin(4x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin 4x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-t-daa6e46e",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 4x\\cos x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "4x*sin(x) + 4cos(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\cos x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-t-78de5e1f",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 16x\\sin 2x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-8x*cos(2x) + 4sin(2x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin 2x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-c-9e37f10c",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int x\\sin x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x\\cos x + \\sin x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-x\\cos x - \\sin x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-x\\cos x + \\sin x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-x\\cos x + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-c-3c6f6abd",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 64x\\sin 4x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16x\\cos 4x + 4\\sin 4x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16x\\cos 4x + 4\\sin 4x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-64x\\cos 4x + 4\\sin 4x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16x\\cos 4x - 4\\sin 4x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin 4x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-c-daa6e46e",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 4x\\cos x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x\\sin x + 4\\cos x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4x\\sin x + 4\\cos x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4x\\sin x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x\\sin x - 4\\cos x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\cos x`$ is integrated twice."
+    },
+    {
+      "id": "itg-wave-c-78de5e1f",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 16x\\sin 2x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8x\\cos 2x + 4\\sin 2x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8x\\cos 2x + 4\\sin 2x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8x\\cos 2x - 4\\sin 2x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8x\\cos 2x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. The $`x`$ gets the derivative and goes away, and $`\\sin 2x`$ is integrated twice."
+    },
+    {
+      "id": "itg-ln-t-9e37f16d",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 18x^2\\ln x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "6x^3*ln(x) - 2x^3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`18x^2`$ is integrated to $`6x^3`$. That leaves $`\\int 6x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-ln-t-3c6f6b1e",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 16x\\ln x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "8x^2*ln(x) - 4x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`16x`$ is integrated to $`8x^2`$. That leaves $`\\int 8x \\, dx`$."
+    },
+    {
+      "id": "itg-ln-t-daa6e4cf",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 108x^5\\ln x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "18x^6*ln(x) - 3x^6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`108x^5`$ is integrated to $`18x^6`$. That leaves $`\\int 18x^5 \\, dx`$."
+    },
+    {
+      "id": "itg-ln-t-78de5e80",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 36x^5\\ln x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "6x^6*ln(x) - x^6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`36x^5`$ is integrated to $`6x^6`$. That leaves $`\\int 6x^5 \\, dx`$."
+    },
+    {
+      "id": "itg-ln-c-9e37f16d",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 18x^2\\ln x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x^3\\ln x - 2x^3 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^3\\ln x + 2x^3 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x^3\\ln x - 2x^3 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6x^3\\ln x - 6x^3 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`18x^2`$ is integrated to $`6x^3`$. That leaves $`\\int 6x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-ln-c-3c6f6b1e",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 16x\\ln x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8x^2\\ln x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8x^2\\ln x - 4x^2 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8x^3\\ln x - 4x^2 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`16x`$ is integrated to $`8x^2`$. That leaves $`\\int 8x \\, dx`$."
+    },
+    {
+      "id": "itg-ln-c-daa6e4cf",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 108x^5\\ln x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18x^6\\ln x - 3x^6 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^6\\ln x - 3x^6 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18x^6\\ln x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18x^6\\ln x + 3x^6 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`108x^5`$ is integrated to $`18x^6`$. That leaves $`\\int 18x^5 \\, dx`$."
+    },
+    {
+      "id": "itg-ln-c-78de5e80",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 36x^5\\ln x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x^5 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^6\\ln x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^6\\ln x - x^6 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^6\\ln x - x^6 + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts. $`\\ln x`$ gets the derivative, and $`36x^5`$ is integrated to $`6x^6`$. That leaves $`\\int 6x^5 \\, dx`$."
+    },
+    {
+      "id": "itg-twice-t-9e37f1ce",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (x^2 + 2x - 5)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(x^2 - 5)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(x^2 + 2x - 5) - (2x + 2) + 2`$."
+    },
+    {
+      "id": "itg-twice-t-3c6f6b7f",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (3x^2 + x - 1)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(3x^2 - 5x + 4)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(3x^2 + x - 1) - (6x + 1) + 6`$."
+    },
+    {
+      "id": "itg-twice-t-daa6e530",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (x^2 - 2x + 2)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(x^2 - 4x + 6)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(x^2 - 2x + 2) - (2x - 2) + 2`$."
+    },
+    {
+      "id": "itg-twice-t-78de5ee1",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (3x^2 - x + 2)e^x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(3x^2 - 7x + 9)*e^x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(3x^2 - x + 2) - (6x - 1) + 6`$."
+    },
+    {
+      "id": "itg-twice-c-9e37f1ce",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (x^2 + 2x - 5)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x^2 + x - 6)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x^2 + 4x - 1)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^2 - 5)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x^2 + 2x - 5)e^x + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(x^2 + 2x - 5) - (2x + 2) + 2`$."
+    },
+    {
+      "id": "itg-twice-c-3c6f6b7f",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (3x^2 + x - 1)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3x^2 + 7x + 6)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3x^2 + x - 1)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3x^2 - 5x + 4)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3x^2 - 2x + 1)e^x + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(3x^2 + x - 1) - (6x + 1) + 6`$."
+    },
+    {
+      "id": "itg-twice-c-daa6e530",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (x^2 - 2x + 2)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x^2 - 4x + 4)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x^2 - 2x + 2)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^2 - 4x + 6)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x^2 + 2)e^x + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(x^2 - 2x + 2) - (2x - 2) + 2`$."
+    },
+    {
+      "id": "itg-twice-c-78de5ee1",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (3x^2 - x + 2)e^x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3x^2 - 7x + 9)e^x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3x^2 - 4x + 6)e^x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3x^2 - 7x + 2)e^x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3x^2 + 5x + 7)e^x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: $`(3x^2 - x + 2) - (6x - 1) + 6`$."
+    },
+    {
+      "id": "itg-odd-t-9e37f22f",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 12\\cos^3 x \\sin x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-3cos(x)^4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-odd-t-3c6f6be0",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 12\\cos^3 x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "12sin(x) - 4sin(x)^3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "Split off one cosine, and turn the other two around: $`\\cos^2 x = 1 - \\sin^2 x`$. Then $`u = \\sin x`$."
+    },
+    {
+      "id": "itg-odd-t-daa6e591",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 35\\cos^6 x \\sin x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-5cos(x)^7 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-odd-t-78de5f42",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 28\\cos^6 x \\sin x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-4cos(x)^7 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-odd-c-9e37f22f",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 12\\cos^3 x \\sin x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\cos^4 x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3\\cos^4 x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3\\sin^4 x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12\\cos^4 x + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-odd-c-3c6f6be0",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 12\\cos^3 x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\cos^4 x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12\\sin x + 4\\sin^3 x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12\\sin x + 4\\sin^3 x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\sin x - 4\\sin^3 x + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "Split off one cosine, and turn the other two around: $`\\cos^2 x = 1 - \\sin^2 x`$. Then $`u = \\sin x`$."
+    },
+    {
+      "id": "itg-odd-c-daa6e591",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 35\\cos^6 x \\sin x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-35\\cos^7 x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5\\sin^7 x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5\\cos^6 x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5\\cos^7 x + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-odd-c-78de5f42",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 28\\cos^6 x \\sin x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\cos^7 x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4\\cos^6 x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-28\\cos^7 x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4\\cos^7 x + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = \\cos x`$, the $`\\sin x`$ is minus its slope, so it's a power of u."
+    },
+    {
+      "id": "itg-even-t-9e37f290",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\pi} 6\\cos^2 3x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3pi"
+      ],
+      "match": "math",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`6 \\cdot \\frac{1}{2} \\cdot \\pi`$."
+    },
+    {
+      "id": "itg-even-t-3c6f6c41",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\pi} 2\\cos^2 4x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "pi"
+      ],
+      "match": "math",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`2 \\cdot \\frac{1}{2} \\cdot \\pi`$."
+    },
+    {
+      "id": "itg-even-t-daa6e5f2",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{3\\pi} 12\\sin^2 2x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "18pi"
+      ],
+      "match": "math",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`12 \\cdot \\frac{1}{2} \\cdot 3\\pi`$."
+    },
+    {
+      "id": "itg-even-t-78de5fa3",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{2\\pi} 14\\sin^2 4x \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "14pi"
+      ],
+      "match": "math",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`14 \\cdot \\frac{1}{2} \\cdot 2\\pi`$."
+    },
+    {
+      "id": "itg-even-c-9e37f290",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\pi} 6\\cos^2 3x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`6 \\cdot \\frac{1}{2} \\cdot \\pi`$."
+    },
+    {
+      "id": "itg-even-c-3c6f6c41",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\pi} 2\\cos^2 4x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`2 \\cdot \\frac{1}{2} \\cdot \\pi`$."
+    },
+    {
+      "id": "itg-even-c-daa6e5f2",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{3\\pi} 12\\sin^2 2x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`12 \\cdot \\frac{1}{2} \\cdot 3\\pi`$."
+    },
+    {
+      "id": "itg-even-c-78de5fa3",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{2\\pi} 14\\sin^2 4x \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "The square of a wave is $`\\frac{1}{2}`$ on average, and the square makes whole waves here. So it's $`14 \\cdot \\frac{1}{2} \\cdot 2\\pi`$."
+    },
+    {
+      "id": "itg-arc-t-9e37f2f1",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{1}{\\sqrt{9 - x^2}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "arcsin(x/3) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 3\\sin w`$, only $`w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-t-3c6f6ca2",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3}{\\sqrt{9 - x^2}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3arcsin(x/3) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 3\\sin w`$, only $`3w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-t-daa6e653",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3}{\\sqrt{36 - x^2}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3arcsin(x/6) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 6\\sin w`$, only $`3w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-t-78de6004",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{72}{x^2 + 64} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "9arctan(x/8) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 8\\tan w`$, only $`9w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-c-9e37f2f1",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{1}{\\sqrt{9 - x^2}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\arcsin \\frac{x}{3} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\arcsin \\frac{x}{3} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\arcsin x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\arctan \\frac{x}{3} + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 3\\sin w`$, only $`w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-c-3c6f6ca2",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3}{\\sqrt{9 - x^2}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9\\arcsin \\frac{x}{3} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\arcsin x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1\\arcsin \\frac{x}{3} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\arcsin \\frac{x}{3} + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 3\\sin w`$, only $`3w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-c-daa6e653",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3}{\\sqrt{36 - x^2}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\arcsin \\frac{x}{6} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}\\arcsin \\frac{x}{6} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\arctan \\frac{x}{6} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\arcsin x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 6\\sin w`$, only $`3w + C`$ is left."
+    },
+    {
+      "id": "itg-arc-c-78de6004",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{72}{x^2 + 64} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{8}\\arctan \\frac{x}{8} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\arctan x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9\\arctan \\frac{x}{8} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72\\arctan \\frac{x}{8} + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 8\\tan w`$, only $`9w + C`$ is left."
+    },
+    {
+      "id": "itg-circle-t-9e37f352",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{9} 4\\sqrt{81 - x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "81pi"
+      ],
+      "match": "math",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{81 - x^2}`$ is the upper half of a circle with the radius 9. This is a quarter of the circle, 4 times."
+    },
+    {
+      "id": "itg-circle-t-3c6f6d03",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-5}^{5} 2\\sqrt{25 - x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "25pi"
+      ],
+      "match": "math",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{25 - x^2}`$ is the upper half of a circle with the radius 5. This is all of that half, 2 times."
+    },
+    {
+      "id": "itg-circle-t-daa6e6b4",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{5} 2\\sqrt{25 - x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "25pi/2"
+      ],
+      "match": "math",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{25 - x^2}`$ is the upper half of a circle with the radius 5. This is a quarter of the circle, 2 times."
+    },
+    {
+      "id": "itg-circle-t-78de6065",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} 2\\sqrt{64 - x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "32pi"
+      ],
+      "match": "math",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{64 - x^2}`$ is the upper half of a circle with the radius 8. This is a quarter of the circle, 2 times."
+    },
+    {
+      "id": "itg-circle-c-9e37f352",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{9} 4\\sqrt{81 - x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`82\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`162\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{81 - x^2}`$ is the upper half of a circle with the radius 9. This is a quarter of the circle, 4 times."
+    },
+    {
+      "id": "itg-circle-c-3c6f6d03",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-5}^{5} 2\\sqrt{25 - x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{25\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{25 - x^2}`$ is the upper half of a circle with the radius 5. This is all of that half, 2 times."
+    },
+    {
+      "id": "itg-circle-c-daa6e6b4",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{5} 2\\sqrt{25 - x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{25\\pi}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{25 - x^2}`$ is the upper half of a circle with the radius 5. This is a quarter of the circle, 2 times."
+    },
+    {
+      "id": "itg-circle-c-78de6065",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} 2\\sqrt{64 - x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Roots and fractions",
+      "difficulty": "entry",
+      "explanation": "$`y = \\sqrt{64 - x^2}`$ is the upper half of a circle with the radius 8. This is a quarter of the circle, 2 times."
+    },
+    {
+      "id": "itg-apart-t-9e37f3b3",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3x + 10}{(x + 2)(x - 2)} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-ln(abs(x + 2)) + 4ln(abs(x - 2)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`-\\frac{1}{x + 2} + \\frac{4}{x - 2}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-t-3c6f6d64",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{-10x - 30}{(x + 5)(x + 1)} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-5ln(abs(x + 5)) - 5ln(abs(x + 1)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`-\\frac{5}{x + 5} - \\frac{5}{x + 1}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-t-daa6e715",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{5x}{(x + 2)(x - 3)} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "2ln(abs(x + 2)) + 3ln(abs(x - 3)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`\\frac{2}{x + 2} + \\frac{3}{x - 3}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-t-78de60c6",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{-50}{(x + 3)(x - 7)} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "5ln(abs(x + 3)) - 5ln(abs(x - 7)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`\\frac{5}{x + 3} - \\frac{5}{x - 7}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-c-9e37f3b3",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{3x + 10}{(x + 2)(x - 2)} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\ln|x - 2| + 4\\ln|x + 2| + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\ln|x + 2| - \\ln|x - 2| + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\ln|x + 2| - 4\\ln|x - 2| + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\ln|x + 2| + 4\\ln|x - 2| + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`-\\frac{1}{x + 2} + \\frac{4}{x - 2}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-c-3c6f6d64",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{-10x - 30}{(x + 5)(x + 1)} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5\\ln|x + 5| - 5\\ln|x + 1| + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5\\ln|x - 5| - 5\\ln|x - 1| + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5\\ln|x + 5| + 5\\ln|x + 1| + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10\\ln|x + 5| + \\ln|x + 1| + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`-\\frac{5}{x + 5} - \\frac{5}{x + 1}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-c-daa6e715",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{5x}{(x + 2)(x - 3)} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\ln|x + 2| - 3\\ln|x - 3| + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\ln|x - 2| + 3\\ln|x + 3| + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\ln|x + 2| + 3\\ln|x - 3| + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\ln|x + 2| + 2\\ln|x - 3| + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`\\frac{2}{x + 2} + \\frac{3}{x - 3}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-apart-c-78de60c6",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{-50}{(x + 3)(x - 7)} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\ln|x + 3| + 5\\ln|x - 7| + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5\\ln|x + 3| + 5\\ln|x - 7| + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\ln|x - 3| - 5\\ln|x + 7| + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\ln|x + 3| - 5\\ln|x - 7| + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Roots and fractions",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart: $`\\frac{5}{x + 3} - \\frac{5}{x - 7}`$. Each piece becomes a logarithm."
+    },
+    {
+      "id": "itg-trapezoid-t-9e37f414",
+      "type": "command",
+      "prompt": "Somebody measures the speed of a boat every 2 seconds, in meters per second: 8, 2, 7, 2. About how many meters did it travel? Use the trapezoid rule.",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`2 \\cdot (5 + 9)`$."
+    },
+    {
+      "id": "itg-trapezoid-t-3c6f6dc5",
+      "type": "command",
+      "prompt": "Somebody measures the speed of a boat every 4 seconds, in meters per second: 1, 8, 9, 12. About how many meters did it travel? Use the trapezoid rule.",
+      "shell": "answer>",
+      "accept": [
+        "94"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`4 \\cdot (\\frac{13}{2} + 17)`$."
+    },
+    {
+      "id": "itg-trapezoid-t-daa6e776",
+      "type": "command",
+      "prompt": "Somebody measures the speed of a boat every 6 seconds, in meters per second: 7, 8, 7, 12, 1. About how many meters did it travel? Use the trapezoid rule.",
+      "shell": "answer>",
+      "accept": [
+        "186"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`6 \\cdot (4 + 27)`$."
+    },
+    {
+      "id": "itg-trapezoid-t-78de6127",
+      "type": "command",
+      "prompt": "Somebody measures the speed of a boat every 6 seconds, in meters per second: 2, 3, 5, 1. About how many meters did it travel? Use the trapezoid rule.",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`6 \\cdot (\\frac{3}{2} + 8)`$."
+    },
+    {
+      "id": "itg-trapezoid-c-9e37f414",
+      "type": "multiple-choice",
+      "prompt": "Somebody measures the speed of a boat every 2 seconds, in meters per second: 8, 2, 7, 2. About how many meters did it travel? Use the trapezoid rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`2 \\cdot (5 + 9)`$."
+    },
+    {
+      "id": "itg-trapezoid-c-3c6f6dc5",
+      "type": "multiple-choice",
+      "prompt": "Somebody measures the speed of a boat every 4 seconds, in meters per second: 1, 8, 9, 12. About how many meters did it travel? Use the trapezoid rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`68`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`188`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`4 \\cdot (\\frac{13}{2} + 17)`$."
+    },
+    {
+      "id": "itg-trapezoid-c-daa6e776",
+      "type": "multiple-choice",
+      "prompt": "Somebody measures the speed of a boat every 6 seconds, in meters per second: 7, 8, 7, 12, 1. About how many meters did it travel? Use the trapezoid rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`210`$"
+        },
+        {
+          "id": "B",
+          "text": "$`186`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`372`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`6 \\cdot (4 + 27)`$."
+    },
+    {
+      "id": "itg-trapezoid-c-78de6127",
+      "type": "multiple-choice",
+      "prompt": "Somebody measures the speed of a boat every 6 seconds, in meters per second: 2, 3, 5, 1. About how many meters did it travel? Use the trapezoid rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`57`$"
+        },
+        {
+          "id": "C",
+          "text": "$`114`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Without a formula",
+      "difficulty": "entry",
+      "explanation": "The first and the last one count half: $`6 \\cdot (\\frac{3}{2} + 8)`$."
+    },
+    {
+      "id": "itg-simpson-t-9e37f475",
+      "type": "command",
+      "prompt": "A curve has the heights 4, 12, 9, 4, 5 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "shell": "answer>",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 91`$."
+    },
+    {
+      "id": "itg-simpson-t-3c6f6e26",
+      "type": "command",
+      "prompt": "A curve has the heights 6, 2, 11, 2, 2 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 46`$."
+    },
+    {
+      "id": "itg-simpson-t-daa6e7d7",
+      "type": "command",
+      "prompt": "A curve has the heights 11, 2, 6, 8, 2 at x = 0, 6, 12, 18, 24. About how large is the area under it? Use Simpson's rule.",
+      "shell": "answer>",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{6}{3}`$: $`2 \\cdot 65`$."
+    },
+    {
+      "id": "itg-simpson-t-78de6188",
+      "type": "command",
+      "prompt": "A curve has the heights 6, 5, 1, 6, 9 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "shell": "answer>",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 61`$."
+    },
+    {
+      "id": "itg-simpson-c-9e37f475",
+      "type": "multiple-choice",
+      "prompt": "A curve has the heights 4, 12, 9, 4, 5 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`273`$"
+        },
+        {
+          "id": "B",
+          "text": "$`77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`75`$"
+        },
+        {
+          "id": "D",
+          "text": "$`91`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 91`$."
+    },
+    {
+      "id": "itg-simpson-c-3c6f6e26",
+      "type": "multiple-choice",
+      "prompt": "A curve has the heights 6, 2, 11, 2, 2 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`69`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 46`$."
+    },
+    {
+      "id": "itg-simpson-c-daa6e7d7",
+      "type": "multiple-choice",
+      "prompt": "A curve has the heights 11, 2, 6, 8, 2 at x = 0, 6, 12, 18, 24. About how large is the area under it? Use Simpson's rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`130`$"
+        },
+        {
+          "id": "C",
+          "text": "$`174`$"
+        },
+        {
+          "id": "D",
+          "text": "$`114`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{6}{3}`$: $`2 \\cdot 65`$."
+    },
+    {
+      "id": "itg-simpson-c-78de6188",
+      "type": "multiple-choice",
+      "prompt": "A curve has the heights 6, 5, 1, 6, 9 at x = 0, 3, 6, 9, 12. About how large is the area under it? Use Simpson's rule.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`183`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`61`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Without a formula",
+      "difficulty": "intermediate",
+      "explanation": "The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by $`\\frac{3}{3}`$: $`1 \\cdot 61`$."
+    },
+    {
+      "id": "itg-endless-t-9e37f4d6",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{4}^{\\infty} \\frac{7}{x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{7}{x}`$ goes to 0 far out. So only its value at 4 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-t-3c6f6e87",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{\\infty} \\frac{7}{x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{7}{x}`$ goes to 0 far out. So only its value at 1 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-t-daa6e838",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{\\infty} \\frac{2}{x^2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{2}{x}`$ goes to 0 far out. So only its value at 1 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-t-78de61e9",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{5}^{\\infty} \\frac{8}{x^3} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "4/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{8}{2x^2}`$ goes to 0 far out. So only its value at 5 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-c-9e37f4d6",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{4}^{\\infty} \\frac{7}{x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{32}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{7}{x}`$ goes to 0 far out. So only its value at 4 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-c-3c6f6e87",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{\\infty} \\frac{7}{x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{7}{x}`$ goes to 0 far out. So only its value at 1 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-c-daa6e838",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{\\infty} \\frac{2}{x^2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{2}{x}`$ goes to 0 far out. So only its value at 1 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-endless-c-78de61e9",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{5}^{\\infty} \\frac{8}{x^3} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{16}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{125}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas without end",
+      "difficulty": "entry",
+      "explanation": "The antiderivative $`-\\frac{8}{2x^2}`$ goes to 0 far out. So only its value at 5 is left, with the sign turned around."
+    },
+    {
+      "id": "itg-fade-t-9e37f537",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 2xe^{-x/7} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "98"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/7}`$ brings the factor $`-7`$, and far out everything goes to 0. By parts, that happens twice: $`2 \\cdot 7^2`$."
+    },
+    {
+      "id": "itg-fade-t-3c6f6ee8",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 2xe^{-x/2} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/2}`$ brings the factor $`-2`$, and far out everything goes to 0. By parts, that happens twice: $`2 \\cdot 2^2`$."
+    },
+    {
+      "id": "itg-fade-t-daa6e899",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 8xe^{-x/9} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "648"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/9}`$ brings the factor $`-9`$, and far out everything goes to 0. By parts, that happens twice: $`8 \\cdot 9^2`$."
+    },
+    {
+      "id": "itg-fade-t-78de624a",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 3e^{-x/7} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/7}`$ brings the factor $`-7`$, and far out everything goes to 0. So it's $`3 \\cdot 7`$."
+    },
+    {
+      "id": "itg-fade-c-9e37f537",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 2xe^{-x/7} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`686`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`108`$"
+        },
+        {
+          "id": "D",
+          "text": "$`98`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/7}`$ brings the factor $`-7`$, and far out everything goes to 0. By parts, that happens twice: $`2 \\cdot 7^2`$."
+    },
+    {
+      "id": "itg-fade-c-3c6f6ee8",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 2xe^{-x/2} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/2}`$ brings the factor $`-2`$, and far out everything goes to 0. By parts, that happens twice: $`2 \\cdot 2^2`$."
+    },
+    {
+      "id": "itg-fade-c-daa6e899",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 8xe^{-x/9} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-648`$"
+        },
+        {
+          "id": "C",
+          "text": "$`658`$"
+        },
+        {
+          "id": "D",
+          "text": "$`648`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/9}`$ brings the factor $`-9`$, and far out everything goes to 0. By parts, that happens twice: $`8 \\cdot 9^2`$."
+    },
+    {
+      "id": "itg-fade-c-78de624a",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{\\infty} 3e^{-x/7} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "Integrating $`e^{-x/7}`$ brings the factor $`-7`$, and far out everything goes to 0. So it's $`3 \\cdot 7`$."
+    },
+    {
+      "id": "itg-wall-t-9e37f598",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{3} \\frac{5}{\\sqrt{x - 2}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 2, so come closer and closer to it. $`10\\sqrt{x - 2}`$ goes to 0 there, and it's 10 at the other end."
+    },
+    {
+      "id": "itg-wall-t-3c6f6f49",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{7}^{8} \\frac{9}{\\sqrt{x - 7}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 7, so come closer and closer to it. $`18\\sqrt{x - 7}`$ goes to 0 there, and it's 18 at the other end."
+    },
+    {
+      "id": "itg-wall-t-daa6e8fa",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{5} \\frac{5}{\\sqrt{x - 1}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 1, so come closer and closer to it. $`10\\sqrt{x - 1}`$ goes to 0 there, and it's 20 at the other end."
+    },
+    {
+      "id": "itg-wall-t-78de62ab",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{6} \\frac{1}{\\sqrt{x - 2}} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 2, so come closer and closer to it. $`2\\sqrt{x - 2}`$ goes to 0 there, and it's 4 at the other end."
+    },
+    {
+      "id": "itg-wall-c-9e37f598",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{3} \\frac{5}{\\sqrt{x - 2}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 2, so come closer and closer to it. $`10\\sqrt{x - 2}`$ goes to 0 there, and it's 10 at the other end."
+    },
+    {
+      "id": "itg-wall-c-3c6f6f49",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{7}^{8} \\frac{9}{\\sqrt{x - 7}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 7, so come closer and closer to it. $`18\\sqrt{x - 7}`$ goes to 0 there, and it's 18 at the other end."
+    },
+    {
+      "id": "itg-wall-c-daa6e8fa",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{5} \\frac{5}{\\sqrt{x - 1}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 1, so come closer and closer to it. $`10\\sqrt{x - 1}`$ goes to 0 there, and it's 20 at the other end."
+    },
+    {
+      "id": "itg-wall-c-78de62ab",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{6} \\frac{1}{\\sqrt{x - 2}} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas without end",
+      "difficulty": "intermediate",
+      "explanation": "There's a wall at 2, so come closer and closer to it. $`2\\sqrt{x - 2}`$ goes to 0 there, and it's 4 at the other end."
+    },
+    {
+      "id": "itg-slice-t-9e37f5f9",
+      "type": "command",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 5`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`4x, \\qquad 5x`$",
+      "shell": "answer>",
+      "accept": [
+        "2500/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`20x^2`$. Add up all the slices: $`\\int_{0}^{5} 20x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-t-3c6f6faa",
+      "type": "command",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 5`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`2x, \\qquad 3x`$",
+      "shell": "answer>",
+      "accept": [
+        "250"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`6x^2`$. Add up all the slices: $`\\int_{0}^{5} 6x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-t-daa6e95b",
+      "type": "command",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 4`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`5x, \\qquad 5x`$",
+      "shell": "answer>",
+      "accept": [
+        "1600/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`25x^2`$. Add up all the slices: $`\\int_{0}^{4} 25x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-t-78de630c",
+      "type": "command",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 2`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`x, \\qquad x`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`x^2`$. Add up all the slices: $`\\int_{0}^{2} x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-c-9e37f5f9",
+      "type": "multiple-choice",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 5`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`4x, \\qquad 5x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2501}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1250`$"
+        },
+        {
+          "id": "C",
+          "text": "$`834`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2500}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`20x^2`$. Add up all the slices: $`\\int_{0}^{5} 20x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-c-3c6f6faa",
+      "type": "multiple-choice",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 5`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`2x, \\qquad 3x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`250`$"
+        },
+        {
+          "id": "B",
+          "text": "$`125`$"
+        },
+        {
+          "id": "C",
+          "text": "$`750`$"
+        },
+        {
+          "id": "D",
+          "text": "$`375`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`6x^2`$. Add up all the slices: $`\\int_{0}^{5} 6x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-c-daa6e95b",
+      "type": "multiple-choice",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 4`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`5x, \\qquad 5x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1601}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`800`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1600}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1600`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`25x^2`$. Add up all the slices: $`\\int_{0}^{4} 25x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-slice-c-78de630c",
+      "type": "multiple-choice",
+      "prompt": "A solid reaches from $`x = 0`$ to $`x = 2`$. Its slice at x is a rectangle with these two sides. How large is the volume?\n\n$`x, \\qquad x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "The slice has the area $`x^2`$. Add up all the slices: $`\\int_{0}^{2} x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-disc-t-9e37f65a",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the x-axis. How large is the volume?\n\n$`y = \\sqrt{3x}`$",
+      "shell": "answer>",
+      "accept": [
+        "3pi/2"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`3x`$, so it's $`\\pi\\int_{0}^{1} 3x \\, dx`$."
+    },
+    {
+      "id": "itg-disc-t-3c6f700b",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 2, spins around the x-axis. How large is the volume?\n\n$`y = x`$",
+      "shell": "answer>",
+      "accept": [
+        "8pi/3"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`x^2`$, so it's $`\\pi\\int_{0}^{2} x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-disc-t-daa6e9bc",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 3, spins around the x-axis. How large is the volume?\n\n$`y = \\sqrt{3x}`$",
+      "shell": "answer>",
+      "accept": [
+        "27pi/2"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`3x`$, so it's $`\\pi\\int_{0}^{3} 3x \\, dx`$."
+    },
+    {
+      "id": "itg-disc-t-78de636d",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 2, spins around the x-axis. How large is the volume?\n\n$`y = 5x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "160pi"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`25x^4`$, so it's $`\\pi\\int_{0}^{2} 25x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-disc-c-9e37f65a",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the x-axis. How large is the volume?\n\n$`y = \\sqrt{3x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`3x`$, so it's $`\\pi\\int_{0}^{1} 3x \\, dx`$."
+    },
+    {
+      "id": "itg-disc-c-3c6f700b",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 2, spins around the x-axis. How large is the volume?\n\n$`y = x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16\\pi}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`x^2`$, so it's $`\\pi\\int_{0}^{2} x^2 \\, dx`$."
+    },
+    {
+      "id": "itg-disc-c-daa6e9bc",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 3, spins around the x-axis. How large is the volume?\n\n$`y = \\sqrt{3x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{29\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{27\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{81\\pi}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`3x`$, so it's $`\\pi\\int_{0}^{3} 3x \\, dx`$."
+    },
+    {
+      "id": "itg-disc-c-78de636d",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 2, spins around the x-axis. How large is the volume?\n\n$`y = 5x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`800\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`80\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`160\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`320\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "Each slice is a disc. The square of its radius is $`25x^4`$, so it's $`\\pi\\int_{0}^{2} 25x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-ring-t-9e37f6bb",
+      "type": "command",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 3x + 3, \\qquad y = x^2 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "297pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 3. Each slice is a disc with a hole: $`\\pi\\int_{0}^{3} \\left((3x + 3)^2 - (x^2 + 3)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-t-3c6f706c",
+      "type": "command",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 4x + 1, \\qquad y = x^2 + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "2368pi/15"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 4. Each slice is a disc with a hole: $`\\pi\\int_{0}^{4} \\left((4x + 1)^2 - (x^2 + 1)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-t-daa6ea1d",
+      "type": "command",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = x + 2, \\qquad y = x^2 + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "4pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 1. Each slice is a disc with a hole: $`\\pi\\int_{0}^{1} \\left((x + 2)^2 - (x^2 + 2)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-t-78de63ce",
+      "type": "command",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 2x + 5, \\qquad y = x^2 + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "88pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 2. Each slice is a disc with a hole: $`\\pi\\int_{0}^{2} \\left((2x + 5)^2 - (x^2 + 5)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-c-9e37f6bb",
+      "type": "multiple-choice",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 3x + 3, \\qquad y = x^2 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{891\\pi}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{594\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{297\\pi}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{297\\pi}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 3. Each slice is a disc with a hole: $`\\pi\\int_{0}^{3} \\left((3x + 3)^2 - (x^2 + 3)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-c-3c6f706c",
+      "type": "multiple-choice",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 4x + 1, \\qquad y = x^2 + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2383\\pi}{15}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2368\\pi}{15}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{512\\pi}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2368\\pi}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 4. Each slice is a disc with a hole: $`\\pi\\int_{0}^{4} \\left((4x + 1)^2 - (x^2 + 1)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-c-daa6ea1d",
+      "type": "multiple-choice",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = x + 2, \\qquad y = x^2 + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12\\pi}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{30}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4\\pi}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 1. Each slice is a disc with a hole: $`\\pi\\int_{0}^{1} \\left((x + 2)^2 - (x^2 + 2)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-ring-c-78de63ce",
+      "type": "multiple-choice",
+      "prompt": "The area between these two curves spins around the x-axis. How large is the volume?\n\n$`y = 2x + 5, \\qquad y = x^2 + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{88\\pi}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{176\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{44\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{264\\pi}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "They meet at 0 and 2. Each slice is a disc with a hole: $`\\pi\\int_{0}^{2} \\left((2x + 5)^2 - (x^2 + 5)^2\\right) \\, dx`$."
+    },
+    {
+      "id": "itg-shell-t-9e37f71c",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 3, spins around the y-axis. How large is the volume?\n\n$`y = x^3`$",
+      "shell": "answer>",
+      "accept": [
+        "486pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`x^3`$ high: $`2\\pi\\int_{0}^{3} x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-t-3c6f70cd",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the y-axis. How large is the volume?\n\n$`y = 5x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "5pi/2"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`5x^2`$ high: $`2\\pi\\int_{0}^{1} 5x^3 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-t-daa6ea7e",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the y-axis. How large is the volume?\n\n$`y = 3x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "3pi/2"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`3x^2`$ high: $`2\\pi\\int_{0}^{1} 3x^3 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-t-78de642f",
+      "type": "command",
+      "prompt": "The area between this curve and the x-axis, from 0 to 4, spins around the y-axis. How large is the volume?\n\n$`y = 4x^3`$",
+      "shell": "answer>",
+      "accept": [
+        "8192pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`4x^3`$ high: $`2\\pi\\int_{0}^{4} 4x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-c-9e37f71c",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 3, spins around the y-axis. How large is the volume?\n\n$`y = x^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{491\\pi}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{972\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{243\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{486\\pi}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`x^3`$ high: $`2\\pi\\int_{0}^{3} x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-c-3c6f70cd",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the y-axis. How large is the volume?\n\n$`y = 5x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5\\pi}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`5x^2`$ high: $`2\\pi\\int_{0}^{1} 5x^3 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-c-daa6ea7e",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 1, spins around the y-axis. How large is the volume?\n\n$`y = 3x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3\\pi}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`3x^2`$ high: $`2\\pi\\int_{0}^{1} 3x^3 \\, dx`$."
+    },
+    {
+      "id": "itg-shell-c-78de642f",
+      "type": "multiple-choice",
+      "prompt": "The area between this curve and the x-axis, from 0 to 4, spins around the y-axis. How large is the volume?\n\n$`y = 4x^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{262144\\pi}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`512\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4096\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8192\\pi}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "Cut it into shells. Each is $`2\\pi x`$ around and $`4x^3`$ high: $`2\\pi\\int_{0}^{4} 4x^4 \\, dx`$."
+    },
+    {
+      "id": "itg-long-t-9e37f77d",
+      "type": "command",
+      "prompt": "How long is this curve from $`x = 16`$ to $`x = 25`$?\n\n$`y = \\frac{2}{3}(x - 1)^{3/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "122/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 1`$, so under the root is $`x`$: $`\\int_{16}^{25} \\sqrt{x} \\, dx`$."
+    },
+    {
+      "id": "itg-long-t-3c6f712e",
+      "type": "command",
+      "prompt": "How long is this curve from $`x = 7`$ to $`x = 28`$?\n\n$`y = \\frac{2}{3}(x - 4)^{3/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 4`$, so under the root is $`x - 3`$: $`\\int_{7}^{28} \\sqrt{x - 3} \\, dx`$."
+    },
+    {
+      "id": "itg-long-t-daa6eadf",
+      "type": "command",
+      "prompt": "How long is this curve from $`x = 12`$ to $`x = 33`$?\n\n$`y = \\frac{2}{3}(x - 9)^{3/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 9`$, so under the root is $`x - 8`$: $`\\int_{12}^{33} \\sqrt{x - 8} \\, dx`$."
+    },
+    {
+      "id": "itg-long-t-78de6490",
+      "type": "command",
+      "prompt": "How long is this curve from $`x = 7`$ to $`x = 12`$?\n\n$`y = \\frac{2}{3}(x - 4)^{3/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "38/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 4`$, so under the root is $`x - 3`$: $`\\int_{7}^{12} \\sqrt{x - 3} \\, dx`$."
+    },
+    {
+      "id": "itg-long-c-9e37f77d",
+      "type": "multiple-choice",
+      "prompt": "How long is this curve from $`x = 16`$ to $`x = 25`$?\n\n$`y = \\frac{2}{3}(x - 1)^{3/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{122}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{125}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`61`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 1`$, so under the root is $`x`$: $`\\int_{16}^{25} \\sqrt{x} \\, dx`$."
+    },
+    {
+      "id": "itg-long-c-3c6f712e",
+      "type": "multiple-choice",
+      "prompt": "How long is this curve from $`x = 7`$ to $`x = 28`$?\n\n$`y = \\frac{2}{3}(x - 4)^{3/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{250}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`234`$"
+        },
+        {
+          "id": "C",
+          "text": "$`78`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{236}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 4`$, so under the root is $`x - 3`$: $`\\int_{7}^{28} \\sqrt{x - 3} \\, dx`$."
+    },
+    {
+      "id": "itg-long-c-daa6eadf",
+      "type": "multiple-choice",
+      "prompt": "How long is this curve from $`x = 12`$ to $`x = 33`$?\n\n$`y = \\frac{2}{3}(x - 9)^{3/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`78`$"
+        },
+        {
+          "id": "B",
+          "text": "$`117`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{250}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`79`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 9`$, so under the root is $`x - 8`$: $`\\int_{12}^{33} \\sqrt{x - 8} \\, dx`$."
+    },
+    {
+      "id": "itg-long-c-78de6490",
+      "type": "multiple-choice",
+      "prompt": "How long is this curve from $`x = 7`$ to $`x = 12`$?\n\n$`y = \\frac{2}{3}(x - 4)^{3/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{40}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{38}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "The square of the slope is $`x - 4`$, so under the root is $`x - 3`$: $`\\int_{7}^{12} \\sqrt{x - 3} \\, dx`$."
+    },
+    {
+      "id": "itg-spring-t-9e37f7de",
+      "type": "command",
+      "prompt": "It takes 240 newtons to hold a large spring that is stretched by 3 m. How many joules does it take to stretch it from 1 m to 3 m?",
+      "shell": "answer>",
+      "accept": [
+        "320"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`80x`$, so the work is $`\\int_{1}^{3} 80x \\, dx = 40(3^2 - 1^2)`$."
+    },
+    {
+      "id": "itg-spring-t-3c6f718f",
+      "type": "command",
+      "prompt": "It takes 40 newtons to hold a large spring that is stretched by 2 m. How many joules does it take to stretch it from 2 m to 5 m?",
+      "shell": "answer>",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`20x`$, so the work is $`\\int_{2}^{5} 20x \\, dx = 10(5^2 - 2^2)`$."
+    },
+    {
+      "id": "itg-spring-t-daa6eb40",
+      "type": "command",
+      "prompt": "It takes 160 newtons to hold a large spring that is stretched by 2 m. How many joules does it take to stretch it from 1 m to 4 m?",
+      "shell": "answer>",
+      "accept": [
+        "600"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`80x`$, so the work is $`\\int_{1}^{4} 80x \\, dx = 40(4^2 - 1^2)`$."
+    },
+    {
+      "id": "itg-spring-t-78de64f1",
+      "type": "command",
+      "prompt": "It takes 10 newtons to hold a large spring that is stretched by 1 m. How many joules does it take to stretch it from 0 m to 2 m?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`10x`$, so the work is $`\\int_{0}^{2} 10x \\, dx = 5(2^2 - 0^2)`$."
+    },
+    {
+      "id": "itg-spring-c-9e37f7de",
+      "type": "multiple-choice",
+      "prompt": "It takes 240 newtons to hold a large spring that is stretched by 3 m. How many joules does it take to stretch it from 1 m to 3 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`160`$"
+        },
+        {
+          "id": "B",
+          "text": "$`960`$"
+        },
+        {
+          "id": "C",
+          "text": "$`640`$"
+        },
+        {
+          "id": "D",
+          "text": "$`320`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`80x`$, so the work is $`\\int_{1}^{3} 80x \\, dx = 40(3^2 - 1^2)`$."
+    },
+    {
+      "id": "itg-spring-c-3c6f718f",
+      "type": "multiple-choice",
+      "prompt": "It takes 40 newtons to hold a large spring that is stretched by 2 m. How many joules does it take to stretch it from 2 m to 5 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`210`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`420`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`20x`$, so the work is $`\\int_{2}^{5} 20x \\, dx = 10(5^2 - 2^2)`$."
+    },
+    {
+      "id": "itg-spring-c-daa6eb40",
+      "type": "multiple-choice",
+      "prompt": "It takes 160 newtons to hold a large spring that is stretched by 2 m. How many joules does it take to stretch it from 1 m to 4 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`240`$"
+        },
+        {
+          "id": "B",
+          "text": "$`360`$"
+        },
+        {
+          "id": "C",
+          "text": "$`600`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1200`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`80x`$, so the work is $`\\int_{1}^{4} 80x \\, dx = 40(4^2 - 1^2)`$."
+    },
+    {
+      "id": "itg-spring-c-78de64f1",
+      "type": "multiple-choice",
+      "prompt": "It takes 10 newtons to hold a large spring that is stretched by 1 m. How many joules does it take to stretch it from 0 m to 2 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths and work",
+      "difficulty": "entry",
+      "explanation": "The force is $`10x`$, so the work is $`\\int_{0}^{2} 10x \\, dx = 5(2^2 - 0^2)`$."
+    },
+    {
+      "id": "itg-rope-t-9e37f83f",
+      "type": "command",
+      "prompt": "A chain hangs down from a roof. It is 18 m long and weighs 6 newtons per meter. A bucket of 40 newtons hangs at its end. How many joules does it take to pull it all up?",
+      "shell": "answer>",
+      "accept": [
+        "1692"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{18} 6x \\, dx = 972`$. The bucket adds $`40 \\cdot 18 = 720`$."
+    },
+    {
+      "id": "itg-rope-t-3c6f71f0",
+      "type": "command",
+      "prompt": "A chain hangs down from a roof. It is 7 m long and weighs 14 newtons per meter. A bucket of 30 newtons hangs at its end. How many joules does it take to pull it all up?",
+      "shell": "answer>",
+      "accept": [
+        "553"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{7} 14x \\, dx = 343`$. The bucket adds $`30 \\cdot 7 = 210`$."
+    },
+    {
+      "id": "itg-rope-t-daa6eba1",
+      "type": "command",
+      "prompt": "A chain hangs down from a roof. It is 4 m long and weighs 4 newtons per meter. How many joules does it take to pull it all up?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{4} 4x \\, dx = 32`$."
+    },
+    {
+      "id": "itg-rope-t-78de6552",
+      "type": "command",
+      "prompt": "A chain hangs down from a roof. It is 9 m long and weighs 6 newtons per meter. How many joules does it take to pull it all up?",
+      "shell": "answer>",
+      "accept": [
+        "243"
+      ],
+      "match": "math",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{9} 6x \\, dx = 243`$."
+    },
+    {
+      "id": "itg-rope-c-9e37f83f",
+      "type": "multiple-choice",
+      "prompt": "A chain hangs down from a roof. It is 18 m long and weighs 6 newtons per meter. A bucket of 40 newtons hangs at its end. How many joules does it take to pull it all up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1692`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2664`$"
+        },
+        {
+          "id": "C",
+          "text": "$`148`$"
+        },
+        {
+          "id": "D",
+          "text": "$`972`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{18} 6x \\, dx = 972`$. The bucket adds $`40 \\cdot 18 = 720`$."
+    },
+    {
+      "id": "itg-rope-c-3c6f71f0",
+      "type": "multiple-choice",
+      "prompt": "A chain hangs down from a roof. It is 7 m long and weighs 14 newtons per meter. A bucket of 30 newtons hangs at its end. How many joules does it take to pull it all up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`79`$"
+        },
+        {
+          "id": "B",
+          "text": "$`896`$"
+        },
+        {
+          "id": "C",
+          "text": "$`128`$"
+        },
+        {
+          "id": "D",
+          "text": "$`553`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{7} 14x \\, dx = 343`$. The bucket adds $`30 \\cdot 7 = 210`$."
+    },
+    {
+      "id": "itg-rope-c-daa6eba1",
+      "type": "multiple-choice",
+      "prompt": "A chain hangs down from a roof. It is 4 m long and weighs 4 newtons per meter. How many joules does it take to pull it all up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{4} 4x \\, dx = 32`$."
+    },
+    {
+      "id": "itg-rope-c-78de6552",
+      "type": "multiple-choice",
+      "prompt": "A chain hangs down from a roof. It is 9 m long and weighs 6 newtons per meter. How many joules does it take to pull it all up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`243`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`486`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lengths and work",
+      "difficulty": "intermediate",
+      "explanation": "A piece x meters down has x meters to go: $`\\int_{0}^{9} 6x \\, dx = 243`$."
+    },
+    {
+      "id": "itg-balance-t-9e37f8a0",
+      "type": "command",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 6. What is the x of its balance point?\n\n$`y = 6x^4`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{6} 6x^5 \\, dx}{\\int_{0}^{6} 6x^4 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-t-3c6f7251",
+      "type": "command",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 3. What is the x of its balance point?\n\n$`y = x^3`$",
+      "shell": "answer>",
+      "accept": [
+        "12/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{3} x^4 \\, dx}{\\int_{0}^{3} x^3 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-t-daa6ec02",
+      "type": "command",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 10. What is the x of its balance point?\n\n$`y = 4x^3`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{10} 4x^4 \\, dx}{\\int_{0}^{10} 4x^3 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-t-78de65b3",
+      "type": "command",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 3. What is the x of its balance point?\n\n$`y = 2x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "9/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{3} 2x^3 \\, dx}{\\int_{0}^{3} 2x^2 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-c-9e37f8a0",
+      "type": "multiple-choice",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 6. What is the x of its balance point?\n\n$`y = 6x^4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{36}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{16}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{6} 6x^5 \\, dx}{\\int_{0}^{6} 6x^4 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-c-3c6f7251",
+      "type": "multiple-choice",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 3. What is the x of its balance point?\n\n$`y = x^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{3} x^4 \\, dx}{\\int_{0}^{3} x^3 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-c-daa6ec02",
+      "type": "multiple-choice",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 10. What is the x of its balance point?\n\n$`y = 4x^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{41}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{15}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{10} 4x^4 \\, dx}{\\int_{0}^{10} 4x^3 \\, dx}`$."
+    },
+    {
+      "id": "itg-balance-c-78de65b3",
+      "type": "multiple-choice",
+      "prompt": "Take the area between this curve and the x-axis from 0 to 3. What is the x of its balance point?\n\n$`y = 2x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{12}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Every strip counts with its height, and then you divide by the area: $`\\frac{\\int_{0}^{3} 2x^3 \\, dx}{\\int_{0}^{3} 2x^2 \\, dx}`$."
+    },
+    {
+      "id": "itg-polar-t-9e37f901",
+      "type": "command",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 5\\cos 2\\theta`$",
+      "shell": "answer>",
+      "accept": [
+        "25pi/8"
+      ],
+      "match": "math",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{2}`$. Half of $`r^2`$, added up over it, is $`\\frac{25}{4}`$ times that angle."
+    },
+    {
+      "id": "itg-polar-t-3c6f72b2",
+      "type": "command",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 3\\cos 4\\theta`$",
+      "shell": "answer>",
+      "accept": [
+        "9pi/16"
+      ],
+      "match": "math",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{4}`$. Half of $`r^2`$, added up over it, is $`\\frac{9}{4}`$ times that angle."
+    },
+    {
+      "id": "itg-polar-t-daa6ec63",
+      "type": "command",
+      "prompt": "How large is the area inside this curve?\n\n$`r = 4 + 4\\sin \\theta`$",
+      "shell": "answer>",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Add up $`\\frac{r^2}{2}`$ over a full turn. The wave alone cancels, and its square is $`\\frac{1}{2}`$ on average: $`\\pi(4^2 + \\frac{16}{2})`$."
+    },
+    {
+      "id": "itg-polar-t-78de6614",
+      "type": "command",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 3\\sin 5\\theta`$",
+      "shell": "answer>",
+      "accept": [
+        "9pi/20"
+      ],
+      "match": "math",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{5}`$. Half of $`r^2`$, added up over it, is $`\\frac{9}{4}`$ times that angle."
+    },
+    {
+      "id": "itg-polar-c-9e37f901",
+      "type": "multiple-choice",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 5\\cos 2\\theta`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{25\\pi}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{25\\pi}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{25\\pi}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{25\\pi}{16}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{2}`$. Half of $`r^2`$, added up over it, is $`\\frac{25}{4}`$ times that angle."
+    },
+    {
+      "id": "itg-polar-c-3c6f72b2",
+      "type": "multiple-choice",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 3\\cos 4\\theta`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9\\pi}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9\\pi}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9\\pi}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3\\pi}{16}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{4}`$. Half of $`r^2`$, added up over it, is $`\\frac{9}{4}`$ times that angle."
+    },
+    {
+      "id": "itg-polar-c-daa6ec63",
+      "type": "multiple-choice",
+      "prompt": "How large is the area inside this curve?\n\n$`r = 4 + 4\\sin \\theta`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "Add up $`\\frac{r^2}{2}`$ over a full turn. The wave alone cancels, and its square is $`\\frac{1}{2}`$ on average: $`\\pi(4^2 + \\frac{16}{2})`$."
+    },
+    {
+      "id": "itg-polar-c-78de6614",
+      "type": "multiple-choice",
+      "prompt": "How large is one leaf of this rose?\n\n$`r = 3\\sin 5\\theta`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9\\pi}{40}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3\\pi}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9\\pi}{20}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Balance and polar areas",
+      "difficulty": "intermediate",
+      "explanation": "One leaf takes the angle $`\\frac{\\pi}{5}`$. Half of $`r^2`$, added up over it, is $`\\frac{9}{4}`$ times that angle."
+    },
+    {
+      "id": "angle-letter-t-9e37f962",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f7313",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -50335,86 +54072,100 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-t-3c6f6a5c",
+      "id": "angle-letter-t-daa6ecc4",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 120) + (2x + 9) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 58`$",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "x = 18"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 129 = 180`$. Subtract $`129`$ from both sides: $`3x = 51`$. Then divide by $`3`$: $`x = 17`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 58`$. Add $`58`$ to both sides: $`72 = 4x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-t-daa6e40d",
+      "id": "angle-letter-t-78de6675",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 2) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 3x - 7`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "x = 12"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = x - 7`$. Add $`7`$ to both sides: $`12 = x`$. So $`x = 12`$."
     },
     {
-      "id": "angle-letter-t-78de5dbe",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 4 = 4x - 28`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 16"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`4 = 2x - 28`$. Add $`28`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
-    },
-    {
-      "id": "angle-letter-c-9e37f0ab",
+      "id": "angle-letter-c-9e37f962",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 13) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 60`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
-          "text": "$`x = 22`$"
+          "text": "$`x = 40`$"
         },
         {
           "id": "D",
-          "text": "$`x = 35`$"
+          "text": "$`x = 25`$"
         }
       ],
-      "answer": "C",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-3c6f6a5c",
+      "id": "angle-letter-c-3c6f7313",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 120) + (2x + 9) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 19`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "B",
-          "text": "$`x = 60`$"
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 38`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-daa6ecc4",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 58`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = \\frac{112}{5}`$"
         },
         {
           "id": "C",
@@ -50422,67 +54173,40 @@
         },
         {
           "id": "D",
-          "text": "$`x = 16`$"
+          "text": "$`x = 19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 58`$. Add $`58`$ to both sides: $`72 = 4x`$. So $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-c-78de6675",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 3x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -2`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 129 = 180`$. Subtract $`129`$ from both sides: $`3x = 51`$. Then divide by $`3`$: $`x = 17`$."
-    },
-    {
-      "id": "angle-letter-c-daa6e40d",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 2) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -9`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-78de5dbe",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 4 = 4x - 28`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 34`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 16`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 18`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`4 = 2x - 28`$. Add $`28`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = x - 7`$. Add $`7`$ to both sides: $`12 = x`$. So $`x = 12`$."
     }
   ],
   "runs": [

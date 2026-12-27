@@ -4898,6 +4898,367 @@ function intWalk(rng) {
   return whole(`${start} ${ask}`, `v(t) = ${2 * p} - 2t`, right, without([other, on, back, 2 * p - 2 * end], right), why);
 }
 
+const spun = (b, axis) => `The area between this curve and the x-axis, from 0 to ${b}, spins around the ${axis}-axis. How large is the volume?`;
+const INF = '\\infty';
+
+/** `(2x - 3)e^x` as TeX and as somebody types it. */
+function timesE(...coefs) {
+  const p = poly(coefs);
+  return [p.includes(' ') ? `(${p})e^x` : `${p}e^x`, `(${p})*e^x`];
+}
+
+function itgExp(rng) {
+  const [a, b] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9)];
+  const [given] = timesE(a, b);
+  const [right, accept] = timesE(a, b - a);
+  const left = f(`${given} - \\int ${a === -1 ? '-' : inFront(a)}e^x \\, dx`);
+  const why = `By parts. ${f(poly([a, b]))} gets the derivative, and ${f('e^x')} stays as it is: ${left}.`;
+  const wrong = [timesE(a, b + a)[0], given, timesE(a, b - 2 * a)[0], timesE(2 * a, b)[0], timesE(a, b + 2 * a)[0]];
+  return family(given, right, accept, wrong, why);
+}
+
+function itgWave(rng) {
+  const [m, k, cosine] = [rng.int(1, 4), rng.int(1, 4), rng.int(0, 1)];
+  const x = `${inFront(k)}x`;
+  const [name, other, sign] = cosine ? ['cos', 'sin', ''] : ['sin', 'cos', '-'];
+  const [first, second] = [`${inFront(m * k)}x\\${other} ${x}`, `${inFront(m)}\\${name} ${x}`];
+  const why = `By parts. The ${f('x')} gets the derivative and goes away, and ${f(`\\${name} ${x}`)} is integrated twice.`;
+  const wrong = [
+    `${cosine ? '-' : ''}${first} + ${second}`,
+    `${sign}${first} - ${second}`,
+    `${sign}${first}`,
+    `${sign}${inFront(m * k * k)}x\\${other} ${x} + ${second}`,
+  ];
+  const accept = `${sign}${m * k}x*${other}(${x}) + ${inFront(m)}${name}(${x})`;
+  return family(`${inFront(m * k * k)}x\\${name} ${x}`, `${sign}${first} + ${second}`, accept, wrong, why);
+}
+
+function itgLn(rng) {
+  const [n, m] = [rng.int(0, 5), rng.int(1, 4)];
+  const k = n + 1;
+  const front = n === 0 ? inFront(m) : term(m * k * k, n);
+  const [first, last] = [term(m * k, k), term(m, k)];
+  const start = `By parts. ${f('\\ln x')} gets the derivative, and ${f(front || '1')} is integrated to ${f(first)}.`;
+  const wrong = [
+    `${first}\\ln x + ${last}`,
+    `${first}\\ln x`,
+    `${first}\\ln x - ${first}`,
+    `${last}\\ln x - ${last}`,
+    term(m * k, n),
+    `${term(m * k, k + 1)}\\ln x - ${last}`,
+  ];
+  const why = `${start} That leaves ${f(`\\int ${term(m * k, n)} \\, dx`)}.`;
+  return family(`${front}\\ln x`, `${first}\\ln x - ${last}`, `${first}*ln(x) - ${last}`, wrong, why);
+}
+
+function itgTwice(rng) {
+  const [a, b, c] = [rng.int(1, 3), nonzero(rng, -6, 6), rng.int(-6, 6)];
+  const [given] = timesE(a, b, c);
+  const [right, accept] = timesE(a, b - 2 * a, c - b + 2 * a);
+  const signs = f(`(${poly([a, b, c])}) - (${poly([2 * a, b])}) + ${2 * a}`);
+  const why = `By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: ${signs}.`;
+  const wrong = [timesE(a, b + 2 * a, c + b + 2 * a)[0], timesE(a, b - 2 * a, c - b)[0], given, timesE(a, b - 2 * a, c)[0], timesE(a, b - a, c - b + a)[0]];
+  return family(given, right, accept, wrong, why);
+}
+
+function itgOdd(rng) {
+  const [m, n, cosine, cube] = [rng.int(1, 5), rng.int(2, 6), rng.int(0, 1), rng.int(0, 1)];
+  const [name, other] = cosine ? ['cos', 'sin'] : ['sin', 'cos'];
+  const k = inFront(m);
+  if (cube) {
+    const [up, down, not] = cosine ? ['', '-', '+'] : ['-', '+', '-'];
+    const [first, last] = [`${up}${3 * m}\\${other} x`, `${k}\\${other}^3 x`];
+    const wrong = [
+      `${first} ${not} ${last}`,
+      `${cosine ? '-' : ''}${3 * m}\\${other} x ${not} ${last}`,
+      `${3 * m}\\${name}^4 x`,
+      `${first} ${down} ${3 * m}\\${other}^3 x`,
+    ];
+    const turned = f(`\\${name}^2 x = 1 - \\${other}^2 x`);
+    const why = `Split off one ${cosine ? 'cosine' : 'sine'}, and turn the other two around: ${turned}. Then ${f(`u = \\${other} x`)}.`;
+    return family(`${3 * m}\\${name}^3 x`, `${first} ${down} ${last}`, `${up}${3 * m}${other}(x) ${down} ${inFront(m)}${other}(x)^3`, wrong, why);
+  }
+  const sign = cosine ? '-' : '';
+  const why = `With ${f(`u = \\${name} x`)}, the ${f(`\\${other} x`)} is ${cosine ? 'minus ' : ''}its slope, so it's a power of u.`;
+  const wrong = [
+    `${cosine ? '' : '-'}${k}\\${name}^${n + 1} x`,
+    `${sign}${m * (n + 1)}\\${name}^${n + 1} x`,
+    `${sign}${k}\\${other}^${n + 1} x`,
+    `${sign}${k}\\${name}^${n} x`,
+  ];
+  return family(`${m * (n + 1)}\\${name}^${n} x \\${other} x`, `${sign}${k}\\${name}^${n + 1} x`, `${sign}${k}${name}(x)^${n + 1}`, wrong, why);
+}
+
+function itgEven(rng) {
+  const [m, n, k, cosine] = [rng.int(1, 9), rng.int(1, 4), rng.int(1, 4), rng.int(0, 1)];
+  const [name, end] = [cosine ? 'cos' : 'sin', ofPi(k, 1)];
+  const product = f(`${2 * m} ${DOT} ${frac(1, 2)} ${DOT} ${end}`);
+  const why = `The square of a wave is ${f(frac(1, 2))} on average, and the square makes whole waves here. So it's ${product}.`;
+  const wrong = [
+    [2 * m * k, 1],
+    [m * k, 2],
+    [m, 1],
+    [m * k, n],
+  ];
+  return piAnswer(INTEGRAL, between(0, end, `${2 * m}\\${name}^2 ${inFront(n)}x`), [m * k, 1], wrong, why);
+}
+
+function itgArc(rng) {
+  const [a, m, root] = [rng.int(2, 9), rng.int(1, 9), rng.int(0, 1)];
+  const [k, part] = [inFront(m), tall('x', a)];
+  const [name, other] = root ? ['arcsin', 'arctan'] : ['arctan', 'arcsin'];
+  const given = root ? tall(m, `\\sqrt{${a * a} - x^2}`) : tall(m * a, `x^2 + ${a * a}`);
+  const why = `With ${f(`x = ${a}\\${root ? 'sin' : 'tan'} w`)}, only ${f(`${k}w + C`)} is left.`;
+  const wrong = [`${k}\\${other} ${part}`, `${k}\\${name} x`, `${m * a}\\${name} ${part}`, `${frac(m, a)}\\${name} ${part}`];
+  return family(given, `${k}\\${name} ${part}`, `${k}${name}(x/${a})`, wrong, why);
+}
+
+function itgCircle(rng) {
+  const [a, m, half] = [rng.int(2, 9), rng.int(1, 4), rng.int(0, 1)];
+  const curve = `\\sqrt{${a * a} - x^2}`;
+  const what = `This is ${half ? 'all of that half' : 'a quarter of the circle'}${m > 1 ? `, ${m} times` : ''}.`;
+  const why = `${f(`y = ${curve}`)} is the upper half of a circle with the radius ${a}. ${what}`;
+  const all = m * a * a;
+  const wrong = [
+    [all, 1],
+    [m * a, 2],
+    [all, half ? 4 : 2],
+    [m * a, 1],
+  ];
+  return piAnswer(INTEGRAL, between(half ? -a : 0, a, `${inFront(m)}${curve}`), [all, half ? 2 : 4], wrong, why);
+}
+
+/** `2ln|x - 3| - ln|x + 1|` as TeX and as somebody types it. */
+function logs(a, p, b, q) {
+  const [first, last] = [poly([1, 0 - p]), poly([1, 0 - q])];
+  const [k, sign, m] = [a === -1 ? '-' : inFront(a), b < 0 ? '-' : '+', inFront(abs(b))];
+  return [`${k}\\ln|${first}| ${sign} ${m}\\ln|${last}|`, `${k}ln(abs(${first})) ${sign} ${m}ln(abs(${last}))`];
+}
+
+function itgApart(rng) {
+  const [p, a, b] = [nonzero(rng, -6, 6), nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const q = p + rng.int(1, 5) || 7;
+  const [first, last] = [poly([1, -p]), poly([1, -q])];
+  const [right, accept] = logs(a, p, b, q);
+  const parts = `${over(a, first)} ${b < 0 ? '-' : '+'} ${over(abs(b), last)}`;
+  const wrong = [logs(b, p, a, q), logs(-a, p, -b, q), logs(a, p, -b, q), logs(a, -p, b, -q), logs(a + b || a, p, 1, q)];
+  const given = tall(poly([a + b, 0 - a * q - b * p]), `(${first})(${last})`);
+  const why = `Take it apart: ${f(parts)}. Each piece becomes a logarithm.`;
+  return family(
+    given,
+    right,
+    accept,
+    wrong.map(([tex]) => tex),
+    why,
+  );
+}
+
+const sum = (list) => list.reduce((total, n) => total + n, 0);
+
+function itgTrapezoid(rng) {
+  const [n, w] = [rng.int(3, 5), 2 * rng.int(1, 3)];
+  const heights = Array.from({ length: n + 1 }, () => rng.int(1, 12));
+  const [ends, middle] = [heights[0] + heights[n], sum(heights.slice(1, -1))];
+  const right = (w * ends) / 2 + w * middle;
+  const why = `The first and the last one count half: ${f(`${w} ${DOT} (${frac(ends, 2)} + ${middle})`)}.`;
+  const start = `Somebody measures the speed of a boat every ${w} seconds, in meters per second: ${heights.join(', ')}.`;
+  const wrong = without([w * (ends + middle), w * middle, Math.floor(right / w), w * (ends + 2 * middle)], right);
+  return length(`${start} About how many meters did it travel? Use the trapezoid rule.`, right, wrong, why);
+}
+
+function itgSimpson(rng) {
+  const w = rng.pick([3, 6]);
+  const h = Array.from({ length: 5 }, () => rng.int(1, 12));
+  const [odd, ends] = [h[1] + h[3], h[0] + h[4]];
+  const total = ends + 4 * odd + 2 * h[2];
+  const right = (w * total) / 3;
+  const places = h.map((_, k) => w * k).join(', ');
+  const start = `A curve has the heights ${h.join(', ')} at x = ${places}.`;
+  const product = f(`${w / 3} ${DOT} ${total}`);
+  const why = `The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by ${f(over(w, 3))}: ${product}.`;
+  const wrong = [w * total, (w * (ends + 2 * odd + 4 * h[2])) / 3, w * (ends + odd + h[2]), w * (odd + h[2])];
+  return length(`${start} About how large is the area under it? Use Simpson's rule.`, right, without(wrong, right), why);
+}
+
+function itgEndless(rng) {
+  const [p, n, k] = [rng.int(1, 6), rng.int(2, 4), rng.int(1, 9)];
+  const m = n - 1;
+  const start = `The antiderivative ${f(over(-k, term(m, m)))} goes to 0 far out.`;
+  const why = `${start} So only its value at ${p} is left, with the sign turned around.`;
+  const wrong = [
+    [k, p ** n],
+    [-k, m * p ** m],
+    [k * m, p ** m],
+    [k, n * p ** m],
+    [k, n * p ** n],
+  ];
+  return fractionOf(INTEGRAL, between(p, INF, overPower(k, n)), k, m * p ** m, wrong, why);
+}
+
+function itgFade(rng) {
+  const [a, b, more] = [rng.int(1, 12), rng.int(2, 9), rng.int(0, 1)];
+  const right = more ? a * b * b : a * b;
+  const start = `Integrating ${f(`e^{-x/${b}}`)} brings the factor ${f(-b)}, and far out everything goes to 0.`;
+  const end = more ? `By parts, that happens twice: ${f(`${a} ${DOT} ${b}^2`)}.` : `So it's ${f(`${a} ${DOT} ${b}`)}.`;
+  const wrong = without([a, more ? a * b : a * b * b, -right, more ? a * b ** 3 : a + b], right);
+  return whole(INTEGRAL, between(0, INF, `${inFront(a)}${more ? 'x' : ''}e^{-x/${b}}`), right, wrong, `${start} ${end}`);
+}
+
+function itgWall(rng) {
+  const [c, a, k] = [rng.int(0, 9), rng.int(1, 6), rng.int(1, 9)];
+  const [root, right] = [`\\sqrt{${poly([1, 0 - c])}}`, 2 * k * a];
+  const end = `${f(`${2 * k}${root}`)} goes to 0 there, and it's ${right} at the other end.`;
+  const why = `There's a wall at ${c}, so come closer and closer to it. ${end}`;
+  return whole(INTEGRAL, between(c, c + a * a, tall(k, root)), right, without([k * a, 4 * k * a, 2 * k * a * a, -right], right), why);
+}
+
+function itgSlice(rng) {
+  const [a, b, h] = [rng.int(1, 5), rng.int(1, 5), rng.int(2, 6)];
+  const n = a * b * h ** 3;
+  const start = `A solid reaches from ${f('x = 0')} to ${f(`x = ${h}`)}.`;
+  const slice = term(a * b, 2);
+  const why = `The slice has the area ${f(slice)}. Add up all the slices: ${f(between(0, h, slice))}.`;
+  const wrong = [
+    [n, 1],
+    [n, 2],
+    [a * b * h * h, 2],
+    [(a + b) * h * h, 1],
+  ];
+  const ask = `${start} Its slice at x is a rectangle with these two sides. How large is the volume?`;
+  return fractionOf(ask, `${term(a, 1)}, \\qquad ${term(b, 1)}`, n, 3, wrong, why);
+}
+
+function itgDisc(rng) {
+  const [a, b, power] = [rng.int(1, 5), rng.int(1, 4), rng.int(0, 2)];
+  const [given, square, n, d] = [
+    [`\\sqrt{${term(a, 1)}}`, term(a, 1), a * b * b, 2],
+    [term(a, 1), term(a * a, 2), a * a * b ** 3, 3],
+    [term(a, 2), term(a * a, 4), a * a * b ** 5, 5],
+  ][power];
+  const all = f(`${PI}${between(0, b, square)}`);
+  const why = `Each slice is a disc. The square of its radius is ${f(square)}, so it's ${all}.`;
+  const wrong = [
+    [n, 1],
+    [2 * n, d],
+    [n, d + 1],
+    [n, 2 * d],
+  ];
+  return piAnswer(spun(b, 'x'), `y = ${given}`, [n, d], wrong, why);
+}
+
+function itgRing(rng) {
+  const [k, c] = [rng.int(1, 4), rng.int(0, 5)];
+  const n = 2 * k ** 5 + 5 * c * k ** 3;
+  const [line, curve] = [poly([k, c]), poly([1, 0, c])];
+  const all = f(`${PI}${between(0, k, `\\left((${line})^2 - (${curve})^2\\right)`)}`);
+  const why = `They meet at 0 and ${k}. Each slice is a disc with a hole: ${all}.`;
+  const wrong = [
+    [k ** 5, 30],
+    [n, 5],
+    [n, 3],
+    [2 * n, 15],
+  ];
+  const ask = 'The area between these two curves spins around the x-axis. How large is the volume?';
+  return piAnswer(ask, `y = ${line}, \\qquad y = ${curve}`, [n, 15], wrong, why);
+}
+
+function itgShell(rng) {
+  const [a, n, b] = [rng.int(1, 5), rng.int(1, 3), rng.int(1, 4)];
+  const top = a * b ** (n + 2);
+  const all = f(`2${PI}${between(0, b, term(a, n + 1))}`);
+  const why = `Cut it into shells. Each is ${f(`2${PI} x`)} around and ${f(term(a, n))} high: ${all}.`;
+  const wrong = [
+    [top, n + 2],
+    [2 * top, n + 1],
+    [2 * a * b ** (n + 1), n + 1],
+    [a * a * b ** (2 * n + 1), 2 * n + 1],
+  ];
+  return piAnswer(spun(b, 'y'), `y = ${term(a, n)}`, [2 * top, n + 2], wrong, why);
+}
+
+function itgLong(rng) {
+  const [c, p, more] = [rng.int(0, 9), rng.int(1, 4), rng.int(1, 4)];
+  const q = p + more;
+  const [low, high, n] = [c + p * p - 1, c + q * q - 1, 2 * (q ** 3 - p ** 3)];
+  const [square, under] = [poly([1, 0 - c]), poly([1, 1 - c])];
+  const inside = c === 0 ? 'x' : `(${square})`;
+  const all = f(between(low, high, `\\sqrt{${under}}`));
+  const why = `The square of the slope is ${f(square)}, so under the root is ${f(under)}: ${all}.`;
+  const wrong = [
+    [n, 2],
+    [n, 1],
+    [2 * q ** 3, 3],
+    [high - low, 1],
+    [n + 2 * p ** 3, 3],
+  ];
+  const ask = `How long is this curve from ${f(`x = ${low}`)} to ${f(`x = ${high}`)}?`;
+  return fractionOf(ask, `y = \\frac{2}{3}${inside}^{3/2}`, n, 3, wrong, why);
+}
+
+function itgSpring(rng) {
+  const [half, d, a, more] = [5 * rng.int(1, 12), rng.int(1, 3), rng.int(0, 2), rng.int(1, 3)];
+  const [k, b] = [2 * half, a + more];
+  const right = half * (b * b - a * a);
+  const work = f(`${between(a, b, `${k}x`)} = ${half}(${b}^2 - ${a}^2)`);
+  const start = `It takes ${k * d} newtons to hold a large spring that is stretched by ${d} m.`;
+  const wrong = without([2 * right, half * more * more, k * more, half * d * (b * b - a * a)], right);
+  const ask = `${start} How many joules does it take to stretch it from ${a} m to ${b} m?`;
+  return length(ask, right, wrong, `The force is ${f(`${k}x`)}, so the work is ${work}.`);
+}
+
+function itgRope(rng) {
+  const [half, size, load] = [rng.int(1, 10), rng.int(3, 20), 10 * rng.int(0, 9)];
+  const chain = half * size * size;
+  const right = chain + load * size;
+  const start = `A chain hangs down from a roof. It is ${size} m long and weighs ${2 * half} newtons per meter.`;
+  const bucket = load ? ` A bucket of ${load} newtons hangs at its end.` : '';
+  const why = `A piece x meters down has x meters to go: ${f(`${between(0, size, `${2 * half}x`)} = ${chain}`)}.`;
+  const more = load ? ` The bucket adds ${f(`${load} ${DOT} ${size} = ${load * size}`)}.` : '';
+  const wrong = without([2 * chain + load * size, chain, half * size + load, 2 * half * size + load], right);
+  return length(`${start}${bucket} How many joules does it take to pull it all up?`, right, wrong, `${why}${more}`);
+}
+
+function itgBalance(rng) {
+  const [b, n, k] = [rng.int(1, 12), rng.int(1, 4), rng.int(1, 6)];
+  const parts = f(tall(between(0, b, term(k, n + 1)), between(0, b, term(k, n))));
+  const ask = `Take the area between this curve and the x-axis from 0 to ${b}. What is the x of its balance point?`;
+  const wrong = [
+    [b, 2],
+    [b * (n + 2), n + 3],
+    [b, n + 2],
+    [b * n, n + 1],
+  ];
+  const why = `Every strip counts with its height, and then you divide by the area: ${parts}.`;
+  return fractionOf(ask, `y = ${term(k, n)}`, b * (n + 1), n + 2, wrong, why);
+}
+
+function itgPolar(rng) {
+  const [a, name, leaf] = [rng.int(1, 8), rng.pick(['sin', 'cos']), rng.int(0, 1)];
+  const square = a * a;
+  if (leaf) {
+    const n = rng.int(2, 5);
+    const why = `One leaf takes the angle ${f(ofPi(1, n))}. Half of ${f('r^2')}, added up over it, is ${f(over(square, 4))} times that angle.`;
+    const wrong = [
+      [square, 2 * n],
+      [square, 4],
+      [square, n],
+      [a, 4 * n],
+    ];
+    return piAnswer('How large is one leaf of this rose?', `r = ${inFront(a)}\\${name} ${n}\\theta`, [square, 4 * n], wrong, why);
+  }
+  const b = rng.int(1, a);
+  const all = 2 * square + b * b;
+  const start = `Add up ${f(tall('r^2', 2))} over a full turn. The wave alone cancels, and its square is ${f(frac(1, 2))} on average`;
+  const wrong = [
+    [square, 1],
+    [square + b * b, 1],
+    [all, 1],
+    [all, 4],
+  ];
+  const why = `${start}: ${f(`${PI}(${a}^2 + ${over(b * b, 2)})`)}.`;
+  return piAnswer('How large is the area inside this curve?', `r = ${a} + ${inFront(b)}\\${name} \\theta`, [all, 2], wrong, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -5465,6 +5826,29 @@ export const KINDS = Object.freeze({
   'int-average': kind('integrals', 'Areas and averages', 'entry', intAverage),
   'int-tank': kind('integrals', 'Adding up a rate', 'entry', intTank),
   'int-walk': kind('integrals', 'Adding up a rate', 'intermediate', intWalk),
+  'itg-exp': kind('integration', 'By parts', 'entry', itgExp),
+  'itg-wave': kind('integration', 'By parts', 'intermediate', itgWave),
+  'itg-ln': kind('integration', 'By parts', 'intermediate', itgLn),
+  'itg-twice': kind('integration', 'By parts', 'intermediate', itgTwice),
+  'itg-odd': kind('integration', 'Powers of waves', 'intermediate', itgOdd),
+  'itg-even': kind('integration', 'Powers of waves', 'entry', itgEven),
+  'itg-arc': kind('integration', 'Roots and fractions', 'intermediate', itgArc),
+  'itg-circle': kind('integration', 'Roots and fractions', 'entry', itgCircle),
+  'itg-apart': kind('integration', 'Roots and fractions', 'intermediate', itgApart),
+  'itg-trapezoid': kind('integration', 'Without a formula', 'entry', itgTrapezoid),
+  'itg-simpson': kind('integration', 'Without a formula', 'intermediate', itgSimpson),
+  'itg-endless': kind('integration', 'Areas without end', 'entry', itgEndless),
+  'itg-fade': kind('integration', 'Areas without end', 'intermediate', itgFade),
+  'itg-wall': kind('integration', 'Areas without end', 'intermediate', itgWall),
+  'itg-slice': kind('integration', 'Volumes', 'entry', itgSlice),
+  'itg-disc': kind('integration', 'Volumes', 'entry', itgDisc),
+  'itg-ring': kind('integration', 'Volumes', 'intermediate', itgRing),
+  'itg-shell': kind('integration', 'Volumes', 'intermediate', itgShell),
+  'itg-long': kind('integration', 'Lengths and work', 'intermediate', itgLong),
+  'itg-spring': kind('integration', 'Lengths and work', 'entry', itgSpring),
+  'itg-rope': kind('integration', 'Lengths and work', 'intermediate', itgRope),
+  'itg-balance': kind('integration', 'Balance and polar areas', 'intermediate', itgBalance),
+  'itg-polar': kind('integration', 'Balance and polar areas', 'intermediate', itgPolar),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

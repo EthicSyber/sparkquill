@@ -82,6 +82,9 @@ FACTS = [
     ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
     ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
+    ("byparts(x^2*ln(x), ln(x))", "x^3*ln(x)/3 - x^3/9 + C"), ("byparts(x*cos(x), x, 0, pi)", "-2"), ("trapezoid(x^2, 0, 3, 6)", "73/8"), ("simpson(e^(-x^2), 0, 1, 4)", "0.7468553798"), ("volume(sqrt(x), 0, 4)", "8pi"), ("volume(x, x^2)", "2pi/15"),
+    ("shells(x^2, 0, 2)", "8pi"), ("arclength(cosh(x), 0, 1)", "sinh(1)"), ("arclength(cos(t), sin(t), 0, 2pi)", "2pi"), ("surface(x, 0, 1)", "sqrt(2)*pi"), ("centroid(x^2, 0, 2)", "(3/2, 6/5)"), ("polararea(1 + cos(t), 0, 2pi)", "3pi/2"),
+    ("integrate(1/(x*ln(x)^2), e, inf)", "1"), ("integrate(x*(x - ln(x)))", "x^3/3 - x^2*ln(x)/2 + x^2/4 + C"), ("integrate(tan(x)^4)", "x + tan(x)^3/3 - tan(x) + C"), ("limit(1/ln(x), x, inf)", "0"), ("sinh(-1)", "-sinh(1)"),
     ("diff(x^2*sin(x))", "x^2*cos(x) + 2x*sin(x)"), ("diff((x^2 + 1)^5)", "10x*(x^2 + 1)^4"), ("diff((2x + 1)/(x - 3))", "-7/(x - 3)^2"), ("diff(e^(-x^2))", "-2x*e^(-x^2)"), ("diff(x^5, x, 3)", "60x^2"), ("diff(sqrt(x))", "1/(2sqrt(x))"),
     ("diff(ln(x^2 + 1))", "2x/(x^2 + 1)"), ("diff(2^x)", "2^x*ln(2)"), ("diff(atan(3x))", "3/(9x^2 + 1)"), ("logdiff(x^x)", "x^x*(ln(x) + 1)"), ("implicit(x^2 + y^2 = 25)", "-x/y"), ("implicit(x^2 + y^2 = 25, (3, 4))", "-3/4"),
     ("implicit(x^3 + y^3 = 6x*y, (3, 3))", "-1"), ("tangent(x^2, 3)", "y = 6x - 9"), ("tangent(x^2 + y^2 = 25, (3, 4))", "y = 25/4 - 3x/4"), ("tangent(x^2 + y^2 = 25, (5, 0))", "x = 5"), ("normal(x^2, 1)", "y = 3/2 - x/2"),
@@ -192,6 +195,14 @@ def test_what_a_curve_cannot_do(line, words):
                                         ("areabetween(x, x + 1)", "Give the two ends"), ("avgvalue(1/x, -1, 1)", "no value somewhere between"), ("avgvalue(x, 2, 2)", "have to be different"), ("fromslope(1/x, 0, 2)", "logarithm of 0"),
                                         ("solve(atan(x^2 + 1)*ln(sin(x)) = cos(x))", "no exact method")])
 def test_what_an_integral_cannot_do(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,words", [("byparts(ln(x), 1, e)", "both limits or none"), ("simpson(x^3, 0, 2, 3)", "even number of pieces"), ("volume(1/x, 1, inf)", "not infinity"), ("surface(x, -1, 1)", "crosses the x-axis"),
+                                        ("integrate(1/x, 1, inf)", "grows without end")])
+def test_what_a_measure_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
@@ -775,6 +786,51 @@ def integral_answer(kind: str, prompt: str) -> str:
     return run(f"{'diffint' if kind == 'int-edge' else 'integrate'}({', '.join([inside, letter, *ends])})").text
 
 
+def measure_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about more ways to integrate, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+    words = re.sub(r"\$`.+?`\$", "", prompt)
+    numbers = [int(n) for n in re.findall(r"\d+", words)]
+
+    def line(tex: str) -> str:
+        tex = re.sub(r"\^\{([^{}]+)\}", r"^(\1)", tex).replace(r"\infty", "inf").replace(r"\theta", "t")
+        return plain(tex)
+
+    if maths and maths[0].startswith(r"\int"):
+        ends, inside = re.search(r"\\int(_\{.+?\}\^\{(?:[^{}]|\{.*?\})+\})? ?(.+?) \\, dx", maths[0]).groups()
+        limits = re.match(r"_\{(.+)\}\^\{(.+)\}$", ends).groups() if ends else ()
+        return run(f"integrate({', '.join(map(line, (inside, *limits)))})").text
+    if kind == "itg-trapezoid":
+        width, *heights = numbers
+        return run(" + ".join(f"{width}*({a} + {b})/2" for a, b in zip(heights, heights[1:]))).text
+    if kind == "itg-simpson":  # the area under the parabola through three points, twice
+        h, x = numbers[:5], numbers[5:]
+        parts = ((h[k:k + 3], x[k:k + 3]) for k in (0, 2))
+        curve = " + ".join(f"integrate({' + '.join(f'{y[i]}*(x - {p[i - 1]})*(x - {p[i - 2]})/(({p[i]} - {p[i - 1]})*({p[i]} - {p[i - 2]}))' for i in range(3))}, {p[0]}, {p[2]})" for y, p in parts)
+        return run(curve).text
+    if kind == "itg-spring":
+        force, by, low, high = numbers
+        return run(f"integrate({force}*x/{by}, {low}, {high})").text
+    if kind == "itg-rope":
+        size, weight, *load = numbers
+        return run(f"integrate({weight}*x + {sum(load)}, 0, {size})").text
+    rules = [line(part.split(" = ")[-1]) for part in maths[-1].split(r", \qquad ")]
+    if kind == "itg-slice":
+        return run(f"integrate(({rules[0]})*({rules[1]}), 0, {maths[1].split(' = ')[1]})").text
+    if kind in ("itg-disc", "itg-shell"):
+        return run(f"{'volume' if kind == 'itg-disc' else 'shells'}({rules[0]}, {numbers[0]}, {numbers[1]})").text
+    if kind == "itg-ring":
+        return run(f"volume({rules[0]}, {rules[1]})").text
+    if kind == "itg-long":
+        return run(f"arclength({rules[0]}, {maths[0].split(' = ')[1]}, {maths[1].split(' = ')[1]})").text
+    if kind == "itg-balance":
+        return run(f"centroid({rules[0]}, 0, {numbers[1]})").text.strip("()").split(", ")[0]
+    leaf = re.search(r"(sin|cos)\((\d)t\)", rules[0]) if "leaf" in prompt else None
+    ends = "0, 2pi" if not leaf else f"0, pi/{leaf[2]}" if leaf[1] == "sin" else f"-pi/(2*{leaf[2]}), pi/(2*{leaf[2]})"
+    return run(f"polararea({rules[0]}, {ends})").text
+
+
 def derivative_answer(kind: str, prompt: str) -> str:
     """The answer to a question about derivatives, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -1046,12 +1102,12 @@ def test_generated_math_is_right(kind):
                 choice = re.sub(r"\^\{(.+)\}", r"^(\1)", text) if "e^{" in text else plain(text)
                 assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
-        if kind.startswith("int-"):
+        if kind.startswith(("int-", "itg-")):
             from .test_trigonometry_lessons import plain
-            solved, form = integral_answer(kind, q["prompt"]), asked.get("form", "any")
+            solved, form = (integral_answer if kind.startswith("int-") else measure_answer)(kind, q["prompt"]), asked.get("form", "any")
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any" if form == "simplest" else form) == "right", (q["prompt"], solved)
             for c in q["choices"]:
-                choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", c["text"].strip("$`").replace(r"\ln|x|", "ln(abs(x))")))
+                choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("mat-"):

@@ -540,6 +540,8 @@ def fn(name: str, *args: Expr) -> Expr:
         return ZERO
     if name == "cosh" and a.key == "0":
         return ONE
+    if name in ("sinh", "cosh", "tanh", "asinh", "atanh") and _negative(a):
+        return _func(name, _flip(a)) if name == "cosh" else neg(_func(name, _flip(a)))
     if name in FUNCTIONS:
         return _func(name, *args)
     raise MathSyntaxError(f'There is no function called "{name}".')

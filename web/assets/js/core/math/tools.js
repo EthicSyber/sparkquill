@@ -15,6 +15,7 @@ import * as de from './derivatives.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
 import * as mx from './matrix.js';
+import * as me from './measures.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
@@ -236,13 +237,13 @@ function expression(v) {
 }
 
 /** A whole number as a BigInt. */
-function int(v) {
-  if (!isExpr(v) || !isInt(v)) throw new MathDomainError('This needs a whole number.', { hint: 'Only whole numbers work here.' });
+function int(v, what = 'a whole number') {
+  if (!isExpr(v) || !isInt(v)) throw new MathDomainError(`This needs ${what}.`, { hint: 'Only whole numbers work here.' });
   return v.q.n;
 }
 
 /** A whole number as a Number: exact while it is small, and still too large when it is too large. */
-const small = (v) => Number(int(v));
+const small = (v, what) => Number(int(v, what));
 
 function float(v) {
   if (!isExpr(v) || letters(v).length) throw new MathDomainError('This needs a number.');
@@ -1399,6 +1400,19 @@ function usubTool(e, u, a, b) {
   return explained(it.substitution(expression(e), ...[u, a, b].map((v) => (v ? expression(v) : null))));
 }
 
+function byPartsTool(e, f, a, b) {
+  if (!a !== !b) throw new MathSyntaxError('Give both limits or none.', { hint: 'An example: byparts(x*e^x, x, 0, 1).' });
+  return explained(it.byParts(...[e, f, a, b].map((v) => (v ? expression(v) : null))));
+}
+
+/** A tool that takes one or two functions, and the ends. */
+const measured =
+  (tool) =>
+  (...args) =>
+    explained(tool(...args.map(expression)));
+
+const inPieces = (tool) => (e, a, b, n) => explained(tool(expression(e), expression(a), expression(b), small(n, 'a whole number of pieces')));
+
 function areaBetweenTool(f, g, a, b) {
   if (!a !== !b) throw new MathSyntaxError('Give both ends or none.', { hint: 'An example: areabetween(x + 2, x^2, -1, 2).' });
   return explained(it.areaBetween(...[f, g, a, b].map((v) => (v ? expression(v) : null))));
@@ -1669,7 +1683,11 @@ function poisson(m, hits) {
 
 // --- whole numbers ----------------------------------------------------------
 
-const fold = (args, step) => data(args).map(int).map(absBig).reduce(step);
+const fold = (args, step) =>
+  data(args)
+    .map((v) => int(v))
+    .map(absBig)
+    .reduce(step);
 
 function nextPrime(n) {
   let k = int(n) + 1n;
@@ -1687,7 +1705,7 @@ function bezout(a, b) {
 }
 
 function remainders(rests, mods) {
-  const [a, b] = [rests, mods].map((v) => mx.vector(v).map(int));
+  const [a, b] = [rests, mods].map((v) => mx.vector(v).map((n) => int(n)));
   mx.sameLength(a, b);
   const [x, m] = nt.crt(a, b);
   return new Answer(num(x), { note: `It repeats every ${m}.` });
@@ -1784,7 +1802,7 @@ function allPairs(a, b) {
 // --- groups -----------------------------------------------------------------
 
 function permutation(v) {
-  const p = mx.vector(v).map(small);
+  const p = mx.vector(v).map((n) => small(n));
   if ([...p].sort((a, b) => a - b).some((k, i) => k !== i + 1)) {
     throw new MathDomainError('A permutation lists every number from 1 up once, such as [2, 3, 1].');
   }
@@ -1939,6 +1957,15 @@ const RUN = {
   sketch,
   usub: usubTool,
   areabetween: areaBetweenTool,
+  byparts: byPartsTool,
+  trapezoid: inPieces(me.trapezoids),
+  simpson: inPieces(me.simpson),
+  volume: measured(me.volume),
+  shells: measured(me.shells),
+  arclength: measured(me.arcLength),
+  surface: measured(me.surface),
+  centroid: measured(me.balancePoint),
+  polararea: measured(me.polarArea),
   avgvalue: (e, a, b) => explained(it.averageValue(expression(e), expression(a), expression(b))),
   fromslope: (e, at, value) => explained(it.fromSlope(expression(e), expression(at), expression(value))),
   diffint: (e, x, a, b) => explained(it.slopeOfIntegral(expression(e), letter(x), expression(a), expression(b))),

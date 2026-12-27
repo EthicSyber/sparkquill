@@ -6,6 +6,7 @@ and ``definite``.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from fractions import Fraction as Q
 
@@ -25,6 +26,7 @@ MAX_TRIES = 60
 MULTIPLY_UP_TO = 6    # polynomials up to this degree are multiplied out
 NAMES = "uvwpqrsmnk"  # for the inside of a function, one for each level
 LOOK, LOOKS = 20, 997    # how far and how closely to look for crossings that have no exact form
+FAR = 7                 # and how far out to compare, in powers of 10, when a limit is infinity
 NOT_FOUND = "SparkQuill can't find this integral in exact form."
 NOT_THERE = "The function has no value somewhere between the limits, so this integral does not exist."
 
@@ -152,6 +154,16 @@ def _waves(e: Expr, x: str, way: _Way) -> _Found | None:
             other = "cos" if b.name == "sin" else "sin"
             return _rewritten(mul(b, power(sub(ONE, power(fn(other, u), TWO)), num(n // 2))), f"{b.name}(u)^2 is 1 - {other}(u)^2.", x, way)
     fs = [f.args if f.kind == "^" else (f, ONE) for f in (e.args if e.kind == "*" else (e,))]
+    if len(fs) > 1 and all(b.kind == "f" and b.name in ("sin", "cos", "tan") and is_int(p) for b, p in fs) and any(b.name == "tan" for b, _ in fs):
+        return _rewritten(_without_tangents(e), "tan(u) is sin(u)/cos(u).", x, way)
+    if len(fs) == 2 and {b.name for b, _ in fs if b.kind == "f"} == {"sin", "cos"} and fs[0][0].args[0].key == fs[1][0].args[0].key and all(
+            is_int(p) and -8 <= p.args[0] < 0 for _, p in fs):
+        return _rewritten(add(*(mul(e, power(b, TWO)) for b, _ in fs)), "The 1 on top is sin(u)^2 + cos(u)^2.", x, way)
+    if len(fs) == 2 and {b.name for b, _ in fs if b.kind == "f"} == {"sin", "cos"} and fs[0][0].args[0].key == fs[1][0].args[0].key and all(is_int(p) for _, p in fs):
+        (b, n), (low, m) = sorted(((b, int(p.args[0])) for b, p in fs), key=lambda f: -f[1])
+        if m < 0 < n <= 8 and n % 2 == 0 and m >= -8:
+            new = expand(mul(power(sub(ONE, power(low, TWO)), num(n // 2)), power(low, num(m))))
+            return _rewritten(new, f"{b.name}(u)^2 is 1 - {low.name}(u)^2.", x, way)
     if all(b.kind == "f" and b.name in ("sin", "cos") and is_int(p) and 0 < p.args[0] <= 12 for b, p in fs):
         odd = next(((b, int(p.args[0])) for b, p in fs if p.args[0] % 2), None)
         if len(fs) == 2 and odd and fs[0][0].args[0].key == fs[1][0].args[0].key:
@@ -167,6 +179,62 @@ def _waves(e: Expr, x: str, way: _Way) -> _Found | None:
 def _rewritten(new: Expr, words: str, x: str, way: _Way) -> _Found | None:
     inner = _plan(new, x, way.deeper())
     return None if inner is None else _Found(inner.value, "rewrite", (words, new, inner))
+
+
+def _lower(e: Expr, x: str, way: _Way) -> _Found | None:
+    """``1/cos(u)^3`` and the like: integration by parts lowers the power by 2."""
+    if e.kind != "^" or e.args[0].kind != "f" or e.args[0].name not in ("sin", "cos") or not is_int(e.args[1]) or not -12 <= e.args[1].args[0] <= -3:
+        return None
+    b, n = e.args[0], -int(e.args[1].args[0])
+    a = _linear(b.args[0], x)
+    if a is None:
+        return None
+    other = fn("sin", b.args[0]) if b.name == "cos" else neg(fn("cos", b.args[0]))
+    first, k, rest = div(mul(other, power(b, num(1 - n))), mul(a, num(n - 1))), num(n - 2, n - 1), power(b, num(2 - n))
+    inner = _plan(rest, x, way.deeper())
+    return None if inner is None else _Found(add(first, mul(k, inner.value)), "lower", (first, k, rest, inner))
+
+
+def _triangle(e: Expr, x: str, way: _Way) -> _Found | None:
+    """``sqrt(a^2 - x^2)`` and the like, times a power of the letter: the root is a side of a right triangle."""
+    fs = _factors(e)
+    root = next((f for f in fs if f.kind == "^" and is_num(f.args[1]) and f.args[1].args[0].denominator == 2 and f.args[0].kind == "+"), None)
+    cs = None if root is None else poly_of(root.args[0], x)
+    if not cs or len(cs) != 3 or any(f is not root and coefficients(f, x) is None and not _is_power(f, x) for f in fs):
+        return None
+    name = way.letter
+    w = sym(name)
+    if cs[1]:  # complete the square first
+        h = num(-cs[1] / (2 * cs[2]))
+        moved = expand(mul(power(expand(subs(root.args[0], {x: add(w, h)})), root.args[1]), *(subs(f, {x: add(w, h)}) for f in fs if f is not root)))
+        return _put(sub(sym(x), h), moved, x, way)
+    if cs[0] <= 0 and cs[2] <= 0:
+        return None
+    side, front = power(num(abs(cs[0])), HALF), power(num(abs(cs[2])), HALF)
+    size = div(side, front)
+    s, c, t = fn("sin", w), fn("cos", w), div(mul(front, sym(x)), side)
+    plain = power(root.args[0], HALF)
+    if cs[2] < 0:
+        place, other, step = mul(size, s), mul(side, c), mul(size, c)
+        back = {s.key: t, c.key: div(plain, side), name: fn("asin", t)}
+    elif cs[0] > 0:
+        place, other, step = div(mul(size, s), c), div(side, c), div(size, power(c, TWO))
+        back = {s.key: div(mul(front, sym(x)), plain), c.key: div(side, plain), name: fn("atan", t)}
+    else:
+        place, other, step = div(size, c), div(mul(side, s), c), div(mul(size, s), power(c, TWO))
+        back = {s.key: div(plain, mul(front, sym(x))), c.key: power(t, MINUS), name: fn("acos", power(fn("abs", t), MINUS))}
+    rest = simplify(mul(power(other, num(root.args[1].args[0] * 2)), step, *(subs(f, {x: place}) for f in fs if f is not root)))
+    inner = _plan(rest, name, way.deeper())
+    if inner is None:
+        return None
+    whole = trig.take_apart(inner.value)[0]
+    if cs[2] < 0:  # only one cosine, so that everything has the same root
+        flat = expand(subs(whole, {t.key: mul(power(sub(ONE, power(s, TWO)), num(t.args[1].args[0] // 2)), power(c, num(t.args[1].args[0] % 2)))
+                                   for t in walk(whole) if t.kind == "^" and t.args[0].key == c.key and is_int(t.args[1]) and t.args[1].args[0] > 1}))
+    else:  # these logarithms are shorter without a number that goes into C
+        flat = subs(trig.take_apart(subs(inner.value, {_ln(div(add(ONE, s), c)).key: sym("#p"), _ln(div(sub(ONE, c), s)).key: sym("#q")}))[0],
+                    {"#p": _ln(add(mul(front, sym(x)), plain)), "#q": _ln(div(sub(plain, side), sym(x)))})
+    return _Found(subs(_without_tangents(flat), back), "triangle", (place, simplify(step), other, plain, rest, name, inner, simplify(back[s.key]), simplify(back[c.key]), whole))
 
 
 def _swap(e: Expr, t: Expr, x: str, u: Expr) -> Expr | None:
@@ -192,7 +260,7 @@ def _swap(e: Expr, t: Expr, x: str, u: Expr) -> Expr | None:
             rest = shorten(div(subs(e, changes), d))
         if not has(rest, x):
             break
-    if has(rest, x) and moving and moving[0].key == x:
+    if has(rest, x) and len(moving) == 1 and moving[0].key == x:
         rest = subs(rest, {x: back})
     if has(rest, x):
         return None
@@ -289,7 +357,8 @@ def _search(e: Expr, x: str, way: _Way) -> _Found | None:
             return found
         inner = _plan(rest, x, way)
         return None if inner is None else _Found(mul(front, inner.value), "factor", (front, rest, inner))
-    found = _table(e, x)
+    found = _triangle(e, x, way) if e.kind == "^" and e.args[1].key == "1/2" else None
+    found = found or _table(e, x) or _lower(e, x, way)
     if found is not None:
         return found
     swaps = _swaps(e, x, sym(way.letter))
@@ -309,7 +378,7 @@ def _search(e: Expr, x: str, way: _Way) -> _Found | None:
         found = _put(t, rest, x, way)
         if found is not None:
             return found
-    found = _parts(e, x, way)
+    found = _triangle(e, x, way) or _parts(e, x, way)
     if found is not None or flat.kind != "+":
         return found
     inner = _plan(flat, x, way.deeper())
@@ -432,6 +501,8 @@ def _tidy(value: Expr, e: Expr, x: str) -> Expr:
     """The shortest form: a sum of powers stays a sum, and no absolute value stands around something positive."""
     out = expand(value) if all(_is_power(t, x) for t in terms_of(e)) else simplify(value)
     sure = {t.key: t.args[0] for t in walk(out) if t.kind == "f" and t.name == "abs" and _is_above_zero(t.args[0], x)}
+    sure |= {t.key: power(expand(t.args[0]), t.args[1]) for t in walk(out) if t.kind == "^" and is_num(t.args[1]) and t.args[1].args[0].denominator == 2
+             and any(p.kind == "^" and p.args[0].kind == "+" for p in (split_coef(v)[1] for v in terms_of(t.args[0]))) and coefficients(t.args[0], x) is not None}
     return subs(out, sure) if sure else out
 
 
@@ -511,6 +582,12 @@ def _explain(e: Expr, found: _Found, x: str, names: str) -> list:
         return [(f"Read this as f*g' with f = {_say(f)} and g' = {_say(other)}. So f' = {_say(simplify(diff(f, x)))} and g = {_say(g)}.", None),
                 ("Integration by parts gives f*g minus the integral of f'*g:", ("add", tree_of(mul(f, g)), ("neg", _integral_of(left, x)))),
                 *_explain(expand(left), rest, x, names), ("Put it together.", value)]
+    if how == "lower":
+        first, k, rest, inner = parts
+        steps = [("Integration by parts lowers the power by 2:", ("add", tree_of(first), _times(tree_of(k), _integral_of(rest, x)))), *_explain(rest, inner, x, names)]
+        return [*steps, ("Put it together.", value)]
+    if how == "triangle":
+        return _tell_triangle(parts, x, names, value)
     if how == "twice":
         return [("Integration by parts, done twice, brings the same integral back. Solve for it.", value)]
     if how == "apart":
@@ -534,6 +611,17 @@ def _tell_swap(e: Expr, parts: tuple, x: str, names: str, value) -> list:
     found = _renamed(inner, {name: u})
     return [(f"Substitute {u} = {_say(t)}. Its derivative gives {_small_change(t, u, x)}.", _integral_of(rest, u)), *_explain(rest, found, u, names[1:]),
             (f"Put {_say(t)} back in for {u}.", value)]
+
+
+def _tell_triangle(parts: tuple, x: str, names: str, value) -> list:
+    place, step, other, plain, rest, name, inner, sine, cosine, flat = parts
+    w = "w" if "w" in names else names[0]
+    seen = {name: w}
+    show = lambda e: _say(_shown(e, seen))  # noqa: E731
+    rest = _shown(rest, seen)
+    apart = [] if all(t.args[0].key == name for t in walk(inner.value) if t.kind == "f" and t.name in ("sin", "cos")) else [("Take the double angles apart.", tree_of(_shown(flat, seen)))]
+    return [(f"The root is a side of a right triangle. Substitute {x} = {show(place)}. Then d{x} = {show(step)}*d{w}, and {_say(plain)} becomes {show(simplify(other))}.", _integral_of(rest, w)),
+            *_explain(rest, _renamed(inner, seen), w, names.replace(w, "")), *apart, (f"In the triangle, sin({w}) = {_say(sine)} and cos({w}) = {_say(cosine)}. Put them back in.", value)]
 
 
 def _small_change(t: Expr, u: str, x: str) -> str:
@@ -572,6 +660,16 @@ def _end(f: Expr, x: str, at: Expr, side: int) -> tuple[Expr, str]:
     return v, f"toward {x} = {_say(at)} it goes to {_say(v)}"
 
 
+def _upright(e: Expr) -> Expr:
+    """``ln(2)`` for ``-ln(1/2)``."""
+    out = []
+    for t in terms_of(e):
+        c, log = split_coef(t)
+        turn = c < 0 and log.kind == "f" and log.name == "ln" and is_num(log.args[0]) and log.args[0].args[0] < 1
+        out.append(mul(num(-c), fn("ln", power(log.args[0], MINUS))) if turn else t)
+    return add(*out)
+
+
 def definite(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, list]:
     """The exact integral from ``a`` to ``b`` with its steps, checked against a numeric one."""
     try:
@@ -584,18 +682,37 @@ def definite(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, list]:
     (low, one), (high, two) = _end(f, x, a, 1), _end(f, x, b, -1)
     if has(low, "#inf") or has(high, "#inf"):
         raise MathDomainError("This integral does not settle on a value: it grows without end.")
-    out = simplify(sub(high, low))
+    out = _upright(simplify(sub(high, low)))
     if not letters(out) and not letters(a) and not letters(b) and coefficients(e, x) is None:  # a polynomial has a value everywhere
         try:
             guess = quad(compile_real(e), x, evalf(a), evalf(b))
         except (MathDomainError, MathConvergenceError):
-            raise MathDomainError(NOT_THERE) from None
+            if not _is_right_inside(e, f, x, a, b):
+                raise MathDomainError(NOT_THERE) from None
+            guess = evalf(out)
         if abs(guess - evalf(out)) > 1e-4 * max(1, abs(guess)):
             raise MathDomainError(NOT_THERE)
     steps = _how(e, f, found, x)
     first = steps if len(steps) > 1 else []
     return out, [*first, ("This is an antiderivative:" if first else "Find an antiderivative.", tree_of(f)),
                  (f"Put in the limits: {two}, and {one}.", None), ("Subtract the value at the lower limit from the one at the upper limit.", tree_of(out))]
+
+
+def _is_right_inside(e: Expr, f: Expr, x: str, a: Expr, b: Expr) -> bool:
+    """Whether the antiderivative fits everywhere but at the very ends, where a function such as 1/sqrt(1 - x^2) may have no value."""
+    low, high = sorted((evalf(a), evalf(b)))
+    if low == -math.inf:
+        return False
+    if high == math.inf:  # a long way, in pieces that get longer
+        spots = [low + 1e-4, *(low + 10.0 ** k for k in range(FAR))]
+    else:
+        spots = [low + (high - low) * 1e-4, high - (high - low) * 1e-4]
+    try:
+        run, height = compile_real(f), compile_real(e)
+        gains = [(run({x: q}) - run({x: p}), quad(height, x, p, q)) for p, q in zip(spots, spots[1:])]
+        return all(abs(one - two) <= 1e-6 * max(1, abs(one)) for one, two in gains)
+    except (MathDomainError, MathConvergenceError):
+        return False
 
 
 def _without_abs(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, list] | None:
@@ -637,6 +754,32 @@ def antiderivative(e: Expr, x: str) -> tuple:
     f, found = _antiderivative(e, x)
     t = tree_of(f)
     return ("add", *(t[1:] if t[0] == "add" else (t,)), ("sym", "C")), _how(e, f, found, x), "C is any number.", None
+
+
+def by_parts(e: Expr, f: Expr, a: Expr | None = None, b: Expr | None = None) -> tuple:
+    """Integration by parts with the factor to take the derivative of. The rest is read as g'."""
+    x = pick_letter(e)
+    if not has(f, x):
+        raise MathDomainError(f"The part to take the derivative of needs an {x}.", hint="An example: byparts(x*e^x, x).")
+    other = simplify(div(e, f))
+    inner = _plan(other, x)
+    if inner is None:
+        raise MathUnsolvedError(f"SparkQuill can't find an antiderivative of the rest, {_say(other)}.", hint="Take the derivative of another part.")
+    g = _tidy(inner.value, other, x)
+    left = simplify(mul(g, diff(f, x)))
+    steps = [(f"Read this as f*g' with f = {_say(f)} and g' = {_say(other)}. So f' = {_say(simplify(diff(f, x)))} and g = {_say(g)}.", None),
+             ("Integration by parts gives f*g minus the integral of f'*g:", ("add", tree_of(mul(f, g)), ("neg", _integral_of(left, x))))]
+    out, found = _antiderivative(e, x)
+    try:
+        rest, how = _antiderivative(expand(left), x)
+        steps += [*_how(expand(left), rest, how, x), ("Put it together.", tree_of(out))]
+    except MathUnsolvedError:
+        steps.append(("This choice makes it harder. Another one leads to:", tree_of(out)))
+    if a is not None and b is not None:
+        value, more = definite(e, x, a, b)
+        return value, [*steps, *more[-2:]], "", None
+    tree = tree_of(out)
+    return ("add", *(tree[1:] if tree[0] == "add" else (tree,)), ("sym", "C")), steps, "C is any number.", None
 
 
 def substitution(e: Expr, t: Expr | None = None, a: Expr | None = None, b: Expr | None = None) -> tuple:
@@ -682,23 +825,26 @@ def _straight(e: Expr, x: str, u: Expr) -> list[tuple[Expr, Expr]]:
     return out
 
 
-def area_between(f: Expr, g: Expr, a: Expr | None = None, b: Expr | None = None) -> tuple:
-    """The area between two curves, always counted as positive. Without ends, it is between the outer places where they cross."""
+def pieces_between(f: Expr, g: Expr, a: Expr | None, b: Expr | None, example: str) -> tuple[str, list]:
+    """The letter, and ``(from, to, upper, lower)`` for each stretch where one curve stays above the other.
+
+    Without ends, it is between the outer places where they cross.
+    """
     d = simplify(sub(f, g))
     if is_zero(d):
         raise MathDomainError("Both curves are the same, so there is no area between them.")
-    x = pick_letter(add(f, mul(num(2), g)) if has(f, "x") or has(g, "x") else d)
+    x = pick_letter(add(f, mul(num(2), g)) if has(f, "x") or has(g, "x") else d) if letters(add(f, mul(num(2), g))) else "x"
     if len(letters(d)) > 1:
         raise MathDomainError(f"The value of {next(v for v in letters(d) if v != x)} is not known.", hint="Put a number in its place.")
     zeros = _crossings(d, x, a, b) if has(d, x) else None
     if a is None or b is None:
         spots = [] if zeros is None or zeros.periodic else [*zeros.exact, *zeros.rounded]
         if len(spots) < 2:
-            raise MathDomainError("The curves don't enclose anything between two crossings.", hint="Give the two ends: areabetween(x^2, 0, 0, 3).")
+            raise MathDomainError("The curves don't enclose anything between two crossings.", hint=f"Give the two ends: {example}.")
         spots = sorted(spots, key=_size)
     else:
         if letters(a) or letters(b) or has(a, "#inf") or has(b, "#inf") or same_value(a, b):
-            raise MathDomainError("The two ends have to be different numbers.", hint="An example: areabetween(x^2, 0, 0, 3).")
+            raise MathDomainError("The two ends have to be different numbers.", hint=f"An example: {example}.")
         a, b = (a, b) if evalf(a) < evalf(b) else (b, a)
         inside = [] if zeros is None else [*trig.in_range(zeros.exact, a, b, False, False), *(v for v in zeros.rounded if evalf(a) < v < evalf(b))]
         spots = sorted([a, *inside, b], key=_size)
@@ -709,23 +855,31 @@ def area_between(f: Expr, g: Expr, a: Expr | None = None, b: Expr | None = None)
         raise MathDomainError(NOT_THERE) from None
     cuts = [spots[0], *(p for p, before, after in zip(spots[1:], signs, signs[1:]) if before != after), spots[-1]]
     ups = [signs[0], *(after for before, after in zip(signs, signs[1:]) if before != after)]
+    return x, [(p, q, *((f, g) if up else (g, f))) for p, q, up in zip(cuts, cuts[1:], ups)]
+
+
+def crossing_steps(pieces: list, given: bool) -> list:
+    cuts = [p for p, *_ in pieces][1:] if given else [*(p for p, *_ in pieces), pieces[-1][1]]
+    return [("The curves cross at these places:", ("seq", *map(_tree, cuts)))] if cuts else []
+
+
+def area_between(f: Expr, g: Expr, a: Expr | None = None, b: Expr | None = None) -> tuple:
+    """The area between two curves, always counted as positive. Without ends, it is between the outer places where they cross."""
+    x, pieces = pieces_between(f, g, a, b, "areabetween(x^2, 0, 0, 3)")
     called = lambda e: "the x-axis" if is_zero(e) else _say(e)  # noqa: E731
-    steps = [("The curves cross at these places:", ("seq", *(_tree(p) for p in cuts[1:-1])))] if len(cuts) > 2 else []
-    if a is None:
-        steps = [("The curves cross at these places:", ("seq", *(_tree(p) for p in cuts)))]
-    parts = [_part_between(d if up else neg(d), x, p, q) for p, q, up in zip(cuts, cuts[1:], ups)]
-    rows = []
-    for p, q, up, part in zip(cuts, cuts[1:], ups, parts):
-        top, low = (f, g) if up else (g, f)
-        rows.append([_say(p), _say(q), called(top), _say(part)])
-        steps.append((f"From {_say(p)} to {_say(q)}, {called(top)} is above {called(low)}. Integrate the upper one minus the lower one, {_say(d if up else simplify(neg(d)))}.",
-                      _tree(part)))
-    out = simplify(add(*parts)) if all(isinstance(p, Expr) for p in parts) else _total(parts)
+    steps, rows, parts = crossing_steps(pieces, a is not None), [], []
+    for p, q, top, low in pieces:
+        height = simplify(sub(top, low))
+        parts.append(part_between(height, x, p, q))
+        rows.append([_say(p), _say(q), called(top), _say(parts[-1])])
+        steps.append((f"From {_say(p)} to {_say(q)}, {called(top)} is above {called(low)}. Integrate the upper one minus the lower one, {_say(height)}.", _tree(parts[-1])))
+    out = total_of(parts)
+    note = ""
     if len(parts) > 1:
         steps.append(("Add the parts.", _tree(out)))
-    note = ""
-    if len(parts) > 1 and isinstance(out, Expr):
-        note = f"The integral of {_say(f)}{'' if is_zero(g) else f' - ({_say(g)})' if g.kind == '+' else f' - {_say(g)}'} counts what is below as negative, so it is {_say(simplify(add(*(p if up else neg(p) for p, up in zip(parts, ups)))))}."
+        if isinstance(out, Expr):
+            signed = simplify(add(*(v if top is f else neg(v) for v, (_, _, top, _) in zip(parts, pieces))))
+            note = f"The integral of {_say(f)}{'' if is_zero(g) else f' - ({_say(g)})' if g.kind == '+' else f' - {_say(g)}'} counts what is below as negative, so it is {_say(signed)}."
     return out, steps, note, {"head": ["from", "to", "on top", "area"], "rows": rows}
 
 
@@ -756,14 +910,16 @@ def _crossings(d: Expr, x: str, a: Expr | None, b: Expr | None) -> Solutions:
     return out
 
 
-def _total(parts: list) -> float:
+def total_of(parts: list) -> Expr | float:
+    if all(isinstance(p, Expr) for p in parts):
+        return simplify(add(*parts))
     total = 0.0
     for p in parts:
         total += _size(p)
     return total
 
 
-def _part_between(d: Expr, x: str, p: Expr | float, q: Expr | float) -> Expr | float:
+def part_between(d: Expr, x: str, p: Expr | float, q: Expr | float) -> Expr | float:
     if isinstance(p, Expr) and isinstance(q, Expr):
         try:
             return definite(d, x, p, q)[0]
@@ -833,4 +989,5 @@ def slope_of_integral(e: Expr, t: str, a: Expr, b: Expr) -> tuple:
     return out, _finish(steps, out), "No antiderivative was needed.", None
 
 
-__all__ = ["antiderivative", "area_between", "average_value", "definite", "from_slope", "integrate", "slope_of_integral", "substitution"]
+__all__ = ["antiderivative", "area_between", "average_value", "by_parts", "crossing_steps", "definite", "from_slope", "integrate", "part_between", "pieces_between",
+           "slope_of_integral", "substitution", "total_of"]

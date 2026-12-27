@@ -63,6 +63,7 @@ const evenInt = (e) => isInt(e) && e.q.n % 2n === 0n;
 const product = (args) => new Expr('*', args, `(* ${args.map((a) => a.key).join(' ')})`);
 const rawPower = (b, e) => new Expr('^', [b, e], `(^ ${b.key} ${e.key})`);
 
+const HYPERBOLIC = ['sinh', 'cosh', 'tanh', 'asinh', 'atanh'];
 const Q1 = new Q(1);
 const Q0 = new Q(0);
 
@@ -493,6 +494,7 @@ export function fn(name, ...args) {
     default:
       if (a.key === '0' && ['sinh', 'tanh', 'asinh', 'atanh'].includes(name)) return ZERO;
       if (a.key === '0' && name === 'cosh') return ONE;
+      if (HYPERBOLIC.includes(name) && negative(a)) return name === 'cosh' ? func(name, flip(a)) : neg(func(name, flip(a)));
       if (FUNCTIONS.includes(name)) return func(name, ...args);
       throw new MathSyntaxError(`There is no function called "${name}".`);
   }

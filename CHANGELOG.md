@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.52.0] - 2026-12-27
+
+### Added
+
+- **Calculus, unit 4: more ways to integrate, and what integrals are good for**, with 16 lessons, CA44 to CA59: integration by parts, once and again, powers of sines and cosines, triangles under roots, partial fractions, choosing a method, trapezoids and Simpson's rule, areas without end, walls and gaps, volumes from slices, rings and shells, the length of a curve, work, balance points, areas in polar coordinates, and a review.
+- **Integrals at work**, a deck of 63 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless integration**: twenty-three kinds of questions with new numbers on every run, on the site and with `sparkquill generate integration`.
+- **New math tools**: `byparts` takes the derivative of the part you choose, `trapezoid` and `simpson` find an area from a few heights, `volume` and `shells` measure solids that a spinning shape sweeps out, `arclength` and `surface` measure curves and what they sweep out, `centroid` finds where a shape balances, and `polararea` measures the area inside a curve in polar coordinates. Each one explains its steps.
+- `integrate` solves more powers of sines, cosines and tangents, and more areas that go on without end.
+
+### Fixed
+
+- `integrate(x*(x - ln(x)))` and a few integrals like it had no answer in Python, but had one on the site.
+- `integrate` said that some areas without end are infinite although they are finite but settle very slowly, such as `integrate(1/(x*ln(x)^2), e, inf)`.
+- `limit(1/ln(x), x, inf)` gives 0 now instead of a message that it has no value.
+- `sinh`, `tanh` and `cosh` of a negative value are simplified, so `sinh(-1)` is `-sinh(1)`.
+
 ## [2.51.0] - 2026-12-27
 
 ### Added
@@ -2792,7 +2809,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.52.0...HEAD
+[2.52.0]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...v2.52.0
 [2.51.0]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...v2.51.0
 [2.50.0]: https://github.com/EthicSyber/sparkquill/compare/v2.49.0...v2.50.0
 [2.49.0]: https://github.com/EthicSyber/sparkquill/compare/v2.48.0...v2.49.0

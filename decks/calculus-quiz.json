@@ -4585,6 +4585,1670 @@
       "answer": "B",
       "category": "CA43: Both questions",
       "explanation": "It adds up a rate."
+    },
+    {
+      "id": "ca44-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rule for derivatives does integration by parts come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chain rule"
+        },
+        {
+          "id": "B",
+          "text": "The quotient rule"
+        },
+        {
+          "id": "C",
+          "text": "The product rule"
+        },
+        {
+          "id": "D",
+          "text": "The power rule"
+        }
+      ],
+      "answer": "C",
+      "category": "CA44: The product rule, backwards",
+      "explanation": "Integrate $`(fg)' = f'g + fg'`$, and move one part to the other side."
+    },
+    {
+      "id": "ca44-q2",
+      "type": "multiple-choice",
+      "prompt": "For $`\\int x \\sin x \\, dx`$, which factor should get the derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin x`$, because it turns into $`\\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "Both of them"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$, because it turns into 1"
+        },
+        {
+          "id": "D",
+          "text": "Neither, you have to substitute"
+        }
+      ],
+      "answer": "C",
+      "category": "CA44: The product rule, backwards",
+      "explanation": "After one trade the $`x`$ is gone."
+    },
+    {
+      "id": "ca44-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you integrate $`\\ln x`$ alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes $`\\frac{1}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "With $`u = \\ln x`$ in one line"
+        },
+        {
+          "id": "C",
+          "text": "It has no antiderivative"
+        },
+        {
+          "id": "D",
+          "text": "By parts, with 1 as the second factor"
+        }
+      ],
+      "answer": "D",
+      "category": "CA44: The product rule, backwards",
+      "explanation": "$`f = \\ln x`$ and $`g' = 1`$ give $`x \\ln x - x + C`$."
+    },
+    {
+      "id": "ca44-q4",
+      "type": "multiple-choice",
+      "prompt": "What does integration by parts leave you with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number, always"
+        },
+        {
+          "id": "B",
+          "text": "A new variable"
+        },
+        {
+          "id": "C",
+          "text": "The same integral with new limits"
+        },
+        {
+          "id": "D",
+          "text": "Another integral, hopefully easier"
+        }
+      ],
+      "answer": "D",
+      "category": "CA44: The product rule, backwards",
+      "explanation": "It's a trade. A bad choice makes things harder."
+    },
+    {
+      "id": "ca45-q1",
+      "type": "multiple-choice",
+      "prompt": "How many times do you integrate $`x^4 e^x`$ by parts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once"
+        },
+        {
+          "id": "B",
+          "text": "Twice"
+        },
+        {
+          "id": "C",
+          "text": "5 times"
+        },
+        {
+          "id": "D",
+          "text": "4 times"
+        }
+      ],
+      "answer": "D",
+      "category": "CA45: Again and again",
+      "explanation": "Each trade lowers the exponent by 1, until no $`x`$ is left."
+    },
+    {
+      "id": "ca45-q2",
+      "type": "multiple-choice",
+      "prompt": "After two trades, the integral you started with is back, with a minus sign. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Start again with other factors"
+        },
+        {
+          "id": "B",
+          "text": "It has no antiderivative"
+        },
+        {
+          "id": "C",
+          "text": "The answer is 0"
+        },
+        {
+          "id": "D",
+          "text": "Solve for it, like for an unknown"
+        }
+      ],
+      "answer": "D",
+      "category": "CA45: Again and again",
+      "explanation": "$`I = \\dots - I`$ means $`2I = \\dots`$"
+    },
+    {
+      "id": "ca45-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a reduction formula do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lowers the exponent and keeps the kind of integral"
+        },
+        {
+          "id": "B",
+          "text": "It gives the final answer at once, for any exponent"
+        },
+        {
+          "id": "C",
+          "text": "It cuts the way between the limits in half"
+        },
+        {
+          "id": "D",
+          "text": "It turns the integral into a derivative"
+        }
+      ],
+      "answer": "A",
+      "category": "CA45: Again and again",
+      "explanation": "You use it again until nothing is left to lower."
+    },
+    {
+      "id": "ca45-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the table with derivatives and antiderivatives work best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both sides stay the same"
+        },
+        {
+          "id": "B",
+          "text": "When there are limits"
+        },
+        {
+          "id": "C",
+          "text": "When there's a root"
+        },
+        {
+          "id": "D",
+          "text": "When the left side goes down to 0"
+        }
+      ],
+      "answer": "D",
+      "category": "CA45: Again and again",
+      "explanation": "That's the case for powers of $`x`$."
+    },
+    {
+      "id": "ca46-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you begin with $`\\int \\sin^5 x \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Double the angle"
+        },
+        {
+          "id": "B",
+          "text": "Split off one sine"
+        },
+        {
+          "id": "C",
+          "text": "Raise the exponent to 6"
+        },
+        {
+          "id": "D",
+          "text": "Split off two sines"
+        }
+      ],
+      "answer": "B",
+      "category": "CA46: Powers of waves",
+      "explanation": "An odd power gives one factor away, and the rest turns into cosines."
+    },
+    {
+      "id": "ca46-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you begin with $`\\int \\sin^2 x \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Split off one sine"
+        },
+        {
+          "id": "B",
+          "text": "Divide by $`\\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "Use $`u = \\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "Write it with $`\\cos(2x)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA46: Powers of waves",
+      "explanation": "Even powers need the doubled angle."
+    },
+    {
+      "id": "ca46-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the average value of $`\\sin^2 x`$ over a whole wave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{\\pi}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA46: Powers of waves",
+      "explanation": "$`\\sin^2 x`$ and $`\\cos^2 x`$ have the same average, and together they're 1."
+    },
+    {
+      "id": "ca46-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`\\frac{\\cos^3 x}{3}`$ an antiderivative of $`\\cos^2 x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exponent of the cosine should be 2, not 3"
+        },
+        {
+          "id": "B",
+          "text": "Its derivative has an extra factor $`-\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "The 3 belongs on top, not at the bottom"
+        },
+        {
+          "id": "D",
+          "text": "It is one, only the constant is missing"
+        }
+      ],
+      "answer": "B",
+      "category": "CA46: Powers of waves",
+      "explanation": "The chain rule adds the slope of the inside."
+    },
+    {
+      "id": "ca47-q1",
+      "type": "multiple-choice",
+      "prompt": "Which substitution removes the root in $`\\sqrt{49 - x^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 7\\tan w`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 49\\sin w`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 7\\sin w`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{7}{\\cos w}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA47: A triangle under the root",
+      "explanation": "Then $`49 - x^2 = 49\\cos^2 w`$."
+    },
+    {
+      "id": "ca47-q2",
+      "type": "multiple-choice",
+      "prompt": "Which substitution removes the root in $`\\sqrt{x^2 + 25}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 5\\sin w`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 5\\tan w`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 25\\tan w`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{5}{\\cos w}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA47: A triangle under the root",
+      "explanation": "$`1 + \\tan^2 w = \\frac{1}{\\cos^2 w}`$"
+    },
+    {
+      "id": "ca47-q3",
+      "type": "multiple-choice",
+      "prompt": "You've integrated in $`w`$. How do you get back to $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in the numbers 0 and 1 and subtract"
+        },
+        {
+          "id": "B",
+          "text": "Take the derivative of the whole result"
+        },
+        {
+          "id": "C",
+          "text": "Replace every $`w`$ by $`x`$, one by one"
+        },
+        {
+          "id": "D",
+          "text": "Read the sines and cosines off the triangle"
+        }
+      ],
+      "answer": "D",
+      "category": "CA47: A triangle under the root",
+      "explanation": "Two sides are known, so all the ratios are."
+    },
+    {
+      "id": "ca47-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these needs **no** triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\int \\sqrt{x^2 + 1} \\, dx`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\int x\\sqrt{x^2 + 1} \\, dx`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\int \\frac{\\sqrt{x^2 + 1}}{x^2} \\, dx`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\int x^2\\sqrt{x^2 + 1} \\, dx`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA47: A triangle under the root",
+      "explanation": "The slope of the inside is there, up to a number."
+    },
+    {
+      "id": "ca48-q1",
+      "type": "multiple-choice",
+      "prompt": "Why take a fraction of polynomials apart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pieces are always equally large"
+        },
+        {
+          "id": "B",
+          "text": "The bottom disappears from every piece"
+        },
+        {
+          "id": "C",
+          "text": "Each simple piece has an easy antiderivative"
+        },
+        {
+          "id": "D",
+          "text": "It gets rid of the constant at the end"
+        }
+      ],
+      "answer": "C",
+      "category": "CA48: Taken apart",
+      "explanation": "Most of the pieces become logarithms."
+    },
+    {
+      "id": "ca48-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`\\int \\frac{x^3 + 1}{x^2 - 4} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide the polynomials"
+        },
+        {
+          "id": "B",
+          "text": "Take it apart right away"
+        },
+        {
+          "id": "C",
+          "text": "Substitute $`u = x^3`$"
+        },
+        {
+          "id": "D",
+          "text": "Integrate top and bottom"
+        }
+      ],
+      "answer": "A",
+      "category": "CA48: Taken apart",
+      "explanation": "The top's degree isn't lower than the bottom's."
+    },
+    {
+      "id": "ca48-q3",
+      "type": "multiple-choice",
+      "prompt": "Which pieces does $`\\frac{1}{(x - 2)^2 (x + 1)}`$ need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two: over $`(x - 2)^2`$ and over $`x + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "Three: over $`x - 2`$, over $`(x - 2)^2`$ and over $`x + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "Two: over $`x - 2`$ and over $`x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "One, because a bottom with a square can't be split at all"
+        }
+      ],
+      "answer": "B",
+      "category": "CA48: Taken apart",
+      "explanation": "A squared factor brings two fractions."
+    },
+    {
+      "id": "ca48-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\int \\frac{3}{x - 5} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\ln|3x - 5| + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{3}{(x - 5)^2} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{\\ln|x - 5|} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\ln|x - 5| + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA48: Taken apart",
+      "explanation": "The 3 waits outside, and the slope of the inside is 1."
+    },
+    {
+      "id": "ca49-q1",
+      "type": "multiple-choice",
+      "prompt": "Which method fits $`\\int x^2 e^{x^3} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By parts"
+        },
+        {
+          "id": "B",
+          "text": "Taking it apart"
+        },
+        {
+          "id": "C",
+          "text": "No method, it has no formula"
+        },
+        {
+          "id": "D",
+          "text": "Substitution"
+        }
+      ],
+      "answer": "D",
+      "category": "CA49: Which way in?",
+      "explanation": "$`x^2`$ is the slope of the inside $`x^3`$, up to a number."
+    },
+    {
+      "id": "ca49-q2",
+      "type": "multiple-choice",
+      "prompt": "Which method fits $`\\int x^2 e^x \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By parts"
+        },
+        {
+          "id": "B",
+          "text": "Substitution"
+        },
+        {
+          "id": "C",
+          "text": "A triangle"
+        },
+        {
+          "id": "D",
+          "text": "Taking it apart"
+        }
+      ],
+      "answer": "A",
+      "category": "CA49: Which way in?",
+      "explanation": "It's a product of two different kinds, and the power gets simpler."
+    },
+    {
+      "id": "ca49-q3",
+      "type": "multiple-choice",
+      "prompt": "Two people integrate $`2\\sin x \\cos x`$. One gets $`\\sin^2 x + C`$, the other $`-\\cos^2 x + C`$. Who's right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both"
+        },
+        {
+          "id": "B",
+          "text": "Only the first one"
+        },
+        {
+          "id": "C",
+          "text": "Only the second one"
+        },
+        {
+          "id": "D",
+          "text": "Neither"
+        }
+      ],
+      "answer": "A",
+      "category": "CA49: Which way in?",
+      "explanation": "The two differ by exactly 1, and that goes into the constant."
+    },
+    {
+      "id": "ca49-q4",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that $`\\sin(x^2)`$ has no elementary antiderivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its area is infinite between any two limits"
+        },
+        {
+          "id": "B",
+          "text": "It has one, but no formula with the usual functions"
+        },
+        {
+          "id": "C",
+          "text": "It has no derivative, so there's no way back"
+        },
+        {
+          "id": "D",
+          "text": "There is a formula, but nobody has found it yet"
+        }
+      ],
+      "answer": "B",
+      "category": "CA49: Which way in?",
+      "explanation": "The area function is there. It just has no short name."
+    },
+    {
+      "id": "ca50-q1",
+      "type": "multiple-choice",
+      "prompt": "What's on top of each strip in the trapezoid rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A slanted straight line"
+        },
+        {
+          "id": "B",
+          "text": "A flat line"
+        },
+        {
+          "id": "C",
+          "text": "A piece of a parabola"
+        },
+        {
+          "id": "D",
+          "text": "A quarter of a circle"
+        }
+      ],
+      "answer": "A",
+      "category": "CA50: When no formula helps",
+      "explanation": "It connects two points of the curve."
+    },
+    {
+      "id": "ca50-q2",
+      "type": "multiple-choice",
+      "prompt": "In the trapezoid rule, why do the heights in the middle count twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each belongs to two strips"
+        },
+        {
+          "id": "B",
+          "text": "They're larger"
+        },
+        {
+          "id": "C",
+          "text": "To make up for the curve"
+        },
+        {
+          "id": "D",
+          "text": "It's a rule of thumb"
+        }
+      ],
+      "answer": "A",
+      "category": "CA50: When no formula helps",
+      "explanation": "Only the first and the last height have a single neighbor."
+    },
+    {
+      "id": "ca50-q3",
+      "type": "multiple-choice",
+      "prompt": "You use twice as many strips with Simpson's rule. What happens to the error, more or less?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's cut in half"
+        },
+        {
+          "id": "B",
+          "text": "It gets 16 times smaller"
+        },
+        {
+          "id": "C",
+          "text": "It gets 4 times smaller"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "B",
+      "category": "CA50: When no formula helps",
+      "explanation": "For trapezoids it's 4 times."
+    },
+    {
+      "id": "ca50-q4",
+      "type": "multiple-choice",
+      "prompt": "You only have a list of speeds, one for every minute. Can you find the distance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, you need a formula for the speed"
+        },
+        {
+          "id": "B",
+          "text": "Yes, nearly, with trapezoids or Simpson's rule"
+        },
+        {
+          "id": "C",
+          "text": "Yes, exactly, by adding up all the speeds"
+        },
+        {
+          "id": "D",
+          "text": "No, because a list of numbers has no area"
+        }
+      ],
+      "answer": "B",
+      "category": "CA50: When no formula helps",
+      "explanation": "These rules only need heights."
+    },
+    {
+      "id": "ca51-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\int_1^{\\infty} f(x) \\, dx`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of the area up to $`b`$ as $`b`$ grows"
+        },
+        {
+          "id": "B",
+          "text": "The value that $`f`$ has at infinity, times $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "The largest area that fits under $`f`$"
+        },
+        {
+          "id": "D",
+          "text": "A sum of areas that is always infinite"
+        }
+      ],
+      "answer": "A",
+      "category": "CA51: All the way to infinity",
+      "explanation": "You never put in infinity. You ask where it's going."
+    },
+    {
+      "id": "ca51-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these has a finite area from 1 to infinity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{\\sqrt{x}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{x^{1.1}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{x^{0.9}}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA51: All the way to infinity",
+      "explanation": "The exponent has to be larger than 1."
+    },
+    {
+      "id": "ca51-q3",
+      "type": "multiple-choice",
+      "prompt": "A function goes to 0 far out. Is its area up to infinity finite?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not always, it has to fall fast enough"
+        },
+        {
+          "id": "B",
+          "text": "Yes, always, because it goes to 0"
+        },
+        {
+          "id": "C",
+          "text": "No, never, because it has no end"
+        },
+        {
+          "id": "D",
+          "text": "Only if it goes below the axis, too"
+        }
+      ],
+      "answer": "A",
+      "category": "CA51: All the way to infinity",
+      "explanation": "$`\\frac{1}{x}`$ goes to 0, and its area is infinite."
+    },
+    {
+      "id": "ca51-q4",
+      "type": "multiple-choice",
+      "prompt": "You know that $`0 \\le f(x) \\le e^{-x}`$ from 1 on. What about the area under $`f`$ up to infinity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's infinite"
+        },
+        {
+          "id": "B",
+          "text": "It's exactly 1"
+        },
+        {
+          "id": "C",
+          "text": "It's finite"
+        },
+        {
+          "id": "D",
+          "text": "You can't say anything"
+        }
+      ],
+      "answer": "C",
+      "category": "CA51: All the way to infinity",
+      "explanation": "It fits under a curve whose area is finite."
+    },
+    {
+      "id": "ca52-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you check before you put in the limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the limits are positive"
+        },
+        {
+          "id": "B",
+          "text": "Whether the function is even"
+        },
+        {
+          "id": "C",
+          "text": "Whether the function has a gap on the way"
+        },
+        {
+          "id": "D",
+          "text": "Whether the result is a whole number"
+        }
+      ],
+      "answer": "C",
+      "category": "CA52: Walls and gaps",
+      "explanation": "Nobody warns you about a wall."
+    },
+    {
+      "id": "ca52-q2",
+      "type": "multiple-choice",
+      "prompt": "The function goes to infinity at a place in the middle. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave that place out"
+        },
+        {
+          "id": "B",
+          "text": "Cut there, and look at both sides alone"
+        },
+        {
+          "id": "C",
+          "text": "Put in only the outer limits"
+        },
+        {
+          "id": "D",
+          "text": "Take the average of both sides"
+        }
+      ],
+      "answer": "B",
+      "category": "CA52: Walls and gaps",
+      "explanation": "If one side is infinite, the whole integral diverges."
+    },
+    {
+      "id": "ca52-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`\\int_{-1}^1 \\frac{1}{x} \\, dx`$ equal to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function isn't odd, so nothing cancels"
+        },
+        {
+          "id": "B",
+          "text": "It's $`\\ln 2`$, from the logarithm of the limits"
+        },
+        {
+          "id": "C",
+          "text": "The limits are too close to the wall for that"
+        },
+        {
+          "id": "D",
+          "text": "Each half is infinite, and infinities don't cancel"
+        }
+      ],
+      "answer": "D",
+      "category": "CA52: Walls and gaps",
+      "explanation": "The mirror rule needs a finite area on each side."
+    },
+    {
+      "id": "ca52-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these areas from 0 to 1 is finite?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Under $`\\frac{1}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "Under $`\\frac{1}{\\sqrt{x}}`$"
+        },
+        {
+          "id": "C",
+          "text": "Under $`\\frac{1}{x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "Under $`\\frac{1}{x^3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA52: Walls and gaps",
+      "explanation": "At a wall, the exponent has to be smaller than 1."
+    },
+    {
+      "id": "ca53-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you integrate to get a volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height of the solid"
+        },
+        {
+          "id": "B",
+          "text": "The area of a slice"
+        },
+        {
+          "id": "C",
+          "text": "The length of its edge"
+        },
+        {
+          "id": "D",
+          "text": "The radius of a slice"
+        }
+      ],
+      "answer": "B",
+      "category": "CA53: Slice by slice",
+      "explanation": "Area times thickness, added up."
+    },
+    {
+      "id": "ca53-q2",
+      "type": "multiple-choice",
+      "prompt": "The area below $`y = f(x)`$ spins around the x-axis. How large is a slice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi f(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi f(x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(f(x))^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi (f(x))^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA53: Slice by slice",
+      "explanation": "It's a disc, and its radius is the height of the curve."
+    },
+    {
+      "id": "ca53-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the third in the volume of a cone come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From its three sides"
+        },
+        {
+          "id": "B",
+          "text": "From the integral of a square"
+        },
+        {
+          "id": "C",
+          "text": "From rounding $`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "From the average of three slices"
+        }
+      ],
+      "answer": "B",
+      "category": "CA53: Slice by slice",
+      "explanation": "The slices grow with $`x^2`$, and $`\\int x^2 \\, dx = \\frac{x^3}{3}`$."
+    },
+    {
+      "id": "ca53-q4",
+      "type": "multiple-choice",
+      "prompt": "Every slice of a solid gets twice as large in area. What happens to its volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays the same"
+        },
+        {
+          "id": "B",
+          "text": "It gets 4 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It doubles"
+        },
+        {
+          "id": "D",
+          "text": "It gets 8 times as large"
+        }
+      ],
+      "answer": "C",
+      "category": "CA53: Slice by slice",
+      "explanation": "The number 2 waits in front of the integral."
+    },
+    {
+      "id": "ca54-q1",
+      "type": "multiple-choice",
+      "prompt": "A ring has the outer radius 5 and the inner radius 3. How large is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA54: Rings and shells",
+      "explanation": "$`25\\pi - 9\\pi`$, and not $`\\pi (5 - 3)^2`$."
+    },
+    {
+      "id": "ca54-q2",
+      "type": "multiple-choice",
+      "prompt": "What does an upright strip sweep out when it spins around the y-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A flat disc, like a coin"
+        },
+        {
+          "id": "B",
+          "text": "A flat ring, like a washer"
+        },
+        {
+          "id": "C",
+          "text": "A thin shell, like a tin can"
+        },
+        {
+          "id": "D",
+          "text": "A cone, like a party hat"
+        }
+      ],
+      "answer": "C",
+      "category": "CA54: Rings and shells",
+      "explanation": "It's parallel to the axis."
+    },
+    {
+      "id": "ca54-q3",
+      "type": "multiple-choice",
+      "prompt": "You cut a shell open and roll it out. How long is the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\pi x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f(x)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA54: Rings and shells",
+      "explanation": "It's the way around at the distance $`x`$."
+    },
+    {
+      "id": "ca54-q4",
+      "type": "multiple-choice",
+      "prompt": "Slices and shells for the same solid give different volumes. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shells are less exact"
+        },
+        {
+          "id": "B",
+          "text": "The solid has two volumes"
+        },
+        {
+          "id": "C",
+          "text": "The solid has a hole"
+        },
+        {
+          "id": "D",
+          "text": "There's a mistake in one of them"
+        }
+      ],
+      "answer": "D",
+      "category": "CA54: Rings and shells",
+      "explanation": "Both are exact, so they have to agree."
+    },
+    {
+      "id": "ca55-q1",
+      "type": "multiple-choice",
+      "prompt": "Which theorem is behind the formula for the length of a curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean value theorem"
+        },
+        {
+          "id": "B",
+          "text": "The law of cosines"
+        },
+        {
+          "id": "C",
+          "text": "The theorem of Pythagoras"
+        },
+        {
+          "id": "D",
+          "text": "The binomial theorem"
+        }
+      ],
+      "answer": "C",
+      "category": "CA55: How long is a curve?",
+      "explanation": "A tiny piece is the long side of a right triangle."
+    },
+    {
+      "id": "ca55-q2",
+      "type": "multiple-choice",
+      "prompt": "What stands under the root in the length of $`y = f(x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + f'(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(f(x))^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 + (f'(x))^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + (f(x))^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA55: How long is a curve?",
+      "explanation": "It's $`(dx)^2 + (dy)^2`$, with $`(dx)^2`$ taken out."
+    },
+    {
+      "id": "ca55-q3",
+      "type": "multiple-choice",
+      "prompt": "How far does a point on a rolling wheel with the radius 1 travel in one turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "CA55: How long is a curve?",
+      "explanation": "One arch of the cycloid is exactly 8 times as long as the radius."
+    },
+    {
+      "id": "ca55-q4",
+      "type": "multiple-choice",
+      "prompt": "Which is longer: a curve from $`P`$ to $`Q`$, or the straight line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line"
+        },
+        {
+          "id": "B",
+          "text": "They're equally long"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the slope at $`P`$"
+        },
+        {
+          "id": "D",
+          "text": "The curve, unless it's the line itself"
+        }
+      ],
+      "answer": "D",
+      "category": "CA55: How long is a curve?",
+      "explanation": "The straight way is the shortest one."
+    },
+    {
+      "id": "ca56-q1",
+      "type": "multiple-choice",
+      "prompt": "When is work an integral and not just force times distance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the way is long"
+        },
+        {
+          "id": "B",
+          "text": "When you lift something"
+        },
+        {
+          "id": "C",
+          "text": "Whenever a spring is not involved"
+        },
+        {
+          "id": "D",
+          "text": "When the force changes along the way"
+        }
+      ],
+      "answer": "D",
+      "category": "CA56: Heavy lifting",
+      "explanation": "On a tiny piece of the way, the force hardly changes."
+    },
+    {
+      "id": "ca56-q2",
+      "type": "multiple-choice",
+      "prompt": "Stretching a spring by 10 cm takes 3 joules. How much is it for the **next** 10 cm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 joules"
+        },
+        {
+          "id": "B",
+          "text": "3 joules"
+        },
+        {
+          "id": "C",
+          "text": "6 joules"
+        },
+        {
+          "id": "D",
+          "text": "12 joules"
+        }
+      ],
+      "answer": "A",
+      "category": "CA56: Heavy lifting",
+      "explanation": "Twice as far takes 4 times the work, 12 joules in all."
+    },
+    {
+      "id": "ca56-q3",
+      "type": "multiple-choice",
+      "prompt": "You pump water out over the edge of a tank. Which layers cost the most work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ones at the top"
+        },
+        {
+          "id": "B",
+          "text": "The ones in the middle"
+        },
+        {
+          "id": "C",
+          "text": "The ones at the bottom"
+        },
+        {
+          "id": "D",
+          "text": "All cost the same"
+        }
+      ],
+      "answer": "C",
+      "category": "CA56: Heavy lifting",
+      "explanation": "They have the longest way up."
+    },
+    {
+      "id": "ca56-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does it take only a finite amount of work to leave the Earth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gravity falls with the square of the distance"
+        },
+        {
+          "id": "B",
+          "text": "Space ends somewhere, and so does the way"
+        },
+        {
+          "id": "C",
+          "text": "Rockets get lighter on the way up"
+        },
+        {
+          "id": "D",
+          "text": "There's no gravity at all outside the air"
+        }
+      ],
+      "answer": "A",
+      "category": "CA56: Heavy lifting",
+      "explanation": "$`\\int \\frac{1}{x^2} \\, dx`$ up to infinity converges."
+    },
+    {
+      "id": "ca57-q1",
+      "type": "multiple-choice",
+      "prompt": "A shape is symmetric about a line. Where's its balance point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At a corner"
+        },
+        {
+          "id": "B",
+          "text": "On that line"
+        },
+        {
+          "id": "C",
+          "text": "Outside the shape"
+        },
+        {
+          "id": "D",
+          "text": "Anywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "CA57: The point of balance",
+      "explanation": "Both sides pull equally hard."
+    },
+    {
+      "id": "ca57-q2",
+      "type": "multiple-choice",
+      "prompt": "Can a balance point lie outside its shape?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, never"
+        },
+        {
+          "id": "B",
+          "text": "Only if the shape is infinite"
+        },
+        {
+          "id": "C",
+          "text": "Yes, that of a ring is in the hole"
+        },
+        {
+          "id": "D",
+          "text": "Only for triangles"
+        }
+      ],
+      "answer": "C",
+      "category": "CA57: The point of balance",
+      "explanation": "It's an average of places, and nothing has to be there."
+    },
+    {
+      "id": "ca57-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the place where a flat shape balances from left to right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the middle between its left end and its right end"
+        },
+        {
+          "id": "B",
+          "text": "Look for the place where the shape is the highest"
+        },
+        {
+          "id": "C",
+          "text": "Weigh each strip's place with its height, then divide by the area"
+        },
+        {
+          "id": "D",
+          "text": "Halve its area with an upright line and take that place"
+        }
+      ],
+      "answer": "C",
+      "category": "CA57: The point of balance",
+      "explanation": "It's an average in which higher strips count more."
+    },
+    {
+      "id": "ca57-q4",
+      "type": "multiple-choice",
+      "prompt": "An area of 5 spins around an axis. Its balance point travels 6. What's the volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "11"
+        },
+        {
+          "id": "C",
+          "text": "$`30\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA57: The point of balance",
+      "explanation": "That's the shortcut of Pappus: area times way."
+    },
+    {
+      "id": "ca58-q1",
+      "type": "multiple-choice",
+      "prompt": "What shape is a tiny piece of an area in polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An upright strip below the curve"
+        },
+        {
+          "id": "B",
+          "text": "A thin ring around the center"
+        },
+        {
+          "id": "C",
+          "text": "A small square next to the curve"
+        },
+        {
+          "id": "D",
+          "text": "Almost a triangle with its tip in the center"
+        }
+      ],
+      "answer": "D",
+      "category": "CA58: Around the pole",
+      "explanation": "It's a thin slice of pizza."
+    },
+    {
+      "id": "ca58-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you integrate for the area inside $`r = f(\\theta)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi r^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{r^2}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA58: Around the pole",
+      "explanation": "The slice has the sides $`r`$ and $`r \\, d\\theta`$."
+    },
+    {
+      "id": "ca58-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the limits for one leaf of a rose?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take 0 and $`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "Look where $`r`$ is the largest"
+        },
+        {
+          "id": "C",
+          "text": "Look where $`r`$ is 0"
+        },
+        {
+          "id": "D",
+          "text": "Take 0 and 1"
+        }
+      ],
+      "answer": "C",
+      "category": "CA58: Around the pole",
+      "explanation": "A leaf starts and ends in the center."
+    },
+    {
+      "id": "ca58-q4",
+      "type": "multiple-choice",
+      "prompt": "You integrate $`r = 2\\cos\\theta`$ from 0 to $`2\\pi`$ and get twice the right area. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You forgot the one half"
+        },
+        {
+          "id": "B",
+          "text": "The circle has two halves"
+        },
+        {
+          "id": "C",
+          "text": "The curve runs through the circle twice"
+        },
+        {
+          "id": "D",
+          "text": "The radius is negative there, so it's wrong"
+        }
+      ],
+      "answer": "C",
+      "category": "CA58: Around the pole",
+      "explanation": "After half a turn, the circle is complete."
+    },
+    {
+      "id": "ca59-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the three steps behind every formula in this unit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Draw, measure, round"
+        },
+        {
+          "id": "B",
+          "text": "Cut, describe one piece, add up"
+        },
+        {
+          "id": "C",
+          "text": "Square, integrate, take the root"
+        },
+        {
+          "id": "D",
+          "text": "Guess, test, improve"
+        }
+      ],
+      "answer": "B",
+      "category": "CA59: What integrals are for",
+      "explanation": "The integral is only the last step."
+    },
+    {
+      "id": "ca59-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you choose the pieces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that all of them have exactly the same area"
+        },
+        {
+          "id": "B",
+          "text": "As large as possible, to save some work"
+        },
+        {
+          "id": "C",
+          "text": "So that nothing important changes on one of them"
+        },
+        {
+          "id": "D",
+          "text": "So that there are at least 100 of them"
+        }
+      ],
+      "answer": "C",
+      "category": "CA59: What integrals are for",
+      "explanation": "On each piece you calculate as if it were all the same."
+    },
+    {
+      "id": "ca59-q3",
+      "type": "multiple-choice",
+      "prompt": "A round city gets less crowded toward its edge. Into which pieces do you cut it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Upright strips, side by side"
+        },
+        {
+          "id": "B",
+          "text": "Slices, like those of a pizza"
+        },
+        {
+          "id": "C",
+          "text": "Squares, like city blocks"
+        },
+        {
+          "id": "D",
+          "text": "Thin rings around the center"
+        }
+      ],
+      "answer": "D",
+      "category": "CA59: What integrals are for",
+      "explanation": "On a ring, the distance from the center is the same everywhere."
+    },
+    {
+      "id": "ca59-q4",
+      "type": "multiple-choice",
+      "prompt": "You add up $`2\\pi f(x) \\sqrt{1 + (f'(x))^2} \\, dx`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A volume"
+        },
+        {
+          "id": "B",
+          "text": "A length"
+        },
+        {
+          "id": "C",
+          "text": "Work"
+        },
+        {
+          "id": "D",
+          "text": "A surface"
+        }
+      ],
+      "answer": "D",
+      "category": "CA59: What integrals are for",
+      "explanation": "The way around, times the length of a tiny piece of the curve."
     }
   ]
 }

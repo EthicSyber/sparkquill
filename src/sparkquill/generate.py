@@ -65,6 +65,7 @@ TOPICS = (
     Topic("derivatives", "Endless derivatives", "Powers, products, quotients, chains, waves, circles, inverse functions and second derivatives.", "math"),
     Topic("extremes", "Endless hills and valleys", "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.", "math"),
     Topic("integrals", "Endless integrals", "Antiderivatives, areas, limits, substitution, averages and rates that add up.", "math"),
+    Topic("integration", "Endless integration", "By parts, waves, fractions, areas without end, volumes, lengths, work and balance.", "math"),
 )
 
 
@@ -3581,6 +3582,234 @@ def _int_walk(rng: Rng) -> Made:
     return _whole(f"{start} {ask}", f"v(t) = {2 * p} - 2t", right, _without([other, on, back, 2 * p - 2 * end], right), why)
 
 
+ROUND_X = "The area between this curve and the x-axis, from {} to {}, spins around the {}-axis. How large is the volume?"
+
+
+def _times_e(*coefs: int) -> tuple[str, str]:
+    """``(2x - 3)e^x`` as TeX and as somebody types it."""
+    p = _poly(*coefs)
+    return (f"({p})e^x" if " " in p else f"{p}e^x"), f"({p})*e^x"
+
+
+def _itg_exp(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9)
+    given, (right, accept) = _times_e(a, b)[0], _times_e(a, b - a)
+    left = f"{given} - \\int {'-' if a == -1 else _in_front(a)}e^x \\, dx"
+    why = f"By parts. {_f(_poly(a, b))} gets the derivative, and {_f('e^x')} stays as it is: {_f(left)}."
+    return _family(given, right, accept, [_times_e(a, b + a)[0], given, _times_e(a, b - 2 * a)[0], _times_e(2 * a, b)[0], _times_e(a, b + 2 * a)[0]], why)
+
+
+def _itg_wave(rng: Rng) -> Made:
+    m, k, cosine = rng.int(1, 4), rng.int(1, 4), rng.int(0, 1)
+    x, name, other, sign = f"{_in_front(k)}x", "cos" if cosine else "sin", "sin" if cosine else "cos", "" if cosine else "-"
+    first, second = f"{_in_front(m * k)}x\\{other} {x}", f"{_in_front(m)}\\{name} {x}"
+    why = f"By parts. The {_f('x')} gets the derivative and goes away, and {_f(chr(92) + name + ' ' + x)} is integrated twice."
+    wrong = [f"{'-' if cosine else ''}{first} + {second}", f"{sign}{first} - {second}", f"{sign}{first}", f"{sign}{_in_front(m * k * k)}x\\{other} {x} + {second}"]
+    accept = f"{sign}{m * k}x*{other}({x}) + {_in_front(m)}{name}({x})"
+    return _family(f"{_in_front(m * k * k)}x\\{name} {x}", f"{sign}{first} + {second}", accept, wrong, why)
+
+
+def _itg_ln(rng: Rng) -> Made:
+    n, m = rng.int(0, 5), rng.int(1, 4)
+    k = n + 1
+    front = _in_front(m) if n == 0 else _term(m * k * k, n)
+    first, last = _term(m * k, k), _term(m, k)
+    why = f"By parts. {_f(chr(92) + 'ln x')} gets the derivative, and {_f(front or '1')} is integrated to {_f(first)}. That leaves {_f(f'{chr(92)}int {_term(m * k, n)} {chr(92)}, dx')}."
+    wrong = [f"{first}\\ln x + {last}", f"{first}\\ln x", f"{first}\\ln x - {first}", f"{last}\\ln x - {last}", _term(m * k, n), f"{_term(m * k, k + 1)}\\ln x - {last}"]
+    return _family(f"{front}\\ln x", f"{first}\\ln x - {last}", f"{first}*ln(x) - {last}", wrong, why)
+
+
+def _itg_twice(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 3), _nonzero(rng, -6, 6), rng.int(-6, 6)
+    given = _times_e(a, b, c)[0]
+    right, accept = _times_e(a, b - 2 * a, c - b + 2 * a)
+    signs = f"({_poly(a, b, c)}) - ({_poly(2 * a, b)}) + {2 * a}"
+    why = f"By parts, twice. The derivatives of the polynomial get the signs plus, minus, plus: {_f(signs)}."
+    wrong = [_times_e(a, b + 2 * a, c + b + 2 * a)[0], _times_e(a, b - 2 * a, c - b)[0], given, _times_e(a, b - 2 * a, c)[0], _times_e(a, b - a, c - b + a)[0]]
+    return _family(given, right, accept, wrong, why)
+
+
+def _itg_odd(rng: Rng) -> Made:
+    m, n, cosine, cube = rng.int(1, 5), rng.int(2, 6), rng.int(0, 1), rng.int(0, 1)
+    name, other = ("cos", "sin") if cosine else ("sin", "cos")
+    k = _in_front(m)
+    if cube:
+        up, down = ("", "-") if cosine else ("-", "+")
+        first, last = f"{up}{3 * m}\\{other} x", f"{k}\\{other}^3 x"
+        wrong = [f"{first} {'+' if cosine else '-'} {last}", f"{'-' if cosine else ''}{3 * m}\\{other} x {'+' if cosine else '-'} {last}", f"{_in_front(3 * m)}\\{name}^4 x", f"{first} {down} {3 * m}\\{other}^3 x"]
+        why = f"Split off one {'cosine' if cosine else 'sine'}, and turn the other two around: {_f(f'{chr(92)}{name}^2 x = 1 - {chr(92)}{other}^2 x')}. Then {_f(f'u = {chr(92)}{other} x')}."
+        return _family(f"{3 * m}\\{name}^3 x", f"{first} {down} {last}", f"{up}{3 * m}{other}(x) {down} {_in_front(m)}{other}(x)^3", wrong, why)
+    sign = "-" if cosine else ""
+    why = f"With {_f(f'u = {chr(92)}{name} x')}, the {_f(f'{chr(92)}{other} x')} is {'minus ' if cosine else ''}its slope, so it's a power of u."
+    wrong = [f"{'' if cosine else '-'}{k}\\{name}^{n + 1} x", f"{sign}{m * (n + 1)}\\{name}^{n + 1} x", f"{sign}{k}\\{other}^{n + 1} x", f"{sign}{k}\\{name}^{n} x"]
+    return _family(f"{m * (n + 1)}\\{name}^{n} x \\{other} x", f"{sign}{k}\\{name}^{n + 1} x", f"{sign}{_in_front(m)}{name}(x)^{n + 1}", wrong, why)
+
+
+def _itg_even(rng: Rng) -> Made:
+    m, n, k, cosine = rng.int(1, 9), rng.int(1, 4), rng.int(1, 4), rng.int(0, 1)
+    name, end = "cos" if cosine else "sin", _of_pi(k, 1)
+    x = f"{_in_front(n)}x"
+    why = f"The square of a wave is {_f(_frac(1, 2))} on average, and the square makes whole waves here. So it's {_f(f'{2 * m} {DOT} {_frac(1, 2)} {DOT} {end}')}."
+    return _pi_answer(INTEGRAL, _between(0, end, f"{2 * m}\\{name}^2 {x}"), (m * k, 1), [(2 * m * k, 1), (m * k, 2), (m, 1), (m * k, n)], why)
+
+
+def _itg_arc(rng: Rng) -> Made:
+    a, m, root = rng.int(2, 9), rng.int(1, 9), rng.int(0, 1)
+    k, part = _in_front(m), _tall("x", str(a))
+    name, other = ("arcsin", "arctan") if root else ("arctan", "arcsin")
+    given = _tall(str(m), f"\\sqrt{{{a * a} - x^2}}") if root else _tall(str(m * a), f"x^2 + {a * a}")
+    swap = f"x = {a}\\{'sin' if root else 'tan'} w"
+    left = "w" if m == 1 else f"{m}w"
+    why = f"With {_f(swap)}, only {_f(f'{left} + C')} is left."
+    wrong = [f"{k}\\{other} {part}", f"{k}\\{name} x", f"{m * a}\\{name} {part}", f"{_frac(m, a)}\\{name} {part}"]
+    return _family(given, f"{k}\\{name} {part}", f"{_in_front(m)}{name}(x/{a})", wrong, why)
+
+
+def _itg_circle(rng: Rng) -> Made:
+    a, m, half = rng.int(2, 9), rng.int(1, 4), rng.int(0, 1)
+    why = f"{_f(f'y = {ROOT}{{{a * a} - x^2}}')} is the upper half of a circle with the radius {a}. This is {'all of that half' if half else 'a quarter of the circle'}" + (f", {m} times." if m > 1 else ".")
+    right = (m * a * a, 2 if half else 4)
+    return _pi_answer(INTEGRAL, _between(-a if half else 0, a, f"{_in_front(m)}\\sqrt{{{a * a} - x^2}}"), right, [(m * a * a, 1), (m * a, 2), (m * a * a, 4 if half else 2), (m * a, 1)], why)
+
+
+def _logs(a: int, p: int, b: int, q: int) -> tuple[str, str]:
+    """``2ln|x - 3| - ln|x + 1|`` as TeX and as somebody types it."""
+    first, last = _poly(1, -p), _poly(1, -q)
+    k, sign, m = "-" if a == -1 else _in_front(a), "-" if b < 0 else "+", _in_front(abs(b))
+    return f"{k}\\ln|{first}| {sign} {m}\\ln|{last}|", f"{k}ln(abs({first})) {sign} {m}ln(abs({last}))"
+
+
+def _itg_apart(rng: Rng) -> Made:
+    p, a, b = _nonzero(rng, -6, 6), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    q = p + rng.int(1, 5) or 7
+    first, last = _poly(1, -p), _poly(1, -q)
+    right, accept = _logs(a, p, b, q)
+    parts = f"{_over(a, first)} {'-' if b < 0 else '+'} {_over(abs(b), last)}"
+    wrong = [_logs(b, p, a, q)[0], _logs(-a, p, -b, q)[0], _logs(a, p, -b, q)[0], _logs(a, -p, b, -q)[0], _logs(a + b if a + b else a, p, 1, q)[0]]
+    return _family(_tall(_poly(a + b, -a * q - b * p), f"({first})({last})"), right, accept, wrong, f"Take it apart: {_f(parts)}. Each piece becomes a logarithm.")
+
+
+def _itg_trapezoid(rng: Rng) -> Made:
+    n, w = rng.int(3, 5), 2 * rng.int(1, 3)
+    heights = [rng.int(1, 12) for _ in range(n + 1)]
+    ends, middle = heights[0] + heights[-1], sum(heights[1:-1])
+    right = w * ends // 2 + w * middle
+    why = f"The first and the last one count half: {_f(f'{w} {DOT} ({_frac(ends, 2)} + {middle})')}."
+    ask = f"Somebody measures the speed of a boat every {w} seconds, in meters per second: {', '.join(map(str, heights))}. About how many meters did it travel? Use the trapezoid rule."
+    return _length(ask, right, _without([w * (ends + middle), w * middle, right // w, w * (ends + 2 * middle)], right), why)
+
+
+def _itg_simpson(rng: Rng) -> Made:
+    w = rng.pick((3, 6))
+    h = [rng.int(1, 12) for _ in range(5)]
+    odd, ends = h[1] + h[3], h[0] + h[4]
+    total = ends + 4 * odd + 2 * h[2]
+    right = w * total // 3
+    places = ", ".join(str(w * k) for k in range(5))
+    ask = f"A curve has the heights {', '.join(map(str, h))} at x = {places}. About how large is the area under it? Use Simpson's rule."
+    why = f"The heights count 1, 4, 2, 4 and 1 times, and all of it is multiplied by {_f(_over(w, 3))}: {_f(f'{w // 3} {DOT} {total}')}."
+    return _length(ask, right, _without([w * total, w * (ends + 2 * odd + 4 * h[2]) // 3, w * (ends + odd + h[2]), w * (odd + h[2])], right), why)
+
+
+def _itg_endless(rng: Rng) -> Made:
+    p, n, k = rng.int(1, 6), rng.int(2, 4), rng.int(1, 9)
+    m = n - 1
+    why = f"The antiderivative {_f(_over(-k, _term(m, m)))} goes to 0 far out. So only its value at {p} is left, with the sign turned around."
+    return _fraction_answer(INTEGRAL, _between(p, "\\infty", _over_power(k, n)), k, m * p ** m, [(k, p ** n), (-k, m * p ** m), (k * m, p ** m), (k, n * p ** m), (k, n * p ** n)], why)
+
+
+def _itg_fade(rng: Rng) -> Made:
+    a, b, more = rng.int(1, 12), rng.int(2, 9), rng.int(0, 1)
+    right = a * b * b if more else a * b
+    why = f"Integrating {_f(f'e^{{-x/{b}}}')} brings the factor {_f(str(-b))}, and far out everything goes to 0." + (f" By parts, that happens twice: {_f(f'{a} {DOT} {b}^2')}." if more else f" So it's {_f(f'{a} {DOT} {b}')}.")
+    return _whole(INTEGRAL, _between(0, "\\infty", f"{_in_front(a)}{'x' if more else ''}e^{{-x/{b}}}"), right, _without([a, a * b if more else a * b * b, -right, a * b ** 3 if more else a + b], right), why)
+
+
+def _itg_wall(rng: Rng) -> Made:
+    c, a, k = rng.int(0, 9), rng.int(1, 6), rng.int(1, 9)
+    inside, right = _poly(1, -c), 2 * k * a
+    why = f"There's a wall at {c}, so come closer and closer to it. {_f(f'{2 * k}{ROOT}{{{inside}}}')} goes to 0 there, and it's {right} at the other end."
+    return _whole(INTEGRAL, _between(c, c + a * a, _tall(str(k), f"\\sqrt{{{inside}}}")), right, _without([k * a, 4 * k * a, 2 * k * a * a, -right], right), why)
+
+
+def _itg_slice(rng: Rng) -> Made:
+    a, b, h = rng.int(1, 5), rng.int(1, 5), rng.int(2, 6)
+    n = a * b * h ** 3
+    ask = f"A solid reaches from {_f('x = 0')} to {_f(f'x = {h}')}. Its slice at x is a rectangle with these two sides. How large is the volume?"
+    why = f"The slice has the area {_f(_term(a * b, 2))}. Add up all the slices: {_f(_between(0, h, _term(a * b, 2)))}."
+    return _fraction_answer(ask, f"{_term(a, 1)}, \\qquad {_term(b, 1)}", n, 3, [(n, 1), (n, 2), (a * b * h * h, 2), ((a + b) * h * h, 1)], why)
+
+
+def _itg_disc(rng: Rng) -> Made:
+    a, b, power = rng.int(1, 5), rng.int(1, 4), rng.int(0, 2)
+    given, square, right = ((f"\\sqrt{{{_term(a, 1)}}}", _term(a, 1), (a * b * b, 2)), (_term(a, 1), _term(a * a, 2), (a * a * b ** 3, 3)), (_term(a, 2), _term(a * a, 4), (a * a * b ** 5, 5)))[power]
+    n, d = right
+    why = f"Each slice is a disc. The square of its radius is {_f(square)}, so it's {_f(f'{PI}{_between(0, b, square)}')}."
+    return _pi_answer(ROUND_X.format(0, b, "x"), f"y = {given}", right, [(n, 1), (2 * n, d), (n, d + 1), (n, 2 * d)], why)
+
+
+def _itg_ring(rng: Rng) -> Made:
+    k, c = rng.int(1, 4), rng.int(0, 5)
+    n = 2 * k ** 5 + 5 * c * k ** 3
+    line, curve = _poly(k, c), _poly(1, 0, c)
+    whole = _between(0, k, f"\\left(({line})^2 - ({curve})^2\\right)")
+    why = f"They meet at 0 and {k}. Each slice is a disc with a hole: {_f(PI + whole)}."
+    return _pi_answer("The area between these two curves spins around the x-axis. How large is the volume?", f"y = {line}, \\qquad y = {curve}", (n, 15), [(k ** 5, 30), (n, 5), (n, 3), (2 * n, 15)], why)
+
+
+def _itg_shell(rng: Rng) -> Made:
+    a, n, b = rng.int(1, 5), rng.int(1, 3), rng.int(1, 4)
+    top = a * b ** (n + 2)
+    why = f"Cut it into shells. Each is {_f(f'2{PI} x')} around and {_f(_term(a, n))} high: {_f(f'2{PI}{_between(0, b, _term(a, n + 1))}')}."
+    return _pi_answer(ROUND_X.format(0, b, "y"), f"y = {_term(a, n)}", (2 * top, n + 2), [(top, n + 2), (2 * top, n + 1), (2 * a * b ** (n + 1), n + 1), (a * a * b ** (2 * n + 1), 2 * n + 1)], why)
+
+
+def _itg_long(rng: Rng) -> Made:
+    c, p, more = rng.int(0, 9), rng.int(1, 4), rng.int(1, 4)
+    q = p + more
+    low, high, n = c + p * p - 1, c + q * q - 1, 2 * (q ** 3 - p ** 3)
+    inside = "x" if c == 0 else f"({_poly(1, -c)})"
+    why = f"The square of the slope is {_f(_poly(1, -c))}, so under the root is {_f(_poly(1, 1 - c))}: {_f(_between(low, high, f'{ROOT}{{{_poly(1, 1 - c)}}}'))}."
+    return _fraction_answer(f"How long is this curve from {_f(f'x = {low}')} to {_f(f'x = {high}')}?", f"y = \\frac{{2}}{{3}}{inside}^{{3/2}}", n, 3, [(n, 2), (n, 1), (2 * q ** 3, 3), (high - low, 1), (n + 2 * p ** 3, 3)], why)
+
+
+def _itg_spring(rng: Rng) -> Made:
+    half, d, a, more = 5 * rng.int(1, 12), rng.int(1, 3), rng.int(0, 2), rng.int(1, 3)
+    k, b = 2 * half, a + more
+    right = half * (b * b - a * a)
+    work = f"{_between(a, b, f'{k}x')} = {half}({b}^2 - {a}^2)"
+    why = f"The force is {_f(f'{k}x')}, so the work is {_f(work)}."
+    ask = f"It takes {k * d} newtons to hold a large spring that is stretched by {d} m. How many joules does it take to stretch it from {a} m to {b} m?"
+    return _length(ask, right, _without([2 * right, half * more * more, k * more, half * d * (b * b - a * a)], right), why)
+
+
+def _itg_rope(rng: Rng) -> Made:
+    half, size, load = rng.int(1, 10), rng.int(3, 20), 10 * rng.int(0, 9)
+    right = half * size * size + load * size
+    start = f"A chain hangs down from a roof. It is {size} m long and weighs {2 * half} newtons per meter."
+    why = f"A piece x meters down has x meters to go: {_f(_between(0, size, f'{2 * half}x') + f' = {half * size * size}')}." + (f" The bucket adds {_f(f'{load} {DOT} {size} = {load * size}')}." if load else "")
+    ask = f"{start}{f' A bucket of {load} newtons hangs at its end.' if load else ''} How many joules does it take to pull it all up?"
+    return _length(ask, right, _without([2 * half * size * size + load * size, half * size * size, half * size + load, 2 * half * size + load], right), why)
+
+
+def _itg_balance(rng: Rng) -> Made:
+    b, n, k = rng.int(1, 12), rng.int(1, 4), rng.int(1, 6)
+    parts = _tall(_between(0, b, _term(k, n + 1)), _between(0, b, _term(k, n)))
+    ask = f"Take the area between this curve and the x-axis from 0 to {b}. What is the x of its balance point?"
+    return _fraction_answer(ask, f"y = {_term(k, n)}", b * (n + 1), n + 2, [(b, 2), (b * (n + 2), n + 3), (b, n + 2), (b * n, n + 1)], f"Every strip counts with its height, and then you divide by the area: {_f(parts)}.")
+
+
+def _itg_polar(rng: Rng) -> Made:
+    a, name, leaf = rng.int(1, 8), rng.pick(("sin", "cos")), rng.int(0, 1)
+    if leaf:
+        n = rng.int(2, 5)
+        why = f"One leaf takes the angle {_f(_of_pi(1, n))}. Half of {_f('r^2')}, added up over it, is {_f(_over(a * a, 4))} times that angle."
+        return _pi_answer("How large is one leaf of this rose?", f"r = {_in_front(a)}\\{name} {n}\\theta", (a * a, 4 * n), [(a * a, 2 * n), (a * a, 4), (a * a, n), (a, 4 * n)], why)
+    b = rng.int(1, a)
+    why = f"Add up {_f(_tall('r^2', '2'))} over a full turn. The wave alone cancels, and its square is {_f(_frac(1, 2))} on average: {_f(f'{PI}({a}^2 + {_over(b * b, 2)})')}."
+    return _pi_answer("How large is the area inside this curve?", f"r = {a} + {_in_front(b)}\\{name} \\theta", (2 * a * a + b * b, 2), [(a * a, 1), (a * a + b * b, 1), (2 * a * a + b * b, 1), (2 * a * a + b * b, 4)], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -4064,6 +4293,29 @@ KINDS: dict[str, Kind] = {
     "int-average": Kind("integrals", "Areas and averages", "entry", _int_average),
     "int-tank": Kind("integrals", "Adding up a rate", "entry", _int_tank),
     "int-walk": Kind("integrals", "Adding up a rate", "intermediate", _int_walk),
+    "itg-exp": Kind("integration", "By parts", "entry", _itg_exp),
+    "itg-wave": Kind("integration", "By parts", "intermediate", _itg_wave),
+    "itg-ln": Kind("integration", "By parts", "intermediate", _itg_ln),
+    "itg-twice": Kind("integration", "By parts", "intermediate", _itg_twice),
+    "itg-odd": Kind("integration", "Powers of waves", "intermediate", _itg_odd),
+    "itg-even": Kind("integration", "Powers of waves", "entry", _itg_even),
+    "itg-arc": Kind("integration", "Roots and fractions", "intermediate", _itg_arc),
+    "itg-circle": Kind("integration", "Roots and fractions", "entry", _itg_circle),
+    "itg-apart": Kind("integration", "Roots and fractions", "intermediate", _itg_apart),
+    "itg-trapezoid": Kind("integration", "Without a formula", "entry", _itg_trapezoid),
+    "itg-simpson": Kind("integration", "Without a formula", "intermediate", _itg_simpson),
+    "itg-endless": Kind("integration", "Areas without end", "entry", _itg_endless),
+    "itg-fade": Kind("integration", "Areas without end", "intermediate", _itg_fade),
+    "itg-wall": Kind("integration", "Areas without end", "intermediate", _itg_wall),
+    "itg-slice": Kind("integration", "Volumes", "entry", _itg_slice),
+    "itg-disc": Kind("integration", "Volumes", "entry", _itg_disc),
+    "itg-ring": Kind("integration", "Volumes", "intermediate", _itg_ring),
+    "itg-shell": Kind("integration", "Volumes", "intermediate", _itg_shell),
+    "itg-long": Kind("integration", "Lengths and work", "intermediate", _itg_long),
+    "itg-spring": Kind("integration", "Lengths and work", "entry", _itg_spring),
+    "itg-rope": Kind("integration", "Lengths and work", "intermediate", _itg_rope),
+    "itg-balance": Kind("integration", "Balance and polar areas", "intermediate", _itg_balance),
+    "itg-polar": Kind("integration", "Balance and polar areas", "intermediate", _itg_polar),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

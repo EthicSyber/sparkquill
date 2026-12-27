@@ -685,6 +685,15 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "byparts",
+    "call": "byparts(expression, part, from, to)",
+    "topic": "Calculus",
+    "about": "Integration by parts. The part is what you take the derivative of.",
+    "example": "byparts(x*e^x, x)",
+    "least": 2,
+    "most": 4
+  },
+  {
     "name": "avgvalue",
     "call": "avgvalue(expression, from, to)",
     "topic": "Calculus",
@@ -710,6 +719,78 @@ export const TOOLS = [
     "example": "diffint(sin(t^2), t, 0, x)",
     "least": 4,
     "most": 4
+  },
+  {
+    "name": "trapezoid",
+    "call": "trapezoid(expression, from, to, pieces)",
+    "topic": "Calculus",
+    "about": "The area from slanted strips, with a table of the heights.",
+    "example": "trapezoid(x^2, 0, 3, 6)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "simpson",
+    "call": "simpson(expression, from, to, pieces)",
+    "topic": "Calculus",
+    "about": "The area from arcs of parabolas, with a table of the heights.",
+    "example": "simpson(e^(-x^2), 0, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "volume",
+    "call": "volume(expression, expression, from, to)",
+    "topic": "Calculus",
+    "about": "The solid you get when a shape spins around the x-axis. For a shape above the axis, one function is enough.",
+    "example": "volume(sqrt(x), 0, 4)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "shells",
+    "call": "shells(expression, expression, from, to)",
+    "topic": "Calculus",
+    "about": "The solid you get when a shape spins around the y-axis.",
+    "example": "shells(x^2, 0, 2)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "arclength",
+    "call": "arclength(expression, from, to)",
+    "topic": "Calculus",
+    "about": "How long a curve is. Two functions of t work, too.",
+    "example": "arclength(x^(3/2), 0, 4)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "surface",
+    "call": "surface(expression, from, to)",
+    "topic": "Calculus",
+    "about": "The outside of the solid you get when a curve spins around the x-axis.",
+    "example": "surface(sqrt(x), 0, 2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "centroid",
+    "call": "centroid(expression, expression, from, to)",
+    "topic": "Calculus",
+    "about": "Where a flat shape balances.",
+    "example": "centroid(4 - x^2, 0)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "polararea",
+    "call": "polararea(radius, from, to)",
+    "topic": "Calculus",
+    "about": "The area inside a curve in polar coordinates.",
+    "example": "polararea(1 + cos(t), 0, 2pi)",
+    "least": 3,
+    "most": 3
   },
   {
     "name": "nint",

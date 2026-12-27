@@ -51,4 +51,5 @@ export const TOPICS = Object.freeze([
     about: "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.",
   },
   { id: 'integrals', title: 'Endless integrals', about: 'Antiderivatives, areas, limits, substitution, averages and rates that add up.' },
+  { id: 'integration', title: 'Endless integration', about: 'By parts, waves, fractions, areas without end, volumes, lengths, work and balance.' },
 ]);

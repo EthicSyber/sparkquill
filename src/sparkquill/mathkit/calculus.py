@@ -370,6 +370,13 @@ def _limit(e: Expr, x: str, at: Expr, side: int, depth: int) -> Expr | None:
         out = _exponential(e, x, at, side, depth)
         if out is not None:
             return out
+    if depth < 8 and e.kind == "^" and is_num(e.args[1]) and e.args[1].args[0] < 0:  # 1 over something endless
+        try:
+            inner = _limit(e.args[0], x, at, side, depth + 1)
+        except MathDomainError:  # it goes up on one side and down on the other
+            inner = None
+        if inner is not None and has(inner, "#inf"):
+            return ZERO
     if depth < 8 and e.kind == "*" and is_num(e.args[0]):
         inner = _limit(mul(*e.args[1:]), x, at, side, depth + 1)
         if inner is not None and has(inner, "#inf"):

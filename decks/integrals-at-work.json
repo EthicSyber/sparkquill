@@ -1,0 +1,792 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "integrals-at-work",
+  "title": "Integrals at work",
+  "description": "By parts, triangles, fractions, integrals without an end, volumes, lengths, work and balance points. You type every answer, and it's compared as math.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "parts-exp",
+      "type": "command",
+      "prompt": "What's $`\\int x e^{2x} \\, dx`$?",
+      "accept": [
+        "x*e^(2x)/2 - e^(2x)/4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "$`f = x`$ and $`g' = e^{2x}`$: $`\\frac{x e^{2x}}{2} - \\int \\frac{e^{2x}}{2} \\, dx`$"
+    },
+    {
+      "id": "parts-wave",
+      "type": "command",
+      "prompt": "What's $`\\int 3x \\cos x \\, dx`$?",
+      "accept": [
+        "3x*sin(x) + 3cos(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "entry",
+      "explanation": "$`f = 3x`$ and $`g' = \\cos x`$: $`3x \\sin x - \\int 3\\sin x \\, dx`$"
+    },
+    {
+      "id": "parts-log-power",
+      "type": "command",
+      "prompt": "What's $`\\int x^2 \\ln x \\, dx`$?",
+      "accept": [
+        "x^3*ln(x)/3 - x^3/9 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "The logarithm is $`f`$: $`\\frac{x^3 \\ln x}{3} - \\int \\frac{x^2}{3} \\, dx`$"
+    },
+    {
+      "id": "parts-log-root",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{\\ln x}{\\sqrt{x}} \\, dx`$?",
+      "accept": [
+        "2sqrt(x)*ln(x) - 4sqrt(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "advanced",
+      "explanation": "$`f = \\ln x`$ and $`g' = x^{-1/2}`$, so $`g = 2\\sqrt{x}`$."
+    },
+    {
+      "id": "parts-arctan",
+      "type": "command",
+      "prompt": "What's $`\\int \\arctan(2x) \\, dx`$?",
+      "accept": [
+        "x*atan(2x) - ln(1 + 4x^2)/4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "By parts",
+      "difficulty": "advanced",
+      "explanation": "Multiply by 1, and take the arctangent as $`f`$."
+    },
+    {
+      "id": "parts-limits",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\pi} x \\sin x \\, dx`$?",
+      "accept": [
+        "pi"
+      ],
+      "match": "math",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left[-x \\cos x + \\sin x\\right]_0^{\\pi}`$"
+    },
+    {
+      "id": "parts-log-limits",
+      "type": "command",
+      "prompt": "What's $`\\int_{1}^{e} \\ln x \\, dx`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "By parts",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left[x \\ln x - x\\right]_1^e = 0 - (-1)`$"
+    },
+    {
+      "id": "twice-wave",
+      "type": "command",
+      "prompt": "What's $`\\int x^2 \\sin x \\, dx`$?",
+      "accept": [
+        "-x^2*cos(x) + 2x*sin(x) + 2cos(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Again and again",
+      "difficulty": "intermediate",
+      "explanation": "Down the left side: $`x^2`$, $`2x`$, 2. The signs go +, -, +."
+    },
+    {
+      "id": "twice-exp",
+      "type": "command",
+      "prompt": "What's $`\\int x^2 e^{-x} \\, dx`$?",
+      "accept": [
+        "-(x^2 + 2x + 2)e^(-x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Again and again",
+      "difficulty": "intermediate",
+      "explanation": "Two trades. Every antiderivative of $`e^{-x}`$ brings a minus sign."
+    },
+    {
+      "id": "circle-exp",
+      "type": "command",
+      "prompt": "What's $`\\int e^{-x} \\sin x \\, dx`$?",
+      "accept": [
+        "-e^(-x)*(sin(x) + cos(x))/2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Again and again",
+      "difficulty": "advanced",
+      "explanation": "After two trades the same integral comes back with a minus sign. Solve for it."
+    },
+    {
+      "id": "reduction-step",
+      "type": "command",
+      "prompt": "$`I_n = \\int_0^1 x^n e^x \\, dx`$, and so $`I_n = e - n \\cdot I_{n-1}`$. You know $`I_2 = e - 2`$. What's $`I_3`$?",
+      "accept": [
+        "6-2e"
+      ],
+      "match": "math",
+      "category": "Again and again",
+      "difficulty": "advanced",
+      "explanation": "$`e - 3(e - 2)`$"
+    },
+    {
+      "id": "odd-sine",
+      "type": "command",
+      "prompt": "What's $`\\int \\sin^3 x \\, dx`$?",
+      "accept": [
+        "cos(x)^3/3 - cos(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "Split off one sine, and write the rest as $`1 - \\cos^2 x`$."
+    },
+    {
+      "id": "odd-cosine",
+      "type": "command",
+      "prompt": "What's $`\\int \\cos^5 x \\, dx`$?",
+      "accept": [
+        "sin(x) - 2sin(x)^3/3 + sin(x)^5/5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "advanced",
+      "explanation": "$`\\int (1 - u^2)^2 \\, du`$ with $`u = \\sin x`$"
+    },
+    {
+      "id": "even-cosine",
+      "type": "command",
+      "prompt": "What's $`\\int 4\\cos^2 x \\, dx`$?",
+      "accept": [
+        "2x + sin(2x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "entry",
+      "explanation": "$`4\\cos^2 x = 2 + 2\\cos(2x)`$"
+    },
+    {
+      "id": "mixed-waves",
+      "type": "command",
+      "prompt": "What's $`\\int \\sin^4 x \\cos^3 x \\, dx`$?",
+      "accept": [
+        "sin(x)^5/5 - sin(x)^7/7 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "The cosine has the odd power, so it gives a factor away: $`\\int u^4(1 - u^2) \\, du`$"
+    },
+    {
+      "id": "even-limits",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{2\\pi} \\sin^2 x \\, dx`$?",
+      "accept": [
+        "pi"
+      ],
+      "match": "math",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "On average it's $`\\frac{1}{2}`$, and the stretch is $`2\\pi`$ long."
+    },
+    {
+      "id": "tangent-square",
+      "type": "command",
+      "prompt": "What's $`\\int \\tan^2(3x) \\, dx`$?",
+      "accept": [
+        "tan(3x)/3 - x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Powers of waves",
+      "difficulty": "intermediate",
+      "explanation": "$`\\tan^2 u = \\frac{1}{\\cos^2 u} - 1`$"
+    },
+    {
+      "id": "triangle-quarter",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{6} \\sqrt{36 - x^2} \\, dx`$?",
+      "accept": [
+        "9pi"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "A quarter of a circle with the radius 6"
+    },
+    {
+      "id": "triangle-arcsine",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{1}{\\sqrt{16 - x^2}} \\, dx`$?",
+      "accept": [
+        "asin(x/4) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Triangles",
+      "difficulty": "entry",
+      "explanation": "With $`x = 4\\sin w`$, only $`\\int 1 \\, dw`$ is left."
+    },
+    {
+      "id": "triangle-tangent",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{1}{(x^2 + 9)^{3/2}} \\, dx`$?",
+      "accept": [
+        "x/(9sqrt(x^2 + 9)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Triangles",
+      "difficulty": "advanced",
+      "explanation": "With $`x = 3\\tan w`$ it's $`\\int \\frac{\\cos w}{9} \\, dw`$, and $`\\sin w = \\frac{x}{\\sqrt{x^2 + 9}}`$."
+    },
+    {
+      "id": "triangle-not",
+      "type": "command",
+      "prompt": "What's $`\\int x\\sqrt{x^2 + 4} \\, dx`$?",
+      "accept": [
+        "(x^2 + 4)^(3/2)/3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "No triangle needed: $`u = x^2 + 4`$, and the $`x`$ belongs to $`du`$."
+    },
+    {
+      "id": "triangle-ellipse",
+      "type": "command",
+      "prompt": "How large is the area inside the ellipse $`\\dfrac{x^2}{36} + \\dfrac{y^2}{4} = 1`$?",
+      "accept": [
+        "12pi"
+      ],
+      "match": "math",
+      "category": "Triangles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi a b`$ with $`a = 6`$ and $`b = 2`$"
+    },
+    {
+      "id": "apart-two",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{6}{x^2 - 9} \\, dx`$?",
+      "accept": [
+        "ln(abs(x - 3)) - ln(abs(x + 3)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Fractions taken apart",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{x^2 - 9} = \\frac{1}{x - 3} - \\frac{1}{x + 3}`$"
+    },
+    {
+      "id": "apart-line",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{x + 7}{x^2 - x - 6} \\, dx`$?",
+      "accept": [
+        "2ln(abs(x - 3)) - ln(abs(x + 2)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Fractions taken apart",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2}{x - 3} - \\frac{1}{x + 2}`$"
+    },
+    {
+      "id": "apart-square",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{x + 2}{(x + 1)^2} \\, dx`$?",
+      "accept": [
+        "ln(abs(x + 1)) - 1/(x + 1) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Fractions taken apart",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{x + 1} + \\frac{1}{(x + 1)^2}`$"
+    },
+    {
+      "id": "apart-divide",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{x^2}{x^2 + 1} \\, dx`$?",
+      "accept": [
+        "x - atan(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Fractions taken apart",
+      "difficulty": "intermediate",
+      "explanation": "Divide first: $`1 - \\frac{1}{x^2 + 1}`$"
+    },
+    {
+      "id": "apart-quadratic",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{4}{x(x^2 + 4)} \\, dx`$?",
+      "accept": [
+        "ln(abs(x)) - ln(x^2 + 4)/2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Fractions taken apart",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{x} - \\frac{x}{x^2 + 4}`$"
+    },
+    {
+      "id": "apart-limits",
+      "type": "command",
+      "prompt": "What's $`\\int_{1}^{3} \\dfrac{1}{x(x + 1)} \\, dx`$?",
+      "accept": [
+        "ln(3/2)"
+      ],
+      "match": "math",
+      "category": "Fractions taken apart",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left[\\ln\\frac{x}{x + 1}\\right]_1^3 = \\ln\\frac{3}{4} - \\ln\\frac{1}{2}`$"
+    },
+    {
+      "id": "mix-root-exp",
+      "type": "command",
+      "prompt": "What's $`\\int \\sin\\sqrt{x} \\, dx`$?",
+      "accept": [
+        "2sin(sqrt(x)) - 2sqrt(x)*cos(sqrt(x)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Which way in?",
+      "difficulty": "advanced",
+      "explanation": "$`u = \\sqrt{x}`$ turns it into $`\\int 2u \\sin u \\, du`$, and that goes by parts."
+    },
+    {
+      "id": "mix-split",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{(x - 1)^2}{x} \\, dx`$?",
+      "accept": [
+        "x^2/2 - 2x + ln(abs(x)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Which way in?",
+      "difficulty": "entry",
+      "explanation": "Multiply out and split: $`x - 2 + \\frac{1}{x}`$"
+    },
+    {
+      "id": "mix-shift",
+      "type": "command",
+      "prompt": "What's $`\\int x\\sqrt{x + 1} \\, dx`$?",
+      "accept": [
+        "2(x + 1)^(5/2)/5 - 2(x + 1)^(3/2)/3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Which way in?",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x + 1`$ it's $`\\int (u^{3/2} - u^{1/2}) \\, du`$."
+    },
+    {
+      "id": "trapezoid-line",
+      "type": "command",
+      "prompt": "Use 3 trapezoids for $`\\int_0^3 x^2 \\, dx`$. What do you get?",
+      "accept": [
+        "19/2"
+      ],
+      "match": "math",
+      "category": "Decimals",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(0 + 2 \\cdot 1 + 2 \\cdot 4 + 9)`$"
+    },
+    {
+      "id": "simpson-power",
+      "type": "command",
+      "prompt": "Use Simpson's rule with 2 strips for $`\\int_0^2 x^4 \\, dx`$. What do you get?",
+      "accept": [
+        "20/3"
+      ],
+      "match": "math",
+      "category": "Decimals",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{3}(0 + 4 \\cdot 1 + 16)`$. The true value is $`\\frac{32}{5}`$."
+    },
+    {
+      "id": "trapezoid-list",
+      "type": "command",
+      "prompt": "A river is measured every 2 meters across. Its depths are 0, 1, 3, 2 and 0 meters. How large is its cross section in square meters, with trapezoids?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Decimals",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2}{2}(0 + 2 + 6 + 4 + 0)`$"
+    },
+    {
+      "id": "simpson-list",
+      "type": "command",
+      "prompt": "A speed is measured every 3 seconds: 0, 4, 6, 9 and 12 meters per second. How many meters is the way, with Simpson's rule?",
+      "accept": [
+        "76"
+      ],
+      "match": "math",
+      "category": "Decimals",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{3}(0 + 4 \\cdot 4 + 2 \\cdot 6 + 4 \\cdot 9 + 12)`$"
+    },
+    {
+      "id": "endless-power",
+      "type": "command",
+      "prompt": "What's $`\\int_{2}^{\\infty} \\dfrac{1}{x^2} \\, dx`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} - \\frac{1}{b}`$, and the second part goes to 0."
+    },
+    {
+      "id": "endless-exp",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\infty} e^{-x/3} \\, dx`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "entry",
+      "explanation": "$`\\left[-3e^{-x/3}\\right]_0^{\\infty} = 0 + 3`$"
+    },
+    {
+      "id": "endless-parts",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\infty} x e^{-2x} \\, dx`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "intermediate",
+      "explanation": "By parts, $`-\\frac{(2x + 1) e^{-2x}}{4}`$, and that goes to 0."
+    },
+    {
+      "id": "endless-arctan",
+      "type": "command",
+      "prompt": "What's $`\\int_{-\\infty}^{\\infty} \\dfrac{1}{x^2 + 4} \\, dx`$?",
+      "accept": [
+        "pi/2"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2}\\arctan\\frac{x}{2}`$ goes from $`-\\frac{\\pi}{4}`$ to $`\\frac{\\pi}{4}`$."
+    },
+    {
+      "id": "wall-root",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{16} \\dfrac{1}{\\sqrt{x}} \\, dx`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "entry",
+      "explanation": "$`\\left[2\\sqrt{x}\\right]_0^{16}`$. There's a wall at 0, but the limit is fine."
+    },
+    {
+      "id": "wall-power",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{1} \\dfrac{1}{x^{2/3}} \\, dx`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "intermediate",
+      "explanation": "The exponent is below 1, so it's $`\\frac{1}{1 - 2/3}`$."
+    },
+    {
+      "id": "wall-log",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{1} x^2 \\ln x \\, dx`$?",
+      "accept": [
+        "-1/9"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{x^3 \\ln x}{3} - \\frac{x^3}{9}`$, and $`x^3 \\ln x`$ goes to 0."
+    },
+    {
+      "id": "endless-exponent",
+      "type": "command",
+      "prompt": "For which number $`p`$ is $`\\int_1^{\\infty} \\dfrac{1}{x^p} \\, dx = \\dfrac{1}{4}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Without an end",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{p - 1} = \\frac{1}{4}`$"
+    },
+    {
+      "id": "volume-cone",
+      "type": "command",
+      "prompt": "The area below $`y = \\dfrac{x}{2}`$ from 0 to 6 spins around the x-axis. What's the volume?",
+      "accept": [
+        "18pi"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "entry",
+      "explanation": "$`\\pi \\int_0^6 \\frac{x^2}{4} \\, dx`$. It's a cone."
+    },
+    {
+      "id": "volume-parabola",
+      "type": "command",
+      "prompt": "The area between $`y = 4 - x^2`$ and the x-axis spins around the x-axis. What's the volume?",
+      "accept": [
+        "512pi/15"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_0^2 (16 - 8x^2 + x^4) \\, dx`$"
+    },
+    {
+      "id": "volume-ring",
+      "type": "command",
+      "prompt": "The area between $`y = 2x`$ and $`y = x^2`$ spins around the x-axis. What's the volume?",
+      "accept": [
+        "64pi/15"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi \\int_0^2 (4x^2 - x^4) \\, dx`$"
+    },
+    {
+      "id": "volume-shell",
+      "type": "command",
+      "prompt": "The area below $`y = x^3`$ from 0 to 2 spins around the y-axis. What's the volume?",
+      "accept": [
+        "64pi/5"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_0^2 x \\cdot x^3 \\, dx`$"
+    },
+    {
+      "id": "volume-shell-wave",
+      "type": "command",
+      "prompt": "The area below $`y = \\cos x`$ from 0 to $`\\dfrac{\\pi}{2}`$ spins around the y-axis. What's the volume?",
+      "accept": [
+        "pi^2 - 2pi"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi \\left[x \\sin x + \\cos x\\right]_0^{\\pi/2}`$"
+    },
+    {
+      "id": "volume-squares",
+      "type": "command",
+      "prompt": "The slices of a solid are squares with the side $`\\sqrt{x}`$, for $`x`$ from 0 to 8. What's its volume?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^8 x \\, dx`$"
+    },
+    {
+      "id": "volume-horn",
+      "type": "command",
+      "prompt": "The area below $`y = \\dfrac{3}{x}`$ spins around the x-axis, from 1 to infinity. What's the volume?",
+      "accept": [
+        "9pi"
+      ],
+      "match": "math",
+      "category": "Volumes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi \\int_1^{\\infty} \\frac{9}{x^2} \\, dx`$"
+    },
+    {
+      "id": "length-power",
+      "type": "command",
+      "prompt": "How long is $`y = \\dfrac{2}{3} x^{3/2}`$ from $`x = 0`$ to $`x = 8`$?",
+      "accept": [
+        "52/3"
+      ],
+      "match": "math",
+      "category": "Lengths and surfaces",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^8 \\sqrt{1 + x} \\, dx = \\frac{2}{3}(27 - 1)`$"
+    },
+    {
+      "id": "length-line",
+      "type": "command",
+      "prompt": "How long is $`y = 3x - 2`$ from $`x = 0`$ to $`x = 5`$?",
+      "accept": [
+        "5sqrt(10)"
+      ],
+      "match": "math",
+      "category": "Lengths and surfaces",
+      "difficulty": "entry",
+      "explanation": "$`\\int_0^5 \\sqrt{1 + 9} \\, dx`$"
+    },
+    {
+      "id": "length-clock",
+      "type": "command",
+      "prompt": "A point moves on $`x = 5\\cos t`$, $`y = 5\\sin t`$ from $`t = 0`$ to $`t = 3`$. How far does it go?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Lengths and surfaces",
+      "difficulty": "intermediate",
+      "explanation": "Its speed is always 5."
+    },
+    {
+      "id": "surface-cone",
+      "type": "command",
+      "prompt": "$`y = 2x`$ from 0 to 1 spins around the x-axis. How large is the surface?",
+      "accept": [
+        "2sqrt(5)*pi"
+      ],
+      "match": "math",
+      "category": "Lengths and surfaces",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^1 2\\pi \\cdot 2x \\cdot \\sqrt{5} \\, dx`$"
+    },
+    {
+      "id": "work-spring",
+      "type": "command",
+      "prompt": "A spring has $`k = 80`$ newtons per meter. How many joules does it take to stretch it by half a meter?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Work",
+      "difficulty": "entry",
+      "explanation": "$`\\int_0^{0.5} 80x \\, dx = 40 \\cdot 0.25`$"
+    },
+    {
+      "id": "work-chain",
+      "type": "command",
+      "prompt": "A chain is 12 meters long, and each meter weighs 50 newtons. How many joules does it take to pull it up?",
+      "accept": [
+        "3600"
+      ],
+      "match": "math",
+      "category": "Work",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{12} 50x \\, dx = 25 \\cdot 144`$"
+    },
+    {
+      "id": "work-away",
+      "type": "command",
+      "prompt": "A force is $`F(x) = \\dfrac{60}{x^2}`$ newtons. How many joules does it do from $`x = 4`$ to infinity?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Work",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{60}{4}`$"
+    },
+    {
+      "id": "balance-weights",
+      "type": "command",
+      "prompt": "There are 4 kilograms at the place 2 and 1 kilogram at the place 12. Where's the balance point?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Balance",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4 \\cdot 2 + 1 \\cdot 12}{5}`$"
+    },
+    {
+      "id": "balance-line",
+      "type": "command",
+      "prompt": "Where does the triangle below $`y = 2x`$ from 0 to 3 balance? Write a point, such as $`(1, 2)`$.",
+      "accept": [
+        "(2, 2)"
+      ],
+      "match": "math",
+      "category": "Balance",
+      "difficulty": "intermediate",
+      "explanation": "Two thirds along the ground, and one third of the height 6"
+    },
+    {
+      "id": "balance-cubic",
+      "type": "command",
+      "prompt": "Where does the area below $`y = x^3`$ from 0 to 1 balance? Write a point, such as $`(1, 2)`$.",
+      "accept": [
+        "(4/5, 2/7)"
+      ],
+      "match": "math",
+      "category": "Balance",
+      "difficulty": "advanced",
+      "explanation": "The area is $`\\frac{1}{4}`$, so $`4\\int_0^1 x^4 \\, dx`$ and $`4\\int_0^1 \\frac{x^6}{2} \\, dx`$."
+    },
+    {
+      "id": "polar-spiral",
+      "type": "command",
+      "prompt": "How large is the area inside $`r = \\theta`$, from $`\\theta = 0`$ to $`\\theta = 3`$?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Around a center",
+      "difficulty": "entry",
+      "explanation": "$`\\int_0^3 \\frac{\\theta^2}{2} \\, d\\theta`$"
+    },
+    {
+      "id": "polar-heart",
+      "type": "command",
+      "prompt": "How large is the area inside the heart $`r = 2 + 2\\cos\\theta`$, all around?",
+      "accept": [
+        "6pi"
+      ],
+      "match": "math",
+      "category": "Around a center",
+      "difficulty": "intermediate",
+      "explanation": "Twice as large in every direction as $`1 + \\cos\\theta`$, so 4 times its area."
+    },
+    {
+      "id": "polar-leaf",
+      "type": "command",
+      "prompt": "How large is one leaf of $`r = 4\\sin(2\\theta)`$, from $`\\theta = 0`$ to $`\\theta = \\dfrac{\\pi}{2}`$?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Around a center",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{\\pi/2} 8\\sin^2(2\\theta) \\, d\\theta`$, and the square is $`\\frac{1}{2}`$ on average."
+    }
+  ]
+}
