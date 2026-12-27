@@ -266,6 +266,9 @@ export function power(b, e) {
   } else if (b.key === '#e') {
     if (e.kind === 'f' && e.name === 'ln') return e.args[0];
     if (e.kind === '*') {
+      const turn = turnOf(mul(e, neg(I))); // e^(i*pi) is -1
+      const [across, up] = turn ? [sinOf(turn.add(new Q(1, 2))), sinOf(turn)] : [];
+      if (across && up) return add(across, mul(I, up));
       const logs = e.args.filter((f) => f.kind === 'f' && f.name === 'ln');
       if (logs.length === 1) return power(logs[0].args[0], mul(...e.args.filter((f) => f !== logs[0])));
     }

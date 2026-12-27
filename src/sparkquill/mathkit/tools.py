@@ -17,6 +17,7 @@ from . import algebra as al
 from . import conics
 from . import calculus as ca
 from . import derivatives as de
+from . import endless as en
 from . import shape as sh
 from . import integrals as it
 from . import measures as me
@@ -1532,7 +1533,14 @@ def t_limit(e, x, at=None, side=None):
     e = _expr(e)
     if at is None or (side is None and not (isinstance(x, Expr) and x.kind == "s")):
         x, at, side = sym(al.pick_letter(e)), x, at
-    return Answer(*li.limit(e, _letter(x), _expr(at), 0 if side is None else _side(side, "left", "right")))
+    k, at, side = _letter(x), _expr(at), 0 if side is None else _side(side, "left", "right")
+    try:
+        return Answer(*li.limit(e, k, at, side))
+    except MathError:
+        found = en.far_out(e, k) if at.key == INF.key else None
+        if found is None:
+            raise
+        return Answer(*found)
 
 
 _SIDES = {"left": -1, "middle": 0, "right": 1}
@@ -1579,7 +1587,30 @@ def _pieces(tool):
 
 def t_taylor(e, at, order):
     e = _expr(e)
-    return ca.taylor(e, al.pick_letter(e), _expr(at), _int(order))
+    return Answer(*en.taylor(e, al.pick_letter(e), _expr(at), _int(order)))
+
+
+def t_taylorerror(e, at, order, place):
+    e = _expr(e)
+    return Answer(*en.taylor_error(e, al.pick_letter(e), _expr(at), _int(order), _expr(place)))
+
+
+def t_powerseries(e, at=ZERO):
+    e = _expr(e)
+    return Answer(*en.power_series(e, al.pick_letter(e), _expr(at)))
+
+
+def t_converges(e, x=None, start=ONE):
+    e = _expr(e)
+    return Answer(*en.converges(e, al.pick_letter(e) if x is None else _letter(x), _int(start)))
+
+
+def t_interval(e, k, x, start=ONE):
+    return Answer(*en.interval(_expr(e), _letter(k), _letter(x), _int(start)))
+
+
+def t_partialsums(e, x, start, count):
+    return Answer(*en.partial_sums(_expr(e), _letter(x), _int(start), _int(count)))
 
 
 def t_extremes(e, a=None, b=None):
@@ -1682,10 +1713,26 @@ def _over(e, x, a, b, start, join):
     return simplify(join(out, *batch))
 
 
+def _endless(e, k, a):
+    """A sum without an end: a geometric series, one with a known sum, or the reason why there is none."""
+    try:
+        return se.endless_sum(e, k, a)
+    except MathUnsolvedError:
+        found = en.known_sum(e, k, a)
+    if found:
+        return found
+    if letters(e) == [k]:
+        word, steps, _, _ = en.converges(e, k, a)
+        if word == "diverges":
+            raise MathDomainError(f"This series has no sum. {steps[-1][0]}")
+        raise MathUnsolvedError("This series settles, but SparkQuill knows no exact sum for it.", hint=f"See what it gets close to with partialsums({_say(e)}, {k}, {a}, 50).")
+    raise MathUnsolvedError("SparkQuill knows no exact sum for this series.", hint="It knows geometric series, and those of e^x, sines, cosines, logarithms and arctangents.")
+
+
 def t_sum(e, x, a, b):
     e, name, a, b = _expr(e), _letter(x), _int(a), _expr(b)
     if b.key == "#inf":
-        return Answer(*se.endless_sum(e, name, a))
+        return Answer(*_endless(e, name, a))
     if letters(b):
         return Answer(*se.closed_sum(e, name, a, b))
     if _int(b) - a > 5000:
@@ -2345,7 +2392,12 @@ TOOLS = (
     _t(4, "bisect(expression, from, to, times)", "Closes in on a zero by halving, with a table.", "bisect(x^2 - 2, 1, 2)", t_bisect, 3, 4),
     _t(4, "diffquotient(expression, at)", "The slope of a curve from two places that move together, step by step.", "diffquotient(x^2)", t_diffquotient, 1, 2),
     _t(4, "rectangles(expression, from, to, number, side)", "The area under a curve with rectangles. With n for the number, you get a formula.", "rectangles(x^2, 0, 3, 6)", t_rectangles, 4, 5),
-    _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
+    _t(4, "taylor(expression, at, order)", "The Taylor polynomial, with a table of the derivatives.", "taylor(sin(x), 0, 5)", t_taylor, 3),
+    _t(4, "taylorerror(expression, at, order, place)", "How far a Taylor polynomial is from the function at a place, and how far it can be at most.", "taylorerror(sin(x), 0, 5, 1)", t_taylorerror, 4),
+    _t(4, "powerseries(expression, at)", "A function as a sum of powers without an end.", "powerseries(x*e^(-x^2), 0)", t_powerseries, 1, 2),
+    _t(4, "converges(expression, letter, from)", "Whether a sum without an end settles, and how you can tell.", "converges(1/n^2, n)", t_converges, 1, 3),
+    _t(4, "interval(expression, counting letter, letter, from)", "The x for which a power series settles.", "interval(x^n/n, n, x)", t_interval, 3, 4),
+    _t(4, "partialsums(expression, letter, from, count)", "The first sums of a series, one after the other.", "partialsums(1/n^2, n, 1, 10)", t_partialsums, 4),
     _t(4, "extremes(expression, from, to)", "Hills and valleys. With two ends, the lowest and the highest value between them.", "extremes(x^3 - 3x)", t_extremes, 1, 3),
     _t(4, "climbs(expression)", "Where a curve climbs, and in a table where it falls.", "climbs(x^3 - 3x)", t_climbs, 1),
     _t(4, "bends(expression)", "The inflection points, and which way a curve bends.", "bends(x^3 - 3x)", t_bends, 1),
@@ -2358,7 +2410,7 @@ TOOLS = (
     _t(4, "normal(expression, at)", "The line that crosses a curve at a right angle.", "normal(x^2, 3)", t_normal, 2),
     _t(4, "implicit(equation, point)", "The slope y' of a curve given by an equation with x and y.", "implicit(x^2 + y^2 = 25)", t_implicit, 1, 2),
     _t(4, "logdiff(expression)", "The derivative by way of the logarithm, for powers and long products.", "logdiff(x^x)", t_logdiff, 1),
-    _t(4, "sum(expression, letter, from, to)", "Terms added up. The end can be a letter, and a geometric series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
+    _t(4, "sum(expression, letter, from, to)", "Terms added up. The end can be a letter, and many series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
     _t(4, "product(expression, letter, from, to)", "Terms multiplied.", "product(k, k, 1, 6)", t_product, 4),
     _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),
     _t(4, "grad(expression, letters)", "The gradient: one derivative for each letter.", "grad(x^2*y, [x, y])", t_grad, 2),

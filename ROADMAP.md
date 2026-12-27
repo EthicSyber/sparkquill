@@ -322,7 +322,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Calculus, unit 2: what derivatives are good for** (v2.50.0): 14 lessons, from hills and valleys to L'Hôpital's rule, a deck with typed answers, endless practice, and tools for the shape of a curve
 - ✅ **Calculus, unit 3: integrals** (v2.51.0): 14 lessons, from the way back to rates that add up, a deck with typed answers, endless practice, and integrals with steps in the math tools
 - ✅ **Calculus, unit 4: more ways to integrate, and what integrals are good for** (v2.52.0): 16 lessons, from integration by parts to areas around the pole, a deck with typed answers, endless practice, and tools for volumes, lengths and balance points
-- ⬜ **Calculus, unit 5**: series
+- ✅ **Calculus, unit 5: series** (v2.53.0): 16 lessons, from sums without an end to Euler's formula, a deck with typed answers, endless practice, and tools that test series and find what they add up to
 - ⬜ **Calculus, unit 6**: differential equations
 - ⬜ **Calculus with several variables**
 - ⬜ **Statistics and probability**

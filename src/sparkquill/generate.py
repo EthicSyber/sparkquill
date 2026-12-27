@@ -66,6 +66,7 @@ TOPICS = (
     Topic("extremes", "Endless hills and valleys", "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.", "math"),
     Topic("integrals", "Endless integrals", "Antiderivatives, areas, limits, substitution, averages and rates that add up.", "math"),
     Topic("integration", "Endless integration", "By parts, waves, fractions, areas without end, volumes, lengths, work and balance.", "math"),
+    Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
 )
 
 
@@ -3810,6 +3811,326 @@ def _itg_polar(rng: Rng) -> Made:
     return _pi_answer("How large is the area inside this curve?", f"r = {a} + {_in_front(b)}\\{name} \\theta", (2 * a * a + b * b, 2), [(a * a, 1), (a * a + b * b, 1), (2 * a * a + b * b, 1), (2 * a * a + b * b, 4)], why)
 
 
+WORTH = "What does this series add up to?"
+SERIES_ENDS = ("It converges absolutely", "It converges, but only because of its signs", "It diverges, because its terms don't go to 0", "It diverges, even though its terms go to 0")
+
+
+def _series(term: str, start: int = 1) -> str:
+    return f"\\sum_{{k={start}}}^{{\\infty}} {term}"
+
+
+def _ser_geometric(rng: Rng) -> Made:
+    a, q, start, sign = rng.int(1, 9), rng.int(2, 6), rng.int(0, 2), rng.pick([1, 1, -1])
+    p = rng.int(1, q - 1)
+    while math.gcd(p, q) > 1:
+        p -= 1
+    r = _frac(sign * p, q)
+    first = (a * (sign * p) ** start, q ** start)
+    n, d = first[0] * q, first[1] * (q - sign * p)
+    why = f"It's geometric with the factor {_f(r)}, and the first term is {_f(_frac(*first))}: {_f(f'{_frac(*first)} : (1 {_signed_end(-sign * p, q)}) = {_frac(n, d)}')}."
+    return _fraction_answer(WORTH, _series(f"{_in_front(a)}\\left({r}\\right)^k", start), n, d, [(a * q, q - sign * p), (a * q, q + sign * p), (first[0], first[1]), (n * p, d * q)], why)
+
+
+def _signed_end(n: int, d: int) -> str:
+    return f"{'-' if n < 0 else '+'} {_frac(abs(n), d)}"
+
+
+def _ser_telescope(rng: Rng) -> Made:
+    c, gap, start = rng.int(1, 9), rng.int(1, 3), rng.int(1, 4)
+    left = [start + j for j in range(gap)]
+    d = math.prod(left) * gap
+    n = c * sum(math.prod(left) // v for v in left)
+    kept = " + ".join("1" if v == 1 else _over(1, v) for v in left)
+    parts = _over(1, "k") + " - " + _over(1, f"k + {gap}")
+    why = f"Up to the factor {_f(_frac(c, gap))}, each term is {_f(parts)}. Nearly everything cancels, and {_f(kept)} is left."
+    return _fraction_answer(WORTH, _series(_over(c, f"k(k + {gap})"), start), n, d, [(n * gap, d), (c, gap), (c, start * (start + gap)), (n, d * 2)], why)
+
+
+def _ser_partial(rng: Rng) -> Made:
+    a, kind, n = rng.int(1, 6), rng.int(0, 2), rng.int(2, 4)
+    term, values = ((_over(a, "k"), [(a, k) for k in range(1, n + 1)]), (_over(a, "2^k"), [(a, 2 ** k) for k in range(1, n + 1)]), (_over(a, "k^2"), [(a, k * k) for k in range(1, n + 1)]))[kind]
+    d = math.prod(v for _, v in values)
+    top = sum(a * d // v for _, v in values)
+    why = f"Add the first {n} terms: {_f(' + '.join(str(n) if d == 1 else _over(n, d) for n, d in values))}."
+    return _fraction_answer(f"What is the partial sum {_f(f's_{n}')} of this series?", _series(term), top, d, [values[-1], (top - a * d // values[-1][1], d), (top * 2, d), (a * n, values[-1][1])], why)
+
+
+def _ser_sums(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), rng.int(0, 9), rng.int(1, 6), rng.int(1, 9)
+    why = f"The value of a series is the limit of its partial sums. Far out, only {_f(_tall(_poly(a, 0, letter='n'), _poly(c, 0, letter='n')))} counts."
+    if a * d == b * c:  # all the sums would be the same
+        d += 1
+    return _fraction_answer("These are the partial sums of a series. What does the series add up to?", f"s_n = {_tall(_poly(a, b, letter='n'), _poly(c, d, letter='n'))}", a, c, [(a + b, c + d), (b, d), (c, a), (0, 1)], why)
+
+
+def _ser_like(rng: Rng) -> Made:
+    m, a, b, c, d = rng.int(0, 3), rng.int(1, 6), rng.int(1, 9), rng.int(1, 6), rng.int(1, 9)
+    p = rng.int(1, 4)
+    n = m + p
+    top = _poly(*([a] + [0] * (m - 1) + [b]), letter="k") if m else str(b)
+    bottom = _poly(*([c] + [0] * (n - 1) + [d]), letter="k")
+    says = "converges, because p is larger than 1" if p > 1 else "diverges, because p is not larger than 1"
+    why = f"Only the highest powers count: {_f('k' if m == 1 else f'k^{m}') if m else 'a number'} above and {_f('k' if n == 1 else f'k^{n}')} below. So the series {says}."
+    return _whole(f"Far out, these terms behave like a number times {_f(_over(1, 'k^p'))}. What is p?", _series(_tall(top, bottom)), p, _without([n, m, n + m, -p], p), why)
+
+
+def _ser_ratio(rng: Rng) -> Made:
+    a, b, m = rng.int(1, 9), rng.int(2, 9), rng.int(0, 5)
+    if a == b:
+        a += 1
+    up = "" if m == 0 else "k" if m == 1 else f"k^{m}"
+    top = up if a == 1 and up else f"{a}^k" if not up else f"{up} {DOT} {a}^k"
+    top = "1" if a == 1 and not up else top
+    n, d = _lowest(a, b)
+    says = "less than 1, so the series converges" if n < d else "more than 1, so the series diverges"
+    why = f"The powers with the exponent {_f('k')} leave {_f(_frac(a, b))}." + (f" The quotient from {_f(up)} goes to 1." if up else "") + f" That's {says}."
+    return _fraction_answer(f"Where does the quotient of two terms in a row, {_f(_tall('a_{k+1}', 'a_k'))}, go?", _series(_tall(top, f"{b}^k")), a, b, [(b, a), (1, 1), (0, 1), (a * (m + 1), b), (1, b)], why)
+
+
+def _ser_root(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), _nonzero(rng, -5, 5), rng.int(1, 9), rng.int(1, 9)
+    if a == c:
+        c += 1
+    says = "less than 1, so the series converges" if a < c else "more than 1, so the series diverges"
+    inside = _tall(_poly(a, b, letter="k"), _poly(c, d, letter="k"))
+    why = f"The root takes the exponent away, and {_f(inside)} goes to {_f(_frac(a, c))}. That's {says}."
+    return _fraction_answer(f"Where does the {_f('k')}th root of the terms go?", _series(f"\\left({inside}\\right)^k", 6), a, c, [(c, a), (b, d), (1, 1), (0, 1), (a + b, c + d)], why)
+
+
+def _ser_error(rng: Rng) -> Made:
+    a, b, power, n = rng.int(1, 5), rng.int(1, 4), rng.int(1, 2), rng.int(3, 12)
+    if math.gcd(a, b) > 1:
+        b = 1
+    below = _poly(a, b, letter="k")
+    out = lambda k: (a * k + b) ** power  # noqa: E731
+    why = f"The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with {_f(f'k = {n}')}: {_f(_over(1, out(n)))}."
+    given = _series(_tall("(-1)^k", f"({below})^{power}" if power > 1 else below), 0)
+    return _fraction_answer(f"You stop this series after {n} terms. The error is smaller than which number? Give the best one you can be sure of.", given, 1, out(n), [(1, out(n - 1)), (1, out(n + 1)), (1, n), (1, 2 * out(n))], why)
+
+
+def _ser_sure(rng: Rng) -> Made:
+    kind, a, b, c = rng.int(0, 3), rng.int(1, 9), rng.int(2, 6), rng.int(1, 9)
+    shape, turns = rng.int(0, 3), rng.int(0, 1)
+    sign = "(-1)^k" if turns else ""
+    if kind == 0:
+        term, why = ((_over(a, f"k^{b}"), f"{_f(_over(1, f'k^{b}'))} is a p-series with p = {b}, and that's more than 1"), (_tall(f"{b}^k", "k!"), f"The quotient of two terms in a row is {_f(_tall(str(b), 'k + 1'))}, and that goes to 0"),
+                     (_tall(f"k^{b}", f"{c + 1}^k"), f"The quotient of two terms in a row goes to {_f(_over(1, c + 1))}, and that's less than 1"),
+                     (_tall(str(a), f"k^2 + {c}"), f"The terms behave like {_f(_over(a, 'k^2'))}, a p-series with p = 2"))[shape]
+        why += ". The signs don't matter for that." if turns else "."
+    elif kind == 1:
+        sign = "(-1)^k"
+        term, like = ((_over(a, _poly(b, c, letter="k")), _over(1, "k")), (_over(a, "\\sqrt{k}"), _over(1, "\\sqrt{k}")), (_tall("k", f"k^2 + {c}"), _over(1, "k")), (_over(a, "\\sqrt[3]{k}"), _over(1, "\\sqrt[3]{k}")))[shape]
+        why = f"The signs take turns, and the sizes fall to 0. So it converges. But without the signs, the terms behave like {_f(like)}, and that diverges."
+    elif kind == 2:
+        term, to = ((_tall(_poly(a, b, letter="k"), _poly(b, c, letter="k")), f"go to {_f(_frac(a, b))}"), (f"\\left({_over(b + 1, b)}\\right)^k", "grow without end"), (_tall(f"{b}^k", f"k^{b}"), "grow without end"), (f"\\sqrt[k]{{{a + 1}}}", "go to 1"))[shape]
+        why = f"The sizes of the terms {to}. They would have to go to 0."
+    else:
+        sign = ""
+        term, like = ((_over(a, _poly(b, c, letter="k")), _over(1, "k")), (_over(a, "\\sqrt{k}"), _over(1, "\\sqrt{k}")), (_tall("k", f"{_poly(b, 0, c, letter='k')}"), _over(1, "k")), (_tall("\\sqrt{k}", f"k + {c}"), _over(1, "\\sqrt{k}")))[shape]
+        why = f"The terms go to 0, but too slowly. They behave like {_f(like)}, a p-series in which p is not more than 1."
+    given = f"{sign} {term}".strip() if not term.startswith("\\frac{1}") or not sign else term.replace("\\frac{1}", "\\frac{(-1)^k}", 1)
+    return dict(prompt=f"What is true for this series?\n\n{_f(_series(given))}", right=SERIES_ENDS[kind], wrong=[s for s in SERIES_ENDS if s != SERIES_ENDS[kind]], why=why)
+
+
+def _centered(c: int) -> str:
+    return "x" if c == 0 else f"({_poly(1, -c)})"
+
+
+def _to_the_k(base: str) -> str:
+    return f"{base}^k"
+
+
+def _ser_radius(rng: Rng) -> Made:
+    c, r, m, up = rng.int(-6, 6), rng.int(2, 9), rng.int(-2, 2), rng.int(0, 1)
+    power = _to_the_k(_centered(c))
+    front, below = [f"{r}^k"] if up else [], [] if up else [f"{r}^k"]
+    if m > 0:
+        front = ["k" if m == 1 else f"k^{m}", *front]
+    if m < 0:
+        below = ["k" if m == -1 else f"k^{-m}", *below]
+    top = f" {DOT} ".join([*front, power])
+    given = _tall(top, f" {DOT} ".join(below)) if below else top
+    n, d = (1, r) if up else (r, 1)
+    size = "|x|" if c == 0 else f"|{_poly(1, -c)}|"
+    far = f"{r}{size}" if up else _tall(size, str(r))
+    why = f"The quotient of two terms in a row goes to {_f(far)}. It has to be less than 1." + (" The powers of k don't change that." if m else "")
+    return _fraction_answer("What is the radius of convergence?", _series(given), n, d, [(d, n), (r + c, 1), (1, 1), (2 * n, d), (abs(c), 1)], why)
+
+
+def _ser_interval(rng: Rng) -> Made:
+    c, r, m, turns = rng.int(-6, 6), rng.int(1, 6), rng.int(0, 2), rng.int(0, 1)
+    low, high = c - r, c + r
+    below = f" {DOT} ".join([*({0: [], 1: ["k"], 2: ["k^2"]}[m]), *([f"{r}^k"] if r > 1 else [])])
+    top = ("(-1)^k " if turns else "") + _to_the_k(_centered(c))
+    left, right = {0: (0, 0), 1: (0, 1) if turns else (1, 0), 2: (1, 1)}[m]
+    out = lambda a, p, q, b: f"{a} {'<=' if p else '<'} x {'<=' if q else '<'} {b}"  # noqa: E731
+    shown = lambda *v: out(*v).replace("<=", "\\le")  # noqa: E731
+    wrong = [shown(low, p, q, high) for p in (0, 1) for q in (0, 1)]
+    ends = ("At both ends, the terms don't go to 0.", f"At {_f(str(high if turns else low))} the signs take turns, so that end belongs to it. At the other end, it's the harmonic series.", f"At both ends, the sizes are {_f(_over(1, 'k^2'))}, so both belong to it.")[m]
+    why = f"The center is {_f(str(c))} and the radius is {r}. {ends}"
+    return _math(f"For which {_f('x')} does this series converge?", _series(_tall(top, below) if below else top), shown(low, left, right, high), out(low, left, right, high), _without(wrong, shown(low, left, right, high)), why)
+
+
+def _ser_function(rng: Rng) -> Made:
+    c, square, turns, m = rng.int(1, 9), rng.int(1, 2), rng.int(0, 1), rng.int(0, 2)
+    if c == 1 and m == 0:
+        m = 1
+    power = "" if c == 1 else f"{c}^k "
+    up = f"x^{{{_poly(square, m, letter='k')}}}"
+    top = {0: "1", 1: "x", 2: "x^2"}[m]
+    inside = _term(c, square)
+    right = lambda s, t, i: _tall(t, f"1 {s} {i}")  # noqa: E731
+    sign, other = ("+", "-") if turns else ("-", "+")
+    why = f"It's geometric. The first term is {_f(top)} and the factor is {_f(('-' if turns else '') + inside)}."
+    wrong = [right(other, top, inside), right(sign, "1" if m else "x", inside), right(sign, top, _term(c + 1, square)), right(sign, top, _term(c, 3 - square))]
+    return _math("Which function is this, close to 0?", _series(f"{'(-1)^k ' if turns else ''}{power}{up}", 0), right(sign, top, inside), f"{top}/(1 {sign} {inside})", wrong, why)
+
+
+def _ser_known(rng: Rng) -> Made:
+    kind, a = rng.int(0, 3), rng.int(2, 9)
+    if kind == 0:
+        a *= rng.pick([1, -1])
+        given, right, accept, wrong = _tall(f"{a}^k" if a > 0 else f"({a})^k", "k!"), f"e^{{{a}}}", f"e^{a}" if a > 0 else f"e^({a})", [f"e^{{{-a}}}", f"{a}e", f"e^{{{a}}} - 1", f"\\ln {abs(a)}"]
+        why = f"It's the series of {_f('e^x')}, with {_f(f'x = {a}')}."
+        return _math(WORTH, _series(given, 0), right, accept, wrong, why)
+    if kind == 3:
+        given, right, accept = _over(1, f"k {DOT} {a}^k"), f"\\ln {_frac(a, a - 1)}", f"ln({a}/{a - 1})"
+        why = f"It's the series of {_f(f'-{chr(92)}ln(1 - x)')}, with {_f(f'x = {_over(1, a)}')}."
+        return _math(WORTH, _series(given), right, accept, [f"\\ln {a}", f"\\ln {_frac(a + 1, a)}", f"e^{{{_frac(1, a)}}}", f"-\\ln {_frac(a, a - 1)}"], why)
+    name, other = ("cos", "sin") if kind == 1 else ("sin", "cos")
+    up = "2k" if kind == 1 else "2k + 1"
+    given = _tall(f"(-1)^k {DOT} {a}^{{{up}}}", f"({up})!")
+    why = f"Only {'even' if kind == 1 else 'odd'} powers and factorials, with signs that take turns: it's the {'cosine' if kind == 1 else 'sine'} of {a}."
+    return _math(WORTH, _series(given, 0), f"\\{name} {a}", f"{name}({a})", [f"\\{other} {a}", f"-\\{name} {a}", f"e^{{{-a}}}", f"\\{name} {a * a}"], why)
+
+
+def _ser_weighted(rng: Rng) -> Made:
+    a, q = rng.int(1, 9), rng.int(2, 7)
+    p = rng.int(1, q - 1)
+    while math.gcd(p, q) > 1:
+        p -= 1
+    n, d, rule = a * p * q, (q - p) ** 2, "\\sum k x^k = " + _tall("x", "(1 - x)^2")
+    why = f"The derivative of the geometric series gives {_f(rule)}. Put in {_f(f'x = {_frac(p, q)}')}" + (f", and multiply by {a}." if a > 1 else ".")
+    return _fraction_answer(WORTH, _series(f"{_in_front(a)}k \\left({_frac(p, q)}\\right)^k"), n, d, [(a * q, q - p), (a * p, q - p), (a * q * q, d), (a * p, d)], why)
+
+
+def _ser_front(rng: Rng) -> Made:
+    kind, a, n = rng.int(0, 4), rng.int(1, 5), rng.int(2, 5)
+    if kind == 1:
+        n = 2 * rng.int(1, 2) + 1
+    if kind == 2:
+        n = 2 * rng.int(1, 2)
+    x = f"{_in_front(a)}x"
+    fact = math.factorial(n)
+    turn = -1 if n in (2, 3) else 1
+    given, top, bottom, rule = ((f"e^{{{x}}}", a ** n, fact, "e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots"), (f"\\sin {x}", turn * a ** n, fact, "\\sin u = u - \\frac{u^3}{3!} + \\frac{u^5}{5!} - \\dots"),
+                                (f"\\cos {x}", turn * a ** n, fact, "\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots"), (f"\\ln(1 + {x})", (-1) ** (n + 1) * a ** n, n, "\\ln(1 + u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots"),
+                                (_over(1, f"1 + {x}"), (-1) ** n * a ** n, 1, "\\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \\dots"))[kind]
+    why = f"{_f(rule)}" + (f", with {_f(f'u = {x}')}." if a > 1 else ", with x for u.")
+    return _fraction_answer(f"This function is written as a power series around 0. Which number stands in front of {_f(f'x^{n}')}?", given, top, bottom, [(-top, bottom), (top, bottom * n), (1, bottom), (a, bottom), (top, 1)], why)
+
+
+def _ser_copy(rng: Rng) -> Made:
+    kind, a = rng.int(0, 4), _nonzero(rng, -4, 4)
+    x = _term(a, 1)
+    given, second, first, zero = ((f"e^{{{x}}}", (a * a, 2), a, 1), (f"\\cos {_term(abs(a), 1)}", (-a * a, 2), 0, 1), (f"\\ln({_poly(a, 1)})", (-a * a, 2), a, 0), (_over(1, f"1 {'-' if a > 0 else '+'} {_term(abs(a), 1)}"), (a * a, 1), a, 1),
+                                  (f"\\sqrt{{1 {'-' if a < 0 else '+'} {2 * abs(a)}x}}", (-a * a, 2), a, 1))[kind]
+    out = lambda z, o, s: " ".join([*([str(z)] if z else []), *([_joined(o, "x", bool(z))] if o else []), _joined_over(s, bool(z or o))])  # noqa: E731
+    wrong = [out(zero, first, (-second[0], second[1])), out(zero, first, (2 * second[0], second[1])), out(zero, -first or 1, second), out(1 - zero, first, second), out(zero, first, (second[0], 2 * second[1]))]
+    right = out(zero, first, second)
+    why = f"At 0, the function is {zero}, its slope is {first}, and its second derivative is {_frac(2 * second[0], second[1])}. The last one is divided by {_f('2!')}."
+    return _math("What is the Taylor polynomial of degree 2 at 0?", given, right, re.sub(r"\\frac\{(.+)\}\{(.+)\}", r"\1/\2", right), wrong, why)
+
+
+def _joined(k: int, what: str, more: bool) -> str:
+    """A term for the end of a sum: ``- 3x``. Without anything before it, it's ``-3x``."""
+    size = f"{_in_front(abs(k))}{what}"
+    return f"{'-' if k < 0 else '+'} {size}" if more else f"{'-' if k < 0 else ''}{size}"
+
+
+def _joined_over(q: tuple[int, int], more: bool) -> str:
+    n, d = _lowest(*q)
+    size = _term(abs(n), 2) if d == 1 else _tall(_term(abs(n), 2), str(d))
+    return f"{'-' if n < 0 else '+'} {size}" if more else f"{'-' if n < 0 else ''}{size}"
+
+
+def _ser_center(rng: Rng) -> Made:
+    c, zero, first, half = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -5, 5)
+    base = f"({_poly(1, -c)})"
+    out = lambda z, o, s, b: f"{z} {_joined(o, b, True)} {_joined(s, f'{b}^2', True)}"  # noqa: E731
+    right = out(zero, first, half, base)
+    given = f"f({c}) = {zero}, \\quad f'({c}) = {first}, \\quad f''({c}) = {2 * half}"
+    why = f"Divide the second derivative by {_f('2!')}. The powers are powers of {_f(_poly(1, -c))}, the distance from the center."
+    wrong = [out(zero, first, 2 * half, base), out(zero, first, half, "x"), out(zero, first, half, f"({_poly(1, c)})"), out(zero, first, -half, base)]
+    return _math(f"What is the Taylor polynomial of degree 2 at {_f(str(c))}?", given, right, right.replace(")(", ")*("), wrong, why)
+
+
+def _ser_back(rng: Rng) -> Made:
+    cs = [_nonzero(rng, -9, 9) for _ in range(4)]
+    n = rng.int(2, 3)
+    right = cs[n] * math.factorial(n)
+    given = f"f(x) = {cs[0]} {_joined(cs[1], 'x', True)} {_joined(cs[2], 'x^2', True)} {_joined(cs[3], 'x^3', True)} + \\dots"
+    ask = f"This is how the power series of a function starts. What is {_f('f' + chr(39) * n + '(0)')}?"
+    why = f"The number in front of {_f(f'x^{n}')} is the derivative divided by {_f(f'{n}!')}. So multiply: {_f(f'{cs[n]} {DOT} {math.factorial(n)} = {right}')}."
+    return _whole(ask, given, right, _without([cs[n], cs[n] * n if n > 2 else cs[1], -right, cs[n] * math.factorial(n + 1)], right), why)
+
+
+def _ser_near(rng: Rng) -> Made:
+    kind, a = rng.int(0, 4), rng.int(1, 6)
+    x = f"{_in_front(a)}x"
+    given, n, d, left = ((_tall(f"e^{{{x}}} - 1 - {x}", "x^2"), a * a, 2, f"\\frac{{({x})^2}}{{2!}}"), (_tall(f"1 - \\cos {x}", "x^2"), a * a, 2, f"\\frac{{({x})^2}}{{2!}}"), (_tall(f"{x} - \\sin {x}", "x^3"), a ** 3, 6, f"\\frac{{({x})^3}}{{3!}}"),
+                         (_tall(f"\\ln(1 + {x}) - {x}", "x^2"), -a * a, 2, f"-\\frac{{({x})^2}}{{2}}"), (_tall(f"{x} - \\arctan {x}", "x^3"), a ** 3, 3, f"\\frac{{({x})^3}}{{3}}"))[kind]
+    given_left = left.replace("(x)", "x")
+    why = f"Put in the series. The first term that doesn't cancel above is {_f(given_left)}, and close to 0 it decides."
+    return _fraction_answer("What is this limit? Use a series.", _lim("0", given), n, d, [(-n, d), (a, d), (n, 1), (0, 1), (n, 2 * d)], why)
+
+
+def _ser_bound(rng: Rng) -> Made:
+    kind, n = rng.int(0, 2), rng.int(2, 10)
+    given, power, below = (("\\sin x \\approx x", 3, 6), ("\\cos x \\approx 1 - \\frac{x^2}{2}", 4, 24), ("\\ln(1 + x) \\approx x - \\frac{x^2}{2}", 3, 3))[kind]
+    right = below * n ** power
+    why = f"The signs of the series take turns, so the error is smaller than the next term, {_f(_tall(f'x^{power}', '4!' if below == 24 else '3!' if below == 6 else '3'))}. Put in {_f(_over(1, n))}."
+    return _fraction_answer(f"How large can the error be at {_f(f'x = {_over(1, n)}')}? Use the first term that is left out.", given, 1, right, [(1, below * n ** (power - 1)), (1, n ** power), (1, below * n), (1, 2 * right)], why)
+
+
+def _ser_any(rng: Rng) -> Made:
+    (p, q), a, n = rng.pick([(1, 2), (-1, 2), (1, 3), (-1, 1), (-2, 1), (3, 2), (-1, 3)]), rng.int(1, 4), rng.int(2, 3)
+    top = p * (p - q) * (p - 2 * q if n == 3 else 1) * a ** n
+    bottom = q ** n * math.factorial(n)
+    inside = f"(1 + {_in_front(a)}x)"
+    up = f"^{{{p}/{q}}}" if q > 1 else f"^{{{p}}}"
+    parts = " ".join(f"{DOT} \\left({_frac(p - k * q, q)}\\right)" if p - k * q < 0 else f"{DOT} {_frac(p - k * q, q)}" for k in range(n)).removeprefix(f"{DOT} ")
+    why = f"The binomial series: {_f(_tall(parts, f'{n}!'))}" + (f", times {_f(f'{a}^{n}')} from the {_f(f'{a}x')}." if a > 1 else ".")
+    return _fraction_answer(f"This is written as a power series around 0. Which number stands in front of {_f(f'x^{n}')}?", f"{inside}{up}", top, bottom, [(-top, bottom), (top * math.factorial(n), bottom), (p * a ** n, q ** n), (top, bottom * n)], why)
+
+
+def _ser_turn(rng: Rng) -> Made:
+    size, eighths = rng.int(1, 9), rng.int(1, 7) * rng.pick([1, -1])
+    half = eighths % 2 == 0
+    r = size if half else size * 2
+    x, y = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)][eighths % 8]
+    n, d = _lowest(eighths, 4)
+    top = f"{'-' if n < 0 else ''}{_in_front(abs(n))}i\\pi"
+    front = _in_front(size) if half else f"{_in_front(size)}\\sqrt{{2}} \\, "
+    a, b = size * x, size * y
+    angle = f"{eighths * 45}^\\circ"
+    why = f"{_f(chr(101) + '^{ix} = ' + chr(92) + 'cos x + i ' + chr(92) + 'sin x')} is on the unit circle, at the angle {_f(angle)}." + (" " if half else f" Its parts are {_f(_tall('1', f'{ROOT}{{2}}'))} in size. ") + ("Then stretch it." if r > 1 else "")
+    return _complex("Write this without an exponent.", f"{front}e^{{{top if d == 1 else f'{top}/{d}'}}}", a, b, [(-a, -b), (b, a), (a, -b), (-a, b)], why.strip())
+
+
+def _ser_bounce(rng: Rng) -> Made:
+    h, q = rng.int(1, 12), rng.int(2, 6)
+    p = rng.int(1, q - 1)
+    while math.gcd(p, q) > 1:
+        p -= 1
+    n, d = h * (q + p), q - p
+    whole = f"{h} + 2 {DOT} " + _tall(_frac(h * p, q), f"1 - {_frac(p, q)}")
+    why = f"It falls {h} m once. All other heights come twice, up and down: {_f(whole)}."
+    ask = f"A ball falls from a height of {h} m. After every bounce, it reaches {_f(_frac(p, q))} of the height before. How many meters does it travel in all?"
+    near = [(h * q, d), (h * (q + p) + h * q, d), (2 * h * q, d), (h * p, d), (n + 1, d), (n + 2, d)]
+    return dict(prompt=ask, right=_f(_frac(n, d)), accept=[_slash(n, d)], match="math", form="simplest", wrong=[_f(_frac(*w)) for w in near], why=why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -4316,6 +4637,29 @@ KINDS: dict[str, Kind] = {
     "itg-rope": Kind("integration", "Lengths and work", "intermediate", _itg_rope),
     "itg-balance": Kind("integration", "Balance and polar areas", "intermediate", _itg_balance),
     "itg-polar": Kind("integration", "Balance and polar areas", "intermediate", _itg_polar),
+    "ser-partial": Kind("series", "Sums without an end", "entry", _ser_partial),
+    "ser-sums": Kind("series", "Sums without an end", "entry", _ser_sums),
+    "ser-geometric": Kind("series", "Sums without an end", "entry", _ser_geometric),
+    "ser-telescope": Kind("series", "Sums without an end", "intermediate", _ser_telescope),
+    "ser-bounce": Kind("series", "Sums without an end", "intermediate", _ser_bounce),
+    "ser-like": Kind("series", "Does it converge?", "entry", _ser_like),
+    "ser-ratio": Kind("series", "Does it converge?", "entry", _ser_ratio),
+    "ser-root": Kind("series", "Does it converge?", "entry", _ser_root),
+    "ser-sure": Kind("series", "Does it converge?", "intermediate", _ser_sure, typed=False),
+    "ser-error": Kind("series", "Does it converge?", "intermediate", _ser_error),
+    "ser-radius": Kind("series", "Power series", "entry", _ser_radius),
+    "ser-interval": Kind("series", "Power series", "intermediate", _ser_interval),
+    "ser-function": Kind("series", "Power series", "intermediate", _ser_function),
+    "ser-weighted": Kind("series", "Power series", "intermediate", _ser_weighted),
+    "ser-copy": Kind("series", "Taylor series", "entry", _ser_copy),
+    "ser-center": Kind("series", "Taylor series", "entry", _ser_center),
+    "ser-back": Kind("series", "Taylor series", "entry", _ser_back),
+    "ser-front": Kind("series", "Taylor series", "intermediate", _ser_front),
+    "ser-known": Kind("series", "Taylor series", "intermediate", _ser_known),
+    "ser-near": Kind("series", "What series are for", "intermediate", _ser_near),
+    "ser-bound": Kind("series", "What series are for", "intermediate", _ser_bound),
+    "ser-any": Kind("series", "What series are for", "intermediate", _ser_any),
+    "ser-turn": Kind("series", "What series are for", "intermediate", _ser_turn),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

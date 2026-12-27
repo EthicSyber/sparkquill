@@ -596,6 +596,13 @@ function texIntegral(args) {
   return `\\int${limits} ${texWrap(args[0], 8)} \\, d${texName(name)}`;
 }
 
+/** The sign for a sum or a product, with where it starts and ends. */
+function texSum(name, args) {
+  if (args.length !== 4 || args[1][0] !== 'sym') return '';
+  const [e, [, k], from, to] = args;
+  return `${name === 'sum' ? '\\sum' : '\\prod'}_{${texName(k)} = ${toTex(from)}}^{${toTex(to)}} ${texWrap(e, 8)}`;
+}
+
 function texCall(name, args) {
   const [a, b] = args;
   if (name === 'sqrt') return `\\sqrt{${toTex(a)}}`;
@@ -607,7 +614,8 @@ function texCall(name, args) {
   if (name === 'factorial') return `${texWrap(a, 11)}!`;
   if (name === 'log' && args.length === 2) return `\\log_{${toTex(b)}}\\left(${toTex(a)}\\right)`;
   if (FUNCTION_NAME.test(name)) return `${name[0]}${name.length > 1 ? '^{-1}' : ''}\\left(${args.map(toTex).join(', ')}\\right)`; // a line of math defines it
-  const made = name === 'integrate' || name === 'nint' ? texIntegral(args) : '';
+  const makes = { integrate: texIntegral, nint: texIntegral, sum: (vs) => texSum(name, vs), product: (vs) => texSum(name, vs) }[name];
+  const made = makes ? makes(args) : '';
   if (made) return made;
   const head =
     { asin: '\\sin^{-1}', acos: '\\cos^{-1}', atan: '\\tan^{-1}' }[name] ||

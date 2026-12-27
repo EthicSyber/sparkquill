@@ -2372,7 +2372,222 @@
       "result": {
         "typed": "\\operatorname{taylor}\\left(\\sin\\left(x\\right), 0, 5\\right)",
         "text": "x^5/120 - x^3/6 + x",
-        "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+        "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x",
+        "steps": [
+          {
+            "say": "Take the derivatives, put in x = 0, and divide by 0!, 1!, 2! and so on. The table shows them."
+          },
+          {
+            "say": "The last column gives the numbers in front of the powers of x.",
+            "text": "x^5/120 - x^3/6 + x",
+            "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+          }
+        ],
+        "table": {
+          "head": [
+            "n",
+            "derivative",
+            "at 0",
+            "divided by n!"
+          ],
+          "rows": [
+            [
+              "0",
+              "sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "cos(x)",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "-sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "-cos(x)",
+              "-1",
+              "-1/6"
+            ],
+            [
+              "4",
+              "sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "cos(x)",
+              "1",
+              "1/120"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "taylorerror(sin(x), 0, 5, 1)",
+      "result": {
+        "typed": "\\operatorname{taylorerror}\\left(\\sin\\left(x\\right), 0, 5, 1\\right)",
+        "text": "0.0001957",
+        "tex": "0.0001957",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x^5/120 - x^3/6 + x",
+            "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+          },
+          {
+            "say": "At x = 1, it gives 0.8416666667. The function gives 0.8414709848."
+          },
+          {
+            "say": "The next derivative, number 6, is at most 0.8415 in size between 0 and 1.",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "So the error is at most 0.8415*1^6/6!, which is 0.001169."
+          }
+        ],
+        "note": "This is how far the polynomial is from the function there."
+      }
+    },
+    {
+      "line": "powerseries(x*e^(-x^2), 0)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(x e^{-x^{2}}, 0\\right)",
+        "text": "sum((-1)^k*x^(2k + 1)/k!, k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{\\left(-1\\right)^{k}x^{2k + 1}}{k!}",
+        "steps": [
+          {
+            "say": "The series behind it: e^u is the sum of u^k/k!."
+          },
+          {
+            "say": "Put in u = -x^2."
+          },
+          {
+            "say": "Multiply every term by x."
+          },
+          {
+            "say": "The first terms:",
+            "text": "x - x^3 + x^5/2 - x^7/6",
+            "tex": "x - x^{3} + \\frac{x^{5}}{2} - \\frac{x^{7}}{6}"
+          }
+        ],
+        "note": "This is true for every x."
+      }
+    },
+    {
+      "line": "converges(1/n^2, n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{1}{n^{2}}, n\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum is pi^2/6."
+      }
+    },
+    {
+      "line": "interval(x^n/n, n, x)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(\\frac{x^{n}}{n}, n, x\\right)",
+        "text": "-1 <= x < 1",
+        "tex": "-1 \\le x < 1",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "n*abs(x)/(n + 1)",
+            "tex": "\\frac{n \\left|x\\right|}{n + 1}"
+          },
+          {
+            "say": "Far out, that goes to abs(x), and it has to be less than 1. So abs(x) has to be less than 1."
+          },
+          {
+            "say": "At x = -1, the terms are (-1)^n/n. The signs take turns, and the sizes get smaller and go to 0. So the series settles. The number -1 is part of the interval."
+          },
+          {
+            "say": "At x = 1, the terms are 1/n. This is a p-series. The exponent is 1, not larger than 1, so it grows without end. The number 1 is left out."
+          }
+        ],
+        "note": "The radius of convergence is 1."
+      }
+    },
+    {
+      "line": "partialsums(1/n^2, n, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{partialsums}\\left(\\frac{1}{n^{2}}, n, 1, 10\\right)",
+        "text": "1968329/1270080",
+        "tex": "\\frac{1968329}{1270080}",
+        "decimal": "1.549767731",
+        "table": {
+          "head": [
+            "n",
+            "term",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1/4",
+              "1.25"
+            ],
+            [
+              "3",
+              "1/9",
+              "1.3611111"
+            ],
+            [
+              "4",
+              "1/16",
+              "1.4236111"
+            ],
+            [
+              "5",
+              "1/25",
+              "1.4636111"
+            ],
+            [
+              "6",
+              "1/36",
+              "1.4913889"
+            ],
+            [
+              "7",
+              "1/49",
+              "1.5117971"
+            ],
+            [
+              "8",
+              "1/64",
+              "1.5274221"
+            ],
+            [
+              "9",
+              "1/81",
+              "1.5397677"
+            ],
+            [
+              "10",
+              "1/100",
+              "1.5497677"
+            ]
+          ]
+        }
       }
     },
     {
@@ -2829,7 +3044,7 @@
     {
       "line": "sum(k^2, k, 1, 10)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 10\\right)",
+        "typed": "\\sum_{k = 1}^{10} k^{2}",
         "text": "385",
         "tex": "385",
         "steps": [
@@ -2849,7 +3064,7 @@
     {
       "line": "product(k, k, 1, 6)",
       "result": {
-        "typed": "\\operatorname{product}\\left(k, k, 1, 6\\right)",
+        "typed": "\\prod_{k = 1}^{6} k",
         "text": "720",
         "tex": "720"
       }
@@ -6664,8 +6879,8 @@
       "line": "e^(i pi)",
       "result": {
         "typed": "e^{i \\pi}",
-        "text": "e^(i*pi)",
-        "tex": "e^{i \\pi}"
+        "text": "-1",
+        "tex": "-1"
       }
     },
     {
@@ -6833,7 +7048,7 @@
     {
       "line": "sum(1/2^n, n, 1, inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{n}}, n, 1, \\infty\\right)",
+        "typed": "\\sum_{n = 1}^{\\infty} \\frac{1}{2^{n}}",
         "text": "1",
         "tex": "1",
         "steps": [
@@ -11744,7 +11959,7 @@
     {
       "line": "sum(k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} k",
         "text": "n*(n + 1)/2",
         "tex": "\\frac{n \\left(n + 1\\right)}{2}",
         "steps": [
@@ -11760,7 +11975,7 @@
     {
       "line": "sum(k^2,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} k^{2}",
         "text": "n*(n + 1)(2n + 1)/6",
         "tex": "\\frac{n \\left(n + 1\\right) \\left(2n + 1\\right)}{6}",
         "steps": [
@@ -11776,7 +11991,7 @@
     {
       "line": "sum(k^3,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{3}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} k^{3}",
         "text": "n^2*(n + 1)^2/4",
         "tex": "\\frac{n^{2} \\left(n + 1\\right)^{2}}{4}",
         "steps": [
@@ -11792,7 +12007,7 @@
     {
       "line": "sum(2k+1,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(2k + 1, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(2k + 1\\right)",
         "text": "n*(n + 2)",
         "tex": "n \\left(n + 2\\right)",
         "steps": [
@@ -11818,7 +12033,7 @@
     {
       "line": "sum(2k-1,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(2k - 1, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(2k - 1\\right)",
         "text": "n^2",
         "tex": "n^{2}",
         "steps": [
@@ -11844,7 +12059,7 @@
     {
       "line": "sum(3*2^(k-1),k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(3 \\cdot 2^{k - 1}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} 3 \\cdot 2^{k - 1}",
         "text": "3*2^n - 3",
         "tex": "3 \\cdot 2^{n} - 3",
         "steps": [
@@ -11865,7 +12080,7 @@
     {
       "line": "sum(1/2^k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\frac{1}{2^{k}}",
         "text": "1 - (1/2)^n",
         "tex": "1 - \\left(\\frac{1}{2}\\right)^{n}",
         "steps": [
@@ -11886,7 +12101,7 @@
     {
       "line": "sum(r^k,k,0,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(r^{k}, k, 0, n\\right)",
+        "typed": "\\sum_{k = 0}^{n} r^{k}",
         "text": "(1 - r^(n + 1))/(1 - r)",
         "tex": "\\frac{1 - r^{n + 1}}{1 - r}",
         "steps": [
@@ -11902,7 +12117,7 @@
     {
       "line": "sum(a*r^(k-1),k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(a r^{k - 1}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} a r^{k - 1}",
         "text": "a*(1 - r^n)/(1 - r)",
         "tex": "\\frac{a \\left(1 - r^{n}\\right)}{1 - r}",
         "steps": [
@@ -11918,7 +12133,7 @@
     {
       "line": "sum(a+(k-1)*d,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(a + \\left(k - 1\\right)d, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(a + \\left(k - 1\\right)d\\right)",
         "text": "d*n^2/2 + a*n - d*n/2",
         "tex": "\\frac{d n^{2}}{2} + a n - \\frac{d n}{2}",
         "steps": [
@@ -11944,7 +12159,7 @@
     {
       "line": "sum(k,k,3,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 3, n\\right)",
+        "typed": "\\sum_{k = 3}^{n} k",
         "text": "(n + 3)(n - 2)/2",
         "tex": "\\frac{\\left(n + 3\\right) \\left(n - 2\\right)}{2}",
         "note": "This is true for every whole number n from 3 on."
@@ -11953,7 +12168,7 @@
     {
       "line": "sum(5,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(5, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} 5",
         "text": "5n",
         "tex": "5n",
         "steps": [
@@ -11969,7 +12184,7 @@
     {
       "line": "sum(k,k,1,n-1)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 1, n - 1\\right)",
+        "typed": "\\sum_{k = 1}^{n - 1} k",
         "text": "n*(n - 1)/2",
         "tex": "\\frac{n \\left(n - 1\\right)}{2}",
         "steps": [
@@ -11990,7 +12205,7 @@
     {
       "line": "sum(k^2+2^k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{2} + 2^{k}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(k^{2} + 2^{k}\\right)",
         "text": "n^3/3 + n^2/2 + n/6 + 2*2^n - 2",
         "tex": "\\frac{n^{3}}{3} + \\frac{n^{2}}{2} + \\frac{n}{6} + 2 \\cdot 2^{n} - 2",
         "steps": [
@@ -12040,7 +12255,7 @@
     {
       "line": "sum(k,k,1,100)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 1, 100\\right)",
+        "typed": "\\sum_{k = 1}^{100} k",
         "text": "5050",
         "tex": "5050",
         "steps": [
@@ -12055,7 +12270,7 @@
     {
       "line": "sum(2k+1,k,1,20)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(2k + 1, k, 1, 20\\right)",
+        "typed": "\\sum_{k = 1}^{20} \\left(2k + 1\\right)",
         "text": "440",
         "tex": "440",
         "steps": [
@@ -12070,7 +12285,7 @@
     {
       "line": "sum(k^2,k,1,20)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 20\\right)",
+        "typed": "\\sum_{k = 1}^{20} k^{2}",
         "text": "2870",
         "tex": "2870",
         "steps": [
@@ -12090,7 +12305,7 @@
     {
       "line": "sum(k^2,k,1,4)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 4\\right)",
+        "typed": "\\sum_{k = 1}^{4} k^{2}",
         "text": "30",
         "tex": "30",
         "steps": [
@@ -12105,7 +12320,7 @@
     {
       "line": "sum(3*2^(k-1),k,1,10)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(3 \\cdot 2^{k - 1}, k, 1, 10\\right)",
+        "typed": "\\sum_{k = 1}^{10} 3 \\cdot 2^{k - 1}",
         "text": "3069",
         "tex": "3069",
         "steps": [
@@ -12120,7 +12335,7 @@
     {
       "line": "sum(1/2^k,k,1,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}}, k, 1, \\infty\\right)",
+        "typed": "\\sum_{k = 1}^{\\infty} \\frac{1}{2^{k}}",
         "text": "1",
         "tex": "1",
         "steps": [
@@ -12135,7 +12350,7 @@
     {
       "line": "sum(9/10^k,k,1,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{9}{10^{k}}, k, 1, \\infty\\right)",
+        "typed": "\\sum_{k = 1}^{\\infty} \\frac{9}{10^{k}}",
         "text": "1",
         "tex": "1",
         "steps": [
@@ -12150,7 +12365,7 @@
     {
       "line": "sum(1/2^k+1/3^k,k,0,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}} + \\frac{1}{3^{k}}, k, 0, \\infty\\right)",
+        "typed": "\\sum_{k = 0}^{\\infty} \\left(\\frac{1}{2^{k}} + \\frac{1}{3^{k}}\\right)",
         "text": "7/2",
         "tex": "\\frac{7}{2}",
         "decimal": "3.5",
@@ -12176,7 +12391,7 @@
     {
       "line": "sum(x^k,k,0,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(x^{k}, k, 0, \\infty\\right)",
+        "typed": "\\sum_{k = 0}^{\\infty} x^{k}",
         "text": "1/(1 - x)",
         "tex": "\\frac{1}{1 - x}",
         "steps": [
@@ -12192,7 +12407,7 @@
     {
       "line": "sum((-1/2)^k,k,0,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\left(-\\frac{1}{2}\\right)^{k}, k, 0, \\infty\\right)",
+        "typed": "\\sum_{k = 0}^{\\infty} \\left(-\\frac{1}{2}\\right)^{k}",
         "text": "2/3",
         "tex": "\\frac{2}{3}",
         "decimal": "0.6666666667",
@@ -12224,15 +12439,23 @@
     {
       "line": "sum(1/k^2,k,1,inf)",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "Only a geometric series can be added up without end here.",
-        "hint": ""
+        "typed": "\\sum_{k = 1}^{\\infty} \\frac{1}{k^{2}}",
+        "text": "pi^2/6",
+        "tex": "\\frac{\\pi^{2}}{6}",
+        "decimal": "1.644934067",
+        "steps": [
+          {
+            "say": "The sum of 1/k^2 from 1 on is known. Euler found it.",
+            "text": "pi^2/6",
+            "tex": "\\frac{\\pi^{2}}{6}"
+          }
+        ]
       }
     },
     {
       "line": "sum(k,k,5,1)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 5, 1\\right)",
+        "typed": "\\sum_{k = 5}^{1} k",
         "text": "0",
         "tex": "0"
       }
@@ -18782,16 +19005,18 @@
       "line": "e^(i*pi/3)",
       "result": {
         "typed": "e^{\\frac{i \\pi}{3}}",
-        "text": "e^(i*pi/3)",
-        "tex": "e^{\\frac{i \\pi}{3}}"
+        "text": "1/2 + i*sqrt(3)/2",
+        "tex": "\\frac{1}{2} + \\frac{i \\sqrt{3}}{2}",
+        "decimal": "0.5 + 0.8660254038i"
       }
     },
     {
       "line": "2e^(i*pi/3)",
       "result": {
         "typed": "2e^{\\frac{i \\pi}{3}}",
-        "text": "2e^(i*pi/3)",
-        "tex": "2e^{\\frac{i \\pi}{3}}"
+        "text": "1 + i*sqrt(3)",
+        "tex": "1 + i \\sqrt{3}",
+        "decimal": "1 + 1.732050808i"
       }
     },
     {
@@ -25362,7 +25587,7 @@
     {
       "line": "sum(k^4-k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{4} - k, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(k^{4} - k\\right)",
         "text": "n*(n + 1)(n - 1)(6n^2 + 15n + 16)/30",
         "tex": "\\frac{n \\left(n + 1\\right) \\left(n - 1\\right) \\left(6n^{2} + 15n + 16\\right)}{30}",
         "note": "This is true for every whole number n from 1 on."
@@ -25379,7 +25604,7 @@
     {
       "line": "sum(k^3-2k^2+5,k,0,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{3} - 2k^{2} + 5, k, 0, n\\right)",
+        "typed": "\\sum_{k = 0}^{n} \\left(k^{3} - 2k^{2} + 5\\right)",
         "text": "(n + 1)(3n^3 - 5n^2 - 4n + 60)/12",
         "tex": "\\frac{\\left(n + 1\\right) \\left(3n^{3} - 5n^{2} - 4n + 60\\right)}{12}",
         "note": "This is true for every whole number n from 0 on."
@@ -25388,7 +25613,7 @@
     {
       "line": "sum(k^3-2k^2+5,k,1,30)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k^{3} - 2k^{2} + 5, k, 1, 30\\right)",
+        "typed": "\\sum_{k = 1}^{30} \\left(k^{3} - 2k^{2} + 5\\right)",
         "text": "197465",
         "tex": "197465",
         "steps": [
@@ -25418,7 +25643,7 @@
     {
       "line": "sum(k,k,-3,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, -3, n\\right)",
+        "typed": "\\sum_{k = -3}^{n} k",
         "text": "(n + 4)(n - 3)/2",
         "tex": "\\frac{\\left(n + 4\\right) \\left(n - 3\\right)}{2}",
         "note": "This is true for every whole number n from -3 on."
@@ -25427,7 +25652,7 @@
     {
       "line": "sum(n*k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(n k, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} n k",
         "text": "n^2*(n + 1)/2",
         "tex": "\\frac{n^{2} \\left(n + 1\\right)}{2}",
         "steps": [
@@ -25448,7 +25673,7 @@
     {
       "line": "sum(x*k,k,1,4)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(x k, k, 1, 4\\right)",
+        "typed": "\\sum_{k = 1}^{4} x k",
         "text": "10x",
         "tex": "10x"
       }
@@ -25456,7 +25681,7 @@
     {
       "line": "sum((-1/2)^k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\left(-\\frac{1}{2}\\right)^{k}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\left(-\\frac{1}{2}\\right)^{k}",
         "text": "(-1/2)^n/3 - 1/3",
         "tex": "\\frac{\\left(-\\frac{1}{2}\\right)^{n}}{3} - \\frac{1}{3}",
         "steps": [
@@ -25477,7 +25702,7 @@
     {
       "line": "sum((-2)^k,k,1,9)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\left(-2\\right)^{k}, k, 1, 9\\right)",
+        "typed": "\\sum_{k = 1}^{9} \\left(-2\\right)^{k}",
         "text": "-342",
         "tex": "-342",
         "steps": [
@@ -25492,7 +25717,7 @@
     {
       "line": "sum(sqrt(2)^k,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\sqrt{2}^{k}, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} \\sqrt{2}^{k}",
         "text": "sqrt(2)(1 - 2^(n/2))/(1 - sqrt(2))",
         "tex": "\\frac{\\sqrt{2} \\left(1 - 2^{\\frac{n}{2}}\\right)}{1 - \\sqrt{2}}",
         "steps": [
@@ -25513,7 +25738,7 @@
     {
       "line": "sum(0,k,1,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(0, k, 1, n\\right)",
+        "typed": "\\sum_{k = 1}^{n} 0",
         "text": "0",
         "tex": "0",
         "note": "This is true for every whole number n from 1 on."
@@ -25522,7 +25747,7 @@
     {
       "line": "sum(0,k,1,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(0, k, 1, \\infty\\right)",
+        "typed": "\\sum_{k = 1}^{\\infty} 0",
         "text": "0",
         "tex": "0"
       }
@@ -25530,7 +25755,7 @@
     {
       "line": "sum(5,k,1,30)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(5, k, 1, 30\\right)",
+        "typed": "\\sum_{k = 1}^{30} 5",
         "text": "150",
         "tex": "150",
         "steps": [
@@ -25545,7 +25770,7 @@
     {
       "line": "sum(1/3^k,k,2,2n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{1}{3^{k}}, k, 2, 2n\\right)",
+        "typed": "\\sum_{k = 2}^{2n} \\frac{1}{3^{k}}",
         "text": "(1 - (1/3)^(2n - 1))/6",
         "tex": "\\frac{1 - \\left(\\frac{1}{3}\\right)^{2n - 1}}{6}",
         "steps": [
@@ -25566,7 +25791,7 @@
     {
       "line": "sum(x^k,k,1,8)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(x^{k}, k, 1, 8\\right)",
+        "typed": "\\sum_{k = 1}^{8} x^{k}",
         "text": "x*(x + 1)(x^2 + 1)(x^4 + 1)",
         "tex": "x \\left(x + 1\\right) \\left(x^{2} + 1\\right) \\left(x^{4} + 1\\right)"
       }
@@ -25574,7 +25799,7 @@
     {
       "line": "sum(pi^k,k,0,n)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\pi^{k}, k, 0, n\\right)",
+        "typed": "\\sum_{k = 0}^{n} \\pi^{k}",
         "text": "(1 - pi^(n + 1))/(1 - pi)",
         "tex": "\\frac{1 - \\pi^{n + 1}}{1 - \\pi}",
         "steps": [
@@ -25595,7 +25820,7 @@
     {
       "line": "sum((k+1)/2,k,1,m)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\frac{k + 1}{2}, k, 1, m\\right)",
+        "typed": "\\sum_{k = 1}^{m} \\frac{k + 1}{2}",
         "text": "m*(m + 3)/4",
         "tex": "\\frac{m \\left(m + 3\\right)}{4}",
         "steps": [
@@ -25629,7 +25854,7 @@
     {
       "line": "sum(e^(-k),k,0,inf)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(e^{-k}, k, 0, \\infty\\right)",
+        "typed": "\\sum_{k = 0}^{\\infty} e^{-k}",
         "text": "e/(e - 1)",
         "tex": "\\frac{e}{e - 1}",
         "decimal": "1.581976707",
@@ -25645,8 +25870,8 @@
     {
       "line": "sum((1/2)^k+k,k,0,inf)",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "Only a geometric series can be added up without end here.",
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This series has no sum. The terms grow without end. They would have to go to 0, or the sum can't settle.",
         "hint": ""
       }
     },
@@ -26444,9 +26669,14 @@
     {
       "line": "limit((-3)^x/4^x,x,inf)",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "SparkQuill can't work out this limit.",
-        "hint": "Put in values close by, or draw it."
+        "typed": "\\operatorname{limit}\\left(\\frac{\\left(-3\\right)^{x}}{4^{x}}, x, \\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Far out, powers beat logarithms, b^x beats every power of x, x! beats every b^x, and x^x beats x!"
+          }
+        ]
       }
     },
     {
@@ -26594,7 +26824,7 @@
     {
       "line": "sum(k,k,1,100)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(k, k, 1, 100\\right)",
+        "typed": "\\sum_{k = 1}^{100} k",
         "text": "5050",
         "tex": "5050",
         "steps": [
@@ -26853,7 +27083,7 @@
     {
       "line": "sum(comb(5, k), k, 0, 5)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\operatorname{comb}\\left(5, k\\right), k, 0, 5\\right)",
+        "typed": "\\sum_{k = 0}^{5} \\operatorname{comb}\\left(5, k\\right)",
         "text": "32",
         "tex": "32"
       }
@@ -26861,7 +27091,7 @@
     {
       "line": "sum(fibonacci(k), k, 1, 10)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\operatorname{fibonacci}\\left(k\\right), k, 1, 10\\right)",
+        "typed": "\\sum_{k = 1}^{10} \\operatorname{fibonacci}\\left(k\\right)",
         "text": "143",
         "tex": "143"
       }
@@ -26909,7 +27139,7 @@
     {
       "line": "product(fibonacci(k), k, 1, 5)",
       "result": {
-        "typed": "\\operatorname{product}\\left(\\operatorname{fibonacci}\\left(k\\right), k, 1, 5\\right)",
+        "typed": "\\prod_{k = 1}^{5} \\operatorname{fibonacci}\\left(k\\right)",
         "text": "30",
         "tex": "30"
       }
@@ -26925,7 +27155,7 @@
     {
       "line": "sum(comb(6, k)*x^k, k, 0, 6)",
       "result": {
-        "typed": "\\operatorname{sum}\\left(\\operatorname{comb}\\left(6, k\\right)x^{k}, k, 0, 6\\right)",
+        "typed": "\\sum_{k = 0}^{6} \\operatorname{comb}\\left(6, k\\right)x^{k}",
         "text": "(x + 1)^6",
         "tex": "\\left(x + 1\\right)^{6}"
       }
@@ -49239,6 +49469,1300 @@
         "typed": "\\cosh\\left(-x\\right)",
         "text": "cosh(x)",
         "tex": "\\cosh\\left(x\\right)"
+      }
+    },
+    {
+      "line": "converges(1/n^2)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{1}{n^{2}}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum is pi^2/6."
+      }
+    },
+    {
+      "line": "converges(1/n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{1}{n}\\right)",
+        "text": "diverges",
+        "tex": "\\text{diverges}",
+        "steps": [
+          {
+            "say": "This is a p-series. The exponent is 1, not larger than 1, so it grows without end."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges((-1)^n/n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{\\left(-1\\right)^{n}}{n}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "The signs take turns, and the sizes get smaller and go to 0. So the series settles.",
+            "text": "1/n",
+            "tex": "\\frac{1}{n}"
+          },
+          {
+            "say": "But without the signs, it doesn't. This is a p-series. The exponent is 1, not larger than 1, so it grows without end."
+          }
+        ],
+        "note": "It converges conditionally: it needs its signs. The sum is -ln(2)."
+      }
+    },
+    {
+      "line": "converges(n^2/2^n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{n^{2}}{2^{n}}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "(n + 1)^2/(2n^2)",
+            "tex": "\\frac{\\left(n + 1\\right)^{2}}{2n^{2}}"
+          },
+          {
+            "say": "It goes to 1/2. That is less than 1, so the series settles."
+          }
+        ],
+        "note": "The sum is 6."
+      }
+    },
+    {
+      "line": "converges(n!/n^n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{n!}{n^{n}}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "n^n/(n + 1)^n",
+            "tex": "\\frac{n^{n}}{\\left(n + 1\\right)^{n}}"
+          },
+          {
+            "say": "It goes to 1/e. That is less than 1, so the series settles."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges(1/(n*ln(n)), n, 2)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{1}{n \\ln\\left(n\\right)}, n, 2\\right)",
+        "text": "diverges",
+        "tex": "\\text{diverges}",
+        "steps": [
+          {
+            "say": "Compare the sum with an area. Far out, the terms are like 1/(n*ln(n)), and with u = ln(n), its integral is that of 1/u."
+          },
+          {
+            "say": "The area is infinite, so the series does not settle."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges((n/(2n+1))^n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\left(\\frac{n}{2n + 1}\\right)^{n}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "The root test: take the nth root of the size of a term. It goes to 1/2. That is less than 1, so the series settles."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges(sin(n)/n^2)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{\\sin\\left(n\\right)}{n^{2}}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "sin(n) is never larger than 1. So the sizes of the terms are at most these:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "It converges absolutely: it does so without the signs, too."
+      }
+    },
+    {
+      "line": "converges(n/(n+1))",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\frac{n}{n + 1}\\right)",
+        "text": "diverges",
+        "tex": "\\text{diverges}",
+        "steps": [
+          {
+            "say": "The terms go to 1. They would have to go to 0, or the sum can't settle."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges(sin(n)/n)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't tell whether this series settles.",
+        "hint": "Look at some partial sums, such as partialsums(1/n^2, n, 1, 10)."
+      }
+    },
+    {
+      "line": "converges(x^n)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is another letter in the terms, so it depends.",
+        "hint": "interval(x^n/n, n, x) finds the x for which a series settles."
+      }
+    },
+    {
+      "line": "converges(1/(n^2-4))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The term for n = 2 has no value.",
+        "hint": "Start later, such as converges(1/(n^2 - 4), n, 3)."
+      }
+    },
+    {
+      "line": "converges(sqrt(n+1) - sqrt(n))",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\sqrt{n + 1} - \\sqrt{n}\\right)",
+        "text": "diverges",
+        "tex": "\\text{diverges}",
+        "steps": [
+          {
+            "say": "Far out, the terms are like 1/(2sqrt(n)): divided by 1/sqrt(n), they go to 1/2. So both sums do the same."
+          },
+          {
+            "say": "The sum of 1/sqrt(n) is a p-series. The exponent is 1/2, smaller than 1, so it grows without end."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges(1 - cos(1/n))",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(1 - \\cos\\left(\\frac{1}{n}\\right)\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "Far out, the terms are like 1/(2n^2): divided by 1/n^2, they go to 1/2. So both sums do the same."
+          },
+          {
+            "say": "The sum of 1/n^2 is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges((1+1/n)^(-n^2))",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(\\left(1 + \\frac{1}{n}\\right)^{-n^{2}}\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "The root test: take the nth root of the size of a term. It goes to 1/e. That is less than 1, so the series settles."
+          }
+        ]
+      }
+    },
+    {
+      "line": "converges(0*n)",
+      "result": {
+        "typed": "\\operatorname{converges}\\left(0n\\right)",
+        "text": "converges",
+        "tex": "\\text{converges}",
+        "steps": [
+          {
+            "say": "Every term is 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "interval((x-2)^n/(n*3^n), n, x)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(\\frac{\\left(x - 2\\right)^{n}}{n \\cdot 3^{n}}, n, x\\right)",
+        "text": "-1 <= x < 5",
+        "tex": "-1 \\le x < 5",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "n*abs(x - 2)/(3(n + 1))",
+            "tex": "\\frac{n \\left|x - 2\\right|}{3 \\left(n + 1\\right)}"
+          },
+          {
+            "say": "Far out, that goes to abs(x - 2)/3, and it has to be less than 1. So abs(x - 2) has to be less than 3."
+          },
+          {
+            "say": "At x = -1, the terms are (-1)^n/n. The signs take turns, and the sizes get smaller and go to 0. So the series settles. The number -1 is part of the interval."
+          },
+          {
+            "say": "At x = 5, the terms are 1/n. This is a p-series. The exponent is 1, not larger than 1, so it grows without end. The number 5 is left out."
+          }
+        ],
+        "note": "The radius of convergence is 3."
+      }
+    },
+    {
+      "line": "interval(x^n/n!, n, x, 0)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(\\frac{x^{n}}{n!}, n, x, 0\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "abs(x)/(n + 1)",
+            "tex": "\\frac{\\left|x\\right|}{n + 1}"
+          },
+          {
+            "say": "This goes to 0, whatever x is. So the series settles everywhere."
+          }
+        ],
+        "note": "The radius of convergence is infinite."
+      }
+    },
+    {
+      "line": "interval(n!*x^n, n, x)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(n!x^{n}, n, x\\right)",
+        "text": "x = 0",
+        "tex": "x = 0",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "(n + 1)*abs(x)",
+            "tex": "\\left(n + 1\\right) \\left|x\\right|"
+          },
+          {
+            "say": "This grows without end, unless x is 0."
+          }
+        ],
+        "note": "The radius of convergence is 0."
+      }
+    },
+    {
+      "line": "interval((2x+1)^n/sqrt(n), n, x)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(\\frac{\\left(2x + 1\\right)^{n}}{\\sqrt{n}}, n, x\\right)",
+        "text": "-1 <= x < 0",
+        "tex": "-1 \\le x < 0",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "2sqrt(n)*abs(x + 1/2)/sqrt(n + 1)",
+            "tex": "\\frac{2 \\sqrt{n} \\cdot \\left|x + \\frac{1}{2}\\right|}{\\sqrt{n + 1}}"
+          },
+          {
+            "say": "Far out, that goes to 2abs(x + 1/2), and it has to be less than 1. So abs(x + 1/2) has to be less than 1/2."
+          },
+          {
+            "say": "At x = -1, the terms are (-1)^n/sqrt(n). The signs take turns, and the sizes get smaller and go to 0. So the series settles. The number -1 is part of the interval."
+          },
+          {
+            "say": "At x = 0, the terms are 1/sqrt(n). This is a p-series. The exponent is 1/2, smaller than 1, so it grows without end. The number 0 is left out."
+          }
+        ],
+        "note": "The radius of convergence is 1/2."
+      }
+    },
+    {
+      "line": "interval(x^(2n)/4^n, n, x, 0)",
+      "result": {
+        "typed": "\\operatorname{interval}\\left(\\frac{x^{2n}}{4^{n}}, n, x, 0\\right)",
+        "text": "-2 < x < 2",
+        "tex": "-2 < x < 2",
+        "steps": [
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "x^2/4",
+            "tex": "\\frac{x^{2}}{4}"
+          },
+          {
+            "say": "Far out, that goes to x^2/4, and it has to be less than 1. So abs(x) has to be less than 2."
+          },
+          {
+            "say": "At x = -2, the terms are 1. The terms go to 1. They would have to go to 0, or the sum can't settle. The number -2 is left out."
+          },
+          {
+            "say": "At x = 2, the terms are 1. The terms go to 1. They would have to go to 0, or the sum can't settle. The number 2 is left out."
+          }
+        ],
+        "note": "The radius of convergence is 2."
+      }
+    },
+    {
+      "line": "interval(n, n, x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs the terms of a power series, with a counting letter and an x.",
+        "hint": "An example: interval(x^n/n, n, x)."
+      }
+    },
+    {
+      "line": "interval(sin(x)^n, n, x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only powers of x, or of x minus a number, can be in a power series.",
+        "hint": "An example: interval((x - 2)^n/n, n, x)."
+      }
+    },
+    {
+      "line": "partialsums(1/n^2, n, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{partialsums}\\left(\\frac{1}{n^{2}}, n, 1, 10\\right)",
+        "text": "1968329/1270080",
+        "tex": "\\frac{1968329}{1270080}",
+        "decimal": "1.549767731",
+        "table": {
+          "head": [
+            "n",
+            "term",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1/4",
+              "1.25"
+            ],
+            [
+              "3",
+              "1/9",
+              "1.3611111"
+            ],
+            [
+              "4",
+              "1/16",
+              "1.4236111"
+            ],
+            [
+              "5",
+              "1/25",
+              "1.4636111"
+            ],
+            [
+              "6",
+              "1/36",
+              "1.4913889"
+            ],
+            [
+              "7",
+              "1/49",
+              "1.5117971"
+            ],
+            [
+              "8",
+              "1/64",
+              "1.5274221"
+            ],
+            [
+              "9",
+              "1/81",
+              "1.5397677"
+            ],
+            [
+              "10",
+              "1/100",
+              "1.5497677"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partialsums((-1)^n/n!, n, 0, 8)",
+      "result": {
+        "typed": "\\operatorname{partialsums}\\left(\\frac{\\left(-1\\right)^{n}}{n!}, n, 0, 8\\right)",
+        "text": "103/280",
+        "tex": "\\frac{103}{280}",
+        "decimal": "0.3678571429",
+        "table": {
+          "head": [
+            "n",
+            "term",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "2",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "3",
+              "-1/6",
+              "0.33333333"
+            ],
+            [
+              "4",
+              "1/24",
+              "0.375"
+            ],
+            [
+              "5",
+              "-1/120",
+              "0.36666667"
+            ],
+            [
+              "6",
+              "1/720",
+              "0.36805556"
+            ],
+            [
+              "7",
+              "-1/5040",
+              "0.36785714"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partialsums(1/n, n, 1, 100)",
+      "result": {
+        "typed": "\\operatorname{partialsums}\\left(\\frac{1}{n}, n, 1, 100\\right)",
+        "text": "5.187377518",
+        "tex": "5.187377518",
+        "table": {
+          "head": [
+            "n",
+            "term",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1/2",
+              "1.5"
+            ],
+            [
+              "3",
+              "1/3",
+              "1.8333333"
+            ],
+            [
+              "4",
+              "1/4",
+              "2.0833333"
+            ],
+            [
+              "5",
+              "1/5",
+              "2.2833333"
+            ],
+            [
+              "10",
+              "1/10",
+              "2.9289683"
+            ],
+            [
+              "20",
+              "1/20",
+              "3.5977397"
+            ],
+            [
+              "30",
+              "1/30",
+              "3.9949871"
+            ],
+            [
+              "40",
+              "1/40",
+              "4.278543"
+            ],
+            [
+              "50",
+              "1/50",
+              "4.4992053"
+            ],
+            [
+              "60",
+              "1/60",
+              "4.6798704"
+            ],
+            [
+              "70",
+              "1/70",
+              "4.8328368"
+            ],
+            [
+              "80",
+              "1/80",
+              "4.9654793"
+            ],
+            [
+              "90",
+              "1/90",
+              "5.0825706"
+            ],
+            [
+              "96",
+              "1/96",
+              "5.1467631"
+            ],
+            [
+              "97",
+              "1/97",
+              "5.1570724"
+            ],
+            [
+              "98",
+              "1/98",
+              "5.1672765"
+            ],
+            [
+              "99",
+              "1/99",
+              "5.1773775"
+            ],
+            [
+              "100",
+              "1/100",
+              "5.1873775"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partialsums(n, n, 1, 500)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "There can be from 1 to 200 terms.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "partialsums(x^n, n, 1, 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is another letter in the terms. Put a number in its place.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(1/n^2, n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} \\frac{1}{n^{2}}",
+        "text": "pi^2/6",
+        "tex": "\\frac{\\pi^{2}}{6}",
+        "decimal": "1.644934067",
+        "steps": [
+          {
+            "say": "The sum of 1/n^2 from 1 on is known. Euler found it.",
+            "text": "pi^2/6",
+            "tex": "\\frac{\\pi^{2}}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(1/n^4, n, 3, inf)",
+      "result": {
+        "typed": "\\sum_{n = 3}^{\\infty} \\frac{1}{n^{4}}",
+        "text": "pi^4/90 - 17/16",
+        "tex": "\\frac{\\pi^{4}}{90} - \\frac{17}{16}",
+        "decimal": "0.01982323371",
+        "steps": [
+          {
+            "say": "The sum of 1/n^4 from 1 on is known. Euler found it.",
+            "text": "pi^4/90",
+            "tex": "\\frac{\\pi^{4}}{90}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(1/n^3, n, 1, inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This series settles, but SparkQuill knows no exact sum for it.",
+        "hint": "See what it gets close to with partialsums(1/n^3, n, 1, 50)."
+      }
+    },
+    {
+      "line": "sum(1/(n*(n+1)), n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} \\frac{1}{n \\left(n + 1\\right)}",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Take the fraction apart.",
+            "text": "1/n - 1/(n + 1)",
+            "tex": "\\frac{1}{n} - \\frac{1}{n + 1}"
+          },
+          {
+            "say": "Each part turns up again some terms later with the other sign, so nearly everything cancels."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum((-1)^n/(2n+1), n, 0, inf)",
+      "result": {
+        "typed": "\\sum_{n = 0}^{\\infty} \\frac{\\left(-1\\right)^{n}}{2n + 1}",
+        "text": "pi/4",
+        "tex": "\\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "This belongs to the series of the arctangent, x - x^3/3 + x^5/5 - ..., or to its twin without the signs."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(n^2/n!, n, 0, inf)",
+      "result": {
+        "typed": "\\sum_{n = 0}^{\\infty} \\frac{n^{2}}{n!}",
+        "text": "2e",
+        "tex": "2e",
+        "decimal": "5.436563657",
+        "steps": [
+          {
+            "say": "The series of e^x, x^k/k!, is behind this one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(n/2^n, n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} \\frac{n}{2^{n}}",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The derivative of the geometric series brings the powers of the counting letter down in front."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum((-1)^n/(2n)!, n, 0, inf)",
+      "result": {
+        "typed": "\\sum_{n = 0}^{\\infty} \\frac{\\left(-1\\right)^{n}}{\\left(2n\\right)!}",
+        "text": "cos(1)",
+        "tex": "\\cos\\left(1\\right)",
+        "decimal": "0.5403023059",
+        "steps": [
+          {
+            "say": "The series of a sine and a cosine, with every other factorial, are behind this one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(x^n/n!, n, 0, inf)",
+      "result": {
+        "typed": "\\sum_{n = 0}^{\\infty} \\frac{x^{n}}{n!}",
+        "text": "e^x",
+        "tex": "e^{x}",
+        "steps": [
+          {
+            "say": "The series of e^x, x^k/k!, is behind this one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(x^n/n, n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} \\frac{x^{n}}{n}",
+        "text": "-ln(1 - x)",
+        "tex": "-\\ln\\left(1 - x\\right)",
+        "steps": [
+          {
+            "say": "This belongs to the series of a logarithm, x + x^2/2 + x^3/3 + ... = -ln(1 - x)."
+          }
+        ],
+        "note": "This is true when abs(x) is less than 1."
+      }
+    },
+    {
+      "line": "sum(n*x^n, n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} n x^{n}",
+        "text": "x/(x - 1)^2",
+        "tex": "\\frac{x}{\\left(x - 1\\right)^{2}}",
+        "steps": [
+          {
+            "say": "The derivative of the geometric series brings the powers of the counting letter down in front."
+          }
+        ],
+        "note": "This is true when abs(x) is less than 1."
+      }
+    },
+    {
+      "line": "sum(1/((2n+1)*4^n), n, 0, inf)",
+      "result": {
+        "typed": "\\sum_{n = 0}^{\\infty} \\frac{1}{\\left(2n + 1\\right) \\cdot 4^{n}}",
+        "text": "ln(3)",
+        "tex": "\\ln\\left(3\\right)",
+        "decimal": "1.098612289",
+        "steps": [
+          {
+            "say": "This belongs to the series of the arctangent, x - x^3/3 + x^5/5 - ..., or to its twin without the signs."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(sin(n)/n^2, n, 1, inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This series settles, but SparkQuill knows no exact sum for it.",
+        "hint": "See what it gets close to with partialsums(sin(n)/n^2, n, 1, 50)."
+      }
+    },
+    {
+      "line": "sum(x^n/n^2, n, 1, inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill knows no exact sum for this series.",
+        "hint": "It knows geometric series, and those of e^x, sines, cosines, logarithms and arctangents."
+      }
+    },
+    {
+      "line": "sum(n^2*e^(-n), n, 1, inf)",
+      "result": {
+        "typed": "\\sum_{n = 1}^{\\infty} n^{2}e^{-n}",
+        "text": "e*(1 + e)/(e - 1)^3",
+        "tex": "\\frac{e \\left(1 + e\\right)}{\\left(e - 1\\right)^{3}}",
+        "decimal": "1.992294767",
+        "steps": [
+          {
+            "say": "The derivative of the geometric series brings the powers of the counting letter down in front."
+          }
+        ]
+      }
+    },
+    {
+      "line": "taylor(sin(x), 0, 5)",
+      "result": {
+        "typed": "\\operatorname{taylor}\\left(\\sin\\left(x\\right), 0, 5\\right)",
+        "text": "x^5/120 - x^3/6 + x",
+        "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x",
+        "steps": [
+          {
+            "say": "Take the derivatives, put in x = 0, and divide by 0!, 1!, 2! and so on. The table shows them."
+          },
+          {
+            "say": "The last column gives the numbers in front of the powers of x.",
+            "text": "x^5/120 - x^3/6 + x",
+            "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+          }
+        ],
+        "table": {
+          "head": [
+            "n",
+            "derivative",
+            "at 0",
+            "divided by n!"
+          ],
+          "rows": [
+            [
+              "0",
+              "sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "cos(x)",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "-sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "-cos(x)",
+              "-1",
+              "-1/6"
+            ],
+            [
+              "4",
+              "sin(x)",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "cos(x)",
+              "1",
+              "1/120"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "taylor(ln(x), 1, 4)",
+      "result": {
+        "typed": "\\operatorname{taylor}\\left(\\ln\\left(x\\right), 1, 4\\right)",
+        "text": "x - (x - 1)^2/2 + (x - 1)^3/3 - (x - 1)^4/4 - 1",
+        "tex": "x - \\frac{\\left(x - 1\\right)^{2}}{2} + \\frac{\\left(x - 1\\right)^{3}}{3} - \\frac{\\left(x - 1\\right)^{4}}{4} - 1",
+        "steps": [
+          {
+            "say": "Take the derivatives, put in x = 1, and divide by 0!, 1!, 2! and so on. The table shows them."
+          },
+          {
+            "say": "The last column gives the numbers in front of the powers of x - 1.",
+            "text": "x - (x - 1)^2/2 + (x - 1)^3/3 - (x - 1)^4/4 - 1",
+            "tex": "x - \\frac{\\left(x - 1\\right)^{2}}{2} + \\frac{\\left(x - 1\\right)^{3}}{3} - \\frac{\\left(x - 1\\right)^{4}}{4} - 1"
+          }
+        ],
+        "table": {
+          "head": [
+            "n",
+            "derivative",
+            "at 1",
+            "divided by n!"
+          ],
+          "rows": [
+            [
+              "0",
+              "ln(x)",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1/x",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "-1/x^2",
+              "-1",
+              "-1/2"
+            ],
+            [
+              "3",
+              "2/x^3",
+              "2",
+              "1/3"
+            ],
+            [
+              "4",
+              "-6/x^4",
+              "-6",
+              "-1/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "taylor(e^x, 0, 0)",
+      "result": {
+        "typed": "\\operatorname{taylor}\\left(e^{x}, 0, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "table": {
+          "head": [
+            "n",
+            "derivative",
+            "at 0",
+            "divided by n!"
+          ],
+          "rows": [
+            [
+              "0",
+              "e^x",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "taylorerror(sin(x), 0, 5, 1)",
+      "result": {
+        "typed": "\\operatorname{taylorerror}\\left(\\sin\\left(x\\right), 0, 5, 1\\right)",
+        "text": "0.0001957",
+        "tex": "0.0001957",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x^5/120 - x^3/6 + x",
+            "tex": "\\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x"
+          },
+          {
+            "say": "At x = 1, it gives 0.8416666667. The function gives 0.8414709848."
+          },
+          {
+            "say": "The next derivative, number 6, is at most 0.8415 in size between 0 and 1.",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "So the error is at most 0.8415*1^6/6!, which is 0.001169."
+          }
+        ],
+        "note": "This is how far the polynomial is from the function there."
+      }
+    },
+    {
+      "line": "taylorerror(e^x, 0, 3, 1/2)",
+      "result": {
+        "typed": "\\operatorname{taylorerror}\\left(e^{x}, 0, 3, \\frac{1}{2}\\right)",
+        "text": "0.002888",
+        "tex": "0.002888",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x^3/6 + x^2/2 + x + 1",
+            "tex": "\\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "At x = 1/2, it gives 1.645833333. The function gives 1.648721271."
+          },
+          {
+            "say": "The next derivative, number 4, is at most 1.649 in size between 0 and 1/2.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "So the error is at most 1.649*0.5^4/4!, which is 0.004294."
+          }
+        ],
+        "note": "This is how far the polynomial is from the function there."
+      }
+    },
+    {
+      "line": "taylorerror(a*x, 0, 1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Only x can be a letter here.",
+        "hint": "An example: taylorerror(sin(x), 0, 5, 1)."
+      }
+    },
+    {
+      "line": "powerseries(e^x)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(e^{x}\\right)",
+        "text": "sum(x^k/k!, k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{x^{k}}{k!}",
+        "steps": [
+          {
+            "say": "The series behind it: e^u is the sum of u^k/k!."
+          },
+          {
+            "say": "The first terms:",
+            "text": "1 + x + x^2/2 + x^3/6",
+            "tex": "1 + x + \\frac{x^{2}}{2} + \\frac{x^{3}}{6}"
+          }
+        ],
+        "note": "This is true for every x."
+      }
+    },
+    {
+      "line": "powerseries(x*e^(-x^2), 0)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(x e^{-x^{2}}, 0\\right)",
+        "text": "sum((-1)^k*x^(2k + 1)/k!, k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{\\left(-1\\right)^{k}x^{2k + 1}}{k!}",
+        "steps": [
+          {
+            "say": "The series behind it: e^u is the sum of u^k/k!."
+          },
+          {
+            "say": "Put in u = -x^2."
+          },
+          {
+            "say": "Multiply every term by x."
+          },
+          {
+            "say": "The first terms:",
+            "text": "x - x^3 + x^5/2 - x^7/6",
+            "tex": "x - x^{3} + \\frac{x^{5}}{2} - \\frac{x^{7}}{6}"
+          }
+        ],
+        "note": "This is true for every x."
+      }
+    },
+    {
+      "line": "powerseries(sin(x)/x)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(\\frac{\\sin\\left(x\\right)}{x}\\right)",
+        "text": "sum((-1)^k*x^(2k)/(2k + 1)!, k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{\\left(-1\\right)^{k}x^{2k}}{\\left(2k + 1\\right)!}",
+        "steps": [
+          {
+            "say": "The series behind it: sin(u) is u - u^3/3! + u^5/5! - ..."
+          },
+          {
+            "say": "Multiply every term by 1/x."
+          },
+          {
+            "say": "The first terms:",
+            "text": "1 - x^2/6 + x^4/120 - x^6/5040",
+            "tex": "1 - \\frac{x^{2}}{6} + \\frac{x^{4}}{120} - \\frac{x^{6}}{5040}"
+          }
+        ],
+        "note": "This is true for every x."
+      }
+    },
+    {
+      "line": "powerseries(ln(x), 2)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(\\ln\\left(x\\right), 2\\right)",
+        "text": "ln(2) + sum((-1)^(k + 1)(x - 2)^k/(k*2^k), k, 1, inf)",
+        "tex": "\\ln\\left(2\\right) + \\sum_{k = 1}^{\\infty} \\frac{\\left(-1\\right)^{k + 1} \\left(x - 2\\right)^{k}}{k \\cdot 2^{k}}",
+        "steps": [
+          {
+            "say": "Write x as 2 + h, and use h = x - 2."
+          },
+          {
+            "say": "The series behind it: ln(1 - u) is -u - u^2/2 - u^3/3 - ..."
+          },
+          {
+            "say": "Put in u = -h/2."
+          },
+          {
+            "say": "The first terms:",
+            "text": "ln(2) + (x - 2)/2 - (x - 2)^2/8 + (x - 2)^3/24 - (x - 2)^4/64",
+            "tex": "\\ln\\left(2\\right) + \\frac{x - 2}{2} - \\frac{\\left(x - 2\\right)^{2}}{8} + \\frac{\\left(x - 2\\right)^{3}}{24} - \\frac{\\left(x - 2\\right)^{4}}{64}"
+          }
+        ],
+        "note": "This is true when abs(x - 2) is less than 2."
+      }
+    },
+    {
+      "line": "powerseries(1/x, 2)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(\\frac{1}{x}, 2\\right)",
+        "text": "sum((-1)^k*(x - 2)^k/(2*2^k), k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{\\left(-1\\right)^{k} \\left(x - 2\\right)^{k}}{2 \\cdot 2^{k}}",
+        "steps": [
+          {
+            "say": "Write x as 2 + h, and use h = x - 2."
+          },
+          {
+            "say": "The series behind it: 1/(1 - u) is 1 + u + u^2 + u^3 + ..."
+          },
+          {
+            "say": "Put in u = -h/2."
+          },
+          {
+            "say": "Multiply every term by 1/2."
+          },
+          {
+            "say": "The first terms:",
+            "text": "1/2 - (x - 2)/4 + (x - 2)^2/8 - (x - 2)^3/16",
+            "tex": "\\frac{1}{2} - \\frac{x - 2}{4} + \\frac{\\left(x - 2\\right)^{2}}{8} - \\frac{\\left(x - 2\\right)^{3}}{16}"
+          }
+        ],
+        "note": "This is true when abs(x - 2) is less than 2."
+      }
+    },
+    {
+      "line": "powerseries(1/(1+x^2))",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(\\frac{1}{1 + x^{2}}\\right)",
+        "text": "sum((-1)^k*x^(2k), k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\left(-1\\right)^{k}x^{2k}",
+        "steps": [
+          {
+            "say": "The series behind it: 1/(1 - u) is 1 + u + u^2 + u^3 + ..."
+          },
+          {
+            "say": "Put in u = -x^2."
+          },
+          {
+            "say": "The first terms:",
+            "text": "1 - x^2 + x^4 - x^6",
+            "tex": "1 - x^{2} + x^{4} - x^{6}"
+          }
+        ],
+        "note": "This is true when abs(x) is less than 1."
+      }
+    },
+    {
+      "line": "powerseries(x^2/(3-x)^2)",
+      "result": {
+        "typed": "\\operatorname{powerseries}\\left(\\frac{x^{2}}{\\left(3 - x\\right)^{2}}\\right)",
+        "text": "sum(x^(k + 2)(k + 1)/(9*3^k), k, 0, inf)",
+        "tex": "\\sum_{k = 0}^{\\infty} \\frac{x^{k + 2} \\left(k + 1\\right)}{9 \\cdot 3^{k}}",
+        "steps": [
+          {
+            "say": "The series behind it: 1/(1 - u)^2 is 1 + 2u + 3u^2 + 4u^3 + ..., the derivative of the geometric series."
+          },
+          {
+            "say": "Put in u = x/3."
+          },
+          {
+            "say": "Multiply every term by x^2/9."
+          },
+          {
+            "say": "The first terms:",
+            "text": "x^2/9 + 2x^3/27 + x^4/27 + 4x^5/243",
+            "tex": "\\frac{x^{2}}{9} + \\frac{2x^{3}}{27} + \\frac{x^{4}}{27} + \\frac{4x^{5}}{243}"
+          }
+        ],
+        "note": "This is true when abs(x) is less than 3."
+      }
+    },
+    {
+      "line": "powerseries(e^x*sin(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find the pattern behind this series.",
+        "hint": "It knows e^x, sines, cosines, arctangents, logarithms and fractions, such as powerseries(x*e^(-x^2), 0). taylor(e^x*sin(x), 0, 5) gives the first powers of any function."
+      }
+    },
+    {
+      "line": "powerseries(x^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This is a polynomial already, or it has no series there.",
+        "hint": "It knows e^x, sines, cosines, arctangents, logarithms and fractions, such as powerseries(x*e^(-x^2), 0)."
+      }
+    },
+    {
+      "line": "limit(n!/n^n, n, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{n!}{n^{n}}, n, \\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Far out, powers beat logarithms, b^n beats every power of n, n! beats every b^n, and n^n beats n!"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit(-n!, n, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(-n!, n, \\infty\\right)",
+        "text": "-inf",
+        "tex": "-\\infty",
+        "steps": [
+          {
+            "say": "Far out, powers beat logarithms, b^n beats every power of n, n! beats every b^n, and n^n beats n!"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((-2)^n/n!, n, inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\left(-2\\right)^{n}}{n!}, n, \\infty\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Far out, powers beat logarithms, b^n beats every power of n, n! beats every b^n, and n^n beats n!"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((-1)^n*2^n, n, inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit(a^n/n!, n, inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't work out this limit.",
+        "hint": "Put in values close by, or draw it."
+      }
+    },
+    {
+      "line": "e^(i*pi/3)",
+      "result": {
+        "typed": "e^{\\frac{i \\pi}{3}}",
+        "text": "1/2 + i*sqrt(3)/2",
+        "tex": "\\frac{1}{2} + \\frac{i \\sqrt{3}}{2}",
+        "decimal": "0.5 + 0.8660254038i"
+      }
+    },
+    {
+      "line": "3e^(i*pi/4)",
+      "result": {
+        "typed": "3e^{\\frac{i \\pi}{4}}",
+        "text": "3sqrt(2)/2 + 3i*sqrt(2)/2",
+        "tex": "\\frac{3 \\sqrt{2}}{2} + \\frac{3i \\sqrt{2}}{2}",
+        "decimal": "2.121320344 + 2.121320344i"
+      }
+    },
+    {
+      "line": "e^(-i*pi/2)",
+      "result": {
+        "typed": "e^{-\\frac{i \\pi}{2}}",
+        "text": "-i",
+        "tex": "-i"
+      }
+    },
+    {
+      "line": "e^(i*pi/7)",
+      "result": {
+        "typed": "e^{\\frac{i \\pi}{7}}",
+        "text": "e^(i*pi/7)",
+        "tex": "e^{\\frac{i \\pi}{7}}"
+      }
+    },
+    {
+      "line": "product(k/(k+1), k, 1, n)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
       }
     }
   ],

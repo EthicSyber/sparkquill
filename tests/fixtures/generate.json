@@ -54049,65 +54049,3776 @@
       "explanation": "One leaf takes the angle $`\\frac{\\pi}{5}`$. Half of $`r^2`$, added up over it, is $`\\frac{9}{4}`$ times that angle."
     },
     {
-      "id": "angle-letter-t-9e37f962",
+      "id": "ser-partial-t-9e37f962",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6}{k}`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "25/2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`6 + \\frac{6}{2} + \\frac{6}{3} + \\frac{6}{4}`$."
     },
     {
-      "id": "angle-letter-t-3c6f7313",
+      "id": "ser-partial-t-3c6f7313",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{5}{2^k}`$",
       "shell": "answer>",
       "accept": [
-        "x = 22"
+        "75/16"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`\\frac{5}{2} + \\frac{5}{4} + \\frac{5}{8} + \\frac{5}{16}`$."
     },
     {
-      "id": "angle-letter-t-daa6ecc4",
+      "id": "ser-partial-t-daa6ecc4",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 58`$",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4}{2^k}`$",
       "shell": "answer>",
       "accept": [
-        "x = 18"
+        "15/4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 58`$. Add $`58`$ to both sides: $`72 = 4x`$. So $`x = 18`$."
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`\\frac{4}{2} + \\frac{4}{4} + \\frac{4}{8} + \\frac{4}{16}`$."
     },
     {
-      "id": "angle-letter-t-78de6675",
+      "id": "ser-partial-t-78de6675",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 3x - 7`$",
+      "prompt": "What is the partial sum $`s_2`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{2}{k}`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = x - 7`$. Add $`7`$ to both sides: $`12 = x`$. So $`x = 12`$."
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 2 terms: $`2 + \\frac{2}{2}`$."
     },
     {
-      "id": "angle-letter-c-9e37f962",
+      "id": "ser-partial-c-9e37f962",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6}{k}`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 27`$"
+          "text": "$`\\frac{151}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{301}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{25}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`6 + \\frac{6}{2} + \\frac{6}{3} + \\frac{6}{4}`$."
+    },
+    {
+      "id": "ser-partial-c-3c6f7313",
+      "type": "multiple-choice",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{5}{2^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{75}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4801}{1024}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2401}{512}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{16}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`\\frac{5}{2} + \\frac{5}{4} + \\frac{5}{8} + \\frac{5}{16}`$."
+    },
+    {
+      "id": "ser-partial-c-daa6ecc4",
+      "type": "multiple-choice",
+      "prompt": "What is the partial sum $`s_4`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4}{2^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{15}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3841}{1024}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 4 terms: $`\\frac{4}{2} + \\frac{4}{4} + \\frac{4}{8} + \\frac{4}{16}`$."
+    },
+    {
+      "id": "ser-partial-c-78de6675",
+      "type": "multiple-choice",
+      "prompt": "What is the partial sum $`s_2`$ of this series?\n\n$`\\sum_{k=1}^{\\infty} \\frac{2}{k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "Add the first 2 terms: $`2 + \\frac{2}{2}`$."
+    },
+    {
+      "id": "ser-sums-t-9e37f9c3",
+      "type": "command",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{9n + 6}{n + 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{9n}{n}`$ counts."
+    },
+    {
+      "id": "ser-sums-t-3c6f7374",
+      "type": "command",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{9n}{3n + 6}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{9n}{3n}`$ counts."
+    },
+    {
+      "id": "ser-sums-t-daa6ed25",
+      "type": "command",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{8n + 5}{3n + 3}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{8n}{3n}`$ counts."
+    },
+    {
+      "id": "ser-sums-t-78de66d6",
+      "type": "command",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{2n + 2}{5n + 8}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{2n}{5n}`$ counts."
+    },
+    {
+      "id": "ser-sums-c-9e37f9c3",
+      "type": "multiple-choice",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{9n + 6}{n + 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{9n}{n}`$ counts."
+    },
+    {
+      "id": "ser-sums-c-3c6f7374",
+      "type": "multiple-choice",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{9n}{3n + 6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{13}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{9n}{3n}`$ counts."
+    },
+    {
+      "id": "ser-sums-c-daa6ed25",
+      "type": "multiple-choice",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{8n + 5}{3n + 3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{8n}{3n}`$ counts."
+    },
+    {
+      "id": "ser-sums-c-78de66d6",
+      "type": "multiple-choice",
+      "prompt": "These are the partial sums of a series. What does the series add up to?\n\n$`s_n = \\frac{2n + 2}{5n + 8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "The value of a series is the limit of its partial sums. Far out, only $`\\frac{2n}{5n}`$ counts."
+    },
+    {
+      "id": "ser-geometric-t-9e37fa24",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} 9\\left(-\\frac{1}{6}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "54/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`-\\frac{1}{6}`$, and the first term is $`9`$: $`9 : (1 + \\frac{1}{6}) = \\frac{54}{7}`$."
+    },
+    {
+      "id": "ser-geometric-t-3c6f73d5",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\left(-\\frac{1}{4}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`-\\frac{1}{4}`$, and the first term is $`1`$: $`1 : (1 + \\frac{1}{4}) = \\frac{4}{5}`$."
+    },
+    {
+      "id": "ser-geometric-t-daa6ed86",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} 6\\left(\\frac{1}{3}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`\\frac{1}{3}`$, and the first term is $`6`$: $`6 : (1 - \\frac{1}{3}) = 9`$."
+    },
+    {
+      "id": "ser-geometric-t-78de6737",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 7\\left(\\frac{1}{5}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`\\frac{1}{5}`$, and the first term is $`\\frac{7}{5}`$: $`\\frac{7}{5} : (1 - \\frac{1}{5}) = \\frac{7}{4}`$."
+    },
+    {
+      "id": "ser-geometric-c-9e37fa24",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} 9\\left(-\\frac{1}{6}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{58}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{54}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{55}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{57}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`-\\frac{1}{6}`$, and the first term is $`9`$: $`9 : (1 + \\frac{1}{6}) = \\frac{54}{7}`$."
+    },
+    {
+      "id": "ser-geometric-c-3c6f73d5",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\left(-\\frac{1}{4}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`-\\frac{1}{4}`$, and the first term is $`1`$: $`1 : (1 + \\frac{1}{4}) = \\frac{4}{5}`$."
+    },
+    {
+      "id": "ser-geometric-c-daa6ed86",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} 6\\left(\\frac{1}{3}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{21}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`\\frac{1}{3}`$, and the first term is $`6`$: $`6 : (1 - \\frac{1}{3}) = 9`$."
+    },
+    {
+      "id": "ser-geometric-c-78de6737",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 7\\left(\\frac{1}{5}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{37}{20}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{39}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{35}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "entry",
+      "explanation": "It's geometric with the factor $`\\frac{1}{5}`$, and the first term is $`\\frac{7}{5}`$: $`\\frac{7}{5} : (1 - \\frac{1}{5}) = \\frac{7}{4}`$."
+    },
+    {
+      "id": "ser-telescope-t-9e37fa85",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=3}^{\\infty} \\frac{8}{k(k + 1)}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`8`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "ser-telescope-t-3c6f7436",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{3}{k(k + 1)}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`3`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`1`$ is left."
+    },
+    {
+      "id": "ser-telescope-t-daa6ede7",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{9}{k(k + 2)}`$",
+      "shell": "answer>",
+      "accept": [
+        "27/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`\\frac{9}{2}`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 2}`$. Nearly everything cancels, and $`1 + \\frac{1}{2}`$ is left."
+    },
+    {
+      "id": "ser-telescope-t-78de6798",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=3}^{\\infty} \\frac{8}{k(k + 1)}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`8`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "ser-telescope-c-9e37fa85",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=3}^{\\infty} \\frac{8}{k(k + 1)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`8`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "ser-telescope-c-3c6f7436",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{3}{k(k + 1)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`3`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`1`$ is left."
+    },
+    {
+      "id": "ser-telescope-c-daa6ede7",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{9}{k(k + 2)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{27}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`\\frac{9}{2}`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 2}`$. Nearly everything cancels, and $`1 + \\frac{1}{2}`$ is left."
+    },
+    {
+      "id": "ser-telescope-c-78de6798",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=3}^{\\infty} \\frac{8}{k(k + 1)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "Up to the factor $`8`$, each term is $`\\frac{1}{k} - \\frac{1}{k + 1}`$. Nearly everything cancels, and $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "ser-bounce-t-9e37fae6",
+      "type": "command",
+      "prompt": "A ball falls from a height of 3 m. After every bounce, it reaches $`\\frac{1}{6}`$ of the height before. How many meters does it travel in all?",
+      "shell": "answer>",
+      "accept": [
+        "21/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 3 m once. All other heights come twice, up and down: $`3 + 2 \\cdot \\frac{\\frac{1}{2}}{1 - \\frac{1}{6}}`$."
+    },
+    {
+      "id": "ser-bounce-t-3c6f7497",
+      "type": "command",
+      "prompt": "A ball falls from a height of 3 m. After every bounce, it reaches $`\\frac{2}{5}`$ of the height before. How many meters does it travel in all?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 3 m once. All other heights come twice, up and down: $`3 + 2 \\cdot \\frac{\\frac{6}{5}}{1 - \\frac{2}{5}}`$."
+    },
+    {
+      "id": "ser-bounce-t-daa6ee48",
+      "type": "command",
+      "prompt": "A ball falls from a height of 4 m. After every bounce, it reaches $`\\frac{1}{4}`$ of the height before. How many meters does it travel in all?",
+      "shell": "answer>",
+      "accept": [
+        "20/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 4 m once. All other heights come twice, up and down: $`4 + 2 \\cdot \\frac{1}{1 - \\frac{1}{4}}`$."
+    },
+    {
+      "id": "ser-bounce-t-78de67f9",
+      "type": "command",
+      "prompt": "A ball falls from a height of 8 m. After every bounce, it reaches $`\\frac{1}{6}`$ of the height before. How many meters does it travel in all?",
+      "shell": "answer>",
+      "accept": [
+        "56/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 8 m once. All other heights come twice, up and down: $`8 + 2 \\cdot \\frac{\\frac{4}{3}}{1 - \\frac{1}{6}}`$."
+    },
+    {
+      "id": "ser-bounce-c-9e37fae6",
+      "type": "multiple-choice",
+      "prompt": "A ball falls from a height of 3 m. After every bounce, it reaches $`\\frac{1}{6}`$ of the height before. How many meters does it travel in all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{36}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{21}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{22}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 3 m once. All other heights come twice, up and down: $`3 + 2 \\cdot \\frac{\\frac{1}{2}}{1 - \\frac{1}{6}}`$."
+    },
+    {
+      "id": "ser-bounce-c-3c6f7497",
+      "type": "multiple-choice",
+      "prompt": "A ball falls from a height of 3 m. After every bounce, it reaches $`\\frac{2}{5}`$ of the height before. How many meters does it travel in all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 3 m once. All other heights come twice, up and down: $`3 + 2 \\cdot \\frac{\\frac{6}{5}}{1 - \\frac{2}{5}}`$."
+    },
+    {
+      "id": "ser-bounce-c-daa6ee48",
+      "type": "multiple-choice",
+      "prompt": "A ball falls from a height of 4 m. After every bounce, it reaches $`\\frac{1}{4}`$ of the height before. How many meters does it travel in all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{20}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{22}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 4 m once. All other heights come twice, up and down: $`4 + 2 \\cdot \\frac{1}{1 - \\frac{1}{4}}`$."
+    },
+    {
+      "id": "ser-bounce-c-78de67f9",
+      "type": "multiple-choice",
+      "prompt": "A ball falls from a height of 8 m. After every bounce, it reaches $`\\frac{1}{6}`$ of the height before. How many meters does it travel in all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{104}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{57}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{56}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums without an end",
+      "difficulty": "intermediate",
+      "explanation": "It falls 8 m once. All other heights come twice, up and down: $`8 + 2 \\cdot \\frac{\\frac{4}{3}}{1 - \\frac{1}{6}}`$."
+    },
+    {
+      "id": "ser-like-t-9e37fb47",
+      "type": "command",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6k^3 + 3}{4k^7 + 7}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: $`k^3`$ above and $`k^7`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-like-t-3c6f74f8",
+      "type": "command",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{3k^2 + 4}{4k^3 + 6}`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: $`k^2`$ above and $`k^3`$ below. So the series diverges, because p is not larger than 1."
+    },
+    {
+      "id": "ser-like-t-daa6eea9",
+      "type": "command",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4}{4k^3 + 5}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: a number above and $`k^3`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-like-t-78de685a",
+      "type": "command",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6}{5k^2 + 8}`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: a number above and $`k^2`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-like-c-9e37fb47",
+      "type": "multiple-choice",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6k^3 + 3}{4k^7 + 7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: $`k^3`$ above and $`k^7`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-like-c-3c6f74f8",
+      "type": "multiple-choice",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{3k^2 + 4}{4k^3 + 6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: $`k^2`$ above and $`k^3`$ below. So the series diverges, because p is not larger than 1."
+    },
+    {
+      "id": "ser-like-c-daa6eea9",
+      "type": "multiple-choice",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4}{4k^3 + 5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: a number above and $`k^3`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-like-c-78de685a",
+      "type": "multiple-choice",
+      "prompt": "Far out, these terms behave like a number times $`\\frac{1}{k^p}`$. What is p?\n\n$`\\sum_{k=1}^{\\infty} \\frac{6}{5k^2 + 8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "Only the highest powers count: a number above and $`k^2`$ below. So the series converges, because p is larger than 1."
+    },
+    {
+      "id": "ser-ratio-t-9e37fba8",
+      "type": "command",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^3 \\cdot 5^k}{3^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{5}{3}`$. The quotient from $`k^3`$ goes to 1. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-ratio-t-3c6f7559",
+      "type": "command",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{5^k}{6^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{5}{6}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-ratio-t-daa6ef0a",
+      "type": "command",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{7^k}{4^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{7}{4}`$. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-ratio-t-78de68bb",
+      "type": "command",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^4 \\cdot 9^k}{8^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{9}{8}`$. The quotient from $`k^4`$ goes to 1. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-ratio-c-9e37fba8",
+      "type": "multiple-choice",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^3 \\cdot 5^k}{3^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{5}{3}`$. The quotient from $`k^3`$ goes to 1. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-ratio-c-3c6f7559",
+      "type": "multiple-choice",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{5^k}{6^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{5}{6}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-ratio-c-daa6ef0a",
+      "type": "multiple-choice",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{7^k}{4^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{7}{4}`$. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-ratio-c-78de68bb",
+      "type": "multiple-choice",
+      "prompt": "Where does the quotient of two terms in a row, $`\\frac{a_{k+1}}{a_k}`$, go?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^4 \\cdot 9^k}{8^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{45}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The powers with the exponent $`k`$ leave $`\\frac{9}{8}`$. The quotient from $`k^4`$ goes to 1. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-root-t-9e37fc09",
+      "type": "command",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{2k + 5}{8k + 5}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{2k + 5}{8k + 5}`$ goes to $`\\frac{1}{4}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-root-t-3c6f75ba",
+      "type": "command",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{4k - 4}{7k + 4}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "4/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{4k - 4}{7k + 4}`$ goes to $`\\frac{4}{7}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-root-t-daa6ef6b",
+      "type": "command",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{9k - 2}{7k + 3}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "9/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{9k - 2}{7k + 3}`$ goes to $`\\frac{9}{7}`$. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-root-t-78de691c",
+      "type": "command",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{7k + 5}{8k + 2}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{7k + 5}{8k + 2}`$ goes to $`\\frac{7}{8}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-root-c-9e37fc09",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{2k + 5}{8k + 5}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{2k + 5}{8k + 5}`$ goes to $`\\frac{1}{4}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-root-c-3c6f75ba",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{4k - 4}{7k + 4}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{4k - 4}{7k + 4}`$ goes to $`\\frac{4}{7}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-root-c-daa6ef6b",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{9k - 2}{7k + 3}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{12}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{9k - 2}{7k + 3}`$ goes to $`\\frac{9}{7}`$. That's more than 1, so the series diverges."
+    },
+    {
+      "id": "ser-root-c-78de691c",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`k`$th root of the terms go?\n\n$`\\sum_{k=6}^{\\infty} \\left(\\frac{7k + 5}{8k + 2}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away, and $`\\frac{7k + 5}{8k + 2}`$ goes to $`\\frac{7}{8}`$. That's less than 1, so the series converges."
+    },
+    {
+      "id": "ser-sure-c-9e37fc6a",
+      "type": "multiple-choice",
+      "prompt": "What is true for this series?\n\n$`\\sum_{k=1}^{\\infty} \\sqrt[k]{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges, but only because of its signs"
+        },
+        {
+          "id": "B",
+          "text": "It diverges, even though its terms go to 0"
+        },
+        {
+          "id": "C",
+          "text": "It diverges, because its terms don't go to 0"
+        },
+        {
+          "id": "D",
+          "text": "It converges absolutely"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The sizes of the terms go to 1. They would have to go to 0."
+    },
+    {
+      "id": "ser-sure-c-3c6f761b",
+      "type": "multiple-choice",
+      "prompt": "What is true for this series?\n\n$`\\sum_{k=1}^{\\infty} \\left(\\frac{4}{3}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges absolutely"
+        },
+        {
+          "id": "B",
+          "text": "It diverges, even though its terms go to 0"
+        },
+        {
+          "id": "C",
+          "text": "It diverges, because its terms don't go to 0"
+        },
+        {
+          "id": "D",
+          "text": "It converges, but only because of its signs"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The sizes of the terms grow without end. They would have to go to 0."
+    },
+    {
+      "id": "ser-sure-c-daa6efcc",
+      "type": "multiple-choice",
+      "prompt": "What is true for this series?\n\n$`\\sum_{k=1}^{\\infty} \\sqrt[k]{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges absolutely"
+        },
+        {
+          "id": "B",
+          "text": "It converges, but only because of its signs"
+        },
+        {
+          "id": "C",
+          "text": "It diverges, even though its terms go to 0"
+        },
+        {
+          "id": "D",
+          "text": "It diverges, because its terms don't go to 0"
+        }
+      ],
+      "answer": "D",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The sizes of the terms go to 1. They would have to go to 0."
+    },
+    {
+      "id": "ser-sure-c-78de697d",
+      "type": "multiple-choice",
+      "prompt": "What is true for this series?\n\n$`\\sum_{k=1}^{\\infty} (-1)^k \\frac{5}{\\sqrt[3]{k}}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It diverges, even though its terms go to 0"
+        },
+        {
+          "id": "B",
+          "text": "It converges, but only because of its signs"
+        },
+        {
+          "id": "C",
+          "text": "It diverges, because its terms don't go to 0"
+        },
+        {
+          "id": "D",
+          "text": "It converges absolutely"
+        }
+      ],
+      "answer": "B",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns, and the sizes fall to 0. So it converges. But without the signs, the terms behave like $`\\frac{1}{\\sqrt[3]{k}}`$, and that diverges."
+    },
+    {
+      "id": "ser-error-t-9e37fccb",
+      "type": "command",
+      "prompt": "You stop this series after 3 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(k + 2)^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 3`$: $`\\frac{1}{25}`$."
+    },
+    {
+      "id": "ser-error-t-3c6f767c",
+      "type": "command",
+      "prompt": "You stop this series after 4 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(4k + 1)^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/289"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 4`$: $`\\frac{1}{289}`$."
+    },
+    {
+      "id": "ser-error-t-daa6f02d",
+      "type": "command",
+      "prompt": "You stop this series after 9 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{3k + 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/31"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 9`$: $`\\frac{1}{31}`$."
+    },
+    {
+      "id": "ser-error-t-78de69de",
+      "type": "command",
+      "prompt": "You stop this series after 4 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(k + 2)^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/36"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 4`$: $`\\frac{1}{36}`$."
+    },
+    {
+      "id": "ser-error-c-9e37fccb",
+      "type": "multiple-choice",
+      "prompt": "You stop this series after 3 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(k + 2)^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 3`$: $`\\frac{1}{25}`$."
+    },
+    {
+      "id": "ser-error-c-3c6f767c",
+      "type": "multiple-choice",
+      "prompt": "You stop this series after 4 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(4k + 1)^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{289}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{169}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{289}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 4`$: $`\\frac{1}{289}`$."
+    },
+    {
+      "id": "ser-error-c-daa6f02d",
+      "type": "multiple-choice",
+      "prompt": "You stop this series after 9 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{3k + 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{31}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{28}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{31}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 9`$: $`\\frac{1}{31}`$."
+    },
+    {
+      "id": "ser-error-c-78de69de",
+      "type": "multiple-choice",
+      "prompt": "You stop this series after 4 terms. The error is smaller than which number? Give the best one you can be sure of.\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{(k + 2)^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{36}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The signs take turns and the terms shrink, so the error is smaller than the first term you leave out. That's the one with $`k = 4`$: $`\\frac{1}{36}`$."
+    },
+    {
+      "id": "ser-radius-t-9e37fd2c",
+      "type": "command",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^2 \\cdot (x + 5)^k}{6^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`\\frac{|x + 5|}{6}`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-t-3c6f76dd",
+      "type": "command",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} k \\cdot 8^k \\cdot (x + 5)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`8|x + 5|`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-t-daa6f08e",
+      "type": "command",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(x + 5)^k}{k^2 \\cdot 2^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`\\frac{|x + 5|}{2}`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-t-78de6a3f",
+      "type": "command",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4^k \\cdot (x + 1)^k}{k}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`4|x + 1|`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-c-9e37fd2c",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{k^2 \\cdot (x + 5)^k}{6^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`\\frac{|x + 5|}{6}`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-c-3c6f76dd",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} k \\cdot 8^k \\cdot (x + 5)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`8|x + 5|`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-c-daa6f08e",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(x + 5)^k}{k^2 \\cdot 2^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`\\frac{|x + 5|}{2}`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-radius-c-78de6a3f",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of convergence?\n\n$`\\sum_{k=1}^{\\infty} \\frac{4^k \\cdot (x + 1)^k}{k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "The quotient of two terms in a row goes to $`4|x + 1|`$. It has to be less than 1. The powers of k don't change that."
+    },
+    {
+      "id": "ser-interval-t-9e37fd8d",
+      "type": "command",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(x + 2)^k}{k \\cdot 3^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "-5 <= x < 1"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`-2`$ and the radius is 3. At $`-5`$ the signs take turns, so that end belongs to it. At the other end, it's the harmonic series."
+    },
+    {
+      "id": "ser-interval-t-3c6f773e",
+      "type": "command",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(-1)^k x^k}{4^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "-4 < x < 4"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`0`$ and the radius is 4. At both ends, the terms don't go to 0."
+    },
+    {
+      "id": "ser-interval-t-daa6f0ef",
+      "type": "command",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(-1)^k x^k}{k \\cdot 6^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "-6 < x <= 6"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`0`$ and the radius is 6. At $`6`$ the signs take turns, so that end belongs to it. At the other end, it's the harmonic series."
+    },
+    {
+      "id": "ser-interval-t-78de6aa0",
+      "type": "command",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} (-1)^k (x - 4)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "3 < x < 5"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`4`$ and the radius is 1. At both ends, the terms don't go to 0."
+    },
+    {
+      "id": "ser-interval-c-9e37fd8d",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(x + 2)^k}{k \\cdot 3^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5 \\le x \\le 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5 < x < 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5 \\le x < 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5 < x \\le 1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`-2`$ and the radius is 3. At $`-5`$ the signs take turns, so that end belongs to it. At the other end, it's the harmonic series."
+    },
+    {
+      "id": "ser-interval-c-3c6f773e",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(-1)^k x^k}{4^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4 < x < 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 < x \\le 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4 \\le x \\le 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4 \\le x < 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`0`$ and the radius is 4. At both ends, the terms don't go to 0."
+    },
+    {
+      "id": "ser-interval-c-daa6f0ef",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} \\frac{(-1)^k x^k}{k \\cdot 6^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6 \\le x \\le 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6 < x \\le 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6 < x < 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6 \\le x < 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`0`$ and the radius is 6. At $`6`$ the signs take turns, so that end belongs to it. At the other end, it's the harmonic series."
+    },
+    {
+      "id": "ser-interval-c-78de6aa0",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ does this series converge?\n\n$`\\sum_{k=1}^{\\infty} (-1)^k (x - 4)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 \\le x \\le 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3 \\le x < 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 < x < 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 < x \\le 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`4`$ and the radius is 1. At both ends, the terms don't go to 0."
+    },
+    {
+      "id": "ser-function-t-9e37fdee",
+      "type": "command",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 3^k x^{2k}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/(1 - 3x^2)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`1`$ and the factor is $`3x^2`$."
+    },
+    {
+      "id": "ser-function-t-3c6f779f",
+      "type": "command",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} (-1)^k 6^k x^{2k + 2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2/(1 + 6x^2)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`x^2`$ and the factor is $`-6x^2`$."
+    },
+    {
+      "id": "ser-function-t-daa6f150",
+      "type": "command",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 7^k x^{2k + 2}`$",
+      "shell": "answer>",
+      "accept": [
+        "x^2/(1 - 7x^2)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`x^2`$ and the factor is $`7x^2`$."
+    },
+    {
+      "id": "ser-function-t-78de6b01",
+      "type": "command",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 6^k x^{2k}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/(1 - 6x^2)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`1`$ and the factor is $`6x^2`$."
+    },
+    {
+      "id": "ser-function-c-9e37fdee",
+      "type": "multiple-choice",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 3^k x^{2k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x}{1 - 3x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{1 - 4x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{1 + 3x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{1 - 3x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`1`$ and the factor is $`3x^2`$."
+    },
+    {
+      "id": "ser-function-c-3c6f779f",
+      "type": "multiple-choice",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} (-1)^k 6^k x^{2k + 2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x^2}{1 + 7x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{x^2}{1 + 6x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{1 + 6x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x^2}{1 - 6x^2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`x^2`$ and the factor is $`-6x^2`$."
+    },
+    {
+      "id": "ser-function-c-daa6f150",
+      "type": "multiple-choice",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 7^k x^{2k + 2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x^2}{1 + 7x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{x^2}{1 - 7x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{1 - 7x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x^2}{1 - 7x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`x^2`$ and the factor is $`7x^2`$."
+    },
+    {
+      "id": "ser-function-c-78de6b01",
+      "type": "multiple-choice",
+      "prompt": "Which function is this, close to 0?\n\n$`\\sum_{k=0}^{\\infty} 6^k x^{2k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{1 - 7x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{1 + 6x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{1 - 6x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{1 - 6x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's geometric. The first term is $`1`$ and the factor is $`6x^2`$."
+    },
+    {
+      "id": "ser-weighted-t-9e37fe4f",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 2k \\left(\\frac{1}{2}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{2}`$, and multiply by 2."
+    },
+    {
+      "id": "ser-weighted-t-3c6f7800",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} k \\left(\\frac{5}{7}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "35/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{5}{7}`$."
+    },
+    {
+      "id": "ser-weighted-t-daa6f1b1",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 2k \\left(\\frac{1}{5}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{5}`$, and multiply by 2."
+    },
+    {
+      "id": "ser-weighted-t-78de6b62",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 5k \\left(\\frac{1}{6}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "6/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{6}`$, and multiply by 5."
+    },
+    {
+      "id": "ser-weighted-c-9e37fe4f",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 2k \\left(\\frac{1}{2}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{2}`$, and multiply by 2."
+    },
+    {
+      "id": "ser-weighted-c-3c6f7800",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} k \\left(\\frac{5}{7}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{35}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{19}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{5}{7}`$."
+    },
+    {
+      "id": "ser-weighted-c-daa6f1b1",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 2k \\left(\\frac{1}{5}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{25}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{5}`$, and multiply by 2."
+    },
+    {
+      "id": "ser-weighted-c-78de6b62",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} 5k \\left(\\frac{1}{6}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{31}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{33}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{36}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the geometric series gives $`\\sum k x^k = \\frac{x}{(1 - x)^2}`$. Put in $`x = \\frac{1}{6}`$, and multiply by 5."
+    },
+    {
+      "id": "ser-copy-t-9e37feb0",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\sqrt{1 + 4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1 + 2x - 2x^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 2, and its second derivative is -4. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-t-3c6f7861",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\sqrt{1 + 4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1 + 2x - 2x^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 2, and its second derivative is -4. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-t-daa6f212",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\frac{1}{1 + 4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1 - 4x + 16x^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is -4, and its second derivative is 32. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-t-78de6bc3",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`e^{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1 + x + x^2/2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 1, and its second derivative is 1. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-c-9e37feb0",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\sqrt{1 + 4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x - 2x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + 2x - 2x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - 2x - 2x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + 2x - 4x^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 2, and its second derivative is -4. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-c-3c6f7861",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\sqrt{1 + 4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 - 2x - 2x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + 2x - 2x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x - 2x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + 2x - x^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 2, and its second derivative is -4. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-c-daa6f212",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`\\frac{1}{1 + 4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 - 4x - 16x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + 4x + 16x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4x + 16x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 - 4x + 16x^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is -4, and its second derivative is 32. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-copy-c-78de6bc3",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at 0?\n\n$`e^{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + x - \\frac{x^2}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + x + \\frac{x^2}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 + x + \\frac{x^2}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + \\frac{x^2}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "At 0, the function is 1, its slope is 1, and its second derivative is 1. The last one is divided by $`2!`$."
+    },
+    {
+      "id": "ser-center-t-9e37ff11",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-3`$?\n\n$`f(-3) = 3, \\quad f'(-3) = -5, \\quad f''(-3) = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "3 - 5(x + 3) + 4(x + 3)^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 3`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-t-3c6f78c2",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-2`$?\n\n$`f(-2) = 8, \\quad f'(-2) = -3, \\quad f''(-2) = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "8 - 3(x + 2) - (x + 2)^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 2`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-t-daa6f273",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-5`$?\n\n$`f(-5) = 2, \\quad f'(-5) = 3, \\quad f''(-5) = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "2 + 3(x + 5) + 2(x + 5)^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 5`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-t-78de6c24",
+      "type": "command",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-4`$?\n\n$`f(-4) = -6, \\quad f'(-4) = 4, \\quad f''(-4) = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "-6 + 4(x + 4) + 3(x + 4)^2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 4`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-c-9e37ff11",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-3`$?\n\n$`f(-3) = 3, \\quad f'(-3) = -5, \\quad f''(-3) = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 - 5(x + 3) - 4(x + 3)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3 - 5x + 4x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 - 5(x + 3) + 4(x + 3)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 - 5(x - 3) + 4(x - 3)^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 3`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-c-3c6f78c2",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-2`$?\n\n$`f(-2) = 8, \\quad f'(-2) = -3, \\quad f''(-2) = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8 - 3(x + 2) - (x + 2)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8 - 3(x - 2) - (x - 2)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8 - 3(x + 2) - 2(x + 2)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 - 3x - x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 2`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-c-daa6f273",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-5`$?\n\n$`f(-5) = 2, \\quad f'(-5) = 3, \\quad f''(-5) = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 + 3(x + 5) - 2(x + 5)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 + 3(x + 5) + 4(x + 5)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 + 3(x - 5) + 2(x - 5)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 + 3(x + 5) + 2(x + 5)^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 5`$, the distance from the center."
+    },
+    {
+      "id": "ser-center-c-78de6c24",
+      "type": "multiple-choice",
+      "prompt": "What is the Taylor polynomial of degree 2 at $`-4`$?\n\n$`f(-4) = -6, \\quad f'(-4) = 4, \\quad f''(-4) = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6 + 4(x + 4) - 3(x + 4)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6 + 4(x - 4) + 3(x - 4)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6 + 4(x + 4) + 6(x + 4)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6 + 4(x + 4) + 3(x + 4)^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "Divide the second derivative by $`2!`$. The powers are powers of $`x + 4`$, the distance from the center."
+    },
+    {
+      "id": "ser-back-t-9e37ff72",
+      "type": "command",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 8 - 7x + 6x^2 + 4x^3 + \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "ser-back-t-3c6f7923",
+      "type": "command",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 5 + x + 6x^2 - 5x^3 + \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "-30"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`-5 \\cdot 6 = -30`$."
+    },
+    {
+      "id": "ser-back-t-daa6f2d4",
+      "type": "command",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 9 + x + 5x^2 + 7x^3 + \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`7 \\cdot 6 = 42`$."
+    },
+    {
+      "id": "ser-back-t-78de6c85",
+      "type": "command",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 6 + x + 4x^2 + 8x^3 + \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`8 \\cdot 6 = 48`$."
+    },
+    {
+      "id": "ser-back-c-9e37ff72",
+      "type": "multiple-choice",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 8 - 7x + 6x^2 + 4x^3 + \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "ser-back-c-3c6f7923",
+      "type": "multiple-choice",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 5 + x + 6x^2 - 5x^3 + \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`-5 \\cdot 6 = -30`$."
+    },
+    {
+      "id": "ser-back-c-daa6f2d4",
+      "type": "multiple-choice",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 9 + x + 5x^2 + 7x^3 + \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`52`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`7 \\cdot 6 = 42`$."
+    },
+    {
+      "id": "ser-back-c-78de6c85",
+      "type": "multiple-choice",
+      "prompt": "This is how the power series of a function starts. What is $`f'''(0)`$?\n\n$`f(x) = 6 + x + 4x^2 + 8x^3 + \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`47`$"
+        },
+        {
+          "id": "D",
+          "text": "$`58`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The number in front of $`x^3`$ is the derivative divided by $`3!`$. So multiply: $`8 \\cdot 6 = 48`$."
+    },
+    {
+      "id": "ser-front-t-9e37ffd3",
+      "type": "command",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots`$, with x for u."
+    },
+    {
+      "id": "ser-front-t-3c6f7984",
+      "type": "command",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^4`$?\n\n$`e^{4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "32/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots`$, with $`u = 4x`$."
+    },
+    {
+      "id": "ser-front-t-daa6f335",
+      "type": "command",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`e^{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots`$, with x for u."
+    },
+    {
+      "id": "ser-front-t-78de6ce6",
+      "type": "command",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^4`$?\n\n$`\\frac{1}{1 + 3x}`$",
+      "shell": "answer>",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \\dots`$, with $`u = 3x`$."
+    },
+    {
+      "id": "ser-front-c-9e37ffd3",
+      "type": "multiple-choice",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots`$, with x for u."
+    },
+    {
+      "id": "ser-front-c-3c6f7984",
+      "type": "multiple-choice",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^4`$?\n\n$`e^{4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{32}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{259}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{65}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots`$, with $`u = 4x`$."
+    },
+    {
+      "id": "ser-front-c-daa6f335",
+      "type": "multiple-choice",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`e^{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots`$, with x for u."
+    },
+    {
+      "id": "ser-front-c-78de6ce6",
+      "type": "multiple-choice",
+      "prompt": "This function is written as a power series around 0. Which number stands in front of $`x^4`$?\n\n$`\\frac{1}{1 + 3x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-81`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{81}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \\dots`$, with $`u = 3x`$."
+    },
+    {
+      "id": "ser-known-t-9e380034",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k \\cdot 3^{2k}}{(2k)!}`$",
+      "shell": "answer>",
+      "accept": [
+        "cos(3)"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "Only even powers and factorials, with signs that take turns: it's the cosine of 3."
+    },
+    {
+      "id": "ser-known-t-3c6f79e5",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{1}{k \\cdot 8^k}`$",
+      "shell": "answer>",
+      "accept": [
+        "ln(8/7)"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "It's the series of $`-\\ln(1 - x)`$, with $`x = \\frac{1}{8}`$."
+    },
+    {
+      "id": "ser-known-t-daa6f396",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k \\cdot 9^{2k + 1}}{(2k + 1)!}`$",
+      "shell": "answer>",
+      "accept": [
+        "sin(9)"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "Only odd powers and factorials, with signs that take turns: it's the sine of 9."
+    },
+    {
+      "id": "ser-known-t-78de6d47",
+      "type": "command",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{4^k}{k!}`$",
+      "shell": "answer>",
+      "accept": [
+        "e^4"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "It's the series of $`e^x`$, with $`x = 4`$."
+    },
+    {
+      "id": "ser-known-c-9e380034",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k \\cdot 3^{2k}}{(2k)!}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\cos 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "Only even powers and factorials, with signs that take turns: it's the cosine of 3."
+    },
+    {
+      "id": "ser-known-c-3c6f79e5",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=1}^{\\infty} \\frac{1}{k \\cdot 8^k}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{\\frac{1}{8}}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\ln \\frac{9}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln \\frac{8}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\ln \\frac{8}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "It's the series of $`-\\ln(1 - x)`$, with $`x = \\frac{1}{8}`$."
+    },
+    {
+      "id": "ser-known-c-daa6f396",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{(-1)^k \\cdot 9^{2k + 1}}{(2k + 1)!}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{-9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\sin 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "Only odd powers and factorials, with signs that take turns: it's the sine of 9."
+    },
+    {
+      "id": "ser-known-c-78de6d47",
+      "type": "multiple-choice",
+      "prompt": "What does this series add up to?\n\n$`\\sum_{k=0}^{\\infty} \\frac{4^k}{k!}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{-4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{4} - 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "It's the series of $`e^x`$, with $`x = 4`$."
+    },
+    {
+      "id": "ser-near-t-9e380095",
+      "type": "command",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{2x - \\arctan 2x}{x^3}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(2x)^3}{3}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-t-3c6f7a46",
+      "type": "command",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{5x - \\sin 5x}{x^3}`$",
+      "shell": "answer>",
+      "accept": [
+        "125/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(5x)^3}{3!}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-t-daa6f3f7",
+      "type": "command",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + x) - x}{x^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`-\\frac{x^2}{2}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-t-78de6da8",
+      "type": "command",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{1 - \\cos 4x}{x^2}`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(4x)^2}{2!}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-c-9e380095",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{2x - \\arctan 2x}{x^3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(2x)^3}{3}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-c-3c6f7a46",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{5x - \\sin 5x}{x^3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{125}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{125}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(5x)^3}{3!}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-c-daa6f3f7",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{\\ln(1 + x) - x}{x^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`-\\frac{x^2}{2}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-near-c-78de6da8",
+      "type": "multiple-choice",
+      "prompt": "What is this limit? Use a series.\n\n$`\\lim_{x \\to 0} \\frac{1 - \\cos 4x}{x^2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "Put in the series. The first term that doesn't cancel above is $`\\frac{(4x)^2}{2!}`$, and close to 0 it decides."
+    },
+    {
+      "id": "ser-bound-t-9e3800f6",
+      "type": "command",
+      "prompt": "How large can the error be at $`x = \\frac{1}{6}`$? Use the first term that is left out.\n\n$`\\sin x \\approx x`$",
+      "shell": "answer>",
+      "accept": [
+        "1/1296"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3!}`$. Put in $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "ser-bound-t-3c6f7aa7",
+      "type": "command",
+      "prompt": "How large can the error be at $`x = \\frac{1}{10}`$? Use the first term that is left out.\n\n$`\\ln(1 + x) \\approx x - \\frac{x^2}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/3000"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3}`$. Put in $`\\frac{1}{10}`$."
+    },
+    {
+      "id": "ser-bound-t-daa6f458",
+      "type": "command",
+      "prompt": "How large can the error be at $`x = \\frac{1}{5}`$? Use the first term that is left out.\n\n$`\\cos x \\approx 1 - \\frac{x^2}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/15000"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^4}{4!}`$. Put in $`\\frac{1}{5}`$."
+    },
+    {
+      "id": "ser-bound-t-78de6e09",
+      "type": "command",
+      "prompt": "How large can the error be at $`x = \\frac{1}{8}`$? Use the first term that is left out.\n\n$`\\sin x \\approx x`$",
+      "shell": "answer>",
+      "accept": [
+        "1/3072"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3!}`$. Put in $`\\frac{1}{8}`$."
+    },
+    {
+      "id": "ser-bound-c-9e3800f6",
+      "type": "multiple-choice",
+      "prompt": "How large can the error be at $`x = \\frac{1}{6}`$? Use the first term that is left out.\n\n$`\\sin x \\approx x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2592}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{36}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{216}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{1296}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3!}`$. Put in $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "ser-bound-c-3c6f7aa7",
+      "type": "multiple-choice",
+      "prompt": "How large can the error be at $`x = \\frac{1}{10}`$? Use the first term that is left out.\n\n$`\\ln(1 + x) \\approx x - \\frac{x^2}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{1000}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{750}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3000}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{1500}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3}`$. Put in $`\\frac{1}{10}`$."
+    },
+    {
+      "id": "ser-bound-c-daa6f458",
+      "type": "multiple-choice",
+      "prompt": "How large can the error be at $`x = \\frac{1}{5}`$? Use the first term that is left out.\n\n$`\\cos x \\approx 1 - \\frac{x^2}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{120}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{15000}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3000}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{625}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^4}{4!}`$. Put in $`\\frac{1}{5}`$."
+    },
+    {
+      "id": "ser-bound-c-78de6e09",
+      "type": "multiple-choice",
+      "prompt": "How large can the error be at $`x = \\frac{1}{8}`$? Use the first term that is left out.\n\n$`\\sin x \\approx x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{384}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6144}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3072}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{512}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The signs of the series take turns, so the error is smaller than the next term, $`\\frac{x^3}{3!}`$. Put in $`\\frac{1}{8}`$."
+    },
+    {
+      "id": "ser-any-t-9e380157",
+      "type": "command",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^3`$?\n\n$`(1 + 4x)^{-1/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-\\frac{1}{2}\\right) \\cdot \\left(-\\frac{3}{2}\\right) \\cdot \\left(-\\frac{5}{2}\\right)}{3!}`$, times $`4^3`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-t-3c6f7b08",
+      "type": "command",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-1/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-\\frac{1}{2}\\right) \\cdot \\left(-\\frac{3}{2}\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-t-daa6f4b9",
+      "type": "command",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-2}`$",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-2\\right) \\cdot \\left(-3\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-t-78de6e6a",
+      "type": "command",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-1}`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-1\\right) \\cdot \\left(-2\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-c-9e380157",
+      "type": "multiple-choice",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^3`$?\n\n$`(1 + 4x)^{-1/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{20}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{319}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-\\frac{1}{2}\\right) \\cdot \\left(-\\frac{3}{2}\\right) \\cdot \\left(-\\frac{5}{2}\\right)}{3!}`$, times $`4^3`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-c-3c6f7b08",
+      "type": "multiple-choice",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-1/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{49}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-\\frac{1}{2}\\right) \\cdot \\left(-\\frac{3}{2}\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-c-daa6f4b9",
+      "type": "multiple-choice",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`96`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{97}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-48`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-2\\right) \\cdot \\left(-3\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-any-c-78de6e6a",
+      "type": "multiple-choice",
+      "prompt": "This is written as a power series around 0. Which number stands in front of $`x^2`$?\n\n$`(1 + 4x)^{-1}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "The binomial series: $`\\frac{\\left(-1\\right) \\cdot \\left(-2\\right)}{2!}`$, times $`4^2`$ from the $`4x`$."
+    },
+    {
+      "id": "ser-turn-t-9e3801b8",
+      "type": "command",
+      "prompt": "Write this without an exponent.\n\n$`9\\sqrt{2} \\, e^{7i\\pi/4}`$",
+      "shell": "answer>",
+      "accept": [
+        "9 - 9i"
+      ],
+      "match": "math",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`315^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "ser-turn-t-3c6f7b69",
+      "type": "command",
+      "prompt": "Write this without an exponent.\n\n$`3\\sqrt{2} \\, e^{-5i\\pi/4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3 + 3i"
+      ],
+      "match": "math",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`-225^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "ser-turn-t-daa6f51a",
+      "type": "command",
+      "prompt": "Write this without an exponent.\n\n$`e^{i\\pi/2}`$",
+      "shell": "answer>",
+      "accept": [
+        "i"
+      ],
+      "match": "math",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`90^\\circ`$."
+    },
+    {
+      "id": "ser-turn-t-78de6ecb",
+      "type": "command",
+      "prompt": "Write this without an exponent.\n\n$`3\\sqrt{2} \\, e^{5i\\pi/4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3 - 3i"
+      ],
+      "match": "math",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`225^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "ser-turn-c-9e3801b8",
+      "type": "multiple-choice",
+      "prompt": "Write this without an exponent.\n\n$`9\\sqrt{2} \\, e^{7i\\pi/4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8 - 9i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9 - 10i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9 + 9i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9 - 9i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`315^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "ser-turn-c-3c6f7b69",
+      "type": "multiple-choice",
+      "prompt": "Write this without an exponent.\n\n$`3\\sqrt{2} \\, e^{-5i\\pi/4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2 + 3i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 + 3i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3 - 3i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3 + 3i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`-225^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "ser-turn-c-daa6f51a",
+      "type": "multiple-choice",
+      "prompt": "Write this without an exponent.\n\n$`e^{i\\pi/2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1 + i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`90^\\circ`$."
+    },
+    {
+      "id": "ser-turn-c-78de6ecb",
+      "type": "multiple-choice",
+      "prompt": "Write this without an exponent.\n\n$`3\\sqrt{2} \\, e^{5i\\pi/4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2 - 3i`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 - 3i`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3 - 4i`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3 - 3i`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What series are for",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`225^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
+    },
+    {
+      "id": "angle-letter-t-9e380219",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 74`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 74`$. Add $`74`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f7bca",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 40`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 40`$. Add $`40`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-daa6f57b",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 31`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 31`$. Add $`31`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-t-78de6f2c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 125) + (3x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-c-9e380219",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 74`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{59}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 74`$. Add $`74`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f7bca",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 40`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
@@ -54115,26 +57826,53 @@
         },
         {
           "id": "C",
-          "text": "$`x = 40`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
-          "text": "$`x = 25`$"
+          "text": "$`x = -16`$"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 40`$. Add $`40`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-3c6f7313",
+      "id": "angle-letter-c-daa6f57b",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 31`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 21`$"
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{11}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 31`$. Add $`31`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-78de6f2c",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 125) + (3x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{23}{2}`$"
         },
         {
           "id": "B",
@@ -54142,71 +57880,17 @@
         },
         {
           "id": "C",
-          "text": "$`x = 38`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
-    },
-    {
-      "id": "angle-letter-c-daa6ecc4",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 58`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 18`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = \\frac{112}{5}`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 19`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 58`$. Add $`58`$ to both sides: $`72 = 4x`$. So $`x = 18`$."
-    },
-    {
-      "id": "angle-letter-c-78de6675",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 3x - 7`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 11`$"
         },
         {
-          "id": "C",
-          "text": "$`x = 12`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = -2`$"
+          "text": "$`x = 10`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = x - 7`$. Add $`7`$ to both sides: $`12 = x`$. So $`x = 12`$."
+      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
     }
   ],
   "runs": [

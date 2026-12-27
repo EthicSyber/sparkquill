@@ -325,6 +325,10 @@ def power(b: Expr, e: Expr) -> Expr:
         if e.kind == "f" and e.name == "ln":
             return e.args[0]
         if e.kind == "*":
+            turn = _turn(mul(e, neg(I)))  # e^(i*pi) is -1
+            across, up = (None, None) if turn is None else (_sin_of(turn + Q(1, 2)), _sin_of(turn))
+            if across and up:
+                return add(across, mul(I, up))
             logs = [f for f in e.args if f.kind == "f" and f.name == "ln"]
             if len(logs) == 1:
                 return power(logs[0].args[0], mul(*(f for f in e.args if f is not logs[0])))

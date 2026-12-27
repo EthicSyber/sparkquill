@@ -5259,6 +5259,524 @@ function itgPolar(rng) {
   return piAnswer('How large is the area inside this curve?', `r = ${a} + ${inFront(b)}\\${name} \\theta`, [all, 2], wrong, why);
 }
 
+const WORTH = 'What does this series add up to?';
+const SERIES_ENDS = [
+  'It converges absolutely',
+  'It converges, but only because of its signs',
+  "It diverges, because its terms don't go to 0",
+  'It diverges, even though its terms go to 0',
+];
+const series = (term, start = 1) => `\\sum_{k=${start}}^{\\infty} ${term}`;
+const product = (list) => list.reduce((total, n) => total * n, 1);
+const factorial = (n) => product(Array.from({ length: n }, (_, i) => i + 1));
+
+/** Two numbers without a common factor, the first one smaller. */
+function properPair(rng, q) {
+  let p = rng.int(1, q - 1);
+  while (gcd(p, q) > 1) p -= 1;
+  return p;
+}
+
+function serGeometric(rng) {
+  const [a, q, start, sign] = [rng.int(1, 9), rng.int(2, 6), rng.int(0, 2), rng.pick([1, 1, -1])];
+  const p = properPair(rng, q);
+  const r = frac(sign * p, q);
+  const first = [a * (sign * p) ** start, q ** start];
+  const [n, d] = [first[0] * q, first[1] * (q - sign * p)];
+  const divided = f(`${frac(...first)} : (1 ${sign > 0 ? '-' : '+'} ${frac(p, q)}) = ${frac(n, d)}`);
+  const why = `It's geometric with the factor ${f(r)}, and the first term is ${f(frac(...first))}: ${divided}.`;
+  const wrong = [[a * q, q - sign * p], [a * q, q + sign * p], first, [n * p, d * q]];
+  return fractionOf(WORTH, series(`${inFront(a)}\\left(${r}\\right)^k`, start), n, d, wrong, why);
+}
+
+function serTelescope(rng) {
+  const [c, gap, start] = [rng.int(1, 9), rng.int(1, 3), rng.int(1, 4)];
+  const left = Array.from({ length: gap }, (_, j) => start + j);
+  const all = product(left);
+  const [n, d] = [c * sum(left.map((v) => all / v)), all * gap];
+  const parts = f(`${over(1, 'k')} - ${over(1, `k + ${gap}`)}`);
+  const kept = f(left.map((v) => (v === 1 ? '1' : over(1, v))).join(' + '));
+  const why = `Up to the factor ${f(frac(c, gap))}, each term is ${parts}. Nearly everything cancels, and ${kept} is left.`;
+  const wrong = [
+    [n * gap, d],
+    [c, gap],
+    [c, start * (start + gap)],
+    [n, d * 2],
+  ];
+  return fractionOf(WORTH, series(over(c, `k(k + ${gap})`), start), n, d, wrong, why);
+}
+
+function serPartial(rng) {
+  const [a, kind, n] = [rng.int(1, 6), rng.int(0, 2), rng.int(2, 4)];
+  const term = over(a, ['k', '2^k', 'k^2'][kind]);
+  const values = Array.from({ length: n }, (_, i) => [i + 1, 2 ** (i + 1), (i + 1) ** 2][kind]);
+  const d = product(values);
+  const top = sum(values.map((v) => (a * d) / v));
+  const last = values[n - 1];
+  const why = `Add the first ${n} terms: ${f(values.map((v) => (v === 1 ? String(a) : over(a, v))).join(' + '))}.`;
+  const wrong = [
+    [a, last],
+    [top - (a * d) / last, d],
+    [top * 2, d],
+    [a * n, last],
+  ];
+  return fractionOf(`What is the partial sum ${f(`s_${n}`)} of this series?`, series(term), top, d, wrong, why);
+}
+
+function serSums(rng) {
+  const [a, b, c] = [rng.int(1, 9), rng.int(0, 9), rng.int(1, 6)];
+  let d = rng.int(1, 9);
+  if (a * d === b * c) d += 1; // all the sums would be the same
+  const far = f(tall(poly([a, 0], 'n'), poly([c, 0], 'n')));
+  const why = `The value of a series is the limit of its partial sums. Far out, only ${far} counts.`;
+  const wrong = [
+    [a + b, c + d],
+    [b, d],
+    [c, a],
+    [0, 1],
+  ];
+  const ask = 'These are the partial sums of a series. What does the series add up to?';
+  return fractionOf(ask, `s_n = ${tall(poly([a, b], 'n'), poly([c, d], 'n'))}`, a, c, wrong, why);
+}
+
+/** `ak^n + b` */
+const highAndLow = (a, n, b) => poly([a, ...Array(n - 1).fill(0), b], 'k');
+const powerOfK = (n) => (n === 1 ? 'k' : `k^${n}`);
+
+function serLike(rng) {
+  const [m, a, b, c, d] = [rng.int(0, 3), rng.int(1, 6), rng.int(1, 9), rng.int(1, 6), rng.int(1, 9)];
+  const p = rng.int(1, 4);
+  const n = m + p;
+  const given = tall(m ? highAndLow(a, m, b) : b, highAndLow(c, n, d));
+  const says = p > 1 ? 'converges, because p is larger than 1' : 'diverges, because p is not larger than 1';
+  const above = m ? f(powerOfK(m)) : 'a number';
+  const why = `Only the highest powers count: ${above} above and ${f(powerOfK(n))} below. So the series ${says}.`;
+  const ask = `Far out, these terms behave like a number times ${f(over(1, 'k^p'))}. What is p?`;
+  return whole(ask, series(given), p, without([n, m, n + m, -p], p), why);
+}
+
+function serRatio(rng) {
+  let a = rng.int(1, 9);
+  const [b, m] = [rng.int(2, 9), rng.int(0, 5)];
+  if (a === b) a += 1;
+  const up = m ? powerOfK(m) : '';
+  const powers = a === 1 ? '' : `${a}^k`;
+  const top = up && powers ? `${up} ${DOT} ${powers}` : up || powers || '1';
+  const says = a < b ? 'less than 1, so the series converges' : 'more than 1, so the series diverges';
+  const start = `The powers with the exponent ${f('k')} leave ${f(frac(a, b))}.${up ? ` The quotient from ${f(up)} goes to 1.` : ''}`;
+  const wrong = [
+    [b, a],
+    [1, 1],
+    [0, 1],
+    [a * (m + 1), b],
+    [1, b],
+  ];
+  const ask = `Where does the quotient of two terms in a row, ${f(tall('a_{k+1}', 'a_k'))}, go?`;
+  return fractionOf(ask, series(tall(top, `${b}^k`)), a, b, wrong, `${start} That's ${says}.`);
+}
+
+function serRoot(rng) {
+  const [a, b] = [rng.int(1, 9), nonzero(rng, -5, 5)];
+  let c = rng.int(1, 9);
+  const d = rng.int(1, 9);
+  if (a === c) c += 1;
+  const says = a < c ? 'less than 1, so the series converges' : 'more than 1, so the series diverges';
+  const inside = tall(poly([a, b], 'k'), poly([c, d], 'k'));
+  const why = `The root takes the exponent away, and ${f(inside)} goes to ${f(frac(a, c))}. That's ${says}.`;
+  const wrong = [
+    [c, a],
+    [b, d],
+    [1, 1],
+    [0, 1],
+    [a + b, c + d],
+  ];
+  return fractionOf(`Where does the ${f('k')}th root of the terms go?`, series(`\\left(${inside}\\right)^k`, 6), a, c, wrong, why);
+}
+
+function serError(rng) {
+  const a = rng.int(1, 5);
+  let b = rng.int(1, 4);
+  const [power, n] = [rng.int(1, 2), rng.int(3, 12)];
+  if (gcd(a, b) > 1) b = 1;
+  const below = poly([a, b], 'k');
+  const out = (k) => (a * k + b) ** power;
+  const start = 'The signs take turns and the terms shrink, so the error is smaller than the first term you leave out.';
+  const why = `${start} That's the one with ${f(`k = ${n}`)}: ${f(over(1, out(n)))}.`;
+  const given = series(tall('(-1)^k', power > 1 ? `(${below})^${power}` : below), 0);
+  const ask = `You stop this series after ${n} terms. The error is smaller than which number? Give the best one you can be sure of.`;
+  const wrong = [
+    [1, out(n - 1)],
+    [1, out(n + 1)],
+    [1, n],
+    [1, 2 * out(n)],
+  ];
+  return fractionOf(ask, given, 1, out(n), wrong, why);
+}
+
+const CUBE_ROOT = '\\sqrt[3]{k}';
+
+/** Terms that behave in one of the four ways, and why they do. */
+const SURE = [
+  (shape, a, b, c, turns) => {
+    const [term, why] = [
+      () => [over(a, `k^${b}`), `${f(over(1, `k^${b}`))} is a p-series with p = ${b}, and that's more than 1`],
+      () => [tall(`${b}^k`, 'k!'), `The quotient of two terms in a row is ${f(tall(b, 'k + 1'))}, and that goes to 0`],
+      () => [tall(`k^${b}`, `${c + 1}^k`), `The quotient of two terms in a row goes to ${f(over(1, c + 1))}, and that's less than 1`],
+      () => [tall(a, `k^2 + ${c}`), `The terms behave like ${f(over(a, 'k^2'))}, a p-series with p = 2`],
+    ][shape]();
+    return [term, `${why}.${turns ? " The signs don't matter for that." : ''}`];
+  },
+  (shape, a, b, c) => {
+    const [term, like] = [
+      [over(a, poly([b, c], 'k')), 'k'],
+      [over(a, '\\sqrt{k}'), '\\sqrt{k}'],
+      [tall('k', `k^2 + ${c}`), 'k'],
+      [over(a, CUBE_ROOT), CUBE_ROOT],
+    ][shape];
+    const start = 'The signs take turns, and the sizes fall to 0. So it converges.';
+    return [term, `${start} But without the signs, the terms behave like ${f(over(1, like))}, and that diverges.`];
+  },
+  (shape, a, b, c) => {
+    const [term, to] = [
+      [tall(poly([a, b], 'k'), poly([b, c], 'k')), `go to ${f(frac(a, b))}`],
+      [`\\left(${over(b + 1, b)}\\right)^k`, 'grow without end'],
+      [tall(`${b}^k`, `k^${b}`), 'grow without end'],
+      [`\\sqrt[k]{${a + 1}}`, 'go to 1'],
+    ][shape];
+    return [term, `The sizes of the terms ${to}. They would have to go to 0.`];
+  },
+  (shape, a, b, c) => {
+    const [term, like] = [
+      [over(a, poly([b, c], 'k')), 'k'],
+      [over(a, '\\sqrt{k}'), '\\sqrt{k}'],
+      [tall('k', poly([b, 0, c], 'k')), 'k'],
+      [tall('\\sqrt{k}', `k + ${c}`), '\\sqrt{k}'],
+    ][shape];
+    return [term, `The terms go to 0, but too slowly. They behave like ${f(over(1, like))}, a p-series in which p is not more than 1.`];
+  },
+];
+
+function serSure(rng) {
+  const [kind, a, b, c] = [rng.int(0, 3), rng.int(1, 9), rng.int(2, 6), rng.int(1, 9)];
+  const [shape, some] = [rng.int(0, 3), rng.int(0, 1)];
+  const turns = kind === 1 || (some === 1 && kind !== 3);
+  const [term, why] = SURE[kind](shape, a, b, c, turns);
+  let given = turns ? `(-1)^k ${term}` : term;
+  if (turns && term.startsWith('\\frac{1}')) given = term.replace('\\frac{1}', '\\frac{(-1)^k}');
+  return {
+    prompt: `What is true for this series?\n\n${f(series(given))}`,
+    right: SERIES_ENDS[kind],
+    wrong: SERIES_ENDS.filter((_, i) => i !== kind),
+    why,
+  };
+}
+
+const centered = (c) => (c === 0 ? 'x' : `(${poly([1, 0 - c])})`);
+
+function serRadius(rng) {
+  const [c, r, m, up] = [rng.int(-6, 6), rng.int(2, 9), rng.int(-2, 2), rng.int(0, 1)];
+  const top = [`${centered(c)}^k`];
+  const below = [];
+  (up ? top : below).unshift(`${r}^k`);
+  if (m) (m > 0 ? top : below).unshift(powerOfK(abs(m)));
+  const above = top.join(` ${DOT} `);
+  const given = below.length ? tall(above, below.join(` ${DOT} `)) : above;
+  const [n, d] = up ? [1, r] : [r, 1];
+  const size = `|${poly([1, 0 - c])}|`;
+  const far = f(up ? `${r}${size}` : tall(size, r));
+  const why = `The quotient of two terms in a row goes to ${far}. It has to be less than 1.${m ? " The powers of k don't change that." : ''}`;
+  const wrong = [
+    [d, n],
+    [r + c, 1],
+    [1, 1],
+    [2 * n, d],
+    [abs(c), 1],
+  ];
+  return fractionOf('What is the radius of convergence?', series(given), n, d, wrong, why);
+}
+
+function serInterval(rng) {
+  const [c, r, m, turns] = [rng.int(-6, 6), rng.int(1, 6), rng.int(0, 2), rng.int(0, 1)];
+  const [low, high] = [c - r, c + r];
+  const below = [...(m ? [powerOfK(m)] : []), ...(r > 1 ? [`${r}^k`] : [])].join(` ${DOT} `);
+  const top = `${turns ? '(-1)^k ' : ''}${centered(c)}^k`;
+  const [left, right] = [[0, 0], turns ? [0, 1] : [1, 0], [1, 1]][m];
+  const out = (p, q, sign) => `${low} ${p ? sign : '<'} x ${q ? sign : '<'} ${high}`;
+  const shown = (p, q) => out(p, q, '\\le');
+  const wrong = [shown(0, 0), shown(0, 1), shown(1, 0), shown(1, 1)];
+  const closed = `At ${f(turns ? high : low)} the signs take turns, so that end belongs to it. At the other end, it's the harmonic series.`;
+  const both = `At both ends, the sizes are ${f(over(1, 'k^2'))}, so both belong to it.`;
+  const why = `The center is ${f(c)} and the radius is ${r}. ${["At both ends, the terms don't go to 0.", closed, both][m]}`;
+  const ask = `For which ${f('x')} does this series converge?`;
+  const best = shown(left, right);
+  return math(ask, series(below ? tall(top, below) : top), best, out(left, right, '<='), without(wrong, best), why);
+}
+
+function serFunction(rng) {
+  const [c, square, turns] = [rng.int(1, 9), rng.int(1, 2), rng.int(0, 1)];
+  let m = rng.int(0, 2);
+  if (c === 1 && m === 0) m = 1;
+  const up = `${c === 1 ? '' : `${c}^k `}x^{${poly([square, m], 'k')}}`;
+  const top = ['1', 'x', 'x^2'][m];
+  const inside = term(c, square);
+  const [sign, other] = turns ? ['+', '-'] : ['-', '+'];
+  const right = (s, t, i) => tall(t, `1 ${s} ${i}`);
+  const why = `It's geometric. The first term is ${f(top)} and the factor is ${f(`${turns ? '-' : ''}${inside}`)}.`;
+  const wrong = [right(other, top, inside), right(sign, m ? '1' : 'x', inside), right(sign, top, term(c + 1, square)), right(sign, top, term(c, 3 - square))];
+  const given = series(`${turns ? '(-1)^k ' : ''}${up}`, 0);
+  return math('Which function is this, close to 0?', given, right(sign, top, inside), `${top}/(1 ${sign} ${inside})`, wrong, why);
+}
+
+function serKnown(rng) {
+  const kind = rng.int(0, 3);
+  let a = rng.int(2, 9);
+  if (kind === 0) {
+    a *= rng.pick([1, -1]);
+    const wrong = [`e^{${-a}}`, `${a}e`, `e^{${a}} - 1`, `\\ln ${abs(a)}`];
+    const given = tall(a > 0 ? `${a}^k` : `(${a})^k`, 'k!');
+    return math(WORTH, series(given, 0), `e^{${a}}`, a > 0 ? `e^${a}` : `e^(${a})`, wrong, `It's the series of ${f('e^x')}, with ${f(`x = ${a}`)}.`);
+  }
+  if (kind === 3) {
+    const right = `\\ln ${frac(a, a - 1)}`;
+    const wrong = [`\\ln ${a}`, `\\ln ${frac(a + 1, a)}`, `e^{${frac(1, a)}}`, `-${right}`];
+    const why = `It's the series of ${f('-\\ln(1 - x)')}, with ${f(`x = ${over(1, a)}`)}.`;
+    return math(WORTH, series(over(1, `k ${DOT} ${a}^k`)), right, `ln(${a}/${a - 1})`, wrong, why);
+  }
+  const [name, other, up, long, which] = kind === 1 ? ['cos', 'sin', '2k', 'cosine', 'even'] : ['sin', 'cos', '2k + 1', 'sine', 'odd'];
+  const given = tall(`(-1)^k ${DOT} ${a}^{${up}}`, `(${up})!`);
+  const why = `Only ${which} powers and factorials, with signs that take turns: it's the ${long} of ${a}.`;
+  const wrong = [`\\${other} ${a}`, `-\\${name} ${a}`, `e^{${-a}}`, `\\${name} ${a * a}`];
+  return math(WORTH, series(given, 0), `\\${name} ${a}`, `${name}(${a})`, wrong, why);
+}
+
+function serWeighted(rng) {
+  const [a, q] = [rng.int(1, 9), rng.int(2, 7)];
+  const p = properPair(rng, q);
+  const rule = f(`\\sum k x^k = ${tall('x', '(1 - x)^2')}`);
+  const end = a > 1 ? `, and multiply by ${a}.` : '.';
+  const why = `The derivative of the geometric series gives ${rule}. Put in ${f(`x = ${frac(p, q)}`)}${end}`;
+  const wrong = [
+    [a * q, q - p],
+    [a * p, q - p],
+    [a * q * q, (q - p) ** 2],
+    [a * p, (q - p) ** 2],
+  ];
+  return fractionOf(WORTH, series(`${inFront(a)}k \\left(${frac(p, q)}\\right)^k`), a * p * q, (q - p) ** 2, wrong, why);
+}
+
+function serFront(rng) {
+  const [kind, a] = [rng.int(0, 4), rng.int(1, 5)];
+  let n = rng.int(2, 5);
+  if (kind === 1) n = 2 * rng.int(1, 2) + 1;
+  if (kind === 2) n = 2 * rng.int(1, 2);
+  const x = `${inFront(a)}x`;
+  const [size, turn] = [a ** n, n === 2 || n === 3 ? -1 : 1];
+  const [given, top, bottom, rule] = [
+    [`e^{${x}}`, size, factorial(n), 'e^u = 1 + u + \\frac{u^2}{2!} + \\frac{u^3}{3!} + \\dots'],
+    [`\\sin ${x}`, turn * size, factorial(n), '\\sin u = u - \\frac{u^3}{3!} + \\frac{u^5}{5!} - \\dots'],
+    [`\\cos ${x}`, turn * size, factorial(n), '\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots'],
+    [`\\ln(1 + ${x})`, (n % 2 ? 1 : -1) * size, n, '\\ln(1 + u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots'],
+    [over(1, `1 + ${x}`), (n % 2 ? -1 : 1) * size, 1, '\\frac{1}{1 + u} = 1 - u + u^2 - u^3 + \\dots'],
+  ][kind];
+  const why = `${f(rule)}${a > 1 ? `, with ${f(`u = ${x}`)}.` : ', with x for u.'}`;
+  const wrong = [
+    [-top, bottom],
+    [top, bottom * n],
+    [1, bottom],
+    [a, bottom],
+    [top, 1],
+  ];
+  const ask = `This function is written as a power series around 0. Which number stands in front of ${f(`x^${n}`)}?`;
+  return fractionOf(ask, given, top, bottom, wrong, why);
+}
+
+/** A term for the end of a sum: `- 3x`. Without anything before it, it's `-3x`. */
+function joined(k, what, more) {
+  const size = `${inFront(abs(k))}${what}`;
+  return more ? `${k < 0 ? '-' : '+'} ${size}` : `${k < 0 ? '-' : ''}${size}`;
+}
+
+function joinedOver([top, bottom], more) {
+  const [n, d] = lowest(top, bottom);
+  const size = d === 1 ? term(abs(n), 2) : tall(term(abs(n), 2), d);
+  return more ? `${n < 0 ? '-' : '+'} ${size}` : `${n < 0 ? '-' : ''}${size}`;
+}
+
+function serCopy(rng) {
+  const [kind, a] = [rng.int(0, 4), nonzero(rng, -4, 4)];
+  const [size, square] = [term(abs(a), 1), a * a];
+  const [given, second, first, zero] = [
+    [`e^{${term(a, 1)}}`, [square, 2], a, 1],
+    [`\\cos ${size}`, [-square, 2], 0, 1],
+    [`\\ln(${poly([a, 1])})`, [-square, 2], a, 0],
+    [over(1, `1 ${a > 0 ? '-' : '+'} ${size}`), [square, 1], a, 1],
+    [`\\sqrt{1 ${a < 0 ? '-' : '+'} ${2 * abs(a)}x}`, [-square, 2], a, 1],
+  ][kind];
+  const [top, bottom] = second;
+  const out = (c, b, s) => [...(c ? [c] : []), ...(b ? [joined(b, 'x', c !== 0)] : []), joinedOver(s, c !== 0 || b !== 0)].join(' ');
+  const wrong = [
+    out(zero, first, [-top, bottom]),
+    out(zero, first, [2 * top, bottom]),
+    out(zero, 0 - first || 1, second),
+    out(1 - zero, first, second),
+    out(zero, first, [top, 2 * bottom]),
+  ];
+  const start = `At 0, the function is ${zero}, its slope is ${first}, and its second derivative is ${frac(2 * top, bottom)}.`;
+  const right = out(zero, first, second);
+  const accept = right.replace(/\\frac\{(.+)\}\{(.+)\}/, '$1/$2');
+  const why = `${start} The last one is divided by ${f('2!')}.`;
+  return math('What is the Taylor polynomial of degree 2 at 0?', given, right, accept, wrong, why);
+}
+
+function serCenter(rng) {
+  const [c, zero, first, half] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -5, 5)];
+  const base = `(${poly([1, -c])})`;
+  const out = (s, b) => `${zero} ${joined(first, b, true)} ${joined(s, `${b}^2`, true)}`;
+  const right = out(half, base);
+  const given = `f(${c}) = ${zero}, \\quad f'(${c}) = ${first}, \\quad f''(${c}) = ${2 * half}`;
+  const why = `Divide the second derivative by ${f('2!')}. The powers are powers of ${f(poly([1, -c]))}, the distance from the center.`;
+  const wrong = [out(2 * half, base), out(half, 'x'), out(half, `(${poly([1, c])})`), out(-half, base)];
+  return math(`What is the Taylor polynomial of degree 2 at ${f(c)}?`, given, right, right, wrong, why);
+}
+
+function serBack(rng) {
+  const cs = Array.from({ length: 4 }, () => nonzero(rng, -9, 9));
+  const n = rng.int(2, 3);
+  const right = cs[n] * factorial(n);
+  const given = `f(x) = ${cs[0]} ${joined(cs[1], 'x', true)} ${joined(cs[2], 'x^2', true)} ${joined(cs[3], 'x^3', true)} + \\dots`;
+  const ask = `This is how the power series of a function starts. What is ${f(`f${"'".repeat(n)}(0)`)}?`;
+  const start = `The number in front of ${f(`x^${n}`)} is the derivative divided by ${f(`${n}!`)}.`;
+  const why = `${start} So multiply: ${f(`${cs[n]} ${DOT} ${factorial(n)} = ${right}`)}.`;
+  return whole(ask, given, right, without([cs[n], n > 2 ? cs[n] * n : cs[1], -right, cs[n] * factorial(n + 1)], right), why);
+}
+
+function serNear(rng) {
+  const [kind, a] = [rng.int(0, 4), rng.int(1, 6)];
+  const x = `${inFront(a)}x`;
+  const inside = a === 1 ? 'x' : `(${x})`;
+  const [top, m, n, d, below] = [
+    [`e^{${x}} - 1 - ${x}`, 2, a * a, 2, '2!'],
+    [`1 - \\cos ${x}`, 2, a * a, 2, '2!'],
+    [`${x} - \\sin ${x}`, 3, a ** 3, 6, '3!'],
+    [`\\ln(1 + ${x}) - ${x}`, 2, -a * a, 2, '2'],
+    [`${x} - \\arctan ${x}`, 3, a ** 3, 3, '3'],
+  ][kind];
+  const left = f(`${n < 0 ? '-' : ''}${tall(`${inside}^${m}`, below)}`);
+  const why = `Put in the series. The first term that doesn't cancel above is ${left}, and close to 0 it decides.`;
+  const wrong = [
+    [-n, d],
+    [a, d],
+    [n, 1],
+    [0, 1],
+    [n, 2 * d],
+  ];
+  return fractionOf('What is this limit? Use a series.', lim('0', tall(top, `x^${m}`)), n, d, wrong, why);
+}
+
+function serBound(rng) {
+  const [kind, n] = [rng.int(0, 2), rng.int(2, 10)];
+  const [given, power, below, shown] = [
+    ['\\sin x \\approx x', 3, 6, '3!'],
+    ['\\cos x \\approx 1 - \\frac{x^2}{2}', 4, 24, '4!'],
+    ['\\ln(1 + x) \\approx x - \\frac{x^2}{2}', 3, 3, '3'],
+  ][kind];
+  const right = below * n ** power;
+  const next = f(tall(`x^${power}`, shown));
+  const why = `The signs of the series take turns, so the error is smaller than the next term, ${next}. Put in ${f(over(1, n))}.`;
+  const wrong = [
+    [1, below * n ** (power - 1)],
+    [1, n ** power],
+    [1, below * n],
+    [1, 2 * right],
+  ];
+  const ask = `How large can the error be at ${f(`x = ${over(1, n)}`)}? Use the first term that is left out.`;
+  return fractionOf(ask, given, 1, right, wrong, why);
+}
+
+const ANY_POWERS = [
+  [1, 2],
+  [-1, 2],
+  [1, 3],
+  [-1, 1],
+  [-2, 1],
+  [3, 2],
+  [-1, 3],
+];
+
+function serAny(rng) {
+  const [[p, q], a, n] = [rng.pick(ANY_POWERS), rng.int(1, 4), rng.int(2, 3)];
+  const factors = Array.from({ length: n }, (_, k) => p - k * q);
+  const top = product(factors) * a ** n;
+  const bottom = q ** n * factorial(n);
+  const parts = factors.map((v) => (v < 0 ? `\\left(${frac(v, q)}\\right)` : frac(v, q))).join(` ${DOT} `);
+  const more = a > 1 ? `, times ${f(`${a}^${n}`)} from the ${f(`${a}x`)}.` : '.';
+  const why = `The binomial series: ${f(tall(parts, `${n}!`))}${more}`;
+  const wrong = [
+    [-top, bottom],
+    [top * factorial(n), bottom],
+    [p * a ** n, q ** n],
+    [top, bottom * n],
+  ];
+  const ask = `This is written as a power series around 0. Which number stands in front of ${f(`x^${n}`)}?`;
+  return fractionOf(ask, `(1 + ${inFront(a)}x)^{${q > 1 ? `${p}/${q}` : p}}`, top, bottom, wrong, why);
+}
+
+const EIGHTHS = [
+  [1, 0],
+  [1, 1],
+  [0, 1],
+  [-1, 1],
+  [-1, 0],
+  [-1, -1],
+  [0, -1],
+  [1, -1],
+];
+
+function serTurn(rng) {
+  const size = rng.int(1, 9);
+  const eighths = rng.int(1, 7) * rng.pick([1, -1]);
+  const half = eighths % 2 === 0;
+  const [a, b] = EIGHTHS[mod(eighths, 8)].map((v) => size * v + 0);
+  const [n, d] = lowest(eighths, 4);
+  const top = `${n < 0 ? '-' : ''}${inFront(abs(n))}i\\pi${d === 1 ? '' : `/${d}`}`;
+  const front = half ? inFront(size) : `${inFront(size)}\\sqrt{2} \\, `;
+  const why = [`${f('e^{ix} = \\cos x + i \\sin x')} is on the unit circle, at the angle ${f(`${eighths * 45}^\\circ`)}.`];
+  if (!half) why.push(`Its parts are ${f(tall(1, `${ROOT}{2}`))} in size.`);
+  if (size > 1 || !half) why.push('Then stretch it.');
+  const wrong = [
+    [-a, -b],
+    [b, a],
+    [a, -b],
+    [-a, b],
+  ];
+  return complex('Write this without an exponent.', `${front}e^{${top}}`, [a, b], wrong, why.join(' '));
+}
+
+function serBounce(rng) {
+  const [h, q] = [rng.int(1, 12), rng.int(2, 6)];
+  const p = properPair(rng, q);
+  const [n, d] = [h * (q + p), q - p];
+  const all = f(`${h} + 2 ${DOT} ${tall(frac(h * p, q), `1 - ${frac(p, q)}`)}`);
+  const start = `A ball falls from a height of ${h} m. After every bounce, it reaches ${f(frac(p, q))} of the height before.`;
+  const near = [
+    [h * q, d],
+    [n + h * q, d],
+    [2 * h * q, d],
+    [h * p, d],
+    [n + 1, d],
+    [n + 2, d],
+  ];
+  return {
+    prompt: `${start} How many meters does it travel in all?`,
+    right: f(frac(n, d)),
+    accept: [slash(n, d)],
+    match: 'math',
+    form: 'simplest',
+    wrong: near.map((w) => f(frac(...w))),
+    why: `It falls ${h} m once. All other heights come twice, up and down: ${all}.`,
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -5849,6 +6367,29 @@ export const KINDS = Object.freeze({
   'itg-rope': kind('integration', 'Lengths and work', 'intermediate', itgRope),
   'itg-balance': kind('integration', 'Balance and polar areas', 'intermediate', itgBalance),
   'itg-polar': kind('integration', 'Balance and polar areas', 'intermediate', itgPolar),
+  'ser-partial': kind('series', 'Sums without an end', 'entry', serPartial),
+  'ser-sums': kind('series', 'Sums without an end', 'entry', serSums),
+  'ser-geometric': kind('series', 'Sums without an end', 'entry', serGeometric),
+  'ser-telescope': kind('series', 'Sums without an end', 'intermediate', serTelescope),
+  'ser-bounce': kind('series', 'Sums without an end', 'intermediate', serBounce),
+  'ser-like': kind('series', 'Does it converge?', 'entry', serLike),
+  'ser-ratio': kind('series', 'Does it converge?', 'entry', serRatio),
+  'ser-root': kind('series', 'Does it converge?', 'entry', serRoot),
+  'ser-sure': kind('series', 'Does it converge?', 'intermediate', serSure, false),
+  'ser-error': kind('series', 'Does it converge?', 'intermediate', serError),
+  'ser-radius': kind('series', 'Power series', 'entry', serRadius),
+  'ser-interval': kind('series', 'Power series', 'intermediate', serInterval),
+  'ser-function': kind('series', 'Power series', 'intermediate', serFunction),
+  'ser-weighted': kind('series', 'Power series', 'intermediate', serWeighted),
+  'ser-copy': kind('series', 'Taylor series', 'entry', serCopy),
+  'ser-center': kind('series', 'Taylor series', 'entry', serCenter),
+  'ser-back': kind('series', 'Taylor series', 'entry', serBack),
+  'ser-front': kind('series', 'Taylor series', 'intermediate', serFront),
+  'ser-known': kind('series', 'Taylor series', 'intermediate', serKnown),
+  'ser-near': kind('series', 'What series are for', 'intermediate', serNear),
+  'ser-bound': kind('series', 'What series are for', 'intermediate', serBound),
+  'ser-any': kind('series', 'What series are for', 'intermediate', serAny),
+  'ser-turn': kind('series', 'What series are for', 'intermediate', serTurn),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

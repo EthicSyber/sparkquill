@@ -1221,6 +1221,15 @@ arclength(cosh(x), 0, 1) | arclength(2x^(3/2)/3, 0, 3) | arclength(cos(t), sin(t
 centroid(4 - x^2, 0) | centroid(x, x^2) | centroid(x^2, 0, 2) | polararea(1 + cos(t), 0, 2pi) | polararea(2cos(t), 0, pi)
 integrate(1/x^2, 1, inf) | integrate(1/x, 1, inf) | integrate(1/sqrt(x), 0, 1) | integrate(1/(x*ln(x)^2), e, inf) | integrate(x*(x - ln(x))) | integrate(tan(x)^4) | integrate(sin(x)^2/cos(x)^2)
 limit(1/ln(x), x, inf) | limit(1/tan(x), x, pi/2) | sinh(-1) | tanh(-x) | cosh(-x)
+converges(1/n^2) | converges(1/n) | converges((-1)^n/n) | converges(n^2/2^n) | converges(n!/n^n) | converges(1/(n*ln(n)), n, 2) | converges((n/(2n+1))^n) | converges(sin(n)/n^2) | converges(n/(n+1))
+converges(sin(n)/n) | converges(x^n) | converges(1/(n^2-4)) | converges(sqrt(n+1) - sqrt(n)) | converges(1 - cos(1/n)) | converges((1+1/n)^(-n^2)) | converges(0*n)
+interval((x-2)^n/(n*3^n), n, x) | interval(x^n/n!, n, x, 0) | interval(n!*x^n, n, x) | interval((2x+1)^n/sqrt(n), n, x) | interval(x^(2n)/4^n, n, x, 0) | interval(n, n, x) | interval(sin(x)^n, n, x)
+partialsums(1/n^2, n, 1, 10) | partialsums((-1)^n/n!, n, 0, 8) | partialsums(1/n, n, 1, 100) | partialsums(n, n, 1, 500) | partialsums(x^n, n, 1, 5)
+sum(1/n^2, n, 1, inf) | sum(1/n^4, n, 3, inf) | sum(1/n^3, n, 1, inf) | sum(1/(n*(n+1)), n, 1, inf) | sum((-1)^n/(2n+1), n, 0, inf) | sum(n^2/n!, n, 0, inf) | sum(n/2^n, n, 1, inf) | sum((-1)^n/(2n)!, n, 0, inf)
+sum(x^n/n!, n, 0, inf) | sum(x^n/n, n, 1, inf) | sum(n*x^n, n, 1, inf) | sum(1/((2n+1)*4^n), n, 0, inf) | sum(sin(n)/n^2, n, 1, inf) | sum(x^n/n^2, n, 1, inf) | sum(n^2*e^(-n), n, 1, inf)
+taylor(sin(x), 0, 5) | taylor(ln(x), 1, 4) | taylor(e^x, 0, 0) | taylorerror(sin(x), 0, 5, 1) | taylorerror(e^x, 0, 3, 1/2) | taylorerror(a*x, 0, 1, 1)
+powerseries(e^x) | powerseries(x*e^(-x^2), 0) | powerseries(sin(x)/x) | powerseries(ln(x), 2) | powerseries(1/x, 2) | powerseries(1/(1+x^2)) | powerseries(x^2/(3-x)^2) | powerseries(e^x*sin(x)) | powerseries(x^2)
+limit(n!/n^n, n, inf) | limit(-n!, n, inf) | limit((-2)^n/n!, n, inf) | limit((-1)^n*2^n, n, inf) | limit(a^n/n!, n, inf) | e^(i*pi/3) | 3e^(i*pi/4) | e^(-i*pi/2) | e^(i*pi/7) | product(k/(k+1), k, 1, n)
 """
 
 #: (typed, right, form, tolerance)

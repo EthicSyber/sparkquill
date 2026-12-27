@@ -4,7 +4,7 @@ summary: "How fast, and how much? Two questions, a few short rules, and the math
 project: rockets, cooling coffee, and the shape of everything that moves
 school: Mathematics
 order: 105
-decks: [derivatives, derivatives-at-work, integrals, integrals-at-work]
+decks: [derivatives, derivatives-at-work, integrals, integrals-at-work, series]
 quiz: calculus-quiz
 tags: [calculus]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 Do the practice problems on paper. Derivatives are like scales on a piano: after fifty of them, your hand knows the way, and your head is free for the real question.
 
-The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves. `byparts` integrates by parts, `simpson` measures an area without a formula, and `volume`, `shells`, `arclength` and `centroid` measure solids, curves and balance points.
+The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves. `byparts` integrates by parts, `simpson` measures an area without a formula, and `volume`, `shells`, `arclength` and `centroid` measure solids, curves and balance points. `converges` tests a series, `interval` finds where a power series works, and `taylor` and `powerseries` turn functions into polynomials, with or without an end.
 
-After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes), [Endless integrals](/decks/generate:integrals) and [Endless integration](/decks/generate:integration) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work), [Integrals](/decks/integrals) and [Integrals at work](/decks/integrals-at-work) decks you type your answers.
+After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes), [Endless integrals](/decks/generate:integrals), [Endless integration](/decks/generate:integration) and [Endless series](/decks/generate:series) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work), [Integrals](/decks/integrals), [Integrals at work](/decks/integrals-at-work) and [Series](/decks/series) decks you type your answers.
 
 ## The path
 
@@ -110,6 +110,27 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 | CA58 | Around the pole, the pieces are triangles |
 | CA59 | Cut, describe one piece, add up |
 
+### Unit 5: Series
+
+| Lesson | The new idea |
+|---|---|
+| CA60 | An endless sum is the limit of its partial sums |
+| CA61 | Terms that don't vanish rule a sum out |
+| CA62 | A sum is an area made of steps |
+| CA63 | Compare a series with one you know |
+| CA64 | Signs that take turns help a series settle |
+| CA65 | Divide each term by the one before |
+| CA66 | Look at the term, and it names its test |
+| CA67 | A series with x in it is a function on an interval |
+| CA68 | Slopes and areas, term by term, give new series |
+| CA69 | A polynomial copies value, slope and bend |
+| CA70 | The copy without an end is the function itself |
+| CA71 | The next derivative limits the error |
+| CA72 | Put in, multiply and integrate instead of differentiating |
+| CA73 | Pascal's triangle works for any exponent |
+| CA74 | An imaginary exponent turns |
+| CA75 | Does it converge, and what does it add up to? |
+
 ### What comes next
 
-Unit 5 adds up endless lists of numbers, and turns functions into polynomials that never stop. Then come equations about change.
+Unit 6 is about equations that say how something changes, and leave you to find out what it is.

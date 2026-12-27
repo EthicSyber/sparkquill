@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.53.0] - 2026-12-27
+
+### Added
+
+- **Calculus, unit 5: series**, with 16 lessons, CA60 to CA75: partial sums, terms that have to vanish, the integral test, comparing, alternating signs, the ratio and the root test, choosing a test, power series, new series from the geometric one, Taylor polynomials and Taylor series, how good they are, new series from old, the binomial series, Euler's formula, and a review.
+- **Series**, a deck of 63 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless series**: twenty-three kinds of questions with new numbers on every run, on the site and with `sparkquill generate series`.
+- **New math tools**: `converges` says whether a series settles, with the test that shows it, `interval` finds the x for which a power series does, `partialsums` lists the first sums, `powerseries` writes a function as a sum without an end, and `taylorerror` measures how far a Taylor polynomial is off, and how far it can be. Each one explains its steps.
+- `sum` knows many more sums without an end, such as `sum(1/n^2, n, 1, inf)`, `sum(x^n/n!, n, 0, inf)` and `sum((-1)^n/(2n + 1), n, 0, inf)`. If there is none, it says why.
+- `taylor` shows the table of derivatives that the polynomial is made from.
+- Powers of e with an imaginary exponent are worked out when the angle is a well-known one: `e^(i*pi/3)` is `1/2 + i*sqrt(3)/2`.
+
+### Fixed
+
+- `limit(n!/n^n, n, inf)` said that there is no limit, although it is 0. Limits far out now compare how fast powers, exponentials, factorials and `n^n` grow.
+
+### Changed
+
+- Sums and products are drawn with their signs, Σ and Π, and with where they start and end.
+
 ## [2.52.0] - 2026-12-27
 
 ### Added
@@ -2809,7 +2829,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.52.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.53.0...HEAD
+[2.53.0]: https://github.com/EthicSyber/sparkquill/compare/v2.52.0...v2.53.0
 [2.52.0]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...v2.52.0
 [2.51.0]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...v2.51.0
 [2.50.0]: https://github.com/EthicSyber/sparkquill/compare/v2.49.0...v2.50.0

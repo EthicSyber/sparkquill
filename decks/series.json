@@ -1,0 +1,768 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "series",
+  "title": "Series",
+  "description": "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and what happens when an exponent is imaginary. You type every answer, and it's compared as math.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "sums-third",
+      "type": "command",
+      "prompt": "What's the partial sum $`s_3`$ of $`\\sum_{k=1}^{\\infty} \\dfrac{1}{k^2}`$?",
+      "accept": [
+        "49/36"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "$`1 + \\frac{1}{4} + \\frac{1}{9}`$"
+    },
+    {
+      "id": "sums-limit",
+      "type": "command",
+      "prompt": "The partial sums of a series are $`s_n = \\dfrac{5n - 1}{2n + 3}`$. What does it add up to?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "The value is the limit of the partial sums, and only $`\\frac{5n}{2n}`$ counts far out."
+    },
+    {
+      "id": "sums-term",
+      "type": "command",
+      "prompt": "The partial sums of a series are $`s_n = 4 - \\dfrac{4}{n + 1}`$. What's its third term, $`a_3`$?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`a_3 = s_3 - s_2 = 3 - \\frac{8}{3}`$"
+    },
+    {
+      "id": "sums-geometric",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{6}{3^k}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "The first term is 2 and the factor is $`\\frac{1}{3}`$: $`\\frac{2}{1 - 1/3}`$."
+    },
+    {
+      "id": "sums-signs",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=0}^{\\infty} \\left(-\\dfrac{3}{4}\\right)^k`$?",
+      "accept": [
+        "4/7"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{1 + 3/4}`$"
+    },
+    {
+      "id": "sums-telescope",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{4}{k(k + 2)}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\left(\\frac{1}{k} - \\frac{1}{k + 2}\\right)`$, so $`2\\left(1 + \\frac{1}{2}\\right)`$ is left."
+    },
+    {
+      "id": "sums-late",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=5}^{\\infty} \\dfrac{1}{k(k + 1)}`$?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{k} - \\frac{1}{k + 1}`$, and only the first number stays."
+    },
+    {
+      "id": "sums-two",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{2^k + 3^k}{6^k}`$?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "Two geometric series: $`\\frac{1}{2} + 1`$"
+    },
+    {
+      "id": "sums-decimal",
+      "type": "command",
+      "prompt": "$`0.272727\\dots`$ is a geometric series with the first term $`0.27`$ and the factor $`0.01`$. Which fraction is it?",
+      "accept": [
+        "3/11"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{27}{99}`$"
+    },
+    {
+      "id": "sums-pill",
+      "type": "command",
+      "prompt": "You take 50 mg of a medicine every day. After a day, the body still has 20% of what was in it. In the long run, how many mg are in the body right after a dose?",
+      "accept": [
+        "125/2"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "advanced",
+      "explanation": "$`50 + 10 + 2 + \\dots = \\frac{50}{1 - 0.2}`$"
+    },
+    {
+      "id": "test-limit",
+      "type": "command",
+      "prompt": "To what number do the terms of $`\\sum_{k=1}^{\\infty} \\dfrac{3k - 1}{4k + 5}`$ go? (That's why it diverges.)",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "They would have to go to 0."
+    },
+    {
+      "id": "test-power",
+      "type": "command",
+      "prompt": "$`\\sum_{k=1}^{\\infty} \\dfrac{k + 7}{\\sqrt{k^5 + 1}}`$ behaves like $`\\sum_{k=1}^{\\infty} \\dfrac{1}{k^p}`$. What's $`p`$?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{k}{k^{5/2}}`$. It's more than 1, so the series converges."
+    },
+    {
+      "id": "test-area",
+      "type": "command",
+      "prompt": "The integral test for $`\\sum_{k=1}^{\\infty} \\dfrac{1}{k^2 + 1}`$: how large is the area $`\\int_1^{\\infty} \\dfrac{1}{x^2 + 1} \\, dx`$?",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\pi}{2} - \\frac{\\pi}{4}`$. It's finite, so the series converges."
+    },
+    {
+      "id": "test-rest",
+      "type": "command",
+      "prompt": "You add the first 20 terms of $`\\sum_{k=1}^{\\infty} \\dfrac{1}{k^4}`$. The rest is less than an integral. How large is that?",
+      "accept": [
+        "1/24000"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_{20}^{\\infty} \\frac{1}{x^4} \\, dx = \\frac{1}{3 \\cdot 20^3}`$"
+    },
+    {
+      "id": "test-compare",
+      "type": "command",
+      "prompt": "What's $`\\lim_{k \\to \\infty} \\dfrac{a_k}{b_k}`$ for $`a_k = \\dfrac{6k^2 + k}{2k^4 - 1}`$ and $`b_k = \\dfrac{1}{k^2}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "It's a number larger than 0, so both series do the same."
+    },
+    {
+      "id": "test-ratio",
+      "type": "command",
+      "prompt": "What's the limit of $`\\left|\\dfrac{a_{k+1}}{a_k}\\right|`$ for $`a_k = \\dfrac{k^3}{5^k}`$?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{5}\\left(\\frac{k + 1}{k}\\right)^3`$"
+    },
+    {
+      "id": "test-factorial",
+      "type": "command",
+      "prompt": "What's the limit of $`\\left|\\dfrac{a_{k+1}}{a_k}\\right|`$ for $`a_k = \\dfrac{(k!)^2}{(2k)!}`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{(k + 1)^2}{(2k + 1)(2k + 2)}`$, so $`\\frac{k^2}{4k^2}`$ far out."
+    },
+    {
+      "id": "test-root",
+      "type": "command",
+      "prompt": "What's the limit of $`\\sqrt[k]{a_k}`$ for $`a_k = \\left(\\dfrac{4k + 1}{9k}\\right)^k`$?",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The root takes the exponent away."
+    },
+    {
+      "id": "test-euler",
+      "type": "command",
+      "prompt": "What's the limit of $`\\left|\\dfrac{a_{k+1}}{a_k}\\right|`$ for $`a_k = \\dfrac{k^k}{k!}`$?",
+      "accept": [
+        "e"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{(k + 1)^k}{k^k} = \\left(1 + \\frac{1}{k}\\right)^k`$, which is more than 1."
+    },
+    {
+      "id": "test-left-out",
+      "type": "command",
+      "prompt": "You stop $`\\dfrac{1}{2} - \\dfrac{1}{4} + \\dfrac{1}{6} - \\dfrac{1}{8} + \\dots`$ after 9 terms. The error is smaller than which number?",
+      "accept": [
+        "1/20"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "entry",
+      "explanation": "The first term you leave out"
+    },
+    {
+      "id": "test-how-many",
+      "type": "command",
+      "prompt": "How many terms of $`\\sum_{k=1}^{\\infty} \\dfrac{(-1)^k}{k^3}`$ do you need, so that the error is surely smaller than $`\\dfrac{1}{1000}`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "The tenth term is $`\\frac{1}{1000}`$."
+    },
+    {
+      "id": "test-basel",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{(-1)^{k+1}}{k^2}`$?",
+      "accept": [
+        "pi^2/12"
+      ],
+      "match": "math",
+      "category": "Does it converge?",
+      "difficulty": "intermediate",
+      "explanation": "Take the even terms of $`\\frac{\\pi^2}{6}`$ away twice: $`\\frac{\\pi^2}{6} - 2 \\cdot \\frac{1}{4} \\cdot \\frac{\\pi^2}{6}`$"
+    },
+    {
+      "id": "range-plain",
+      "type": "command",
+      "prompt": "For which $`x`$ does $`\\sum_{k=0}^{\\infty} \\dfrac{x^k}{4^k}`$ converge? Write it like $`-1 < x \\le 3`$.",
+      "accept": [
+        "-4 < x < 4"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{|x|}{4} < 1`$, and at both ends the terms don't go to 0."
+    },
+    {
+      "id": "range-one-end",
+      "type": "command",
+      "prompt": "For which $`x`$ does $`\\sum_{k=1}^{\\infty} \\dfrac{(x - 1)^k}{k \\cdot 2^k}`$ converge? Write it like $`-1 < x \\le 3`$.",
+      "accept": [
+        "-1 <= x < 3"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "At $`-1`$ the signs take turns. At 3 it's the harmonic series."
+    },
+    {
+      "id": "range-both",
+      "type": "command",
+      "prompt": "For which $`x`$ does $`\\sum_{k=1}^{\\infty} \\dfrac{(x + 5)^k}{k^3}`$ converge? Write it like $`-1 < x \\le 3`$.",
+      "accept": [
+        "-6 <= x <= -4"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The center is $`-5`$ and the radius is 1. Both ends give a p-series with $`p = 3`$."
+    },
+    {
+      "id": "range-signs",
+      "type": "command",
+      "prompt": "For which $`x`$ does $`\\sum_{k=1}^{\\infty} \\dfrac{(-1)^k x^k}{\\sqrt{k}}`$ converge? Write it like $`-1 < x \\le 3`$.",
+      "accept": [
+        "-1 < x <= 1"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "At $`-1`$, all the signs cancel, and $`\\frac{1}{\\sqrt{k}}`$ diverges."
+    },
+    {
+      "id": "range-scaled",
+      "type": "command",
+      "prompt": "For which $`x`$ does $`\\sum_{k=1}^{\\infty} \\dfrac{(3x)^k}{k^2}`$ converge? Write it like $`-1 < x \\le 3`$.",
+      "accept": [
+        "-1/3 <= x <= 1/3"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "advanced",
+      "explanation": "$`|3x| \\le 1`$, and both ends belong to it."
+    },
+    {
+      "id": "range-radius",
+      "type": "command",
+      "prompt": "What's the radius of convergence of $`\\sum_{k=0}^{\\infty} \\dfrac{x^{2k}}{9^k}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x^2}{9} < 1`$, so $`|x| < 3`$."
+    },
+    {
+      "id": "range-factorials",
+      "type": "command",
+      "prompt": "What's the radius of convergence of $`\\sum_{k=0}^{\\infty} \\dfrac{(2k)!}{(k!)^2} x^k`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "advanced",
+      "explanation": "The quotient goes to $`4|x|`$."
+    },
+    {
+      "id": "fun-half",
+      "type": "command",
+      "prompt": "Which function is $`1 + 5x + 25x^2 + 125x^3 + \\dots`$ close to 0?",
+      "accept": [
+        "1/(1 - 5x)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "Geometric with the factor $`5x`$"
+    },
+    {
+      "id": "fun-signs",
+      "type": "command",
+      "prompt": "Which function is $`x^2 - x^5 + x^8 - x^{11} + \\dots`$ close to 0?",
+      "accept": [
+        "x^2/(1 + x^3)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The first term is $`x^2`$, and the factor is $`-x^3`$."
+    },
+    {
+      "id": "fun-derivative",
+      "type": "command",
+      "prompt": "Which function is $`\\sum_{k=1}^{\\infty} k x^k`$ close to 0?",
+      "accept": [
+        "x/(1 - x)^2"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`x`$ times the derivative of $`\\frac{1}{1 - x}`$"
+    },
+    {
+      "id": "fun-weighted",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{k}{4^k}`$?",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{(1 - x)^2}`$ at $`\\frac{1}{4}`$"
+    },
+    {
+      "id": "fun-log",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{1}{k \\cdot 5^k}`$?",
+      "accept": [
+        "ln(5/4)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`-\\ln\\left(1 - \\frac{1}{5}\\right)`$"
+    },
+    {
+      "id": "fun-front",
+      "type": "command",
+      "prompt": "Which number stands in front of $`x^4`$ in the power series of $`\\dfrac{1}{2 - x}`$ around 0?",
+      "accept": [
+        "1/32"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot \\left(\\frac{x}{2}\\right)^4`$"
+    },
+    {
+      "id": "copy-exp",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`e^{3x}`$ at 0 with the degree 2?",
+      "accept": [
+        "1 + 3x + 9x^2/2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The derivatives at 0 are 1, 3 and 9. Divide the 9 by $`2!`$."
+    },
+    {
+      "id": "copy-sine",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\sin(2x)`$ at 0 with the degree 3?",
+      "accept": [
+        "2x - 4x^3/3"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "$`2x - \\frac{(2x)^3}{3!}`$"
+    },
+    {
+      "id": "copy-root",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\sqrt{x}`$ at 9 with the degree 2?",
+      "accept": [
+        "3 + (x - 9)/6 - (x - 9)^2/216"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`f'(9) = \\frac{1}{6}`$ and $`f''(9) = -\\frac{1}{108}`$"
+    },
+    {
+      "id": "copy-log",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\ln x`$ at 1 with the degree 2?",
+      "accept": [
+        "(x - 1) - (x - 1)^2/2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "The derivatives at 1 are 1 and $`-1`$."
+    },
+    {
+      "id": "copy-cosine",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`x \\cos x`$ at 0 with the degree 5?",
+      "accept": [
+        "x - x^3/2 + x^5/24"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "Multiply each term of the cosine series by $`x`$."
+    },
+    {
+      "id": "copy-data",
+      "type": "command",
+      "prompt": "A function has $`f(0) = -1`$, $`f'(0) = 4`$, $`f''(0) = 0`$ and $`f'''(0) = 12`$. What's its Taylor polynomial at 0 with the degree 3?",
+      "accept": [
+        "-1 + 4x + 2x^3"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{3!} = 2`$"
+    },
+    {
+      "id": "back-fifth",
+      "type": "command",
+      "prompt": "The power series of a function around 0 contains $`\\dfrac{x^5}{10}`$. What's its fifth derivative at 0?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{f^{(5)}(0)}{5!} = \\frac{1}{10}`$"
+    },
+    {
+      "id": "back-ninth",
+      "type": "command",
+      "prompt": "What's the ninth derivative of $`x e^x`$ at 0?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "advanced",
+      "explanation": "The term with $`x^9`$ is $`\\frac{x^9}{8!}`$, and $`\\frac{9!}{8!} = 9`$."
+    },
+    {
+      "id": "known-exp",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=0}^{\\infty} \\dfrac{3^k}{k!}`$?",
+      "accept": [
+        "e^3"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "entry",
+      "explanation": "The series of $`e^x`$ at 3"
+    },
+    {
+      "id": "known-cosine",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=0}^{\\infty} \\dfrac{(-1)^k \\pi^{2k}}{4^k (2k)!}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "intermediate",
+      "explanation": "It's the cosine series at $`\\frac{\\pi}{2}`$."
+    },
+    {
+      "id": "known-shifted",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=1}^{\\infty} \\dfrac{1}{(k + 1)!}`$?",
+      "accept": [
+        "e - 2"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "advanced",
+      "explanation": "The series of $`e`$ without its first two terms, 1 and 1"
+    },
+    {
+      "id": "known-arctan",
+      "type": "command",
+      "prompt": "What's $`\\sum_{k=0}^{\\infty} \\dfrac{(-1)^k}{2k + 1}`$?",
+      "accept": [
+        "pi/4"
+      ],
+      "match": "math",
+      "category": "Taylor series",
+      "difficulty": "advanced",
+      "explanation": "The series of $`\\arctan x`$ at 1"
+    },
+    {
+      "id": "error-sine",
+      "type": "command",
+      "prompt": "$`\\sin x \\approx x - \\dfrac{x^3}{6}`$ at $`x = 1`$. The error is smaller than the next term. How large is that?",
+      "accept": [
+        "1/120"
+      ],
+      "match": "math",
+      "category": "How good is it?",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{x^5}{5!}`$ at 1"
+    },
+    {
+      "id": "error-exp",
+      "type": "command",
+      "prompt": "$`e^x \\approx 1 + x + \\dfrac{x^2}{2}`$ at $`x = \\dfrac{1}{10}`$, and the third derivative is less than 2 there. What's the limit for the error?",
+      "accept": [
+        "1/3000"
+      ],
+      "match": "math",
+      "category": "How good is it?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{M|x|^3}{3!}`$ with $`M = 2`$"
+    },
+    {
+      "id": "error-degree",
+      "type": "command",
+      "prompt": "The error of $`e \\approx 1 + 1 + \\dfrac{1}{2!} + \\dots + \\dfrac{1}{n!}`$ is at most $`\\dfrac{3}{(n + 1)!}`$. What's the smallest $`n`$ for which that's less than $`\\dfrac{1}{100}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How good is it?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{3}{6!} = \\frac{1}{240}`$, but $`\\frac{3}{5!} = \\frac{1}{40}`$."
+    },
+    {
+      "id": "error-angle",
+      "type": "command",
+      "prompt": "For which $`x`$ is $`\\dfrac{x^3}{6}`$, the limit for the error of $`\\sin x \\approx x`$, exactly $`\\dfrac{1}{750}`$?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "How good is it?",
+      "difficulty": "advanced",
+      "explanation": "$`x^3 = \\frac{6}{750} = \\frac{1}{125}`$"
+    },
+    {
+      "id": "new-limit",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{1 - \\cos(3x)}{x^2}`$?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{(3x)^2}{2!}`$ is the first term that's left."
+    },
+    {
+      "id": "new-limit-exp",
+      "type": "command",
+      "prompt": "What's $`\\lim_{x \\to 0} \\dfrac{e^{x^2} - 1 - x^2}{x^4}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "Put $`x^2`$ into the series of $`e^x`$: $`\\frac{(x^2)^2}{2!}`$ is left."
+    },
+    {
+      "id": "new-product",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\dfrac{\\cos x}{1 - x}`$ at 0 with the degree 2?",
+      "accept": [
+        "1 + x + x^2/2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left(1 - \\frac{x^2}{2}\\right)(1 + x + x^2)`$, up to $`x^2`$"
+    },
+    {
+      "id": "new-substitute",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`e^{-x^2}`$ at 0 with the degree 4?",
+      "accept": [
+        "1 - x^2 + x^4/2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "entry",
+      "explanation": "Put $`-x^2`$ into the series of $`e^x`$."
+    },
+    {
+      "id": "new-integral",
+      "type": "command",
+      "prompt": "What do the first two terms of the series give for $`\\int_0^1 \\dfrac{\\sin x}{x} \\, dx`$?",
+      "accept": [
+        "17/18"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - \\frac{1}{3 \\cdot 3!}`$. The true value is about $`0.946`$."
+    },
+    {
+      "id": "any-root",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\sqrt{1 + 4x}`$ at 0 with the degree 2?",
+      "accept": [
+        "1 + 2x - 2x^2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 4x`$ and $`-\\frac{1}{8} \\cdot 16x^2`$"
+    },
+    {
+      "id": "any-below",
+      "type": "command",
+      "prompt": "What's the Taylor polynomial of $`\\dfrac{1}{(1 - x)^3}`$ at 0 with the degree 2?",
+      "accept": [
+        "1 + 3x + 6x^2"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{(-3)(-4)}{2!} = 6`$"
+    },
+    {
+      "id": "any-front",
+      "type": "command",
+      "prompt": "What's $`\\binom{-1/2}{2}`$?",
+      "accept": [
+        "3/8"
+      ],
+      "match": "math",
+      "category": "New series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{-\\frac{1}{2} \\cdot \\left(-\\frac{3}{2}\\right)}{2}`$"
+    },
+    {
+      "id": "turn-half",
+      "type": "command",
+      "prompt": "What's $`e^{3i\\pi}`$, without an exponent?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Imaginary exponents",
+      "difficulty": "entry",
+      "explanation": "One and a half turns end at the same place as half a turn."
+    },
+    {
+      "id": "turn-sixth",
+      "type": "command",
+      "prompt": "What's $`4e^{i\\pi/6}`$, without an exponent?",
+      "accept": [
+        "2sqrt(3) + 2i"
+      ],
+      "match": "math",
+      "category": "Imaginary exponents",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\left(\\cos \\frac{\\pi}{6} + i \\sin \\frac{\\pi}{6}\\right)`$"
+    },
+    {
+      "id": "turn-product",
+      "type": "command",
+      "prompt": "What's $`2e^{i\\pi/3} \\cdot 5e^{i\\pi/6}`$, without an exponent?",
+      "accept": [
+        "10i"
+      ],
+      "match": "math",
+      "category": "Imaginary exponents",
+      "difficulty": "intermediate",
+      "explanation": "The sizes are multiplied and the angles are added: $`10e^{i\\pi/2}`$"
+    },
+    {
+      "id": "turn-real",
+      "type": "command",
+      "prompt": "What's $`e^{\\ln 2 + i\\pi}`$, without an exponent?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Imaginary exponents",
+      "difficulty": "advanced",
+      "explanation": "$`e^{\\ln 2} \\cdot e^{i\\pi} = 2 \\cdot (-1)`$"
+    }
+  ]
+}

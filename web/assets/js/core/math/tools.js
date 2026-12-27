@@ -12,6 +12,7 @@ import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
 import * as de from './derivatives.js';
+import * as en from './endless.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
 import * as mx from './matrix.js';
@@ -1421,7 +1422,14 @@ function areaBetweenTool(f, g, a, b) {
 function limitTool(e, x, at, side) {
   expression(e);
   if (!at || (!side && !(isExpr(x) && x.kind === 's'))) [x, at, side] = [sym(al.pickLetter(e)), x, at];
-  return explained(li.limit(e, letter(x), expression(at), side ? sideOf(side, 'left', 'right') : 0));
+  const [k, place, from] = [letter(x), expression(at), side ? sideOf(side, 'left', 'right') : 0];
+  try {
+    return explained(li.limit(e, k, place, from));
+  } catch (err) {
+    const found = err instanceof MathError && place.key === INF.key ? en.farOut(e, k) : null;
+    if (!found) throw err;
+    return explained(found);
+  }
 }
 
 const SIDES = { left: -1, middle: 0, right: 1 };
@@ -1522,10 +1530,33 @@ function over(e, x, from, to, start, join) {
 
 const told = ([value, steps, note]) => new Answer(value, { steps, note });
 
+/** A sum without an end: a geometric series, one with a known sum, or the reason why there is none. */
+function endlessSum(e, k, a) {
+  let found;
+  try {
+    return se.endlessSum(e, k, a);
+  } catch (err) {
+    if (!(err instanceof MathUnsolvedError)) throw err;
+    found = en.knownSum(e, k, a);
+  }
+  if (found) return found;
+  const names = letters(e);
+  if (names.length === 1 && names[0] === k) {
+    const [word, steps] = en.converges(e, k, a);
+    if (word === 'diverges') throw new MathDomainError(`This series has no sum. ${steps.at(-1)[0]}`);
+    throw new MathUnsolvedError('This series settles, but SparkQuill knows no exact sum for it.', {
+      hint: `See what it gets close to with partialsums(${say(e)}, ${k}, ${a}, 50).`,
+    });
+  }
+  throw new MathUnsolvedError('SparkQuill knows no exact sum for this series.', {
+    hint: 'It knows geometric series, and those of e^x, sines, cosines, logarithms and arctangents.',
+  });
+}
+
 function sumTool(e, x, from, to) {
   expression(e);
   const [name, a, b] = [letter(x), int(from), expression(to)];
-  if (b.key === '#inf') return told(se.endlessSum(e, name, Number(a)));
+  if (b.key === '#inf') return told(endlessSum(e, name, Number(a)));
   if (letters(b).length) return told(se.closedSum(e, name, Number(a), b));
   if (int(b) - a > 5000n) {
     try {
@@ -1950,7 +1981,12 @@ const RUN = {
   diffquotient: (e, at) => explained(li.differenceQuotient(expression(e), at && expression(at))),
   rectangles: (e, a, b, n, side) =>
     explained(li.rectangles(expression(e), expression(a), expression(b), expression(n), side ? sideOf(side, 'left', 'middle', 'right') : 1)),
-  taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
+  taylor: (e, at, order) => explained(en.taylor(expression(e), al.pickLetter(e), expression(at), small(order))),
+  taylorerror: (e, at, order, place) => explained(en.taylorError(expression(e), al.pickLetter(e), expression(at), small(order), expression(place))),
+  powerseries: (e, at = ZERO) => explained(en.powerSeries(expression(e), al.pickLetter(e), expression(at))),
+  converges: (e, x, start = ONE) => explained(en.converges(expression(e), x ? letter(x) : al.pickLetter(e), small(start))),
+  interval: (e, k, x, start = ONE) => explained(en.interval(expression(e), letter(k), letter(x), small(start))),
+  partialsums: (e, x, start, count) => explained(en.partialSums(expression(e), letter(x), small(start), small(count))),
   extremes: extremesTool,
   climbs: (e) => explained(sh.climbs(expression(e))),
   bends: (e) => explained(sh.bends(expression(e))),

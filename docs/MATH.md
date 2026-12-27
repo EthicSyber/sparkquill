@@ -251,6 +251,10 @@ Four tools use tangents. `meanvalue(x^3, 0, 2)` finds the place with the average
 
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
+A sum without an end can have an exact value: `sum(1/n^2, n, 1, inf)` is `pi^2/6`, and `sum(x^n/n!, n, 0, inf)` is `e^x`. `converges((-1)^n/n)` says whether a series settles, with the test that shows it, and whether it needs its signs for that. A number at the end says where the sum starts: `converges(1/(n*ln(n)), n, 2)`. `partialsums(1/n^2, n, 1, 10)` lists the first sums. `interval((x - 2)^n/(n*3^n), n, x)` finds the x for which a power series settles, and checks both ends.
+
+`taylor(cos(x), 0, 4)` builds the Taylor polynomial at 0 with the degree 4 from a table of derivatives, and `taylorerror(sin(x), 0, 5, 1)` says how far it is off at 1, and how far it can be. `powerseries(x*e^(-x^2))` writes a function as a sum without an end, and `powerseries(ln(x), 1)` does it around 1.
+
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.
 
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.

@@ -120,9 +120,10 @@ class _Reader:
 
     def power(self):
         out = self.atom()
-        while self.next() == "^":
-            self.take()
-            if self.next() == r"\circ":
+        while self.next() in ("^", "!"):
+            if self.take()[0] == "!":
+                out = math.gamma(out + 1)
+            elif self.next() == r"\circ":
                 self.take()
                 out = math.radians(out)
             elif isinstance(out, Grid) and self.next() == "T":
@@ -174,6 +175,9 @@ class _Reader:
             return out if m[0] == r"\btable" else out.det()
         if m[0] == r"\frac":
             return self.braces() / self.braces()
+        if m[0] == r"\binom":
+            above, below = self.braces(), round(self.braces())
+            return math.prod(above - j for j in range(below)) / math.factorial(below)
         if m[0] == r"\sqrt":
             if self.next() == "[":
                 self.take()

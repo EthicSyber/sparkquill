@@ -567,6 +567,14 @@ def _tex_integral(args: tuple) -> str:
     return rf"\int{limits} {_tex_wrap(args[0], 8)} \, d{_tex_name(name)}"
 
 
+def _tex_sum(name: str, args: tuple) -> str:
+    """The sign for a sum or a product, with where it starts and ends."""
+    if len(args) != 4 or args[1][0] != "sym":
+        return ""
+    sign = r"\sum" if name == "sum" else r"\prod"
+    return rf"{sign}_{{{_tex_name(args[1][1])} = {to_tex(args[2])}}}^{{{to_tex(args[3])}}} {_tex_wrap(args[0], 8)}"
+
+
 def to_tex(t) -> str:
     """The tree in LaTeX, in the part of it that :mod:`sparkquill.mathkit.tex` shows."""
     kind = t[0]
@@ -628,6 +636,8 @@ def to_tex(t) -> str:
         if _FUNCTION_NAME.match(name):  # one that a line of math defines
             return rf"{name[0]}{'^{-1}' if len(name) > 1 else ''}\left({', '.join(to_tex(x) for x in args)}\right)"
         if name in ("integrate", "nint") and (made := _tex_integral(args)):
+            return made
+        if name in ("sum", "product") and (made := _tex_sum(name, args)):
             return made
         head = {"asin": r"\sin^{-1}", "acos": r"\cos^{-1}", "atan": r"\tan^{-1}"}.get(name)
         head = head or (f"\\{name}" if name in _TEX_FN else rf"\operatorname{{{name.replace('_', '')}}}")

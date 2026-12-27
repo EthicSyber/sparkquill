@@ -660,7 +660,7 @@ def _end(f: Expr, x: str, at: Expr, side: int) -> tuple[Expr, str]:
     return v, f"toward {x} = {_say(at)} it goes to {_say(v)}"
 
 
-def _upright(e: Expr) -> Expr:
+def upright(e: Expr) -> Expr:
     """``ln(2)`` for ``-ln(1/2)``."""
     out = []
     for t in terms_of(e):
@@ -682,7 +682,7 @@ def definite(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, list]:
     (low, one), (high, two) = _end(f, x, a, 1), _end(f, x, b, -1)
     if has(low, "#inf") or has(high, "#inf"):
         raise MathDomainError("This integral does not settle on a value: it grows without end.")
-    out = _upright(simplify(sub(high, low)))
+    out = upright(simplify(sub(high, low)))
     if not letters(out) and not letters(a) and not letters(b) and coefficients(e, x) is None:  # a polynomial has a value everywhere
         try:
             guess = quad(compile_real(e), x, evalf(a), evalf(b))

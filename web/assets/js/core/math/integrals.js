@@ -727,7 +727,7 @@ function endOf(f, x, at, side) {
 }
 
 /** `ln(2)` for `-ln(1/2)`. */
-function upright(e) {
+export function upright(e) {
   const turned = termsOf(e).map((t) => {
     const [c, log] = splitCoef(t);
     const turn = c.sign < 0 && log.kind === 'f' && log.name === 'ln' && isNum(log.args[0]) && log.args[0].q.cmp(Q1) < 0;

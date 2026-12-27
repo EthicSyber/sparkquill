@@ -52,4 +52,9 @@ export const TOPICS = Object.freeze([
   },
   { id: 'integrals', title: 'Endless integrals', about: 'Antiderivatives, areas, limits, substitution, averages and rates that add up.' },
   { id: 'integration', title: 'Endless integration', about: 'By parts, waves, fractions, areas without end, volumes, lengths, work and balance.' },
+  {
+    id: 'series',
+    title: 'Endless series',
+    about: 'Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.',
+  },
 ]);

@@ -10,7 +10,7 @@ import pytest
 from sparkquill.cli import run as cli
 from sparkquill.engine import QuizSession
 from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, MathUnsolvedError, QuizStateError, SparkQuillError
-from sparkquill.generate import KINDS, TOPICS, build_question, generate_deck
+from sparkquill.generate import KINDS, SERIES_ENDS, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
 from sparkquill.mathkit.answer import answer_problem
@@ -82,6 +82,10 @@ FACTS = [
     ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
     ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
+    ("limit(n!/n^n, n, inf)", "0"), ("limit(2^n/n^5, n, inf)", "inf"), ("limit(-n!, n, inf)", "-inf"), ("limit((-2)^n/n!, n, inf)", "0"), ("converges(1/n^2)", "converges"), ("converges(1/n)", "diverges"), ("converges((-1)^n/n)", "converges"), ("converges(n!/n^n)", "converges"), ("converges(1/(n*ln(n)), n, 2)", "diverges"), ("converges(1/(n*ln(n)^2), n, 2)", "converges"),
+    ("interval((x-2)^n/(n*3^n), n, x)", "-1 <= x < 5"), ("interval(x^n/n!, n, x)", "all real numbers"), ("interval(n!*x^n, n, x)", "x = 0"), ("partialsums(1/n^2, n, 1, 3)", "49/36"),
+    ("sum(1/n^2, n, 1, inf)", "pi^2/6"), ("sum(1/(n*(n+1)), n, 1, inf)", "1"), ("sum((-1)^n/(2n+1), n, 0, inf)", "pi/4"), ("sum(n^2/n!, n, 0, inf)", "2e"), ("sum(x^n/n, n, 1, inf)", "-ln(1 - x)"), ("sum(n/2^n, n, 1, inf)", "2"),
+    ("taylor(cos(x), 0, 4)", "x^4/24 - x^2/2 + 1"), ("taylorerror(sin(x), 0, 5, 1)", "0.0001957"), ("powerseries(x*e^(-x^2))", "sum((-1)^k*x^(2k + 1)/k!, k, 0, inf)"), ("e^(i*pi/3)", "1/2 + i*sqrt(3)/2"),
     ("byparts(x^2*ln(x), ln(x))", "x^3*ln(x)/3 - x^3/9 + C"), ("byparts(x*cos(x), x, 0, pi)", "-2"), ("trapezoid(x^2, 0, 3, 6)", "73/8"), ("simpson(e^(-x^2), 0, 1, 4)", "0.7468553798"), ("volume(sqrt(x), 0, 4)", "8pi"), ("volume(x, x^2)", "2pi/15"),
     ("shells(x^2, 0, 2)", "8pi"), ("arclength(cosh(x), 0, 1)", "sinh(1)"), ("arclength(cos(t), sin(t), 0, 2pi)", "2pi"), ("surface(x, 0, 1)", "sqrt(2)*pi"), ("centroid(x^2, 0, 2)", "(3/2, 6/5)"), ("polararea(1 + cos(t), 0, 2pi)", "3pi/2"),
     ("integrate(1/(x*ln(x)^2), e, inf)", "1"), ("integrate(x*(x - ln(x)))", "x^3/3 - x^2*ln(x)/2 + x^2/4 + C"), ("integrate(tan(x)^4)", "x + tan(x)^3/3 - tan(x) + C"), ("limit(1/ln(x), x, inf)", "0"), ("sinh(-1)", "-sinh(1)"),
@@ -198,6 +202,21 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,words", [("sum(1/n, n, 1, inf)", "This series has no sum"), ("sum(1/n^3, n, 1, inf)", "knows no exact sum"), ("converges(x^n)", "interval(x^n/n, n, x)"), ("converges(1/(n^2-4))", "The term for n = 2 has no value"),
+                                        ("converges(sin(n)/n)", "can't tell"), ("interval(n, n, x)", "terms of a power series"), ("partialsums(n, n, 1, 500)", "from 1 to 200"), ("powerseries(e^x*sin(x))", "can't find the pattern"),
+                                        ("taylorerror(a*x, 0, 1, 1)", "Only x can be a letter")])
+def test_what_a_series_cannot_do(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,word", [("converges(1/n)", "p-series"), ("converges(n/(n+1))", "They would have to go to 0"), ("converges(n^2/2^n)", "The ratio test"), ("converges((n/(2n+1))^n)", "The root test"), ("converges((-1)^n/n)", "The signs take turns"),
+                                       ("converges(1/(n*ln(n)), n, 2)", "with an area"), ("converges((2/3)^n)", "geometric"), ("converges((2n+1)/(n^3+4))", "divided by 1/n^2")])
+def test_a_series_names_the_test_that_decides(line, word):
+    assert any(word in step[0] for step in run(line).steps)
 
 
 @pytest.mark.parametrize("line,words", [("byparts(ln(x), 1, e)", "both limits or none"), ("simpson(x^3, 0, 2, 3)", "even number of pieces"), ("volume(1/x, 1, inf)", "not infinity"), ("surface(x, -1, 1)", "crosses the x-axis"),
@@ -831,6 +850,62 @@ def measure_answer(kind: str, prompt: str) -> str:
     return run(f"polararea({rules[0]}, {ends})").text
 
 
+def series_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about series, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+
+    def line(tex: str) -> str:
+        return plain(re.sub(r"\^\{([^{}]+)\}", r"^(\1)", tex).replace("\\,", "").replace("\\quad", "").replace("\\pi", "*pi"))
+
+    given = maths[-1]
+    if m := re.match(r"\\sum_\{k=(\d+)\}\^\{\\infty\} (.+)", given):
+        start, term = int(m[1]), line(re.sub(r"\^k (?!\\cdot)", "^k*", re.sub(r"\\sqrt\[(.)\]\{(\w+)\}", r"\2^{1/\1}", m[2])))
+    at = lambda k: re.sub("k", f"({k})", term)  # noqa: E731
+    if kind in ("ser-geometric", "ser-telescope", "ser-weighted", "ser-known", "ser-function"):
+        return run(f"sum({term}, k, {start}, inf)").text
+    if kind == "ser-partial":
+        return run(f"sum({term}, k, 1, {maths[0][2:]})").text
+    if kind == "ser-sums":
+        return run(f"limit({line(given.split(' = ')[1])}, n, inf)").text
+    if kind == "ser-near":
+        return run(f"limit({line(given.split('} ', 1)[1])}, x, 0)").text
+    if kind == "ser-like":
+        return next(str(p) for p in range(1, 9) if run(f"limit(({term})*k^{p}, k, inf)").text not in ("0", "inf"))
+    if kind == "ser-ratio":
+        return run(f"limit(({at('k + 1')})/({term}), k, inf)").text
+    if kind == "ser-root":
+        return run(f"limit({term.removesuffix('^k')}, k, inf)").text
+    if kind == "ser-error":
+        return run(f"abs({at(re.search(r'after (.+?) terms', prompt)[1])})").text
+    if kind == "ser-sure":
+        found = run(f"converges({term}, k, {start})")
+        to_0 = run(f"limit({term.removeprefix('(-1)^k*').replace('(-1)^k', '1')}, k, inf)").text == "0" if found.text == "diverges" else True
+        return SERIES_ENDS[(0 if "conditionally" not in found.note else 1) if found.text == "converges" else 3 if to_0 else 2]
+    if kind == "ser-radius":
+        return re.search(r"radius of convergence is (.+)\.", run(f"interval({term}, k, x, {start})").note)[1]
+    if kind == "ser-interval":
+        return run(f"interval({term}, k, x, {start})").text
+    if kind in ("ser-front", "ser-any"):
+        n = int(maths[0][2:])
+        return run(f"subs(taylor({line(given)}, 0, {n}) - taylor({line(given)}, 0, {n - 1}), x = 1)").text
+    if kind == "ser-copy":
+        return run(f"taylor({line(given)}, 0, 2)").text
+    if kind == "ser-center":
+        zero, first, second = (line(part.split(" = ")[1]).strip(", ") for part in given.split("\\quad"))
+        return run(f"{zero} + ({first})*(x - ({maths[0]})) + ({second})/2*(x - ({maths[0]}))^2").text
+    if kind == "ser-back":
+        return run(f"subs(diff({line(given.split(' = ')[1].removesuffix(' + ' + chr(92) + 'dots'))}, x, {maths[0].count(chr(39))}), x = 0)").text
+    if kind == "ser-bound":
+        real, copy = (line(part) for part in given.split(" \\approx "))
+        gaps = (run(f"subs(abs(taylor({real}, 0, {n}) - ({copy})), x = {line(maths[0]).split(' = ')[1]})").text for n in range(2, 6))
+        return next(g for g in gaps if g != "0")
+    if kind == "ser-bounce":
+        height = re.search(r"height of (\d+) m", prompt)[1]
+        return run(f"{height} + 2*sum({height}*({line(maths[0])})^k, k, 1, inf)").text
+    return run(line(given)).text
+
+
 def derivative_answer(kind: str, prompt: str) -> str:
     """The answer to a question about derivatives, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -1029,7 +1104,7 @@ def test_generated_math_is_right(kind):
     """The solver gets the right answer from the prompt alone, and no wrong choice is equal to it."""
     for n in range(60):
         seed = n * 2654435761 % 2 ** 32
-        q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in "ct")
+        q, asked = (build_question(f"{kind}-{style}-{seed:08x}") for style in ("ct" if KINDS[kind].typed else "cc"))
         assert len(q["choices"]) == 4 and (q["prompt"], q["explanation"]) == (asked["prompt"], asked["explanation"])
         if kind.startswith(("right-", "area-", "solid-")) or kind in ("circle-chord", "circle-tangent", "circle-products", "circle-arc"):
             solved = run(length_of(q["prompt"])).text
@@ -1109,6 +1184,18 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("ser-"):
+            from .test_trigonometry_lessons import plain
+            solved = series_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4, q
+            if kind == "ser-sure":
+                assert solved == next(c["text"] for c in q["choices"] if c["id"] == q["answer"]), (q["prompt"], solved)
+                continue
+            assert judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                choice = plain(re.sub(r"e\^\{(.+)\}", r"e^(\1)", c["text"].strip("$`")))
+                assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("mat-"):
             from .texmath import is_near, value

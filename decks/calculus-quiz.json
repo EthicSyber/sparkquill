@@ -6249,6 +6249,1670 @@
       "answer": "D",
       "category": "CA59: What integrals are for",
       "explanation": "The way around, times the length of a tiny piece of the curve."
+    },
+    {
+      "id": "ca60-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the value of an endless series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of its terms"
+        },
+        {
+          "id": "B",
+          "text": "The last of its partial sums"
+        },
+        {
+          "id": "C",
+          "text": "The limit of its partial sums"
+        },
+        {
+          "id": "D",
+          "text": "The sum of its first 100 terms"
+        }
+      ],
+      "answer": "C",
+      "category": "CA60: Never done, still a number",
+      "explanation": "Nobody adds endlessly many numbers. You look at where the sums are going."
+    },
+    {
+      "id": "ca60-q2",
+      "type": "multiple-choice",
+      "prompt": "The partial sums of a series are 5, 4, 4.5, 4.25, 4.375 and so on. What are they a sign of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A series that diverges, because it goes up and down"
+        },
+        {
+          "id": "B",
+          "text": "A series that converges, to 0"
+        },
+        {
+          "id": "C",
+          "text": "A series that converges, to about $`4.3`$"
+        },
+        {
+          "id": "D",
+          "text": "A series with the value 22.125"
+        }
+      ],
+      "answer": "C",
+      "category": "CA60: Never done, still a number",
+      "explanation": "The sums close in on $`\\frac{13}{3}`$."
+    },
+    {
+      "id": "ca60-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\sum \\left(\\frac{1}{k} - \\frac{1}{k + 1}\\right)`$ have such a simple value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every number is taken away again one step later"
+        },
+        {
+          "id": "B",
+          "text": "Every number in it is smaller than 1"
+        },
+        {
+          "id": "C",
+          "text": "The brackets are all equally large"
+        },
+        {
+          "id": "D",
+          "text": "It is a geometric series in disguise"
+        }
+      ],
+      "answer": "A",
+      "category": "CA60: Never done, still a number",
+      "explanation": "Only the first number and the last one are left."
+    },
+    {
+      "id": "ca60-q4",
+      "type": "multiple-choice",
+      "prompt": "In $`\\frac{a}{1 - r}`$, what does $`a`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The term with $`k = 0`$, always"
+        },
+        {
+          "id": "B",
+          "text": "The first term that you really add"
+        },
+        {
+          "id": "C",
+          "text": "The number of terms you add"
+        },
+        {
+          "id": "D",
+          "text": "The factor between two terms"
+        }
+      ],
+      "answer": "B",
+      "category": "CA60: Never done, still a number",
+      "explanation": "If the sum starts at $`k = 2`$, it's the term with $`k = 2`$."
+    },
+    {
+      "id": "ca61-q1",
+      "type": "multiple-choice",
+      "prompt": "The terms of a series go to $`0.01`$. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It diverges"
+        },
+        {
+          "id": "B",
+          "text": "It converges, because the terms are small"
+        },
+        {
+          "id": "C",
+          "text": "It converges to $`0.01`$"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, you need another test"
+        }
+      ],
+      "answer": "A",
+      "category": "CA61: The terms have to vanish",
+      "explanation": "Far out, you add about $`0.01`$ every time, without an end."
+    },
+    {
+      "id": "ca61-q2",
+      "type": "multiple-choice",
+      "prompt": "The terms of a series go to 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges"
+        },
+        {
+          "id": "B",
+          "text": "It diverges"
+        },
+        {
+          "id": "C",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "D",
+          "text": "Its value is 0"
+        }
+      ],
+      "answer": "C",
+      "category": "CA61: The terms have to vanish",
+      "explanation": "$`\\frac{1}{k}`$ and $`\\frac{1}{k^2}`$ both go to 0. Only one of them has a sum."
+    },
+    {
+      "id": "ca61-q3",
+      "type": "multiple-choice",
+      "prompt": "How did Oresme show that $`1 + \\frac{1}{2} + \\frac{1}{3} + \\dots`$ grows without end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He added up the first 12,367 terms by hand"
+        },
+        {
+          "id": "B",
+          "text": "With an integral of $`\\frac{1}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "He showed that the terms don't go to 0"
+        },
+        {
+          "id": "D",
+          "text": "With groups that are each at least $`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA61: The terms have to vanish",
+      "explanation": "Each group is twice as long as the one before, so there's always another half."
+    },
+    {
+      "id": "ca61-q4",
+      "type": "multiple-choice",
+      "prompt": "You leave out the first million terms of a series that diverges. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It still diverges"
+        },
+        {
+          "id": "B",
+          "text": "It converges now"
+        },
+        {
+          "id": "C",
+          "text": "It depends on how large the terms were"
+        },
+        {
+          "id": "D",
+          "text": "Its value gets smaller by a million"
+        }
+      ],
+      "answer": "A",
+      "category": "CA61: The terms have to vanish",
+      "explanation": "The first terms change a value, but they never decide whether there is one."
+    },
+    {
+      "id": "ca62-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do the rectangles of $`\\frac{1}{4} + \\frac{1}{9} + \\frac{1}{16} + \\dots`$ fit under $`y = \\frac{1}{x^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each one is as high as the curve at its left end"
+        },
+        {
+          "id": "B",
+          "text": "They have the same area as the curve in all"
+        },
+        {
+          "id": "C",
+          "text": "The curve is higher than 1 everywhere"
+        },
+        {
+          "id": "D",
+          "text": "Each one is as high as the curve at its right end"
+        }
+      ],
+      "answer": "D",
+      "category": "CA62: Steps and curves",
+      "explanation": "The curve falls, so the right end is the lowest place."
+    },
+    {
+      "id": "ca62-q2",
+      "type": "multiple-choice",
+      "prompt": "For which $`p`$ does $`\\sum \\frac{1}{k^p}`$ converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For every $`p`$ larger than 0"
+        },
+        {
+          "id": "B",
+          "text": "For every $`p`$ larger than 1"
+        },
+        {
+          "id": "C",
+          "text": "For $`p = 1`$ and everything above"
+        },
+        {
+          "id": "D",
+          "text": "Only for whole numbers from 2 on"
+        }
+      ],
+      "answer": "B",
+      "category": "CA62: Steps and curves",
+      "explanation": "At $`p = 1`$ it's the harmonic series, and that diverges."
+    },
+    {
+      "id": "ca62-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\int_1^{\\infty} f(x) \\, dx = 3`$ for a positive function that falls. What do you know about $`\\sum f(k)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges, and its value is 3"
+        },
+        {
+          "id": "B",
+          "text": "It converges, but its value isn't 3"
+        },
+        {
+          "id": "C",
+          "text": "It converges only if $`f(1) < 3`$"
+        },
+        {
+          "id": "D",
+          "text": "It diverges, because the steps stick out"
+        }
+      ],
+      "answer": "B",
+      "category": "CA62: Steps and curves",
+      "explanation": "The steps and the curve don't have the same area. But both are finite."
+    },
+    {
+      "id": "ca62-q4",
+      "type": "multiple-choice",
+      "prompt": "What did Euler find for $`1 + \\frac{1}{4} + \\frac{1}{9} + \\frac{1}{16} + \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\pi}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\pi^2}{6}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA62: Steps and curves",
+      "explanation": "That's about $`1.645`$. Nobody expected a circle there."
+    },
+    {
+      "id": "ca63-q1",
+      "type": "multiple-choice",
+      "prompt": "The terms of your series are smaller than those of a series that diverges. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yours diverges, too"
+        },
+        {
+          "id": "B",
+          "text": "Yours converges"
+        },
+        {
+          "id": "C",
+          "text": "The two values are equal"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "CA63: Larger or smaller",
+      "explanation": "Smaller than infinite can be anything."
+    },
+    {
+      "id": "ca63-q2",
+      "type": "multiple-choice",
+      "prompt": "Which series do you compare $`\\sum \\frac{5k^2 + 1}{k^4 + k}`$ with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum \\frac{1}{k^4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sum \\frac{1}{k}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sum \\frac{1}{5^k}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum \\frac{1}{k^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA63: Larger or smaller",
+      "explanation": "Only the highest powers count: $`\\frac{5k^2}{k^4}`$"
+    },
+    {
+      "id": "ca63-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{a_k}{b_k}`$ goes to 7, and $`\\sum b_k`$ converges. What about $`\\sum a_k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges"
+        },
+        {
+          "id": "B",
+          "text": "It diverges, because 7 is more than 1"
+        },
+        {
+          "id": "C",
+          "text": "It converges, and its value is 7"
+        },
+        {
+          "id": "D",
+          "text": "You can't tell without the first terms"
+        }
+      ],
+      "answer": "A",
+      "category": "CA63: Larger or smaller",
+      "explanation": "Far out, one term is about 7 times the other. That doesn't change whether there's a sum."
+    },
+    {
+      "id": "ca63-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a logarithm on top do to $`\\sum \\frac{1}{k^3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It still converges"
+        },
+        {
+          "id": "B",
+          "text": "It diverges now, because $`\\ln k`$ grows without end"
+        },
+        {
+          "id": "C",
+          "text": "It converges only if you start at 2"
+        },
+        {
+          "id": "D",
+          "text": "Nobody can tell"
+        }
+      ],
+      "answer": "A",
+      "category": "CA63: Larger or smaller",
+      "explanation": "A logarithm grows more slowly than any power of $`k`$."
+    },
+    {
+      "id": "ca64-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the sizes of the terms have to do, if the signs take turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fall, no matter to which number"
+        },
+        {
+          "id": "B",
+          "text": "Fall, and go to 0"
+        },
+        {
+          "id": "C",
+          "text": "Fall faster than $`\\frac{1}{k}`$ does"
+        },
+        {
+          "id": "D",
+          "text": "Stay smaller than 1 all the time"
+        }
+      ],
+      "answer": "B",
+      "category": "CA64: Plus, minus, plus",
+      "explanation": "Then every step back is shorter than the step forward before it."
+    },
+    {
+      "id": "ca64-q2",
+      "type": "multiple-choice",
+      "prompt": "You stop a series with alternating signs after 10 terms. How large is the error at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As large as the 10th term, times 10"
+        },
+        {
+          "id": "B",
+          "text": "As large as the 11th term"
+        },
+        {
+          "id": "C",
+          "text": "As large as the sum of the 10 terms"
+        },
+        {
+          "id": "D",
+          "text": "Nobody knows without the true value"
+        }
+      ],
+      "answer": "B",
+      "category": "CA64: Plus, minus, plus",
+      "explanation": "The value always lies between two partial sums in a row."
+    },
+    {
+      "id": "ca64-q3",
+      "type": "multiple-choice",
+      "prompt": "When does a series converge conditionally?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it converges only for some values of $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "When its first terms are large, but not the others"
+        },
+        {
+          "id": "C",
+          "text": "When it converges, but not without its signs"
+        },
+        {
+          "id": "D",
+          "text": "When it converges only without its signs"
+        }
+      ],
+      "answer": "C",
+      "category": "CA64: Plus, minus, plus",
+      "explanation": "$`1 - \\frac{1}{2} + \\frac{1}{3} - \\dots`$ is the best-known example."
+    },
+    {
+      "id": "ca64-q4",
+      "type": "multiple-choice",
+      "prompt": "What can happen if you change the order in $`1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, adding works in any order"
+        },
+        {
+          "id": "B",
+          "text": "The terms don't go to 0 any more"
+        },
+        {
+          "id": "C",
+          "text": "It can have a different sum"
+        },
+        {
+          "id": "D",
+          "text": "It turns into a geometric series"
+        }
+      ],
+      "answer": "C",
+      "category": "CA64: Plus, minus, plus",
+      "explanation": "With the right order, you can reach any number you like."
+    },
+    {
+      "id": "ca65-q1",
+      "type": "multiple-choice",
+      "prompt": "$`\\left|\\frac{a_{k+1}}{a_k}\\right|`$ goes to $`0.9`$. What does the ratio test say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges, but only with its signs"
+        },
+        {
+          "id": "B",
+          "text": "It diverges, because $`0.9`$ isn't 0"
+        },
+        {
+          "id": "C",
+          "text": "It converges absolutely"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, $`0.9`$ is too close to 1"
+        }
+      ],
+      "answer": "C",
+      "category": "CA65: The next one over this one",
+      "explanation": "Any limit less than 1 is enough."
+    },
+    {
+      "id": "ca65-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these grows the fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`k!`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100^k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`k^k`$"
+        },
+        {
+          "id": "D",
+          "text": "$`k^{100}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA65: The next one over this one",
+      "explanation": "$`\\frac{k!}{k^k}`$ goes to 0."
+    },
+    {
+      "id": "ca65-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the ratio test good for factorials?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Factorials are always smaller than powers"
+        },
+        {
+          "id": "B",
+          "text": "It needs no limit for whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "Nearly everything cancels in the quotient"
+        },
+        {
+          "id": "D",
+          "text": "A factorial has the exponent $`k`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA65: The next one over this one",
+      "explanation": "$`\\frac{(k + 1)!}{k!} = k + 1`$"
+    },
+    {
+      "id": "ca65-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the ratio test say about $`\\sum \\frac{1}{k^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges, because the limit is 0"
+        },
+        {
+          "id": "B",
+          "text": "It diverges, because the limit is 2"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, because the limit is 1"
+        },
+        {
+          "id": "D",
+          "text": "It converges, because the limit is $`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA65: The next one over this one",
+      "explanation": "It does converge, but you need the p-series to know."
+    },
+    {
+      "id": "ca66-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you look at first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the terms go to 0"
+        },
+        {
+          "id": "B",
+          "text": "Whether there's a factorial in them"
+        },
+        {
+          "id": "C",
+          "text": "Whether you can integrate them"
+        },
+        {
+          "id": "D",
+          "text": "Whether the signs take turns"
+        }
+      ],
+      "answer": "A",
+      "category": "CA66: Which test?",
+      "explanation": "If they don't, you're done after five seconds."
+    },
+    {
+      "id": "ca66-q2",
+      "type": "multiple-choice",
+      "prompt": "Which test suits $`\\sum \\frac{k^2 \\cdot 3^k}{k!}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The integral test"
+        },
+        {
+          "id": "B",
+          "text": "A comparison with $`\\frac{1}{k^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "The ratio test"
+        },
+        {
+          "id": "D",
+          "text": "The test for alternating signs"
+        }
+      ],
+      "answer": "C",
+      "category": "CA66: Which test?",
+      "explanation": "There's a factorial, and a power with $`k`$ in the exponent."
+    },
+    {
+      "id": "ca66-q3",
+      "type": "multiple-choice",
+      "prompt": "Which test can only tell you that a series diverges?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that compares two series with each other"
+        },
+        {
+          "id": "B",
+          "text": "The one that divides each term by the one before it"
+        },
+        {
+          "id": "C",
+          "text": "The one that looks at whether the terms go to 0"
+        },
+        {
+          "id": "D",
+          "text": "The one that looks at an area below a curve"
+        }
+      ],
+      "answer": "C",
+      "category": "CA66: Which test?",
+      "explanation": "If the terms go to 0, it says nothing."
+    },
+    {
+      "id": "ca66-q4",
+      "type": "multiple-choice",
+      "prompt": "Which series do you see through at once, without a test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum \\frac{\\ln k}{k^2 + 1}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sum \\frac{k!}{(2k)!}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sum \\frac{\\sqrt{k}}{k^2 - 3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum \\frac{7}{5^k}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA66: Which test?",
+      "explanation": "It's geometric. You even know its value."
+    },
+    {
+      "id": "ca67-q1",
+      "type": "multiple-choice",
+      "prompt": "A power series has the center 4 and the radius 3. Where does it converge for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between -3 and 3"
+        },
+        {
+          "id": "B",
+          "text": "Between 1 and 7"
+        },
+        {
+          "id": "C",
+          "text": "Between -4 and 4"
+        },
+        {
+          "id": "D",
+          "text": "Between 4 and 7"
+        }
+      ],
+      "answer": "B",
+      "category": "CA67: Polynomials without an end",
+      "explanation": "The center is in the middle, with the radius to both sides."
+    },
+    {
+      "id": "ca67-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find out about the two ends of the interval?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the ratio test once more, for both"
+        },
+        {
+          "id": "B",
+          "text": "They never belong to the interval"
+        },
+        {
+          "id": "C",
+          "text": "Put each one in, and test that series"
+        },
+        {
+          "id": "D",
+          "text": "If one belongs to it, so does the other"
+        }
+      ],
+      "answer": "C",
+      "category": "CA67: Polynomials without an end",
+      "explanation": "At the ends, the ratio test gives 1 and says nothing."
+    },
+    {
+      "id": "ca67-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the radius of convergence of $`\\sum \\frac{x^k}{k!}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "Infinite"
+        },
+        {
+          "id": "D",
+          "text": "$`e`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA67: Polynomials without an end",
+      "explanation": "$`\\frac{|x|}{k + 1}`$ goes to 0, whatever $`x`$ is."
+    },
+    {
+      "id": "ca67-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these can't be the interval of convergence of a power series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $`x = 2`$"
+        },
+        {
+          "id": "B",
+          "text": "All $`x`$ larger than 0"
+        },
+        {
+          "id": "C",
+          "text": "$`-1 \\le x < 1`$"
+        },
+        {
+          "id": "D",
+          "text": "All real numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "CA67: Polynomials without an end",
+      "explanation": "There's always a center in the middle."
+    },
+    {
+      "id": "ca68-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you get when you integrate $`1 - x + x^2 - x^3 + \\dots`$ from 0 to $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series of $`e^{-x}`$"
+        },
+        {
+          "id": "B",
+          "text": "The series of $`\\arctan x`$"
+        },
+        {
+          "id": "C",
+          "text": "The series of $`\\ln(1 + x)`$"
+        },
+        {
+          "id": "D",
+          "text": "The series of $`\\frac{1}{(1 + x)^2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA68: One series, many more",
+      "explanation": "The series itself is $`\\frac{1}{1 + x}`$."
+    },
+    {
+      "id": "ca68-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you bring a factor $`k`$ in front of $`x^k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate, and divide the result by $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Put $`kx`$ in for $`x`$ everywhere"
+        },
+        {
+          "id": "C",
+          "text": "Multiply the whole series by $`k`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the derivative, and multiply by $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA68: One series, many more",
+      "explanation": "$`(x^k)' = k x^{k-1}`$"
+    },
+    {
+      "id": "ca68-q3",
+      "type": "multiple-choice",
+      "prompt": "What stays the same when you integrate a power series term by term?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers in front of the powers"
+        },
+        {
+          "id": "B",
+          "text": "Whether the two ends belong to it"
+        },
+        {
+          "id": "C",
+          "text": "The function that it stands for"
+        },
+        {
+          "id": "D",
+          "text": "The radius of convergence"
+        }
+      ],
+      "answer": "D",
+      "category": "CA68: One series, many more",
+      "explanation": "The ends can change."
+    },
+    {
+      "id": "ca68-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get $`\\frac{\\pi}{4} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put $`\\pi`$ into the series of $`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "Put 1 into the series of $`\\arctan x`$"
+        },
+        {
+          "id": "C",
+          "text": "Put $`\\frac{1}{4}`$ into the geometric series"
+        },
+        {
+          "id": "D",
+          "text": "Put 1 into the series of $`\\ln(1 + x)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA68: One series, many more",
+      "explanation": "$`\\arctan 1 = \\frac{\\pi}{4}`$"
+    },
+    {
+      "id": "ca69-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the Taylor polynomial of degree 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value at the center"
+        },
+        {
+          "id": "B",
+          "text": "The best parabola at the center"
+        },
+        {
+          "id": "C",
+          "text": "The tangent at the center"
+        },
+        {
+          "id": "D",
+          "text": "The function without its curves"
+        }
+      ],
+      "answer": "C",
+      "category": "CA69: Copy a function",
+      "explanation": "It has the right value and the right slope."
+    },
+    {
+      "id": "ca69-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the third derivative divided by $`3!`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three derivatives of $`x^3`$ leave the factor 6"
+        },
+        {
+          "id": "B",
+          "text": "There are 6 terms up to there"
+        },
+        {
+          "id": "C",
+          "text": "To make the polynomial smaller than the function"
+        },
+        {
+          "id": "D",
+          "text": "Because $`x^3`$ has three factors"
+        }
+      ],
+      "answer": "A",
+      "category": "CA69: Copy a function",
+      "explanation": "$`x^3`$, $`3x^2`$, $`6x`$, 6: that's $`3 \\cdot 2 \\cdot 1`$."
+    },
+    {
+      "id": "ca69-q3",
+      "type": "multiple-choice",
+      "prompt": "You want $`\\sqrt{17}`$ from a Taylor polynomial. Which center is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "17"
+        }
+      ],
+      "answer": "C",
+      "category": "CA69: Copy a function",
+      "explanation": "It's close, and you know the root there. At 17 you'd need what you're looking for."
+    },
+    {
+      "id": "ca69-q4",
+      "type": "multiple-choice",
+      "prompt": "All derivatives of a function at 0, up to the fifth, are 0, and $`f(0) = 8`$. What's its Taylor polynomial with the degree 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8x^5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 + x + x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA69: Copy a function",
+      "explanation": "Only the first term is left."
+    },
+    {
+      "id": "ca70-q1",
+      "type": "multiple-choice",
+      "prompt": "Which function has the series $`1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cosh x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA70: Everything from one point",
+      "explanation": "Even powers, and signs that take turns."
+    },
+    {
+      "id": "ca70-q2",
+      "type": "multiple-choice",
+      "prompt": "Take the derivative of the series of $`e^x`$, term by term. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series of $`x e^x`$"
+        },
+        {
+          "id": "B",
+          "text": "The same series without its first term"
+        },
+        {
+          "id": "C",
+          "text": "The series of $`\\ln x`$"
+        },
+        {
+          "id": "D",
+          "text": "The same series again"
+        }
+      ],
+      "answer": "D",
+      "category": "CA70: Everything from one point",
+      "explanation": "Every term turns into the one before it."
+    },
+    {
+      "id": "ca70-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do these three series converge for every $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All their terms are smaller than 1"
+        },
+        {
+          "id": "B",
+          "text": "A factorial grows faster than any power"
+        },
+        {
+          "id": "C",
+          "text": "Their signs take turns"
+        },
+        {
+          "id": "D",
+          "text": "Their functions stay between -1 and 1"
+        }
+      ],
+      "answer": "B",
+      "category": "CA70: Everything from one point",
+      "explanation": "$`\\frac{x^k}{k!}`$ goes to 0, however large $`x`$ is."
+    },
+    {
+      "id": "ca70-q4",
+      "type": "multiple-choice",
+      "prompt": "A series around 0 has the term $`\\frac{x^4}{6}`$. What's the fourth derivative there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA70: Everything from one point",
+      "explanation": "$`\\frac{4!}{6}`$"
+    },
+    {
+      "id": "ca71-q1",
+      "type": "multiple-choice",
+      "prompt": "Which derivative do you need for the error of $`T_4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fourth"
+        },
+        {
+          "id": "B",
+          "text": "The first"
+        },
+        {
+          "id": "C",
+          "text": "The fifth"
+        },
+        {
+          "id": "D",
+          "text": "All of them, up to the fourth"
+        }
+      ],
+      "answer": "C",
+      "category": "CA71: How good is the copy?",
+      "explanation": "The error looks like the first term you left out."
+    },
+    {
+      "id": "ca71-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`M`$ for the sine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\pi`$, because of the wave"
+        },
+        {
+          "id": "B",
+          "text": "1, for every derivative"
+        },
+        {
+          "id": "C",
+          "text": "It depends on $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "The number you put in for $`x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA71: How good is the copy?",
+      "explanation": "All its derivatives are waves between -1 and 1."
+    },
+    {
+      "id": "ca71-q3",
+      "type": "multiple-choice",
+      "prompt": "Two copies with the same center have the degrees 3 and 7. What's true close to the center?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are equally good there"
+        },
+        {
+          "id": "B",
+          "text": "The one with the degree 3 is closer"
+        },
+        {
+          "id": "C",
+          "text": "Neither has the right value there"
+        },
+        {
+          "id": "D",
+          "text": "The one with the degree 7 is closer"
+        }
+      ],
+      "answer": "D",
+      "category": "CA71: How good is the copy?",
+      "explanation": "Its error starts with $`x^8`$, and small numbers to a high power are tiny."
+    },
+    {
+      "id": "ca71-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you show when the error goes to 0 for $`n \\to \\infty`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function is a polynomial of a high degree"
+        },
+        {
+          "id": "B",
+          "text": "The function has no highest value anywhere"
+        },
+        {
+          "id": "C",
+          "text": "The series adds up to the function itself"
+        },
+        {
+          "id": "D",
+          "text": "The series converges, but to another function"
+        }
+      ],
+      "answer": "C",
+      "category": "CA71: How good is the copy?",
+      "explanation": "That a series converges isn't enough. It has to converge to the right thing."
+    },
+    {
+      "id": "ca72-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the fastest way to the series of $`e^{-x^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take eight derivatives at 0, one by one"
+        },
+        {
+          "id": "B",
+          "text": "Square the series of $`e^{-x}`$"
+        },
+        {
+          "id": "C",
+          "text": "Put $`-x^2`$ into the series of $`e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "Integrate the series of $`e^x`$ twice"
+        }
+      ],
+      "answer": "C",
+      "category": "CA72: New series from old",
+      "explanation": "That series is true for every number, also for $`-x^2`$."
+    },
+    {
+      "id": "ca72-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you see $`\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}`$ at a glance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos 0 = 1`$, so the limit is 0"
+        },
+        {
+          "id": "B",
+          "text": "Both go to 0, so the limit is 1"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - \\cos x`$ starts with $`\\frac{x^2}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x`$ is smaller than $`x^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA72: New series from old",
+      "explanation": "So it's $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "ca72-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you integrate a function that has no antiderivative you can write down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate its Taylor polynomial of degree 0"
+        },
+        {
+          "id": "B",
+          "text": "It can't be done, not even roughly"
+        },
+        {
+          "id": "C",
+          "text": "Take the derivative of its series"
+        },
+        {
+          "id": "D",
+          "text": "Integrate its series, term by term"
+        }
+      ],
+      "answer": "D",
+      "category": "CA72: New series from old",
+      "explanation": "A few terms are often enough, and you know the error."
+    },
+    {
+      "id": "ca72-q4",
+      "type": "multiple-choice",
+      "prompt": "You multiply two series, and you only want the powers up to $`x^3`$. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply only the terms at the same place"
+        },
+        {
+          "id": "B",
+          "text": "Multiply everything, or the result is wrong"
+        },
+        {
+          "id": "C",
+          "text": "Add the numbers in front of the same powers"
+        },
+        {
+          "id": "D",
+          "text": "Leave out everything above $`x^3`$, from the start"
+        }
+      ],
+      "answer": "D",
+      "category": "CA72: New series from old",
+      "explanation": "A higher power can never come back down."
+    },
+    {
+      "id": "ca73-q1",
+      "type": "multiple-choice",
+      "prompt": "When does the binomial series end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the exponent is any fraction"
+        },
+        {
+          "id": "B",
+          "text": "When $`x`$ is smaller than 1"
+        },
+        {
+          "id": "C",
+          "text": "It never ends, whatever the exponent is"
+        },
+        {
+          "id": "D",
+          "text": "When the exponent is a whole number from 0 on"
+        }
+      ],
+      "answer": "D",
+      "category": "CA73: Any power at all",
+      "explanation": "Then a factor $`p - k`$ becomes 0 at some point."
+    },
+    {
+      "id": "ca73-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`(1 + x)^p`$ for a tiny $`x`$, about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + x^p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + px`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p + x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + \\frac{x}{p}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA73: Any power at all",
+      "explanation": "Those are the first two terms."
+    },
+    {
+      "id": "ca73-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you prepare $`\\sqrt{25 + x}`$ for the binomial series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write it as $`\\sqrt{1 + (24 + x)}`$"
+        },
+        {
+          "id": "B",
+          "text": "Write it as $`5\\sqrt{1 + \\frac{x}{25}}`$"
+        },
+        {
+          "id": "C",
+          "text": "Write it as $`5 + \\sqrt{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "Write it as $`25\\sqrt{1 + x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA73: Any power at all",
+      "explanation": "There has to be a 1, and next to it something small."
+    },
+    {
+      "id": "ca73-q4",
+      "type": "multiple-choice",
+      "prompt": "Einstein's formula for energy contains $`\\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2}`$. What do the first two terms give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed of light, and the speed of the thing itself"
+        },
+        {
+          "id": "B",
+          "text": "The energy at rest, and the kinetic energy from school"
+        },
+        {
+          "id": "C",
+          "text": "The mass at rest, and the mass when it moves"
+        },
+        {
+          "id": "D",
+          "text": "Only the energy at rest, because $`v`$ is tiny"
+        }
+      ],
+      "answer": "B",
+      "category": "CA73: Any power at all",
+      "explanation": "$`mc^2 + \\frac{1}{2}mv^2`$"
+    },
+    {
+      "id": "ca74-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`e^{ix}`$, for a real number $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x - \\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`i e^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin x + i\\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x + i\\sin x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA74: Five numbers in one line",
+      "explanation": "The even powers make the cosine, and the odd ones the sine."
+    },
+    {
+      "id": "ca74-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to $`e^{ix}`$ when $`x`$ grows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows without end, like $`e^x`$"
+        },
+        {
+          "id": "B",
+          "text": "It runs around the unit circle"
+        },
+        {
+          "id": "C",
+          "text": "It goes to 0, like $`e^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "It runs up along the imaginary axis"
+        }
+      ],
+      "answer": "B",
+      "category": "CA74: Five numbers in one line",
+      "explanation": "Its size is always 1."
+    },
+    {
+      "id": "ca74-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`e^{i\\pi} + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA74: Five numbers in one line",
+      "explanation": "Half a turn around the unit circle ends at -1."
+    },
+    {
+      "id": "ca74-q4",
+      "type": "multiple-choice",
+      "prompt": "Why may you sort the terms of $`e^{ix}`$ into two series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges absolutely"
+        },
+        {
+          "id": "B",
+          "text": "It has only finitely many terms"
+        },
+        {
+          "id": "C",
+          "text": "The powers of $`i`$ go around in a circle"
+        },
+        {
+          "id": "D",
+          "text": "The signs take turns in it"
+        }
+      ],
+      "answer": "A",
+      "category": "CA74: Five numbers in one line",
+      "explanation": "Then the order doesn't matter."
+    },
+    {
+      "id": "ca75-q1",
+      "type": "multiple-choice",
+      "prompt": "Which series do you use for $`\\int_0^1 \\cos(x^2) \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cosine series, multiplied by itself"
+        },
+        {
+          "id": "B",
+          "text": "The cosine series, multiplied by $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "The cosine series, with $`x^2`$ put in"
+        },
+        {
+          "id": "D",
+          "text": "The geometric series, with $`\\cos x`$ put in"
+        }
+      ],
+      "answer": "C",
+      "category": "CA75: What series are for",
+      "explanation": "Then you integrate each term."
+    },
+    {
+      "id": "ca75-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these series does not converge for every $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one of $`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "The one of $`e^{-x}`$"
+        },
+        {
+          "id": "C",
+          "text": "The one of $`\\ln(1 + x)`$"
+        },
+        {
+          "id": "D",
+          "text": "The one of $`\\cos(x^2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA75: What series are for",
+      "explanation": "It ends at 1, and there's a wall at -1."
+    },
+    {
+      "id": "ca75-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you need besides a series to get four digits that are right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The true value, to compare"
+        },
+        {
+          "id": "B",
+          "text": "An antiderivative"
+        },
+        {
+          "id": "C",
+          "text": "At least 100 terms"
+        },
+        {
+          "id": "D",
+          "text": "A limit for the error"
+        }
+      ],
+      "answer": "D",
+      "category": "CA75: What series are for",
+      "explanation": "Without it, you have digits, but you don't know which ones to believe."
+    },
+    {
+      "id": "ca75-q4",
+      "type": "multiple-choice",
+      "prompt": "You know that a series converges. What do you know about its value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 0, like the limit of the terms"
+        },
+        {
+          "id": "B",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "C",
+          "text": "It's smaller than its first term"
+        },
+        {
+          "id": "D",
+          "text": "It's the limit from the ratio test"
+        }
+      ],
+      "answer": "B",
+      "category": "CA75: What series are for",
+      "explanation": "The tests say whether there is a value, not which one."
     }
   ]
 }

@@ -850,10 +850,55 @@ export const TOOLS = [
     "name": "taylor",
     "call": "taylor(expression, at, order)",
     "topic": "Calculus",
-    "about": "The Taylor polynomial.",
+    "about": "The Taylor polynomial, with a table of the derivatives.",
     "example": "taylor(sin(x), 0, 5)",
     "least": 3,
     "most": 3
+  },
+  {
+    "name": "taylorerror",
+    "call": "taylorerror(expression, at, order, place)",
+    "topic": "Calculus",
+    "about": "How far a Taylor polynomial is from the function at a place, and how far it can be at most.",
+    "example": "taylorerror(sin(x), 0, 5, 1)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "powerseries",
+    "call": "powerseries(expression, at)",
+    "topic": "Calculus",
+    "about": "A function as a sum of powers without an end.",
+    "example": "powerseries(x*e^(-x^2), 0)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "converges",
+    "call": "converges(expression, letter, from)",
+    "topic": "Calculus",
+    "about": "Whether a sum without an end settles, and how you can tell.",
+    "example": "converges(1/n^2, n)",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "interval",
+    "call": "interval(expression, counting letter, letter, from)",
+    "topic": "Calculus",
+    "about": "The x for which a power series settles.",
+    "example": "interval(x^n/n, n, x)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "partialsums",
+    "call": "partialsums(expression, letter, from, count)",
+    "topic": "Calculus",
+    "about": "The first sums of a series, one after the other.",
+    "example": "partialsums(1/n^2, n, 1, 10)",
+    "least": 4,
+    "most": 4
   },
   {
     "name": "extremes",
@@ -967,7 +1012,7 @@ export const TOOLS = [
     "name": "sum",
     "call": "sum(expression, letter, from, to)",
     "topic": "Calculus",
-    "about": "Terms added up. The end can be a letter, and a geometric series can go on to inf.",
+    "about": "Terms added up. The end can be a letter, and many series can go on to inf.",
     "example": "sum(k^2, k, 1, 10)",
     "least": 4,
     "most": 4
