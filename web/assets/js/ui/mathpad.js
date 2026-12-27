@@ -43,10 +43,10 @@ export function mathPad(input) {
   );
 }
 
-/** Show in `box` how `text` is read. Half-typed math says nothing. `names` are tools it may use. */
-export function showReading(box, text, names) {
+/** Show in `box` how `text` is read. Half-typed math says nothing. `names` are tools it may use, `options` go to `parse`. */
+export function showReading(box, text, names, options) {
   try {
-    if (text.trim()) return mount(box, h('span', { class: 'math-read__label' }, 'Read as '), formula(mathKit().toTex(mathKit().parse(text, names))));
+    if (text.trim()) return mount(box, h('span', { class: 'math-read__label' }, 'Read as '), formula(mathKit().toTex(mathKit().parse(text, names, options))));
   } catch (err) {
     if (!(err instanceof MathError)) throw err;
   }

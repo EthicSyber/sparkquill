@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.38.0] - 2026-12-27
+
+### Added
+
+- **Algebra 2, unit 5: sequences and series**, 14 lessons, AT49 to AT62: rules for rows of numbers, recursive rules, equal steps and equal factors, differences, the big sigma, arithmetic and geometric sums, limits, sums without end, savings and loans, Pascal's triangle and the binomial theorem, proof by induction, and all of algebra 2 on one page. **The algebra 2 track is complete.**
+- **Sequences and Series**, a deck of 53 questions with typed answers, 56 more questions in the algebra 2 lesson quiz, and 13 achievements, one of them for the whole track.
+- **Endless sequences**: ten kinds of questions with new numbers on every run, on the site and with `sparkquill generate sequences`.
+- **`sequence` in the math tools** finds the rule behind a row of numbers, with the steps, and says which numbers come next. It knows equal steps, equal factors, polynomials, fractions, signs that take turns, "times a number, plus a number", and rules that go two numbers back.
+- **`terms`, `iterate` and `pascal`** list the numbers of a rule, use a rule again and again on its own result, and give a row of Pascal's triangle.
+- `sum` can end at a letter: `sum(k^2, k, 1, n)` is `n(n + 1)(2n + 1)/6`. It shows its steps, adds up several geometric series at once, and works with a letter as the ratio.
+- `sum`, `product` and `terms` work with tools inside, such as `sum(comb(5, k), k, 0, 5)`.
+
+### Changed
+
+- `expand` multiplies out a power of 4 or more with a row of Pascal's triangle, and shows that row.
+
+### Fixed
+
+- A list typed without spaces was read as one large number: `gcd(12,180)` said 12180, and `mean(100,200,300)` said 100200300. Now a comma divides two values in every tool that takes more than one, and in lists. `log(1,000)` is still 3, and `mean(1,000, 2,000)` now is 1500.
+- `limit((-1)^n, n, inf)` said 1. Now it says that there's no limit, because the sign keeps changing.
+- A tool inside another one could be refused, as in `decimal(comb(12, 9))` or `fibonacci(gcd(12, 18))`.
+
 ## [2.37.0] - 2026-12-27
 
 ### Added
@@ -2567,7 +2589,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...HEAD
+[2.38.0]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...v2.38.0
 [2.37.0]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...v2.37.0
 [2.36.0]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...v2.36.0
 [2.35.0]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...v2.35.0

@@ -1,0 +1,654 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sequences-and-series",
+  "title": "Sequences and Series",
+  "description": "Rows of numbers and what they add up to: rules, sums with and without an end, savings and loans, Pascal's triangle and induction. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "place-term",
+      "type": "command",
+      "prompt": "$`a_n = 4n - 9`$. What is $`a_6`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Rules for places",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 6 - 9`$"
+    },
+    {
+      "id": "place-signs",
+      "type": "command",
+      "prompt": "$`a_n = (-1)^n \\cdot n^2`$. What is $`a_7`$?",
+      "accept": [
+        "-49"
+      ],
+      "match": "math",
+      "category": "Rules for places",
+      "difficulty": "intermediate",
+      "explanation": "7 is odd, so the sign is a minus."
+    },
+    {
+      "id": "place-find",
+      "type": "command",
+      "prompt": "At which place is 94 in the sequence $`a_n = 6n + 10`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Rules for places",
+      "difficulty": "entry",
+      "explanation": "Solve $`6n + 10 = 94`$."
+    },
+    {
+      "id": "place-rule",
+      "type": "command",
+      "prompt": "What's the rule of 1/3, 2/4, 3/5, 4/6, for the place $`n`$?",
+      "accept": [
+        "n/(n + 2)"
+      ],
+      "match": "math",
+      "category": "Rules for places",
+      "difficulty": "intermediate",
+      "explanation": "The top is the place, and the bottom is 2 more."
+    },
+    {
+      "id": "step-next",
+      "type": "command",
+      "prompt": "$`a_1 = 3`$ and $`a_n = 2a_{n-1} + 1`$. What is $`a_4`$?",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Recursive rules",
+      "difficulty": "entry",
+      "explanation": "3, 7, 15, 31"
+    },
+    {
+      "id": "step-place",
+      "type": "command",
+      "prompt": "$`a_1 = 2`$ and $`a_n = a_{n-1} + 3n`$. What is $`a_4`$?",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Recursive rules",
+      "difficulty": "intermediate",
+      "explanation": "$`2 + 6 + 9 + 12`$"
+    },
+    {
+      "id": "step-fib",
+      "type": "command",
+      "prompt": "Two neighbors in the Fibonacci sequence are 89 and 144. What's the next number?",
+      "accept": [
+        "233"
+      ],
+      "match": "math",
+      "category": "Recursive rules",
+      "difficulty": "entry",
+      "explanation": "Each number is the sum of the two before it."
+    },
+    {
+      "id": "step-fixed",
+      "type": "command",
+      "prompt": "With which start does $`a_n = 5a_{n-1} - 12`$ stay the same forever?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Recursive rules",
+      "difficulty": "advanced",
+      "explanation": "Solve $`x = 5x - 12`$."
+    },
+    {
+      "id": "arith-rule",
+      "type": "command",
+      "prompt": "What's the rule of 6, 13, 20, 27? Use $`n`$ for the place.",
+      "accept": [
+        "7n - 1"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "entry",
+      "explanation": "$`6 + (n - 1) \\cdot 7`$"
+    },
+    {
+      "id": "arith-down",
+      "type": "command",
+      "prompt": "What's the rule of 15, 11, 7, 3? Use $`n`$ for the place.",
+      "accept": [
+        "19 - 4n"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "entry",
+      "explanation": "$`15 + (n - 1) \\cdot (-4)`$"
+    },
+    {
+      "id": "arith-far",
+      "type": "command",
+      "prompt": "The first term of an arithmetic sequence is 12, and the common difference is 5. What's the 41st term?",
+      "accept": [
+        "212"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 40 \\cdot 5`$"
+    },
+    {
+      "id": "arith-two",
+      "type": "command",
+      "prompt": "In an arithmetic sequence, $`a_3 = 17`$ and $`a_9 = 47`$. What's the common difference?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "intermediate",
+      "explanation": "6 steps add 30."
+    },
+    {
+      "id": "arith-count",
+      "type": "command",
+      "prompt": "How many terms are in 9, 13, 17, ..., 89?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`80 \\div 4 = 20`$ steps, and one term more."
+    },
+    {
+      "id": "arith-start",
+      "type": "command",
+      "prompt": "In an arithmetic sequence, $`a_5 = 2`$ and $`a_{11} = 20`$. What is $`a_1`$?",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Arithmetic sequences",
+      "difficulty": "advanced",
+      "explanation": "6 steps add 18, so one step adds 3. Go 4 steps back from 2."
+    },
+    {
+      "id": "geo-rule",
+      "type": "command",
+      "prompt": "What's the rule of 4, 12, 36, 108? Use $`n`$ for the place.",
+      "accept": [
+        "4*3^(n - 1)"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "entry",
+      "explanation": "The first term is 4, and the factor is 3."
+    },
+    {
+      "id": "geo-shrink",
+      "type": "command",
+      "prompt": "What's the common ratio of 250, 50, 10, 2?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "entry",
+      "explanation": "Divide a term by the one before it."
+    },
+    {
+      "id": "geo-far",
+      "type": "command",
+      "prompt": "The first term of a geometric sequence is 5, and the common ratio is -2. What's the 8th term?",
+      "accept": [
+        "-640"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\cdot (-2)^7`$"
+    },
+    {
+      "id": "geo-two",
+      "type": "command",
+      "prompt": "In a geometric sequence, $`a_2 = 6`$ and $`a_5 = 162`$. What's the common ratio?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`r^3 = 27`$"
+    },
+    {
+      "id": "geo-mean",
+      "type": "command",
+      "prompt": "8, $`x`$, 50 are three neighbors in a geometric sequence with positive terms. What is $`x`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{8 \\cdot 50}`$"
+    },
+    {
+      "id": "geo-first",
+      "type": "command",
+      "prompt": "What's the first place at which $`2 \\cdot 5^{n-1}`$ is larger than 1,000,000?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Geometric sequences",
+      "difficulty": "advanced",
+      "explanation": "$`2 \\cdot 5^8 = 781250`$, and one place later it's 5 times as much."
+    },
+    {
+      "id": "diff-second",
+      "type": "command",
+      "prompt": "What's the second difference of $`a_n = 5n^2 + 3n`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Differences",
+      "difficulty": "entry",
+      "explanation": "It's twice the number in front of $`n^2`$."
+    },
+    {
+      "id": "diff-rule",
+      "type": "command",
+      "prompt": "What's the rule of 4, 7, 12, 19, 28? Use $`n`$ for the place.",
+      "accept": [
+        "n^2 + 3"
+      ],
+      "match": "math",
+      "category": "Differences",
+      "difficulty": "intermediate",
+      "explanation": "The second difference is 2, so it starts with $`n^2`$. Then 3 is left at every place."
+    },
+    {
+      "id": "diff-rule-two",
+      "type": "command",
+      "prompt": "What's the rule of 1, 6, 15, 28, 45? Use $`n`$ for the place.",
+      "accept": [
+        "2n^2 - n"
+      ],
+      "match": "math",
+      "category": "Differences",
+      "difficulty": "advanced",
+      "explanation": "The second difference is 4, so it starts with $`2n^2`$. What's left is -1, -2, -3."
+    },
+    {
+      "id": "diff-next",
+      "type": "command",
+      "prompt": "What comes next, if the second differences stay the same: 3, 4, 7, 12, 19?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Differences",
+      "difficulty": "entry",
+      "explanation": "The first differences are 1, 3, 5, 7, so the next one is 9."
+    },
+    {
+      "id": "sigma-short",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=1}^{4} (k^2 + 1)`$?",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Sigma",
+      "difficulty": "entry",
+      "explanation": "$`2 + 5 + 10 + 17`$"
+    },
+    {
+      "id": "sigma-zero",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=0}^{3} 10^k`$?",
+      "accept": [
+        "1111"
+      ],
+      "match": "math",
+      "category": "Sigma",
+      "difficulty": "entry",
+      "explanation": "$`1 + 10 + 100 + 1000`$"
+    },
+    {
+      "id": "sigma-count",
+      "type": "command",
+      "prompt": "How many terms does $`\\sum_{k=7}^{30} 2k`$ have?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Sigma",
+      "difficulty": "entry",
+      "explanation": "Last minus first, plus 1."
+    },
+    {
+      "id": "sigma-apart",
+      "type": "command",
+      "prompt": "$`\\sum_{k=1}^{10} a_k = 25`$. What is $`\\sum_{k=1}^{10} (4a_k - 1)`$?",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Sigma",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 25 - 10 \\cdot 1`$"
+    },
+    {
+      "id": "sum-first",
+      "type": "command",
+      "prompt": "What is $`1 + 2 + 3 + \\dots + 80`$?",
+      "accept": [
+        "3240"
+      ],
+      "match": "math",
+      "category": "Arithmetic sums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{80 \\cdot 81}{2}`$"
+    },
+    {
+      "id": "sum-ends",
+      "type": "command",
+      "prompt": "An arithmetic sequence has 12 terms. The first is 5, the last is 49. What's their sum?",
+      "accept": [
+        "324"
+      ],
+      "match": "math",
+      "category": "Arithmetic sums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{2} \\cdot (5 + 49)`$"
+    },
+    {
+      "id": "sum-steps",
+      "type": "command",
+      "prompt": "What is $`6 + 11 + 16 + \\dots + 106`$?",
+      "accept": [
+        "1176"
+      ],
+      "match": "math",
+      "category": "Arithmetic sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 21 terms: $`\\frac{21}{2} \\cdot (6 + 106)`$."
+    },
+    {
+      "id": "sum-sigma",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=1}^{60} (3k + 1)`$?",
+      "accept": [
+        "5550"
+      ],
+      "match": "math",
+      "category": "Arithmetic sums",
+      "difficulty": "intermediate",
+      "explanation": "The first term is 4, the last is 181."
+    },
+    {
+      "id": "sum-formula",
+      "type": "command",
+      "prompt": "What is $`2 + 4 + 6 + \\dots + 2n`$, as a formula with $`n`$?",
+      "accept": [
+        "n(n + 1)"
+      ],
+      "match": "math",
+      "category": "Arithmetic sums",
+      "difficulty": "advanced",
+      "explanation": "Take the 2 out: $`2 \\cdot \\frac{n(n + 1)}{2}`$."
+    },
+    {
+      "id": "gsum-powers",
+      "type": "command",
+      "prompt": "What is $`1 + 3 + 9 + \\dots + 729`$?",
+      "accept": [
+        "1093"
+      ],
+      "match": "math",
+      "category": "Geometric sums",
+      "difficulty": "entry",
+      "explanation": "There are 7 terms: $`\\frac{3^7 - 1}{2}`$."
+    },
+    {
+      "id": "gsum-first",
+      "type": "command",
+      "prompt": "A geometric sequence has the first term 7 and the common ratio 2. What's the sum of its first 9 terms?",
+      "accept": [
+        "3577"
+      ],
+      "match": "math",
+      "category": "Geometric sums",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot (2^9 - 1)`$"
+    },
+    {
+      "id": "gsum-shrink",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=1}^{5} \\left(\\frac{1}{2}\\right)^k`$?",
+      "accept": [
+        "31/32"
+      ],
+      "match": "math",
+      "category": "Geometric sums",
+      "difficulty": "intermediate",
+      "explanation": "The crumb that's missing to 1 is $`\\frac{1}{32}`$."
+    },
+    {
+      "id": "gsum-signs",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=0}^{6} (-3)^k`$?",
+      "accept": [
+        "547"
+      ],
+      "match": "math",
+      "category": "Geometric sums",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1 - (-3)^7}{1 - (-3)}`$"
+    },
+    {
+      "id": "limit-fraction",
+      "type": "command",
+      "prompt": "What's the limit of $`\\frac{8n^2 + 1}{2n^2 - 5n}`$ for $`n \\to \\infty`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Limits and endless sums",
+      "difficulty": "entry",
+      "explanation": "Divide the leading terms."
+    },
+    {
+      "id": "limit-power",
+      "type": "command",
+      "prompt": "What's the limit of $`9 + 5 \\cdot (-0.7)^n`$ for $`n \\to \\infty`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Limits and endless sums",
+      "difficulty": "entry",
+      "explanation": "The power goes to 0, because -0.7 is between -1 and 1."
+    },
+    {
+      "id": "endless-sum",
+      "type": "command",
+      "prompt": "What is $`20 + 5 + \\frac{5}{4} + \\dots`$, without end?",
+      "accept": [
+        "80/3"
+      ],
+      "match": "math",
+      "category": "Limits and endless sums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{20}{1 - \\frac{1}{4}}`$"
+    },
+    {
+      "id": "endless-signs",
+      "type": "command",
+      "prompt": "What is $`\\sum_{k=0}^{\\infty} \\left(-\\frac{1}{4}\\right)^k`$?",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "category": "Limits and endless sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{1 + \\frac{1}{4}}`$"
+    },
+    {
+      "id": "endless-digits",
+      "type": "command",
+      "prompt": "Which fraction is $`0.151515\\dots`$? Write it in lowest terms.",
+      "accept": [
+        "5/33"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Limits and endless sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{15}{99}`$"
+    },
+    {
+      "id": "endless-ratio",
+      "type": "command",
+      "prompt": "An infinite geometric series has the first term 12 and the sum 20. What's the common ratio?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Limits and endless sums",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{12}{1 - r} = 20`$"
+    },
+    {
+      "id": "save-years",
+      "type": "command",
+      "prompt": "You pay in 300 at the end of each year, at 5% a year. How much is there after 6 years? Round to two decimals.",
+      "accept": [
+        "2040.57"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Saving and paying back",
+      "difficulty": "intermediate",
+      "explanation": "$`300 \\cdot \\frac{1.05^6 - 1}{0.05}`$"
+    },
+    {
+      "id": "save-interest",
+      "type": "command",
+      "prompt": "A debt of 8,000 costs 0.75% a month. Which monthly payment covers just the interest?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Saving and paying back",
+      "difficulty": "entry",
+      "explanation": "$`8000 \\cdot 0.0075`$"
+    },
+    {
+      "id": "save-loan",
+      "type": "command",
+      "prompt": "A loan of 12,000 at 0.5% a month is paid back in 60 equal months. What's the monthly payment? Round to two decimals.",
+      "accept": [
+        "231.99"
+      ],
+      "match": "math",
+      "tolerance": 0.011,
+      "category": "Saving and paying back",
+      "difficulty": "advanced",
+      "explanation": "$`12000 \\cdot \\frac{1.005^{60} \\cdot 0.005}{1.005^{60} - 1}`$"
+    },
+    {
+      "id": "pascal-choose",
+      "type": "command",
+      "prompt": "What is $`\\binom{7}{3}`$?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{7 \\cdot 6 \\cdot 5}{1 \\cdot 2 \\cdot 3}`$"
+    },
+    {
+      "id": "pascal-expand",
+      "type": "command",
+      "prompt": "Multiply out $`(x + 2)^4`$.",
+      "accept": [
+        "x^4 + 8x^3 + 24x^2 + 32x + 16"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "Row 4 is 1, 4, 6, 4, 1, and the powers of 2 go up."
+    },
+    {
+      "id": "pascal-minus",
+      "type": "command",
+      "prompt": "Multiply out $`(1 - x)^5`$.",
+      "accept": [
+        "-x^5 + 5x^4 - 10x^3 + 10x^2 - 5x + 1"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "Row 5 is 1, 5, 10, 10, 5, 1, and the signs take turns."
+    },
+    {
+      "id": "pascal-term",
+      "type": "command",
+      "prompt": "What's the number in front of $`x^4`$ in $`(x + 5)^6`$?",
+      "accept": [
+        "375"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "advanced",
+      "explanation": "$`\\binom{6}{2} \\cdot 5^2`$"
+    },
+    {
+      "id": "pascal-teams",
+      "type": "command",
+      "prompt": "In how many ways can you choose 2 people out of 15?",
+      "accept": [
+        "105"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{15 \\cdot 14}{2}`$"
+    },
+    {
+      "id": "induction-next",
+      "type": "command",
+      "prompt": "The claim is $`1 + 4 + 7 + \\dots + (3n - 2) = \\frac{n(3n - 1)}{2}`$. Which term comes next on the left? Use $`n`$.",
+      "accept": [
+        "3n + 1"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`n + 1`$ for $`n`$: $`3(n + 1) - 2`$."
+    },
+    {
+      "id": "induction-aim",
+      "type": "command",
+      "prompt": "The claim is $`1 + 5 + 9 + \\dots + (4n - 3) = n(2n - 1)`$. What's the right side for $`n + 1`$, factored?",
+      "accept": [
+        "(n + 1)(2n + 1)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Induction",
+      "difficulty": "advanced",
+      "explanation": "$`(n + 1)(2(n + 1) - 1)`$"
+    }
+  ]
+}

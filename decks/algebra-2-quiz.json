@@ -5105,6 +5105,1462 @@
       "answer": "D",
       "category": "AT48: How long does it take?",
       "explanation": "That's why the asymptote is at 21, and not at 0."
+    },
+    {
+      "id": "at49-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the 5 in $`a_5`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The term is multiplied by 5"
+        },
+        {
+          "id": "B",
+          "text": "The place of the term"
+        },
+        {
+          "id": "C",
+          "text": "The term is raised to the 5th power"
+        },
+        {
+          "id": "D",
+          "text": "There are 5 terms in all"
+        }
+      ],
+      "answer": "B",
+      "category": "AT49: Numbers in a row",
+      "explanation": "It's only a number for the place, written small and low."
+    },
+    {
+      "id": "at49-q2",
+      "type": "multiple-choice",
+      "prompt": "What may you put into the rule of a sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every real number"
+        },
+        {
+          "id": "B",
+          "text": "Only the terms that are already known"
+        },
+        {
+          "id": "C",
+          "text": "Every fraction above 0"
+        },
+        {
+          "id": "D",
+          "text": "The whole numbers 1, 2, 3 and so on"
+        }
+      ],
+      "answer": "D",
+      "category": "AT49: Numbers in a row",
+      "explanation": "A place is a first, a second, a third. There's no place 2.5."
+    },
+    {
+      "id": "at49-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether 200 is a term of $`a_n = 7n + 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve $`7n + 4 = 200`$ and see whether $`n`$ is a whole number"
+        },
+        {
+          "id": "B",
+          "text": "Put in 200 for $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Check whether 200 is a multiple of 7"
+        },
+        {
+          "id": "D",
+          "text": "Compare 200 with the first four terms"
+        }
+      ],
+      "answer": "A",
+      "category": "AT49: Numbers in a row",
+      "explanation": "Here, $`n = 28`$, so it's the 28th term."
+    },
+    {
+      "id": "at49-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the factor $`(-1)^n`$ do in a rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes every term negative"
+        },
+        {
+          "id": "B",
+          "text": "It makes the signs take turns"
+        },
+        {
+          "id": "C",
+          "text": "It turns the terms into fractions"
+        },
+        {
+          "id": "D",
+          "text": "It reverses the order of the terms"
+        }
+      ],
+      "answer": "B",
+      "category": "AT49: Numbers in a row",
+      "explanation": "Even powers of -1 are 1, odd ones are -1."
+    },
+    {
+      "id": "at50-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you need besides $`a_n = a_{n-1} + 6`$ to know the sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A term to start with"
+        },
+        {
+          "id": "B",
+          "text": "The number of terms"
+        },
+        {
+          "id": "C",
+          "text": "The last term"
+        },
+        {
+          "id": "D",
+          "text": "A second rule for even places"
+        }
+      ],
+      "answer": "A",
+      "category": "AT50: From one to the next",
+      "explanation": "The rule only tells you how to go on."
+    },
+    {
+      "id": "at50-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the advantage of an explicit rule over a recursive one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can jump straight to any term"
+        },
+        {
+          "id": "B",
+          "text": "It works for more sequences"
+        },
+        {
+          "id": "C",
+          "text": "It needs no variable"
+        },
+        {
+          "id": "D",
+          "text": "It also gives the terms between two places"
+        }
+      ],
+      "answer": "A",
+      "category": "AT50: From one to the next",
+      "explanation": "A recursive rule needs all the terms before it."
+    },
+    {
+      "id": "at50-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`a_{n-1}`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The term $`a_n`$, minus 1"
+        },
+        {
+          "id": "B",
+          "text": "The term just before $`a_n`$"
+        },
+        {
+          "id": "C",
+          "text": "The first term"
+        },
+        {
+          "id": "D",
+          "text": "The term just after $`a_n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT50: From one to the next",
+      "explanation": "The 1 is taken from the place, not from the term."
+    },
+    {
+      "id": "at50-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule makes 1, 1, 2, 3, 5, 8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each number is twice the one before it"
+        },
+        {
+          "id": "B",
+          "text": "Each number is the one before it, plus 1"
+        },
+        {
+          "id": "C",
+          "text": "Each number is the square of its place"
+        },
+        {
+          "id": "D",
+          "text": "Each number is the sum of the two before it"
+        }
+      ],
+      "answer": "D",
+      "category": "AT50: From one to the next",
+      "explanation": "Those are the Fibonacci numbers."
+    },
+    {
+      "id": "at51-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does $`a_n = a_1 + (n - 1) \\cdot d`$ have $`n - 1`$ in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last step is always left out"
+        },
+        {
+          "id": "B",
+          "text": "The first place has the number 0"
+        },
+        {
+          "id": "C",
+          "text": "From the first to the $`n`$-th term there are $`n - 1`$ steps"
+        },
+        {
+          "id": "D",
+          "text": "The step gets smaller by 1 each time"
+        }
+      ],
+      "answer": "C",
+      "category": "AT51: The same step",
+      "explanation": "The first term is there without any step."
+    },
+    {
+      "id": "at51-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the graph of an arithmetic sequence look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Points on a straight line"
+        },
+        {
+          "id": "B",
+          "text": "Points on a parabola"
+        },
+        {
+          "id": "C",
+          "text": "A line without gaps"
+        },
+        {
+          "id": "D",
+          "text": "Points that get closer and closer together"
+        }
+      ],
+      "answer": "A",
+      "category": "AT51: The same step",
+      "explanation": "The step $`d`$ is the slope."
+    },
+    {
+      "id": "at51-q3",
+      "type": "multiple-choice",
+      "prompt": "The 4th term is 10 and the 7th term is 25. What's the common difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "15"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{15}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT51: The same step",
+      "explanation": "3 steps add 15."
+    },
+    {
+      "id": "at51-q4",
+      "type": "multiple-choice",
+      "prompt": "How many terms are in 10, 20, 30, ..., 500?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "49"
+        },
+        {
+          "id": "B",
+          "text": "50"
+        },
+        {
+          "id": "C",
+          "text": "51"
+        },
+        {
+          "id": "D",
+          "text": "490"
+        }
+      ],
+      "answer": "B",
+      "category": "AT51: The same step",
+      "explanation": "There are 49 steps, and one term more than steps."
+    },
+    {
+      "id": "at52-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the common ratio of a geometric sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract a term from the next one"
+        },
+        {
+          "id": "B",
+          "text": "Divide the last term by the number of terms"
+        },
+        {
+          "id": "C",
+          "text": "Multiply two neighbors"
+        },
+        {
+          "id": "D",
+          "text": "Divide a term by the one before it"
+        }
+      ],
+      "answer": "D",
+      "category": "AT52: The same factor",
+      "explanation": "That's the factor from one term to the next."
+    },
+    {
+      "id": "at52-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to a geometric sequence with the ratio -2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows, and the signs take turns"
+        },
+        {
+          "id": "B",
+          "text": "It shrinks to 0"
+        },
+        {
+          "id": "C",
+          "text": "It goes down in equal steps"
+        },
+        {
+          "id": "D",
+          "text": "All of its terms are negative"
+        }
+      ],
+      "answer": "A",
+      "category": "AT52: The same factor",
+      "explanation": "Every step doubles the size and turns the sign around."
+    },
+    {
+      "id": "at52-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is a geometric sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2, 10, 18, 26"
+        },
+        {
+          "id": "B",
+          "text": "2, 10, 50, 250"
+        },
+        {
+          "id": "C",
+          "text": "2, 4, 7, 11"
+        },
+        {
+          "id": "D",
+          "text": "2, 6, 12, 20"
+        }
+      ],
+      "answer": "B",
+      "category": "AT52: The same factor",
+      "explanation": "Each term is 5 times the one before it."
+    },
+    {
+      "id": "at52-q4",
+      "type": "multiple-choice",
+      "prompt": "$`a_1 = 5`$ and $`a_3 = 20`$ in a geometric sequence. What do you know about the ratio?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 2 or -2"
+        },
+        {
+          "id": "B",
+          "text": "It has to be 2"
+        },
+        {
+          "id": "C",
+          "text": "It has to be 4"
+        },
+        {
+          "id": "D",
+          "text": "It's 7.5"
+        }
+      ],
+      "answer": "A",
+      "category": "AT52: The same factor",
+      "explanation": "$`r^2 = 4`$ has two solutions."
+    },
+    {
+      "id": "at53-q1",
+      "type": "multiple-choice",
+      "prompt": "The second differences of a sequence are all 6. How does its rule start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6n^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3n^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n^6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT53: Look at the differences",
+      "explanation": "The number in front of $`n^2`$ is half of the second difference."
+    },
+    {
+      "id": "at53-q2",
+      "type": "multiple-choice",
+      "prompt": "You've found the part with $`n^2`$. What do you do next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply every term by it"
+        },
+        {
+          "id": "B",
+          "text": "Set it equal to 0"
+        },
+        {
+          "id": "C",
+          "text": "Look at the third differences"
+        },
+        {
+          "id": "D",
+          "text": "Take it away from every term, and look at what's left"
+        }
+      ],
+      "answer": "D",
+      "category": "AT53: Look at the differences",
+      "explanation": "What's left is arithmetic, so it's easy to find."
+    },
+    {
+      "id": "at53-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do three terms not prove a quadratic rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three terms have no differences"
+        },
+        {
+          "id": "B",
+          "text": "A parabola goes through any three points with different places"
+        },
+        {
+          "id": "C",
+          "text": "The first term doesn't count"
+        },
+        {
+          "id": "D",
+          "text": "A quadratic rule needs a negative term"
+        }
+      ],
+      "answer": "B",
+      "category": "AT53: Look at the differences",
+      "explanation": "You need more terms to see that the second difference really stays the same."
+    },
+    {
+      "id": "at53-q4",
+      "type": "multiple-choice",
+      "prompt": "What are the differences of 1, 2, 4, 8, 16?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2, 2, 2, 2"
+        },
+        {
+          "id": "B",
+          "text": "1, 1, 1, 1"
+        },
+        {
+          "id": "C",
+          "text": "0, 1, 2, 3"
+        },
+        {
+          "id": "D",
+          "text": "1, 2, 4, 8, the same numbers again"
+        }
+      ],
+      "answer": "D",
+      "category": "AT53: Look at the differences",
+      "explanation": "That's why no number of rounds makes them equal."
+    },
+    {
+      "id": "at54-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sum_{k=2}^{5} k^2`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2 + 5)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 + 25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 + 9 + 16 + 25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 \\cdot 5 \\cdot k^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT54: The big sigma",
+      "explanation": "Put in 2, 3, 4 and 5, and add."
+    },
+    {
+      "id": "at54-q2",
+      "type": "multiple-choice",
+      "prompt": "How many terms does $`\\sum_{k=0}^{9} 2^k`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "$`2^9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT54: The big sigma",
+      "explanation": "From 0 to 9, both included."
+    },
+    {
+      "id": "at54-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is always the same as $`\\sum 7a_k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum (7 + a_k)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(\\sum a_k)^7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7 \\sum a_k`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum a_{7k}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT54: The big sigma",
+      "explanation": "A factor without $`k`$ can go in front."
+    },
+    {
+      "id": "at54-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sum_{k=1}^{12} 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "78"
+        },
+        {
+          "id": "D",
+          "text": "48"
+        }
+      ],
+      "answer": "D",
+      "category": "AT54: The big sigma",
+      "explanation": "The same number 12 times."
+    },
+    {
+      "id": "at55-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you add up an arithmetic sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First times last, times the number of terms"
+        },
+        {
+          "id": "B",
+          "text": "The middle term, times the common difference"
+        },
+        {
+          "id": "C",
+          "text": "First plus last, times half the number of terms"
+        },
+        {
+          "id": "D",
+          "text": "The last term, times the number of terms"
+        }
+      ],
+      "answer": "C",
+      "category": "AT55: First plus last",
+      "explanation": "Forwards and backwards, every pair has the same sum."
+    },
+    {
+      "id": "at55-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`1 + 2 + 3 + \\dots + 200`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20,000"
+        },
+        {
+          "id": "B",
+          "text": "40,200"
+        },
+        {
+          "id": "C",
+          "text": "19,900"
+        },
+        {
+          "id": "D",
+          "text": "20,100"
+        }
+      ],
+      "answer": "D",
+      "category": "AT55: First plus last",
+      "explanation": "$`\\frac{200 \\cdot 201}{2}`$"
+    },
+    {
+      "id": "at55-q3",
+      "type": "multiple-choice",
+      "prompt": "What do the first $`n`$ odd numbers add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2n - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`n(n + 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2n^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT55: First plus last",
+      "explanation": "1, 1 + 3 = 4, 1 + 3 + 5 = 9, and so on."
+    },
+    {
+      "id": "at55-q4",
+      "type": "multiple-choice",
+      "prompt": "In 4 + 9 + 14 + ... + 99, what do you have to find out first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middle term"
+        },
+        {
+          "id": "B",
+          "text": "The product of the terms"
+        },
+        {
+          "id": "C",
+          "text": "How many terms there are"
+        },
+        {
+          "id": "D",
+          "text": "Which terms are even"
+        }
+      ],
+      "answer": "C",
+      "category": "AT55: First plus last",
+      "explanation": "There are $`95 \\div 5 = 19`$ steps, so 20 terms."
+    },
+    {
+      "id": "at56-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the trick behind the formula for a geometric sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write the sum backwards, and add"
+        },
+        {
+          "id": "B",
+          "text": "Take the logarithm of every term"
+        },
+        {
+          "id": "C",
+          "text": "Multiply the sum by its factor, and subtract"
+        },
+        {
+          "id": "D",
+          "text": "Replace every term by the mean"
+        }
+      ],
+      "answer": "C",
+      "category": "AT56: Add up the factors",
+      "explanation": "Everything in the middle is in both lines, and cancels out."
+    },
+    {
+      "id": "at56-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`1 + 2 + 4 + \\dots + 2^{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2^{10} - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2^{11} - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^{55}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT56: Add up the factors",
+      "explanation": "One less than the next power of 2."
+    },
+    {
+      "id": "at56-q3",
+      "type": "multiple-choice",
+      "prompt": "Which exponent stands in $`a_1 \\cdot \\frac{1 - r^n}{1 - r}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exponent of the last term"
+        },
+        {
+          "id": "B",
+          "text": "The number of terms"
+        },
+        {
+          "id": "C",
+          "text": "The place of the first term"
+        },
+        {
+          "id": "D",
+          "text": "Always 2"
+        }
+      ],
+      "answer": "B",
+      "category": "AT56: Add up the factors",
+      "explanation": "The last term has the exponent $`n - 1`$."
+    },
+    {
+      "id": "at56-q4",
+      "type": "multiple-choice",
+      "prompt": "For which ratio does the formula for a geometric sum not work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "0.5"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "A",
+      "category": "AT56: Add up the factors",
+      "explanation": "You'd divide by 0. But then all terms are equal, and the sum is $`n \\cdot a_1`$."
+    },
+    {
+      "id": "at57-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a sequence has the limit 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From some place on, all terms are as close to 4 as you like"
+        },
+        {
+          "id": "B",
+          "text": "One of its terms is 4"
+        },
+        {
+          "id": "C",
+          "text": "It has only 4 terms"
+        },
+        {
+          "id": "D",
+          "text": "No term is larger than 4"
+        }
+      ],
+      "answer": "A",
+      "category": "AT57: Where is it going?",
+      "explanation": "However small a distance you ask for, the sequence gets there and stays there."
+    },
+    {
+      "id": "at57-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to $`0.99^n`$ when $`n`$ grows without end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes to 0.99"
+        },
+        {
+          "id": "B",
+          "text": "It stays close to 1"
+        },
+        {
+          "id": "C",
+          "text": "It goes to 0"
+        },
+        {
+          "id": "D",
+          "text": "It grows without end"
+        }
+      ],
+      "answer": "C",
+      "category": "AT57: Where is it going?",
+      "explanation": "Every power of a number between -1 and 1 goes to 0. This one only takes longer."
+    },
+    {
+      "id": "at57-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`\\frac{5n + 3}{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "It has none"
+        }
+      ],
+      "answer": "B",
+      "category": "AT57: Where is it going?",
+      "explanation": "It's $`5 + \\frac{3}{n}`$, and the fraction goes to 0."
+    },
+    {
+      "id": "at57-q4",
+      "type": "multiple-choice",
+      "prompt": "Which sequence has no limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a_n = \\frac{(-1)^n}{n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a_n = 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a_n = (-1)^n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a_n = 2 + \\frac{1}{n^2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT57: Where is it going?",
+      "explanation": "It jumps between -1 and 1 forever."
+    },
+    {
+      "id": "at58-q1",
+      "type": "multiple-choice",
+      "prompt": "When does a geometric series without end have a value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the first term is small"
+        },
+        {
+          "id": "B",
+          "text": "When all terms are positive"
+        },
+        {
+          "id": "C",
+          "text": "When the ratio isn't 0"
+        },
+        {
+          "id": "D",
+          "text": "When the ratio is between -1 and 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AT58: Sums without end",
+      "explanation": "Only then does $`r^n`$ go to 0."
+    },
+    {
+      "id": "at58-q2",
+      "type": "multiple-choice",
+      "prompt": "What is the value of an infinite series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of its sums"
+        },
+        {
+          "id": "B",
+          "text": "Its largest term"
+        },
+        {
+          "id": "C",
+          "text": "The sum of its first 100 terms"
+        },
+        {
+          "id": "D",
+          "text": "Always infinity"
+        }
+      ],
+      "answer": "A",
+      "category": "AT58: Sums without end",
+      "explanation": "Add one more term each time, and look at where the sums are going."
+    },
+    {
+      "id": "at58-q3",
+      "type": "multiple-choice",
+      "prompt": "Which fraction is $`0.555\\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{55}{100}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT58: Sums without end",
+      "explanation": "$`\\frac{5}{10} \\div (1 - \\frac{1}{10})`$"
+    },
+    {
+      "id": "at58-q4",
+      "type": "multiple-choice",
+      "prompt": "What's true about $`0.999\\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a little less than 1"
+        },
+        {
+          "id": "B",
+          "text": "It isn't a fraction"
+        },
+        {
+          "id": "C",
+          "text": "It's the largest number below 1"
+        },
+        {
+          "id": "D",
+          "text": "It's the same number as 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AT58: Sums without end",
+      "explanation": "$`\\frac{9}{9} = 1`$"
+    },
+    {
+      "id": "at59-q1",
+      "type": "multiple-choice",
+      "prompt": "You pay in the same amount at the end of each year, for 10 years. How often does the last payment get interest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once"
+        },
+        {
+          "id": "B",
+          "text": "Never"
+        },
+        {
+          "id": "C",
+          "text": "9 times"
+        },
+        {
+          "id": "D",
+          "text": "10 times"
+        }
+      ],
+      "answer": "B",
+      "category": "AT59: Saving and paying back",
+      "explanation": "It's paid in at the very end."
+    },
+    {
+      "id": "at59-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a loan paid back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the payments add up to the loan"
+        },
+        {
+          "id": "B",
+          "text": "When the interest rate is 0"
+        },
+        {
+          "id": "C",
+          "text": "After 100 payments"
+        },
+        {
+          "id": "D",
+          "text": "When the payments with their interest equal the loan with its interest"
+        }
+      ],
+      "answer": "D",
+      "category": "AT59: Saving and paying back",
+      "explanation": "Both sides grow with the same rate."
+    },
+    {
+      "id": "at59-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens if you pay less each month than the interest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The debt stays the same"
+        },
+        {
+          "id": "B",
+          "text": "The debt grows"
+        },
+        {
+          "id": "C",
+          "text": "The debt shrinks more slowly"
+        },
+        {
+          "id": "D",
+          "text": "The interest rate falls"
+        }
+      ],
+      "answer": "B",
+      "category": "AT59: Saving and paying back",
+      "explanation": "The part you don't pay is added to the debt."
+    },
+    {
+      "id": "at59-q4",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 0.9 \\cdot a_{n-1} + 5`$. Which number stays the same under this rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "0.9"
+        },
+        {
+          "id": "C",
+          "text": "45"
+        },
+        {
+          "id": "D",
+          "text": "50"
+        }
+      ],
+      "answer": "D",
+      "category": "AT59: Saving and paying back",
+      "explanation": "$`0.9 \\cdot 50 + 5 = 50`$"
+    },
+    {
+      "id": "at60-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get a number inside Pascal's triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the two numbers above it"
+        },
+        {
+          "id": "B",
+          "text": "Multiply the two numbers above it"
+        },
+        {
+          "id": "C",
+          "text": "Double the number above it"
+        },
+        {
+          "id": "D",
+          "text": "Add its row and its place"
+        }
+      ],
+      "answer": "A",
+      "category": "AT60: Pascal's triangle",
+      "explanation": "And each row starts and ends with 1."
+    },
+    {
+      "id": "at60-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\binom{6}{2}`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ways to choose 2 of 6 things"
+        },
+        {
+          "id": "B",
+          "text": "The ways to put 6 things in a row"
+        },
+        {
+          "id": "C",
+          "text": "The number of twos in 6"
+        },
+        {
+          "id": "D",
+          "text": "The results of 6 divided by 2"
+        }
+      ],
+      "answer": "A",
+      "category": "AT60: Pascal's triangle",
+      "explanation": "It's 15."
+    },
+    {
+      "id": "at60-q3",
+      "type": "multiple-choice",
+      "prompt": "What are the numbers in front, when you multiply out $`(a + b)^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 1, 1, 1, 1"
+        },
+        {
+          "id": "B",
+          "text": "4, 4, 4, 4, 4"
+        },
+        {
+          "id": "C",
+          "text": "1, 3, 3, 1"
+        },
+        {
+          "id": "D",
+          "text": "1, 4, 6, 4, 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AT60: Pascal's triangle",
+      "explanation": "That's row 4 of the triangle."
+    },
+    {
+      "id": "at60-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the numbers in row $`n`$ add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2^n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n!`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT60: Pascal's triangle",
+      "explanation": "Put in 1 for both letters of $`(a + b)^n`$."
+    },
+    {
+      "id": "at61-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the two parts of a proof by induction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An example, and a counterexample"
+        },
+        {
+          "id": "B",
+          "text": "The claim, and its opposite"
+        },
+        {
+          "id": "C",
+          "text": "The first and the last case"
+        },
+        {
+          "id": "D",
+          "text": "The start, and the step from $`n`$ to $`n + 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT61: True for every n",
+      "explanation": "The first domino falls, and each one knocks over the next."
+    },
+    {
+      "id": "at61-q2",
+      "type": "multiple-choice",
+      "prompt": "What may you use in the step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the claim is true for $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "That the claim is true for $`n + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "That the claim is true for every number"
+        },
+        {
+          "id": "D",
+          "text": "That $`n`$ is even"
+        }
+      ],
+      "answer": "A",
+      "category": "AT61: True for every n",
+      "explanation": "From that, you show that it's true for $`n + 1`$."
+    },
+    {
+      "id": "at61-q3",
+      "type": "multiple-choice",
+      "prompt": "A claim is true for $`n = 1`$ to $`n = 1000`$. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true for every $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "It's true for every even $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Nothing about 1001"
+        },
+        {
+          "id": "D",
+          "text": "The step works"
+        }
+      ],
+      "answer": "C",
+      "category": "AT61: True for every n",
+      "explanation": "$`n^2 + n + 41`$ is prime for 39 places in a row, and then it isn't."
+    },
+    {
+      "id": "at61-q4",
+      "type": "multiple-choice",
+      "prompt": "You can prove the step, but not the start. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The claim is true for large $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "The claim is false for every $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Not one case has been proven"
+        },
+        {
+          "id": "D",
+          "text": "The claim is true, except for the start"
+        }
+      ],
+      "answer": "C",
+      "category": "AT61: True for every n",
+      "explanation": "If no domino falls, it doesn't help that each one would knock over the next."
+    },
+    {
+      "id": "at62-q1",
+      "type": "multiple-choice",
+      "prompt": "Which kind of function belongs to a geometric sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A linear one"
+        },
+        {
+          "id": "B",
+          "text": "A quadratic one"
+        },
+        {
+          "id": "C",
+          "text": "A logarithm"
+        },
+        {
+          "id": "D",
+          "text": "An exponential one"
+        }
+      ],
+      "answer": "D",
+      "category": "AT62: The whole of algebra 2",
+      "explanation": "The same factor at every step."
+    },
+    {
+      "id": "at62-q2",
+      "type": "multiple-choice",
+      "prompt": "Which equations need a test at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All quadratic equations"
+        },
+        {
+          "id": "B",
+          "text": "Those with more than one solution"
+        },
+        {
+          "id": "C",
+          "text": "Those where you squared, or multiplied by an expression with $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Only equations with fractions as solutions"
+        }
+      ],
+      "answer": "C",
+      "category": "AT62: The whole of algebra 2",
+      "explanation": "Those steps can add false solutions. So can putting logarithms together."
+    },
+    {
+      "id": "at62-q3",
+      "type": "multiple-choice",
+      "prompt": "$`x`$ stands in the exponent. What's the tool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square root"
+        },
+        {
+          "id": "B",
+          "text": "The common denominator"
+        },
+        {
+          "id": "C",
+          "text": "The logarithm"
+        },
+        {
+          "id": "D",
+          "text": "Long division"
+        }
+      ],
+      "answer": "C",
+      "category": "AT62: The whole of algebra 2",
+      "explanation": "It brings the exponent down."
+    },
+    {
+      "id": "at62-q4",
+      "type": "multiple-choice",
+      "prompt": "Which two functions undo each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = x^2`$ and $`y = 2x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 2^x`$ and $`y = \\log_2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2^x`$ and $`y = 2^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = x + 2`$ and $`y = 2 - x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT62: The whole of algebra 2",
+      "explanation": "One raises 2 to a power, the other asks for the exponent."
     }
   ]
 }

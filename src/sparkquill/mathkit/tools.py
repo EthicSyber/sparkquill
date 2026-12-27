@@ -17,6 +17,7 @@ from . import algebra as al
 from . import calculus as ca
 from . import matrix as mx
 from . import numbers as nt
+from . import series as se
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
@@ -171,7 +172,8 @@ def value_of(t):
     if kind == "word" or kind in _LOGIC:
         return t
     if kind == "call" and t[1] in BY_NAME:
-        return _call(t).value
+        v = _call(t).value
+        return from_tree(tree(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
     if kind in ("add", "mul", "neg", "pow", "div"):
         kids = [value_of(x) for x in t[1:]]
         if any(isinstance(k, list) for k in kids):
@@ -1054,20 +1056,38 @@ def _over(e, x, a, b, start, join):
 
 
 def t_sum(e, x, a, b):
-    if isinstance(b, Expr) and b.key == "#inf":
-        return _geometric(_expr(e), _letter(x), _int(a))
-    return _over(e, x, a, b, ZERO, add)
+    e, name, a, b = _expr(e), _letter(x), _int(a), _expr(b)
+    if b.key == "#inf":
+        return Answer(*se.endless_sum(e, name, a))
+    if letters(b):
+        return Answer(*se.closed_sum(e, name, a, b))
+    if _int(b) - a > 5000:
+        try:
+            return Answer(*se.closed_sum(e, name, a, b))
+        except MathUnsolvedError:
+            raise MathLimitError("At most 5000 terms can be worked out.") from None
+    total = _over(e, x, num(a), b, ZERO, add)
+    return Answer(total, se.sum_steps(e, name, a, _int(b), total))
 
 
-def _geometric(e: Expr, x: str, a: int):
-    r = simplify(div(subs(e, {x: add(sym(x), ONE)}), e))
-    if has(r, x) or letters(r):
-        raise MathUnsolvedError("Only a geometric series can be added up without end here.")
-    if abs(evalf(r)) >= 1:
-        raise MathDomainError("This series has no sum: its terms don't shrink.")
-    first = simplify(subs(e, {x: num(a)}))
-    return Answer(simplify(div(first, sub(ONE, r))), [(f"Each term is {r} times the one before, so the sum is the first term divided by 1 minus {r}.",
-                                                       ("div", tree_of(first), ("add", ("num", "1"), ("neg", tree_of(r)))))])
+def t_sequence(*vs):
+    return Answer(*se.find_rule(_data(vs)))
+
+
+def t_terms(e, x, a, b):
+    return se.terms(_expr(e), _letter(x), _int(a), _int(b))
+
+
+def t_iterate(e, x, start, count):
+    names, first = (v if isinstance(v, list) else [v] for v in (x, start))
+    return se.iterate(_expr(e), [_letter(v) for v in names], [_expr(v) for v in first], _int(count))
+
+
+def t_pascal(n):
+    n = _int(n)
+    if not 0 <= n <= 60:
+        raise MathLimitError("A row of Pascal's triangle has a number from 0 to 60 here.")
+    return Answer([num(math.comb(n, k)) for k in range(n + 1)], note="The top row, with only a 1, is row 0.")
 
 
 def t_product(e, x, a, b):
@@ -1611,6 +1631,10 @@ TOOLS = (
     _t(1, "discriminant(quadratic, letter)", "b^2 - 4ac, which tells how many real solutions there are.", "discriminant(2x^2 - 4x - 1)", t_discriminant, 1, 2),
     _t(1, "degree(polynomial, letter)", "The highest power, or the largest sum of exponents when there are several letters.", "degree(4x^3 - x + 7)", t_degree, 1, 2),
     _t(1, "coefficients(polynomial, letter)", "The numbers in front of the powers, highest first.", "coefficients(4x^3 - x + 7)", t_coefficients, 1, 2),
+    _t(1, "sequence(a, b, c, ...)", "The rule behind a row of numbers.", "sequence(2, 5, 8, 11)", t_sequence, 1, 99),
+    _t(1, "terms(expression, letter, from, to)", "The numbers a rule gives.", "terms(3n - 1, n, 1, 6)", t_terms, 4),
+    _t(1, "iterate(expression, letter, start, count)", "A rule used again and again on its own result.", "iterate(2a + 1, a, 1, 6)", t_iterate, 4),
+    _t(1, "pascal(n)", "A row of Pascal's triangle.", "pascal(5)", t_pascal, 1),
     _t(1, "polydiv(a, b)", "One polynomial divided by another: quotient and remainder.", "polydiv(x^3 - 1, x - 2)", t_polydiv, 2),
     _t(1, "inverse(function)", "The function that undoes another.", "inverse(2x + 3)", t_inverse, 1),
     _t(1, "domain(function)", "The numbers you can put in.", "domain(sqrt(x - 2)/(x - 5))", t_domain, 1),
@@ -1642,7 +1666,7 @@ TOOLS = (
     _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
     _t(4, "extremes(expression)", "Where the slope is zero: minimum, maximum or flat.", "extremes(x^3 - 3x)", t_extremes, 1),
     _t(4, "tangent(expression, at)", "The line that touches a curve at a point.", "tangent(x^2, 3)", t_tangent, 2),
-    _t(4, "sum(expression, letter, from, to)", "Terms added up. A geometric series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
+    _t(4, "sum(expression, letter, from, to)", "Terms added up. The end can be a letter, and a geometric series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
     _t(4, "product(expression, letter, from, to)", "Terms multiplied.", "product(k, k, 1, 6)", t_product, 4),
     _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),
     _t(4, "grad(expression, letters)", "The gradient: one derivative for each letter.", "grad(x^2*y, [x, y])", t_grad, 2),
@@ -1712,6 +1736,8 @@ TOOLS = (
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)
+#: The tools that take more than one value: a comma in them divides two values, also in ``gcd(12,180)``.
+LISTS = frozenset(t.name for t in TOOLS if t.most > 1)
 
 
 def _call(t) -> Answer:
@@ -1721,9 +1747,32 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name in ("truth", "equiv", "domain", "asymptotes"):
         out = tool.run(*t[2:])
+    elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
+        out = _one_by_one(tool.name, *t[2:])
     else:
         out = tool.run(*(value_of(x) for x in t[2:]))
     return out if isinstance(out, Answer) else Answer(out)
+
+
+def _tool_with(t, letter, inside: bool = False) -> bool:
+    """Whether a tool in the tree works on ``letter``, as in ``comb(5, k)``. It needs a number there."""
+    inside = inside or t[0] == "call" and t[1] in BY_NAME
+    return t == letter and inside or any(_tool_with(x, letter, inside) for x in t if isinstance(x, tuple))
+
+
+def _put(t, letter, value):
+    return value if t == letter else tuple(_put(x, letter, value) if isinstance(x, tuple) else x for x in t)
+
+
+def _one_by_one(name: str, e, letter, a, b):
+    """The terms of a rule with a tool in it, each worked out with its number."""
+    a, b = _int(value_of(a)), _int(value_of(b))
+    if b < a and name == "terms":
+        raise MathDomainError("The last number must not be below the first.")
+    if b - a >= se.MAX_SHOWN:
+        raise MathLimitError(f"At most {se.MAX_SHOWN} terms with a tool in them can be worked out.")
+    found = [_expr(value_of(_put(e, letter, tree_of(num(k))))) for k in range(a, b + 1)]
+    return found if name == "terms" else simplify(add(*found) if name == "sum" else mul(*found))
 
 
 def _constants(t) -> set[str]:
@@ -1761,7 +1810,7 @@ class _Functions:
         for name in sorted(set("fghFGH") - set(self.known)):
             if re.search(rf"(?<![A-Za-z]){name} ?\(", text) and self.known:
                 raise MathDomainError(f"Nothing says what {name} does.", hint=f"Define it first, such as {name}(x) = x + 1.")
-        return parse(BACK.sub(r"\1inverse", text), self.names)
+        return parse(BACK.sub(r"\1inverse", text), self.names, lists=LISTS)
 
     def define(self, name: str, letter: str, body: str) -> None:
         self.known[name] = (letter, ("word", "undefined"))
@@ -1820,7 +1869,7 @@ def _with_functions(text: str) -> Result | None:
     """A line such as ``f(x) = 2x + 1, f(3)``. None when it defines no function."""
     if len(text) > MAX_MATH or not DEFINES.match(text):
         return None
-    fs, pieces, typed = _Functions(), _pieces_of(plain_input(text)), []
+    fs, pieces, typed = _Functions(), _pieces_of(plain_input(text, lists=LISTS)), []
     while pieces and (m := DEFINES.match(pieces[0])) and m[1] not in fs.known:
         fs.define(*m.groups())
         typed.append(("rel", "=", ("call", m[1], ("sym", m[2])), fs.known[m[1]][1]))
@@ -1840,7 +1889,7 @@ def run(text: str) -> Result:
     """Work out one line: a tool, an equation to solve, or an expression to simplify. A line can define functions first: ``f(x) = 2x + 1, f(3)``."""
     if isinstance(text, str) and (found := _with_functions(text)):
         return found
-    t = parse(text, NAMES)
+    t = parse(text, NAMES, lists=LISTS)
     a = _work(t)
     return Result(t, a.value, a.steps, a.note, a.table)
 

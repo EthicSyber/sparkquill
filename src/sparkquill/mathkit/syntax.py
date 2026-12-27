@@ -51,7 +51,7 @@ _SUPER = {"\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2074": 
           "\u2078": "8", "\u2079": "9", "\u207b": "-"}
 _SUPER_RUN = re.compile("[" + "".join(_SUPER) + "]+")
 _TIMES_TEN = re.compile(r"(?<=[0-9]) ?x ?10 ?\^")  # 4.2x10^-4
-_THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])")
+_THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9]|,[0-9])")
 _TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
 _LOG_BASE = re.compile(r"([0-9]+)(?= *\()")
 _RELS = ("=", "<", ">", "<=", ">=", "!=")
@@ -62,7 +62,30 @@ _FUNCTION_NAME = re.compile(r"^[fghFGH](?:inverse)?$")
 _CLOSE = {"(": ")]", "[": "])", "{": "}"}
 
 
-def plain_input(text: str, thousands: bool = True) -> str:
+def _in_list(text: str, start: int, end: int, lists: Iterable[str]) -> bool:
+    """Whether the commas of ``text[start:end]`` divide a list, as in ``gcd(12,180)`` and ``[5,125,250]``, and not the thousands of a number.
+    ``lists`` are the functions that take more than one value. A group such as 000, or a space after another comma, means thousands."""
+    if ",0" in text[start:end]:
+        return False
+    depth, at = 0, start - 1
+    while at >= 0 and (depth or text[at] not in "([{"):
+        depth += (text[at] in ")]}") - (text[at] in "([{")
+        at -= 1
+    if at < 0:
+        return False
+    depth, stop = 0, end
+    while stop < len(text) and (depth or text[stop] not in ")]}"):
+        depth += (text[stop] in "([{") - (text[stop] in ")]}")
+        stop += 1
+    if ", " in text[at:stop]:
+        return False
+    if text[at] != "(":
+        return True
+    word = re.search(r"[A-Za-z0-9_]*$", text[:at]).group(0)
+    return word in lists if word else (at + 1, stop) == (start, end) and text[at - 1:at] in ("(", ",", "[")
+
+
+def plain_input(text: str, thousands: bool = True, lists: Iterable[str] = ()) -> str:
     """``text`` with the signs of a keyboard: ``×`` becomes ``*``, ``x²`` becomes ``x^(2)``, ``1,000`` becomes ``1000``,
     and in ``4.2x10^3`` the x is a times sign."""
     out = text
@@ -71,7 +94,8 @@ def plain_input(text: str, thousands: bool = True) -> str:
     out = _SUPER_RUN.sub(lambda m: "^(" + "".join(_SUPER[c] for c in m.group(0)) + ")", out)
     out = _TIMES_TEN.sub("*10^", out)
     if thousands:
-        out = _THOUSANDS.sub(lambda m: m.group(0).replace(",", ""), out)
+        whole = out
+        out = _THOUSANDS.sub(lambda m: m.group(0) if _in_list(whole, m.start(), m.end(), lists) else m.group(0).replace(",", ""), whole)
     return re.sub(r"[ \t\r\n]+", " ", out).strip(" ")
 
 
@@ -420,13 +444,13 @@ class _Parser:
         return self.atom()
 
 
-def parse(text: str, names: Iterable[str] = (), *, thousands: bool = True):
-    """The tree of ``text``. ``names`` are more function names to know. Raises :class:`MathSyntaxError` with a hint."""
+def parse(text: str, names: Iterable[str] = (), *, thousands: bool = True, lists: Iterable[str] = ()):
+    """The tree of ``text``. ``names`` are more function names to know, and ``lists`` those that take more than one value. Raises :class:`MathSyntaxError` with a hint."""
     if not isinstance(text, str):
         raise MathSyntaxError("Math has to be text.")
     if len(text) > MAX_MATH:
         raise MathLimitError(f"That is too long to read as math (at most {MAX_MATH} characters).")
-    clean = plain_input(text, thousands)
+    clean = plain_input(text, thousands, lists)
     if clean.endswith(".") and not clean.endswith(".."):
         clean = clean[:-1].rstrip(" ")
     if not clean:

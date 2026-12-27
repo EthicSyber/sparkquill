@@ -918,6 +918,8 @@ def expand_steps(e: Expr) -> list:
             steps.append(("Collect like terms.", tree_of(done)))
         return _in_order(steps, done)
     front, rest = parts[0]
+    if len(rest) > 3 and len(terms_of(rest[0])) == 2 and len({s.key for s in rest}) == 1:
+        return _in_order(_binomial_steps(front, rest[0], len(rest)), done)
     steps = []
 
     def put(say: str, *now) -> None:
@@ -941,6 +943,26 @@ def expand_steps(e: Expr) -> list:
         front = ONE
         put(say, _sum(raw))
     return _in_order(steps, done)
+
+
+def _binomial_steps(front: Expr, base: Expr, n: int) -> list:
+    """A high power of two terms with a row of Pascal's triangle."""
+    a, b = terms_of(base)
+    row = [math.comb(n, k) for k in range(n + 1)]
+
+    def term(k: int):
+        fs = [("num", str(row[k]))] if row[k] > 1 else []
+        for f, m in ((a, n - k), (b, k)):
+            if m and f.key != "1":
+                fs.append(tree_of(f) if m == 1 else ("pow", tree_of(f), ("num", str(m))))
+        return fs[0] if len(fs) == 1 else ("mul", *fs) if fs else ("num", "1")
+
+    raw = [mul(num(row[k]), power(a, num(n - k)), power(b, num(k))) for k in range(n + 1)]
+    steps = [(f"Row {n} of Pascal's triangle is {', '.join(map(str, row))}. The powers of {_by(a)} go down from {n}, and the powers of {_by(b)} go up from 0.",
+              ("add", *(term(k) for k in range(n + 1)))), ("Work out each term.", _sum(raw))]
+    if front.key != "1":
+        steps.append((f"Multiply every term by {_by(front)}.", _sum([mul(front, t) for t in raw])))
+    return steps
 
 
 def _in_order(steps: list, done: Expr) -> list:

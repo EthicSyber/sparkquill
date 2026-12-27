@@ -2364,6 +2364,161 @@ function lgSteps(rng) {
   );
 }
 
+const nextTerm = (n) => `${n < 0 ? '-' : '+'} ${abs(n)}`;
+const listed = (values) => `${values.join(', ')}, \\dots`;
+/** The numbers of a sum, and with `last` dots and the last one after them. */
+const added = ([first, ...more], last) => [first, ...more.map(nextTerm), ...(last === undefined ? [] : ['+ \\dots', nextTerm(last)])].join(' ');
+const upTo = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+const total = (values) => values.reduce((a, b) => a + b, 0);
+
+function sqNext(rng) {
+  const kind = rng.int(0, 2);
+  const ask = 'Which number comes next?';
+  if (kind === 0) {
+    const [a, d] = [rng.int(-9, 20), nonzero(rng, -9, 9)];
+    const vs = upTo(5, (i) => a + d * i);
+    return whole(ask, listed(vs.slice(0, 4)), vs[4], [vs[3] - d, vs[3] + 2 * d, vs[3] + a], `Every step adds ${f(d)}.`);
+  }
+  if (kind === 1) {
+    const [a, r] = [rng.int(1, 6), rng.pick([2, 3, 4, -2, -3])];
+    const vs = upTo(5, (i) => a * r ** i);
+    return whole(ask, listed(vs.slice(0, 4)), vs[4], [2 * vs[3] - vs[2], -vs[4], vs[3] + r], `Every step multiplies by ${f(r)}.`);
+  }
+  const [a, c] = [rng.int(1, 3), rng.int(-5, 9)];
+  const vs = upTo(5, (i) => a * (i + 1) ** 2 + c);
+  const steps = upTo(4, (i) => vs[i + 1] - vs[i]);
+  return whole(
+    ask,
+    listed(vs.slice(0, 4)),
+    vs[4],
+    [2 * vs[3] - vs[2], vs[4] + 2 * a, vs[3] + 2 * a],
+    `The steps are ${steps[0]}, ${steps[1]} and ${steps[2]}. They grow by ${2 * a} each time, so the next one is ${steps[3]}.`,
+  );
+}
+
+function sqPlace(rng) {
+  const [a, d, n] = [rng.int(-9, 20), nonzero(rng, -9, 9), rng.int(11, 60)];
+  const right = a + (n - 1) * d;
+  return whole(
+    `The steps are always the same. Which number is at place ${n}?`,
+    listed(upTo(4, (i) => a + d * i)),
+    right,
+    [right + d, n * d, right - d],
+    `From place 1 to place ${n} there are ${n - 1} steps of ${f(d)}: ${f(`${a} ${nextTerm((n - 1) * d)} = ${right}`)}.`,
+  );
+}
+
+function sqRule(rng) {
+  const [a, d] = [rng.int(-9, 20), nonzero(rng, -9, 9)];
+  const rule = (...coefs) => poly(coefs, 'n');
+  const right = rule(d, a - d);
+  return math(
+    "The steps are always the same. What's the rule for the place n?",
+    listed(upTo(4, (i) => a + d * i)),
+    right,
+    right,
+    [rule(d, a), rule(d, a + d), rule(-d, a + d), rule(d, a - d + 1), rule(d + 1 || 1, a - d)],
+    `Every step adds ${f(d)}, and one step back from ${f(a)} is ${f(a - d)}.`,
+  );
+}
+
+function sqPower(rng) {
+  const r = rng.pick([2, 3, 5, 10, -2, -3]);
+  const [a, n] = [rng.int(1, 6), rng.int(6, abs(r) === 2 ? 10 : 7)];
+  const right = a * r ** (n - 1);
+  return whole(
+    `The factor is always the same. Which number is at place ${n}?`,
+    listed(upTo(4, (i) => a * r ** i)),
+    right,
+    [right * r, right / r, -right],
+    `From place 1 to place ${n} there are ${n - 1} steps: ${f(`${a} \\cdot ${r < 0 ? `(${r})` : r}^{${n - 1}} = ${right}`)}.`,
+  );
+}
+
+function sqRecursive(rng) {
+  const [a, p, q] = [rng.int(1, 9), rng.pick([2, 3, -1, -2]), nonzero(rng, -7, 9)];
+  const vs = [a];
+  while (vs.length < 5) vs.push(p * vs.at(-1) + q);
+  return whole(
+    `What is ${f('a_4')}?`,
+    `a_1 = ${a}, \\quad a_n = ${p === -1 ? '-' : p}a_{n-1} ${nextTerm(q)}`,
+    vs[3],
+    [vs[2], vs[4], p * vs[2], -vs[3]],
+    `Put each term into the rule again: ${f(vs.slice(0, 4).join(', '))}.`,
+  );
+}
+
+function sqSigma(rng) {
+  const [a, b, n] = [rng.int(1, 5), nonzero(rng, -6, 9), rng.int(3, 6)];
+  const p = rng.int(1, 2);
+  const vs = upTo(n, (i) => a * (i + 1) ** p + b);
+  const sum = total(vs);
+  return whole(
+    'Work out the sum.',
+    `\\sum_{k=1}^{${n}} (${poly(p === 1 ? [a, b] : [a, 0, b], 'k')})`,
+    sum,
+    [sum - vs.at(-1), sum - n * b + b, vs.at(-1)],
+    `Put in 1 to ${n} for ${f('k')} and add: ${f(added(vs))}.`,
+  );
+}
+
+function sqEnds(rng) {
+  const [a, d, n] = [rng.int(1, 12), rng.int(1, 7), rng.int(10, 40)];
+  const last = a + (n - 1) * d;
+  const right = (n * (a + last)) / 2;
+  return whole(
+    'Work out the sum.',
+    added([a, a + d, a + 2 * d], last),
+    right,
+    [right - last, right * 2, div((n - 1) * (a + last), 2)],
+    `There are ${n} terms, and the first and the last make ${a + last}: ${f(`\\frac{${n}}{2} \\cdot ${a + last} = ${right}`)}.`,
+  );
+}
+
+function sqFactor(rng) {
+  const [a, r] = [rng.int(1, 6), rng.pick([2, 3])];
+  const n = r === 2 ? rng.int(6, 9) : rng.int(5, 7);
+  const last = a * r ** (n - 1);
+  const right = (a * (r ** n - 1)) / (r - 1);
+  return whole(
+    'Work out the sum.',
+    added([a, a * r, a * r * r], last),
+    right,
+    [right - last, a * r ** n, right + last * r],
+    `The factor is ${r}, and there are ${n} terms: ${f(`${a} \\cdot \\frac{${r}^{${n}} - 1}{${r} - 1} = ${right}`)}.`,
+  );
+}
+
+// prettier-ignore
+const SHRINKING = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 10], [-1, 2], [-1, 3]];
+
+function sqEndless(rng) {
+  const [p, q] = rng.pick(SHRINKING);
+  const m = rng.int(1, 9);
+  const a = (q - p) * m;
+  return whole(
+    'Work out the sum without end.',
+    `\\sum_{k=0}^{\\infty} ${a} \\cdot \\left(${p < 0 ? '-' : ''}\\frac{${abs(p)}}{${q}}\\right)^k`,
+    q * m,
+    [a, a * q, a + q],
+    `The first term is ${a}, and the factor lies between -1 and 1. So divide: ${f(`${a} \\div \\frac{${q - p}}{${q}} = ${q * m}`)}.`,
+  );
+}
+
+const choose = (n, k) => (k ? (choose(n - 1, k - 1) * n) / k : 1);
+
+function sqChoose(rng) {
+  const n = rng.int(5, 10);
+  const k = rng.int(2, n - 2);
+  return whole(
+    'What is the value?',
+    `\\binom{${n}}{${k}}`,
+    choose(n, k),
+    [n * k, choose(n - 1, k), choose(n, k - 1), choose(n + 1, k)],
+    `It's the number at place ${k} in row ${n} of Pascal's triangle, when both counts start at 0. So many ways are there to choose ${k} of ${n}.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -2531,6 +2686,16 @@ export const KINDS = Object.freeze({
   'lg-domain': kind('logarithms', 'Graphs', 'entry', lgDomain),
   'lg-level': kind('logarithms', 'Graphs', 'entry', lgLevel),
   'lg-steps': kind('logarithms', 'Growth', 'entry', lgSteps),
+  'sq-next': kind('sequences', 'Rules', 'entry', sqNext),
+  'sq-place': kind('sequences', 'Terms', 'entry', sqPlace),
+  'sq-rule': kind('sequences', 'Rules', 'intermediate', sqRule),
+  'sq-power': kind('sequences', 'Terms', 'intermediate', sqPower),
+  'sq-recursive': kind('sequences', 'Terms', 'entry', sqRecursive),
+  'sq-sigma': kind('sequences', 'Sums', 'entry', sqSigma),
+  'sq-ends': kind('sequences', 'Sums', 'intermediate', sqEnds),
+  'sq-factor': kind('sequences', 'Sums', 'advanced', sqFactor),
+  'sq-endless': kind('sequences', 'Sums', 'advanced', sqEndless),
+  'sq-choose': kind('sequences', "Pascal's triangle", 'intermediate', sqChoose),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

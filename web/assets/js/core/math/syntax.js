@@ -58,22 +58,48 @@ const SWAP = [['\u2212', '-'], ['\u2013', '-'], ['\u00d7', '*'], ['\u00b7', '*']
 const SUPER = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 const SUPER_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g;
 const TIMES_TEN = /(?<=[0-9]) ?x ?10 ?\^/g; // 4.2x10^-4
-const THOUSANDS = /(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])/g;
+const THOUSANDS = /(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9]|,[0-9])/g;
 const TOKEN = /[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;[\]{}|!%°±]))/y;
 const RELS = ['=', '<', '>', '<=', '>=', '!='];
 const CLOSE = { '(': ')]', '[': '])', '{': '}' };
 
+const NO_NAMES = new Set();
 const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
 const trimSpaces = (s) => s.replace(/^ +| +$/g, '');
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+/**
+ * Whether the commas of `text.slice(start, end)` divide a list, as in `gcd(12,180)` and `[5,125,250]`, and not the thousands of a
+ * number. `lists` are the functions that take more than one value. A group such as 000, or a space after another comma, means thousands.
+ */
+function inList(text, start, end, lists) {
+  if (text.slice(start, end).includes(',0')) return false;
+  const opens = (c) => '([{'.includes(c);
+  const closes = (c) => ')]}'.includes(c);
+  let depth = 0;
+  let at = start - 1;
+  for (; at >= 0 && (depth || !opens(text[at])); at -= 1) depth += closes(text[at]) - opens(text[at]);
+  if (at < 0) return false;
+  depth = 0;
+  let stop = end;
+  for (; stop < text.length && (depth || !closes(text[stop])); stop += 1) depth += opens(text[stop]) - closes(text[stop]);
+  if (text.slice(at, stop).includes(', ')) return false;
+  if (text[at] !== '(') return true;
+  const word = /[A-Za-z0-9_]*$/.exec(text.slice(0, at))[0];
+  if (word) return lists.has(word);
+  return at + 1 === start && stop === end && at > 0 && '(,['.includes(text[at - 1]);
+}
+
 /** `text` with the signs of a keyboard: `×` becomes `*`, `x²` becomes `x^(2)`, `1,000` becomes `1000`, and in `4.2x10^3` the x is a times sign. */
-export function plainInput(text, thousands = true) {
+export function plainInput(text, thousands = true, lists = NO_NAMES) {
   let out = text;
   for (const [a, b] of SWAP) out = out.replaceAll(a, b);
   out = out.replace(SUPER_RUN, (m) => `^(${[...m].map((c) => SUPER[c]).join('')})`);
   out = out.replace(TIMES_TEN, '*10^');
-  if (thousands) out = out.replace(THOUSANDS, (m) => m.replaceAll(',', ''));
+  if (thousands) {
+    const whole = out;
+    out = whole.replace(THOUSANDS, (m, at) => (inList(whole, at, at + m.length, lists) ? m : m.replaceAll(',', '')));
+  }
   return trimSpaces(out.replace(/[ \t\r\n]+/g, ' '));
 }
 
@@ -447,13 +473,11 @@ class Parser {
   }
 }
 
-const NO_NAMES = new Set();
-
-/** The tree of `text`. `names` are more function names to know. Throws a MathSyntaxError with a hint. */
-export function parse(text, names = NO_NAMES, { thousands = true } = {}) {
+/** The tree of `text`. `names` are more function names to know, and `lists` those that take more than one value. Throws a MathSyntaxError with a hint. */
+export function parse(text, names = NO_NAMES, { thousands = true, lists = NO_NAMES } = {}) {
   if (typeof text !== 'string') throw new MathSyntaxError('Math has to be text.');
   if (text.length > MAX_MATH) throw new MathLimitError(`That is too long to read as math (at most ${MAX_MATH} characters).`);
-  let clean = plainInput(text, thousands);
+  let clean = plainInput(text, thousands, lists);
   if (clean.endsWith('.') && !clean.endsWith('..')) clean = clean.slice(0, -1).replace(/ +$/, '');
   if (!clean) throw new MathSyntaxError('There is nothing to read.', { hint: 'Type a number or an expression, such as 2x + 3.' });
   const word = own(WORDS, clean.toLowerCase());
@@ -461,11 +485,11 @@ export function parse(text, names = NO_NAMES, { thousands = true } = {}) {
 }
 
 /** What a line with functions of its own means, for people: `f(x) = 2x` is about f, not about f times x. */
-export function parseShown(text, names = NO_NAMES) {
-  if (typeof text !== 'string' || !DEFINES.test(text)) return parse(text, names);
+export function parseShown(text, names = NO_NAMES, options = {}) {
+  if (typeof text !== 'string' || !DEFINES.test(text)) return parse(text, names, options);
   const line = text.replace(BACK, '$1inverse');
   const used = [...line.matchAll(/(?<![A-Za-z])([fghFGH](?:inverse)?) ?\(/g)].map((m) => m[1]);
-  return parse(line, new Set([...names, ...used]));
+  return parse(line, new Set([...names, ...used]), options);
 }
 
 // --- writing a tree ---------------------------------------------------------

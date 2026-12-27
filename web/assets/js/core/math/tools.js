@@ -12,6 +12,7 @@ import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
+import * as se from './series.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
@@ -143,7 +144,10 @@ function valueOf(t) {
     return new Rel(t[1], numberOf(t[2]), numberOf(t[3]));
   }
   if (kind === 'word' || LOGIC.includes(kind)) return t;
-  if (isTool(t)) return call(t).value;
+  if (isTool(t)) {
+    const v = call(t).value;
+    return typeof v === 'bigint' || typeof v === 'number' ? fromTree(tree(v)) : v;
+  }
   if (['add', 'mul', 'neg', 'pow', 'div'].includes(kind)) {
     const kids = t.slice(1).map(valueOf);
     if (kids.some(isList)) return matrixSum(kind, kids);
@@ -969,15 +973,35 @@ function over(e, x, from, to, start, join) {
   return simplify(join(out, ...batch));
 }
 
-function geometric(e, x, a) {
-  const r = simplify(div(subs(e, { [x]: add(sym(x), ONE) }), e));
-  if (has(r, x) || letters(r).length) throw new MathUnsolvedError('Only a geometric series can be added up without end here.');
-  if (Math.abs(evalf(r)) >= 1) throw new MathDomainError("This series has no sum: its terms don't shrink.");
-  const first = simplify(subs(e, { [x]: num(a) }));
-  const words = `Each term is ${r} times the one before, so the sum is the first term divided by 1 minus ${r}.`;
-  return new Answer(simplify(div(first, sub(ONE, r))), {
-    steps: [[words, ['div', treeOf(first), ['add', ['num', '1'], ['neg', treeOf(r)]]]]],
-  });
+const told = ([value, steps, note]) => new Answer(value, { steps, note });
+
+function sumTool(e, x, from, to) {
+  expression(e);
+  const [name, a, b] = [letter(x), int(from), expression(to)];
+  if (b.key === '#inf') return told(se.endlessSum(e, name, Number(a)));
+  if (letters(b).length) return told(se.closedSum(e, name, Number(a), b));
+  if (int(b) - a > 5000n) {
+    try {
+      return told(se.closedSum(e, name, Number(a), b));
+    } catch (err) {
+      if (!(err instanceof MathUnsolvedError)) throw err;
+      throw new MathLimitError('At most 5000 terms can be worked out.');
+    }
+  }
+  const total = over(e, x, from, b, ZERO, add);
+  return new Answer(total, { steps: se.sumSteps(e, name, Number(a), Number(int(b))) });
+}
+
+function iterateTool(e, x, start, count) {
+  const [names, first] = [x, start].map((v) => (isList(v) ? v : [v]));
+  return se.iterate(expression(e), names.map(letter), first.map(expression), small(count));
+}
+
+function pascal(row) {
+  const n = small(row);
+  if (n < 0 || n > 60) throw new MathLimitError("A row of Pascal's triangle has a number from 0 to 60 here.");
+  const numbers = Array.from({ length: n + 1 }, (_, k) => num(nt.combinations(BigInt(n), BigInt(k))));
+  return new Answer(numbers, { note: 'The top row, with only a 1, is row 0.' });
 }
 
 function odeTool(e, start, end, steps) {
@@ -1329,6 +1353,10 @@ const RUN = {
   square: completeSquare,
   vertex,
   asymptotes,
+  sequence: (...vs) => told(se.findRule(data(vs))),
+  terms: (e, x, a, b) => se.terms(expression(e), letter(x), small(a), small(b)),
+  iterate: iterateTool,
+  pascal,
   splitlogs: (e) => logsTool(e, al.splitLogs),
   joinlogs: (e) => logsTool(e, al.joinLogs),
   zeros: zerosTool,
@@ -1369,7 +1397,7 @@ const RUN = {
   taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
   extremes: extremesTool,
   tangent,
-  sum: (e, x, a, b) => (isExpr(b) && b.key === '#inf' ? geometric(expression(e), letter(x), int(a)) : over(e, x, a, b, ZERO, add)),
+  sum: sumTool,
   product: (e, x, a, b) => over(e, x, a, b, ONE, mul),
   ode: odeTool,
   grad: gradient,
@@ -1455,6 +1483,8 @@ const RUN = {
 
 export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 export const NAMES = new Set(Object.keys(RUN));
+/** The tools that take more than one value: a comma in them divides two values, also in `gcd(12,180)`. */
+export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name));
 
 const TAKES_TREES = new Set(['truth', 'equiv', 'domain', 'asymptotes']);
 
@@ -1465,8 +1495,29 @@ function call(t) {
   if (n < tool.least || n > tool.most) {
     throw new MathSyntaxError(`${name} got ${n} value${n === 1 ? '' : 's'}.`, { hint: `Write ${tool.call}, for example ${tool.example}.` });
   }
-  const out = RUN[name](...(TAKES_TREES.has(name) ? args : args.map(valueOf)));
+  let out;
+  if (TAKES_TREES.has(name)) out = RUN[name](...args);
+  else if (['terms', 'sum', 'product'].includes(name) && args[1][0] === 'sym' && toolWith(args[0], args[1])) out = oneByOne(name, ...args);
+  else out = RUN[name](...args.map(valueOf));
   return out instanceof Answer ? out : new Answer(out);
+}
+
+/** Whether a tool in the tree works on `letter`, as in `comb(5, k)`. It needs a number there. */
+function toolWith(t, letter, inside = false) {
+  const now = inside || isTool(t);
+  return (now && same(t, letter)) || t.some((x) => Array.isArray(x) && toolWith(x, letter, now));
+}
+
+const put = (t, letter, v) => (same(t, letter) ? v : t.map((x) => (Array.isArray(x) ? put(x, letter, v) : x)));
+
+/** The terms of a rule with a tool in it, each worked out with its number. */
+function oneByOne(name, e, by, from, to) {
+  const [a, b] = [from, to].map((t) => int(valueOf(t)));
+  if (b < a && name === 'terms') throw new MathDomainError('The last number must not be below the first.');
+  if (b - a >= BigInt(se.MAX_SHOWN)) throw new MathLimitError(`At most ${se.MAX_SHOWN} terms with a tool in them can be worked out.`);
+  const found = [];
+  for (let k = a; k <= b; k += 1n) found.push(expression(valueOf(put(e, by, treeOf(num(k))))));
+  return name === 'terms' ? found : simplify(name === 'sum' ? add(...found) : mul(...found));
 }
 
 function compared({ op, left, right }) {
@@ -1520,7 +1571,7 @@ class Functions {
       }
     }
     const names = [...this.known.keys()].flatMap((n) => [n, `${n}inverse`]);
-    return parse(text.replace(BACK, '$1inverse'), new Set([...NAMES, ...names]));
+    return parse(text.replace(BACK, '$1inverse'), new Set([...NAMES, ...names]), { lists: LISTS });
   }
 
   define(name, x, body) {
@@ -1585,7 +1636,7 @@ function piecesOf(text) {
 export function withFunctions(text) {
   if (typeof text !== 'string' || text.length > MAX_MATH || !DEFINES.test(text)) return null;
   const fs = new Functions();
-  const pieces = piecesOf(plainInput(text));
+  const pieces = piecesOf(plainInput(text, true, LISTS));
   const typed = [];
   for (let m = DEFINES.exec(pieces[0]); m && !fs.known.has(m[1]); m = pieces.length ? DEFINES.exec(pieces[0]) : null) {
     fs.define(m[1], m[2], m[3]);
@@ -1613,6 +1664,6 @@ function workWithFunctions({ typed, asked, t, last }) {
 export function run(text) {
   const found = withFunctions(text);
   if (found) return workWithFunctions(found);
-  const t = parse(text, NAMES);
+  const t = parse(text, NAMES, { lists: LISTS });
   return result(t, work(t));
 }

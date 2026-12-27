@@ -210,6 +210,10 @@ The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `
 
 For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` has the base 10, and `ln(8)` the base `e`. `splitlogs(ln(x^2/y))` takes a logarithm apart, and `joinlogs(2ln(x) - ln(y))` puts them together.
 
+`sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
+
+A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.
+
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
 
 For new questions on every run, play Endless arithmetic, equations, quadratics or angles on the [Quizzes](https://ethicsyber.github.io/sparkquill/quizzes.html) page, or `sparkquill generate equations`.

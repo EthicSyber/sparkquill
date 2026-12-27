@@ -352,7 +352,21 @@ def limit(e: Expr, x: str, at: Expr, side: int = 0) -> Expr:
     out = _limit(e, x, at, 0 if has(at, "#inf") else side, 0)
     if out is None:
         raise MathUnsolvedError("SparkQuill can't work out this limit.", hint="Put in values close by, or draw it.")
+    if has(at, "#inf") and any(k.kind == "^" and is_num(k.args[0]) and k.args[0].args[0] < 0 and has(k.args[1], x) for k in walk(e)):
+        _settles(e, x, evalf(at), out)
     return out
+
+
+def _settles(e: Expr, x: str, at: float, out: Expr) -> None:
+    """A negative number to a growing power changes its sign all the time, so look at even and at odd powers."""
+    run = compile_real(e)
+    try:
+        far = [run({x: math.copysign(v, at)}) for v in (400, 401)]
+        fine = not has(out, "#inf") and all(abs(y - evalf(out)) < 0.05 * max(1, abs(evalf(out))) for y in far)
+    except MathDomainError:
+        fine = False
+    if not fine:
+        raise MathDomainError("The sign keeps changing, so this doesn't get close to one number.")
 
 
 def _near(run: Callable[[dict], float], x: str, at: float, side: int) -> list[float]:

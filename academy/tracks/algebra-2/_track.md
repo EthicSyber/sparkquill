@@ -1,10 +1,10 @@
 ---
 title: "Algebra 2 from the ground up"
 summary: "Functions first, then everything they open up. Each lesson has one new idea, and it uses only what came before."
-project: functions, complex numbers, rational functions and logarithms
+project: functions, complex numbers, logarithms, and sums without end
 school: Mathematics
 order: 102
-decks: [functions, complex-numbers, zeros-fractions-roots, exponentials-and-logarithms]
+decks: [functions, complex-numbers, zeros-fractions-roots, exponentials-and-logarithms, sequences-and-series]
 quiz: algebra-2-quiz
 tags: [algebra-2]
 ---
@@ -27,7 +27,7 @@ Sketch the graph whenever a lesson talks about a function. A rough one is enough
 
 The [math tools](/math) know functions, too. Type `f(x) = x^2 - 4x, f(-3)`, and you can check every step you do by hand.
 
-After each lesson, take its quiz. [Endless functions](/decks/generate:functions), [Endless complex numbers](/decks/generate:complex), [Endless zeros and fractions](/decks/generate:rational) and [Endless logarithms](/decks/generate:logarithms) have new numbers on every run.
+After each lesson, take its quiz. [Endless functions](/decks/generate:functions), [Endless complex numbers](/decks/generate:complex), [Endless zeros and fractions](/decks/generate:rational), [Endless logarithms](/decks/generate:logarithms) and [Endless sequences](/decks/generate:sequences) have new numbers on every run.
 
 ## The path
 
@@ -100,6 +100,25 @@ After each lesson, take its quiz. [Endless functions](/decks/generate:functions)
 | AT47 | Equal steps on a logarithmic scale are equal factors |
 | AT48 | Two points give the model, a logarithm gives the time |
 
+### Unit 5: Sequences and series
+
+| Lesson | The new idea |
+|---|---|
+| AT49 | A sequence gives every place a number |
+| AT50 | A rule can make each number from the one before it |
+| AT51 | Equal steps make a line |
+| AT52 | Equal factors make an exponential curve |
+| AT53 | Equal steps of the steps make a quadratic |
+| AT54 | The sigma puts numbers in, one after another, and adds |
+| AT55 | First plus last, times half the number of terms |
+| AT56 | Multiply a geometric sum by its factor, and nearly everything cancels |
+| AT57 | A limit is a number the terms get as close to as you like |
+| AT58 | A sum without end can have a value |
+| AT59 | A loan is two geometric sums that meet |
+| AT60 | The numbers in a power stand in a triangle |
+| AT61 | A start and a step prove endlessly many statements |
+| AT62 | All five units, and which tool fits which question |
+
 ### What comes next
 
-Sequences and series: numbers in a row, and what they add up to.
+This track is complete. The next family of functions repeats, as waves do: trigonometry. After that comes calculus, which starts where AT8 and AT57 meet.

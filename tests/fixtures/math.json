@@ -359,6 +359,55 @@
       }
     },
     {
+      "line": "sequence(2, 5, 8, 11)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, 5, 8, 11\\right)",
+        "text": "3n - 1",
+        "tex": "3n - 1",
+        "steps": [
+          {
+            "say": "Each number is 3 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "2 + (n - 1)*3",
+            "tex": "2 + \\left(n - 1\\right) \\cdot 3"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "3n - 1",
+            "tex": "3n - 1"
+          }
+        ],
+        "note": "The next numbers are 14, 17, 20. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "terms(3n - 1, n, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(3n - 1, n, 1, 6\\right)",
+        "text": "[2, 5, 8, 11, 14, 17]",
+        "tex": "\\left[2, 5, 8, 11, 14, 17\\right]"
+      }
+    },
+    {
+      "line": "iterate(2a + 1, a, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(2a + 1, a, 1, 6\\right)",
+        "text": "[1, 3, 7, 15, 31, 63]",
+        "tex": "\\left[1, 3, 7, 15, 31, 63\\right]"
+      }
+    },
+    {
+      "line": "pascal(5)",
+      "result": {
+        "typed": "\\operatorname{pascal}\\left(5\\right)",
+        "text": "[1, 5, 10, 10, 5, 1]",
+        "tex": "\\left[1, 5, 10, 10, 5, 1\\right]",
+        "note": "The top row, with only a 1, is row 0."
+      }
+    },
+    {
       "line": "polydiv(x^3 - 1, x - 2)",
       "result": {
         "typed": "\\operatorname{polydiv}\\left(x^{3} - 1, x - 2\\right)",
@@ -809,7 +858,19 @@
       "result": {
         "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 10\\right)",
         "text": "385",
-        "tex": "385"
+        "tex": "385",
+        "steps": [
+          {
+            "say": "The sum of the squares from 1 to 10:",
+            "text": "10(10 + 1)(2*10 + 1)/6",
+            "tex": "\\frac{10 \\left(10 + 1\\right) \\left(2 \\cdot 10 + 1\\right)}{6}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "385",
+            "tex": "385"
+          }
+        ]
       }
     },
     {
@@ -5867,47 +5928,12 @@
         "tex": "x^{5} + 5x^{4} + 10x^{3} + 10x^{2} + 5x + 1",
         "steps": [
           {
-            "say": "Write the power as a product.",
-            "text": "(x + 1)(x + 1)(x + 1)(x + 1)(x + 1)",
-            "tex": "\\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+            "say": "Row 5 of Pascal's triangle is 1, 5, 10, 10, 5, 1. The powers of x go down from 5, and the powers of 1 go up from 0.",
+            "text": "x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1",
+            "tex": "x^{5} + 5x^{4} + 10x^{3} + 10x^{2} + 5x + 1"
           },
           {
-            "say": "Multiply every term of one bracket by every term of the other.",
-            "text": "(x^2 + x + x + 1)(x + 1)(x + 1)(x + 1)",
-            "tex": "\\left(x^{2} + x + x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Collect like terms.",
-            "text": "(x^2 + 2x + 1)(x + 1)(x + 1)(x + 1)",
-            "tex": "\\left(x^{2} + 2x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Multiply every term of one bracket by every term of the other.",
-            "text": "(x^3 + x^2 + 2x^2 + 2x + x + 1)(x + 1)(x + 1)",
-            "tex": "\\left(x^{3} + x^{2} + 2x^{2} + 2x + x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Collect like terms.",
-            "text": "(x^3 + 3x^2 + 3x + 1)(x + 1)(x + 1)",
-            "tex": "\\left(x^{3} + 3x^{2} + 3x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Multiply every term of one bracket by every term of the other.",
-            "text": "(x^4 + x^3 + 3x^3 + 3x^2 + 3x^2 + 3x + x + 1)(x + 1)",
-            "tex": "\\left(x^{4} + x^{3} + 3x^{3} + 3x^{2} + 3x^{2} + 3x + x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Collect like terms.",
-            "text": "(x^4 + 4x^3 + 6x^2 + 4x + 1)(x + 1)",
-            "tex": "\\left(x^{4} + 4x^{3} + 6x^{2} + 4x + 1\\right) \\left(x + 1\\right)"
-          },
-          {
-            "say": "Multiply every term of one bracket by every term of the other.",
-            "text": "x^5 + x^4 + 4x^4 + 4x^3 + 6x^3 + 6x^2 + 4x^2 + 4x + x + 1",
-            "tex": "x^{5} + x^{4} + 4x^{4} + 4x^{3} + 6x^{3} + 6x^{2} + 4x^{2} + 4x + x + 1"
-          },
-          {
-            "say": "Collect like terms.",
+            "say": "Work out each term.",
             "text": "x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1",
             "tex": "x^{5} + 5x^{4} + 10x^{3} + 10x^{2} + 5x + 1"
           }
@@ -9457,6 +9483,3064 @@
             "tex": "0 \\le x < 2 \\text{ or } 2 < x < 3 \\text{ or } x > 3"
           }
         ]
+      }
+    },
+    {
+      "line": "sum(k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 1, n\\right)",
+        "text": "n*(n + 1)/2",
+        "tex": "\\frac{n \\left(n + 1\\right)}{2}",
+        "steps": [
+          {
+            "say": "The sum of the numbers from 1 to n:",
+            "text": "n*(n + 1)/2",
+            "tex": "\\frac{n \\left(n + 1\\right)}{2}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k^2,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, n\\right)",
+        "text": "n*(n + 1)(2n + 1)/6",
+        "tex": "\\frac{n \\left(n + 1\\right) \\left(2n + 1\\right)}{6}",
+        "steps": [
+          {
+            "say": "The sum of the squares from 1 to n:",
+            "text": "n*(n + 1)(2n + 1)/6",
+            "tex": "\\frac{n \\left(n + 1\\right) \\left(2n + 1\\right)}{6}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k^3,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{3}, k, 1, n\\right)",
+        "text": "n^2*(n + 1)^2/4",
+        "tex": "\\frac{n^{2} \\left(n + 1\\right)^{2}}{4}",
+        "steps": [
+          {
+            "say": "The sum of the cubes from 1 to n:",
+            "text": "n^2*(n + 1)^2/4",
+            "tex": "\\frac{n^{2} \\left(n + 1\\right)^{2}}{4}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(2k+1,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(2k + 1, k, 1, n\\right)",
+        "text": "n*(n + 2)",
+        "tex": "n \\left(n + 2\\right)",
+        "steps": [
+          {
+            "say": "The number 1, added n times:",
+            "text": "n",
+            "tex": "n"
+          },
+          {
+            "say": "The sum of the numbers from 1 to n:",
+            "text": "n*(n + 1)/2",
+            "tex": "\\frac{n \\left(n + 1\\right)}{2}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "n*(n + 2)",
+            "tex": "n \\left(n + 2\\right)"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(2k-1,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(2k - 1, k, 1, n\\right)",
+        "text": "n^2",
+        "tex": "n^{2}",
+        "steps": [
+          {
+            "say": "The number -1, added n times:",
+            "text": "-n",
+            "tex": "-n"
+          },
+          {
+            "say": "The sum of the numbers from 1 to n:",
+            "text": "n*(n + 1)/2",
+            "tex": "\\frac{n \\left(n + 1\\right)}{2}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "n^2",
+            "tex": "n^{2}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(3*2^(k-1),k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(3 \\cdot 2^{k - 1}, k, 1, n\\right)",
+        "text": "3*2^n - 3",
+        "tex": "3 \\cdot 2^{n} - 3",
+        "steps": [
+          {
+            "say": "Each term is 2 times the one before. With m terms, the sum is the first term times (2^m - 1)/(2 - 1).",
+            "text": "3(2^n - 1)/(2 - 1)",
+            "tex": "\\frac{3 \\left(2^{n} - 1\\right)}{2 - 1}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "3*2^n - 3",
+            "tex": "3 \\cdot 2^{n} - 3"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(1/2^k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}}, k, 1, n\\right)",
+        "text": "1 - (1/2)^n",
+        "tex": "1 - \\left(\\frac{1}{2}\\right)^{n}",
+        "steps": [
+          {
+            "say": "Each term is 1/2 times the one before. With m terms, the sum is the first term times (1 - (1/2)^m)/(1 - 1/2).",
+            "text": "(1/2)(1 - (1/2)^n)/(1 - 1/2)",
+            "tex": "\\frac{\\frac{1}{2} \\left(1 - \\left(\\frac{1}{2}\\right)^{n}\\right)}{1 - \\frac{1}{2}}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "1 - (1/2)^n",
+            "tex": "1 - \\left(\\frac{1}{2}\\right)^{n}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(r^k,k,0,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(r^{k}, k, 0, n\\right)",
+        "text": "(1 - r^(n + 1))/(1 - r)",
+        "tex": "\\frac{1 - r^{n + 1}}{1 - r}",
+        "steps": [
+          {
+            "say": "Each term is r times the one before. With m terms, the sum is the first term times (1 - r^m)/(1 - r).",
+            "text": "(1 - r^(n + 1))/(1 - r)",
+            "tex": "\\frac{1 - r^{n + 1}}{1 - r}"
+          }
+        ],
+        "note": "This is true when r isn't 1."
+      }
+    },
+    {
+      "line": "sum(a*r^(k-1),k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(a r^{k - 1}, k, 1, n\\right)",
+        "text": "a*(1 - r^n)/(1 - r)",
+        "tex": "\\frac{a \\left(1 - r^{n}\\right)}{1 - r}",
+        "steps": [
+          {
+            "say": "Each term is r times the one before. With m terms, the sum is the first term times (1 - r^m)/(1 - r).",
+            "text": "a*(1 - r^n)/(1 - r)",
+            "tex": "\\frac{a \\left(1 - r^{n}\\right)}{1 - r}"
+          }
+        ],
+        "note": "This is true when r isn't 1."
+      }
+    },
+    {
+      "line": "sum(a+(k-1)*d,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(a + \\left(k - 1\\right)d, k, 1, n\\right)",
+        "text": "d*n^2/2 + a*n - d*n/2",
+        "tex": "\\frac{d n^{2}}{2} + a n - \\frac{d n}{2}",
+        "steps": [
+          {
+            "say": "The number a - d, added n times:",
+            "text": "n*(a - d)",
+            "tex": "n \\left(a - d\\right)"
+          },
+          {
+            "say": "The sum of the numbers from 1 to n:",
+            "text": "n*(n + 1)/2",
+            "tex": "\\frac{n \\left(n + 1\\right)}{2}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "d*n^2/2 + a*n - d*n/2",
+            "tex": "\\frac{d n^{2}}{2} + a n - \\frac{d n}{2}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k,k,3,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 3, n\\right)",
+        "text": "(n + 3)(n - 2)/2",
+        "tex": "\\frac{\\left(n + 3\\right) \\left(n - 2\\right)}{2}",
+        "note": "This is true for every whole number n from 3 on."
+      }
+    },
+    {
+      "line": "sum(5,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(5, k, 1, n\\right)",
+        "text": "5n",
+        "tex": "5n",
+        "steps": [
+          {
+            "say": "The number 5, added n times:",
+            "text": "5n",
+            "tex": "5n"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k,k,1,n-1)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 1, n - 1\\right)",
+        "text": "n*(n - 1)/2",
+        "tex": "\\frac{n \\left(n - 1\\right)}{2}",
+        "steps": [
+          {
+            "say": "The sum of the numbers from 1 to n - 1:",
+            "text": "(n - 1)((n - 1) + 1)/2",
+            "tex": "\\frac{\\left(n - 1\\right) \\left(\\left(n - 1\\right) + 1\\right)}{2}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "n*(n - 1)/2",
+            "tex": "\\frac{n \\left(n - 1\\right)}{2}"
+          }
+        ],
+        "note": "This is true for every whole number n - 1 from 1 on."
+      }
+    },
+    {
+      "line": "sum(k^2+2^k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{2} + 2^{k}, k, 1, n\\right)",
+        "text": "n^3/3 + n^2/2 + n/6 + 2*2^n - 2",
+        "tex": "\\frac{n^{3}}{3} + \\frac{n^{2}}{2} + \\frac{n}{6} + 2 \\cdot 2^{n} - 2",
+        "steps": [
+          {
+            "say": "The sum of the squares from 1 to n:",
+            "text": "n*(n + 1)(2n + 1)/6",
+            "tex": "\\frac{n \\left(n + 1\\right) \\left(2n + 1\\right)}{6}"
+          },
+          {
+            "say": "Each term is 2 times the one before. With m terms, the sum is the first term times (2^m - 1)/(2 - 1).",
+            "text": "2(2^n - 1)/(2 - 1)",
+            "tex": "\\frac{2 \\left(2^{n} - 1\\right)}{2 - 1}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "n^3/3 + n^2/2 + n/6 + 2*2^n - 2",
+            "tex": "\\frac{n^{3}}{3} + \\frac{n^{2}}{2} + \\frac{n}{6} + 2 \\cdot 2^{n} - 2"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k*2^k,k,1,n)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no formula for this sum.",
+        "hint": "It knows powers of the counting letter, such as k^2, and terms such as 3*2^k."
+      }
+    },
+    {
+      "line": "sum(1/k,k,1,n)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no formula for this sum.",
+        "hint": "It knows powers of the counting letter, such as k^2, and terms such as 3*2^k."
+      }
+    },
+    {
+      "line": "sum(k,k,1,k)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The letter k counts the terms, so the last number can't have it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(k,k,1,100)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 1, 100\\right)",
+        "text": "5050",
+        "tex": "5050",
+        "steps": [
+          {
+            "say": "The 100 terms go from 1 to 100 in equal steps. Add the first and the last, multiply by the number of terms, and take half.",
+            "text": "100(1 + 100)/2",
+            "tex": "\\frac{100 \\left(1 + 100\\right)}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(2k+1,k,1,20)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(2k + 1, k, 1, 20\\right)",
+        "text": "440",
+        "tex": "440",
+        "steps": [
+          {
+            "say": "The 20 terms go from 3 to 41 in equal steps. Add the first and the last, multiply by the number of terms, and take half.",
+            "text": "20(3 + 41)/2",
+            "tex": "\\frac{20 \\left(3 + 41\\right)}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(k^2,k,1,20)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 20\\right)",
+        "text": "2870",
+        "tex": "2870",
+        "steps": [
+          {
+            "say": "The sum of the squares from 1 to 20:",
+            "text": "20(20 + 1)(2*20 + 1)/6",
+            "tex": "\\frac{20 \\left(20 + 1\\right) \\left(2 \\cdot 20 + 1\\right)}{6}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "2870",
+            "tex": "2870"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(k^2,k,1,4)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{2}, k, 1, 4\\right)",
+        "text": "30",
+        "tex": "30",
+        "steps": [
+          {
+            "say": "Put in each number and add.",
+            "text": "1 + 4 + 9 + 16",
+            "tex": "1 + 4 + 9 + 16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(3*2^(k-1),k,1,10)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(3 \\cdot 2^{k - 1}, k, 1, 10\\right)",
+        "text": "3069",
+        "tex": "3069",
+        "steps": [
+          {
+            "say": "Each term is 2 times the one before. With m terms, the sum is the first term times (2^m - 1)/(2 - 1).",
+            "text": "3(2^10 - 1)/(2 - 1)",
+            "tex": "\\frac{3 \\left(2^{10} - 1\\right)}{2 - 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(1/2^k,k,1,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}}, k, 1, \\infty\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Each term is 1/2 times the one before, so the sum is the first term divided by 1 minus 1/2.",
+            "text": "1/2/(1 - 1/2)",
+            "tex": "\\frac{\\frac{1}{2}}{1 - \\frac{1}{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(9/10^k,k,1,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{9}{10^{k}}, k, 1, \\infty\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Each term is 1/10 times the one before, so the sum is the first term divided by 1 minus 1/10.",
+            "text": "9/10/(1 - 1/10)",
+            "tex": "\\frac{\\frac{9}{10}}{1 - \\frac{1}{10}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(1/2^k+1/3^k,k,0,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{1}{2^{k}} + \\frac{1}{3^{k}}, k, 0, \\infty\\right)",
+        "text": "7/2",
+        "tex": "\\frac{7}{2}",
+        "decimal": "3.5",
+        "steps": [
+          {
+            "say": "Each term is 1/2 times the one before, so the sum is the first term divided by 1 minus 1/2.",
+            "text": "1/(1 - 1/2)",
+            "tex": "\\frac{1}{1 - \\frac{1}{2}}"
+          },
+          {
+            "say": "Each term is 1/3 times the one before, so the sum is the first term divided by 1 minus 1/3.",
+            "text": "1/(1 - 1/3)",
+            "tex": "\\frac{1}{1 - \\frac{1}{3}}"
+          },
+          {
+            "say": "Add them up.",
+            "text": "7/2",
+            "tex": "\\frac{7}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(x^k,k,0,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(x^{k}, k, 0, \\infty\\right)",
+        "text": "1/(1 - x)",
+        "tex": "\\frac{1}{1 - x}",
+        "steps": [
+          {
+            "say": "Each term is x times the one before, so the sum is the first term divided by 1 minus x.",
+            "text": "1/(1 - x)",
+            "tex": "\\frac{1}{1 - x}"
+          }
+        ],
+        "note": "This is true when x is between -1 and 1."
+      }
+    },
+    {
+      "line": "sum((-1/2)^k,k,0,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\left(-\\frac{1}{2}\\right)^{k}, k, 0, \\infty\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "Each term is -1/2 times the one before, so the sum is the first term divided by 1 minus -1/2.",
+            "text": "1/(1 - (-1/2))",
+            "tex": "\\frac{1}{1 - \\left(-\\frac{1}{2}\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(2^k,k,0,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This series has no sum: its terms don't shrink.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(k,k,0,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This series has no sum: its terms don't shrink.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(1/k^2,k,1,inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only a geometric series can be added up without end here.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(k,k,5,1)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 5, 1\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "sum(k,k,1,2.5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "sequence(2,5,8,11)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, 5, 8, 11\\right)",
+        "text": "3n - 1",
+        "tex": "3n - 1",
+        "steps": [
+          {
+            "say": "Each number is 3 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "2 + (n - 1)*3",
+            "tex": "2 + \\left(n - 1\\right) \\cdot 3"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "3n - 1",
+            "tex": "3n - 1"
+          }
+        ],
+        "note": "The next numbers are 14, 17, 20. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(10,7,4)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(10, 7, 4\\right)",
+        "text": "13 - 3n",
+        "tex": "13 - 3n",
+        "steps": [
+          {
+            "say": "Each number is 3 less than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "10 + (n - 1)(-3)",
+            "tex": "10 + \\left(n - 1\\right) \\left(-3\\right)"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "13 - 3n",
+            "tex": "13 - 3n"
+          }
+        ],
+        "note": "The next numbers are 1, -2, -5. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(3,6,12,24)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(3, 6, 12, 24\\right)",
+        "text": "3*2^(n - 1)",
+        "tex": "3 \\cdot 2^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "3*2^(n - 1)",
+            "tex": "3 \\cdot 2^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 48, 96, 192. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2,4,8)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, 4, 8\\right)",
+        "text": "2^n",
+        "tex": "2^{n}",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "2*2^(n - 1)",
+            "tex": "2 \\cdot 2^{n - 1}"
+          },
+          {
+            "say": "Write it shorter.",
+            "text": "2^n",
+            "tex": "2^{n}"
+          }
+        ],
+        "note": "The next numbers are 16, 32, 64. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(8,4,2,1)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(8, 4, 2, 1\\right)",
+        "text": "8(1/2)^(n - 1)",
+        "tex": "8 \\left(\\frac{1}{2}\\right)^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is 1/2 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "8(1/2)^(n - 1)",
+            "tex": "8 \\left(\\frac{1}{2}\\right)^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 1/2, 1/4, 1/8. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,4,9,16,25)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 4, 9, 16, 25\\right)",
+        "text": "n^2",
+        "tex": "n^{2}",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[3, 5, 7, 9]",
+            "tex": "\\left[3, 5, 7, 9\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[2, 2, 2]",
+            "tex": "\\left[2, 2, 2\\right]"
+          },
+          {
+            "say": "They are all the same after two rounds, so the highest power is n^2. The number in front of it is 2 divided by 2!, which is 2.",
+            "text": "n^2",
+            "tex": "n^{2}"
+          }
+        ],
+        "note": "The next numbers are 36, 49, 64. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,3,6,10,15)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 3, 6, 10, 15\\right)",
+        "text": "n^2/2 + n/2",
+        "tex": "\\frac{n^{2}}{2} + \\frac{n}{2}",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[2, 3, 4, 5]",
+            "tex": "\\left[2, 3, 4, 5\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "They are all the same after two rounds, so the highest power is n^2. The number in front of it is 1 divided by 2!, which is 2.",
+            "text": "n^2/2",
+            "tex": "\\frac{n^{2}}{2}"
+          },
+          {
+            "say": "Take n^2/2 away from every number. What is left has this rule.",
+            "text": "n/2",
+            "tex": "\\frac{n}{2}"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "n^2/2 + n/2",
+            "tex": "\\frac{n^{2}}{2} + \\frac{n}{2}"
+          }
+        ],
+        "note": "The next numbers are 21, 28, 36. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2,9,28,65,126)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, 9, 28, 65, 126\\right)",
+        "text": "n^3 + 1",
+        "tex": "n^{3} + 1",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[7, 19, 37, 61]",
+            "tex": "\\left[7, 19, 37, 61\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[12, 18, 24]",
+            "tex": "\\left[12, 18, 24\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[6, 6]",
+            "tex": "\\left[6, 6\\right]"
+          },
+          {
+            "say": "They are all the same after three rounds, so the highest power is n^3. The number in front of it is 6 divided by 3!, which is 6.",
+            "text": "n^3",
+            "tex": "n^{3}"
+          },
+          {
+            "say": "Take n^3 away from every number. What is left has this rule.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "n^3 + 1",
+            "tex": "n^{3} + 1"
+          }
+        ],
+        "note": "The next numbers are 217, 344, 513. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,3,7,15,31)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 3, 7, 15, 31\\right)",
+        "text": "2^n - 1",
+        "tex": "2^{n} - 1",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before, plus 1."
+          },
+          {
+            "say": "The number -1 would stay the same under this rule. Take it away from every number, and each one is 2 times the one before.",
+            "text": "[2, 4, 8, 16, 32]",
+            "tex": "\\left[2, 4, 8, 16, 32\\right]"
+          },
+          {
+            "say": "So the rule has two parts.",
+            "text": "2^n - 1",
+            "tex": "2^{n} - 1"
+          }
+        ],
+        "note": "The next numbers are 63, 127, 255. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,1,2,3,5,8)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 1, 2, 3, 5, 8\\right)",
+        "text": "[13, 21, 34]",
+        "tex": "\\left[13, 21, 34\\right]",
+        "steps": [
+          {
+            "say": "Each number is the sum of the two before it."
+          }
+        ],
+        "note": "These are the next three numbers."
+      }
+    },
+    {
+      "line": "sequence(1,-1,1,-1)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, -1, 1, -1\\right)",
+        "text": "(-1)^(n - 1)",
+        "tex": "\\left(-1\\right)^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is -1 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "(-1)^(n - 1)",
+            "tex": "\\left(-1\\right)^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 1, -1, 1. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,-2,3,-4)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, -2, 3, -4\\right)",
+        "text": "n*(-1)^(n + 1)",
+        "tex": "n \\left(-1\\right)^{n + 1}",
+        "steps": [
+          {
+            "say": "The signs take turns. Leave them out first.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "Each number is 1 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "1 + (n - 1)*1",
+            "tex": "1 + \\left(n - 1\\right) \\cdot 1"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "n",
+            "tex": "n"
+          },
+          {
+            "say": "(-1)^(n + 1) gives the signs back.",
+            "text": "n*(-1)^(n + 1)",
+            "tex": "n \\left(-1\\right)^{n + 1}"
+          }
+        ],
+        "note": "The next numbers are 5, -6, 7. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(-1,4,-9,16,-25)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(-1, 4, -9, 16, -25\\right)",
+        "text": "n^2*(-1)^n",
+        "tex": "n^{2} \\left(-1\\right)^{n}",
+        "steps": [
+          {
+            "say": "The signs take turns. Leave them out first.",
+            "text": "[1, 4, 9, 16, 25]",
+            "tex": "\\left[1, 4, 9, 16, 25\\right]"
+          },
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[3, 5, 7, 9]",
+            "tex": "\\left[3, 5, 7, 9\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[2, 2, 2]",
+            "tex": "\\left[2, 2, 2\\right]"
+          },
+          {
+            "say": "They are all the same after two rounds, so the highest power is n^2. The number in front of it is 2 divided by 2!, which is 2.",
+            "text": "n^2",
+            "tex": "n^{2}"
+          },
+          {
+            "say": "(-1)^n gives the signs back.",
+            "text": "n^2*(-1)^n",
+            "tex": "n^{2} \\left(-1\\right)^{n}"
+          }
+        ],
+        "note": "The next numbers are 36, -49, 64. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/2,2/3,3/4,4/5)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}, \\frac{4}{5}\\right)",
+        "text": "n/(n + 1)",
+        "tex": "\\frac{n}{n + 1}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n",
+            "tex": "n"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[2, 3, 4, 5]",
+            "tex": "\\left[2, 3, 4, 5\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n + 1",
+            "tex": "n + 1"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "n/(n + 1)",
+            "tex": "\\frac{n}{n + 1}"
+          }
+        ],
+        "note": "The next numbers are 5/6, 6/7, 7/8. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/2,2/3,3/4)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}\\right)",
+        "text": "n/(n + 1)",
+        "tex": "\\frac{n}{n + 1}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n",
+            "tex": "n"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[2, 3, 4]",
+            "tex": "\\left[2, 3, 4\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n + 1",
+            "tex": "n + 1"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "n/(n + 1)",
+            "tex": "\\frac{n}{n + 1}"
+          }
+        ],
+        "note": "The next numbers are 4/5, 5/6, 6/7. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,1/4,1/9,1/16,1/25)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, \\frac{1}{4}, \\frac{1}{9}, \\frac{1}{16}, \\frac{1}{25}\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[1, 1, 1, 1, 1]",
+            "tex": "\\left[1, 1, 1, 1, 1\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[1, 4, 9, 16, 25]",
+            "tex": "\\left[1, 4, 9, 16, 25\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n^2",
+            "tex": "n^{2}"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          }
+        ],
+        "note": "The next numbers are 1/36, 1/49, 1/64. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(5,5,5)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(5, 5, 5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Every number is the same."
+          }
+        ],
+        "note": "The next numbers are 5, 5, 5. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,2)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Give at least three numbers.",
+        "hint": "An example: sequence(2, 5, 8, 11)."
+      }
+    },
+    {
+      "line": "sequence(1,2,4)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 4\\right)",
+        "text": "2^(n - 1)",
+        "tex": "2^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "2^(n - 1)",
+            "tex": "2^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 8, 16, 32. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,2,4,7)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 4, 7\\right)",
+        "text": "n^2/2 - n/2 + 1",
+        "tex": "\\frac{n^{2}}{2} - \\frac{n}{2} + 1",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "They are all the same after two rounds, so the highest power is n^2. The number in front of it is 1 divided by 2!, which is 2.",
+            "text": "n^2/2",
+            "tex": "\\frac{n^{2}}{2}"
+          },
+          {
+            "say": "Take n^2/2 away from every number. What is left has this rule.",
+            "text": "1 - n/2",
+            "tex": "1 - \\frac{n}{2}"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "n^2/2 - n/2 + 1",
+            "tex": "\\frac{n^{2}}{2} - \\frac{n}{2} + 1"
+          }
+        ],
+        "note": "The next numbers are 11, 16, 22. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,2,4,7,11)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 4, 7, 11\\right)",
+        "text": "n^2/2 - n/2 + 1",
+        "tex": "\\frac{n^{2}}{2} - \\frac{n}{2} + 1",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "They are all the same after two rounds, so the highest power is n^2. The number in front of it is 1 divided by 2!, which is 2.",
+            "text": "n^2/2",
+            "tex": "\\frac{n^{2}}{2}"
+          },
+          {
+            "say": "Take n^2/2 away from every number. What is left has this rule.",
+            "text": "1 - n/2",
+            "tex": "1 - \\frac{n}{2}"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "n^2/2 - n/2 + 1",
+            "tex": "\\frac{n^{2}}{2} - \\frac{n}{2} + 1"
+          }
+        ],
+        "note": "The next numbers are 16, 22, 29. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2,3,5,7,11,13)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't see a rule in these numbers.",
+        "hint": "More numbers can help: it needs at least one more than the rule itself uses."
+      }
+    },
+    {
+      "line": "sequence(a,a+d,a+2d)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(a, a + d, a + 2d\\right)",
+        "text": "d*n + a - d",
+        "tex": "d n + a - d",
+        "steps": [
+          {
+            "say": "Each number is d more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "a + (n - 1)*d",
+            "tex": "a + \\left(n - 1\\right)d"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "d*n + a - d",
+            "tex": "d n + a - d"
+          }
+        ],
+        "note": "The next numbers are a + 3d, a + 4d, a + 5d. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(sqrt(2),2,2sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\sqrt{2}, 2, 2 \\sqrt{2}\\right)",
+        "text": "2^(n/2)",
+        "tex": "2^{\\frac{n}{2}}",
+        "steps": [
+          {
+            "say": "Each number is sqrt(2) times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "sqrt(2)*2^((n - 1)/2)",
+            "tex": "\\sqrt{2} \\cdot 2^{\\frac{n - 1}{2}}"
+          },
+          {
+            "say": "Write it shorter.",
+            "text": "2^(n/2)",
+            "tex": "2^{\\frac{n}{2}}"
+          }
+        ],
+        "note": "The next numbers are 4, 4sqrt(2), 8. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(n,2n,3n)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(n, 2n, 3n\\right)",
+        "text": "k*n",
+        "tex": "k n",
+        "steps": [
+          {
+            "say": "Each number is n more than the one before."
+          },
+          {
+            "say": "The number at place k is the first number and k - 1 steps.",
+            "text": "n + (k - 1)*n",
+            "tex": "n + \\left(k - 1\\right)n"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "k*n",
+            "tex": "k n"
+          }
+        ],
+        "note": "The next numbers are 4n, 5n, 6n. k is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence([7,9,11])",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\left[7, 9, 11\\right]\\right)",
+        "text": "2n + 5",
+        "tex": "2n + 5",
+        "steps": [
+          {
+            "say": "Each number is 2 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "7 + (n - 1)*2",
+            "tex": "7 + \\left(n - 1\\right) \\cdot 2"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "2n + 5",
+            "tex": "2n + 5"
+          }
+        ],
+        "note": "The next numbers are 13, 15, 17. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(0.5,0.8,1.1)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(0.5, 0.8, 1.1\\right)",
+        "text": "3n/10 + 1/5",
+        "tex": "\\frac{3n}{10} + \\frac{1}{5}",
+        "steps": [
+          {
+            "say": "Each number is 3/10 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "1/2 + (n - 1)(3/10)",
+            "tex": "\\frac{1}{2} + \\left(n - 1\\right) \\cdot \\frac{3}{10}"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "3n/10 + 1/5",
+            "tex": "\\frac{3n}{10} + \\frac{1}{5}"
+          }
+        ],
+        "note": "The next numbers are 7/5, 17/10, 2. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1000,1050,1102.5)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1000, 1050, 1102.5\\right)",
+        "text": "1000(21/20)^(n - 1)",
+        "tex": "1000 \\left(\\frac{21}{20}\\right)^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is 21/20 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "1000(21/20)^(n - 1)",
+            "tex": "1000 \\left(\\frac{21}{20}\\right)^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 9261/8, 194481/160, 4084101/3200. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "terms(3n-1,n,1,6)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(3n - 1, n, 1, 6\\right)",
+        "text": "[2, 5, 8, 11, 14, 17]",
+        "tex": "\\left[2, 5, 8, 11, 14, 17\\right]"
+      }
+    },
+    {
+      "line": "terms(1/n,n,0,3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "terms(n^2,n,1,500)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 200 numbers can be listed.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "iterate(2a+1,a,1,6)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(2a + 1, a, 1, 6\\right)",
+        "text": "[1, 3, 7, 15, 31, 63]",
+        "tex": "\\left[1, 3, 7, 15, 31, 63\\right]"
+      }
+    },
+    {
+      "line": "iterate(a+b,[a,b],[1,1],10)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(a + b, \\left[a, b\\right], \\left[1, 1\\right], 10\\right)",
+        "text": "[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]",
+        "tex": "\\left[1, 1, 2, 3, 5, 8, 13, 21, 34, 55\\right]"
+      }
+    },
+    {
+      "line": "iterate(a+n,a,1,5)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(a + n, a, 1, 5\\right)",
+        "text": "[1, 3, 6, 10, 15]",
+        "tex": "\\left[1, 3, 6, 10, 15\\right]"
+      }
+    },
+    {
+      "line": "iterate(a^2,a,3,40)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number has too many digits.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "iterate(a+b,[a,b],1,10)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Each letter needs one number to start with.",
+        "hint": "An example: iterate(a + b, [a, b], [1, 1], 10)."
+      }
+    },
+    {
+      "line": "iterate(1.05a-200,a,1000,4)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(1.05a - 200, a, 1000, 4\\right)",
+        "text": "[1000, 850, 1385/2, 4217/8]",
+        "tex": "\\left[1000, 850, \\frac{1385}{2}, \\frac{4217}{8}\\right]",
+        "decimal": "1000, 850, 692.5, 527.125"
+      }
+    },
+    {
+      "line": "pascal(5)",
+      "result": {
+        "typed": "\\operatorname{pascal}\\left(5\\right)",
+        "text": "[1, 5, 10, 10, 5, 1]",
+        "tex": "\\left[1, 5, 10, 10, 5, 1\\right]",
+        "note": "The top row, with only a 1, is row 0."
+      }
+    },
+    {
+      "line": "pascal(0)",
+      "result": {
+        "typed": "\\operatorname{pascal}\\left(0\\right)",
+        "text": "[1]",
+        "tex": "\\left[1\\right]",
+        "note": "The top row, with only a 1, is row 0."
+      }
+    },
+    {
+      "line": "pascal(-1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "A row of Pascal's triangle has a number from 0 to 60 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "expand((x+2)^5)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 2\\right)^{5}\\right)",
+        "text": "x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32",
+        "tex": "x^{5} + 10x^{4} + 40x^{3} + 80x^{2} + 80x + 32",
+        "steps": [
+          {
+            "say": "Row 5 of Pascal's triangle is 1, 5, 10, 10, 5, 1. The powers of x go down from 5, and the powers of 2 go up from 0.",
+            "text": "x^5 + 5x^4*2 + 10x^3*2^2 + 10x^2*2^3 + 5x*2^4 + 2^5",
+            "tex": "x^{5} + 5x^{4} \\cdot 2 + 10x^{3} \\cdot 2^{2} + 10x^{2} \\cdot 2^{3} + 5x \\cdot 2^{4} + 2^{5}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32",
+            "tex": "x^{5} + 10x^{4} + 40x^{3} + 80x^{2} + 80x + 32"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((2x-1)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(2x - 1\\right)^{4}\\right)",
+        "text": "16x^4 - 32x^3 + 24x^2 - 8x + 1",
+        "tex": "16x^{4} - 32x^{3} + 24x^{2} - 8x + 1",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of 2x go down from 4, and the powers of -1 go up from 0.",
+            "text": "(2x)^4 + 4(2x)^3*(-1) + 6(2x)^2*(-1)^2 + 4(2x)(-1)^3 + (-1)^4",
+            "tex": "\\left(2x\\right)^{4} + 4 \\left(2x\\right)^{3} \\left(-1\\right) + 6 \\left(2x\\right)^{2} \\left(-1\\right)^{2} + 42x \\left(-1\\right)^{3} + \\left(-1\\right)^{4}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "16x^4 - 32x^3 + 24x^2 - 8x + 1",
+            "tex": "16x^{4} - 32x^{3} + 24x^{2} - 8x + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand(3(x+1)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(3 \\left(x + 1\\right)^{4}\\right)",
+        "text": "3x^4 + 12x^3 + 18x^2 + 12x + 3",
+        "tex": "3x^{4} + 12x^{3} + 18x^{2} + 12x + 3",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x go down from 4, and the powers of 1 go up from 0.",
+            "text": "x^4 + 4x^3 + 6x^2 + 4x + 1",
+            "tex": "x^{4} + 4x^{3} + 6x^{2} + 4x + 1"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^4 + 4x^3 + 6x^2 + 4x + 1",
+            "tex": "x^{4} + 4x^{3} + 6x^{2} + 4x + 1"
+          },
+          {
+            "say": "Multiply every term by 3.",
+            "text": "3x^4 + 12x^3 + 18x^2 + 12x + 3",
+            "tex": "3x^{4} + 12x^{3} + 18x^{2} + 12x + 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x-y)^6)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x - y\\right)^{6}\\right)",
+        "text": "x^6 - 6x^5*y + 15x^4*y^2 - 20x^3*y^3 + 15x^2*y^4 - 6x*y^5 + y^6",
+        "tex": "x^{6} - 6x^{5}y + 15x^{4}y^{2} - 20x^{3}y^{3} + 15x^{2}y^{4} - 6x y^{5} + y^{6}",
+        "steps": [
+          {
+            "say": "Row 6 of Pascal's triangle is 1, 6, 15, 20, 15, 6, 1. The powers of x go down from 6, and the powers of -y go up from 0.",
+            "text": "x^6 + 6x^5*(-y) + 15x^4*(-y)^2 + 20x^3*(-y)^3 + 15x^2*(-y)^4 + 6x*(-y)^5 + (-y)^6",
+            "tex": "x^{6} + 6x^{5} \\left(-y\\right) + 15x^{4} \\left(-y\\right)^{2} + 20x^{3} \\left(-y\\right)^{3} + 15x^{2} \\left(-y\\right)^{4} + 6x \\left(-y\\right)^{5} + \\left(-y\\right)^{6}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^6 - 6x^5*y + 15x^4*y^2 - 20x^3*y^3 + 15x^2*y^4 - 6x*y^5 + y^6",
+            "tex": "x^{6} - 6x^{5}y + 15x^{4}y^{2} - 20x^{3}y^{3} + 15x^{2}y^{4} - 6x y^{5} + y^{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x+1)^3)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 1\\right)^{3}\\right)",
+        "text": "x^3 + 3x^2 + 3x + 1",
+        "tex": "x^{3} + 3x^{2} + 3x + 1",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 1)(x + 1)(x + 1)",
+            "tex": "\\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + x + x + 1)(x + 1)",
+            "tex": "\\left(x^{2} + x + x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 2x + 1)(x + 1)",
+            "tex": "\\left(x^{2} + 2x + 1\\right) \\left(x + 1\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^3 + x^2 + 2x^2 + 2x + x + 1",
+            "tex": "x^{3} + x^{2} + 2x^{2} + 2x + x + 1"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^3 + 3x^2 + 3x + 1",
+            "tex": "x^{3} + 3x^{2} + 3x + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "limit((-1)^n,n,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit((-1/2)^n,n,inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\left(-\\frac{1}{2}\\right)^{n}, n, \\infty\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "limit(2+(-1/2)^n,n,inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(2 + \\left(-\\frac{1}{2}\\right)^{n}, n, \\infty\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "limit((-1)^n/n,n,inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(\\frac{\\left(-1\\right)^{n}}{n}, n, \\infty\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "limit((-2)^n,n,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit(5(1-(1/2)^n),n,inf)",
+      "result": {
+        "typed": "\\operatorname{limit}\\left(5 \\left(1 - \\left(\\frac{1}{2}\\right)^{n}\\right), n, \\infty\\right)",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "sum(k^4-k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{4} - k, k, 1, n\\right)",
+        "text": "n*(n + 1)(n - 1)(6n^2 + 15n + 16)/30",
+        "tex": "\\frac{n \\left(n + 1\\right) \\left(n - 1\\right) \\left(6n^{2} + 15n + 16\\right)}{30}",
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(k^13,k,1,n)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The power of k can be at most 12 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "sum(k^3-2k^2+5,k,0,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{3} - 2k^{2} + 5, k, 0, n\\right)",
+        "text": "(n + 1)(3n^3 - 5n^2 - 4n + 60)/12",
+        "tex": "\\frac{\\left(n + 1\\right) \\left(3n^{3} - 5n^{2} - 4n + 60\\right)}{12}",
+        "note": "This is true for every whole number n from 0 on."
+      }
+    },
+    {
+      "line": "sum(k^3-2k^2+5,k,1,30)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k^{3} - 2k^{2} + 5, k, 1, 30\\right)",
+        "text": "197465",
+        "tex": "197465",
+        "steps": [
+          {
+            "say": "The number 5, added 30 times:",
+            "text": "150",
+            "tex": "150"
+          },
+          {
+            "say": "The sum of the squares from 1 to 30:",
+            "text": "30(30 + 1)(2*30 + 1)/6",
+            "tex": "\\frac{30 \\left(30 + 1\\right) \\left(2 \\cdot 30 + 1\\right)}{6}"
+          },
+          {
+            "say": "The sum of the cubes from 1 to 30:",
+            "text": "30^2*(30 + 1)^2/4",
+            "tex": "\\frac{30^{2} \\left(30 + 1\\right)^{2}}{4}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "197465",
+            "tex": "197465"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(k,k,-3,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, -3, n\\right)",
+        "text": "(n + 4)(n - 3)/2",
+        "tex": "\\frac{\\left(n + 4\\right) \\left(n - 3\\right)}{2}",
+        "note": "This is true for every whole number n from -3 on."
+      }
+    },
+    {
+      "line": "sum(n*k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(n k, k, 1, n\\right)",
+        "text": "n^2*(n + 1)/2",
+        "tex": "\\frac{n^{2} \\left(n + 1\\right)}{2}",
+        "steps": [
+          {
+            "say": "The sum of the numbers from 1 to n:",
+            "text": "n*(n + 1)/2",
+            "tex": "\\frac{n \\left(n + 1\\right)}{2}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "n^2*(n + 1)/2",
+            "tex": "\\frac{n^{2} \\left(n + 1\\right)}{2}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(x*k,k,1,4)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(x k, k, 1, 4\\right)",
+        "text": "10x",
+        "tex": "10x"
+      }
+    },
+    {
+      "line": "sum((-1/2)^k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\left(-\\frac{1}{2}\\right)^{k}, k, 1, n\\right)",
+        "text": "(-1/2)^n/3 - 1/3",
+        "tex": "\\frac{\\left(-\\frac{1}{2}\\right)^{n}}{3} - \\frac{1}{3}",
+        "steps": [
+          {
+            "say": "Each term is -1/2 times the one before. With m terms, the sum is the first term times (1 - (-1/2)^m)/(1 - (-1/2)).",
+            "text": "(-1/2)(1 - (-1/2)^n)/(1 - (-1/2))",
+            "tex": "\\frac{\\left(-\\frac{1}{2}\\right) \\left(1 - \\left(-\\frac{1}{2}\\right)^{n}\\right)}{1 - \\left(-\\frac{1}{2}\\right)}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "(-1/2)^n/3 - 1/3",
+            "tex": "\\frac{\\left(-\\frac{1}{2}\\right)^{n}}{3} - \\frac{1}{3}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum((-2)^k,k,1,9)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\left(-2\\right)^{k}, k, 1, 9\\right)",
+        "text": "-342",
+        "tex": "-342",
+        "steps": [
+          {
+            "say": "Each term is -2 times the one before. With m terms, the sum is the first term times (1 - (-2)^m)/(1 - (-2)).",
+            "text": "(-2)(1 - (-2)^9)/(1 - (-2))",
+            "tex": "\\frac{\\left(-2\\right) \\left(1 - \\left(-2\\right)^{9}\\right)}{1 - \\left(-2\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(sqrt(2)^k,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\sqrt{2}^{k}, k, 1, n\\right)",
+        "text": "sqrt(2)(1 - 2^(n/2))/(1 - sqrt(2))",
+        "tex": "\\frac{\\sqrt{2} \\left(1 - 2^{\\frac{n}{2}}\\right)}{1 - \\sqrt{2}}",
+        "steps": [
+          {
+            "say": "Each term is sqrt(2) times the one before. With m terms, the sum is the first term times (sqrt(2)^m - 1)/(sqrt(2) - 1).",
+            "text": "sqrt(2)(sqrt(2)^n - 1)/(sqrt(2) - 1)",
+            "tex": "\\frac{\\sqrt{2} \\left(\\sqrt{2}^{n} - 1\\right)}{\\sqrt{2} - 1}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "sqrt(2)(1 - 2^(n/2))/(1 - sqrt(2))",
+            "tex": "\\frac{\\sqrt{2} \\left(1 - 2^{\\frac{n}{2}}\\right)}{1 - \\sqrt{2}}"
+          }
+        ],
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(0,k,1,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(0, k, 1, n\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "This is true for every whole number n from 1 on."
+      }
+    },
+    {
+      "line": "sum(0,k,1,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(0, k, 1, \\infty\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "sum(5,k,1,30)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(5, k, 1, 30\\right)",
+        "text": "150",
+        "tex": "150",
+        "steps": [
+          {
+            "say": "The number 5, added 30 times:",
+            "text": "150",
+            "tex": "150"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum(1/3^k,k,2,2n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{1}{3^{k}}, k, 2, 2n\\right)",
+        "text": "(1 - (1/3)^(2n - 1))/6",
+        "tex": "\\frac{1 - \\left(\\frac{1}{3}\\right)^{2n - 1}}{6}",
+        "steps": [
+          {
+            "say": "Each term is 1/3 times the one before. With m terms, the sum is the first term times (1 - (1/3)^m)/(1 - 1/3).",
+            "text": "(1/9)(1 - (1/3)^(2n - 1))/(1 - 1/3)",
+            "tex": "\\frac{\\frac{1}{9} \\left(1 - \\left(\\frac{1}{3}\\right)^{2n - 1}\\right)}{1 - \\frac{1}{3}}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "(1 - (1/3)^(2n - 1))/6",
+            "tex": "\\frac{1 - \\left(\\frac{1}{3}\\right)^{2n - 1}}{6}"
+          }
+        ],
+        "note": "This is true for every whole number 2n from 2 on."
+      }
+    },
+    {
+      "line": "sum(x^k,k,1,8)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(x^{k}, k, 1, 8\\right)",
+        "text": "x*(x + 1)(x^2 + 1)(x^4 + 1)",
+        "tex": "x \\left(x + 1\\right) \\left(x^{2} + 1\\right) \\left(x^{4} + 1\\right)"
+      }
+    },
+    {
+      "line": "sum(pi^k,k,0,n)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\pi^{k}, k, 0, n\\right)",
+        "text": "(1 - pi^(n + 1))/(1 - pi)",
+        "tex": "\\frac{1 - \\pi^{n + 1}}{1 - \\pi}",
+        "steps": [
+          {
+            "say": "Each term is pi times the one before. With m terms, the sum is the first term times (pi^m - 1)/(pi - 1).",
+            "text": "(pi^(n + 1) - 1)/(pi - 1)",
+            "tex": "\\frac{\\pi^{n + 1} - 1}{\\pi - 1}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "(1 - pi^(n + 1))/(1 - pi)",
+            "tex": "\\frac{1 - \\pi^{n + 1}}{1 - \\pi}"
+          }
+        ],
+        "note": "This is true for every whole number n from 0 on."
+      }
+    },
+    {
+      "line": "sum((k+1)/2,k,1,m)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\frac{k + 1}{2}, k, 1, m\\right)",
+        "text": "m*(m + 3)/4",
+        "tex": "\\frac{m \\left(m + 3\\right)}{4}",
+        "steps": [
+          {
+            "say": "The number 1/2, added m times:",
+            "text": "m/2",
+            "tex": "\\frac{m}{2}"
+          },
+          {
+            "say": "The sum of the numbers from 1 to m:",
+            "text": "m*(m + 1)/2",
+            "tex": "\\frac{m \\left(m + 1\\right)}{2}"
+          },
+          {
+            "say": "Multiply each sum by the number in front of it, and add them up.",
+            "text": "m*(m + 3)/4",
+            "tex": "\\frac{m \\left(m + 3\\right)}{4}"
+          }
+        ],
+        "note": "This is true for every whole number m from 1 on."
+      }
+    },
+    {
+      "line": "sum(1/2,k,1,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This series has no sum: its terms don't shrink.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sum(e^(-k),k,0,inf)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(e^{-k}, k, 0, \\infty\\right)",
+        "text": "e/(e - 1)",
+        "tex": "\\frac{e}{e - 1}",
+        "decimal": "1.581976707",
+        "steps": [
+          {
+            "say": "Each term is 1/e times the one before, so the sum is the first term divided by 1 minus 1/e.",
+            "text": "1/(1 - 1/e)",
+            "tex": "\\frac{1}{1 - \\frac{1}{e}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sum((1/2)^k+k,k,0,inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only a geometric series can be added up without end here.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sequence(1,8,27,64,125,216)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 8, 27, 64, 125, 216\\right)",
+        "text": "n^3",
+        "tex": "n^{3}",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[7, 19, 37, 61, 91]",
+            "tex": "\\left[7, 19, 37, 61, 91\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[12, 18, 24, 30]",
+            "tex": "\\left[12, 18, 24, 30\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[6, 6, 6]",
+            "tex": "\\left[6, 6, 6\\right]"
+          },
+          {
+            "say": "They are all the same after three rounds, so the highest power is n^3. The number in front of it is 6 divided by 3!, which is 6.",
+            "text": "n^3",
+            "tex": "n^{3}"
+          }
+        ],
+        "note": "The next numbers are 343, 512, 729. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/2,1/4,1/8,1/16)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}\\right)",
+        "text": "(1/2)^n",
+        "tex": "\\left(\\frac{1}{2}\\right)^{n}",
+        "steps": [
+          {
+            "say": "Each number is 1/2 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "(1/2)(1/2)^(n - 1)",
+            "tex": "\\frac{1}{2} \\left(\\frac{1}{2}\\right)^{n - 1}"
+          },
+          {
+            "say": "Write it shorter.",
+            "text": "(1/2)^n",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n}"
+          }
+        ],
+        "note": "The next numbers are 1/32, 1/64, 1/128. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(3,8,18,38,78)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(3, 8, 18, 38, 78\\right)",
+        "text": "5*2^(n - 1) - 2",
+        "tex": "5 \\cdot 2^{n - 1} - 2",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before, plus 2."
+          },
+          {
+            "say": "The number -2 would stay the same under this rule. Take it away from every number, and each one is 2 times the one before.",
+            "text": "[5, 10, 20, 40, 80]",
+            "tex": "\\left[5, 10, 20, 40, 80\\right]"
+          },
+          {
+            "say": "So the rule has two parts.",
+            "text": "5*2^(n - 1) - 2",
+            "tex": "5 \\cdot 2^{n - 1} - 2"
+          }
+        ],
+        "note": "The next numbers are 158, 318, 638. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(100,60,40,30,25)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(100, 60, 40, 30, 25\\right)",
+        "text": "80(1/2)^(n - 1) + 20",
+        "tex": "80 \\left(\\frac{1}{2}\\right)^{n - 1} + 20",
+        "steps": [
+          {
+            "say": "Each number is 1/2 times the one before, plus 10."
+          },
+          {
+            "say": "The number 20 would stay the same under this rule. Take it away from every number, and each one is 1/2 times the one before.",
+            "text": "[80, 40, 20, 10, 5]",
+            "tex": "\\left[80, 40, 20, 10, 5\\right]"
+          },
+          {
+            "say": "So the rule has two parts.",
+            "text": "80(1/2)^(n - 1) + 20",
+            "tex": "80 \\left(\\frac{1}{2}\\right)^{n - 1} + 20"
+          }
+        ],
+        "note": "The next numbers are 45/2, 85/4, 165/8. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2,1,3,4,7,11)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, 1, 3, 4, 7, 11\\right)",
+        "text": "[18, 29, 47]",
+        "tex": "\\left[18, 29, 47\\right]",
+        "steps": [
+          {
+            "say": "Each number is the sum of the two before it."
+          }
+        ],
+        "note": "These are the next three numbers."
+      }
+    },
+    {
+      "line": "sequence(1,3,7,17,41,99)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 3, 7, 17, 41, 99\\right)",
+        "text": "[239, 577, 1393]",
+        "tex": "\\left[239, 577, 1393\\right]",
+        "steps": [
+          {
+            "say": "Each number is 2 times the one before it, plus 1 times the one before that."
+          }
+        ],
+        "note": "These are the next three numbers."
+      }
+    },
+    {
+      "line": "sequence(1,2,2,4,4,8)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 2, 4, 4, 8\\right)",
+        "text": "[8, 16, 16]",
+        "tex": "\\left[8, 16, 16\\right]",
+        "steps": [
+          {
+            "say": "Each number is 2 times the number two places before it."
+          }
+        ],
+        "note": "These are the next three numbers."
+      }
+    },
+    {
+      "line": "sequence(1,2,3,6,9,18,27)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 3, 6, 9, 18, 27\\right)",
+        "text": "[54, 81, 162]",
+        "tex": "\\left[54, 81, 162\\right]",
+        "steps": [
+          {
+            "say": "Each number is 3 times the number two places before it."
+          }
+        ],
+        "note": "These are the next three numbers."
+      }
+    },
+    {
+      "line": "sequence(1/2,-1/4,1/6,-1/8)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{2}, -\\frac{1}{4}, \\frac{1}{6}, -\\frac{1}{8}\\right)",
+        "text": "(-1)^(n + 1)/(2n)",
+        "tex": "\\frac{\\left(-1\\right)^{n + 1}}{2n}",
+        "steps": [
+          {
+            "say": "The signs take turns. Leave them out first.",
+            "text": "[1/2, 1/4, 1/6, 1/8]",
+            "tex": "\\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{6}, \\frac{1}{8}\\right]"
+          },
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[1, 1, 1, 1]",
+            "tex": "\\left[1, 1, 1, 1\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[2, 4, 6, 8]",
+            "tex": "\\left[2, 4, 6, 8\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "2n",
+            "tex": "2n"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "1/(2n)",
+            "tex": "\\frac{1}{2n}"
+          },
+          {
+            "say": "(-1)^(n + 1) gives the signs back.",
+            "text": "(-1)^(n + 1)/(2n)",
+            "tex": "\\frac{\\left(-1\\right)^{n + 1}}{2n}"
+          }
+        ],
+        "note": "The next numbers are 1/10, -1/12, 1/14. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2/3,4/5,8/7,16/9)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{2}{3}, \\frac{4}{5}, \\frac{8}{7}, \\frac{16}{9}\\right)",
+        "text": "2^n/(2n + 1)",
+        "tex": "\\frac{2^{n}}{2n + 1}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[2, 4, 8, 16]",
+            "tex": "\\left[2, 4, 8, 16\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "2^n",
+            "tex": "2^{n}"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[3, 5, 7, 9]",
+            "tex": "\\left[3, 5, 7, 9\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "2n + 1",
+            "tex": "2n + 1"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "2^n/(2n + 1)",
+            "tex": "\\frac{2^{n}}{2n + 1}"
+          }
+        ],
+        "note": "The next numbers are 32/11, 64/13, 128/15. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(0,0,0)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(0, 0, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Every number is the same."
+          }
+        ],
+        "note": "The next numbers are 0, 0, 0. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(0,1,0,1)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(0, 1, 0, 1\\right)",
+        "text": "1/2 - (-1)^(n - 1)/2",
+        "tex": "\\frac{1}{2} - \\frac{\\left(-1\\right)^{n - 1}}{2}",
+        "steps": [
+          {
+            "say": "Each number is -1 times the one before, plus 1."
+          },
+          {
+            "say": "The number 1/2 would stay the same under this rule. Take it away from every number, and each one is -1 times the one before.",
+            "text": "[-1/2, 1/2, -1/2, 1/2]",
+            "tex": "\\left[-\\frac{1}{2}, \\frac{1}{2}, -\\frac{1}{2}, \\frac{1}{2}\\right]"
+          },
+          {
+            "say": "So the rule has two parts.",
+            "text": "1/2 - (-1)^(n - 1)/2",
+            "tex": "\\frac{1}{2} - \\frac{\\left(-1\\right)^{n - 1}}{2}"
+          }
+        ],
+        "note": "The next numbers are 0, 1, 0. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(x,x^2,x^3)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(x, x^{2}, x^{3}\\right)",
+        "text": "x^n",
+        "tex": "x^{n}",
+        "steps": [
+          {
+            "say": "Each number is x times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "x*x^(n - 1)",
+            "tex": "x x^{n - 1}"
+          },
+          {
+            "say": "Write it shorter.",
+            "text": "x^n",
+            "tex": "x^{n}"
+          }
+        ],
+        "note": "The next numbers are x^4, x^5, x^6. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,i,-1,-i)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, i, -1, -i\\right)",
+        "text": "i^(n - 1)",
+        "tex": "i^{n - 1}",
+        "steps": [
+          {
+            "say": "Each number is i times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "i^(n - 1)",
+            "tex": "i^{n - 1}"
+          }
+        ],
+        "note": "The next numbers are 1, i, -1. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1,2,4,8,16,31)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(1, 2, 4, 8, 16, 31\\right)",
+        "text": "(n^4 - 6n^3 + 23n^2 - 18n + 24)/24",
+        "tex": "\\frac{n^{4} - 6n^{3} + 23n^{2} - 18n + 24}{24}",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[1, 2, 4, 8, 15]",
+            "tex": "\\left[1, 2, 4, 8, 15\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 2, 4, 7]",
+            "tex": "\\left[1, 2, 4, 7\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "They are all the same after 4 rounds, so the highest power is n^4. The number in front of it is 1 divided by 4!, which is 24.",
+            "text": "n^4/24",
+            "tex": "\\frac{n^{4}}{24}"
+          },
+          {
+            "say": "Take n^4/24 away from every number. What is left has this rule.",
+            "text": "-n^3/4 + 23n^2/24 - 3n/4 + 1",
+            "tex": "-\\frac{n^{3}}{4} + \\frac{23n^{2}}{24} - \\frac{3n}{4} + 1"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "(n^4 - 6n^3 + 23n^2 - 18n + 24)/24",
+            "tex": "\\frac{n^{4} - 6n^{3} + 23n^{2} - 18n + 24}{24}"
+          }
+        ],
+        "note": "The next numbers are 57, 99, 163. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(0,7,26,63,124)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(0, 7, 26, 63, 124\\right)",
+        "text": "n^3 - 1",
+        "tex": "n^{3} - 1",
+        "steps": [
+          {
+            "say": "Take each number away from the next one.",
+            "text": "[7, 19, 37, 61]",
+            "tex": "\\left[7, 19, 37, 61\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[12, 18, 24]",
+            "tex": "\\left[12, 18, 24\\right]"
+          },
+          {
+            "say": "Do the same with those differences.",
+            "text": "[6, 6]",
+            "tex": "\\left[6, 6\\right]"
+          },
+          {
+            "say": "They are all the same after three rounds, so the highest power is n^3. The number in front of it is 6 divided by 3!, which is 6.",
+            "text": "n^3",
+            "tex": "n^{3}"
+          },
+          {
+            "say": "Take n^3 away from every number. What is left has this rule.",
+            "text": "-1",
+            "tex": "-1"
+          },
+          {
+            "say": "Add the two parts.",
+            "text": "n^3 - 1",
+            "tex": "n^{3} - 1"
+          }
+        ],
+        "note": "The next numbers are 215, 342, 511. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(-5,-1,3)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(-5, -1, 3\\right)",
+        "text": "4n - 9",
+        "tex": "4n - 9",
+        "steps": [
+          {
+            "say": "Each number is 4 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "-5 + (n - 1)*4",
+            "tex": "-5 + \\left(n - 1\\right) \\cdot 4"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "4n - 9",
+            "tex": "4n - 9"
+          }
+        ],
+        "note": "The next numbers are 7, 11, 15. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(5,3,1,-1,-3)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(5, 3, 1, -1, -3\\right)",
+        "text": "7 - 2n",
+        "tex": "7 - 2n",
+        "steps": [
+          {
+            "say": "Each number is 2 less than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "5 + (n - 1)(-2)",
+            "tex": "5 + \\left(n - 1\\right) \\left(-2\\right)"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "7 - 2n",
+            "tex": "7 - 2n"
+          }
+        ],
+        "note": "The next numbers are -5, -7, -9. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "terms(2^n,n,-2,3)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(2^{n}, n, -2, 3\\right)",
+        "text": "[1/4, 1/2, 1, 2, 4, 8]",
+        "tex": "\\left[\\frac{1}{4}, \\frac{1}{2}, 1, 2, 4, 8\\right]",
+        "decimal": "0.25, 0.5, 1, 2, 4, 8"
+      }
+    },
+    {
+      "line": "terms(a*n,n,1,3)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(a n, n, 1, 3\\right)",
+        "text": "[a, 2a, 3a]",
+        "tex": "\\left[a, 2a, 3a\\right]"
+      }
+    },
+    {
+      "line": "terms(n^2,n,3,1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The last number must not be below the first.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "terms(sin(n*pi/2),n,0,4)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(\\sin\\left(\\frac{n \\pi}{2}\\right), n, 0, 4\\right)",
+        "text": "[0, 1, 0, -1, 0]",
+        "tex": "\\left[0, 1, 0, -1, 0\\right]"
+      }
+    },
+    {
+      "line": "terms(fibonacci(n),n,1,5)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(\\operatorname{fibonacci}\\left(n\\right), n, 1, 5\\right)",
+        "text": "[1, 1, 2, 3, 5]",
+        "tex": "\\left[1, 1, 2, 3, 5\\right]"
+      }
+    },
+    {
+      "line": "iterate((a+2/a)/2,a,1,5)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(\\frac{a + \\frac{2}{a}}{2}, a, 1, 5\\right)",
+        "text": "[1, 3/2, 17/12, 577/408, 665857/470832]",
+        "tex": "\\left[1, \\frac{3}{2}, \\frac{17}{12}, \\frac{577}{408}, \\frac{665857}{470832}\\right]",
+        "decimal": "1, 1.5, 1.416666667, 1.414215686, 1.414213562"
+      }
+    },
+    {
+      "line": "iterate(a*n,a,1,6)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(a n, a, 1, 6\\right)",
+        "text": "[1, 2, 6, 24, 120, 720]",
+        "tex": "\\left[1, 2, 6, 24, 120, 720\\right]"
+      }
+    },
+    {
+      "line": "iterate(2a,[a,a],[1,1],5)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Each letter needs one number to start with.",
+        "hint": "An example: iterate(a + b, [a, b], [1, 1], 10)."
+      }
+    },
+    {
+      "line": "iterate(b-a,[a,b],[1,2],7)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(b - a, \\left[a, b\\right], \\left[1, 2\\right], 7\\right)",
+        "text": "[1, 2, 1, -1, -2, -1, 1]",
+        "tex": "\\left[1, 2, 1, -1, -2, -1, 1\\right]"
+      }
+    },
+    {
+      "line": "iterate(x+n,n,1,3)",
+      "result": {
+        "typed": "\\operatorname{iterate}\\left(x + n, n, 1, 3\\right)",
+        "text": "[1, x + 1, 2x + 1]",
+        "tex": "\\left[1, x + 1, 2x + 1\\right]"
+      }
+    },
+    {
+      "line": "iterate(a+1,a,1,0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of terms must be from 1 to 200.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "iterate(a+1,a,1,201)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of terms must be from 1 to 200.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "pascal(1.5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "pascal(61)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "A row of Pascal's triangle has a number from 0 to 60 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "pascal(12)",
+      "result": {
+        "typed": "\\operatorname{pascal}\\left(12\\right)",
+        "text": "[1, 12, 66, 220, 495, 792, 924, 792, 495, 220, 66, 12, 1]",
+        "tex": "\\left[1, 12, 66, 220, 495, 792, 924, 792, 495, 220, 66, 12, 1\\right]",
+        "note": "The top row, with only a 1, is row 0."
+      }
+    },
+    {
+      "line": "expand((x^2+1)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x^{2} + 1\\right)^{4}\\right)",
+        "text": "x^8 + 4x^6 + 6x^4 + 4x^2 + 1",
+        "tex": "x^{8} + 4x^{6} + 6x^{4} + 4x^{2} + 1",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x^2 go down from 4, and the powers of 1 go up from 0.",
+            "text": "(x^2)^4 + 4(x^2)^3 + 6(x^2)^2 + 4x^2 + 1",
+            "tex": "\\left(x^{2}\\right)^{4} + 4 \\left(x^{2}\\right)^{3} + 6 \\left(x^{2}\\right)^{2} + 4x^{2} + 1"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^8 + 4x^6 + 6x^4 + 4x^2 + 1",
+            "tex": "x^{8} + 4x^{6} + 6x^{4} + 4x^{2} + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x+sqrt(2))^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + \\sqrt{2}\\right)^{4}\\right)",
+        "text": "x^4 + 4sqrt(2)*x^3 + 12x^2 + 8sqrt(2)*x + 4",
+        "tex": "x^{4} + 4 \\sqrt{2}x^{3} + 12x^{2} + 8 \\sqrt{2}x + 4",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x go down from 4, and the powers of sqrt(2) go up from 0.",
+            "text": "x^4 + 4x^3*sqrt(2) + 6x^2*sqrt(2)^2 + 4x*sqrt(2)^3 + sqrt(2)^4",
+            "tex": "x^{4} + 4x^{3} \\sqrt{2} + 6x^{2} \\sqrt{2}^{2} + 4x \\sqrt{2}^{3} + \\sqrt{2}^{4}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^4 + 4sqrt(2)*x^3 + 12x^2 + 8sqrt(2)*x + 4",
+            "tex": "x^{4} + 4 \\sqrt{2}x^{3} + 12x^{2} + 8 \\sqrt{2}x + 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x+1/x)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + \\frac{1}{x}\\right)^{4}\\right)",
+        "text": "x^4 + 4x^2 + 6 + 4/x^2 + 1/x^4",
+        "tex": "x^{4} + 4x^{2} + 6 + \\frac{4}{x^{2}} + \\frac{1}{x^{4}}",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x go down from 4, and the powers of 1/x go up from 0.",
+            "text": "x^4 + 4x^3*(1/x) + 6x^2*(1/x)^2 + 4x*(1/x)^3 + (1/x)^4",
+            "tex": "x^{4} + 4x^{3} \\cdot \\frac{1}{x} + 6x^{2} \\left(\\frac{1}{x}\\right)^{2} + 4x \\left(\\frac{1}{x}\\right)^{3} + \\left(\\frac{1}{x}\\right)^{4}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^4 + 4x^2 + 6 + 4/x^2 + 1/x^4",
+            "tex": "x^{4} + 4x^{2} + 6 + \\frac{4}{x^{2}} + \\frac{1}{x^{4}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x/2+3)^5)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(\\frac{x}{2} + 3\\right)^{5}\\right)",
+        "text": "x^5/32 + 15x^4/16 + 45x^3/4 + 135x^2/2 + 405x/2 + 243",
+        "tex": "\\frac{x^{5}}{32} + \\frac{15x^{4}}{16} + \\frac{45x^{3}}{4} + \\frac{135x^{2}}{2} + \\frac{405x}{2} + 243",
+        "steps": [
+          {
+            "say": "Row 5 of Pascal's triangle is 1, 5, 10, 10, 5, 1. The powers of x/2 go down from 5, and the powers of 3 go up from 0.",
+            "text": "(x/2)^5 + 5(x/2)^4*3 + 10(x/2)^3*3^2 + 10(x/2)^2*3^3 + 5(x/2)*3^4 + 3^5",
+            "tex": "\\left(\\frac{x}{2}\\right)^{5} + 5 \\left(\\frac{x}{2}\\right)^{4} \\cdot 3 + 10 \\left(\\frac{x}{2}\\right)^{3} \\cdot 3^{2} + 10 \\left(\\frac{x}{2}\\right)^{2} \\cdot 3^{3} + 5 \\cdot \\frac{x}{2} \\cdot 3^{4} + 3^{5}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^5/32 + 15x^4/16 + 45x^3/4 + 135x^2/2 + 405x/2 + 243",
+            "tex": "\\frac{x^{5}}{32} + \\frac{15x^{4}}{16} + \\frac{45x^{3}}{4} + \\frac{135x^{2}}{2} + \\frac{405x}{2} + 243"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((1-x)^6)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(1 - x\\right)^{6}\\right)",
+        "text": "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1",
+        "tex": "x^{6} - 6x^{5} + 15x^{4} - 20x^{3} + 15x^{2} - 6x + 1",
+        "steps": [
+          {
+            "say": "Row 6 of Pascal's triangle is 1, 6, 15, 20, 15, 6, 1. The powers of -x go down from 6, and the powers of 1 go up from 0.",
+            "text": "(-x)^6 + 6(-x)^5 + 15(-x)^4 + 20(-x)^3 + 15(-x)^2 + 6(-x) + 1",
+            "tex": "\\left(-x\\right)^{6} + 6 \\left(-x\\right)^{5} + 15 \\left(-x\\right)^{4} + 20 \\left(-x\\right)^{3} + 15 \\left(-x\\right)^{2} + 6 \\left(-x\\right) + 1"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1",
+            "tex": "x^{6} - 6x^{5} + 15x^{4} - 20x^{3} + 15x^{2} - 6x + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand(x*(x+2)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(x \\left(x + 2\\right)^{4}\\right)",
+        "text": "x^5 + 8x^4 + 24x^3 + 32x^2 + 16x",
+        "tex": "x^{5} + 8x^{4} + 24x^{3} + 32x^{2} + 16x",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x go down from 4, and the powers of 2 go up from 0.",
+            "text": "x^4 + 4x^3*2 + 6x^2*2^2 + 4x*2^3 + 2^4",
+            "tex": "x^{4} + 4x^{3} \\cdot 2 + 6x^{2} \\cdot 2^{2} + 4x \\cdot 2^{3} + 2^{4}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^4 + 8x^3 + 24x^2 + 32x + 16",
+            "tex": "x^{4} + 8x^{3} + 24x^{2} + 32x + 16"
+          },
+          {
+            "say": "Multiply every term by x.",
+            "text": "x^5 + 8x^4 + 24x^3 + 32x^2 + 16x",
+            "tex": "x^{5} + 8x^{4} + 24x^{3} + 32x^{2} + 16x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand(-(x+2)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(-\\left(x + 2\\right)^{4}\\right)",
+        "text": "-x^4 - 8x^3 - 24x^2 - 32x - 16",
+        "tex": "-x^{4} - 8x^{3} - 24x^{2} - 32x - 16",
+        "steps": [
+          {
+            "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of x go down from 4, and the powers of 2 go up from 0.",
+            "text": "x^4 + 4x^3*2 + 6x^2*2^2 + 4x*2^3 + 2^4",
+            "tex": "x^{4} + 4x^{3} \\cdot 2 + 6x^{2} \\cdot 2^{2} + 4x \\cdot 2^{3} + 2^{4}"
+          },
+          {
+            "say": "Work out each term.",
+            "text": "x^4 + 8x^3 + 24x^2 + 32x + 16",
+            "tex": "x^{4} + 8x^{3} + 24x^{2} + 32x + 16"
+          },
+          {
+            "say": "Multiply every term by -1.",
+            "text": "-x^4 - 8x^3 - 24x^2 - 32x - 16",
+            "tex": "-x^{4} - 8x^{3} - 24x^{2} - 32x - 16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x+1)^2*(x+2)^2)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + 1\\right)^{2} \\left(x + 2\\right)^{2}\\right)",
+        "text": "x^4 + 6x^3 + 13x^2 + 12x + 4",
+        "tex": "x^{4} + 6x^{3} + 13x^{2} + 12x + 4",
+        "steps": [
+          {
+            "say": "Write the power as a product.",
+            "text": "(x + 1)(x + 1)(x + 2)(x + 2)",
+            "tex": "\\left(x + 1\\right) \\left(x + 1\\right) \\left(x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^2 + x + x + 1)(x + 2)(x + 2)",
+            "tex": "\\left(x^{2} + x + x + 1\\right) \\left(x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^2 + 2x + 1)(x + 2)(x + 2)",
+            "tex": "\\left(x^{2} + 2x + 1\\right) \\left(x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "(x^3 + 2x^2 + 2x^2 + 4x + x + 2)(x + 2)",
+            "tex": "\\left(x^{3} + 2x^{2} + 2x^{2} + 4x + x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "(x^3 + 4x^2 + 5x + 2)(x + 2)",
+            "tex": "\\left(x^{3} + 4x^{2} + 5x + 2\\right) \\left(x + 2\\right)"
+          },
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^4 + 2x^3 + 4x^3 + 8x^2 + 5x^2 + 10x + 2x + 4",
+            "tex": "x^{4} + 2x^{3} + 4x^{3} + 8x^{2} + 5x^{2} + 10x + 2x + 4"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^4 + 6x^3 + 13x^2 + 12x + 4",
+            "tex": "x^{4} + 6x^{3} + 13x^{2} + 12x + 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expand((x+y+1)^4)",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\left(x + y + 1\\right)^{4}\\right)",
+        "text": "x^4 + 4x^3*y + 6x^2*y^2 + 4x*y^3 + y^4 + 4x^3 + 12x^2*y + 12x*y^2 + 4y^3 + 6x^2 + 12x*y + 6y^2 + 4x + 4y + 1",
+        "tex": "x^{4} + 4x^{3}y + 6x^{2}y^{2} + 4x y^{3} + y^{4} + 4x^{3} + 12x^{2}y + 12x y^{2} + 4y^{3} + 6x^{2} + 12x y + 6y^{2} + 4x + 4y + 1"
+      }
+    },
+    {
+      "line": "limit((-1)^x*x,x,inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "limit((-3)^x/4^x,x,inf)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't work out this limit.",
+        "hint": "Put in values close by, or draw it."
+      }
+    },
+    {
+      "line": "limit((-1/2)^x,x,-inf)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gcd(12, 180)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(12, 180\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "gcd(12,180)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(12, 180\\right)",
+        "text": "12",
+        "tex": "12"
+      }
+    },
+    {
+      "line": "mean(100,200,300)",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(100, 200, 300\\right)",
+        "text": "200",
+        "tex": "200"
+      }
+    },
+    {
+      "line": "mean(1,000, 2,000)",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(1000, 2000\\right)",
+        "text": "1500",
+        "tex": "1500"
+      }
+    },
+    {
+      "line": "isprime(1,009)",
+      "result": {
+        "typed": "\\operatorname{isprime}\\left(1009\\right)",
+        "text": "true",
+        "tex": "\\text{true}"
+      }
+    },
+    {
+      "line": "gcd(1,000)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(1000\\right)",
+        "text": "1000",
+        "tex": "1000"
+      }
+    },
+    {
+      "line": "[1,200]",
+      "result": {
+        "typed": "\\left[1, 200\\right]",
+        "text": "[1, 200]",
+        "tex": "\\left[1, 200\\right]"
+      }
+    },
+    {
+      "line": "[1,000, 2,000]",
+      "result": {
+        "typed": "\\left[1000, 2000\\right]",
+        "text": "[1000, 2000]",
+        "tex": "\\left[1000, 2000\\right]"
+      }
+    },
+    {
+      "line": "distance((1,200),(3,400))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "dist needs brackets.",
+        "hint": "Write dist(...)."
+      }
+    },
+    {
+      "line": "(3,200)",
+      "result": {
+        "typed": "3200",
+        "text": "3200",
+        "tex": "3200"
+      }
+    },
+    {
+      "line": "((1,200+3)*2)",
+      "result": {
+        "typed": "\\left(1200 + 3\\right) \\cdot 2",
+        "text": "2406",
+        "tex": "2406"
+      }
+    },
+    {
+      "line": "f(x)=x^2, f(1,000)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f\\left(1000\\right)",
+        "text": "1000000",
+        "tex": "1000000",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "1000^2",
+            "tex": "1000^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x)=x^2, [f(1),f(2)]",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; \\left[f\\left(1\\right), f\\left(2\\right)\\right]",
+        "text": "[1, 4]",
+        "tex": "\\left[1, 4\\right]",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "[1^2, 2^2]",
+            "tex": "\\left[1^{2}, 2^{2}\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "log(1,000)",
+      "result": {
+        "typed": "\\log\\left(1000\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "1,000,000/2",
+      "result": {
+        "typed": "\\frac{1000000}{2}",
+        "text": "500000",
+        "tex": "500000"
+      }
+    },
+    {
+      "line": "sum(k,k,1,100)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(k, k, 1, 100\\right)",
+        "text": "5050",
+        "tex": "5050",
+        "steps": [
+          {
+            "say": "The 100 terms go from 1 to 100 in equal steps. Add the first and the last, multiply by the number of terms, and take half.",
+            "text": "100(1 + 100)/2",
+            "tex": "\\frac{100 \\left(1 + 100\\right)}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "mean({1,200})",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a list of numbers, such as 2, 4, 9.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "mean(3,(1,200))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a list of numbers, such as 2, 4, 9.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sequence(100,200,300)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(100, 200, 300\\right)",
+        "text": "100n",
+        "tex": "100n",
+        "steps": [
+          {
+            "say": "Each number is 100 more than the one before."
+          },
+          {
+            "say": "The number at place n is the first number and n - 1 steps.",
+            "text": "100 + (n - 1)*100",
+            "tex": "100 + \\left(n - 1\\right) \\cdot 100"
+          },
+          {
+            "say": "Multiply out and collect.",
+            "text": "100n",
+            "tex": "100n"
+          }
+        ],
+        "note": "The next numbers are 400, 500, 600. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "mean(2,sqrt(1,600))",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(2, \\sqrt{1600}\\right)",
+        "text": "21",
+        "tex": "21"
+      }
+    },
+    {
+      "line": "sequence(-1/5, -1/4, -1/3, -1/2)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(-\\frac{1}{5}, -\\frac{1}{4}, -\\frac{1}{3}, -\\frac{1}{2}\\right)",
+        "text": "-1/(6 - n)",
+        "tex": "-\\frac{1}{6 - n}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[-1, -1, -1, -1]",
+            "tex": "\\left[-1, -1, -1, -1\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "-1",
+            "tex": "-1"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[5, 4, 3, 2]",
+            "tex": "\\left[5, 4, 3, 2\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "6 - n",
+            "tex": "6 - n"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "-1/(6 - n)",
+            "tex": "-\\frac{1}{6 - n}"
+          }
+        ],
+        "note": "The rule has no value at place 6. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/3, 1/2, 3/5, 2/3)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{3}, \\frac{1}{2}, \\frac{3}{5}, \\frac{2}{3}\\right)",
+        "text": "n/(n + 2)",
+        "tex": "\\frac{n}{n + 2}",
+        "steps": [
+          {
+            "say": "Some fractions were shortened. Written like this, the tops and the bottoms go in equal steps.",
+            "text": "[1/3, 2/4, 3/5, 4/6]",
+            "tex": "\\left[\\frac{1}{3}, \\frac{2}{4}, \\frac{3}{5}, \\frac{4}{6}\\right]"
+          },
+          {
+            "say": "Put the rule for the tops over the rule for the bottoms.",
+            "text": "n/(n + 2)",
+            "tex": "\\frac{n}{n + 2}"
+          }
+        ],
+        "note": "The next numbers are 5/7, 3/4, 7/9. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(2, 3/2, 4/3, 5/4)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(2, \\frac{3}{2}, \\frac{4}{3}, \\frac{5}{4}\\right)",
+        "text": "(n + 1)/n",
+        "tex": "\\frac{n + 1}{n}",
+        "steps": [
+          {
+            "say": "Look at the tops of the fractions.",
+            "text": "[2, 3, 4, 5]",
+            "tex": "\\left[2, 3, 4, 5\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n + 1",
+            "tex": "n + 1"
+          },
+          {
+            "say": "Look at the bottoms.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "Their rule:",
+            "text": "n",
+            "tex": "n"
+          },
+          {
+            "say": "Put one over the other.",
+            "text": "(n + 1)/n",
+            "tex": "\\frac{n + 1}{n}"
+          }
+        ],
+        "note": "The next numbers are 6/5, 7/6, 8/7. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(-1, 2, 5/4, 8/7)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't see a rule in these numbers.",
+        "hint": "More numbers can help: it needs at least one more than the rule itself uses."
+      }
+    },
+    {
+      "line": "sequence(1/2, -2/4, 3/6, -4/8)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{2}, -\\frac{2}{4}, \\frac{3}{6}, -\\frac{4}{8}\\right)",
+        "text": "(-1)^(n - 1)/2",
+        "tex": "\\frac{\\left(-1\\right)^{n - 1}}{2}",
+        "steps": [
+          {
+            "say": "Each number is -1 times the one before."
+          },
+          {
+            "say": "The number at place n is the first number, multiplied n - 1 times.",
+            "text": "(1/2)(-1)^(n - 1)",
+            "tex": "\\frac{1}{2} \\left(-1\\right)^{n - 1}"
+          },
+          {
+            "say": "Write it shorter.",
+            "text": "(-1)^(n - 1)/2",
+            "tex": "\\frac{\\left(-1\\right)^{n - 1}}{2}"
+          }
+        ],
+        "note": "The next numbers are 1/2, -1/2, 1/2. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/3, -1/2, 3/5, -2/3)",
+      "result": {
+        "typed": "\\operatorname{sequence}\\left(\\frac{1}{3}, -\\frac{1}{2}, \\frac{3}{5}, -\\frac{2}{3}\\right)",
+        "text": "n*(-1)^(n + 1)/(n + 2)",
+        "tex": "\\frac{n \\left(-1\\right)^{n + 1}}{n + 2}",
+        "steps": [
+          {
+            "say": "The signs take turns. Leave them out first.",
+            "text": "[1/3, 1/2, 3/5, 2/3]",
+            "tex": "\\left[\\frac{1}{3}, \\frac{1}{2}, \\frac{3}{5}, \\frac{2}{3}\\right]"
+          },
+          {
+            "say": "Some fractions were shortened. Written like this, the tops and the bottoms go in equal steps.",
+            "text": "[1/3, 2/4, 3/5, 4/6]",
+            "tex": "\\left[\\frac{1}{3}, \\frac{2}{4}, \\frac{3}{5}, \\frac{4}{6}\\right]"
+          },
+          {
+            "say": "Put the rule for the tops over the rule for the bottoms.",
+            "text": "n/(n + 2)",
+            "tex": "\\frac{n}{n + 2}"
+          },
+          {
+            "say": "(-1)^(n + 1) gives the signs back.",
+            "text": "n*(-1)^(n + 1)/(n + 2)",
+            "tex": "\\frac{n \\left(-1\\right)^{n + 1}}{n + 2}"
+          }
+        ],
+        "note": "The next numbers are 5/7, -3/4, 7/9. n is the place, and the first place is 1."
+      }
+    },
+    {
+      "line": "sequence(1/2, 1/3, 1/7, 1/8)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't see a rule in these numbers.",
+        "hint": "More numbers can help: it needs at least one more than the rule itself uses."
+      }
+    },
+    {
+      "line": "decimal(comb(12, 9))",
+      "result": {
+        "typed": "\\operatorname{decimal}\\left(\\operatorname{comb}\\left(12, 9\\right)\\right)",
+        "text": "220",
+        "tex": "220"
+      }
+    },
+    {
+      "line": "fibonacci(gcd(12, 18))",
+      "result": {
+        "typed": "\\operatorname{fibonacci}\\left(\\operatorname{gcd}\\left(12, 18\\right)\\right)",
+        "text": "8",
+        "tex": "8"
+      }
+    },
+    {
+      "line": "mean(gcd(4, 6), 2)",
+      "result": {
+        "typed": "\\operatorname{mean}\\left(\\operatorname{gcd}\\left(4, 6\\right), 2\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "terms(comb(5, k), k, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(\\operatorname{comb}\\left(5, k\\right), k, 0, 5\\right)",
+        "text": "[1, 5, 10, 10, 5, 1]",
+        "tex": "\\left[1, 5, 10, 10, 5, 1\\right]"
+      }
+    },
+    {
+      "line": "sum(comb(5, k), k, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\operatorname{comb}\\left(5, k\\right), k, 0, 5\\right)",
+        "text": "32",
+        "tex": "32"
+      }
+    },
+    {
+      "line": "sum(fibonacci(k), k, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\operatorname{fibonacci}\\left(k\\right), k, 1, 10\\right)",
+        "text": "143",
+        "tex": "143"
+      }
+    },
+    {
+      "line": "terms(fibonacci(n), n, 5, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The last number must not be below the first.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "terms(comb(n, 2), k, 0, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "terms(k*comb(4, 2), k, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(k \\operatorname{comb}\\left(4, 2\\right), k, 1, 3\\right)",
+        "text": "[6, 12, 18]",
+        "tex": "\\left[6, 12, 18\\right]"
+      }
+    },
+    {
+      "line": "sum(comb(5, k), k, 0, n)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "sum(comb(5, k), k, 0, 900)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 200 terms with a tool in them can be worked out.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "product(fibonacci(k), k, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{product}\\left(\\operatorname{fibonacci}\\left(k\\right), k, 1, 5\\right)",
+        "text": "30",
+        "tex": "30"
+      }
+    },
+    {
+      "line": "factor(mean(1, 3))",
+      "result": {
+        "typed": "\\operatorname{factor}\\left(\\operatorname{mean}\\left(1, 3\\right)\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "sum(comb(6, k)*x^k, k, 0, 6)",
+      "result": {
+        "typed": "\\operatorname{sum}\\left(\\operatorname{comb}\\left(6, k\\right)x^{k}, k, 0, 6\\right)",
+        "text": "(x + 1)^6",
+        "tex": "\\left(x + 1\\right)^{6}"
+      }
+    },
+    {
+      "line": "terms(gcd(12, k), k, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{terms}\\left(\\operatorname{gcd}\\left(12, k\\right), k, 1, 6\\right)",
+        "text": "[1, 2, 3, 4, 1, 6]",
+        "tex": "\\left[1, 2, 3, 4, 1, 6\\right]"
       }
     },
     {

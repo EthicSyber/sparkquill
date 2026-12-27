@@ -14,6 +14,7 @@ from sparkquill.mathkit.graph import parse_graph
 from sparkquill.models import Deck
 
 from .test_math_lessons import fits, moved, slope
+from .test_sequence_lessons import plain, total
 
 # Each answer was worked out by hand or taken from a table, not from the code.
 FACTS = [
@@ -41,13 +42,19 @@ FACTS = [
     ("domain((x^2 - 4)/(x - 2))", "x != 2"), ("domain(sqrt(x - 2)/(x - 5))", "2 <= x < 5 or x > 5"), ("domain(1/(x^2 + 1))", "all real numbers"), ("domain(sqrt(-1 - x^2))", "no solution"),
     ("parity(x^3 - 4x)", "odd"), ("parity(|x| + 1)", "even"), ("parity(x^2 + x)", "neither"), ("rate(x^2, 1, 4)", "5"), ("f(x) = x^2, (f(x + h) - f(x))/h", "h + 2x"), ("inverse(sqrt(x - 1))", "x^2 + 1"),
     ("scientific(-320000)", "-3.2*10^5"), ("4.2x10^3", "4200"),
+    ("sum(k, k, 1, n)", "n(n + 1)/2"), ("sum(k^2, k, 1, n)", "n(n + 1)(2n + 1)/6"), ("sum(k^3, k, 1, n)", "n^2*(n + 1)^2/4"), ("sum(2k - 1, k, 1, n)", "n^2"),
+    ("sum(3*2^(k - 1), k, 1, n)", "3*2^n - 3"), ("sum(k, k, 1, 10^9)", "500000000500000000"), ("sum(9/10^k, k, 1, inf)", "1"), ("sum(x^k, k, 0, inf)", "1/(1 - x)"),
+    ("sequence(2, 5, 8, 11)", "3n - 1"), ("sequence(3, 6, 12)", "3*2^(n - 1)"), ("sequence(1, 4, 9, 16)", "n^2"), ("sequence(1, 3, 7, 15)", "2^n - 1"), ("sequence(1, -2, 3, -4)", "n*(-1)^(n + 1)"),
+    ("sequence(1/2, 2/3, 3/4)", "n/(n + 1)"), ("sequence(1, 1, 2, 3, 5)", "[8, 13, 21]"), ("sequence(5, 5, 5)", "5"), ("terms(n^2, n, 3, 5)", "[9, 16, 25]"),
+    ("iterate(2a + 1, a, 1, 4)", "[1, 3, 7, 15]"), ("iterate(a + b, [a, b], [1, 1], 6)", "[1, 1, 2, 3, 5, 8]"), ("iterate(a + n, a, 1, 5)", "[1, 3, 6, 10, 15]"), ("pascal(4)", "[1, 4, 6, 4, 1]"),
+    ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
 
 
 @pytest.mark.parametrize("line,answer", FACTS)
 def test_known_answers(line, answer):
     found = run(line).text
-    assert found == answer or same_value(expr(found), expr(answer))
+    assert found == answer or "[" not in answer and same_value(expr(found), expr(answer))
 
 
 @pytest.mark.parametrize("tool", TOOLS, ids=lambda t: t.name)
@@ -244,6 +251,22 @@ def length_of(prompt: str) -> str:
     return f"{a}/{c}" if "sine" in prompt and "cosine" not in prompt else f"{b}/{c}" if "cosine" in prompt else f"{a}/{b}"
 
 
+def next_or_total(kind: str, prompt: str) -> str:
+    """The answer to a question about a row of numbers, from the math tools."""
+    tex = re.findall(r"\$`(.+?)`\$", prompt)[-1]
+    if kind == "sq-recursive":
+        start, rule = tex.split(r"\quad")
+        rule = rule.split("=")[1].replace("a_{n-1}", "a")
+        return run(f"iterate({rule}, a, {start.split('=')[1].strip(', ')}, 4)").text.strip("[]").split(", ")[-1]
+    if kind in ("sq-sigma", "sq-ends", "sq-factor", "sq-endless", "sq-choose"):
+        return run(total(plain(tex))).text
+    rule = run(f"sequence({tex.removesuffix(', ' + chr(92) + 'dots')})").text
+    place = 5 if kind == "sq-next" else re.search(r"place (\d+)\?", prompt)
+    if kind == "sq-rule":
+        return rule
+    return run(f"subs({rule}, n = {place if place == 5 else place[1]})").text
+
+
 def function_answer(prompt: str) -> str:
     """The answer to a question about a function, worked out by the math tools from the words of the question alone."""
     ask, _, rule = prompt.rpartition("\n\n")
@@ -296,6 +319,12 @@ def test_generated_math_is_right(kind):
                 solved = run(f"subs({line[1]}, {line[0]})").text
             else:
                 solved = run(f"solve({line[0]})" if "=" in line[0] else line[0]).text
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("sq-"):
+            solved = next_or_total(kind, q["prompt"])
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
@@ -474,3 +503,25 @@ def test_what_is_no_quadratic_is_refused(line):
 ])
 def test_a_quadratic_says_what_its_numbers_mean(line, words):
     assert words in run(line).note
+
+
+@pytest.mark.parametrize("line", ["limit((-1)^n, n, inf)", "limit((-2)^n, n, inf)", "sum(2^k, k, 0, inf)", "sum(1/k, k, 1, inf)", "sum(k, k, 1, k)", "sum(1/k, k, 1, n)",
+                                  "sequence(2, 3, 5, 7, 11, 13)", "sequence(1, 2)", "terms(1/n, n, 0, 3)", "iterate(a + b, [a, b], 1, 5)", "pascal(-1)"])
+def test_rows_of_numbers_without_an_answer(line):
+    with pytest.raises(MathError):
+        run(line)
+
+
+@pytest.mark.parametrize("rule", ["7 - 3n", "5*(-2)^n", "n^2/2 - n + 3", "4*(1/3)^n + 2", "(-1)^n*(2n + 1)", "n^3 - 2n", "(n + 1)/(2n + 3)", "n^2/(n^2 + 1)"])
+def test_a_rule_is_found_again(rule):
+    numbers = run(f"terms({rule}, n, 1, 6)").text
+    found = run(f"sequence({numbers})").text
+    assert run(f"terms({found}, n, 1, 12)").text == run(f"terms({rule}, n, 1, 12)").text
+
+
+@pytest.mark.parametrize("term", ["4 - 3k", "k^2 - k", "2k^3 + 1", "5*(1/2)^k", "3^k - 2k", "(-2)^k", "k^5"])
+@pytest.mark.parametrize("start", [0, 1, 4])
+def test_a_formula_for_a_sum_is_true(term, start):
+    formula = run(f"sum({term}, k, {start}, n)").text
+    for last in (start, start + 1, start + 7):
+        assert run(f"f(n) = {formula}, f({last})").value.key == run(f"sum({term}, k, {start}, {last})").value.key

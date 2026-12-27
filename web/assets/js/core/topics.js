@@ -33,4 +33,5 @@ export const TOPICS = Object.freeze([
   { id: 'complex', title: 'Endless complex numbers', about: 'Add, multiply and divide with i, powers of i, equations, sizes and turns.' },
   { id: 'rational', title: 'Endless zeros and fractions', about: 'Zeros, inequalities, fractions with letters, asymptotes and equations with roots.' },
   { id: 'logarithms', title: 'Endless logarithms', about: 'Logarithms and their rules, growth, domains, and equations with x in the exponent.' },
+  { id: 'sequences', title: 'Endless sequences', about: "Rules for rows of numbers, sums with and without an end, and Pascal's triangle." },
 ]);

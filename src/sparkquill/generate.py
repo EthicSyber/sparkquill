@@ -51,6 +51,7 @@ TOPICS = (
     Topic("complex", "Endless complex numbers", "Add, multiply and divide with i, powers of i, equations, sizes and turns.", "math"),
     Topic("rational", "Endless zeros and fractions", "Zeros, inequalities, fractions with letters, asymptotes and equations with roots.", "math"),
     Topic("logarithms", "Endless logarithms", "Logarithms and their rules, growth, domains, and equations with x in the exponent.", "math"),
+    Topic("sequences", "Endless sequences", "Rules for rows of numbers, sums with and without an end, and Pascal's triangle.", "math"),
 )
 
 
@@ -538,7 +539,7 @@ def _eigrp_metric(rng: Rng) -> Made:
 # --- math ---------------------------------------------------------------------
 # Prompts and explanations hold formulas ($`...`$), typed answers are read as math.
 
-DOT, PM, ROOT, OVER, PI, Y = "\\cdot", "\\pm", "\\sqrt", "\\div", "\\pi", "y"
+DOT, PM, ROOT, OVER, PI, Y, FRAC = "\\cdot", "\\pm", "\\sqrt", "\\div", "\\pi", "y", "\\frac"
 
 
 def _f(tex: str) -> str:
@@ -1588,6 +1589,111 @@ def _lg_steps(rng: Rng) -> Made:
                   f"The amount {word} every {time} steps of time, and {_f(str(time * n))} is {n} times {time}. So that happens {n} times.")
 
 
+def _listed(values: list[int]) -> str:
+    return ", ".join(map(str, values)) + ", \\dots"
+
+
+def _added(values: list[int], last: int) -> str:
+    """The first numbers of a sum, dots, and the last one."""
+    return str(values[0]) + "".join(f" {_poly_next_number(v)}" for v in values[1:]) + f" + \\dots {_poly_next_number(last)}"
+
+
+def _sq_next(rng: Rng) -> Made:
+    kind, ask = rng.int(0, 2), "Which number comes next?"
+    if kind == 0:
+        a, d = rng.int(-9, 20), _nonzero(rng, -9, 9)
+        vs = [a + d * i for i in range(5)]
+        return _whole(ask, _listed(vs[:4]), vs[4], [vs[3] - d, vs[3] + 2 * d, vs[3] + a], f"Every step adds {_f(str(d))}.")
+    if kind == 1:
+        a, r = rng.int(1, 6), rng.pick([2, 3, 4, -2, -3])
+        vs = [a * r ** i for i in range(5)]
+        return _whole(ask, _listed(vs[:4]), vs[4], [2 * vs[3] - vs[2], -vs[4], vs[3] + r], f"Every step multiplies by {_f(str(r))}.")
+    a, c = rng.int(1, 3), rng.int(-5, 9)
+    vs = [a * n * n + c for n in range(1, 6)]
+    return _whole(ask, _listed(vs[:4]), vs[4], [2 * vs[3] - vs[2], vs[4] + 2 * a, vs[3] + 2 * a],
+                  f"The steps are {vs[1] - vs[0]}, {vs[2] - vs[1]} and {vs[3] - vs[2]}. They grow by {2 * a} each time, so the next one is {vs[4] - vs[3]}.")
+
+
+def _sq_place(rng: Rng) -> Made:
+    a, d, n = rng.int(-9, 20), _nonzero(rng, -9, 9), rng.int(11, 60)
+    right = a + (n - 1) * d
+    return _whole(f"The steps are always the same. Which number is at place {n}?", _listed([a + d * i for i in range(4)]), right, [right + d, n * d, right - d],
+                  f"From place 1 to place {n} there are {n - 1} steps of {_f(str(d))}: {_f(f'{a} {_poly_next_number((n - 1) * d)} = {right}')}.")
+
+
+def _sq_rule(rng: Rng) -> Made:
+    a, d = rng.int(-9, 20), _nonzero(rng, -9, 9)
+    right = _poly(d, a - d, letter="n")
+    return _math("The steps are always the same. What's the rule for the place n?", _listed([a + d * i for i in range(4)]), right, right,
+                 [_poly(d, a, letter="n"), _poly(d, a + d, letter="n"), _poly(-d, a + d, letter="n"), _poly(d, a - d + 1, letter="n"), _poly(d + 1 or 1, a - d, letter="n")],
+                 f"Every step adds {_f(str(d))}, and one step back from {_f(str(a))} is {_f(str(a - d))}.")
+
+
+def _sq_power(rng: Rng) -> Made:
+    r = rng.pick([2, 3, 5, 10, -2, -3])
+    a, n = rng.int(1, 6), rng.int(6, 10 if abs(r) == 2 else 7)
+    right = a * r ** (n - 1)
+    return _whole(f"The factor is always the same. Which number is at place {n}?", _listed([a * r ** i for i in range(4)]), right, [right * r, right // r, -right],
+                  f"From place 1 to place {n} there are {n - 1} steps: {_f(f'{a} {DOT} {_signed(r)}^{{{n - 1}}} = {right}')}.")
+
+
+def _signed(n: int) -> str:
+    return f"({n})" if n < 0 else str(n)
+
+
+def _sq_recursive(rng: Rng) -> Made:
+    a, p, q = rng.int(1, 9), rng.pick([2, 3, -1, -2]), _nonzero(rng, -7, 9)
+    vs = [a]
+    while len(vs) < 5:
+        vs.append(p * vs[-1] + q)
+    front = "-" if p == -1 else str(p)
+    return _whole(f"What is {_f('a_4')}?", f"a_1 = {a}, \\quad a_n = {front}a_{{n-1}} {_poly_next_number(q)}", vs[3], [vs[2], vs[4], p * vs[2], -vs[3]],
+                  f"Put each term into the rule again: {_f(', '.join(map(str, vs[:4])))}.")
+
+
+def _sq_sigma(rng: Rng) -> Made:
+    a, b, n = rng.int(1, 5), _nonzero(rng, -6, 9), rng.int(3, 6)
+    p = rng.int(1, 2)
+    vs = [a * k ** p + b for k in range(1, n + 1)]
+    inside = _poly(a, b, letter="k") if p == 1 else _poly(a, 0, b, letter="k")
+    return _whole("Work out the sum.", f"\\sum_{{k=1}}^{{{n}}} ({inside})", sum(vs), [sum(vs) - vs[-1], sum(vs) - n * b + b, vs[-1]],
+                  f"Put in 1 to {n} for {_f('k')} and add: {_f(str(vs[0]) + ''.join(f' {_poly_next_number(v)}' for v in vs[1:]))}.")
+
+
+def _sq_ends(rng: Rng) -> Made:
+    a, d, n = rng.int(1, 12), rng.int(1, 7), rng.int(10, 40)
+    last = a + (n - 1) * d
+    right = n * (a + last) // 2
+    return _whole("Work out the sum.", _added([a, a + d, a + 2 * d], last), right, [right - last, n * (a + last), (n - 1) * (a + last) // 2],
+                  f"There are {n} terms, and the first and the last make {a + last}: {_f(f'{FRAC}{{{n}}}{{2}} {DOT} {a + last} = {right}')}.")
+
+
+def _sq_factor(rng: Rng) -> Made:
+    a, r = rng.int(1, 6), rng.pick([2, 3])
+    n = rng.int(6, 9) if r == 2 else rng.int(5, 7)
+    last = a * r ** (n - 1)
+    right = a * (r ** n - 1) // (r - 1)
+    return _whole("Work out the sum.", _added([a, a * r, a * r * r], last), right, [right - last, a * r ** n, right + last * r],
+                  f"The factor is {r}, and there are {n} terms: {_f(f'{a} {DOT} {FRAC}{{{r}^{{{n}}} - 1}}{{{r} - 1}} = {right}')}.")
+
+
+def _sq_endless(rng: Rng) -> Made:
+    p, q = rng.pick([(1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (2, 5), (1, 10), (-1, 2), (-1, 3)])
+    m = rng.int(1, 9)
+    a = (q - p) * m
+    r = f"{'-' if p < 0 else ''}\\frac{{{abs(p)}}}{{{q}}}"
+    return _whole("Work out the sum without end.", f"\\sum_{{k=0}}^{{\\infty}} {a} {DOT} \\left({r}\\right)^k", q * m, [a, a * q, a + q],
+                  f"The first term is {a}, and the factor lies between -1 and 1. So divide: {_f(f'{a} {OVER} {FRAC}{{{q - p}}}{{{q}}} = {q * m}')}.")
+
+
+def _sq_choose(rng: Rng) -> Made:
+    n = rng.int(5, 10)
+    k = rng.int(2, n - 2)
+    right = math.comb(n, k)
+    return _whole("What is the value?", f"\\binom{{{n}}}{{{k}}}", right, [n * k, math.comb(n - 1, k), math.comb(n, k - 1), math.comb(n + 1, k)],
+                  f"It's the number at place {k} in row {n} of Pascal's triangle, when both counts start at 0. So many ways are there to choose {k} of {n}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1743,6 +1849,16 @@ KINDS: dict[str, Kind] = {
     "lg-domain": Kind("logarithms", "Graphs", "entry", _lg_domain),
     "lg-level": Kind("logarithms", "Graphs", "entry", _lg_level),
     "lg-steps": Kind("logarithms", "Growth", "entry", _lg_steps),
+    "sq-next": Kind("sequences", "Rules", "entry", _sq_next),
+    "sq-place": Kind("sequences", "Terms", "entry", _sq_place),
+    "sq-rule": Kind("sequences", "Rules", "intermediate", _sq_rule),
+    "sq-power": Kind("sequences", "Terms", "intermediate", _sq_power),
+    "sq-recursive": Kind("sequences", "Terms", "entry", _sq_recursive),
+    "sq-sigma": Kind("sequences", "Sums", "entry", _sq_sigma),
+    "sq-ends": Kind("sequences", "Sums", "intermediate", _sq_ends),
+    "sq-factor": Kind("sequences", "Sums", "advanced", _sq_factor),
+    "sq-endless": Kind("sequences", "Sums", "advanced", _sq_endless),
+    "sq-choose": Kind("sequences", "Pascal's triangle", "intermediate", _sq_choose),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

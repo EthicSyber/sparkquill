@@ -414,7 +414,17 @@ export function quad(run, x, a, b) {
 export function limit(e, x, at, side = 0) {
   const out = limitOf(e, x, at, has(at, '#inf') ? 0 : side, 0);
   if (!out) throw new MathUnsolvedError("SparkQuill can't work out this limit.", { hint: 'Put in values close by, or draw it.' });
+  const flips = (k) => k.kind === '^' && isNum(k.args[0]) && k.args[0].q.sign < 0 && has(k.args[1], x);
+  if (has(at, '#inf') && [...walk(e)].some(flips)) settles(e, x, evalf(at), out);
   return out;
+}
+
+/** A negative number to a growing power changes its sign all the time, so look at even and at odd powers. */
+function settles(e, x, at, out) {
+  const run = compileReal(e);
+  const far = attempt(() => [400, 401].map((v) => run({ [x]: at < 0 ? -v : v })), MathDomainError);
+  const fine = far && !has(out, '#inf') && far.every((y) => abs(y - evalf(out)) < 0.05 * max(1, abs(evalf(out))));
+  if (!fine) throw new MathDomainError("The sign keeps changing, so this doesn't get close to one number.");
 }
 
 /** Three values on the way to `at`, or none when one of them doesn't exist. */

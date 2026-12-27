@@ -20498,9 +20498,1635 @@
       "explanation": "The amount is cut in half every 6 steps of time, and $`18`$ is 3 times 6. So that happens 3 times."
     },
     {
-      "id": "angle-letter-t-9e37aa92",
+      "id": "sq-next-t-9e37aa92",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (4x + 4) = 180`$",
+      "prompt": "Which number comes next?\n\n$`16, 9, 2, -5, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`-7`$."
+    },
+    {
+      "id": "sq-next-t-3c6f2443",
+      "type": "command",
+      "prompt": "Which number comes next?\n\n$`18, 23, 28, 33, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`5`$."
+    },
+    {
+      "id": "sq-next-t-daa69df4",
+      "type": "command",
+      "prompt": "Which number comes next?\n\n$`0, 6, 16, 30, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "The steps are 6, 10 and 14. They grow by 4 each time, so the next one is 18."
+    },
+    {
+      "id": "sq-next-t-78de17a5",
+      "type": "command",
+      "prompt": "Which number comes next?\n\n$`0, -5, -10, -15, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`-5`$."
+    },
+    {
+      "id": "sq-next-c-9e37aa92",
+      "type": "multiple-choice",
+      "prompt": "Which number comes next?\n\n$`16, 9, 2, -5, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`-7`$."
+    },
+    {
+      "id": "sq-next-c-3c6f2443",
+      "type": "multiple-choice",
+      "prompt": "Which number comes next?\n\n$`18, 23, 28, 33, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`5`$."
+    },
+    {
+      "id": "sq-next-c-daa69df4",
+      "type": "multiple-choice",
+      "prompt": "Which number comes next?\n\n$`0, 6, 16, 30, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "The steps are 6, 10 and 14. They grow by 4 each time, so the next one is 18."
+    },
+    {
+      "id": "sq-next-c-78de17a5",
+      "type": "multiple-choice",
+      "prompt": "Which number comes next?\n\n$`0, -5, -10, -15, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules",
+      "difficulty": "entry",
+      "explanation": "Every step adds $`-5`$."
+    },
+    {
+      "id": "sq-place-t-9e37aaf3",
+      "type": "command",
+      "prompt": "The steps are always the same. Which number is at place 32?\n\n$`-9, -6, -3, 0, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 32 there are 31 steps of $`3`$: $`-9 + 93 = 84`$."
+    },
+    {
+      "id": "sq-place-t-3c6f24a4",
+      "type": "command",
+      "prompt": "The steps are always the same. Which number is at place 23?\n\n$`-9, -5, -1, 3, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "79"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 23 there are 22 steps of $`4`$: $`-9 + 88 = 79`$."
+    },
+    {
+      "id": "sq-place-t-daa69e55",
+      "type": "command",
+      "prompt": "The steps are always the same. Which number is at place 16?\n\n$`-5, -6, -7, -8, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 16 there are 15 steps of $`-1`$: $`-5 - 15 = -20`$."
+    },
+    {
+      "id": "sq-place-t-78de1806",
+      "type": "command",
+      "prompt": "The steps are always the same. Which number is at place 59?\n\n$`16, 8, 0, -8, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "-448"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 59 there are 58 steps of $`-8`$: $`16 - 464 = -448`$."
+    },
+    {
+      "id": "sq-place-c-9e37aaf3",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. Which number is at place 32?\n\n$`-9, -6, -3, 0, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`83`$"
+        },
+        {
+          "id": "B",
+          "text": "$`85`$"
+        },
+        {
+          "id": "C",
+          "text": "$`96`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 32 there are 31 steps of $`3`$: $`-9 + 93 = 84`$."
+    },
+    {
+      "id": "sq-place-c-3c6f24a4",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. Which number is at place 23?\n\n$`-9, -5, -1, 3, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`92`$"
+        },
+        {
+          "id": "B",
+          "text": "$`75`$"
+        },
+        {
+          "id": "C",
+          "text": "$`79`$"
+        },
+        {
+          "id": "D",
+          "text": "$`83`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 23 there are 22 steps of $`4`$: $`-9 + 88 = 79`$."
+    },
+    {
+      "id": "sq-place-c-daa69e55",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. Which number is at place 16?\n\n$`-5, -6, -7, -8, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 16 there are 15 steps of $`-1`$: $`-5 - 15 = -20`$."
+    },
+    {
+      "id": "sq-place-c-78de1806",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. Which number is at place 59?\n\n$`16, 8, 0, -8, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-449`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-472`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-440`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-448`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "From place 1 to place 59 there are 58 steps of $`-8`$: $`16 - 464 = -448`$."
+    },
+    {
+      "id": "sq-rule-t-9e37ab54",
+      "type": "command",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`-8, -7, -6, -5, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "n - 9"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`1`$, and one step back from $`-8`$ is $`-9`$."
+    },
+    {
+      "id": "sq-rule-t-3c6f2505",
+      "type": "command",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`-7, -1, 5, 11, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "6n - 13"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`6`$, and one step back from $`-7`$ is $`-13`$."
+    },
+    {
+      "id": "sq-rule-t-daa69eb6",
+      "type": "command",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`15, 23, 31, 39, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "8n + 7"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`8`$, and one step back from $`15`$ is $`7`$."
+    },
+    {
+      "id": "sq-rule-t-78de1867",
+      "type": "command",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`12, 17, 22, 27, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "5n + 7"
+      ],
+      "match": "math",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`5`$, and one step back from $`12`$ is $`7`$."
+    },
+    {
+      "id": "sq-rule-c-9e37ab54",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`-8, -7, -6, -5, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n - 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n - 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n - 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n - 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`1`$, and one step back from $`-8`$ is $`-9`$."
+    },
+    {
+      "id": "sq-rule-c-3c6f2505",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`-7, -1, 5, 11, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6n - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6n - 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6n - 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6n - 13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`6`$, and one step back from $`-7`$ is $`-13`$."
+    },
+    {
+      "id": "sq-rule-c-daa69eb6",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`15, 23, 31, 39, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8n + 23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9n + 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8n + 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8n + 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`8`$, and one step back from $`15`$ is $`7`$."
+    },
+    {
+      "id": "sq-rule-c-78de1867",
+      "type": "multiple-choice",
+      "prompt": "The steps are always the same. What's the rule for the place n?\n\n$`12, 17, 22, 27, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5n + 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5n + 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5n + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5n + 17`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules",
+      "difficulty": "intermediate",
+      "explanation": "Every step adds $`5`$, and one step back from $`12`$ is $`7`$."
+    },
+    {
+      "id": "sq-power-t-9e37abb5",
+      "type": "command",
+      "prompt": "The factor is always the same. Which number is at place 6?\n\n$`3, 9, 27, 81, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "729"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 6 there are 5 steps: $`3 \\cdot 3^{5} = 729`$."
+    },
+    {
+      "id": "sq-power-t-3c6f2566",
+      "type": "command",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`1, 10, 100, 1000, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "1000000"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`1 \\cdot 10^{6} = 1000000`$."
+    },
+    {
+      "id": "sq-power-t-daa69f17",
+      "type": "command",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`4, 40, 400, 4000, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "4000000"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`4 \\cdot 10^{6} = 4000000`$."
+    },
+    {
+      "id": "sq-power-t-78de18c8",
+      "type": "command",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`6, -18, 54, -162, \\dots`$",
+      "shell": "answer>",
+      "accept": [
+        "4374"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`6 \\cdot (-3)^{6} = 4374`$."
+    },
+    {
+      "id": "sq-power-c-9e37abb5",
+      "type": "multiple-choice",
+      "prompt": "The factor is always the same. Which number is at place 6?\n\n$`3, 9, 27, 81, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`739`$"
+        },
+        {
+          "id": "B",
+          "text": "$`728`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2187`$"
+        },
+        {
+          "id": "D",
+          "text": "$`729`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 6 there are 5 steps: $`3 \\cdot 3^{5} = 729`$."
+    },
+    {
+      "id": "sq-power-c-3c6f2566",
+      "type": "multiple-choice",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`1, 10, 100, 1000, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10000000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1000000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1000000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1000001`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`1 \\cdot 10^{6} = 1000000`$."
+    },
+    {
+      "id": "sq-power-c-daa69f17",
+      "type": "multiple-choice",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`4, 40, 400, 4000, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40000000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4000000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3999999`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400000`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`4 \\cdot 10^{6} = 4000000`$."
+    },
+    {
+      "id": "sq-power-c-78de18c8",
+      "type": "multiple-choice",
+      "prompt": "The factor is always the same. Which number is at place 7?\n\n$`6, -18, 54, -162, \\dots`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4374`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-13122`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4373`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4374`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Terms",
+      "difficulty": "intermediate",
+      "explanation": "From place 1 to place 7 there are 6 steps: $`6 \\cdot (-3)^{6} = 4374`$."
+    },
+    {
+      "id": "sq-recursive-t-9e37ac16",
+      "type": "command",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 1, \\quad a_n = 3a_{n-1} - 4`$",
+      "shell": "answer>",
+      "accept": [
+        "-25"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`1, -1, -7, -25`$."
+    },
+    {
+      "id": "sq-recursive-t-3c6f25c7",
+      "type": "command",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 9, \\quad a_n = -a_{n-1} - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`9, -16, 9, -16`$."
+    },
+    {
+      "id": "sq-recursive-t-daa69f78",
+      "type": "command",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 4, \\quad a_n = 2a_{n-1} + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "74"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`4, 14, 34, 74`$."
+    },
+    {
+      "id": "sq-recursive-t-78de1929",
+      "type": "command",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 8, \\quad a_n = 3a_{n-1} - 3`$",
+      "shell": "answer>",
+      "accept": [
+        "177"
+      ],
+      "match": "math",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`8, 21, 60, 177`$."
+    },
+    {
+      "id": "sq-recursive-c-9e37ac16",
+      "type": "multiple-choice",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 1, \\quad a_n = 3a_{n-1} - 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-79`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`1, -1, -7, -25`$."
+    },
+    {
+      "id": "sq-recursive-c-3c6f25c7",
+      "type": "multiple-choice",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 9, \\quad a_n = -a_{n-1} - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`9, -16, 9, -16`$."
+    },
+    {
+      "id": "sq-recursive-c-daa69f78",
+      "type": "multiple-choice",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 4, \\quad a_n = 2a_{n-1} + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`68`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`74`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`4, 14, 34, 74`$."
+    },
+    {
+      "id": "sq-recursive-c-78de1929",
+      "type": "multiple-choice",
+      "prompt": "What is $`a_4`$?\n\n$`a_1 = 8, \\quad a_n = 3a_{n-1} - 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`187`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-177`$"
+        },
+        {
+          "id": "D",
+          "text": "$`177`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Terms",
+      "difficulty": "entry",
+      "explanation": "Put each term into the rule again: $`8, 21, 60, 177`$."
+    },
+    {
+      "id": "sq-sigma-t-9e37ac77",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{6} (2k^2 - 5)`$",
+      "shell": "answer>",
+      "accept": [
+        "152"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 6 for $`k`$ and add: $`-3 + 3 + 13 + 27 + 45 + 67`$."
+    },
+    {
+      "id": "sq-sigma-t-3c6f2628",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{4} (3k + 4)`$",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 4 for $`k`$ and add: $`7 + 10 + 13 + 16`$."
+    },
+    {
+      "id": "sq-sigma-t-daa69fd9",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{6} (5k - 5)`$",
+      "shell": "answer>",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 6 for $`k`$ and add: $`0 + 5 + 10 + 15 + 20 + 25`$."
+    },
+    {
+      "id": "sq-sigma-t-78de198a",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{5} (3k + 7)`$",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 5 for $`k`$ and add: $`10 + 13 + 16 + 19 + 22`$."
+    },
+    {
+      "id": "sq-sigma-c-9e37ac77",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{6} (2k^2 - 5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`152`$"
+        },
+        {
+          "id": "B",
+          "text": "$`177`$"
+        },
+        {
+          "id": "C",
+          "text": "$`85`$"
+        },
+        {
+          "id": "D",
+          "text": "$`153`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 6 for $`k`$ and add: $`-3 + 3 + 13 + 27 + 45 + 67`$."
+    },
+    {
+      "id": "sq-sigma-c-3c6f2628",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{4} (3k + 4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 4 for $`k`$ and add: $`7 + 10 + 13 + 16`$."
+    },
+    {
+      "id": "sq-sigma-c-daa69fd9",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{6} (5k - 5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`76`$"
+        },
+        {
+          "id": "C",
+          "text": "$`74`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 6 for $`k`$ and add: $`0 + 5 + 10 + 15 + 20 + 25`$."
+    },
+    {
+      "id": "sq-sigma-c-78de198a",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`\\sum_{k=1}^{5} (3k + 7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`79`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums",
+      "difficulty": "entry",
+      "explanation": "Put in 1 to 5 for $`k`$ and add: $`10 + 13 + 16 + 19 + 22`$."
+    },
+    {
+      "id": "sq-ends-t-9e37acd8",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`9 + 13 + 17 + \\dots + 97`$",
+      "shell": "answer>",
+      "accept": [
+        "1219"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 23 terms, and the first and the last make 106: $`\\frac{23}{2} \\cdot 106 = 1219`$."
+    },
+    {
+      "id": "sq-ends-t-3c6f2689",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 9 + \\dots + 33`$",
+      "shell": "answer>",
+      "accept": [
+        "198"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 11 terms, and the first and the last make 36: $`\\frac{11}{2} \\cdot 36 = 198`$."
+    },
+    {
+      "id": "sq-ends-t-daa6a03a",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`2 + 7 + 12 + \\dots + 67`$",
+      "shell": "answer>",
+      "accept": [
+        "483"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 14 terms, and the first and the last make 69: $`\\frac{14}{2} \\cdot 69 = 483`$."
+    },
+    {
+      "id": "sq-ends-t-78de19eb",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`8 + 13 + 18 + \\dots + 163`$",
+      "shell": "answer>",
+      "accept": [
+        "2736"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 32 terms, and the first and the last make 171: $`\\frac{32}{2} \\cdot 171 = 2736`$."
+    },
+    {
+      "id": "sq-ends-c-9e37acd8",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`9 + 13 + 17 + \\dots + 97`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1229`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1219`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1218`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2438`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 23 terms, and the first and the last make 106: $`\\frac{23}{2} \\cdot 106 = 1219`$."
+    },
+    {
+      "id": "sq-ends-c-3c6f2689",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 9 + \\dots + 33`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`199`$"
+        },
+        {
+          "id": "B",
+          "text": "$`198`$"
+        },
+        {
+          "id": "C",
+          "text": "$`197`$"
+        },
+        {
+          "id": "D",
+          "text": "$`180`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 11 terms, and the first and the last make 36: $`\\frac{11}{2} \\cdot 36 = 198`$."
+    },
+    {
+      "id": "sq-ends-c-daa6a03a",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`2 + 7 + 12 + \\dots + 67`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`966`$"
+        },
+        {
+          "id": "B",
+          "text": "$`484`$"
+        },
+        {
+          "id": "C",
+          "text": "$`448`$"
+        },
+        {
+          "id": "D",
+          "text": "$`483`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 14 terms, and the first and the last make 69: $`\\frac{14}{2} \\cdot 69 = 483`$."
+    },
+    {
+      "id": "sq-ends-c-78de19eb",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`8 + 13 + 18 + \\dots + 163`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2735`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2573`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5472`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2736`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums",
+      "difficulty": "intermediate",
+      "explanation": "There are 32 terms, and the first and the last make 171: $`\\frac{32}{2} \\cdot 171 = 2736`$."
+    },
+    {
+      "id": "sq-factor-t-9e37ad39",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 12 + \\dots + 384`$",
+      "shell": "answer>",
+      "accept": [
+        "765"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 2, and there are 8 terms: $`3 \\cdot \\frac{2^{8} - 1}{2 - 1} = 765`$."
+    },
+    {
+      "id": "sq-factor-t-3c6f26ea",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 12 + \\dots + 384`$",
+      "shell": "answer>",
+      "accept": [
+        "765"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 2, and there are 8 terms: $`3 \\cdot \\frac{2^{8} - 1}{2 - 1} = 765`$."
+    },
+    {
+      "id": "sq-factor-t-daa6a09b",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`6 + 18 + 54 + \\dots + 4374`$",
+      "shell": "answer>",
+      "accept": [
+        "6558"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 3, and there are 7 terms: $`6 \\cdot \\frac{3^{7} - 1}{3 - 1} = 6558`$."
+    },
+    {
+      "id": "sq-factor-t-78de1a4c",
+      "type": "command",
+      "prompt": "Work out the sum.\n\n$`5 + 15 + 45 + \\dots + 405`$",
+      "shell": "answer>",
+      "accept": [
+        "605"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 3, and there are 5 terms: $`5 \\cdot \\frac{3^{5} - 1}{3 - 1} = 605`$."
+    },
+    {
+      "id": "sq-factor-c-9e37ad39",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 12 + \\dots + 384`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1533`$"
+        },
+        {
+          "id": "B",
+          "text": "$`381`$"
+        },
+        {
+          "id": "C",
+          "text": "$`764`$"
+        },
+        {
+          "id": "D",
+          "text": "$`765`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 2, and there are 8 terms: $`3 \\cdot \\frac{2^{8} - 1}{2 - 1} = 765`$."
+    },
+    {
+      "id": "sq-factor-c-3c6f26ea",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`3 + 6 + 12 + \\dots + 384`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`764`$"
+        },
+        {
+          "id": "B",
+          "text": "$`765`$"
+        },
+        {
+          "id": "C",
+          "text": "$`768`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1533`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 2, and there are 8 terms: $`3 \\cdot \\frac{2^{8} - 1}{2 - 1} = 765`$."
+    },
+    {
+      "id": "sq-factor-c-daa6a09b",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`6 + 18 + 54 + \\dots + 4374`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6559`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6568`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2184`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6558`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 3, and there are 7 terms: $`6 \\cdot \\frac{3^{7} - 1}{3 - 1} = 6558`$."
+    },
+    {
+      "id": "sq-factor-c-78de1a4c",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum.\n\n$`5 + 15 + 45 + \\dots + 405`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`605`$"
+        },
+        {
+          "id": "B",
+          "text": "$`604`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1820`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1215`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The factor is 3, and there are 5 terms: $`5 \\cdot \\frac{3^{5} - 1}{3 - 1} = 605`$."
+    },
+    {
+      "id": "sq-endless-t-9e37ad9a",
+      "type": "command",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 1 \\cdot \\left(\\frac{3}{4}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 1, and the factor lies between -1 and 1. So divide: $`1 \\div \\frac{1}{4} = 4`$."
+    },
+    {
+      "id": "sq-endless-t-3c6f274b",
+      "type": "command",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 12 \\cdot \\left(\\frac{2}{5}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 12, and the factor lies between -1 and 1. So divide: $`12 \\div \\frac{3}{5} = 20`$."
+    },
+    {
+      "id": "sq-endless-t-daa6a0fc",
+      "type": "command",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 18 \\cdot \\left(\\frac{1}{3}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 18, and the factor lies between -1 and 1. So divide: $`18 \\div \\frac{2}{3} = 27`$."
+    },
+    {
+      "id": "sq-endless-t-78de1aad",
+      "type": "command",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 2 \\cdot \\left(\\frac{1}{3}\\right)^k`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 2, and the factor lies between -1 and 1. So divide: $`2 \\div \\frac{2}{3} = 3`$."
+    },
+    {
+      "id": "sq-endless-c-9e37ad9a",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 1 \\cdot \\left(\\frac{3}{4}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 1, and the factor lies between -1 and 1. So divide: $`1 \\div \\frac{1}{4} = 4`$."
+    },
+    {
+      "id": "sq-endless-c-3c6f274b",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 12 \\cdot \\left(\\frac{2}{5}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 12, and the factor lies between -1 and 1. So divide: $`12 \\div \\frac{3}{5} = 20`$."
+    },
+    {
+      "id": "sq-endless-c-daa6a0fc",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 18 \\cdot \\left(\\frac{1}{3}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 18, and the factor lies between -1 and 1. So divide: $`18 \\div \\frac{2}{3} = 27`$."
+    },
+    {
+      "id": "sq-endless-c-78de1aad",
+      "type": "multiple-choice",
+      "prompt": "Work out the sum without end.\n\n$`\\sum_{k=0}^{\\infty} 2 \\cdot \\left(\\frac{1}{3}\\right)^k`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sums",
+      "difficulty": "advanced",
+      "explanation": "The first term is 2, and the factor lies between -1 and 1. So divide: $`2 \\div \\frac{2}{3} = 3`$."
+    },
+    {
+      "id": "sq-choose-t-9e37adfb",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\binom{8}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 8 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 8."
+    },
+    {
+      "id": "sq-choose-t-3c6f27ac",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\binom{7}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 7 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 7."
+    },
+    {
+      "id": "sq-choose-t-daa6a15d",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\binom{10}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 7 in row 10 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 7 of 10."
+    },
+    {
+      "id": "sq-choose-t-78de1b0e",
+      "type": "command",
+      "prompt": "What is the value?\n\n$`\\binom{7}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 7 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 7."
+    },
+    {
+      "id": "sq-choose-c-9e37adfb",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\binom{8}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`126`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 8 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 8."
+    },
+    {
+      "id": "sq-choose-c-3c6f27ac",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\binom{7}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 7 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 7."
+    },
+    {
+      "id": "sq-choose-c-daa6a15d",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\binom{10}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`210`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`130`$"
+        },
+        {
+          "id": "D",
+          "text": "$`120`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 7 in row 10 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 7 of 10."
+    },
+    {
+      "id": "sq-choose-c-78de1b0e",
+      "type": "multiple-choice",
+      "prompt": "What is the value?\n\n$`\\binom{7}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's the number at place 5 in row 7 of Pascal's triangle, when both counts start at 0. So many ways are there to choose 5 of 7."
+    },
+    {
+      "id": "angle-letter-t-9e37ae5c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f280d",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 5x - 11`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = x - 11`$. Add $`11`$ to both sides: $`24 = x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-t-daa6a1be",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 6x - 27`$",
       "shell": "answer>",
       "accept": [
         "x = 11"
@@ -20508,51 +22134,79 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 125 = 180`$. Subtract $`125`$ from both sides: $`5x = 55`$. Then divide by $`5`$: $`x = 11`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-t-3c6f2443",
+      "id": "angle-letter-t-78de1b6f",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 114) + (4x + 16) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 90`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "x = 24"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 90`$. Add $`90`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-t-daa69df4",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 5x - 36`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 21"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 2x - 36`$. Add $`36`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-t-78de17a5",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 13"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
-    },
-    {
-      "id": "angle-letter-c-9e37aa92",
+      "id": "angle-letter-c-9e37ae5c",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 121) + (4x + 4) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f280d",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 5x - 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{178}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 37`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = x - 11`$. Add $`11`$ to both sides: $`24 = x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-c-daa6a1be",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 6x - 27`$",
       "choices": [
         {
           "id": "A",
@@ -20560,7 +22214,7 @@
         },
         {
           "id": "B",
-          "text": "$`x = 15`$"
+          "text": "$`x = -7`$"
         },
         {
           "id": "C",
@@ -20574,88 +22228,34 @@
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 125 = 180`$. Subtract $`125`$ from both sides: $`5x = 55`$. Then divide by $`5`$: $`x = 11`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-3c6f2443",
+      "id": "angle-letter-c-78de1b6f",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 114) + (4x + 16) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 8x - 90`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 12`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
-          "text": "$`x = 36`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
-          "text": "$`x = 10`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "D",
-          "text": "$`x = 9`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-daa69df4",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 6 = 5x - 36`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{105}{4}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 27`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`6 = 2x - 36`$. Add $`36`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-78de17a5",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 19`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -9`$"
+          "text": "$`x = 25`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 4x - 90`$. Add $`90`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     }
   ],
   "runs": [

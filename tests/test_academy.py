@@ -123,7 +123,7 @@ def test_the_real_academy_loads_cleanly():
     assert compilers.school == asm.school and compilers.written == len(compilers.lessons) == 13
     assert asm.school == "Assembly and compilers" and asm.written == len(asm.lessons) == 12 and asm.decks == ["assembly"]
     algebra_2 = next(t for t in academy.tracks if t.id == "algebra-2")
-    assert algebra_2.school == "Mathematics" and algebra_2.written == len(algebra_2.lessons) >= 49 and algebra_2.decks == ["functions", "complex-numbers", "zeros-fractions-roots", "exponentials-and-logarithms"]
+    assert algebra_2.school == "Mathematics" and algebra_2.written == len(algebra_2.lessons) >= 63 and algebra_2.decks == ["functions", "complex-numbers", "zeros-fractions-roots", "exponentials-and-logarithms", "sequences-and-series"]
     geometry = next(t for t in academy.tracks if t.id == "geometry")
     assert geometry.school == "Mathematics" and geometry.written == len(geometry.lessons) >= 75 and geometry.decks == ["lines-and-angles", "congruent-triangles", "quadrilaterals-and-polygons", "similar-shapes", "right-triangles", "circles", "area-and-volume", "coordinates-and-moves"]
     algebra = next(t for t in academy.tracks if t.id == "algebra")

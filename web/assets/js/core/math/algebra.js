@@ -922,6 +922,9 @@ export function expandSteps(e) {
     return inOrder(steps, done);
   }
   let [front, rest] = parts[0];
+  if (rest.length > 3 && writtenTerms(rest[0]).length === 2 && new Set(rest.map((s) => s.key)).size === 1) {
+    return inOrder(binomialSteps(front, rest[0], rest.length), done);
+  }
   const steps = [];
   const put = (say, ...now) => {
     const fs = [...(front.key === '1' ? [] : [treeOf(front)]), ...now, ...rest.map(treeOf)];
@@ -946,6 +949,32 @@ export function expandSteps(e) {
     put(say, sumOf(raw));
   }
   return inOrder(steps, done);
+}
+
+/** A high power of two terms with a row of Pascal's triangle. */
+function binomialSteps(front, base, n) {
+  const [a, b] = writtenTerms(base);
+  const row = [1];
+  for (let k = 0; k < n; k += 1) row.push((row[k] * (n - k)) / (k + 1));
+  const term = (c, k) => {
+    const fs = c > 1 ? [['num', String(c)]] : [];
+    for (const [f, m] of [
+      [a, n - k],
+      [b, k],
+    ]) {
+      if (m && f.key !== '1') fs.push(m === 1 ? treeOf(f) : ['pow', treeOf(f), ['num', String(m)]]);
+    }
+    if (fs.length > 1) return ['mul', ...fs];
+    return fs[0] || ['num', '1'];
+  };
+  const raw = row.map((c, k) => mul(num(c), power(a, num(n - k)), power(b, num(k))));
+  const words = `Row ${n} of Pascal's triangle is ${row.join(', ')}. The powers of ${by(a)} go down from ${n}, and the powers of ${by(b)} go up from 0.`;
+  const steps = [
+    [words, ['add', ...row.map(term)]],
+    ['Work out each term.', sumOf(raw)],
+  ];
+  if (front.key !== '1') steps.push([`Multiply every term by ${by(front)}.`, sumOf(raw.map((t) => mul(front, t)))]);
+  return steps;
 }
 
 /** The steps, ending with the result as it is written. */

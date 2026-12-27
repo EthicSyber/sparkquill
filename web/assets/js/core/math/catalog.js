@@ -199,6 +199,42 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "sequence",
+    "call": "sequence(a, b, c, ...)",
+    "topic": "Algebra",
+    "about": "The rule behind a row of numbers.",
+    "example": "sequence(2, 5, 8, 11)",
+    "least": 1,
+    "most": 99
+  },
+  {
+    "name": "terms",
+    "call": "terms(expression, letter, from, to)",
+    "topic": "Algebra",
+    "about": "The numbers a rule gives.",
+    "example": "terms(3n - 1, n, 1, 6)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "iterate",
+    "call": "iterate(expression, letter, start, count)",
+    "topic": "Algebra",
+    "about": "A rule used again and again on its own result.",
+    "example": "iterate(2a + 1, a, 1, 6)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "pascal",
+    "call": "pascal(n)",
+    "topic": "Algebra",
+    "about": "A row of Pascal's triangle.",
+    "example": "pascal(5)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "polydiv",
     "call": "polydiv(a, b)",
     "topic": "Algebra",
@@ -481,7 +517,7 @@ export const TOOLS = [
     "name": "sum",
     "call": "sum(expression, letter, from, to)",
     "topic": "Calculus",
-    "about": "Terms added up. A geometric series can go on to inf.",
+    "about": "Terms added up. The end can be a letter, and a geometric series can go on to inf.",
     "example": "sum(k^2, k, 1, 10)",
     "least": 4,
     "most": 4
