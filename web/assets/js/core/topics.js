@@ -50,4 +50,5 @@ export const TOPICS = Object.freeze([
     title: 'Endless hills and valleys',
     about: "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.",
   },
+  { id: 'integrals', title: 'Endless integrals', about: 'Antiderivatives, areas, limits, substitution, averages and rates that add up.' },
 ]);

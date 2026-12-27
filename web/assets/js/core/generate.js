@@ -4641,6 +4641,263 @@ function extProfit(rng) {
   return whole(ask, given, k, without([2 * k, Math.floor(a / (2 * m)), b, fixed], k), why);
 }
 
+const INTEGRAL = 'What is this integral?';
+/** An integral without limits. The answers need a + C, and any letter works for it. */
+const family = (tex, right, accept, wrong, why) =>
+  math(
+    INTEGRAL,
+    `\\int ${tex} \\, dx`,
+    `${right} + C`,
+    `${accept} + C`,
+    without(wrong, right).map((w) => `${w} + C`),
+    why,
+    'general',
+  );
+const between = (a, b, tex, letter = 'x') => `\\int_{${a}}^{${b}} ${tex} \\, d${letter}`;
+
+function intPoly(rng) {
+  const [a, b, c] = [nonzero(rng, -4, 4), nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const right = poly([a, b, c, 0]);
+  const why = `Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: ${f(`${over(3 * a, 3)}x^3`)}.`;
+  const wrong = [poly([3 * a, 2 * b, c, 0]), poly([6 * a, 2 * b]), poly([a, b, c]), poly([a, 2 * b, c, 0])];
+  return family(`(${poly([3 * a, 2 * b, c])})`, right, right, wrong, why);
+}
+
+function intPower(rng) {
+  const [n, m] = [rng.int(2, 6), rng.int(1, 6)];
+  const k = m * (n - 1);
+  const why = `It's ${f(`${inFront(k)}x^{-${n}}`)}. The exponent becomes ${f(1 - n)}, and you divide by that.`;
+  const wrong = [overPower(m, n - 1), overPower(-m, n + 1), overPower(-k * n, n + 1), overPower(-k, n - 1), overPower(k, n + 1)];
+  return family(overPower(k, n), overPower(-m, n - 1), `-${m}/${term(1, n - 1)}`, wrong, why);
+}
+
+function intKnown(rng) {
+  const [a, b, type] = [rng.int(1, 9), rng.int(2, 9), rng.int(0, 2)];
+  const k = inFront(a);
+  if (type === 0) {
+    const why = `${f('\\sin x')} is the slope of ${f('-\\cos x')}, and ${f('\\cos x')} is the slope of ${f('\\sin x')}.`;
+    const wrong = [`${k}\\cos x + ${b}\\sin x`, `${k}\\cos x - ${b}\\sin x`, `-${k}\\cos x - ${b}\\sin x`];
+    return family(`(${k}\\sin x + ${b}\\cos x)`, `-${k}\\cos x + ${b}\\sin x`, `-${k}cos(x) + ${b}sin(x)`, wrong, why);
+  }
+  if (type === 1) {
+    const why = `${f('e^x')} stays as it is, and ${f(`${2 * b}x`)} becomes ${f(`${b}x^2`)}.`;
+    const wrong = [`${k}e^x + ${2 * b}`, `${k}xe^x + ${b}x^2`, `${k}e^x + ${2 * b}x^2`];
+    return family(`(${k}e^x + ${2 * b}x)`, `${k}e^x + ${b}x^2`, `${k}e^x + ${b}x^2`, wrong, why);
+  }
+  const why = `The slope of ${f('\\ln|x|')} is ${f(tall(1, 'x'))}, and a number ${b} becomes ${f(`${b}x`)}.`;
+  const wrong = [`-${tall(a, 'x^2')} + ${b}x`, `${k}\\ln|x| + ${b}`, `${tall(a, 'x^2')} + ${b}x`];
+  return family(`\\left(${tall(a, 'x')} + ${b}\\right)`, `${k}\\ln|x| + ${b}x`, `${k}ln(abs(x)) + ${b}x`, wrong, why);
+}
+
+function intStart(rng) {
+  const [a, b, p, v] = [nonzero(rng, -4, 4), nonzero(rng, -6, 6), rng.int(-3, 3), rng.int(-9, 9)];
+  const c = v - a * p * p - b * p;
+  const end = p + rng.int(1, 3);
+  const right = a * end * end + b * end + c;
+  const known = `F(${p}) = ${v}`;
+  const why = `First the family, ${f(`F(x) = ${poly([a, b, 0])} + C`)}. From ${f(known)} you get ${f(`C = ${c}`)}. Then put in ${f(end)}.`;
+  const wrong = without([right - c, right - c + v, 2 * a * end + b, v], right);
+  return whole(`What is ${f(`F(${end})`)}?`, `F'(x) = ${poly([2 * a, b])}, \\qquad ${known}`, right, wrong, why);
+}
+
+function intFall(rng) {
+  const s = rng.int(1, 4);
+  const t = s + rng.int(1, 4);
+  const [speed, start] = [5 * (t - s), 5 * t * s];
+  const why = `The speed is ${f(`-10t + ${speed}`)} and the height is ${f(`-5t^2 + ${speed}t + ${start} = -5(t - ${t})(t + ${s})`)}.`;
+  const thrown = `A ball is thrown up from a height of ${start} m, at ${speed} m per second.`;
+  const ask = `${thrown} Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?`;
+  return length(ask, t, without([s, t - s, 2 * t, t + s], t), why);
+}
+
+function intStrips(rng) {
+  const [n, c, left] = [rng.int(3, 6), rng.int(0, 5), rng.int(0, 1)];
+  const total = (list) => list.reduce((sum, h) => sum + h, 0);
+  const heights = Array.from({ length: n + 1 }, (_, k) => k * k + c);
+  const [used, others] = left ? [heights.slice(0, -1), heights.slice(1)] : [heights.slice(1), heights.slice(0, -1)];
+  const right = total(used);
+  const why = `Each strip is 1 wide, so add the heights: ${f(used.join(' + '))}.`;
+  const start = `Cut the area under this curve from 0 to ${n} into ${n} strips.`;
+  const ask = `${start} Each rectangle is as high as the curve at its ${left ? 'left' : 'right'} end. How large are they together?`;
+  return whole(ask, `y = ${poly([1, 0, c])}`, right, without([total(others), total(heights), right - c], right), why);
+}
+
+function intCut(rng) {
+  const [a, first, both, flip] = [rng.int(-3, 3), nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const b = a + rng.int(1, 4);
+  const c = b + rng.int(1, 4);
+  const right = flip ? first - both : both - first;
+  const given = `${between(a, b, 'f(x)')} = ${first}, \\qquad ${between(a, c, 'f(x)')} = ${both}`;
+  const start = `The parts from ${f(a)} to ${f(b)} and from ${f(b)} to ${f(c)} make the whole, so the second one is ${f(both - first)}.`;
+  const asked = flip ? between(c, b, 'f(x)') : between(b, c, 'f(x)');
+  const wrong = without([0 - right, first + both, 0 - first - both], right);
+  return whole(`What is ${f(asked)}?`, given, right, wrong, `${start}${flip ? ' Swapped limits change the sign.' : ''}`);
+}
+
+function intMultiple(rng) {
+  const [a, width, m, k, c] = [rng.int(-4, 4), rng.int(2, 6), nonzero(rng, -9, 9), rng.int(2, 5), rng.int(1, 9)];
+  const b = a + width;
+  const right = k * m + c * width;
+  const rule = f(`${k} ${DOT} ${inBrackets(m)} + ${c} ${DOT} ${width}`);
+  const why = `The ${k} waits outside, and the ${c} makes a rectangle that is ${width} wide: ${rule}.`;
+  const ask = `What is ${f(between(a, b, `(${k}f(x) + ${c})`))}?`;
+  return whole(ask, `${between(a, b, 'f(x)')} = ${m}`, right, without([k * m + c, k * m, k * (m + c), k * m + c * b], right), why);
+}
+
+function intMirror(rng) {
+  const [a, p, q, c] = [rng.int(1, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const right = 2 * a * c;
+  const left = `What is left is a rectangle with the width ${2 * a}: ${f(`${2 * a} ${DOT} ${inBrackets(c)}`)}.`;
+  const why = `The odd powers cancel, because the limits are ${f(-a)} and ${f(a)}. ${left}`;
+  return whole(INTEGRAL, between(-a, a, `(${poly([p, 0, q, c])})`), right, without([0, a * c, -right, c], right), why);
+}
+
+function intTriangles(rng) {
+  const [p, more, size] = [rng.int(1, 6), rng.int(1, 6), rng.int(0, 1)];
+  const b = p + more;
+  const [left, right] = [p * p, more * more];
+  const parts = f(`${frac(left, 2)} ${size ? '+' : '-'} ${frac(right, 2)}`);
+  const note = size ? 'With the absolute value, both count as positive.' : 'The one below the axis counts as negative.';
+  const [top, other] = size ? [left + right, left - right] : [left - right, left + right];
+  const wrong = [
+    [other, 2],
+    [0 - top, 2],
+    [top, 1],
+    [b * b, 2],
+  ];
+  return fractionOf(INTEGRAL, between(0, b, size ? `|${p} - x|` : `(${p} - x)`), top, 2, wrong, `Two triangles, cut at ${p}: ${parts}. ${note}`);
+}
+
+// A function of t as TeX and as text, and the exponent of t in it.
+const EDGES = [
+  [(x) => `\\cos(${x})`, (x) => `cos(${x})`, 2],
+  [(x) => `\\sin(${x})`, (x) => `sin(${x})`, 1],
+  [(x) => `e^{${x}}`, (x) => `e^(${x})`, 2],
+  [(x) => `\\sqrt{1 + ${x}}`, (x) => `sqrt(1 + ${x})`, 3],
+];
+
+function intEdge(rng) {
+  const [a, n, flip, type] = [rng.int(0, 5), rng.int(1, 4), rng.int(0, 1), rng.int(0, 3)];
+  const [tex, text, power] = EDGES[type];
+  const inside = tex(power === 1 ? 't' : `t^${power}`);
+  const [edge, all, front] = [term(1, n), term(1, n * power), n === 1 ? '' : term(n, n - 1)];
+  const [sign, turned] = flip ? ['-', ''] : ['', '-'];
+  const right = `${sign}${front}${tex(all)}`;
+  const why = [`The area grows as fast as the curve is high at its edge, ${f(edge)}.`];
+  if (front) why.push(`The chain rule adds the factor ${f(front)}.`);
+  if (flip) why.push(`${f('x')} is at the bottom, so there is a minus sign.`);
+  const wrong = [
+    `${turned}${front}${tex(all)}`,
+    `${sign}${tex(all)}`,
+    `${sign}${front}${tex(term(1, power))}`,
+    `${turned}${tex(all)}`,
+    `${sign}${n + 1}${tex(all)}`,
+    `${sign}x${tex(all)}`,
+  ];
+  const given = flip ? between(edge, a, inside, 't') : between(a, edge, inside, 't');
+  const accept = `${sign}${front ? `${front}*` : ''}${text(all)}`;
+  return math('What is this derivative?', `\\frac{d}{dx} ${given}`, right, accept, without(wrong, right), why.join(' '));
+}
+
+function intValue(rng) {
+  const [a, b, c, low] = [rng.int(-3, 3), nonzero(rng, -5, 5), rng.int(-9, 9), rng.int(-2, 2)];
+  const high = low + rng.int(1, 3);
+  const value = (x) => a * x ** 3 + b * x * x + c * x + 0;
+  const slope = (x) => 3 * a * x * x + 2 * b * x + c;
+  const right = value(high) - value(low);
+  const why = `${f(`F(x) = ${poly([a, b, c, 0])}`)}, and ${f(`F(${high}) - F(${low}) = ${value(high)} - ${inBrackets(value(low))}`)}.`;
+  const wrong = without([value(high) + value(low), 0 - right, slope(high) - slope(low), value(high)], right);
+  return whole(INTEGRAL, between(low, high, `(${poly([3 * a, 2 * b, c])})`), right, wrong, why);
+}
+
+function intLog(rng) {
+  const [m, a, k] = [rng.int(1, 6), rng.int(1, 6), rng.int(2, 7)];
+  const front = inFront(m);
+  const ln = (n) => `${front}\\ln ${n}`;
+  const why = `The antiderivative is ${f(`${front}\\ln|x|`)}, and ${f(`${ln(k * a)} - ${ln(a)} = ${ln(over(k * a, a))}`)}.`;
+  const wrong = without([ln(k * a), ln(k * a - a), `${m + 1}\\ln ${k}`, `-${ln(k)}`], ln(k));
+  return math(INTEGRAL, between(a, k * a, tall(m, 'x')), ln(k), `${front}ln(${k})`, wrong, why);
+}
+
+function intInside(rng) {
+  const [a, b, type] = [rng.int(2, 9), rng.int(0, 9), rng.int(0, 2)];
+  const inside = poly([a, b]);
+  const [given, up, typed, down] = [
+    [`\\cos(${inside})`, `\\sin(${inside})`, `sin(${inside})`, ''],
+    [`\\sin(${inside})`, `\\cos(${inside})`, `cos(${inside})`, '-'],
+    [`e^{${inside}}`, `e^{${inside}}`, `e^(${inside})`, ''],
+  ][type];
+  const part = tall(1, a);
+  const why = `The slope of the inside, ${f(inside)}, is ${a}. So divide by ${a}.`;
+  const wrong = [`${down}${a}${up}`, `${down}${up}`, `${down ? '' : '-'}${part}${up}`];
+  return family(given, `${down}${part}${up}`, `${down}${typed}/${a}`, wrong, why);
+}
+
+function intSwap(rng) {
+  const [p, c, n, m] = [rng.int(2, 4), nonzero(rng, -9, 9), rng.int(2, 6), rng.int(1, 3)];
+  const inside = poly([1, ...Array(p - 1).fill(0), c]);
+  const swapped = f(`\\int ${m * (n + 1)}u^${n} \\, du = ${inFront(m)}u^${n + 1} + C`);
+  const why = `With ${f(`u = ${inside}`)} and ${f(`du = ${term(p, p - 1)}\\, dx`)}, it's ${swapped}.`;
+  const right = `${inFront(m)}(${inside})^${n + 1}`;
+  const wrong = [`${m * (n + 1)}(${inside})^${n + 1}`, `${inFront(m)}(${inside})^${n}`, `${term(m, p)}(${inside})^${n + 1}`, `${p * m}(${inside})^${n + 1}`];
+  return family(`${term(p * m * (n + 1), p - 1)}(${inside})^${n}`, right, right, wrong, why);
+}
+
+function intLimits(rng) {
+  const [b, c, k] = [rng.int(1, 4), rng.int(1, 9), rng.int(1, 3)];
+  const high = b * b + c;
+  const right = k * (high * high - c * c);
+  const swapped = f(`${between(c, high, `${2 * k}u`, 'u')} = ${inFront(k)}(${high}^2 - ${c}^2)`);
+  const why = `With ${f(`u = x^2 + ${c}`)}, the limits become ${c} and ${high}: ${swapped}.`;
+  const wrong = without([k * b * b, 2 * right, k * high * high, k * (b * b - c * c)], right);
+  return whole(INTEGRAL, between(0, b, `${4 * k}x(x^2 + ${c})`), right, wrong, why);
+}
+
+function intArea(rng) {
+  const [p, w] = [rng.int(-4, 3), rng.int(1, 6)];
+  const q = p + w;
+  const line = poly([p + q, 0 - p * q]);
+  const height = line === '0' ? '(-x^2)' : `(${line} - x^2)`;
+  const why = `They meet at ${f(p)} and ${f(q)}, and the line is above the parabola there: ${f(between(p, q, height))}.`;
+  const wrong = [
+    [w ** 3, 3],
+    [w ** 3, 2],
+    [w * w, 6],
+    [-(w ** 3), 6],
+  ];
+  return fractionOf('How large is the area between these two curves?', `y = x^2, \\qquad y = ${line}`, w ** 3, 6, wrong, why);
+}
+
+function intAverage(rng) {
+  const [a, b, k] = [rng.int(1, 3), nonzero(rng, -6, 6), rng.int(2, 5)];
+  const all = a * k ** 3 + b * k * k;
+  const right = a * k * k + b * k;
+  const wrong = without([all, Math.floor((3 * a * k * k + 2 * b * k) / 2), 3 * a * k + 2 * b, 6 * a * k + 2 * b], right);
+  const ask = `What is the average value of this function from 0 to ${k}?`;
+  return whole(ask, `f(x) = ${poly([3 * a, 2 * b, 0])}`, right, wrong, `The integral is ${f(all)}. Divide it by the width, ${k}.`);
+}
+
+function intTank(rng) {
+  const [start, a, b, t] = [10 * rng.int(1, 9), rng.int(2, 12), rng.int(1, 5), rng.int(2, 6)];
+  const come = a * t + b * t * t;
+  const rate = poly([2 * b, a], 't');
+  const why = `${f(`${between(0, t, `(${rate})`, 't')} = ${come}`)} liters run in, and ${start} were there before.`;
+  const ask = `A tank holds ${start} liters. Water runs in at this many liters per minute. How many liters are in it after ${t} minutes?`;
+  const right = start + come;
+  return whole(ask, `r(t) = ${rate}`, right, without([come, start + t * (a + 2 * b * t), start + a + 2 * b * t, start + a * t], right), why);
+}
+
+function intWalk(rng) {
+  const [p, more, far] = [rng.int(1, 5), rng.int(1, 5), rng.int(0, 1)];
+  const end = p + more;
+  const [on, back] = [p * p, more * more];
+  const start = `You walk along a street with this velocity, in meters per second, from ${f('t = 0')} to ${f(`t = ${end}`)}.`;
+  const ask = far ? 'How many meters do you walk altogether?' : 'How many meters from the start are you then? Behind the start counts as negative.';
+  const why = `Until ${f(`t = ${p}`)} you walk ${on} m forward, and then ${back} m back. ${far ? 'Both count.' : 'The way back is subtracted.'}`;
+  const [right, other] = far ? [on + back, on - back] : [on - back, on + back];
+  return whole(`${start} ${ask}`, `v(t) = ${2 * p} - 2t`, right, without([other, on, back, 2 * p - 2 * end], right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -5188,6 +5445,26 @@ export const KINDS = Object.freeze({
   'ext-fight': kind('extremes', 'Tangents at work', 'entry', extFight),
   'ext-marginal': kind('extremes', 'Money', 'entry', extMarginal),
   'ext-profit': kind('extremes', 'Money', 'intermediate', extProfit),
+  'int-poly': kind('integrals', 'The way back', 'entry', intPoly),
+  'int-power': kind('integrals', 'The way back', 'entry', intPower),
+  'int-known': kind('integrals', 'The way back', 'entry', intKnown),
+  'int-start': kind('integrals', 'Finding C', 'entry', intStart),
+  'int-fall': kind('integrals', 'Finding C', 'intermediate', intFall),
+  'int-strips': kind('integrals', 'Rectangles', 'entry', intStrips),
+  'int-cut': kind('integrals', 'Rules for integrals', 'entry', intCut),
+  'int-multiple': kind('integrals', 'Rules for integrals', 'intermediate', intMultiple),
+  'int-mirror': kind('integrals', 'Rules for integrals', 'entry', intMirror),
+  'int-triangles': kind('integrals', 'Rules for integrals', 'intermediate', intTriangles),
+  'int-edge': kind('integrals', 'The growing area', 'intermediate', intEdge),
+  'int-value': kind('integrals', 'Two values', 'entry', intValue),
+  'int-log': kind('integrals', 'Two values', 'intermediate', intLog),
+  'int-inside': kind('integrals', 'Substitution', 'entry', intInside),
+  'int-swap': kind('integrals', 'Substitution', 'intermediate', intSwap),
+  'int-limits': kind('integrals', 'Substitution', 'intermediate', intLimits),
+  'int-area': kind('integrals', 'Areas and averages', 'intermediate', intArea),
+  'int-average': kind('integrals', 'Areas and averages', 'entry', intAverage),
+  'int-tank': kind('integrals', 'Adding up a rate', 'entry', intTank),
+  'int-walk': kind('integrals', 'Adding up a rate', 'intermediate', intWalk),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

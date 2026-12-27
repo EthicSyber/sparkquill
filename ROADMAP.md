@@ -320,7 +320,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Precalculus, unit 4: limits and rates of change** (v2.48.0): 15 lessons, from getting closer and closer to the area under a curve, a deck with typed answers, endless practice, and limits with steps in the math tools. The precalculus track is complete
 - ✅ **Calculus, unit 1: derivatives** (v2.49.0): 16 lessons, from the power rule to slopes of slopes, a deck with typed answers, endless practice, and derivatives with steps in the math tools
 - ✅ **Calculus, unit 2: what derivatives are good for** (v2.50.0): 14 lessons, from hills and valleys to L'Hôpital's rule, a deck with typed answers, endless practice, and tools for the shape of a curve
-- ⬜ **Calculus, unit 3**: integrals
+- ✅ **Calculus, unit 3: integrals** (v2.51.0): 14 lessons, from the way back to rates that add up, a deck with typed answers, endless practice, and integrals with steps in the math tools
 - ⬜ **Calculus, unit 4**: more ways to integrate, and what integrals are good for
 - ⬜ **Calculus, unit 5**: series
 - ⬜ **Calculus, unit 6**: differential equations

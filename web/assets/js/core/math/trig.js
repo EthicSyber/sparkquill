@@ -9,8 +9,8 @@ import { MathDomainError, MathLimitError, MathUnsolvedError } from '../errors.js
 import * as al from './algebra.js';
 import { Q, gcdBig, sortBy } from './rational.js';
 // prettier-ignore
-import { HALF, ONE, PI, ZERO, add, div, evalf, expand, fn, isInt, isNum, letters, mul, neg, num, power, splitCoef, sub, subs, sym, termsOf, treeOf,
-  walk } from './expr.js';
+import { HALF, ONE, PI, ZERO, add, div, evalf, expand, fn, has, isInt, isNum, letters, mul, neg, num, power, splitCoef, sub, subs, sym, termsOf,
+  treeOf, walk } from './expr.js';
 import { combinations } from './numbers.js';
 import { toText } from './syntax.js';
 
@@ -386,6 +386,7 @@ function gridOf(p, s, c) {
       else if (base.key === c.key) j = n;
       else front.push(g);
     }
+    if (front.some((g) => letters(s).some((x) => has(g, x)))) throw new MathUnsolvedError('Another function of the angle is in the way.');
     const [, , before] = terms.get(`${i},${j}`) ?? [i, j, ZERO];
     terms.set(`${i},${j}`, [i, j, add(before, mul(...front))]);
   }

@@ -12,6 +12,7 @@ import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
 import * as de from './derivatives.js';
+import * as it from './integrals.js';
 import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
@@ -1388,17 +1389,19 @@ function integrateTool(e, x, a, b) {
   expression(e);
   if (!b && a) [x, a, b] = [null, x, a];
   const name = x ? letter(x) : al.pickLetter(e);
-  if (!a) {
-    const t = treeOf(ca.integrate(e, name));
-    return new Answer(['add', ...(t[0] === 'add' ? t.slice(1) : [t]), ['sym', 'C']], { note: 'C is any number.' });
-  }
-  const [out, f] = ca.definite(e, name, expression(a), expression(b));
-  return new Answer(out, {
-    steps: [
-      ['Find an antiderivative.', treeOf(f)],
-      [`Take its value at ${b} minus its value at ${a}.`, treeOf(out)],
-    ],
-  });
+  if (!a) return explained(it.antiderivative(e, name));
+  const [value, steps] = it.definite(e, name, expression(a), expression(b));
+  return new Answer(value, { steps });
+}
+
+function usubTool(e, u, a, b) {
+  if (!a !== !b) throw new MathSyntaxError('Give both limits or none.', { hint: 'An example: usub(2x*cos(x^2), x^2, 0, 2).' });
+  return explained(it.substitution(expression(e), ...[u, a, b].map((v) => (v ? expression(v) : null))));
+}
+
+function areaBetweenTool(f, g, a, b) {
+  if (!a !== !b) throw new MathSyntaxError('Give both ends or none.', { hint: 'An example: areabetween(x + 2, x^2, -1, 2).' });
+  return explained(it.areaBetween(...[f, g, a, b].map((v) => (v ? expression(v) : null))));
 }
 
 function limitTool(e, x, at, side) {
@@ -1934,6 +1937,11 @@ const RUN = {
   climbs: (e) => explained(sh.climbs(expression(e))),
   bends: (e) => explained(sh.bends(expression(e))),
   sketch,
+  usub: usubTool,
+  areabetween: areaBetweenTool,
+  avgvalue: (e, a, b) => explained(it.averageValue(expression(e), expression(a), expression(b))),
+  fromslope: (e, at, value) => explained(it.fromSlope(expression(e), expression(at), expression(value))),
+  diffint: (e, x, a, b) => explained(it.slopeOfIntegral(expression(e), letter(x), expression(a), expression(b))),
   meanvalue: (e, a, b) => explained(sh.meanValue(expression(e), expression(a), expression(b))),
   linearize: (e, at, value) => explained(sh.linearize(expression(e), expression(at), value ? expression(value) : null)),
   newton: newtonTool,

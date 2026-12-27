@@ -3129,6 +3129,1462 @@
       "answer": "A",
       "category": "CA29: Derivatives at work",
       "explanation": "The equation ties the two things together, and its derivative ties their speeds."
+    },
+    {
+      "id": "ca30-q1",
+      "type": "multiple-choice",
+      "prompt": "What's an antiderivative of $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The derivative of $`f`$"
+        },
+        {
+          "id": "B",
+          "text": "A function whose derivative is $`f`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-f`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{f}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA30: The way back",
+      "explanation": "It's the way back: $`F' = f`$."
+    },
+    {
+      "id": "ca30-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does an indefinite integral end with $`+ C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The area is never exact"
+        },
+        {
+          "id": "B",
+          "text": "Every function has a zero"
+        },
+        {
+          "id": "C",
+          "text": "The steps are rounded"
+        },
+        {
+          "id": "D",
+          "text": "A number that's added doesn't change the slope"
+        }
+      ],
+      "answer": "D",
+      "category": "CA30: The way back",
+      "explanation": "So every curve in the family has the same slopes."
+    },
+    {
+      "id": "ca30-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you check an antiderivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in 0"
+        },
+        {
+          "id": "B",
+          "text": "Take its derivative"
+        },
+        {
+          "id": "C",
+          "text": "Integrate it again"
+        },
+        {
+          "id": "D",
+          "text": "Look at its zeros"
+        }
+      ],
+      "answer": "B",
+      "category": "CA30: The way back",
+      "explanation": "If you get back the function you started with, it's right."
+    },
+    {
+      "id": "ca30-q4",
+      "type": "multiple-choice",
+      "prompt": "Two functions have the same derivative everywhere. What do you know about them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equal"
+        },
+        {
+          "id": "B",
+          "text": "Their difference is always the same number"
+        },
+        {
+          "id": "C",
+          "text": "They cross somewhere"
+        },
+        {
+          "id": "D",
+          "text": "They're both lines"
+        }
+      ],
+      "answer": "B",
+      "category": "CA30: The way back",
+      "explanation": "One is the other, moved up or down."
+    },
+    {
+      "id": "ca31-q1",
+      "type": "multiple-choice",
+      "prompt": "How does the power rule work backwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract 1 from the exponent, then divide by it"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by the exponent, then add 1 to it"
+        },
+        {
+          "id": "C",
+          "text": "Add 1 to the exponent, then divide by the new one"
+        },
+        {
+          "id": "D",
+          "text": "Divide by the old exponent, then add 1 to it"
+        }
+      ],
+      "answer": "C",
+      "category": "CA31: Rules in reverse",
+      "explanation": "The opposite steps, in the opposite order."
+    },
+    {
+      "id": "ca31-q2",
+      "type": "multiple-choice",
+      "prompt": "For which exponent does the power rule for integrals fail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "-1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA31: Rules in reverse",
+      "explanation": "You'd divide by 0. The logarithm takes over there."
+    },
+    {
+      "id": "ca31-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you start with $`\\int x(x + 5) \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate both factors and multiply"
+        },
+        {
+          "id": "B",
+          "text": "Use the product rule"
+        },
+        {
+          "id": "C",
+          "text": "Divide by $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Multiply out"
+        }
+      ],
+      "answer": "D",
+      "category": "CA31: Rules in reverse",
+      "explanation": "There's no rule for products, but there's one for sums."
+    },
+    {
+      "id": "ca31-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is an antiderivative of $`\\sin x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\tan x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA31: Rules in reverse",
+      "explanation": "The derivative of $`\\cos x`$ is $`-\\sin x`$, so you need the minus sign."
+    },
+    {
+      "id": "ca32-q1",
+      "type": "multiple-choice",
+      "prompt": "What picks one function out of the family with $`+ C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its derivative"
+        },
+        {
+          "id": "B",
+          "text": "Its second derivative"
+        },
+        {
+          "id": "C",
+          "text": "The letter in it"
+        },
+        {
+          "id": "D",
+          "text": "One known value"
+        }
+      ],
+      "answer": "D",
+      "category": "CA32: Where did it start?",
+      "explanation": "All curves of the family have the same slopes, but only one goes through a given point."
+    },
+    {
+      "id": "ca32-q2",
+      "type": "multiple-choice",
+      "prompt": "$`F'(x) = e^x`$ and $`F(0) = 6`$. What's $`C`$ in $`F(x) = e^x + C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "B",
+      "category": "CA32: Where did it start?",
+      "explanation": "$`e^0 + C = 6`$. The value at 0 isn't always $`C`$."
+    },
+    {
+      "id": "ca32-q3",
+      "type": "multiple-choice",
+      "prompt": "You know the acceleration of a ball. How do you get its height?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the derivative twice"
+        },
+        {
+          "id": "B",
+          "text": "Integrate once"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by the time"
+        },
+        {
+          "id": "D",
+          "text": "Integrate twice"
+        }
+      ],
+      "answer": "D",
+      "category": "CA32: Where did it start?",
+      "explanation": "From acceleration to speed, and from speed to height."
+    },
+    {
+      "id": "ca32-q4",
+      "type": "multiple-choice",
+      "prompt": "You go back from a second derivative. How many known values do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "A",
+      "category": "CA32: Where did it start?",
+      "explanation": "Each integral brings its own constant."
+    },
+    {
+      "id": "ca33-q1",
+      "type": "multiple-choice",
+      "prompt": "A curve climbs. What do the rectangles with the heights at the **left** ends give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More than the area"
+        },
+        {
+          "id": "B",
+          "text": "Less than the area"
+        },
+        {
+          "id": "C",
+          "text": "Exactly the area"
+        },
+        {
+          "id": "D",
+          "text": "A negative number"
+        }
+      ],
+      "answer": "B",
+      "category": "CA33: Thin rectangles",
+      "explanation": "The left end is the lowest place of each strip."
+    },
+    {
+      "id": "ca33-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to the left sum and the right sum when the strips get thinner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both get larger"
+        },
+        {
+          "id": "B",
+          "text": "Both go to 0"
+        },
+        {
+          "id": "C",
+          "text": "They get closer to each other"
+        },
+        {
+          "id": "D",
+          "text": "They move apart"
+        }
+      ],
+      "answer": "C",
+      "category": "CA33: Thin rectangles",
+      "explanation": "The gap is one strip high and wide, and it goes to 0."
+    },
+    {
+      "id": "ca33-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a Riemann sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of all zeros"
+        },
+        {
+          "id": "B",
+          "text": "The sum of the two limits"
+        },
+        {
+          "id": "C",
+          "text": "A sum of slopes"
+        },
+        {
+          "id": "D",
+          "text": "Many small pieces, each a height times a width"
+        }
+      ],
+      "answer": "D",
+      "category": "CA33: Thin rectangles",
+      "explanation": "With thinner and thinner strips it turns into an integral."
+    },
+    {
+      "id": "ca33-q4",
+      "type": "multiple-choice",
+      "prompt": "Which heights usually come closest with the same number of strips?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those at the left ends"
+        },
+        {
+          "id": "B",
+          "text": "Those in the middle of each strip"
+        },
+        {
+          "id": "C",
+          "text": "Those at the right ends"
+        },
+        {
+          "id": "D",
+          "text": "The highest ones"
+        }
+      ],
+      "answer": "B",
+      "category": "CA33: Thin rectangles",
+      "explanation": "What sticks out on one side is missing on the other."
+    },
+    {
+      "id": "ca34-q1",
+      "type": "multiple-choice",
+      "prompt": "What kind of thing is $`\\int_1^4 f(x) \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A family of functions"
+        },
+        {
+          "id": "B",
+          "text": "A number"
+        },
+        {
+          "id": "C",
+          "text": "A function of $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "A slope"
+        }
+      ],
+      "answer": "B",
+      "category": "CA34: The long S",
+      "explanation": "With limits it's a number, and without them a family."
+    },
+    {
+      "id": "ca34-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the $`dx`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height of a strip"
+        },
+        {
+          "id": "B",
+          "text": "The number of strips"
+        },
+        {
+          "id": "C",
+          "text": "The end of the curve"
+        },
+        {
+          "id": "D",
+          "text": "The width of a very thin strip"
+        }
+      ],
+      "answer": "D",
+      "category": "CA34: The long S",
+      "explanation": "Height times width, added up."
+    },
+    {
+      "id": "ca34-q3",
+      "type": "multiple-choice",
+      "prompt": "When is an integral from left to right negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When more area lies below the axis than above"
+        },
+        {
+          "id": "B",
+          "text": "When the curve falls"
+        },
+        {
+          "id": "C",
+          "text": "When the limits are negative"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "answer": "A",
+      "category": "CA34: The long S",
+      "explanation": "Below the axis the heights are negative."
+    },
+    {
+      "id": "ca34-q4",
+      "type": "multiple-choice",
+      "prompt": "A curve has the area 6 above the axis and the area 2 below it. What are the integral and the area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 and 4"
+        },
+        {
+          "id": "B",
+          "text": "4 and 4"
+        },
+        {
+          "id": "C",
+          "text": "8 and 8"
+        },
+        {
+          "id": "D",
+          "text": "4 and 8"
+        }
+      ],
+      "answer": "D",
+      "category": "CA34: The long S",
+      "explanation": "The integral subtracts what's below, the area adds it."
+    },
+    {
+      "id": "ca35-q1",
+      "type": "multiple-choice",
+      "prompt": "You swap the two limits of an integral. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "C",
+          "text": "It's cut in half"
+        },
+        {
+          "id": "D",
+          "text": "The sign changes"
+        }
+      ],
+      "answer": "D",
+      "category": "CA35: Cut, flip and mirror",
+      "explanation": "You walk from right to left, so every width is negative."
+    },
+    {
+      "id": "ca35-q2",
+      "type": "multiple-choice",
+      "prompt": "Which one is 0 without any work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\int_{-3}^3 x^2 \\, dx`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\int_{-3}^3 x^3 \\, dx`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\int_0^3 x^3 \\, dx`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\int_{-3}^3 |x| \\, dx`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA35: Cut, flip and mirror",
+      "explanation": "An odd function has equal areas on both sides, one above and one below."
+    },
+    {
+      "id": "ca35-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these rules does **not** exist?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The integral of a product is the product of the integrals"
+        },
+        {
+          "id": "B",
+          "text": "The integral of a sum is the sum of the integrals"
+        },
+        {
+          "id": "C",
+          "text": "A number in front can wait outside"
+        },
+        {
+          "id": "D",
+          "text": "An integral can be cut in two"
+        }
+      ],
+      "answer": "A",
+      "category": "CA35: Cut, flip and mirror",
+      "explanation": "$`\\int_0^1 x \\cdot x \\, dx`$ is $`\\frac{1}{3}`$, not $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "ca35-q4",
+      "type": "multiple-choice",
+      "prompt": "A function stays between 1 and 2. Which value **can't** $`\\int_0^{10} f(x) \\, dx`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "25"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "19"
+        }
+      ],
+      "answer": "B",
+      "category": "CA35: Cut, flip and mirror",
+      "explanation": "It's at least $`1 \\cdot 10`$ and at most $`2 \\cdot 10`$."
+    },
+    {
+      "id": "ca36-q1",
+      "type": "multiple-choice",
+      "prompt": "How fast does the area under a curve grow when its right edge moves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As fast as the curve climbs"
+        },
+        {
+          "id": "B",
+          "text": "Always equally fast"
+        },
+        {
+          "id": "C",
+          "text": "As fast as the edge is far from 0"
+        },
+        {
+          "id": "D",
+          "text": "As fast as the curve is high at the edge"
+        }
+      ],
+      "answer": "D",
+      "category": "CA36: The growing area",
+      "explanation": "A new thin strip has the height of the curve."
+    },
+    {
+      "id": "ca36-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`\\int_2^x \\ln(t) \\, dt`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\ln x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln x - \\ln 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\ln t`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA36: The growing area",
+      "explanation": "The slope of the area is the curve itself. The lower limit doesn't matter."
+    },
+    {
+      "id": "ca36-q3",
+      "type": "multiple-choice",
+      "prompt": "The upper limit is $`x^2`$ instead of $`x`$. What changes in the derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A factor $`2x`$ is added"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "A minus sign is added"
+        },
+        {
+          "id": "D",
+          "text": "The lower limit counts now"
+        }
+      ],
+      "answer": "A",
+      "category": "CA36: The growing area",
+      "explanation": "It's the chain rule."
+    },
+    {
+      "id": "ca36-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does the area function $`\\int_0^x f(t) \\, dt`$ have a hill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where $`f`$ goes from above the axis to below it"
+        },
+        {
+          "id": "B",
+          "text": "Where $`f`$ has a hill"
+        },
+        {
+          "id": "C",
+          "text": "Where $`f`$ is the largest"
+        },
+        {
+          "id": "D",
+          "text": "Where $`f`$ has a valley"
+        }
+      ],
+      "answer": "A",
+      "category": "CA36: The growing area",
+      "explanation": "$`f`$ is its slope, and a slope that goes from + to - makes a hill."
+    },
+    {
+      "id": "ca37-q1",
+      "type": "multiple-choice",
+      "prompt": "$`F`$ is an antiderivative of $`f`$. What's $`\\int_a^b f(x) \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`F(a) - F(b)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`F(b) \\cdot F(a)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`F(b) - F(a)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`F(b) + F(a)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA37: Two values are enough",
+      "explanation": "The value at the top minus the value at the bottom."
+    },
+    {
+      "id": "ca37-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can you leave out the $`+ C`$ in a definite integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always 0 there"
+        },
+        {
+          "id": "B",
+          "text": "The limits are numbers"
+        },
+        {
+          "id": "C",
+          "text": "It's part of the area"
+        },
+        {
+          "id": "D",
+          "text": "It cancels when you subtract"
+        }
+      ],
+      "answer": "D",
+      "category": "CA37: Two values are enough",
+      "explanation": "$`(F(b) + C) - (F(a) + C)`$"
+    },
+    {
+      "id": "ca37-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\int_{-1}^1 \\frac{1}{x^2} \\, dx = -2`$ wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`+ C`$ is missing"
+        },
+        {
+          "id": "B",
+          "text": "The function has a break at 0"
+        },
+        {
+          "id": "C",
+          "text": "The limits are the wrong way around"
+        },
+        {
+          "id": "D",
+          "text": "The antiderivative is wrong"
+        }
+      ],
+      "answer": "B",
+      "category": "CA37: Two values are enough",
+      "explanation": "The theorem needs a function without breaks between the limits."
+    },
+    {
+      "id": "ca37-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you get if you add up all the small climbs of a curve from $`a`$ to $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How much higher it is at $`b`$ than at $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "The area below it"
+        },
+        {
+          "id": "C",
+          "text": "Its largest slope"
+        },
+        {
+          "id": "D",
+          "text": "Its length"
+        }
+      ],
+      "answer": "A",
+      "category": "CA37: Two values are enough",
+      "explanation": "That's why the integral of a slope is $`F(b) - F(a)`$."
+    },
+    {
+      "id": "ca38-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rule for derivatives does substitution turn around?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product rule"
+        },
+        {
+          "id": "B",
+          "text": "The chain rule"
+        },
+        {
+          "id": "C",
+          "text": "The quotient rule"
+        },
+        {
+          "id": "D",
+          "text": "The power rule"
+        }
+      ],
+      "answer": "B",
+      "category": "CA38: Gears in reverse",
+      "explanation": "You look for an inside and its slope."
+    },
+    {
+      "id": "ca38-q2",
+      "type": "multiple-choice",
+      "prompt": "Which $`u`$ works for $`\\int x^2 \\sqrt{x^3 + 7} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^3 + 7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA38: Gears in reverse",
+      "explanation": "Its derivative is $`3x^2`$, and $`x^2`$ is there as a factor."
+    },
+    {
+      "id": "ca38-q3",
+      "type": "multiple-choice",
+      "prompt": "$`u = x^2`$. What do you write for $`x \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`du`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 \\, du`$"
+        },
+        {
+          "id": "C",
+          "text": "$`u \\, du`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2} \\, du`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA38: Gears in reverse",
+      "explanation": "$`du = 2x \\, dx`$, so half of it is $`x \\, dx`$."
+    },
+    {
+      "id": "ca38-q4",
+      "type": "multiple-choice",
+      "prompt": "The top of a fraction is exactly the derivative of the bottom. What's the antiderivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The logarithm of the bottom's size"
+        },
+        {
+          "id": "B",
+          "text": "The top divided by the bottom's square"
+        },
+        {
+          "id": "C",
+          "text": "One over the bottom"
+        },
+        {
+          "id": "D",
+          "text": "The bottom times the top"
+        }
+      ],
+      "answer": "A",
+      "category": "CA38: Gears in reverse",
+      "explanation": "$`\\int \\frac{1}{u} \\, du = \\ln|u| + C`$"
+    },
+    {
+      "id": "ca39-q1",
+      "type": "multiple-choice",
+      "prompt": "You substitute $`u = 3x + 1`$ in an integral from 0 to 2. What are the new limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 and 2"
+        },
+        {
+          "id": "B",
+          "text": "0 and 6"
+        },
+        {
+          "id": "C",
+          "text": "1 and 7"
+        },
+        {
+          "id": "D",
+          "text": "3 and 7"
+        }
+      ],
+      "answer": "C",
+      "category": "CA39: New letter, new limits",
+      "explanation": "Put the old limits into $`3x + 1`$."
+    },
+    {
+      "id": "ca39-q2",
+      "type": "multiple-choice",
+      "prompt": "You changed the limits together with the letter. What about going back to $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You have to, at the very end"
+        },
+        {
+          "id": "B",
+          "text": "Only if the result is negative"
+        },
+        {
+          "id": "C",
+          "text": "You don't need to"
+        },
+        {
+          "id": "D",
+          "text": "Only if there's a root"
+        }
+      ],
+      "answer": "C",
+      "category": "CA39: New letter, new limits",
+      "explanation": "The result is a number, and it has no letter in it."
+    },
+    {
+      "id": "ca39-q3",
+      "type": "multiple-choice",
+      "prompt": "After substituting $`u = x - 3`$, an $`x`$ is left over. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write $`u + 3`$ for it"
+        },
+        {
+          "id": "B",
+          "text": "Move it in front of the integral"
+        },
+        {
+          "id": "C",
+          "text": "Treat it like a number"
+        },
+        {
+          "id": "D",
+          "text": "Write $`u`$ for it"
+        }
+      ],
+      "answer": "A",
+      "category": "CA39: New letter, new limits",
+      "explanation": "Solve the substitution for $`x`$."
+    },
+    {
+      "id": "ca39-q4",
+      "type": "multiple-choice",
+      "prompt": "The new lower limit is larger than the new upper one. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You chose the wrong $`u`$"
+        },
+        {
+          "id": "B",
+          "text": "The integral doesn't exist"
+        },
+        {
+          "id": "C",
+          "text": "Nothing bad, just go on"
+        },
+        {
+          "id": "D",
+          "text": "The result has to be 0"
+        }
+      ],
+      "answer": "C",
+      "category": "CA39: New letter, new limits",
+      "explanation": "Swapping the limits changes the sign, and it all works out."
+    },
+    {
+      "id": "ca40-q1",
+      "type": "multiple-choice",
+      "prompt": "How high is a thin strip between two curves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Upper value plus lower value"
+        },
+        {
+          "id": "B",
+          "text": "The upper value"
+        },
+        {
+          "id": "C",
+          "text": "The average of both values"
+        },
+        {
+          "id": "D",
+          "text": "Upper value minus lower value"
+        }
+      ],
+      "answer": "D",
+      "category": "CA40: Between two curves",
+      "explanation": "That works even if both curves are below the axis."
+    },
+    {
+      "id": "ca40-q2",
+      "type": "multiple-choice",
+      "prompt": "Nobody tells you the limits for the area between two curves. Where do you get them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the places where the curves meet"
+        },
+        {
+          "id": "B",
+          "text": "From the zeros of the upper curve"
+        },
+        {
+          "id": "C",
+          "text": "From their hills and valleys"
+        },
+        {
+          "id": "D",
+          "text": "You can't find them"
+        }
+      ],
+      "answer": "A",
+      "category": "CA40: Between two curves",
+      "explanation": "That's where the area is closed."
+    },
+    {
+      "id": "ca40-q3",
+      "type": "multiple-choice",
+      "prompt": "Two curves cross in the middle of your stretch. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cut there and add the sizes of both parts"
+        },
+        {
+          "id": "B",
+          "text": "Ignore it"
+        },
+        {
+          "id": "C",
+          "text": "Take only the larger part"
+        },
+        {
+          "id": "D",
+          "text": "Subtract the parts"
+        }
+      ],
+      "answer": "A",
+      "category": "CA40: Between two curves",
+      "explanation": "Otherwise the parts cancel."
+    },
+    {
+      "id": "ca40-q4",
+      "type": "multiple-choice",
+      "prompt": "Your area comes out as -7, and the curves don't cross. What went wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, areas can be negative"
+        },
+        {
+          "id": "B",
+          "text": "You subtracted the wrong way around"
+        },
+        {
+          "id": "C",
+          "text": "The curves are below the axis"
+        },
+        {
+          "id": "D",
+          "text": "The limits are too far apart"
+        }
+      ],
+      "answer": "B",
+      "category": "CA40: Between two curves",
+      "explanation": "It has to be upper minus lower."
+    },
+    {
+      "id": "ca41-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get the average value of a curve from $`a`$ to $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the values at $`a`$ and $`b`$, and halve"
+        },
+        {
+          "id": "B",
+          "text": "Divide the integral by $`b - a`$"
+        },
+        {
+          "id": "C",
+          "text": "Divide the integral by 2"
+        },
+        {
+          "id": "D",
+          "text": "Take the slope from $`a`$ to $`b`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA41: Level ground",
+      "explanation": "The width plays the part of the number of values."
+    },
+    {
+      "id": "ca41-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the average height mean for the area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The area above and below the axis is equal"
+        },
+        {
+          "id": "B",
+          "text": "A rectangle that high has the same area"
+        },
+        {
+          "id": "C",
+          "text": "The area is 1"
+        },
+        {
+          "id": "D",
+          "text": "It's the largest area"
+        }
+      ],
+      "answer": "B",
+      "category": "CA41: Level ground",
+      "explanation": "Think of sand that's leveled out."
+    },
+    {
+      "id": "ca41-q3",
+      "type": "multiple-choice",
+      "prompt": "A whole wave swings around the middle line $`y = 7`$. What's its average value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "It depends on how high the wave is"
+        }
+      ],
+      "answer": "A",
+      "category": "CA41: Level ground",
+      "explanation": "There's as much above the middle line as below it."
+    },
+    {
+      "id": "ca41-q4",
+      "type": "multiple-choice",
+      "prompt": "For which functions is there surely a place with exactly the average value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For lines only"
+        },
+        {
+          "id": "B",
+          "text": "For functions without jumps"
+        },
+        {
+          "id": "C",
+          "text": "For all functions"
+        },
+        {
+          "id": "D",
+          "text": "For even functions only"
+        }
+      ],
+      "answer": "B",
+      "category": "CA41: Level ground",
+      "explanation": "A curve without jumps can't get from below the average to above it without touching it."
+    },
+    {
+      "id": "ca42-q1",
+      "type": "multiple-choice",
+      "prompt": "Water runs in at some liters per minute. What's the integral of that rate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many liters are in the tank"
+        },
+        {
+          "id": "B",
+          "text": "How many liters came in"
+        },
+        {
+          "id": "C",
+          "text": "How fast the rate changes"
+        },
+        {
+          "id": "D",
+          "text": "How long it takes"
+        }
+      ],
+      "answer": "B",
+      "category": "CA42: Every drop counts",
+      "explanation": "Liters per minute times minutes are liters. What was there before isn't counted."
+    },
+    {
+      "id": "ca42-q2",
+      "type": "multiple-choice",
+      "prompt": "You walk forward and then all the way back. What's the integral of the velocity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of the whole way"
+        },
+        {
+          "id": "B",
+          "text": "Twice the way there"
+        },
+        {
+          "id": "C",
+          "text": "Your average speed"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "CA42: Every drop counts",
+      "explanation": "The way back counts as negative."
+    },
+    {
+      "id": "ca42-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find how far you walked altogether?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate the velocity"
+        },
+        {
+          "id": "B",
+          "text": "Integrate the absolute value of the velocity"
+        },
+        {
+          "id": "C",
+          "text": "Take the derivative of the velocity"
+        },
+        {
+          "id": "D",
+          "text": "Take the largest velocity times the time"
+        }
+      ],
+      "answer": "B",
+      "category": "CA42: Every drop counts",
+      "explanation": "Now the steps back count, too."
+    },
+    {
+      "id": "ca42-q4",
+      "type": "multiple-choice",
+      "prompt": "Power is measured in kilowatts. In which unit is its integral over hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kilowatts"
+        },
+        {
+          "id": "B",
+          "text": "Kilowatts per hour"
+        },
+        {
+          "id": "C",
+          "text": "Hours"
+        },
+        {
+          "id": "D",
+          "text": "Kilowatt-hours"
+        }
+      ],
+      "answer": "D",
+      "category": "CA42: Every drop counts",
+      "explanation": "It's the energy that was used."
+    },
+    {
+      "id": "ca43-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the fundamental theorem say in one sentence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every curve has an area"
+        },
+        {
+          "id": "B",
+          "text": "Slope and area undo each other"
+        },
+        {
+          "id": "C",
+          "text": "Every integral is positive"
+        },
+        {
+          "id": "D",
+          "text": "A slope is always a number"
+        }
+      ],
+      "answer": "B",
+      "category": "CA43: Both questions",
+      "explanation": "The area grows as fast as the curve is high, and adding up slopes gives the climb."
+    },
+    {
+      "id": "ca43-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you try **first** with an integral of a fraction such as $`\\frac{x^3 + 1}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Substitute $`u = x^3`$"
+        },
+        {
+          "id": "B",
+          "text": "Use L'Hôpital's rule"
+        },
+        {
+          "id": "C",
+          "text": "Take decimals"
+        },
+        {
+          "id": "D",
+          "text": "Split it into simple parts"
+        }
+      ],
+      "answer": "D",
+      "category": "CA43: Both questions",
+      "explanation": "Rewriting is the easiest step, so it comes first."
+    },
+    {
+      "id": "ca43-q3",
+      "type": "multiple-choice",
+      "prompt": "What about $`\\int e^{-x^2} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doesn't exist"
+        },
+        {
+          "id": "B",
+          "text": "It's $`e^{-x^2} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "It exists, but no formula with the usual functions gives it"
+        },
+        {
+          "id": "D",
+          "text": "Nobody has found the formula yet"
+        }
+      ],
+      "answer": "C",
+      "category": "CA43: Both questions",
+      "explanation": "It has been proved that there's none. Decimals are all you can get."
+    },
+    {
+      "id": "ca43-q4",
+      "type": "multiple-choice",
+      "prompt": "Which question needs an integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How fast is the car right now?"
+        },
+        {
+          "id": "B",
+          "text": "How much rain fell during the whole storm?"
+        },
+        {
+          "id": "C",
+          "text": "Where is the hill's top?"
+        },
+        {
+          "id": "D",
+          "text": "How steep is the road here?"
+        }
+      ],
+      "answer": "B",
+      "category": "CA43: Both questions",
+      "explanation": "It adds up a rate."
     }
   ]
 }

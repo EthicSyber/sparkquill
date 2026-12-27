@@ -84,6 +84,7 @@ When the point of the question is how the answer is written, add `form`:
 | `scientific` | in scientific notation, such as `4.2*10^-4` |
 | `split` | taken apart. For logarithms, `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is. For sines and cosines, `sin(x)^2` isn't finished, and `(1 - cos(2x))/2` is. For fractions, `(5x - 1)/(x^2 - 1)` isn't finished, and `2/(x - 1) + 3/(x + 1)` is |
 | `joined` | a single logarithm, or a single function of an angle with a number in front: `3sin(2x)`, not `6sin(x)*cos(x)` |
+| `general` | every antiderivative at once, with `+ C`. `x^2 + 3` is told that `+ C` is missing, and any letter works for the constant. `ln(5x) + k` counts as `ln(x) + C`, because both have the same slope |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
 
@@ -243,6 +244,8 @@ Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `
 The shape of a curve comes from its derivatives. `climbs(x^3 - 3x)` says where it goes up, `bends(x^3 - 3x)` where the bend changes, and `extremes(x^3 - 3x)` where the hills and valleys are, each with a table of signs or values. With two ends, `extremes(x^3 - 3x, -3, 2)` gives the smallest and the largest value between them. `sketch(x^2/(x - 1))` goes through all of it: domain, zeros, symmetry, asymptotes, hills, valleys and inflection points.
 
 Four tools use tangents. `meanvalue(x^3, 0, 2)` finds the place with the average slope, `linearize(sqrt(x), 4, 4.1)` estimates a value, `newton(x^2 - 2, 1)` slides down to a zero step by step, and `lhopital((1 - cos(x))/x^2, x, 0)` takes the derivatives of top and bottom until a limit gives in.
+
+`integrate(x*e^x)` finds an antiderivative, `integrate(x^2, 0, 3)` works out an area, and both explain each step. Add the letter if there's more than one: `integrate(a*x^2, x, 0, 3)`. When no formula exists, `nint(e^(-x^2), 0, 1)` gives a decimal. `usub(2x*cos(x^2), x^2)` substitutes the part you choose, and changes the limits if you add them. `fromslope(2x, 1, 5)` finds the function with the slope 2x and the value 5 at 1, and `diffint(cos(t^3), t, 0, x^2)` takes the derivative of an integral with x in its limits. `areabetween(x + 2, x^2)` finds the crossings and adds up the areas between them, and `avgvalue(x^2, 0, 3)` gives the average height.
 
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 

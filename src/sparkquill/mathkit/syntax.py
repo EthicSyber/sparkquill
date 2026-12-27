@@ -549,6 +549,24 @@ def _tex_name(name: str) -> str:
     return f"{out}_{{{sub}}}" if sub else out
 
 
+def _names(t) -> set[str]:
+    return {t[1]} if t[0] == "sym" else {n for a in t if isinstance(a, tuple) for n in _names(a)}
+
+
+def _tex_integral(args: tuple) -> str:
+    """The integral sign, if it is clear which letter runs."""
+    ends = args[-2:] if len(args) > 2 else ()
+    names = _names(args[0])
+    if len(args) in (2, 4):
+        name = args[1][1] if args[1][0] == "sym" else ""
+    else:
+        name = "x" if "x" in names or not names else names.pop() if len(names) == 1 else ""
+    if not name or len(args) > 4:
+        return ""
+    limits = rf"_{{{to_tex(ends[0])}}}^{{{to_tex(ends[1])}}}" if ends else ""
+    return rf"\int{limits} {_tex_wrap(args[0], 8)} \, d{_tex_name(name)}"
+
+
 def to_tex(t) -> str:
     """The tree in LaTeX, in the part of it that :mod:`sparkquill.mathkit.tex` shows."""
     kind = t[0]
@@ -609,6 +627,8 @@ def to_tex(t) -> str:
             return rf"\log_{{{to_tex(args[1])}}}\left({to_tex(args[0])}\right)"
         if _FUNCTION_NAME.match(name):  # one that a line of math defines
             return rf"{name[0]}{'^{-1}' if len(name) > 1 else ''}\left({', '.join(to_tex(x) for x in args)}\right)"
+        if name in ("integrate", "nint") and (made := _tex_integral(args)):
+            return made
         head = {"asin": r"\sin^{-1}", "acos": r"\cos^{-1}", "atan": r"\tan^{-1}"}.get(name)
         head = head or (f"\\{name}" if name in _TEX_FN else rf"\operatorname{{{name.replace('_', '')}}}")
         return rf"{head}\left({', '.join(to_tex(x) for x in args)}\right)"

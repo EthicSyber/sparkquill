@@ -78,6 +78,9 @@ def _times(a, b, sign: str):
     return tuple(a * v for v in b) if isinstance(b, tuple) else a * b
 
 
+_SIGNS = (r"\cdot", r"\times", ":", "/")
+
+
 class _Reader:
     def __init__(self, tex: str, places: dict):
         self.tokens = [(m[0], m) for m in _TOKEN.finditer(_tables(tex).replace("^{\\circ}", "^\\circ")) if m[0] not in _SKIP]
@@ -103,10 +106,10 @@ class _Reader:
 
     def product(self):
         out = self.signed()
-        while self.next() in (r"\cdot", r"\times", ":") or not self.is_end():
-            sign = self.take()[0] if self.next() in (r"\cdot", r"\times", ":") else ""
+        while self.next() in _SIGNS or not self.is_end():
+            sign = self.take()[0] if self.next() in _SIGNS else ""
             other = self.signed() if sign else self.power()
-            out = _times(out, 1 / other if sign == ":" else other, sign)
+            out = _times(out, 1 / other if sign in (":", "/") else other, sign)
         return out
 
     def signed(self):

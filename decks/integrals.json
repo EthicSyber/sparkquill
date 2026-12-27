@@ -1,0 +1,860 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "integrals",
+  "title": "Integrals",
+  "description": "Antiderivatives, areas, the fundamental theorem, substitution, averages and rates. You type every answer, and it's compared as math. If a + C is missing, you're told so.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "back-power",
+      "type": "command",
+      "prompt": "What's $`\\int x^5 \\, dx`$?",
+      "accept": [
+        "x^6/6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "The exponent gets 1 bigger, and then you divide by it."
+    },
+    {
+      "id": "back-poly",
+      "type": "command",
+      "prompt": "What's $`\\int (8x^3 - 6x + 2) \\, dx`$?",
+      "accept": [
+        "2x^4 - 3x^2 + 2x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: $`\\frac{8x^4}{4} - \\frac{6x^2}{2} + 2x`$"
+    },
+    {
+      "id": "back-fraction",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{6}{x^3} \\, dx`$?",
+      "accept": [
+        "-3/x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`6x^{-3}`$ becomes $`\\frac{6x^{-2}}{-2}`$."
+    },
+    {
+      "id": "back-root",
+      "type": "command",
+      "prompt": "What's $`\\int 9\\sqrt{x} \\, dx`$?",
+      "accept": [
+        "6x*sqrt(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9x^{3/2}}{3/2} = 6x^{3/2}`$"
+    },
+    {
+      "id": "back-log",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{5}{x} \\, dx`$?",
+      "accept": [
+        "5ln(abs(x)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "The power rule would divide by 0 here. The logarithm of $`|x|`$ takes its place."
+    },
+    {
+      "id": "back-waves",
+      "type": "command",
+      "prompt": "What's $`\\int (3\\cos x + 2\\sin x) \\, dx`$?",
+      "accept": [
+        "3sin(x) - 2cos(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "The antiderivative of the sine gets the minus sign."
+    },
+    {
+      "id": "back-exp",
+      "type": "command",
+      "prompt": "What's $`\\int (4e^x - 1) \\, dx`$?",
+      "accept": [
+        "4e^x - x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays, and the 1 becomes $`x`$."
+    },
+    {
+      "id": "back-brackets",
+      "type": "command",
+      "prompt": "What's $`\\int (x - 4)^2 \\, dx`$?",
+      "accept": [
+        "x^3/3 - 4x^2 + 16x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "Multiply out first: $`x^2 - 8x + 16`$"
+    },
+    {
+      "id": "back-split",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{x^4 - 3}{x} \\, dx`$?",
+      "accept": [
+        "x^4/4 - 3ln(abs(x)) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "Split it: $`x^3 - \\frac{3}{x}`$"
+    },
+    {
+      "id": "back-arctan",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{6}{1 + x^2} \\, dx`$?",
+      "accept": [
+        "6atan(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of $`\\arctan x`$ is $`\\frac{1}{1 + x^2}`$."
+    },
+    {
+      "id": "back-tangent",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{2}{\\cos^2 x} \\, dx`$?",
+      "accept": [
+        "2tan(x) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "$`\\tan x`$ has the slope $`\\frac{1}{\\cos^2 x}`$."
+    },
+    {
+      "id": "back-base-three",
+      "type": "command",
+      "prompt": "What's $`\\int 3^x \\, dx`$?",
+      "accept": [
+        "3^x/ln(3) + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "advanced",
+      "explanation": "The derivative of $`3^x`$ is $`3^x \\ln 3`$, so divide by $`\\ln 3`$."
+    },
+    {
+      "id": "start-line",
+      "type": "command",
+      "prompt": "$`F'(x) = 6x`$ and $`F(0) = 4`$. What's $`F(x)`$?",
+      "accept": [
+        "3x^2 + 4"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 0^2 + C = 4`$"
+    },
+    {
+      "id": "start-poly",
+      "type": "command",
+      "prompt": "$`F'(x) = 3x^2 - 4x`$ and $`F(2) = 7`$. What's $`F(x)`$?",
+      "accept": [
+        "x^3 - 2x^2 + 7"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "$`8 - 8 + C = 7`$"
+    },
+    {
+      "id": "start-exp",
+      "type": "command",
+      "prompt": "$`F'(x) = 2e^x`$ and $`F(0) = 9`$. What's $`F(x)`$?",
+      "accept": [
+        "2e^x + 7"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "$`2e^0 + C = 9`$, so $`C`$ is 7 and not 9."
+    },
+    {
+      "id": "start-sine",
+      "type": "command",
+      "prompt": "$`F'(x) = \\sin x`$ and $`F(0) = 3`$. What's $`F(x)`$?",
+      "accept": [
+        "4 - cos(x)"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "$`-\\cos 0 + C = 3`$, so $`C = 4`$."
+    },
+    {
+      "id": "start-braking",
+      "type": "command",
+      "prompt": "A train goes 30 meters per second and brakes: $`v(t) = 30 - 0.5t`$. How many meters does it go until it stops?",
+      "accept": [
+        "900"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "It stops after 60 seconds, and $`30 \\cdot 60 - 0.25 \\cdot 60^2 = 900`$."
+    },
+    {
+      "id": "start-throw",
+      "type": "command",
+      "prompt": "A ball is thrown up at 15 meters per second, from a height of 20 meters, and $`a = -10`$. After how many seconds does it hit the ground?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "advanced",
+      "explanation": "$`h(t) = -5t^2 + 15t + 20 = -5(t - 4)(t + 1)`$"
+    },
+    {
+      "id": "start-twice",
+      "type": "command",
+      "prompt": "$`F''(x) = 12x`$, $`F'(0) = 3`$ and $`F(0) = 2`$. What's $`F(x)`$?",
+      "accept": [
+        "2x^3 + 3x + 2"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "advanced",
+      "explanation": "First $`F'(x) = 6x^2 + 3`$, then $`F(x) = 2x^3 + 3x + C`$."
+    },
+    {
+      "id": "rect-right",
+      "type": "command",
+      "prompt": "Take $`y = x^2`$ from 0 to 4 with 4 strips, and the heights at the right ends. What's the sum?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "$`1 + 4 + 9 + 16`$"
+    },
+    {
+      "id": "rect-left",
+      "type": "command",
+      "prompt": "Take $`y = x^2`$ from 0 to 4 with 4 strips, and the heights at the left ends. What's the sum?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "$`0 + 1 + 4 + 9`$"
+    },
+    {
+      "id": "rect-middle",
+      "type": "command",
+      "prompt": "Take $`y = x^2`$ from 0 to 4 with 2 strips, and the heights in the middle of each. What's the sum?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot (1 + 9)`$. The true area is $`\\frac{64}{3}`$."
+    },
+    {
+      "id": "rect-width",
+      "type": "command",
+      "prompt": "You cut the stretch from 3 to 11 into 50 strips. How wide is each one?",
+      "accept": [
+        "4/25"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{11 - 3}{50} = 0.16`$"
+    },
+    {
+      "id": "rect-gap",
+      "type": "command",
+      "prompt": "A curve climbs from the height 1 to the height 7, and the strips are $`0.05`$ wide. How far are the left sum and the right sum apart?",
+      "accept": [
+        "3/10"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "intermediate",
+      "explanation": "$`(7 - 1) \\cdot 0.05`$"
+    },
+    {
+      "id": "rect-limit",
+      "type": "command",
+      "prompt": "With $`n`$ strips, the sum is $`\\dfrac{10(n+1)(2n+1)}{n^2}`$. What's the area?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "intermediate",
+      "explanation": "For large $`n`$, the top is about $`20n^2`$."
+    },
+    {
+      "id": "shape-triangle",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{6} (x - 2) \\, dx`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "entry",
+      "explanation": "Two triangles: $`-2 + 8`$"
+    },
+    {
+      "id": "shape-circle",
+      "type": "command",
+      "prompt": "What's $`\\int_{-4}^{4} \\sqrt{16 - x^2} \\, dx`$?",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "intermediate",
+      "explanation": "It's half of a circle with the radius 4."
+    },
+    {
+      "id": "shape-corner",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{5} |x - 1| \\, dx`$?",
+      "accept": [
+        "17/2"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 1: $`\\frac{1}{2} + 8`$"
+    },
+    {
+      "id": "cut-parts",
+      "type": "command",
+      "prompt": "$`\\int_1^4 f(x) \\, dx = 9`$ and $`\\int_1^7 f(x) \\, dx = 5`$. What's $`\\int_4^7 f(x) \\, dx`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "entry",
+      "explanation": "The two parts make the whole: $`9 + ? = 5`$"
+    },
+    {
+      "id": "cut-flip",
+      "type": "command",
+      "prompt": "$`\\int_2^8 f(x) \\, dx = 6`$. What's $`\\int_8^2 3f(x) \\, dx`$?",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "entry",
+      "explanation": "The 3 waits outside, and swapped limits change the sign."
+    },
+    {
+      "id": "cut-sum",
+      "type": "command",
+      "prompt": "$`\\int_0^3 f(x) \\, dx = 4`$. What's $`\\int_0^3 \\left(2f(x) + 5\\right) dx`$?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 4`$, and a rectangle that's 3 wide and 5 high."
+    },
+    {
+      "id": "mirror-odd",
+      "type": "command",
+      "prompt": "What's $`\\int_{-2}^{2} (x^5 - 4x^3 + 3) \\, dx`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "intermediate",
+      "explanation": "The odd powers cancel. What's left is a rectangle, 4 wide and 3 high."
+    },
+    {
+      "id": "mirror-even",
+      "type": "command",
+      "prompt": "$`f`$ is even, and $`\\int_{-6}^6 f(x) \\, dx = 22`$. What's $`\\int_0^6 f(x) \\, dx`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "entry",
+      "explanation": "Both halves are equal."
+    },
+    {
+      "id": "size-at-most",
+      "type": "command",
+      "prompt": "A function stays between 3 and 5. What's the largest value $`\\int_2^8 f(x) \\, dx`$ can have?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Without an antiderivative",
+      "difficulty": "intermediate",
+      "explanation": "It fits under a rectangle, 6 wide and 5 high."
+    },
+    {
+      "id": "grow-plain",
+      "type": "command",
+      "prompt": "What's $`\\dfrac{d}{dx} \\int_{2}^{x} \\cos(t^2) \\, dt`$?",
+      "accept": [
+        "cos(x^2)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "entry",
+      "explanation": "The area grows as fast as the curve is high."
+    },
+    {
+      "id": "grow-flipped",
+      "type": "command",
+      "prompt": "What's $`\\dfrac{d}{dx} \\int_{x}^{5} \\sqrt{t^4 + 1} \\, dt`$?",
+      "accept": [
+        "-sqrt(x^4 + 1)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "Swap the limits first. That gives a minus sign."
+    },
+    {
+      "id": "grow-chain",
+      "type": "command",
+      "prompt": "What's $`\\dfrac{d}{dx} \\int_{0}^{x^2} e^{t^2} \\, dt`$?",
+      "accept": [
+        "2x*e^(x^4)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`x^2`$ for $`t`$, then multiply by the slope of the limit."
+    },
+    {
+      "id": "grow-both",
+      "type": "command",
+      "prompt": "What's $`\\dfrac{d}{dx} \\int_{x}^{3x} t^2 \\, dt`$?",
+      "accept": [
+        "26x^2"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "advanced",
+      "explanation": "$`(3x)^2 \\cdot 3 - x^2`$"
+    },
+    {
+      "id": "grow-hill",
+      "type": "command",
+      "prompt": "$`A(x) = \\int_0^x (8 - 2t) \\, dt`$. At which $`x`$ is $`A`$ the largest?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "$`A'(x) = 8 - 2x`$ changes from above 0 to below 0 there."
+    },
+    {
+      "id": "value-square",
+      "type": "command",
+      "prompt": "What's $`\\int_{1}^{2} 6x^2 \\, dx`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 8 - 2 \\cdot 1`$"
+    },
+    {
+      "id": "value-poly",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{3} (x^2 - 2x) \\, dx`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{27}{3} - 9`$. The parts above and below the axis cancel."
+    },
+    {
+      "id": "value-negative",
+      "type": "command",
+      "prompt": "What's $`\\int_{-1}^{2} (3x^2 - 2x) \\, dx`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "$`(8 - 4) - (-1 - 1)`$"
+    },
+    {
+      "id": "value-root",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{4} 3\\sqrt{x} \\, dx`$?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 4^{3/2} = 2 \\cdot 8`$"
+    },
+    {
+      "id": "value-log",
+      "type": "command",
+      "prompt": "What's $`\\int_{2}^{6} \\dfrac{1}{x} \\, dx`$?",
+      "accept": [
+        "ln(3)"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "$`\\ln 6 - \\ln 2`$"
+    },
+    {
+      "id": "value-sine",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\pi/2} 4\\sin x \\, dx`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`-4\\cos\\frac{\\pi}{2} + 4\\cos 0`$"
+    },
+    {
+      "id": "value-exp",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\ln 5} e^x \\, dx`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`e^{\\ln 5} - e^0 = 5 - 1`$"
+    },
+    {
+      "id": "swap-power",
+      "type": "command",
+      "prompt": "What's $`\\int 2x(x^2 - 3)^4 \\, dx`$?",
+      "accept": [
+        "(x^2 - 3)^5/5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "With $`u = x^2 - 3`$, it's $`\\int u^4 \\, du`$."
+    },
+    {
+      "id": "swap-line",
+      "type": "command",
+      "prompt": "What's $`\\int \\cos(4x) \\, dx`$?",
+      "accept": [
+        "sin(4x)/4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside is 4, so divide by 4."
+    },
+    {
+      "id": "swap-exp",
+      "type": "command",
+      "prompt": "What's $`\\int x^2 e^{x^3} \\, dx`$?",
+      "accept": [
+        "e^(x^3)/3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "$`u = x^3`$ and $`x^2 \\, dx = \\frac{1}{3} \\, du`$."
+    },
+    {
+      "id": "swap-log",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{x}{x^2 + 9} \\, dx`$?",
+      "accept": [
+        "ln(x^2 + 9)/2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "The top is half of the bottom's derivative."
+    },
+    {
+      "id": "swap-sine",
+      "type": "command",
+      "prompt": "What's $`\\int \\cos^4 x \\sin x \\, dx`$?",
+      "accept": [
+        "-cos(x)^5/5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "$`u = \\cos x`$ and $`du = -\\sin x \\, dx`$."
+    },
+    {
+      "id": "swap-root",
+      "type": "command",
+      "prompt": "What's $`\\int \\sqrt{4x + 1} \\, dx`$?",
+      "accept": [
+        "(4x + 1)^(3/2)/6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{4} \\cdot \\frac{2}{3} u^{3/2}`$"
+    },
+    {
+      "id": "swap-ln-squared",
+      "type": "command",
+      "prompt": "What's $`\\int \\dfrac{(\\ln x)^2}{x} \\, dx`$?",
+      "accept": [
+        "ln(x)^3/3 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "advanced",
+      "explanation": "$`u = \\ln x`$ and $`du = \\frac{1}{x} \\, dx`$."
+    },
+    {
+      "id": "swap-left-over",
+      "type": "command",
+      "prompt": "What's $`\\int x(x + 1)^4 \\, dx`$?",
+      "accept": [
+        "(x + 1)^6/6 - (x + 1)^5/5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "advanced",
+      "explanation": "An $`x`$ is left, and it's $`u - 1`$: $`\\int (u^5 - u^4) \\, du`$"
+    },
+    {
+      "id": "limits-power",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{1} 4x(x^2 + 1) \\, dx`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\int_1^2 u \\, du`$"
+    },
+    {
+      "id": "limits-log",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{2} \\dfrac{3x^2}{x^3 + 1} \\, dx`$?",
+      "accept": [
+        "2ln(3)"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_1^9 \\frac{1}{u} \\, du = \\ln 9`$"
+    },
+    {
+      "id": "limits-sine",
+      "type": "command",
+      "prompt": "What's $`\\int_{0}^{\\pi/2} \\sin^3 x \\cos x \\, dx`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "advanced",
+      "explanation": "$`u`$ goes from 0 to 1: $`\\int_0^1 u^3 \\, du`$"
+    },
+    {
+      "id": "area-line-parabola",
+      "type": "command",
+      "prompt": "How large is the area between $`y = 6x`$ and $`y = x^2`$?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "$`\\int_0^6 (6x - x^2) \\, dx = 108 - 72`$"
+    },
+    {
+      "id": "area-axis",
+      "type": "command",
+      "prompt": "How large is the area between $`y = 9 - x^2`$ and the x-axis?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "$`2\\int_0^3 (9 - x^2) \\, dx = 2 \\cdot 18`$"
+    },
+    {
+      "id": "area-two-parabolas",
+      "type": "command",
+      "prompt": "How large is the area between $`y = x^2`$ and $`y = 2 - x^2`$?",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at -1 and 1: $`\\int_{-1}^1 (2 - 2x^2) \\, dx`$"
+    },
+    {
+      "id": "area-crossing",
+      "type": "command",
+      "prompt": "How large is the area between $`y = x^3`$ and $`y = 4x`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "advanced",
+      "explanation": "They cross at -2, 0 and 2. Each part has the area 4."
+    },
+    {
+      "id": "average-square",
+      "type": "command",
+      "prompt": "What's the average value of $`f(x) = x^2`$ from $`0`$ to $`6`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{6} \\cdot \\frac{216}{3}`$"
+    },
+    {
+      "id": "average-root",
+      "type": "command",
+      "prompt": "What's the average value of $`f(x) = \\sqrt{x}`$ from $`0`$ to $`4`$?",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{4} \\cdot \\frac{16}{3}`$"
+    },
+    {
+      "id": "average-fraction",
+      "type": "command",
+      "prompt": "What's the average value of $`f(x) = \\dfrac{1}{x^2}`$ from $`1`$ to $`5`$?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{4} \\left(1 - \\frac{1}{5}\\right)`$"
+    },
+    {
+      "id": "rate-tank",
+      "type": "command",
+      "prompt": "A tank holds 40 liters. Water runs in at $`12 - 2t`$ liters per minute. How many liters are in it after 5 minutes?",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "40 liters at the start, and $`60 - 25 = 35`$ more."
+    },
+    {
+      "id": "rate-displacement",
+      "type": "command",
+      "prompt": "$`v(t) = 6 - 3t`$ meters per second. How many meters are you from the start after 6 seconds? Going back counts as negative.",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "$`36 - 54`$"
+    },
+    {
+      "id": "rate-distance",
+      "type": "command",
+      "prompt": "$`v(t) = 6 - 3t`$ meters per second. How many meters do you go altogether in 6 seconds?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "6 meters forward until $`t = 2`$, and then 24 meters back."
+    },
+    {
+      "id": "rate-cost",
+      "type": "command",
+      "prompt": "The marginal cost is $`C'(x) = 50 - 0.2x`$ dollars. How many dollars more do 200 pieces cost than 100?",
+      "accept": [
+        "2000"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "$`(10000 - 4000) - (5000 - 1000)`$"
+    },
+    {
+      "id": "rate-leak",
+      "type": "command",
+      "prompt": "Oil leaks out at $`\\dfrac{20}{2t + 1}`$ liters per hour. How many liters are lost in the first 4 hours? Give the exact number.",
+      "accept": [
+        "10*ln(9)"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "advanced",
+      "explanation": "$`\\left[10\\ln(2t + 1)\\right]_0^4`$"
+    }
+  ]
+}

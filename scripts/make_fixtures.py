@@ -1206,10 +1206,21 @@ sketch(x^3 - 3x) | sketch(x^2/(x - 1)) | sketch(x*e^(-x)) | sketch(ln(x)/x) | me
 linearize(sqrt(x), 4, 4.1) | linearize(sin(x), 0) | linearize(abs(x), 0) | newton(x^2 - 2, 1) | newton(cos(x) = x, 1) | newton(x^3 - 2x + 2, 0) | newton(x^2 - 4x + 1, 2) | newton(x^2 - 2, 1, 99)
 lhopital((1 - cos(x))/x^2, x, 0) | lhopital(x*ln(x), x, 0, right) | lhopital((1 + 1/x)^x, x, inf) | lhopital(x^2/e^x, x, inf) | lhopital((x + 3)/(x + 1), x, 0) | limit(x*sin(1/x), x, inf) | solve(diff(x*e^x) = 0) | solve(2x*ln(x) + x = 0)
 solve(abs(x^2 - 2x) = 3) | solve(ln(x^2 - 3x) = 1) | solve(sin(x^2 - x) = 1/2) | solve(abs(x^3 - x) = 0) | solve(cbrt(x^2 - 2x) = 2) | solve(abs(x/(x + 1)) = 2) | factor(x^2*e^x + x*e^x) | factor(2x*sin(x) - sin(x))
+integrate(x^2 + 1/x) | integrate(sqrt(x)*(x - 1)) | integrate(x*e^x) | integrate(e^x*sin(x)) | integrate(1/(x^2 - 1)) | integrate(tan(x)) | integrate(sin(x)^2) | integrate(e^(-x^2)) | integrate(x^3*sqrt(x^2 + 1)) | integrate(abs(x)) | integrate(5)
+integrate(x^2, 0, 3) | integrate(abs(x^2 - 4x + 3), 0, 4) | integrate(1/x^2, -1, 1) | integrate(sqrt(4 - x^2), -2, 2) | integrate(1/(x^2 + 1), 0, inf) | integrate(x^2, 3, 0) | integrate(ln(x)/x, 1, e)
+usub(2x*cos(x^2), x^2) | usub(x*sqrt(x + 1), x + 1) | usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2) | usub(cos(x^2), x^2) | usub(x, 3)
+areabetween(x + 2, x^2) | areabetween(x^3, x) | areabetween(sin(x), cos(x), 0, pi) | areabetween(x, x + 1) | areabetween(x^2, 0, 0, 3)
+avgvalue(x^2, 0, 3) | avgvalue(sin(x), 0, 2pi) | avgvalue(1/x, -1, 1) | avgvalue(x, 2, 2)
+fromslope(2x, 1, 5) | fromslope(1/x, 1, 2) | fromslope(1/x, 0, 2) | fromslope(e^(-x^2), 0, 1)
+diffint(cos(t^3), t, 0, x^2) | diffint(e^(t^2), t, x, 4) | diffint(1/t, t, x, 2x)
+solve(atan(x^2 + 1)*ln(sin(x)) = cos(x))
 """
 
 #: (typed, right, form, tolerance)
 MATH_ANSWERS = [
+    *((a, "x^3 + C", "general") for a in ("x^3 + c", "x^3 + K", "x^3 + 5 + C", "x^3 - 2C", "x^3", "x^3 + 5", "x^3 + C*x", "3x^2 + C", "C", "x^3 + C + D", "y = x^3 + c", "x = 2", "1/0", "(x^3, C)")),
+    *((a, "ln(abs(x)) + C", "general") for a in ("ln|5x| + C", "ln(x) + C", "ln(abs(x))", "2ln(x) + C")),
+    ("sin(x)^2 + C", "-cos(x)^2 + C", "general"), ("-cos(2x)/2 + C", "sin(x)^2 + C", "general"), ("a*x^2/2 + C", "a*x^2/2 + C", "general"), ("x^2", "x^2", "general"),
     ("asin(sqrt(3)/2)", "pi/3", "simplest"), ("asin(sin(3pi/4))", "pi/4", "simplest"), ("cos(asin(8/17))", "15/17", "simplest"), ("asin(1/3)", "asin(1/3)", "simplest"), ("x = asin(1/2)", "x = pi/6", "simplest"),
     ("sin(pi/7)", "sin(pi/7)", "simplest"), ("tan(acos(x))", "sqrt(1 - x^2)/x", "simplest"), ("sqrt(1 - x^2)/x", "tan(acos(x))", "simplest"), ("pi - asin(1/3)", "pi - asin(1/3)", "simplest"),
     ("x = pi/3 + 2pi n or x = 5pi/3 + 2pi n", "x = 2pi*n - pi/3 or x = 2pi*n + pi/3"),

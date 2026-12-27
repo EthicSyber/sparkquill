@@ -10,8 +10,8 @@ from math import ceil, comb, floor, lcm
 
 from ..errors import MathDomainError, MathLimitError, MathUnsolvedError
 from . import algebra as al
-from .expr import (HALF, ONE, PI, ZERO, Expr, add, div, evalf, expand, fn, is_int, is_num, letters, mul, neg, num, power, split_coef, sub, subs, sym,
-                   terms_of, tree_of, walk)
+from .expr import (HALF, ONE, PI, ZERO, Expr, add, div, evalf, expand, fn, has, is_int, is_num, letters, mul, neg, num, power, split_coef, sub, subs,
+                   sym, terms_of, tree_of, walk)
 from .syntax import to_text
 
 CIRCULAR = ("sin", "cos", "tan")
@@ -404,6 +404,8 @@ def _zeros(p: Expr, angle: Expr, x: str, out: al.Solutions, depth: int) -> list[
                 j = n
             else:
                 front.append(g)
+        if any(has(g, x) for g in front):
+            raise MathUnsolvedError("Another function of the angle is in the way.")
         terms[i, j] = add(terms.get((i, j), ZERO), mul(*front))
     degree = max(i + j for i, j in terms)
     if degree == 1 and (0, 0) in terms:

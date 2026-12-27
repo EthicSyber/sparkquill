@@ -6,6 +6,7 @@
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
 import { Q, absBig, gcdBig } from './rational.js';
 import { NEG_INF, asFraction, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges, simplify, size } from './algebra.js';
+import { diff } from './calculus.js';
 import {
   INF,
   PI,
@@ -533,6 +534,7 @@ export function inForm(t, form) {
   if (form === 'scientific') return isScientific(t);
   if (form === 'split') return isSplit(t) && (['group', 'seq', 'or'].includes(t[0]) || isApart(t));
   if (form === 'joined') return isJoined(t);
+  if (form === 'general') return terms(t).some((x) => same(x, ['sym', 'C']));
   return form !== 'factored' || isFactored(t);
 }
 
@@ -545,12 +547,28 @@ const NAMED =
   /^\s*[fghFGH]\s*(?:\^\s*\(?\s*-\s*1\s*\)?|\u207b\u00b9)?\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:\/[0-9]+)?|[fgh]\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:\/[0-9]+)?)\s*\))\s*\)\s*=(?!=)/;
 const unnamed = (text) => (typeof text === 'string' ? text.replace(NAMED, '') : text);
 
+/**
+ * Two antiderivatives: `right` when their slopes agree and the typed one has a constant of any name, `form` without one.
+ * So `ln(5x) + c` is `ln(x) + C`.
+ */
+function general(got, want) {
+  const reads = [got, want].map((t) => read(lower(t)));
+  if (reads.some((r) => r.kind !== 'values' || r.data.length !== 1)) return 'wrong';
+  const [a, b] = reads.map((r) => r.data[0]);
+  const names = letters(sub(b, sym('c')));
+  const extra = letters(a).filter((n) => !names.includes(n));
+  if (extra.length > 1 || names.some((x) => !sameValue(diff(a, x), diff(b, x)))) return 'wrong';
+  if (!extra.length) return 'form';
+  return letters(diff(a, extra[0])).length ? 'wrong' : 'right';
+}
+
 /** `right`, `form` or `wrong`. Throws a MathSyntaxError when `typed` can't be read. */
 export function checkAnswer(typed, accepted, form = 'any', tolerance = 0) {
   const want = parse(unnamed(accepted));
   let got = parse(unnamed(typed), undefined, { thousands: !wantsList(want) });
   if (!hasCapital(want)) got = lower(got);
   try {
+    if (form === 'general') return general(got, want);
     if (!matches(read(got), read(want), tolerance)) return 'wrong';
     return inForm(got, form) ? 'right' : 'form';
   } catch (err) {
@@ -584,6 +602,7 @@ const NOT_YET = {
   scientific: 'is not in scientific notation',
   split: 'can still be taken apart',
   joined: 'is not written as one function',
+  general: 'needs + C',
 };
 
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */

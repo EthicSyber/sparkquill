@@ -161,6 +161,7 @@ FORM_NOTES = {
     "scientific": "That is equal to the answer, but it is not in scientific notation yet.",
     "split": "That is equal to the answer, but it can still be taken apart.",
     "joined": "That is equal to the answer, but it is not written as one function yet.",
+    "general": "That is one answer, but there are more, and one letter covers them all: + C.",
 }
 
 

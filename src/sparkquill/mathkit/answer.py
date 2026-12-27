@@ -19,13 +19,14 @@ from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
 from .algebra import NEG_INF, _size, as_fraction, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges, simplify
+from .calculus import diff
 from .expr import (INF, PI, Expr, div, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
                    sub, sym, tree_of, walk)
 from .syntax import parse
 from .trig import INVERSE
 
 #: How an answer has to be written: any way, or in one of these forms.
-FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined")
+FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined", "general")
 
 
 def _lone(t) -> str | None:
@@ -563,6 +564,8 @@ def in_form(t, form: str) -> bool:
         return _is_split(t) and (t[0] in ("group", "seq", "or") or _is_apart(t))
     if form == "joined":
         return _is_joined(t)
+    if form == "general":
+        return ("sym", "C") in _terms(t)
     return True
 
 
@@ -586,6 +589,22 @@ def _wants_list(t) -> bool:
 _NAMED = re.compile(r"^\s*[fghFGH]\s*(?:\^\s*\(?\s*-\s*1\s*\)?|\u207b\u00b9)?\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:/[0-9]+)?|[fgh]\s*\(\s*(?:[a-z]|-?\s*[0-9.]+(?:/[0-9]+)?)\s*\))\s*\)\s*=(?!=)")
 
 
+def _general(got, want) -> str:
+    """Two antiderivatives: ``right`` when their slopes agree and the typed one has a constant of any name, ``form`` without one.
+
+    So ``ln(5x) + c`` is ``ln(x) + C``.
+    """
+    reads = [_read(_lower(t)) for t in (got, want)]
+    if any(r.kind != "values" or len(r.data) != 1 for r in reads):
+        return "wrong"
+    a, b = reads[0].data[0], reads[1].data[0]
+    names = letters(sub(b, sym("c")))
+    extra = [n for n in letters(a) if n not in names]
+    if len(extra) > 1 or any(not same_value(diff(a, x), diff(b, x)) for x in names):
+        return "wrong"
+    return "right" if extra and not letters(diff(a, extra[0])) else "wrong" if extra else "form"
+
+
 def check_answer(typed: str, accepted: str, form: str = "any", tolerance: float = 0) -> str:
     """``right``, ``form`` or ``wrong``. Raises :class:`MathSyntaxError` when ``typed`` can't be read."""
     typed, accepted = _NAMED.sub("", typed), _NAMED.sub("", accepted)
@@ -594,6 +613,8 @@ def check_answer(typed: str, accepted: str, form: str = "any", tolerance: float 
     if not _has_capital(want):
         got = _lower(got)
     try:
+        if form == "general":
+            return _general(got, want)
         if not _same(_read(got), _read(want), tolerance):
             return "wrong"
         return "right" if in_form(got, form) else "form"
@@ -627,7 +648,7 @@ def answer_problem(accepted: str, form: str = "any") -> str | None:
         _read(t)
         if form != "any" and not in_form(t, form):
             return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",
-                    "scientific": "is not in scientific notation", "split": "can still be taken apart", "joined": "is not written as one function"}[form]
+                    "scientific": "is not in scientific notation", "split": "can still be taken apart", "joined": "is not written as one function", "general": "needs + C"}[form]
     except MathError as err:
         return "can't be read as math: " + err.message
     return None

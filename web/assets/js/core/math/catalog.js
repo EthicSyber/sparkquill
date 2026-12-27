@@ -667,6 +667,51 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "usub",
+    "call": "usub(expression, part, from, to)",
+    "topic": "Calculus",
+    "about": "Integration by substitution, with a new letter for one part.",
+    "example": "usub(2x*cos(x^2), x^2)",
+    "least": 1,
+    "most": 4
+  },
+  {
+    "name": "areabetween",
+    "call": "areabetween(expression, expression, from, to)",
+    "topic": "Calculus",
+    "about": "The area between two curves. Without ends, from their first crossing to the last.",
+    "example": "areabetween(x + 2, x^2)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "avgvalue",
+    "call": "avgvalue(expression, from, to)",
+    "topic": "Calculus",
+    "about": "How high a function is on average.",
+    "example": "avgvalue(x^2, 0, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "fromslope",
+    "call": "fromslope(derivative, at, value)",
+    "topic": "Calculus",
+    "about": "The function with this derivative and this value at a place.",
+    "example": "fromslope(2x, 1, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "diffint",
+    "call": "diffint(expression, letter, from, to)",
+    "topic": "Calculus",
+    "about": "The derivative of an integral with a letter in its limits.",
+    "example": "diffint(sin(t^2), t, 0, x)",
+    "least": 4,
+    "most": 4
+  },
+  {
     "name": "nint",
     "call": "nint(expression, from, to)",
     "topic": "Calculus",

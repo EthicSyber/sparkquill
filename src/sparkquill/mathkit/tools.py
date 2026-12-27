@@ -18,6 +18,7 @@ from . import conics
 from . import calculus as ca
 from . import derivatives as de
 from . import shape as sh
+from . import integrals as it
 from . import limits as li
 from . import matrix as mx
 from . import numbers as nt
@@ -1493,10 +1494,32 @@ def t_integrate(e, x=None, a=None, b=None):
         x, a, b = None, x, a
     name = _of(e, x)
     if a is None:
-        f = ca.integrate(e, name)
-        return Answer(("add", *(tree_of(f)[1:] if tree_of(f)[0] == "add" else (tree_of(f),)), ("sym", "C")), note="C is any number.")
-    out, f = ca.definite(e, name, _expr(a), _expr(b))
-    return Answer(out, [("Find an antiderivative.", tree_of(f)), (f"Take its value at {b} minus its value at {a}.", tree_of(out))])
+        return Answer(*it.antiderivative(e, name))
+    return Answer(*it.definite(e, name, _expr(a), _expr(b)))
+
+
+def t_usub(e, u=None, a=None, b=None):
+    if (a is None) != (b is None):
+        raise MathSyntaxError("Give both limits or none.", hint="An example: usub(2x*cos(x^2), x^2, 0, 2).")
+    return Answer(*it.substitution(_expr(e), *(None if v is None else _expr(v) for v in (u, a, b))))
+
+
+def t_areabetween(f, g, a=None, b=None):
+    if (a is None) != (b is None):
+        raise MathSyntaxError("Give both ends or none.", hint="An example: areabetween(x + 2, x^2, -1, 2).")
+    return Answer(*it.area_between(*(None if v is None else _expr(v) for v in (f, g, a, b))))
+
+
+def t_avgvalue(e, a, b):
+    return Answer(*it.average_value(_expr(e), _expr(a), _expr(b)))
+
+
+def t_fromslope(e, at, value):
+    return Answer(*it.from_slope(_expr(e), _expr(at), _expr(value)))
+
+
+def t_diffint(e, x, a, b):
+    return Answer(*it.slope_of_integral(_expr(e), _letter(x), _expr(a), _expr(b)))
 
 
 def t_nint(e, a, b):
@@ -2286,6 +2309,11 @@ TOOLS = (
     _t(3, "roots(z, order)", "All square roots, cube roots and so on, complex ones included.", "roots(8i, 3)", t_roots, 2),
     _t(4, "diff(expression, letter, times)", "The derivative, rule by rule.", "diff(x^2*sin(x))", t_diff, 1, 3),
     _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
+    _t(4, "usub(expression, part, from, to)", "Integration by substitution, with a new letter for one part.", "usub(2x*cos(x^2), x^2)", t_usub, 1, 4),
+    _t(4, "areabetween(expression, expression, from, to)", "The area between two curves. Without ends, from their first crossing to the last.", "areabetween(x + 2, x^2)", t_areabetween, 2, 4),
+    _t(4, "avgvalue(expression, from, to)", "How high a function is on average.", "avgvalue(x^2, 0, 3)", t_avgvalue, 3),
+    _t(4, "fromslope(derivative, at, value)", "The function with this derivative and this value at a place.", "fromslope(2x, 1, 5)", t_fromslope, 3),
+    _t(4, "diffint(expression, letter, from, to)", "The derivative of an integral with a letter in its limits.", "diffint(sin(t^2), t, 0, x)", t_diffint, 4),
     _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),
     _t(4, "limit(expression, letter, value, side)", "What it gets close to.", "limit(sin(x)/x, x, 0)", t_limit, 2, 4),
     _t(4, "near(expression, value)", "A table of the values close to a place, from both sides.", "near(sin(x)/x, 0)", t_near, 2),

@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.51.0] - 2026-12-27
+
+### Added
+
+- **Calculus, unit 3: integrals**, with 14 lessons, CA30 to CA43: the way back from a slope to its function, the rules in reverse, finding C, areas out of thin rectangles, the integral sign, cutting, flipping and mirroring, the area that grows, the fundamental theorem, substitution with and without limits, areas between curves, average values, rates that add up, and a review.
+- **Integrals**, a deck of 69 questions with typed answers, 56 more questions in the lesson quiz, and 15 achievements.
+- **Endless integrals**: twenty kinds of questions with new numbers on every run, on the site and with `sparkquill generate integrals`.
+- `integrate` shows its steps: which rule it uses, what u is, how the parts are chosen, and what the two limits give. It also solves many more integrals.
+- **New math tools about integrals**: `usub` substitutes the part you choose, `areabetween` finds where two curves cross and adds up the areas, `avgvalue` finds the average height of a curve, `fromslope` finds a function from its slope and one value, and `diffint` takes the derivative of an integral with x in its limits.
+- **A new form for typed answers, `general`**, for questions about antiderivatives. Every way to write the answer counts, with any letter for the constant, and somebody who forgets the + C is told so and gets another try. The deck builder has it, too.
+- Integrals you type are drawn with the integral sign and its limits.
+
+### Fixed
+
+- `integrate` could take many seconds before it gave up on an integral. Now it takes less than one.
+- `solve` stopped with a crash instead of a message when a sine or cosine was multiplied by another function of the same angle, as in `atan(x^2 + 1)*ln(sin(x)) = cos(x)`.
+
 ## [2.50.0] - 2026-12-27
 
 ### Added
@@ -2775,7 +2792,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...HEAD
+[2.51.0]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...v2.51.0
 [2.50.0]: https://github.com/EthicSyber/sparkquill/compare/v2.49.0...v2.50.0
 [2.49.0]: https://github.com/EthicSyber/sparkquill/compare/v2.48.0...v2.49.0
 [2.48.0]: https://github.com/EthicSyber/sparkquill/compare/v2.47.0...v2.48.0

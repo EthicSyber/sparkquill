@@ -23,7 +23,7 @@ const slopeOf = (e, x) => simplify(diff(e, x));
 const said = (words) => [words, null];
 
 /** A product as it stands, without the factors that are 1. */
-function times(...trees) {
+export function times(...trees) {
   const left = trees.filter((t) => !(t[0] === 'num' && t[1] === '1'));
   if (!left.length) return ['num', '1'];
   return left.length === 1 ? left[0] : ['mul', ...left];
@@ -33,7 +33,7 @@ const summed = (trees) => (trees.length === 1 ? trees[0] : ['add', ...trees]);
 const factorsOf = (e) => (e.kind === '*' ? e.args : [e]);
 
 /** A sum of powers written with exponents only: `x^(1/2) + 3x^(-2)`. */
-function powerTree(e) {
+export function powerTree(e) {
   const out = writtenTerms(e).map((t) => {
     const [c, rest] = splitCoef(t);
     const size = treeOf(num(c.sign < 0 ? c.neg() : c));
@@ -45,14 +45,14 @@ function powerTree(e) {
 }
 
 /** A number, or a number times a power of `x`. */
-function isPower(e, x) {
+export function isPower(e, x) {
   const [, rest] = splitCoef(e);
   if (!has(rest, x)) return true;
   const fs = factorsOf(rest).filter((f) => has(f, x));
   return fs.length === 1 && (fs[0].kind === 's' || (fs[0].kind === '^' && fs[0].args[0].kind === 's' && isNum(fs[0].args[1])));
 }
 
-const hasEasyExponents = (e, x) =>
+export const hasEasyExponents = (e, x) =>
   writtenTerms(e)
     .flatMap(factorsOf)
     .every((f) => !(f.kind === '^' && f.args[0].key === x) || (isInt(f.args[1]) && f.args[1].q.sign > 0));
@@ -168,7 +168,7 @@ function bothPlaces(e, x) {
 }
 
 /** Ends the steps with the value, if they don't already. */
-function finish(steps, out) {
+export function finish(steps, out) {
   const last = steps.at(-1)?.[1];
   return last && toText(last) === say(out) ? steps : [...steps, ['Tidy up.', treeOf(out)]];
 }

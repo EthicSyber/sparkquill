@@ -4,7 +4,7 @@ summary: "How fast, and how much? Two questions, a few short rules, and the math
 project: rockets, cooling coffee, and the shape of everything that moves
 school: Mathematics
 order: 105
-decks: [derivatives, derivatives-at-work]
+decks: [derivatives, derivatives-at-work, integrals]
 quiz: calculus-quiz
 tags: [calculus]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 Do the practice problems on paper. Derivatives are like scales on a piano: after fifty of them, your hand knows the way, and your head is free for the real question.
 
-The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits.
+The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves.
 
-After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives) and [Endless hills and valleys](/decks/generate:extremes) have new functions on every run, and in the [Derivatives](/decks/derivatives) and [Derivatives at work](/decks/derivatives-at-work) decks you type your answers.
+After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes) and [Endless integrals](/decks/generate:integrals) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work) and [Integrals](/decks/integrals) decks you type your answers.
 
 ## The path
 
@@ -70,6 +70,25 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 | CA28 | One more is worth it until cost and income grow equally fast |
 | CA29 | One picture is behind it all |
 
+### Unit 3: Integrals
+
+| Lesson | The new idea |
+|---|---|
+| CA30 | There's a way back from a slope, and it ends in + C |
+| CA31 | Every rule for derivatives can be read backwards |
+| CA32 | One known value picks one curve out of the family |
+| CA33 | Thin rectangles close in on a curved area |
+| CA34 | An integral is a sum of thin strips, with a sign |
+| CA35 | Cut, flip and fold before you work anything out |
+| CA36 | An area grows as fast as the curve is high |
+| CA37 | Two values of an antiderivative replace all the rectangles |
+| CA38 | A new letter undoes the chain rule |
+| CA39 | New letter, new limits, and no way back |
+| CA40 | A strip between two curves is upper minus lower |
+| CA41 | An average is an area, leveled out |
+| CA42 | A rate, added up, is a change |
+| CA43 | How fast and how much undo each other |
+
 ### What comes next
 
-Unit 3 answers the second question, how much: areas, and the surprising way back from a slope to its function. Then come series and equations about change.
+Unit 4 brings more ways to integrate, for products and fractions, and puts integrals to work on volumes and lengths. Then come series and equations about change.

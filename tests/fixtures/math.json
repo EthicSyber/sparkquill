@@ -6,7 +6,8 @@
     "factored",
     "scientific",
     "split",
-    "joined"
+    "joined",
+    "general"
   ],
   "run": [
     {
@@ -1546,16 +1547,177 @@
     {
       "line": "integrate(x*e^x)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(x e^{x}\\right)",
+        "typed": "\\int x e^{x} \\, dx",
         "text": "x*e^x - e^x + C",
         "tex": "x e^{x} - e^{x} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = e^x. So f' = 1 and g = e^x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*e^x - integrate(e^x, x)",
+            "tex": "x e^{x} - \\int e^{x} \\, dx"
+          },
+          {
+            "say": "The derivative of e^x is e^x, so this is the way back.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*e^x - e^x",
+            "tex": "x e^{x} - e^{x}"
+          }
+        ],
         "note": "C is any number."
+      }
+    },
+    {
+      "line": "usub(2x*cos(x^2), x^2)",
+      "result": {
+        "typed": "\\operatorname{usub}\\left(2x \\cos\\left(x^{2}\\right), x^{2}\\right)",
+        "text": "sin(x^2) + C",
+        "tex": "\\sin\\left(x^{2}\\right) + C",
+        "steps": [
+          {
+            "say": "Substitute u = x^2. Its derivative gives du = 2x*dx.",
+            "text": "integrate(cos(u), u)",
+            "tex": "\\int \\cos\\left(u\\right) \\, du"
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u), so this is the way back.",
+            "text": "sin(u)",
+            "tex": "\\sin\\left(u\\right)"
+          },
+          {
+            "say": "Put x^2 back in for u.",
+            "text": "sin(x^2)",
+            "tex": "\\sin\\left(x^{2}\\right)"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "areabetween(x + 2, x^2)",
+      "result": {
+        "typed": "\\operatorname{areabetween}\\left(x + 2, x^{2}\\right)",
+        "text": "9/2",
+        "tex": "\\frac{9}{2}",
+        "decimal": "4.5",
+        "steps": [
+          {
+            "say": "The curves cross at these places:",
+            "text": "-1, 2",
+            "tex": "-1,\\; 2"
+          },
+          {
+            "say": "From -1 to 2, x + 2 is above x^2. Integrate the upper one minus the lower one, -x^2 + x + 2.",
+            "text": "9/2",
+            "tex": "\\frac{9}{2}"
+          }
+        ],
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "on top",
+            "area"
+          ],
+          "rows": [
+            [
+              "-1",
+              "2",
+              "x + 2",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "avgvalue(x^2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{avgvalue}\\left(x^{2}, 0, 3\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Integrate from one end to the other.",
+            "text": "integrate(x^2, x, 0, 3) = 9",
+            "tex": "\\int_{0}^{3} x^{2} \\, dx = 9"
+          },
+          {
+            "say": "Divide by the width, 3.",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "The function has exactly this value at x = sqrt(3)."
+      }
+    },
+    {
+      "line": "fromslope(2x, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{fromslope}\\left(2x, 1, 5\\right)",
+        "text": "x^2 + 4",
+        "tex": "x^{2} + 4",
+        "steps": [
+          {
+            "say": "Every function with this derivative looks like this:",
+            "text": "x^2 + C",
+            "tex": "x^{2} + C"
+          },
+          {
+            "say": "At x = 1, it has to be 5.",
+            "text": "1 + C = 5",
+            "tex": "1 + C = 5"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 4",
+            "tex": "C = 4"
+          },
+          {
+            "say": "Put it in.",
+            "text": "x^2 + 4",
+            "tex": "x^{2} + 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diffint(sin(t^2), t, 0, x)",
+      "result": {
+        "typed": "\\operatorname{diffint}\\left(\\sin\\left(t^{2}\\right), t, 0, x\\right)",
+        "text": "sin(x^2)",
+        "tex": "\\sin\\left(x^{2}\\right)",
+        "steps": [
+          {
+            "say": "Call an antiderivative of sin(t^2) F. The integral is F(x) - F(0)."
+          },
+          {
+            "say": "F' is the function itself. Put x into it.",
+            "text": "sin(x^2)",
+            "tex": "\\sin\\left(x^{2}\\right)"
+          },
+          {
+            "say": "The lower limit 0 doesn't change, so F(0) is only a number, and its derivative is 0."
+          },
+          {
+            "say": "Tidy up.",
+            "text": "sin(x^2)",
+            "tex": "\\sin\\left(x^{2}\\right)"
+          }
+        ],
+        "note": "No antiderivative was needed."
       }
     },
     {
       "line": "nint(e^(-x^2), -inf, inf)",
       "result": {
-        "typed": "\\operatorname{nint}\\left(e^{-x^{2}}, -\\infty, \\infty\\right)",
+        "typed": "\\int_{-\\infty}^{\\infty} e^{-x^{2}} \\, dx",
         "text": "1.772453851",
         "tex": "1.772453851"
       }
@@ -6114,9 +6276,29 @@
     {
       "line": "integrate(x*e^x)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(x e^{x}\\right)",
+        "typed": "\\int x e^{x} \\, dx",
         "text": "x*e^x - e^x + C",
         "tex": "x e^{x} - e^{x} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = e^x. So f' = 1 and g = e^x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*e^x - integrate(e^x, x)",
+            "tex": "x e^{x} - \\int e^{x} \\, dx"
+          },
+          {
+            "say": "The derivative of e^x is e^x, so this is the way back.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*e^x - e^x",
+            "tex": "x e^{x} - e^{x}"
+          }
+        ],
         "note": "C is any number."
       }
     },
@@ -9491,7 +9673,7 @@
     {
       "line": "integrate(x^4, x, 0, 43)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(x^{4}, x, 0, 43\\right)",
+        "typed": "\\int_{0}^{43} x^{4} \\, dx",
         "text": "147008443/5",
         "tex": "\\frac{147008443}{5}",
         "decimal": "29401688.6",
@@ -9502,7 +9684,10 @@
             "tex": "\\frac{x^{5}}{5}"
           },
           {
-            "say": "Take its value at 43 minus its value at 0.",
+            "say": "Put in the limits: at x = 43 it is 147008443/5, and at x = 0 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
             "text": "147008443/5",
             "tex": "\\frac{147008443}{5}"
           }
@@ -9512,7 +9697,7 @@
     {
       "line": "integrate(7x^4 - 5x^3, x, 27, 43)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(7x^{4} - 5x^{3}, x, 27, 43\\right)",
+        "typed": "\\int_{27}^{43} \\left(7x^{4} - 5x^{3}\\right) \\, dx",
         "text": "910570752/5",
         "tex": "\\frac{910570752}{5}",
         "decimal": "182114150.4",
@@ -9523,7 +9708,10 @@
             "tex": "\\frac{7x^{5}}{5} - \\frac{5x^{4}}{4}"
           },
           {
-            "say": "Take its value at 43 minus its value at 27.",
+            "say": "Put in the limits: at x = 43 it is 4030766379/20, and at x = 27 it is 388483371/20."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
             "text": "910570752/5",
             "tex": "\\frac{910570752}{5}"
           }
@@ -9533,7 +9721,7 @@
     {
       "line": "integrate(x^9, x, -430, 43)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(x^{9}, x, -430, 43\\right)",
+        "typed": "\\int_{-430}^{43} x^{9} \\, dx",
         "text": "-216114823111231007686715751/10",
         "tex": "-\\frac{216114823111231007686715751}{10}",
         "decimal": "-2.161148231e25",
@@ -9544,7 +9732,10 @@
             "tex": "\\frac{x^{10}}{10}"
           },
           {
-            "say": "Take its value at 43 minus its value at -430.",
+            "say": "Put in the limits: at x = 43 it is 21611482313284249/10, and at x = -430 it is 21611482313284249000000000."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
             "text": "-216114823111231007686715751/10",
             "tex": "-\\frac{216114823111231007686715751}{10}"
           }
@@ -9554,7 +9745,7 @@
     {
       "line": "integrate(e^x, x, 0, 30)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(e^{x}, x, 0, 30\\right)",
+        "typed": "\\int_{0}^{30} e^{x} \\, dx",
         "text": "e^30 - 1",
         "tex": "e^{30} - 1",
         "decimal": "10686474580000",
@@ -9565,7 +9756,10 @@
             "tex": "e^{x}"
           },
           {
-            "say": "Take its value at 30 minus its value at 0.",
+            "say": "Put in the limits: at x = 30 it is e^30, and at x = 0 it is 1."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
             "text": "e^30 - 1",
             "tex": "e^{30} - 1"
           }
@@ -9575,7 +9769,7 @@
     {
       "line": "integrate(1/x, x, 1, 10^6)",
       "result": {
-        "typed": "\\operatorname{integrate}\\left(\\frac{1}{x}, x, 1, 10^{6}\\right)",
+        "typed": "\\int_{1}^{10^{6}} \\frac{1}{x} \\, dx",
         "text": "ln(1000000)",
         "tex": "\\ln\\left(1000000\\right)",
         "decimal": "13.81551056",
@@ -9586,7 +9780,10 @@
             "tex": "\\ln\\left(\\left|x\\right|\\right)"
           },
           {
-            "say": "Take its value at 1000000 minus its value at 1.",
+            "say": "Put in the limits: at x = 1000000 it is ln(1000000), and at x = 1 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
             "text": "ln(1000000)",
             "tex": "\\ln\\left(1000000\\right)"
           }
@@ -46275,9 +46472,1116 @@
         "text": "sin(x)(2x - 1)",
         "tex": "\\sin\\left(x\\right) \\left(2x - 1\\right)"
       }
+    },
+    {
+      "line": "integrate(x^2 + 1/x)",
+      "result": {
+        "typed": "\\int \\left(x^{2} + \\frac{1}{x}\\right) \\, dx",
+        "text": "x^3/3 + ln(abs(x)) + C",
+        "tex": "\\frac{x^{3}}{3} + \\ln\\left(\\left|x\\right|\\right) + C",
+        "steps": [
+          {
+            "say": "Write it with exponents.",
+            "text": "x^2 + x^(-1)",
+            "tex": "x^{2} + x^{-1}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent. But 1/x comes from a logarithm, because the derivative of ln(abs(x)) is 1/x.",
+            "text": "x^3/3 + ln(abs(x))",
+            "tex": "\\frac{x^{3}}{3} + \\ln\\left(\\left|x\\right|\\right)"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(sqrt(x)*(x - 1))",
+      "result": {
+        "typed": "\\int \\sqrt{x} \\left(x - 1\\right) \\, dx",
+        "text": "2x^2*sqrt(x)/5 - 2x*sqrt(x)/3 + C",
+        "tex": "\\frac{2x^{2} \\sqrt{x}}{5} - \\frac{2x \\sqrt{x}}{3} + C",
+        "steps": [
+          {
+            "say": "Multiply out.",
+            "text": "x*sqrt(x) - sqrt(x)",
+            "tex": "x \\sqrt{x} - \\sqrt{x}"
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(3/2) - x^(1/2)",
+            "tex": "x^{\\frac{3}{2}} - x^{\\frac{1}{2}}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "2x^2*sqrt(x)/5 - 2x*sqrt(x)/3",
+            "tex": "\\frac{2x^{2} \\sqrt{x}}{5} - \\frac{2x \\sqrt{x}}{3}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(x*e^x)",
+      "result": {
+        "typed": "\\int x e^{x} \\, dx",
+        "text": "x*e^x - e^x + C",
+        "tex": "x e^{x} - e^{x} + C",
+        "steps": [
+          {
+            "say": "Read this as f*g' with f = x and g' = e^x. So f' = 1 and g = e^x."
+          },
+          {
+            "say": "Integration by parts gives f*g minus the integral of f'*g:",
+            "text": "x*e^x - integrate(e^x, x)",
+            "tex": "x e^{x} - \\int e^{x} \\, dx"
+          },
+          {
+            "say": "The derivative of e^x is e^x, so this is the way back.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Put it together.",
+            "text": "x*e^x - e^x",
+            "tex": "x e^{x} - e^{x}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(e^x*sin(x))",
+      "result": {
+        "typed": "\\int e^{x} \\sin\\left(x\\right) \\, dx",
+        "text": "e^x*(sin(x) - cos(x))/2 + C",
+        "tex": "\\frac{e^{x} \\left(\\sin\\left(x\\right) - \\cos\\left(x\\right)\\right)}{2} + C",
+        "steps": [
+          {
+            "say": "Integration by parts, done twice, brings the same integral back. Solve for it.",
+            "text": "e^x*(sin(x) - cos(x))/2",
+            "tex": "\\frac{e^{x} \\left(\\sin\\left(x\\right) - \\cos\\left(x\\right)\\right)}{2}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(1/(x^2 - 1))",
+      "result": {
+        "typed": "\\int \\frac{1}{x^{2} - 1} \\, dx",
+        "text": "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C",
+        "tex": "\\frac{\\ln\\left(\\left|x - 1\\right|\\right)}{2} - \\frac{\\ln\\left(\\left|x + 1\\right|\\right)}{2} + C",
+        "steps": [
+          {
+            "say": "Take the fraction apart into simpler ones.",
+            "text": "1/(2(x - 1)) - 1/(2(x + 1))",
+            "tex": "\\frac{1}{2 \\left(x - 1\\right)} - \\frac{1}{2 \\left(x + 1\\right)}"
+          },
+          {
+            "say": "Go term by term.",
+            "text": "ln(abs(x - 1))/2 - ln(abs(x + 1))/2",
+            "tex": "\\frac{\\ln\\left(\\left|x - 1\\right|\\right)}{2} - \\frac{\\ln\\left(\\left|x + 1\\right|\\right)}{2}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(tan(x))",
+      "result": {
+        "typed": "\\int \\tan\\left(x\\right) \\, dx",
+        "text": "-ln(abs(cos(x))) + C",
+        "tex": "-\\ln\\left(\\left|\\cos\\left(x\\right)\\right|\\right) + C",
+        "steps": [
+          {
+            "say": "The derivative of -ln(abs(cos(x))) is tan(x), so this is the way back.",
+            "text": "-ln(abs(cos(x)))",
+            "tex": "-\\ln\\left(\\left|\\cos\\left(x\\right)\\right|\\right)"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(sin(x)^2)",
+      "result": {
+        "typed": "\\int \\sin^{2}\\left(x\\right) \\, dx",
+        "text": "x/2 - sin(2x)/4 + C",
+        "tex": "\\frac{x}{2} - \\frac{\\sin\\left(2x\\right)}{4} + C",
+        "steps": [
+          {
+            "say": "Write it as a sum of waves, without products.",
+            "text": "1/2 - cos(2x)/2",
+            "tex": "\\frac{1}{2} - \\frac{\\cos\\left(2x\\right)}{2}"
+          },
+          {
+            "say": "Go term by term. 1/2 becomes x/2."
+          },
+          {
+            "say": "Inside is u = 2x. An antiderivative of cos(u) is sin(u)."
+          },
+          {
+            "say": "The slope of the inside is 2, so divide by 2.",
+            "text": "sin(2x)/2",
+            "tex": "\\frac{\\sin\\left(2x\\right)}{2}"
+          },
+          {
+            "say": "The factor -1/2 in front stays.",
+            "text": "-sin(2x)/4",
+            "tex": "-\\frac{\\sin\\left(2x\\right)}{4}"
+          },
+          {
+            "say": "Put the terms together.",
+            "text": "x/2 - sin(2x)/4",
+            "tex": "\\frac{x}{2} - \\frac{\\sin\\left(2x\\right)}{4}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(e^(-x^2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find this integral in exact form.",
+        "hint": "With two limits, nint gives it as a decimal."
+      }
+    },
+    {
+      "line": "integrate(x^3*sqrt(x^2 + 1))",
+      "result": {
+        "typed": "\\int x^{3} \\sqrt{x^{2} + 1} \\, dx",
+        "text": "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C",
+        "tex": "\\frac{\\left(x^{2} + 1\\right)^{\\frac{5}{2}}}{5} - \\frac{\\left(x^{2} + 1\\right)^{\\frac{3}{2}}}{3} + C",
+        "steps": [
+          {
+            "say": "Substitute u = x^2 + 1. Its derivative gives du = 2x*dx.",
+            "text": "integrate(u*sqrt(u)/2 - sqrt(u)/2, u)",
+            "tex": "\\int \\left(\\frac{u \\sqrt{u}}{2} - \\frac{\\sqrt{u}}{2}\\right) \\, du"
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "(1/2)*u^(3/2) - (1/2)*u^(1/2)",
+            "tex": "\\frac{1}{2}u^{\\frac{3}{2}} - \\frac{1}{2}u^{\\frac{1}{2}}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "u^2*sqrt(u)/5 - u*sqrt(u)/3",
+            "tex": "\\frac{u^{2} \\sqrt{u}}{5} - \\frac{u \\sqrt{u}}{3}"
+          },
+          {
+            "say": "Put x^2 + 1 back in for u.",
+            "text": "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3",
+            "tex": "\\frac{\\left(x^{2} + 1\\right)^{\\frac{5}{2}}}{5} - \\frac{\\left(x^{2} + 1\\right)^{\\frac{3}{2}}}{3}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(abs(x))",
+      "result": {
+        "typed": "\\int \\left|x\\right| \\, dx",
+        "text": "x*abs(x)/2 + C",
+        "tex": "\\frac{x \\left|x\\right|}{2} + C",
+        "steps": [
+          {
+            "say": "The derivative of x*abs(x)/2 is abs(x), so this is the way back.",
+            "text": "x*abs(x)/2",
+            "tex": "\\frac{x \\left|x\\right|}{2}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(5)",
+      "result": {
+        "typed": "\\int 5 \\, dx",
+        "text": "5x + C",
+        "tex": "5x + C",
+        "steps": [
+          {
+            "say": "5 is the slope of a straight line.",
+            "text": "5x",
+            "tex": "5x"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "integrate(x^2, 0, 3)",
+      "result": {
+        "typed": "\\int_{0}^{3} x^{2} \\, dx",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Find an antiderivative.",
+            "text": "x^3/3",
+            "tex": "\\frac{x^{3}}{3}"
+          },
+          {
+            "say": "Put in the limits: at x = 3 it is 9, and at x = 0 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "9",
+            "tex": "9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(abs(x^2 - 4x + 3), 0, 4)",
+      "result": {
+        "typed": "\\int_{0}^{4} \\left|x^{2} - 4x + 3\\right| \\, dx",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Split it where the inside of the absolute value is 0:",
+            "text": "1, 3",
+            "tex": "1,\\; 3"
+          },
+          {
+            "say": "From 0 to 1 it is x^2 - 4x + 3, which gives:",
+            "text": "4/3",
+            "tex": "\\frac{4}{3}"
+          },
+          {
+            "say": "From 1 to 3 it is -x^2 + 4x - 3, which gives:",
+            "text": "4/3",
+            "tex": "\\frac{4}{3}"
+          },
+          {
+            "say": "From 3 to 4 it is x^2 - 4x + 3, which gives:",
+            "text": "4/3",
+            "tex": "\\frac{4}{3}"
+          },
+          {
+            "say": "Add the parts.",
+            "text": "4",
+            "tex": "4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(1/x^2, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function has no value somewhere between the limits, so this integral does not exist.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "integrate(sqrt(4 - x^2), -2, 2)",
+      "result": {
+        "typed": "\\int_{-2}^{2} \\sqrt{4 - x^{2}} \\, dx",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "Find an antiderivative.",
+            "text": "x*sqrt(4 - x^2)/2 + 2asin(x/2)",
+            "tex": "\\frac{x \\sqrt{4 - x^{2}}}{2} + 2 \\sin^{-1}\\left(\\frac{x}{2}\\right)"
+          },
+          {
+            "say": "Put in the limits: at x = 2 it is pi, and at x = -2 it is -pi."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(1/(x^2 + 1), 0, inf)",
+      "result": {
+        "typed": "\\int_{0}^{\\infty} \\frac{1}{x^{2} + 1} \\, dx",
+        "text": "pi/2",
+        "tex": "\\frac{\\pi}{2}",
+        "decimal": "1.570796327",
+        "steps": [
+          {
+            "say": "Find an antiderivative.",
+            "text": "atan(x)",
+            "tex": "\\tan^{-1}\\left(x\\right)"
+          },
+          {
+            "say": "Put in the limits: toward x = inf it goes to pi/2, and at x = 0 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "pi/2",
+            "tex": "\\frac{\\pi}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(x^2, 3, 0)",
+      "result": {
+        "typed": "\\int_{3}^{0} x^{2} \\, dx",
+        "text": "-9",
+        "tex": "-9",
+        "steps": [
+          {
+            "say": "Find an antiderivative.",
+            "text": "x^3/3",
+            "tex": "\\frac{x^{3}}{3}"
+          },
+          {
+            "say": "Put in the limits: at x = 0 it is 0, and at x = 3 it is 9."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "-9",
+            "tex": "-9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "integrate(ln(x)/x, 1, e)",
+      "result": {
+        "typed": "\\int_{1}^{e} \\frac{\\ln\\left(x\\right)}{x} \\, dx",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "Substitute u = ln(x). Its derivative gives du = dx/x.",
+            "text": "integrate(u, u)",
+            "tex": "\\int u \\, du"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "u^2/2",
+            "tex": "\\frac{u^{2}}{2}"
+          },
+          {
+            "say": "Put ln(x) back in for u.",
+            "text": "ln(x)^2/2",
+            "tex": "\\frac{\\ln^{2}\\left(x\\right)}{2}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "ln(x)^2/2",
+            "tex": "\\frac{\\ln^{2}\\left(x\\right)}{2}"
+          },
+          {
+            "say": "Put in the limits: at x = e it is 1/2, and at x = 1 it is 0."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "usub(2x*cos(x^2), x^2)",
+      "result": {
+        "typed": "\\operatorname{usub}\\left(2x \\cos\\left(x^{2}\\right), x^{2}\\right)",
+        "text": "sin(x^2) + C",
+        "tex": "\\sin\\left(x^{2}\\right) + C",
+        "steps": [
+          {
+            "say": "Substitute u = x^2. Its derivative gives du = 2x*dx.",
+            "text": "integrate(cos(u), u)",
+            "tex": "\\int \\cos\\left(u\\right) \\, du"
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u), so this is the way back.",
+            "text": "sin(u)",
+            "tex": "\\sin\\left(u\\right)"
+          },
+          {
+            "say": "Put x^2 back in for u.",
+            "text": "sin(x^2)",
+            "tex": "\\sin\\left(x^{2}\\right)"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "usub(x*sqrt(x + 1), x + 1)",
+      "result": {
+        "typed": "\\operatorname{usub}\\left(x \\sqrt{x + 1}, x + 1\\right)",
+        "text": "2(x + 1)^(5/2)/5 - 2(x + 1)^(3/2)/3 + C",
+        "tex": "\\frac{2 \\left(x + 1\\right)^{\\frac{5}{2}}}{5} - \\frac{2 \\left(x + 1\\right)^{\\frac{3}{2}}}{3} + C",
+        "steps": [
+          {
+            "say": "Substitute u = x + 1. Its derivative gives du = dx.",
+            "text": "integrate(u*sqrt(u) - sqrt(u), u)",
+            "tex": "\\int \\left(u \\sqrt{u} - \\sqrt{u}\\right) \\, du"
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "u^(3/2) - u^(1/2)",
+            "tex": "u^{\\frac{3}{2}} - u^{\\frac{1}{2}}"
+          },
+          {
+            "say": "Go term by term. The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "2u^2*sqrt(u)/5 - 2u*sqrt(u)/3",
+            "tex": "\\frac{2u^{2} \\sqrt{u}}{5} - \\frac{2u \\sqrt{u}}{3}"
+          },
+          {
+            "say": "Put x + 1 back in for u.",
+            "text": "2(x + 1)^(5/2)/5 - 2(x + 1)^(3/2)/3",
+            "tex": "\\frac{2 \\left(x + 1\\right)^{\\frac{5}{2}}}{5} - \\frac{2 \\left(x + 1\\right)^{\\frac{3}{2}}}{3}"
+          }
+        ],
+        "note": "C is any number."
+      }
+    },
+    {
+      "line": "usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{usub}\\left(2x \\sqrt{x^{2} + 5}, x^{2} + 5, 0, 2\\right)",
+        "text": "18 - 10sqrt(5)/3",
+        "tex": "18 - \\frac{10 \\sqrt{5}}{3}",
+        "decimal": "10.54644008",
+        "steps": [
+          {
+            "say": "Substitute u = x^2 + 5. Its derivative gives du = 2x*dx.",
+            "text": "integrate(sqrt(u), u)",
+            "tex": "\\int \\sqrt{u} \\, du"
+          },
+          {
+            "say": "The limits change, too: x = 0 gives u = 5, and x = 2 gives u = 9.",
+            "text": "integrate(sqrt(u), u, 5, 9)",
+            "tex": "\\int_{5}^{9} \\sqrt{u} \\, du"
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "u^(1/2)",
+            "tex": "u^{\\frac{1}{2}}"
+          },
+          {
+            "say": "The exponent gets 1 bigger, and then you divide by the new exponent.",
+            "text": "2u*sqrt(u)/3",
+            "tex": "\\frac{2u \\sqrt{u}}{3}"
+          },
+          {
+            "say": "This is an antiderivative:",
+            "text": "2u*sqrt(u)/3",
+            "tex": "\\frac{2u \\sqrt{u}}{3}"
+          },
+          {
+            "say": "Put in the limits: at u = 9 it is 18, and at u = 5 it is 10sqrt(5)/3."
+          },
+          {
+            "say": "Subtract the value at the lower limit from the one at the upper limit.",
+            "text": "18 - 10sqrt(5)/3",
+            "tex": "18 - \\frac{10 \\sqrt{5}}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "usub(cos(x^2), x^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "With u = x^2, there is still an x left.",
+        "hint": "Try another part."
+      }
+    },
+    {
+      "line": "usub(x, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The new letter has to stand for something with x in it.",
+        "hint": "An example: usub(2x*cos(x^2), x^2)."
+      }
+    },
+    {
+      "line": "areabetween(x + 2, x^2)",
+      "result": {
+        "typed": "\\operatorname{areabetween}\\left(x + 2, x^{2}\\right)",
+        "text": "9/2",
+        "tex": "\\frac{9}{2}",
+        "decimal": "4.5",
+        "steps": [
+          {
+            "say": "The curves cross at these places:",
+            "text": "-1, 2",
+            "tex": "-1,\\; 2"
+          },
+          {
+            "say": "From -1 to 2, x + 2 is above x^2. Integrate the upper one minus the lower one, -x^2 + x + 2.",
+            "text": "9/2",
+            "tex": "\\frac{9}{2}"
+          }
+        ],
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "on top",
+            "area"
+          ],
+          "rows": [
+            [
+              "-1",
+              "2",
+              "x + 2",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "areabetween(x^3, x)",
+      "result": {
+        "typed": "\\operatorname{areabetween}\\left(x^{3}, x\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The curves cross at these places:",
+            "text": "-1, 0, 1",
+            "tex": "-1,\\; 0,\\; 1"
+          },
+          {
+            "say": "From -1 to 0, x^3 is above x. Integrate the upper one minus the lower one, x^3 - x.",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "From 0 to 1, x is above x^3. Integrate the upper one minus the lower one, x - x^3.",
+            "text": "1/4",
+            "tex": "\\frac{1}{4}"
+          },
+          {
+            "say": "Add the parts.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "The integral of x^3 - x counts what is below as negative, so it is 0.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "on top",
+            "area"
+          ],
+          "rows": [
+            [
+              "-1",
+              "0",
+              "x^3",
+              "1/4"
+            ],
+            [
+              "0",
+              "1",
+              "x",
+              "1/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "areabetween(sin(x), cos(x), 0, pi)",
+      "result": {
+        "typed": "\\operatorname{areabetween}\\left(\\sin\\left(x\\right), \\cos\\left(x\\right), 0, \\pi\\right)",
+        "text": "2sqrt(2)",
+        "tex": "2 \\sqrt{2}",
+        "decimal": "2.828427125",
+        "steps": [
+          {
+            "say": "The curves cross at these places:",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          },
+          {
+            "say": "From 0 to pi/4, cos(x) is above sin(x). Integrate the upper one minus the lower one, cos(x) - sin(x).",
+            "text": "sqrt(2) - 1",
+            "tex": "\\sqrt{2} - 1"
+          },
+          {
+            "say": "From pi/4 to pi, sin(x) is above cos(x). Integrate the upper one minus the lower one, sin(x) - cos(x).",
+            "text": "1 + sqrt(2)",
+            "tex": "1 + \\sqrt{2}"
+          },
+          {
+            "say": "Add the parts.",
+            "text": "2sqrt(2)",
+            "tex": "2 \\sqrt{2}"
+          }
+        ],
+        "note": "The integral of sin(x) - cos(x) counts what is below as negative, so it is 2.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "on top",
+            "area"
+          ],
+          "rows": [
+            [
+              "0",
+              "pi/4",
+              "cos(x)",
+              "sqrt(2) - 1"
+            ],
+            [
+              "pi/4",
+              "pi",
+              "sin(x)",
+              "1 + sqrt(2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "areabetween(x, x + 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curves don't enclose anything between two crossings.",
+        "hint": "Give the two ends: areabetween(x^2, 0, 0, 3)."
+      }
+    },
+    {
+      "line": "areabetween(x^2, 0, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{areabetween}\\left(x^{2}, 0, 0, 3\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "From 0 to 3, x^2 is above the x-axis. Integrate the upper one minus the lower one, x^2.",
+            "text": "9",
+            "tex": "9"
+          }
+        ],
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "on top",
+            "area"
+          ],
+          "rows": [
+            [
+              "0",
+              "3",
+              "x^2",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "avgvalue(x^2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{avgvalue}\\left(x^{2}, 0, 3\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Integrate from one end to the other.",
+            "text": "integrate(x^2, x, 0, 3) = 9",
+            "tex": "\\int_{0}^{3} x^{2} \\, dx = 9"
+          },
+          {
+            "say": "Divide by the width, 3.",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "The function has exactly this value at x = sqrt(3)."
+      }
+    },
+    {
+      "line": "avgvalue(sin(x), 0, 2pi)",
+      "result": {
+        "typed": "\\operatorname{avgvalue}\\left(\\sin\\left(x\\right), 0, 2 \\pi\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Integrate from one end to the other.",
+            "text": "integrate(sin(x), x, 0, 2pi) = 0",
+            "tex": "\\int_{0}^{2 \\pi} \\sin\\left(x\\right) \\, dx = 0"
+          },
+          {
+            "say": "Divide by the width, 2pi.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "The function has exactly this value at x = 0 and pi and 2pi."
+      }
+    },
+    {
+      "line": "avgvalue(1/x, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function has no value somewhere between the limits, so this integral does not exist.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "avgvalue(x, 2, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two ends have to be different numbers.",
+        "hint": "An example: avgvalue(x^2, 0, 3)."
+      }
+    },
+    {
+      "line": "fromslope(2x, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{fromslope}\\left(2x, 1, 5\\right)",
+        "text": "x^2 + 4",
+        "tex": "x^{2} + 4",
+        "steps": [
+          {
+            "say": "Every function with this derivative looks like this:",
+            "text": "x^2 + C",
+            "tex": "x^{2} + C"
+          },
+          {
+            "say": "At x = 1, it has to be 5.",
+            "text": "1 + C = 5",
+            "tex": "1 + C = 5"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 4",
+            "tex": "C = 4"
+          },
+          {
+            "say": "Put it in.",
+            "text": "x^2 + 4",
+            "tex": "x^{2} + 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromslope(1/x, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{fromslope}\\left(\\frac{1}{x}, 1, 2\\right)",
+        "text": "ln(abs(x)) + 2",
+        "tex": "\\ln\\left(\\left|x\\right|\\right) + 2",
+        "steps": [
+          {
+            "say": "Every function with this derivative looks like this:",
+            "text": "ln(abs(x)) + C",
+            "tex": "\\ln\\left(\\left|x\\right|\\right) + C"
+          },
+          {
+            "say": "At x = 1, it has to be 2.",
+            "text": "0 + C = 2",
+            "tex": "0 + C = 2"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 2",
+            "tex": "C = 2"
+          },
+          {
+            "say": "Put it in.",
+            "text": "ln(abs(x)) + 2",
+            "tex": "\\ln\\left(\\left|x\\right|\\right) + 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromslope(1/x, 0, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The logarithm of 0 is not defined: it needs a number above zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fromslope(e^(-x^2), 0, 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find this integral in exact form.",
+        "hint": "With two limits, nint gives it as a decimal."
+      }
+    },
+    {
+      "line": "diffint(cos(t^3), t, 0, x^2)",
+      "result": {
+        "typed": "\\operatorname{diffint}\\left(\\cos\\left(t^{3}\\right), t, 0, x^{2}\\right)",
+        "text": "2x*cos(x^6)",
+        "tex": "2x \\cos\\left(x^{6}\\right)",
+        "steps": [
+          {
+            "say": "Call an antiderivative of cos(t^3) F. The integral is F(x^2) - F(0)."
+          },
+          {
+            "say": "F' is the function itself. Put x^2 into it, and multiply by the derivative of x^2, the chain rule.",
+            "text": "cos(x^6)(2x)",
+            "tex": "\\cos\\left(x^{6}\\right) \\cdot 2x"
+          },
+          {
+            "say": "The lower limit 0 doesn't change, so F(0) is only a number, and its derivative is 0."
+          },
+          {
+            "say": "Tidy up.",
+            "text": "2x*cos(x^6)",
+            "tex": "2x \\cos\\left(x^{6}\\right)"
+          }
+        ],
+        "note": "No antiderivative was needed."
+      }
+    },
+    {
+      "line": "diffint(e^(t^2), t, x, 4)",
+      "result": {
+        "typed": "\\operatorname{diffint}\\left(e^{t^{2}}, t, x, 4\\right)",
+        "text": "-e^(x^2)",
+        "tex": "-e^{x^{2}}",
+        "steps": [
+          {
+            "say": "Call an antiderivative of e^(t^2) F. The integral is F(4) - F(x)."
+          },
+          {
+            "say": "The lower limit has a letter, too, so the same for x is subtracted.",
+            "text": "-e^(x^2)",
+            "tex": "-e^{x^{2}}"
+          }
+        ],
+        "note": "No antiderivative was needed."
+      }
+    },
+    {
+      "line": "diffint(1/t, t, x, 2x)",
+      "result": {
+        "typed": "\\operatorname{diffint}\\left(\\frac{1}{t}, t, x, 2x\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Call an antiderivative of 1/t F. The integral is F(2x) - F(x)."
+          },
+          {
+            "say": "F' is the function itself. Put 2x into it, and multiply by the derivative of 2x, the chain rule.",
+            "text": "(1/(2x))*2",
+            "tex": "\\frac{1}{2x} \\cdot 2"
+          },
+          {
+            "say": "The lower limit has a letter, too, so the same for x is subtracted.",
+            "text": "-1/x",
+            "tex": "-\\frac{1}{x}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "No antiderivative was needed."
+      }
+    },
+    {
+      "line": "solve(atan(x^2 + 1)*ln(sin(x)) = cos(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
     }
   ],
   "answers": [
+    {
+      "call": [
+        "x^3 + c",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x^3 + K",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x^3 + 5 + C",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x^3 - 2C",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x^3",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x^3 + 5",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "x^3 + C*x",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "3x^2 + C",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "C",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x^3 + C + D",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "y = x^3 + c",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x = 2",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "1/0",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "(x^3, C)",
+        "x^3 + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "ln|5x| + C",
+        "ln(abs(x)) + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "ln(x) + C",
+        "ln(abs(x)) + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "ln(abs(x))",
+        "ln(abs(x)) + C",
+        "general"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "2ln(x) + C",
+        "ln(abs(x)) + C",
+        "general"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "sin(x)^2 + C",
+        "-cos(x)^2 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "-cos(2x)/2 + C",
+        "sin(x)^2 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "a*x^2/2 + C",
+        "a*x^2/2 + C",
+        "general"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x^2",
+        "x^2",
+        "general"
+      ],
+      "result": "form"
+    },
     {
       "call": [
         "asin(sqrt(3)/2)",

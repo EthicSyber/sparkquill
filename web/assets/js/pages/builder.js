@@ -52,6 +52,7 @@ const FORM_LABEL = {
   scientific: 'Scientific notation',
   split: 'Taken apart',
   joined: 'One function',
+  general: 'With + C',
 };
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',

@@ -584,6 +584,18 @@ function texName(name) {
   return at < 0 ? out : `${out}_{${name.slice(at + 1)}}`;
 }
 
+const namesIn = (t) => (t[0] === 'sym' ? [t[1]] : t.filter(Array.isArray).flatMap(namesIn));
+
+/** The integral sign, if it is clear which letter runs. */
+function texIntegral(args) {
+  const names = new Set(namesIn(args[0]));
+  let name = args[1]?.[0] === 'sym' ? args[1][1] : '';
+  if (args.length % 2) name = names.has('x') || !names.size ? 'x' : names.size === 1 ? [...names][0] : '';
+  if (!name || args.length > 4) return '';
+  const limits = args.length > 2 ? `_{${toTex(args.at(-2))}}^{${toTex(args.at(-1))}}` : '';
+  return `\\int${limits} ${texWrap(args[0], 8)} \\, d${texName(name)}`;
+}
+
 function texCall(name, args) {
   const [a, b] = args;
   if (name === 'sqrt') return `\\sqrt{${toTex(a)}}`;
@@ -595,6 +607,8 @@ function texCall(name, args) {
   if (name === 'factorial') return `${texWrap(a, 11)}!`;
   if (name === 'log' && args.length === 2) return `\\log_{${toTex(b)}}\\left(${toTex(a)}\\right)`;
   if (FUNCTION_NAME.test(name)) return `${name[0]}${name.length > 1 ? '^{-1}' : ''}\\left(${args.map(toTex).join(', ')}\\right)`; // a line of math defines it
+  const made = name === 'integrate' || name === 'nint' ? texIntegral(args) : '';
+  if (made) return made;
   const head =
     { asin: '\\sin^{-1}', acos: '\\cos^{-1}', atan: '\\tan^{-1}' }[name] ||
     (TEX_FN.includes(name) ? `\\${name}` : `\\operatorname{${name.replaceAll('_', '')}}`);

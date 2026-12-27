@@ -47097,48 +47097,3237 @@
       "explanation": "Marginal revenue equals marginal cost: $`-2x + 70 = 4`$."
     },
     {
-      "id": "angle-letter-t-9e37e917",
+      "id": "int-poly-t-9e37e917",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 26`$",
+      "prompt": "What is this integral?\n\n$`\\int (9x^2 + 10x + 9) \\, dx`$",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "3x^3 + 5x^2 + 9x + C"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 26`$. Add $`26`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{9}{3}x^3`$."
     },
     {
-      "id": "angle-letter-t-3c6f62c8",
+      "id": "int-poly-t-3c6f62c8",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 133) + (2x + 17) = 180`$",
+      "prompt": "What is this integral?\n\n$`\\int (-12x^2 - 8x + 6) \\, dx`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "-4x^3 - 4x^2 + 6x + C"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`-\\frac{12}{3}x^3`$."
     },
     {
-      "id": "angle-letter-t-daa6dc79",
+      "id": "int-poly-t-daa6dc79",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 6x - 73`$",
+      "prompt": "What is this integral?\n\n$`\\int (6x^2 - 8x - 4) \\, dx`$",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "2x^3 - 4x^2 - 4x + C"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = 4x - 73`$. Add $`73`$ to both sides: $`80 = 4x`$. So $`x = 20`$."
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{6}{3}x^3`$."
     },
     {
-      "id": "angle-letter-t-78de562a",
+      "id": "int-poly-t-78de562a",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 30`$",
+      "prompt": "What is this integral?\n\n$`\\int (9x^2 - 8x + 4) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3x^3 - 4x^2 + 4x + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{9}{3}x^3`$."
+    },
+    {
+      "id": "int-poly-c-9e37e917",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (9x^2 + 10x + 9) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x^3 + 10x^2 + 9x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 + 5x + 9 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x^3 + 10x^2 + 9x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^3 + 5x^2 + 9x + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{9}{3}x^3`$."
+    },
+    {
+      "id": "int-poly-c-3c6f62c8",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (-12x^2 - 8x + 6) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24x - 8 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4x^2 - 4x + 6 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4x^3 - 4x^2 + 6x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12x^3 - 8x^2 + 6x + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`-\\frac{12}{3}x^3`$."
+    },
+    {
+      "id": "int-poly-c-daa6dc79",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (6x^2 - 8x - 4) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x^3 - 8x^2 - 4x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x^3 - 4x^2 - 4x + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^3 - 8x^2 - 4x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x^2 - 4x - 4 + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{6}{3}x^3`$."
+    },
+    {
+      "id": "int-poly-c-78de562a",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (9x^2 - 8x + 4) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x^3 - 4x^2 + 4x + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x^2 - 4x + 4 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9x^3 - 8x^2 + 4x + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x^3 - 8x^2 + 4x + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: $`\\frac{9}{3}x^3`$."
+    },
+    {
+      "id": "int-power-t-9e37e978",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{2}{x^3} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`2x^{-3}`$. The exponent becomes $`-2`$, and you divide by that."
+    },
+    {
+      "id": "int-power-t-3c6f6329",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{25}{x^6} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-5/x^5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`25x^{-6}`$. The exponent becomes $`-5`$, and you divide by that."
+    },
+    {
+      "id": "int-power-t-daa6dcda",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{4}{x^5} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/x^4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`4x^{-5}`$. The exponent becomes $`-4`$, and you divide by that."
+    },
+    {
+      "id": "int-power-t-78de568b",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{20}{x^6} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-4/x^5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`20x^{-6}`$. The exponent becomes $`-5`$, and you divide by that."
+    },
+    {
+      "id": "int-power-c-9e37e978",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{2}{x^3} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{6}{x^4} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{2}{x^2} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{x^2} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{x^4} + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`2x^{-3}`$. The exponent becomes $`-2`$, and you divide by that."
+    },
+    {
+      "id": "int-power-c-3c6f6329",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{25}{x^6} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{150}{x^7} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{5}{x^5} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{25}{x^7} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{x^5} + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`25x^{-6}`$. The exponent becomes $`-5`$, and you divide by that."
+    },
+    {
+      "id": "int-power-c-daa6dcda",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{4}{x^5} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{x^4} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{20}{x^6} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{x^4} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{4}{x^4} + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`4x^{-5}`$. The exponent becomes $`-4`$, and you divide by that."
+    },
+    {
+      "id": "int-power-c-78de568b",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\frac{20}{x^6} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{4}{x^5} + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{x^5} + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4}{x^7} + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{120}{x^7} + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "It's $`20x^{-6}`$. The exponent becomes $`-5`$, and you divide by that."
+    },
+    {
+      "id": "int-known-t-9e37e9d9",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (6e^x + 8x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "6e^x + 4x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`8x`$ becomes $`4x^2`$."
+    },
+    {
+      "id": "int-known-t-3c6f638a",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (4e^x + 8x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "4e^x + 4x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`8x`$ becomes $`4x^2`$."
+    },
+    {
+      "id": "int-known-t-daa6dd3b",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (4e^x + 10x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "4e^x + 5x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`10x`$ becomes $`5x^2`$."
+    },
+    {
+      "id": "int-known-t-78de56ec",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int (7e^x + 6x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "7e^x + 3x^2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`6x`$ becomes $`3x^2`$."
+    },
+    {
+      "id": "int-known-c-9e37e9d9",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (6e^x + 8x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6xe^x + 4x^2 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6e^x + 8x^2 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6e^x + 8 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6e^x + 4x^2 + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`8x`$ becomes $`4x^2`$."
+    },
+    {
+      "id": "int-known-c-3c6f638a",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (4e^x + 8x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4e^x + 4x^2 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4e^x + 8 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4xe^x + 4x^2 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4e^x + 8x^2 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`8x`$ becomes $`4x^2`$."
+    },
+    {
+      "id": "int-known-c-daa6dd3b",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (4e^x + 10x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4e^x + 5x^2 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4xe^x + 5x^2 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4e^x + 10 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4e^x + 10x^2 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`10x`$ becomes $`5x^2`$."
+    },
+    {
+      "id": "int-known-c-78de56ec",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int (7e^x + 6x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7e^x + 6x^2 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7xe^x + 3x^2 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7e^x + 3x^2 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7e^x + 6 + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`e^x`$ stays as it is, and $`6x`$ becomes $`3x^2`$."
+    },
+    {
+      "id": "int-start-t-9e37ea3a",
+      "type": "command",
+      "prompt": "What is $`F(3)`$?\n\n$`F'(x) = 6x + 1, \\qquad F(1) = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = 3x^2 + x + C`$. From $`F(1) = 9`$ you get $`C = 5`$. Then put in $`3`$."
+    },
+    {
+      "id": "int-start-t-3c6f63eb",
+      "type": "command",
+      "prompt": "What is $`F(2)`$?\n\n$`F'(x) = -2x + 3, \\qquad F(-1) = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = -x^2 + 3x + C`$. From $`F(-1) = 8`$ you get $`C = 12`$. Then put in $`2`$."
+    },
+    {
+      "id": "int-start-t-daa6dd9c",
+      "type": "command",
+      "prompt": "What is $`F(-2)`$?\n\n$`F'(x) = -6x + 5, \\qquad F(-3) = -5`$",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = -3x^2 + 5x + C`$. From $`F(-3) = -5`$ you get $`C = 37`$. Then put in $`-2`$."
+    },
+    {
+      "id": "int-start-t-78de574d",
+      "type": "command",
+      "prompt": "What is $`F(2)`$?\n\n$`F'(x) = 2x + 4, \\qquad F(-1) = -3`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = x^2 + 4x + C`$. From $`F(-1) = -3`$ you get $`C = 0`$. Then put in $`2`$."
+    },
+    {
+      "id": "int-start-c-9e37ea3a",
+      "type": "multiple-choice",
+      "prompt": "What is $`F(3)`$?\n\n$`F'(x) = 6x + 1, \\qquad F(1) = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = 3x^2 + x + C`$. From $`F(1) = 9`$ you get $`C = 5`$. Then put in $`3`$."
+    },
+    {
+      "id": "int-start-c-3c6f63eb",
+      "type": "multiple-choice",
+      "prompt": "What is $`F(2)`$?\n\n$`F'(x) = -2x + 3, \\qquad F(-1) = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = -x^2 + 3x + C`$. From $`F(-1) = 8`$ you get $`C = 12`$. Then put in $`2`$."
+    },
+    {
+      "id": "int-start-c-daa6dd9c",
+      "type": "multiple-choice",
+      "prompt": "What is $`F(-2)`$?\n\n$`F'(x) = -6x + 5, \\qquad F(-3) = -5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = -3x^2 + 5x + C`$. From $`F(-3) = -5`$ you get $`C = 37`$. Then put in $`-2`$."
+    },
+    {
+      "id": "int-start-c-78de574d",
+      "type": "multiple-choice",
+      "prompt": "What is $`F(2)`$?\n\n$`F'(x) = 2x + 4, \\qquad F(-1) = -3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Finding C",
+      "difficulty": "entry",
+      "explanation": "First the family, $`F(x) = x^2 + 4x + C`$. From $`F(-1) = -3`$ you get $`C = 0`$. Then put in $`2`$."
+    },
+    {
+      "id": "int-fall-t-9e37ea9b",
+      "type": "command",
+      "prompt": "A ball is thrown up from a height of 60 m, at 20 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 20`$ and the height is $`-5t^2 + 20t + 60 = -5(t - 6)(t + 2)`$."
+    },
+    {
+      "id": "int-fall-t-3c6f644c",
+      "type": "command",
+      "prompt": "A ball is thrown up from a height of 50 m, at 15 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 15`$ and the height is $`-5t^2 + 15t + 50 = -5(t - 5)(t + 2)`$."
+    },
+    {
+      "id": "int-fall-t-daa6ddfd",
+      "type": "command",
+      "prompt": "A ball is thrown up from a height of 20 m, at 15 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 15`$ and the height is $`-5t^2 + 15t + 20 = -5(t - 4)(t + 1)`$."
+    },
+    {
+      "id": "int-fall-t-78de57ae",
+      "type": "command",
+      "prompt": "A ball is thrown up from a height of 120 m, at 10 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 10`$ and the height is $`-5t^2 + 10t + 120 = -5(t - 6)(t + 4)`$."
+    },
+    {
+      "id": "int-fall-c-9e37ea9b",
+      "type": "multiple-choice",
+      "prompt": "A ball is thrown up from a height of 60 m, at 20 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 20`$ and the height is $`-5t^2 + 20t + 60 = -5(t - 6)(t + 2)`$."
+    },
+    {
+      "id": "int-fall-c-3c6f644c",
+      "type": "multiple-choice",
+      "prompt": "A ball is thrown up from a height of 50 m, at 15 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 15`$ and the height is $`-5t^2 + 15t + 50 = -5(t - 5)(t + 2)`$."
+    },
+    {
+      "id": "int-fall-c-daa6ddfd",
+      "type": "multiple-choice",
+      "prompt": "A ball is thrown up from a height of 20 m, at 15 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 15`$ and the height is $`-5t^2 + 15t + 20 = -5(t - 4)(t + 1)`$."
+    },
+    {
+      "id": "int-fall-c-78de57ae",
+      "type": "multiple-choice",
+      "prompt": "A ball is thrown up from a height of 120 m, at 10 m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Finding C",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`-10t + 10`$ and the height is $`-5t^2 + 10t + 120 = -5(t - 6)(t + 4)`$."
+    },
+    {
+      "id": "int-strips-t-9e37eafc",
+      "type": "command",
+      "prompt": "Cut the area under this curve from 0 to 4 into 4 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`5 + 6 + 9 + 14`$."
+    },
+    {
+      "id": "int-strips-t-3c6f64ad",
+      "type": "command",
+      "prompt": "Cut the area under this curve from 0 to 3 into 3 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`4 + 5 + 8`$."
+    },
+    {
+      "id": "int-strips-t-daa6de5e",
+      "type": "command",
+      "prompt": "Cut the area under this curve from 0 to 5 into 5 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`1 + 2 + 5 + 10 + 17`$."
+    },
+    {
+      "id": "int-strips-t-78de580f",
+      "type": "command",
+      "prompt": "Cut the area under this curve from 0 to 6 into 6 strips. Each rectangle is as high as the curve at its right end. How large are they together?\n\n$`y = x^2 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "109"
+      ],
+      "match": "math",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`4 + 7 + 12 + 19 + 28 + 39`$."
+    },
+    {
+      "id": "int-strips-c-9e37eafc",
+      "type": "multiple-choice",
+      "prompt": "Cut the area under this curve from 0 to 4 into 4 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`5 + 6 + 9 + 14`$."
+    },
+    {
+      "id": "int-strips-c-3c6f64ad",
+      "type": "multiple-choice",
+      "prompt": "Cut the area under this curve from 0 to 3 into 3 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`4 + 5 + 8`$."
+    },
+    {
+      "id": "int-strips-c-daa6de5e",
+      "type": "multiple-choice",
+      "prompt": "Cut the area under this curve from 0 to 5 into 5 strips. Each rectangle is as high as the curve at its left end. How large are they together?\n\n$`y = x^2 + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`61`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`1 + 2 + 5 + 10 + 17`$."
+    },
+    {
+      "id": "int-strips-c-78de580f",
+      "type": "multiple-choice",
+      "prompt": "Cut the area under this curve from 0 to 6 into 6 strips. Each rectangle is as high as the curve at its right end. How large are they together?\n\n$`y = x^2 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`109`$"
+        },
+        {
+          "id": "B",
+          "text": "$`112`$"
+        },
+        {
+          "id": "C",
+          "text": "$`108`$"
+        },
+        {
+          "id": "D",
+          "text": "$`106`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rectangles",
+      "difficulty": "entry",
+      "explanation": "Each strip is 1 wide, so add the heights: $`4 + 7 + 12 + 19 + 28 + 39`$."
+    },
+    {
+      "id": "int-cut-t-9e37eb5d",
+      "type": "command",
+      "prompt": "What is $`\\int_{8}^{5} f(x) \\, dx`$?\n\n$`\\int_{1}^{5} f(x) \\, dx = 5, \\qquad \\int_{1}^{8} f(x) \\, dx = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`1`$ to $`5`$ and from $`5`$ to $`8`$ make the whole, so the second one is $`-7`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-cut-t-3c6f650e",
+      "type": "command",
+      "prompt": "What is $`\\int_{2}^{0} f(x) \\, dx`$?\n\n$`\\int_{-3}^{0} f(x) \\, dx = -7, \\qquad \\int_{-3}^{2} f(x) \\, dx = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-3`$ to $`0`$ and from $`0`$ to $`2`$ make the whole, so the second one is $`13`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-cut-t-daa6debf",
+      "type": "command",
+      "prompt": "What is $`\\int_{1}^{2} f(x) \\, dx`$?\n\n$`\\int_{-2}^{1} f(x) \\, dx = -3, \\qquad \\int_{-2}^{2} f(x) \\, dx = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-2`$ to $`1`$ and from $`1`$ to $`2`$ make the whole, so the second one is $`9`$."
+    },
+    {
+      "id": "int-cut-t-78de5870",
+      "type": "command",
+      "prompt": "What is $`\\int_{4}^{0} f(x) \\, dx`$?\n\n$`\\int_{-1}^{0} f(x) \\, dx = 9, \\qquad \\int_{-1}^{4} f(x) \\, dx = -3`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-1`$ to $`0`$ and from $`0`$ to $`4`$ make the whole, so the second one is $`-12`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-cut-c-9e37eb5d",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{8}^{5} f(x) \\, dx`$?\n\n$`\\int_{1}^{5} f(x) \\, dx = 5, \\qquad \\int_{1}^{8} f(x) \\, dx = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`1`$ to $`5`$ and from $`5`$ to $`8`$ make the whole, so the second one is $`-7`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-cut-c-3c6f650e",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{2}^{0} f(x) \\, dx`$?\n\n$`\\int_{-3}^{0} f(x) \\, dx = -7, \\qquad \\int_{-3}^{2} f(x) \\, dx = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-3`$ to $`0`$ and from $`0`$ to $`2`$ make the whole, so the second one is $`13`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-cut-c-daa6debf",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{1}^{2} f(x) \\, dx`$?\n\n$`\\int_{-2}^{1} f(x) \\, dx = -3, \\qquad \\int_{-2}^{2} f(x) \\, dx = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-2`$ to $`1`$ and from $`1`$ to $`2`$ make the whole, so the second one is $`9`$."
+    },
+    {
+      "id": "int-cut-c-78de5870",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{4}^{0} f(x) \\, dx`$?\n\n$`\\int_{-1}^{0} f(x) \\, dx = 9, \\qquad \\int_{-1}^{4} f(x) \\, dx = -3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The parts from $`-1`$ to $`0`$ and from $`0`$ to $`4`$ make the whole, so the second one is $`-12`$. Swapped limits change the sign."
+    },
+    {
+      "id": "int-multiple-t-9e37ebbe",
+      "type": "command",
+      "prompt": "What is $`\\int_{-2}^{3} (2f(x) + 8) \\, dx`$?\n\n$`\\int_{-2}^{3} f(x) \\, dx = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 8 makes a rectangle that is 5 wide: $`2 \\cdot 1 + 8 \\cdot 5`$."
+    },
+    {
+      "id": "int-multiple-t-3c6f656f",
+      "type": "command",
+      "prompt": "What is $`\\int_{-3}^{-1} (2f(x) + 1) \\, dx`$?\n\n$`\\int_{-3}^{-1} f(x) \\, dx = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 1 makes a rectangle that is 2 wide: $`2 \\cdot 5 + 1 \\cdot 2`$."
+    },
+    {
+      "id": "int-multiple-t-daa6df20",
+      "type": "command",
+      "prompt": "What is $`\\int_{-3}^{3} (2f(x) + 9) \\, dx`$?\n\n$`\\int_{-3}^{3} f(x) \\, dx = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "62"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 9 makes a rectangle that is 6 wide: $`2 \\cdot 4 + 9 \\cdot 6`$."
+    },
+    {
+      "id": "int-multiple-t-78de58d1",
+      "type": "command",
+      "prompt": "What is $`\\int_{3}^{5} (4f(x) + 9) \\, dx`$?\n\n$`\\int_{3}^{5} f(x) \\, dx = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 4 waits outside, and the 9 makes a rectangle that is 2 wide: $`4 \\cdot 9 + 9 \\cdot 2`$."
+    },
+    {
+      "id": "int-multiple-c-9e37ebbe",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{-2}^{3} (2f(x) + 8) \\, dx`$?\n\n$`\\int_{-2}^{3} f(x) \\, dx = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 8 makes a rectangle that is 5 wide: $`2 \\cdot 1 + 8 \\cdot 5`$."
+    },
+    {
+      "id": "int-multiple-c-3c6f656f",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{-3}^{-1} (2f(x) + 1) \\, dx`$?\n\n$`\\int_{-3}^{-1} f(x) \\, dx = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 1 makes a rectangle that is 2 wide: $`2 \\cdot 5 + 1 \\cdot 2`$."
+    },
+    {
+      "id": "int-multiple-c-daa6df20",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{-3}^{3} (2f(x) + 9) \\, dx`$?\n\n$`\\int_{-3}^{3} f(x) \\, dx = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`61`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`63`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 2 waits outside, and the 9 makes a rectangle that is 6 wide: $`2 \\cdot 4 + 9 \\cdot 6`$."
+    },
+    {
+      "id": "int-multiple-c-78de58d1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\int_{3}^{5} (4f(x) + 9) \\, dx`$?\n\n$`\\int_{3}^{5} f(x) \\, dx = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`53`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "The 4 waits outside, and the 9 makes a rectangle that is 2 wide: $`4 \\cdot 9 + 9 \\cdot 2`$."
+    },
+    {
+      "id": "int-mirror-t-9e37ec1f",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-7}^{7} (-3x^3 - 5x + 2) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-7`$ and $`7`$. What is left is a rectangle with the width 14: $`14 \\cdot 2`$."
+    },
+    {
+      "id": "int-mirror-t-3c6f65d0",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-9}^{9} (x^3 + 8x + 3) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-9`$ and $`9`$. What is left is a rectangle with the width 18: $`18 \\cdot 3`$."
+    },
+    {
+      "id": "int-mirror-t-daa6df81",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-3}^{3} (8x^3 + 8x - 7) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-42"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-3`$ and $`3`$. What is left is a rectangle with the width 6: $`6 \\cdot (-7)`$."
+    },
+    {
+      "id": "int-mirror-t-78de5932",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-9}^{9} (2x^3 - 2x + 3) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-9`$ and $`9`$. What is left is a rectangle with the width 18: $`18 \\cdot 3`$."
+    },
+    {
+      "id": "int-mirror-c-9e37ec1f",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-7}^{7} (-3x^3 - 5x + 2) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-7`$ and $`7`$. What is left is a rectangle with the width 14: $`14 \\cdot 2`$."
+    },
+    {
+      "id": "int-mirror-c-3c6f65d0",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-9}^{9} (x^3 + 8x + 3) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-9`$ and $`9`$. What is left is a rectangle with the width 18: $`18 \\cdot 3`$."
+    },
+    {
+      "id": "int-mirror-c-daa6df81",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-3}^{3} (8x^3 + 8x - 7) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-3`$ and $`3`$. What is left is a rectangle with the width 6: $`6 \\cdot (-7)`$."
+    },
+    {
+      "id": "int-mirror-c-78de5932",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-9}^{9} (2x^3 - 2x + 3) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules for integrals",
+      "difficulty": "entry",
+      "explanation": "The odd powers cancel, because the limits are $`-9`$ and $`9`$. What is left is a rectangle with the width 18: $`18 \\cdot 3`$."
+    },
+    {
+      "id": "int-triangles-t-9e37ec80",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{11} (6 - x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "11/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - \\frac{25}{2}`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-t-3c6f6631",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{11} (6 - x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "11/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - \\frac{25}{2}`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-t-daa6dfe2",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} (6 - x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - 2`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-t-78de5993",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} (6 - x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - 2`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-c-9e37ec80",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{11} (6 - x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{121}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - \\frac{25}{2}`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-c-3c6f6631",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{11} (6 - x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{11}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{121}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - \\frac{25}{2}`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-c-daa6dfe2",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} (6 - x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{33}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - 2`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-triangles-c-78de5993",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{8} (6 - x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules for integrals",
+      "difficulty": "intermediate",
+      "explanation": "Two triangles, cut at 6: $`18 - 2`$. The one below the axis counts as negative."
+    },
+    {
+      "id": "int-edge-t-9e37ece1",
+      "type": "command",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^2}^{0} \\cos(t^2) \\, dt`$",
+      "shell": "answer>",
+      "accept": [
+        "-2x*cos(x^4)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^2`$. The chain rule adds the factor $`2x`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-t-3c6f6692",
+      "type": "command",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^4}^{3} e^{t^2} \\, dt`$",
+      "shell": "answer>",
+      "accept": [
+        "-4x^3*e^(x^8)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^4`$. The chain rule adds the factor $`4x^3`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-t-daa6e043",
+      "type": "command",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^4}^{2} e^{t^2} \\, dt`$",
+      "shell": "answer>",
+      "accept": [
+        "-4x^3*e^(x^8)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^4`$. The chain rule adds the factor $`4x^3`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-t-78de59f4",
+      "type": "command",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^2}^{1} \\cos(t^2) \\, dt`$",
+      "shell": "answer>",
+      "accept": [
+        "-2x*cos(x^4)"
+      ],
+      "match": "math",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^2`$. The chain rule adds the factor $`2x`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-c-9e37ece1",
+      "type": "multiple-choice",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^2}^{0} \\cos(t^2) \\, dt`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2x\\cos(x^4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x\\cos(x^4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2x\\cos(x^2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-x\\cos(x^4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^2`$. The chain rule adds the factor $`2x`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-c-3c6f6692",
+      "type": "multiple-choice",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^4}^{3} e^{t^2} \\, dt`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-xe^{x^8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5e^{x^8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{x^8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4x^3e^{x^8}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^4`$. The chain rule adds the factor $`4x^3`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-c-daa6e043",
+      "type": "multiple-choice",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^4}^{2} e^{t^2} \\, dt`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-e^{x^8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5e^{x^8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4x^3e^{x^8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{x^8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^4`$. The chain rule adds the factor $`4x^3`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-edge-c-78de59f4",
+      "type": "multiple-choice",
+      "prompt": "What is this derivative?\n\n$`\\frac{d}{dx} \\int_{x^2}^{1} \\cos(t^2) \\, dt`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-x\\cos(x^4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3\\cos(x^4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2x\\cos(x^4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2x\\cos(x^2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The growing area",
+      "difficulty": "intermediate",
+      "explanation": "The area grows as fast as the curve is high at its edge, $`x^2`$. The chain rule adds the factor $`2x`$. $`x`$ is at the bottom, so there is a minus sign."
+    },
+    {
+      "id": "int-value-t-9e37ed42",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{2} (9x^2 + 6x - 7) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = 3x^3 + 3x^2 - 7x`$, and $`F(2) - F(1) = 22 - (-1)`$."
+    },
+    {
+      "id": "int-value-t-3c6f66f3",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{5} (-9x^2 - 2x) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-372"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -3x^3 - x^2`$, and $`F(5) - F(2) = -400 - (-28)`$."
+    },
+    {
+      "id": "int-value-t-daa6e0a4",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-1}^{1} (-3x^2 - 2x + 8) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -x^3 - x^2 + 8x`$, and $`F(1) - F(-1) = 6 - (-8)`$."
+    },
+    {
+      "id": "int-value-t-78de5a55",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{-1}^{2} (-6x^2 + 6x - 6) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-27"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -2x^3 + 3x^2 - 6x`$, and $`F(2) - F(-1) = -16 - 11`$."
+    },
+    {
+      "id": "int-value-c-9e37ed42",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{2} (9x^2 + 6x - 7) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = 3x^3 + 3x^2 - 7x`$, and $`F(2) - F(1) = 22 - (-1)`$."
+    },
+    {
+      "id": "int-value-c-3c6f66f3",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{5} (-9x^2 - 2x) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-428`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-371`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-372`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-362`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -3x^3 - x^2`$, and $`F(5) - F(2) = -400 - (-28)`$."
+    },
+    {
+      "id": "int-value-c-daa6e0a4",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-1}^{1} (-3x^2 - 2x + 8) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -x^3 - x^2 + 8x`$, and $`F(1) - F(-1) = 6 - (-8)`$."
+    },
+    {
+      "id": "int-value-c-78de5a55",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{-1}^{2} (-6x^2 + 6x - 6) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-26`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two values",
+      "difficulty": "entry",
+      "explanation": "$`F(x) = -2x^3 + 3x^2 - 6x`$, and $`F(2) - F(-1) = -16 - 11`$."
+    },
+    {
+      "id": "int-log-t-9e37eda3",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{8} \\frac{3}{x} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3ln(4)"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`3\\ln|x|`$, and $`3\\ln 8 - 3\\ln 2 = 3\\ln \\frac{8}{2}`$."
+    },
+    {
+      "id": "int-log-t-3c6f6754",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{10} \\frac{2}{x} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "2ln(5)"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`2\\ln|x|`$, and $`2\\ln 10 - 2\\ln 2 = 2\\ln \\frac{10}{2}`$."
+    },
+    {
+      "id": "int-log-t-daa6e105",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{3}^{9} \\frac{5}{x} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "5ln(3)"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`5\\ln|x|`$, and $`5\\ln 9 - 5\\ln 3 = 5\\ln \\frac{9}{3}`$."
+    },
+    {
+      "id": "int-log-t-78de5ab6",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{4} \\frac{6}{x} \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "6ln(4)"
+      ],
+      "match": "math",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`6\\ln|x|`$, and $`6\\ln 4 - 6\\ln 1 = 6\\ln \\frac{4}{1}`$."
+    },
+    {
+      "id": "int-log-c-9e37eda3",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{8} \\frac{3}{x} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\ln 8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\ln 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3\\ln 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\ln 4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`3\\ln|x|`$, and $`3\\ln 8 - 3\\ln 2 = 3\\ln \\frac{8}{2}`$."
+    },
+    {
+      "id": "int-log-c-3c6f6754",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{2}^{10} \\frac{2}{x} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\ln 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2\\ln 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\ln 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\ln 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`2\\ln|x|`$, and $`2\\ln 10 - 2\\ln 2 = 2\\ln \\frac{10}{2}`$."
+    },
+    {
+      "id": "int-log-c-daa6e105",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{3}^{9} \\frac{5}{x} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\ln 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5\\ln 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\ln 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\ln 3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`5\\ln|x|`$, and $`5\\ln 9 - 5\\ln 3 = 5\\ln \\frac{9}{3}`$."
+    },
+    {
+      "id": "int-log-c-78de5ab6",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{1}^{4} \\frac{6}{x} \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\ln 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6\\ln 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\ln 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7\\ln 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two values",
+      "difficulty": "intermediate",
+      "explanation": "The antiderivative is $`6\\ln|x|`$, and $`6\\ln 4 - 6\\ln 1 = 6\\ln \\frac{4}{1}`$."
+    },
+    {
+      "id": "int-inside-t-9e37ee04",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(4x + 4) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "sin(4x + 4)/4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`4x + 4`$, is 4. So divide by 4."
+    },
+    {
+      "id": "int-inside-t-3c6f67b5",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(2x + 2) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "sin(2x + 2)/2 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`2x + 2`$, is 2. So divide by 2."
+    },
+    {
+      "id": "int-inside-t-daa6e166",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(6x + 6) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "sin(6x + 6)/6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`6x + 6`$, is 6. So divide by 6."
+    },
+    {
+      "id": "int-inside-t-78de5b17",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int \\sin(8x + 9) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "-cos(8x + 9)/8 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`8x + 9`$, is 8. So divide by 8."
+    },
+    {
+      "id": "int-inside-c-9e37ee04",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(4x + 4) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin(4x + 4) + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\sin(4x + 4) + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}\\sin(4x + 4) + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{4}\\sin(4x + 4) + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`4x + 4`$, is 4. So divide by 4."
+    },
+    {
+      "id": "int-inside-c-3c6f67b5",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(2x + 2) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}\\sin(2x + 2) + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\sin(2x + 2) + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin(2x + 2) + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{2}\\sin(2x + 2) + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`2x + 2`$, is 2. So divide by 2."
+    },
+    {
+      "id": "int-inside-c-daa6e166",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\cos(6x + 6) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{6}\\sin(6x + 6) + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin(6x + 6) + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\sin(6x + 6) + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{6}\\sin(6x + 6) + C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`6x + 6`$, is 6. So divide by 6."
+    },
+    {
+      "id": "int-inside-c-78de5b17",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int \\sin(8x + 9) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{8}\\cos(8x + 9) + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\cos(8x + 9) + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8\\cos(8x + 9) + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{8}\\cos(8x + 9) + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Substitution",
+      "difficulty": "entry",
+      "explanation": "The slope of the inside, $`8x + 9`$, is 8. So divide by 8."
+    },
+    {
+      "id": "int-swap-t-9e37ee65",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 8x(x^2 + 3)^3 \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(x^2 + 3)^4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 3`$ and $`du = 2x\\, dx`$, it's $`\\int 4u^3 \\, du = u^4 + C`$."
+    },
+    {
+      "id": "int-swap-t-3c6f6816",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 16x^3(x^4 - 5)^3 \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(x^4 - 5)^4 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^4 - 5`$ and $`du = 4x^3\\, dx`$, it's $`\\int 4u^3 \\, du = u^4 + C`$."
+    },
+    {
+      "id": "int-swap-t-daa6e1c7",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 24x^3(x^4 - 7)^5 \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "(x^4 - 7)^6 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^4 - 7`$ and $`du = 4x^3\\, dx`$, it's $`\\int 6u^5 \\, du = u^6 + C`$."
+    },
+    {
+      "id": "int-swap-t-78de5b78",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int 45x^2(x^3 + 2)^4 \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3(x^3 + 2)^5 + C"
+      ],
+      "match": "math",
+      "form": "general",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^3 + 2`$ and $`du = 3x^2\\, dx`$, it's $`\\int 15u^4 \\, du = 3u^5 + C`$."
+    },
+    {
+      "id": "int-swap-c-9e37ee65",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 8x(x^2 + 3)^3 \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2(x^2 + 3)^4 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x^2 + 3)^4 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^2 + 3)^3 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2(x^2 + 3)^4 + C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 3`$ and $`du = 2x\\, dx`$, it's $`\\int 4u^3 \\, du = u^4 + C`$."
+    },
+    {
+      "id": "int-swap-c-3c6f6816",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 16x^3(x^4 - 5)^3 \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x^4 - 5)^4 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^4(x^4 - 5)^4 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^4 - 5)^3 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4(x^4 - 5)^4 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^4 - 5`$ and $`du = 4x^3\\, dx`$, it's $`\\int 4u^3 \\, du = u^4 + C`$."
+    },
+    {
+      "id": "int-swap-c-daa6e1c7",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 24x^3(x^4 - 7)^5 \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^4(x^4 - 7)^6 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x^4 - 7)^5 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x^4 - 7)^6 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4(x^4 - 7)^6 + C`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^4 - 7`$ and $`du = 4x^3\\, dx`$, it's $`\\int 6u^5 \\, du = u^6 + C`$."
+    },
+    {
+      "id": "int-swap-c-78de5b78",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int 45x^2(x^3 + 2)^4 \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3(x^3 + 2)^5 + C`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15(x^3 + 2)^5 + C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9(x^3 + 2)^5 + C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3(x^3 + 2)^4 + C`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^3 + 2`$ and $`du = 3x^2\\, dx`$, it's $`\\int 15u^4 \\, du = 3u^5 + C`$."
+    },
+    {
+      "id": "int-limits-t-9e37eec6",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{1} 4x(x^2 + 1) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 1`$, the limits become 1 and 2: $`\\int_{1}^{2} 2u \\, du = (2^2 - 1^2)`$."
+    },
+    {
+      "id": "int-limits-t-3c6f6877",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{1} 12x(x^2 + 7) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 7`$, the limits become 7 and 8: $`\\int_{7}^{8} 6u \\, du = 3(8^2 - 7^2)`$."
+    },
+    {
+      "id": "int-limits-t-daa6e228",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{4} 12x(x^2 + 1) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "864"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 1`$, the limits become 1 and 17: $`\\int_{1}^{17} 6u \\, du = 3(17^2 - 1^2)`$."
+    },
+    {
+      "id": "int-limits-t-78de5bd9",
+      "type": "command",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{3} 12x(x^2 + 5) \\, dx`$",
+      "shell": "answer>",
+      "accept": [
+        "513"
+      ],
+      "match": "math",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 5`$, the limits become 5 and 14: $`\\int_{5}^{14} 6u \\, du = 3(14^2 - 5^2)`$."
+    },
+    {
+      "id": "int-limits-c-9e37eec6",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{1} 4x(x^2 + 1) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 1`$, the limits become 1 and 2: $`\\int_{1}^{2} 2u \\, du = (2^2 - 1^2)`$."
+    },
+    {
+      "id": "int-limits-c-3c6f6877",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{1} 12x(x^2 + 7) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-144`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 7`$, the limits become 7 and 8: $`\\int_{7}^{8} 6u \\, du = 3(8^2 - 7^2)`$."
+    },
+    {
+      "id": "int-limits-c-daa6e228",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{4} 12x(x^2 + 1) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`865`$"
+        },
+        {
+          "id": "B",
+          "text": "$`864`$"
+        },
+        {
+          "id": "C",
+          "text": "$`874`$"
+        },
+        {
+          "id": "D",
+          "text": "$`867`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 1`$, the limits become 1 and 17: $`\\int_{1}^{17} 6u \\, du = 3(17^2 - 1^2)`$."
+    },
+    {
+      "id": "int-limits-c-78de5bd9",
+      "type": "multiple-choice",
+      "prompt": "What is this integral?\n\n$`\\int_{0}^{3} 12x(x^2 + 5) \\, dx`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1026`$"
+        },
+        {
+          "id": "B",
+          "text": "$`513`$"
+        },
+        {
+          "id": "C",
+          "text": "$`512`$"
+        },
+        {
+          "id": "D",
+          "text": "$`588`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Substitution",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2 + 5`$, the limits become 5 and 14: $`\\int_{5}^{14} 6u \\, du = 3(14^2 - 5^2)`$."
+    },
+    {
+      "id": "int-area-t-9e37ef27",
+      "type": "command",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 7x - 10`$",
+      "shell": "answer>",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`2`$ and $`5`$, and the line is above the parabola there: $`\\int_{2}^{5} (7x - 10 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-t-3c6f68d8",
+      "type": "command",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = -x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`-2`$ and $`1`$, and the line is above the parabola there: $`\\int_{-2}^{1} (-x + 2 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-t-daa6e289",
+      "type": "command",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 7x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "125/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`1`$ and $`6`$, and the line is above the parabola there: $`\\int_{1}^{6} (7x - 6 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-t-78de5c3a",
+      "type": "command",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`-3`$ and $`3`$, and the line is above the parabola there: $`\\int_{-3}^{3} (9 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-c-9e37ef27",
+      "type": "multiple-choice",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 7x - 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{29}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`2`$ and $`5`$, and the line is above the parabola there: $`\\int_{2}^{5} (7x - 10 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-c-3c6f68d8",
+      "type": "multiple-choice",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = -x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{31}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`-2`$ and $`1`$, and the line is above the parabola there: $`\\int_{-2}^{1} (-x + 2 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-c-daa6e289",
+      "type": "multiple-choice",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 7x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{125}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{125}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{43}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`1`$ and $`6`$, and the line is above the parabola there: $`\\int_{1}^{6} (7x - 6 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-area-c-78de5c3a",
+      "type": "multiple-choice",
+      "prompt": "How large is the area between these two curves?\n\n$`y = x^2, \\qquad y = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{73}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{109}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas and averages",
+      "difficulty": "intermediate",
+      "explanation": "They meet at $`-3`$ and $`3`$, and the line is above the parabola there: $`\\int_{-3}^{3} (9 - x^2) \\, dx`$."
+    },
+    {
+      "id": "int-average-t-9e37ef88",
+      "type": "command",
+      "prompt": "What is the average value of this function from 0 to 3?\n\n$`f(x) = 9x^2 - 12x`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`27`$. Divide it by the width, 3."
+    },
+    {
+      "id": "int-average-t-3c6f6939",
+      "type": "command",
+      "prompt": "What is the average value of this function from 0 to 5?\n\n$`f(x) = 6x^2 - 4x`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`200`$. Divide it by the width, 5."
+    },
+    {
+      "id": "int-average-t-daa6e2ea",
+      "type": "command",
+      "prompt": "What is the average value of this function from 0 to 3?\n\n$`f(x) = 3x^2 + 6x`$",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`54`$. Divide it by the width, 3."
+    },
+    {
+      "id": "int-average-t-78de5c9b",
+      "type": "command",
+      "prompt": "What is the average value of this function from 0 to 5?\n\n$`f(x) = 9x^2 + 10x`$",
+      "shell": "answer>",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`500`$. Divide it by the width, 5."
+    },
+    {
+      "id": "int-average-c-9e37ef88",
+      "type": "multiple-choice",
+      "prompt": "What is the average value of this function from 0 to 3?\n\n$`f(x) = 9x^2 - 12x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`27`$. Divide it by the width, 3."
+    },
+    {
+      "id": "int-average-c-3c6f6939",
+      "type": "multiple-choice",
+      "prompt": "What is the average value of this function from 0 to 5?\n\n$`f(x) = 6x^2 - 4x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`200`$. Divide it by the width, 5."
+    },
+    {
+      "id": "int-average-c-daa6e2ea",
+      "type": "multiple-choice",
+      "prompt": "What is the average value of this function from 0 to 3?\n\n$`f(x) = 3x^2 + 6x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`54`$. Divide it by the width, 3."
+    },
+    {
+      "id": "int-average-c-78de5c9b",
+      "type": "multiple-choice",
+      "prompt": "What is the average value of this function from 0 to 5?\n\n$`f(x) = 9x^2 + 10x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`101`$"
+        },
+        {
+          "id": "D",
+          "text": "$`137`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Areas and averages",
+      "difficulty": "entry",
+      "explanation": "The integral is $`500`$. Divide it by the width, 5."
+    },
+    {
+      "id": "int-tank-t-9e37efe9",
+      "type": "command",
+      "prompt": "A tank holds 50 liters. Water runs in at this many liters per minute. How many liters are in it after 2 minutes?\n\n$`r(t) = 10t + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{2} (10t + 4) \\, dt = 28`$ liters run in, and 50 were there before."
+    },
+    {
+      "id": "int-tank-t-3c6f699a",
+      "type": "command",
+      "prompt": "A tank holds 40 liters. Water runs in at this many liters per minute. How many liters are in it after 4 minutes?\n\n$`r(t) = 10t + 11`$",
+      "shell": "answer>",
+      "accept": [
+        "164"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{4} (10t + 11) \\, dt = 124`$ liters run in, and 40 were there before."
+    },
+    {
+      "id": "int-tank-t-daa6e34b",
+      "type": "command",
+      "prompt": "A tank holds 20 liters. Water runs in at this many liters per minute. How many liters are in it after 5 minutes?\n\n$`r(t) = 6t + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "125"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{5} (6t + 6) \\, dt = 105`$ liters run in, and 20 were there before."
+    },
+    {
+      "id": "int-tank-t-78de5cfc",
+      "type": "command",
+      "prompt": "A tank holds 70 liters. Water runs in at this many liters per minute. How many liters are in it after 2 minutes?\n\n$`r(t) = 10t + 8`$",
+      "shell": "answer>",
+      "accept": [
+        "106"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{2} (10t + 8) \\, dt = 36`$ liters run in, and 70 were there before."
+    },
+    {
+      "id": "int-tank-c-9e37efe9",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 50 liters. Water runs in at this many liters per minute. How many liters are in it after 2 minutes?\n\n$`r(t) = 10t + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`98`$"
+        },
+        {
+          "id": "B",
+          "text": "$`79`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`78`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{2} (10t + 4) \\, dt = 28`$ liters run in, and 50 were there before."
+    },
+    {
+      "id": "int-tank-c-3c6f699a",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 40 liters. Water runs in at this many liters per minute. How many liters are in it after 4 minutes?\n\n$`r(t) = 10t + 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`244`$"
+        },
+        {
+          "id": "C",
+          "text": "$`165`$"
+        },
+        {
+          "id": "D",
+          "text": "$`164`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{4} (10t + 11) \\, dt = 124`$ liters run in, and 40 were there before."
+    },
+    {
+      "id": "int-tank-c-daa6e34b",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 20 liters. Water runs in at this many liters per minute. How many liters are in it after 5 minutes?\n\n$`r(t) = 6t + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`135`$"
+        },
+        {
+          "id": "C",
+          "text": "$`200`$"
+        },
+        {
+          "id": "D",
+          "text": "$`125`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{5} (6t + 6) \\, dt = 105`$ liters run in, and 20 were there before."
+    },
+    {
+      "id": "int-tank-c-78de5cfc",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 70 liters. Water runs in at this many liters per minute. How many liters are in it after 2 minutes?\n\n$`r(t) = 10t + 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`106`$"
+        },
+        {
+          "id": "C",
+          "text": "$`86`$"
+        },
+        {
+          "id": "D",
+          "text": "$`116`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding up a rate",
+      "difficulty": "entry",
+      "explanation": "$`\\int_{0}^{2} (10t + 8) \\, dt = 36`$ liters run in, and 70 were there before."
+    },
+    {
+      "id": "int-walk-t-9e37f04a",
+      "type": "command",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 7`$. How many meters do you walk altogether?\n\n$`v(t) = 6 - 2t`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 3`$ you walk 9 m forward, and then 16 m back. Both count."
+    },
+    {
+      "id": "int-walk-t-3c6f69fb",
+      "type": "command",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 4`$. How many meters from the start are you then? Behind the start counts as negative.\n\n$`v(t) = 4 - 2t`$",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 2`$ you walk 4 m forward, and then 4 m back. The way back is subtracted."
+    },
+    {
+      "id": "int-walk-t-daa6e3ac",
+      "type": "command",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 9`$. How many meters from the start are you then? Behind the start counts as negative.\n\n$`v(t) = 8 - 2t`$",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 4`$ you walk 16 m forward, and then 25 m back. The way back is subtracted."
+    },
+    {
+      "id": "int-walk-t-78de5d5d",
+      "type": "command",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 6`$. How many meters do you walk altogether?\n\n$`v(t) = 4 - 2t`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 2`$ you walk 4 m forward, and then 16 m back. Both count."
+    },
+    {
+      "id": "int-walk-c-9e37f04a",
+      "type": "multiple-choice",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 7`$. How many meters do you walk altogether?\n\n$`v(t) = 6 - 2t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 3`$ you walk 9 m forward, and then 16 m back. Both count."
+    },
+    {
+      "id": "int-walk-c-3c6f69fb",
+      "type": "multiple-choice",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 4`$. How many meters from the start are you then? Behind the start counts as negative.\n\n$`v(t) = 4 - 2t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 2`$ you walk 4 m forward, and then 4 m back. The way back is subtracted."
+    },
+    {
+      "id": "int-walk-c-daa6e3ac",
+      "type": "multiple-choice",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 9`$. How many meters from the start are you then? Behind the start counts as negative.\n\n$`v(t) = 8 - 2t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 4`$ you walk 16 m forward, and then 25 m back. The way back is subtracted."
+    },
+    {
+      "id": "int-walk-c-78de5d5d",
+      "type": "multiple-choice",
+      "prompt": "You walk along a street with this velocity, in meters per second, from $`t = 0`$ to $`t = 6`$. How many meters do you walk altogether?\n\n$`v(t) = 4 - 2t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding up a rate",
+      "difficulty": "intermediate",
+      "explanation": "Until $`t = 2`$ you walk 4 m forward, and then 16 m back. Both count."
+    },
+    {
+      "id": "angle-letter-t-9e37f0ab",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 13) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -47146,115 +50335,154 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 30`$. Add $`30`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-9e37e917",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 26`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 43`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 23`$"
-        }
+      "id": "angle-letter-t-3c6f6a5c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 120) + (2x + 9) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
       ],
-      "answer": "D",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 26`$. Add $`26`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+      "explanation": "Add like terms: $`3x + 129 = 180`$. Subtract $`129`$ from both sides: $`3x = 51`$. Then divide by $`3`$: $`x = 17`$."
     },
     {
-      "id": "angle-letter-c-3c6f62c8",
+      "id": "angle-letter-t-daa6e40d",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 2) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-78de5dbe",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 4 = 4x - 28`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`4 = 2x - 28`$. Add $`28`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-9e37f0ab",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 133) + (2x + 17) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (2x + 13) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 9`$"
-        },
-        {
-          "id": "C",
           "text": "$`x = 60`$"
         },
         {
-          "id": "D",
-          "text": "$`x = 11`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 150 = 180`$. Subtract $`150`$ from both sides: $`3x = 30`$. Then divide by $`3`$: $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-daa6dc79",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 7 = 6x - 73`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{123}{4}`$"
-        },
-        {
           "id": "B",
-          "text": "$`x = 27`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "C",
-          "text": "$`x = 20`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "D",
-          "text": "$`x = 19`$"
+          "text": "$`x = 35`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`7 = 4x - 73`$. Add $`73`$ to both sides: $`80 = 4x`$. So $`x = 20`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-78de562a",
+      "id": "angle-letter-c-3c6f6a5c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 30`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 120) + (2x + 9) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 22`$"
+          "text": "$`x = 19`$"
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "C",
-          "text": "$`x = \\frac{98}{3}`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`x = 16`$"
         }
       ],
-      "answer": "A",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 30`$. Add $`30`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
+      "explanation": "Add like terms: $`3x + 129 = 180`$. Subtract $`129`$ from both sides: $`3x = 51`$. Then divide by $`3`$: $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-daa6e40d",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 115) + (2x + 2) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 117 = 180`$. Subtract $`117`$ from both sides: $`3x = 63`$. Then divide by $`3`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-78de5dbe",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 4 = 4x - 28`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`4 = 2x - 28`$. Add $`28`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
     }
   ],
   "runs": [

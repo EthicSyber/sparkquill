@@ -157,9 +157,13 @@ def test_every_equation_is_true(lesson):
     assert count > 0 or lesson == 19
 
 
-def table(lesson: int, head: str) -> list[list[str]]:
-    rows = text_of(lesson).split(head)[1].split("\n\n")[0].splitlines()[2:]
+def table_of(text: str, head: str) -> list[list[str]]:
+    rows = text.split(head)[1].split("\n\n")[0].splitlines()[2:]
     return [[(INLINE.search(c) or [c, c])[1].strip() for c in r.strip("| ").split(" | ")] for r in rows]
+
+
+def table(lesson: int, head: str) -> list[list[str]]:
+    return table_of(text_of(lesson), head)
 
 
 def test_the_tables_are_right():

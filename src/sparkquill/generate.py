@@ -64,6 +64,7 @@ TOPICS = (
     Topic("limits", "Endless limits", "Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.", "math"),
     Topic("derivatives", "Endless derivatives", "Powers, products, quotients, chains, waves, circles, inverse functions and second derivatives.", "math"),
     Topic("extremes", "Endless hills and valleys", "Climbing and falling, bends, largest values, best shapes, related speeds, estimates and Newton's method.", "math"),
+    Topic("integrals", "Endless integrals", "Antiderivatives, areas, limits, substitution, averages and rates that add up.", "math"),
 )
 
 
@@ -3362,6 +3363,224 @@ def _ext_profit(rng: Rng) -> Made:
     return _whole(f"This is what {_f('x')} pieces bring in, and what they cost. For how many pieces is the profit the largest?", given, k, _without([2 * k, a // (2 * m), b, fixed], k), why)
 
 
+INTEGRAL = "What is this integral?"
+
+
+def _family(tex: str, right: str, accept: str, wrong: list[str], why: str) -> Made:
+    """An integral without limits. The answers need a + C, and any letter works for it."""
+    return _math(INTEGRAL, f"\\int {tex} \\, dx", f"{right} + C", f"{accept} + C", [f"{w} + C" for w in _without(wrong, right)], why, "general")
+
+
+def _between(a: int | str, b: int | str, tex: str, letter: str = "x") -> str:
+    return f"\\int_{{{a}}}^{{{b}}} {tex} \\, d{letter}"
+
+
+def _int_poly(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    right = _poly(a, b, c, 0)
+    why = f"Term by term: the exponent gets 1 bigger, and then you divide by it. For the first one: {_f(f'{_over(3 * a, 3)}x^3')}."
+    wrong = [_poly(3 * a, 2 * b, c, 0), _poly(6 * a, 2 * b), _poly(a, b, c), _poly(a, 2 * b, c, 0)]
+    return _family(f"({_poly(3 * a, 2 * b, c)})", right, right, wrong, why)
+
+
+def _int_power(rng: Rng) -> Made:
+    n, m = rng.int(2, 6), rng.int(1, 6)
+    k = m * (n - 1)
+    why = f"It's {_f(f'{_in_front(k)}x^{{-{n}}}')}. The exponent becomes {_f(str(1 - n))}, and you divide by that."
+    wrong = [_over_power(m, n - 1), _over_power(-m, n + 1), _over_power(-k * n, n + 1), _over_power(-k, n - 1), _over_power(k, n + 1)]
+    return _family(_over_power(k, n), _over_power(-m, n - 1), f"-{m}/{_term(1, n - 1)}", wrong, why)
+
+
+def _int_known(rng: Rng) -> Made:
+    a, b, kind = rng.int(1, 9), rng.int(2, 9), rng.int(0, 2)
+    k = _in_front(a)
+    if kind == 0:
+        why = f"{_f(f'{chr(92)}sin x')} is the slope of {_f(f'-{chr(92)}cos x')}, and {_f(f'{chr(92)}cos x')} is the slope of {_f(f'{chr(92)}sin x')}."
+        wrong = [f"{k}\\cos x + {b}\\sin x", f"{k}\\cos x - {b}\\sin x", f"-{k}\\cos x - {b}\\sin x"]
+        return _family(f"({k}\\sin x + {b}\\cos x)", f"-{k}\\cos x + {b}\\sin x", f"-{k}cos(x) + {b}sin(x)", wrong, why)
+    if kind == 1:
+        why = f"{_f('e^x')} stays as it is, and {_f(f'{2 * b}x')} becomes {_f(f'{b}x^2')}."
+        wrong = [f"{k}e^x + {2 * b}", f"{k}xe^x + {b}x^2", f"{k}e^x + {2 * b}x^2"]
+        return _family(f"({k}e^x + {2 * b}x)", f"{k}e^x + {b}x^2", f"{k}e^x + {b}x^2", wrong, why)
+    why = f"The slope of {_f(f'{chr(92)}ln|x|')} is {_f(_tall('1', 'x'))}, and a number {b} becomes {_f(f'{b}x')}."
+    wrong = [f"-{_tall(str(a), 'x^2')} + {b}x", f"{k}\\ln|x| + {b}", f"{_tall(str(a), 'x^2')} + {b}x"]
+    return _family(f"\\left({_tall(str(a), 'x')} + {b}\\right)", f"{k}\\ln|x| + {b}x", f"{k}ln(abs(x)) + {b}x", wrong, why)
+
+
+def _int_start(rng: Rng) -> Made:
+    a, b, p, v = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), rng.int(-3, 3), rng.int(-9, 9)
+    c = v - a * p * p - b * p
+    end = p + rng.int(1, 3)
+    right = a * end * end + b * end + c
+    family = f"F(x) = {_poly(a, b, 0)} + C"
+    why = f"First the family, {_f(family)}. From {_f(f'F({p}) = {v}')} you get {_f(f'C = {c}')}. Then put in {_f(str(end))}."
+    wrong = _without([right - c, right - c + v, 2 * a * end + b, v], right)
+    return _whole(f"What is {_f(f'F({end})')}?", f"F'(x) = {_poly(2 * a, b)}, \\qquad F({p}) = {v}", right, wrong, why)
+
+
+def _int_fall(rng: Rng) -> Made:
+    s = rng.int(1, 4)
+    t = s + rng.int(1, 4)
+    speed, start = 5 * (t - s), 5 * t * s
+    height = f"-5t^2 + {speed}t + {start}"
+    why = f"The speed is {_f(f'-10t + {speed}')} and the height is {_f(f'{height} = -5(t - {t})(t + {s})')}."
+    ask = f"A ball is thrown up from a height of {start} m, at {speed} m per second. Gravity makes its speed 10 m per second smaller every second. After how many seconds does it hit the ground?"
+    return _length(ask, t, _without([s, t - s, 2 * t, t + s], t), why)
+
+
+def _int_strips(rng: Rng) -> Made:
+    n, c, left = rng.int(3, 6), rng.int(0, 5), rng.int(0, 1)
+    heights = [k * k + c for k in range(n + 1)]
+    used = heights[:-1] if left else heights[1:]
+    side, other = ("left", sum(heights[1:])) if left else ("right", sum(heights[:-1]))
+    why = f"Each strip is 1 wide, so add the heights: {_f(' + '.join(map(str, used)))}."
+    ask = f"Cut the area under this curve from 0 to {n} into {n} strips. Each rectangle is as high as the curve at its {side} end. How large are they together?"
+    return _whole(ask, f"y = {_poly(1, 0, c)}", sum(used), _without([other, sum(heights), sum(used) - c], sum(used)), why)
+
+
+def _int_cut(rng: Rng) -> Made:
+    a, first, both, flip = rng.int(-3, 3), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(0, 1)
+    b = a + rng.int(1, 4)
+    c = b + rng.int(1, 4)
+    right = first - both if flip else both - first
+    given = f"{_between(a, b, 'f(x)')} = {first}, \\qquad {_between(a, c, 'f(x)')} = {both}"
+    why = f"The parts from {_f(str(a))} to {_f(str(b))} and from {_f(str(b))} to {_f(str(c))} make the whole, so the second one is {_f(str(both - first))}." + (" Swapped limits change the sign." if flip else "")
+    return _whole(f"What is {_f(_between(c, b, 'f(x)') if flip else _between(b, c, 'f(x)'))}?", given, right, _without([-right, first + both, -first - both], right), why)
+
+
+def _int_multiple(rng: Rng) -> Made:
+    a, width, m, k, c = rng.int(-4, 4), rng.int(2, 6), _nonzero(rng, -9, 9), rng.int(2, 5), rng.int(1, 9)
+    b = a + width
+    right = k * m + c * width
+    why = f"The {k} waits outside, and the {c} makes a rectangle that is {width} wide: {_f(f'{k} {DOT} {_signed(m)} + {c} {DOT} {width}')}."
+    ask = f"What is {_f(_between(a, b, f'({k}f(x) + {c})'))}?"
+    return _whole(ask, f"{_between(a, b, 'f(x)')} = {m}", right, _without([k * m + c, k * m, k * (m + c), k * m + c * b], right), why)
+
+
+def _int_mirror(rng: Rng) -> Made:
+    a, p, q, c = rng.int(1, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    why = f"The odd powers cancel, because the limits are {_f(str(-a))} and {_f(str(a))}. What is left is a rectangle with the width {2 * a}: {_f(f'{2 * a} {DOT} {_signed(c)}')}."
+    return _whole(INTEGRAL, _between(-a, a, f"({_poly(p, 0, q, c)})"), 2 * a * c, _without([0, a * c, -2 * a * c, c], 2 * a * c), why)
+
+
+def _int_triangles(rng: Rng) -> Made:
+    p, more, size = rng.int(1, 6), rng.int(1, 6), rng.int(0, 1)
+    b = p + more
+    left, right = p * p, more * more
+    parts = f"{_frac(left, 2)} {'+' if size else '-'} {_frac(right, 2)}"
+    inside = f"|{p} - x|" if size else f"({p} - x)"
+    why = f"Two triangles, cut at {p}: {_f(parts)}." + (" With the absolute value, both count as positive." if size else " The one below the axis counts as negative.")
+    top, other = (left + right, left - right) if size else (left - right, left + right)
+    return _fraction_answer(INTEGRAL, _between(0, b, inside), top, 2, [(other, 2), (-top, 2), (top, 1), (b * b, 2)], why)
+
+
+def _int_edge(rng: Rng) -> Made:
+    a, n, flip, kind = rng.int(0, 5), rng.int(1, 4), rng.int(0, 1), rng.int(0, 3)
+    tex = ["\\cos({})", "\\sin({})", "e^{{{}}}", "\\sqrt{{1 + {}}}"][kind]
+    plain = ["cos({})", "sin({})", "e^({})", "sqrt(1 + {})"][kind]
+    power = [2, 1, 2, 3][kind]
+    inside, edge = ("t" if power == 1 else f"t^{power}"), _term(1, n)
+    whole, sign, front = _term(1, n * power), "-" if flip else "", "" if n == 1 else _term(n, n - 1)
+    given = _between(edge, a, tex.format(inside), "t") if flip else _between(a, edge, tex.format(inside), "t")
+    right = f"{sign}{front}{tex.format(whole)}"
+    accept = f"{sign}{front + '*' if front else ''}{plain.format(whole)}"
+    why = f"The area grows as fast as the curve is high at its edge, {_f(edge)}."
+    why += f" The chain rule adds the factor {_f(front)}." if front else ""
+    why += f" {_f('x')} is at the bottom, so there is a minus sign." if flip else ""
+    wrong = [f"{'' if flip else '-'}{front}{tex.format(whole)}", f"{sign}{tex.format(whole)}", f"{sign}{front}{tex.format('x' if power == 1 else f'x^{power}')}",
+             f"{'' if flip else '-'}{tex.format(whole)}", f"{sign}{n + 1}{tex.format(whole)}", f"{sign}x{tex.format(whole)}"]
+    return _math("What is this derivative?", f"\\frac{{d}}{{dx}} {given}", right, accept, _without(wrong, right), why)
+
+
+def _int_value(rng: Rng) -> Made:
+    a, b, c, low = rng.int(-3, 3), _nonzero(rng, -5, 5), rng.int(-9, 9), rng.int(-2, 2)
+    high = low + rng.int(1, 3)
+    value = lambda x: a * x ** 3 + b * x * x + c * x  # noqa: E731
+    right = value(high) - value(low)
+    why = f"{_f(f'F(x) = {_poly(a, b, c, 0)}')}, and {_f(f'F({high}) - F({low}) = {value(high)} - {_signed(value(low))}')}."
+    slope = lambda x: 3 * a * x * x + 2 * b * x + c  # noqa: E731
+    return _whole(INTEGRAL, _between(low, high, f"({_poly(3 * a, 2 * b, c)})"), right, _without([value(high) + value(low), -right, slope(high) - slope(low), value(high)], right), why)
+
+
+def _int_log(rng: Rng) -> Made:
+    m, a, k = rng.int(1, 6), rng.int(1, 6), rng.int(2, 7)
+    front = _in_front(m)
+    first = f"{front}\\ln {k * a} - {front}\\ln {a}"
+    why = f"The antiderivative is {_f(f'{front}{chr(92)}ln|x|')}, and {_f(f'{first} = {front}{chr(92)}ln {_over(k * a, a)}')}."
+    return _math(INTEGRAL, _between(a, k * a, _tall(str(m), "x")), f"{front}\\ln {k}", f"{front}ln({k})",
+                 _without([f"{front}\\ln {k * a}", f"{front}\\ln {k * a - a}", f"{m + 1}\\ln {k}", f"-{front}\\ln {k}"], f"{front}\\ln {k}"), why)
+
+
+def _int_inside(rng: Rng) -> Made:
+    a, b, kind = rng.int(2, 9), rng.int(0, 9), rng.int(0, 2)
+    inside = _poly(a, b)
+    if kind == 2:
+        given, up, down, accept = f"e^{{{inside}}}", f"e^{{{inside}}}", "", f"e^({inside})/{a}"
+    else:
+        given, up, down = (f"\\cos({inside})", f"\\sin({inside})", "") if kind == 0 else (f"\\sin({inside})", f"\\cos({inside})", "-")
+        accept = f"{down}{'sin' if kind == 0 else 'cos'}({inside})/{a}"
+    part = _tall("1", str(a))
+    why = f"The slope of the inside, {_f(inside)}, is {a}. So divide by {a}."
+    return _family(given, f"{down}{part}{up}", accept, [f"{down}{a}{up}", f"{down}{up}", f"{'' if down else '-'}{part}{up}"], why)
+
+
+def _int_swap(rng: Rng) -> Made:
+    p, c, n, m = rng.int(2, 4), _nonzero(rng, -9, 9), rng.int(2, 6), rng.int(1, 3)
+    inside = _poly(1, *[0] * (p - 1), c)
+    front = _term(p * m * (n + 1), p - 1)
+    why = f"With {_f(f'u = {inside}')} and {_f(f'du = {_term(p, p - 1)}{chr(92)}, dx')}, it's {_f(f'{chr(92)}int {m * (n + 1)}u^{n} {chr(92)}, du = {_in_front(m)}u^{n + 1} + C')}."
+    right = f"{_in_front(m)}({inside})^{n + 1}"
+    wrong = [f"{m * (n + 1)}({inside})^{n + 1}", f"{_in_front(m)}({inside})^{n}", f"{_term(m, p)}({inside})^{n + 1}", f"{p * m}({inside})^{n + 1}"]
+    return _family(f"{front}({inside})^{n}", right, right, wrong, why)
+
+
+def _int_limits(rng: Rng) -> Made:
+    b, c, k = rng.int(1, 4), rng.int(1, 9), rng.int(1, 3)
+    low, high = c, b * b + c
+    right = k * (high * high - low * low)
+    swapped = f"{_between(low, high, f'{2 * k}u', 'u')} = {_in_front(k)}({high}^2 - {low}^2)"
+    why = f"With {_f(f'u = x^2 + {c}')}, the limits become {low} and {high}: {_f(swapped)}."
+    return _whole(INTEGRAL, _between(0, b, f"{4 * k}x(x^2 + {c})"), right, _without([k * b * b, 2 * right, k * high * high, k * (b * b - c * c)], right), why)
+
+
+def _int_area(rng: Rng) -> Made:
+    p, w = rng.int(-4, 3), rng.int(1, 6)
+    q = p + w
+    line = _poly(p + q, -p * q)
+    height = "(-x^2)" if line == "0" else f"({line} - x^2)"
+    why = f"They meet at {_f(str(p))} and {_f(str(q))}, and the line is above the parabola there: {_f(_between(p, q, height))}."
+    return _fraction_answer("How large is the area between these two curves?", f"y = x^2, \\qquad y = {line}", w ** 3, 6, [(w ** 3, 3), (w ** 3, 2), (w * w, 6), (-w ** 3, 6)], why)
+
+
+def _int_average(rng: Rng) -> Made:
+    a, b, k = rng.int(1, 3), _nonzero(rng, -6, 6), rng.int(2, 5)
+    whole = a * k ** 3 + b * k * k
+    right = a * k * k + b * k
+    why = f"The integral is {_f(str(whole))}. Divide it by the width, {k}."
+    return _whole(f"What is the average value of this function from 0 to {k}?", f"f(x) = {_poly(3 * a, 2 * b, 0)}", right,
+                  _without([whole, (3 * a * k * k + 2 * b * k) // 2, 3 * a * k + 2 * b, 6 * a * k + 2 * b], right), why)
+
+
+def _int_tank(rng: Rng) -> Made:
+    start, a, b, t = 10 * rng.int(1, 9), rng.int(2, 12), rng.int(1, 5), rng.int(2, 6)
+    come = a * t + b * t * t
+    rate = _poly(2 * b, a, letter="t")
+    why = f"{_f(_between(0, t, f'({rate})', 't') + f' = {come}')} liters run in, and {start} were there before."
+    ask = f"A tank holds {start} liters. Water runs in at this many liters per minute. How many liters are in it after {t} minutes?"
+    return _whole(ask, f"r(t) = {rate}", start + come, _without([come, start + t * (a + 2 * b * t), start + a + 2 * b * t, start + a * t], start + come), why)
+
+
+def _int_walk(rng: Rng) -> Made:
+    p, more, far = rng.int(1, 5), rng.int(1, 5), rng.int(0, 1)
+    end = p + more
+    on, back = p * p, more * more
+    start = f"You walk along a street with this velocity, in meters per second, from {_f('t = 0')} to {_f(f't = {end}')}."
+    ask = "How many meters do you walk altogether?" if far else "How many meters from the start are you then? Behind the start counts as negative."
+    why = f"Until {_f(f't = {p}')} you walk {on} m forward, and then {back} m back. " + ("Both count." if far else "The way back is subtracted.")
+    right, other = (on + back, on - back) if far else (on - back, on + back)
+    return _whole(f"{start} {ask}", f"v(t) = {2 * p} - 2t", right, _without([other, on, back, 2 * p - 2 * end], right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -3825,6 +4044,26 @@ KINDS: dict[str, Kind] = {
     "ext-fight": Kind("extremes", "Tangents at work", "entry", _ext_fight),
     "ext-marginal": Kind("extremes", "Money", "entry", _ext_marginal),
     "ext-profit": Kind("extremes", "Money", "intermediate", _ext_profit),
+    "int-poly": Kind("integrals", "The way back", "entry", _int_poly),
+    "int-power": Kind("integrals", "The way back", "entry", _int_power),
+    "int-known": Kind("integrals", "The way back", "entry", _int_known),
+    "int-start": Kind("integrals", "Finding C", "entry", _int_start),
+    "int-fall": Kind("integrals", "Finding C", "intermediate", _int_fall),
+    "int-strips": Kind("integrals", "Rectangles", "entry", _int_strips),
+    "int-cut": Kind("integrals", "Rules for integrals", "entry", _int_cut),
+    "int-multiple": Kind("integrals", "Rules for integrals", "intermediate", _int_multiple),
+    "int-mirror": Kind("integrals", "Rules for integrals", "entry", _int_mirror),
+    "int-triangles": Kind("integrals", "Rules for integrals", "intermediate", _int_triangles),
+    "int-edge": Kind("integrals", "The growing area", "intermediate", _int_edge),
+    "int-value": Kind("integrals", "Two values", "entry", _int_value),
+    "int-log": Kind("integrals", "Two values", "intermediate", _int_log),
+    "int-inside": Kind("integrals", "Substitution", "entry", _int_inside),
+    "int-swap": Kind("integrals", "Substitution", "intermediate", _int_swap),
+    "int-limits": Kind("integrals", "Substitution", "intermediate", _int_limits),
+    "int-area": Kind("integrals", "Areas and averages", "intermediate", _int_area),
+    "int-average": Kind("integrals", "Areas and averages", "entry", _int_average),
+    "int-tank": Kind("integrals", "Adding up a rate", "entry", _int_tank),
+    "int-walk": Kind("integrals", "Adding up a rate", "intermediate", _int_walk),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

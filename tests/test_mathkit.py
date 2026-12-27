@@ -3,6 +3,7 @@ import cmath
 import json
 import math
 import re
+import time
 
 import pytest
 
@@ -12,6 +13,7 @@ from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError,
 from sparkquill.generate import KINDS, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
+from sparkquill.mathkit.answer import answer_problem
 from sparkquill.mathkit.graph import parse_graph
 from sparkquill.models import Deck
 
@@ -77,6 +79,9 @@ FACTS = [
     ("linearize(sqrt(x), 4, 4.1)", "81/40"), ("linearize(sin(x), 0)", "x"), ("newton(x^2 - 2, 1)", "1.414213562"), ("newton(cos(x) = x, 1)", "0.7390851332"), ("lhopital((1 - cos(x))/x^2, x, 0)", "1/2"), ("lhopital(x*ln(x), x, 0, right)", "0"),
     ("lhopital((1 + 1/x)^x, x, inf)", "e"), ("limit(x*sin(1/x), x, inf)", "1"), ("solve(diff(x*e^x) = 0)", "x = -1"), ("solve(2x*ln(x) + x = 0)", "x = 1/sqrt(e)"), ("solve(abs(x^2 - 2x) = 3)", "x = -1 or x = 3"), ("solve(abs(x^3 - x) = 0)", "x = -1 or x = 0 or x = 1"),
     ("solve(ln(x^2 - 2x) = 0)", "x = 1 - sqrt(2) or x = 1 + sqrt(2)"), ("solve(cbrt(x^2 - 2x) = 2)", "x = -2 or x = 4"), ("factor(x^2*e^x + x*e^x)", "x*e^x*(x + 1)"),
+    ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
+    ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
+    ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
     ("diff(x^2*sin(x))", "x^2*cos(x) + 2x*sin(x)"), ("diff((x^2 + 1)^5)", "10x*(x^2 + 1)^4"), ("diff((2x + 1)/(x - 3))", "-7/(x - 3)^2"), ("diff(e^(-x^2))", "-2x*e^(-x^2)"), ("diff(x^5, x, 3)", "60x^2"), ("diff(sqrt(x))", "1/(2sqrt(x))"),
     ("diff(ln(x^2 + 1))", "2x/(x^2 + 1)"), ("diff(2^x)", "2^x*ln(2)"), ("diff(atan(3x))", "3/(9x^2 + 1)"), ("logdiff(x^x)", "x^x*(ln(x) + 1)"), ("implicit(x^2 + y^2 = 25)", "-x/y"), ("implicit(x^2 + y^2 = 25, (3, 4))", "-3/4"),
     ("implicit(x^3 + y^3 = 6x*y, (3, 3))", "-1"), ("tangent(x^2, 3)", "y = 6x - 9"), ("tangent(x^2 + y^2 = 25, (3, 4))", "y = 25/4 - 3x/4"), ("tangent(x^2 + y^2 = 25, (5, 0))", "x = 5"), ("normal(x^2, 1)", "y = 3/2 - x/2"),
@@ -183,6 +188,23 @@ def test_what_a_curve_cannot_do(line, words):
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
 
 
+@pytest.mark.parametrize("line,words", [("integrate(1/x^2, -1, 1)", "no value somewhere between"), ("integrate(e^(-x^2))", "can't find this integral"), ("usub(cos(x^2), x^2)", "still an x left"), ("usub(x, 3)", "something with x in it"),
+                                        ("areabetween(x, x + 1)", "Give the two ends"), ("avgvalue(1/x, -1, 1)", "no value somewhere between"), ("avgvalue(x, 2, 2)", "have to be different"), ("fromslope(1/x, 0, 2)", "logarithm of 0"),
+                                        ("solve(atan(x^2 + 1)*ln(sin(x)) = cos(x))", "no exact method")])
+def test_what_an_integral_cannot_do(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+def test_an_integral_nobody_can_solve_does_not_take_forever():
+    start = time.monotonic()
+    for line in ("integrate(sin(x^2)*e^x/(x + ln(x)))", "integrate(sqrt(sin(x))*ln(cos(x)))", "integrate(cos(1/x)*sin(1/x))"):
+        with pytest.raises(MathError):
+            run(line)
+    assert time.monotonic() - start < 10
+
+
 def test_the_shape_of_a_curve_is_told_in_a_table():
     assert run("climbs(x^3 - 3x)").to_dict()["table"]["rows"] == [["x < -1", "above 0", "climbs"], ["-1 < x < 1", "below 0", "falls"], ["x > 1", "above 0", "climbs"]]
     assert run("climbs(ln(x))").to_dict()["table"]["rows"] == [["x > 0", "above 0", "climbs"]]  # there's no curve left of 0
@@ -278,6 +300,13 @@ def test_forms():
     assert check_answer("(x+1)(x+2)", "x^2+3x+2", "expanded") == "form"
     assert judge("3.14", ["pi"], tolerance=0.01) == "right"
     assert set(FORM_NOTES) == set(FORMS) - {"any"} and "math" in QUESTION_MODES
+
+
+def test_an_antiderivative_needs_its_constant():
+    for typed, found in (("F(x) = x^3 + c", "right"), ("y = x^3 - 2 + k", "right"), ("x^3", "form"), ("x^3 + 5", "form"), ("x^3 + C*x", "wrong"), ("3x^2 + C", "wrong"), ("C", "wrong")):
+        assert check_answer(typed, "x^3 + C", "general") == found, typed
+    assert check_answer("ln|5x| + C", "ln(abs(x)) + C", "general") == check_answer("-cos(x)^2 + C", "sin(x)^2 + C", "general") == "right"
+    assert answer_problem("x^3 + C", "general") is None and answer_problem("x^3", "general") == "needs + C"
 
 
 def test_a_shape_can_do_without_a_grid_and_mark_its_sides():
@@ -700,6 +729,52 @@ def limit_answer(kind: str, prompt: str) -> str:
     return run(f"diffquotient({rule})").text
 
 
+def integral_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about integrals, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+    numbers = [int(n) for n in re.findall(r"\d+", re.sub(r"\$`.+?`\$", "", prompt))]
+
+    def line(tex: str) -> str:
+        tex = re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", tex).replace(r"\ln|x|", "ln(abs(x))")
+        return re.sub(r"\|(.+?)\|", r"abs(\1)", plain(tex))
+
+    def integral(tex: str) -> tuple:
+        """What's between the sign and the dx, the letter, and the limits."""
+        ends, inside, letter = re.search(r"\\int(_\{.+?\}\^\{(?:[^{}]|\{.*?\})+\})? (.+?) \\, d([xt])", tex).groups()
+        return (line(inside), letter, *(re.match(r"_\{(.+)\}\^\{(.+)\}$", ends).groups() if ends else ()))
+
+    if kind == "int-fall":
+        height, speed = numbers[:2]
+        return run(f"solve({height} + {speed}t - 5t^2 = 0)").text.split(" = ")[-1]
+    if kind == "int-start":
+        slope, start = (part.split(" = ") for part in maths[1].split(r", \qquad "))
+        rule = run(f"fromslope({slope[1]}, {start[0][2:-1]}, {start[1]})").text
+        return run(f"subs({rule}, x = {maths[0][2:-1]})").text
+    if kind == "int-strips":
+        side = "left" if "left end" in prompt else "right"
+        return run(f"rectangles({maths[0].split(' = ')[1]}, 0, {numbers[1]}, {numbers[1]}, {side})").text
+    if kind in ("int-cut", "int-multiple"):  # any function with these integrals will do, so take one that is level in each part
+        given = [(integral(part)[2:], int(part.split(" = ")[1])) for part in maths[1].split(r", \qquad ")]
+        inside, _, low, high = integral(maths[0])
+        if kind == "int-multiple":
+            (a, b), size = given[0]
+            return run(f"integrate({inside.replace('f(x)', f'*({size}/({b} - ({a})))')}, {low}, {high})").text
+        (_, first), (_, both) = given
+        return str(both - first if int(low) < int(high) else first - both)
+    if kind == "int-area":
+        return run(f"areabetween({', '.join(part.split(' = ')[1] for part in maths[0].split(', ' + chr(92) + 'qquad '))})").text
+    if kind == "int-average":
+        return run(f"avgvalue({maths[0].split(' = ')[1]}, 0, {numbers[1]})").text
+    if kind == "int-tank":
+        return run(f"{numbers[0]} + integrate({maths[0].split(' = ')[1]}, t, 0, {numbers[1]})").text
+    if kind == "int-walk":
+        rule = maths[2].split(" = ")[1]
+        return run(f"integrate({f'abs({rule})' if 'altogether' in prompt else rule}, t, 0, {maths[1].split(' = ')[1]})").text
+    inside, letter, *ends = integral(maths[0])
+    return run(f"{'diffint' if kind == 'int-edge' else 'integrate'}({', '.join([inside, letter, *ends])})").text
+
+
 def derivative_answer(kind: str, prompt: str) -> str:
     """The answer to a question about derivatives, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -970,6 +1045,14 @@ def test_generated_math_is_right(kind):
                 text = c["text"].strip("$`")
                 choice = re.sub(r"\^\{(.+)\}", r"^(\1)", text) if "e^{" in text else plain(text)
                 assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("int-"):
+            from .test_trigonometry_lessons import plain
+            solved, form = integral_answer(kind, q["prompt"]), asked.get("form", "any")
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any" if form == "simplest" else form) == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", c["text"].strip("$`").replace(r"\ln|x|", "ln(abs(x))")))
+                assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("mat-"):
             from .texmath import is_near, value
