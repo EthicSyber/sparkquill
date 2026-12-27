@@ -152,6 +152,8 @@ show "Slope" = m
 | `r = 1 + cos(t)`, `r = t/2 for t in 0..4pi` | A polar curve: how far from the origin it is at the angle t. Without an end, t goes from 0 to 2pi |
 | `point C = (A_x, 3)` | A point. The name is optional |
 | `hollow point (2, 1)` | A point that doesn't belong to the graph, such as the end of a piece |
+| `slopes x - y` | A slope field: a short stroke at many places, here for y' = x - y |
+| `follow x - y from (0, 1)`, `follow x - y from A` | The solution of y' = x - y through a point. With a point you can drag, the curve moves along |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
@@ -254,6 +256,10 @@ Four tools use tangents. `meanvalue(x^3, 0, 2)` finds the place with the average
 A sum without an end can have an exact value: `sum(1/n^2, n, 1, inf)` is `pi^2/6`, and `sum(x^n/n!, n, 0, inf)` is `e^x`. `converges((-1)^n/n)` says whether a series settles, with the test that shows it, and whether it needs its signs for that. A number at the end says where the sum starts: `converges(1/(n*ln(n)), n, 2)`. `partialsums(1/n^2, n, 1, 10)` lists the first sums. `interval((x - 2)^n/(n*3^n), n, x)` finds the x for which a power series settles, and checks both ends.
 
 `taylor(cos(x), 0, 4)` builds the Taylor polynomial at 0 with the degree 4 from a table of derivatives, and `taylorerror(sin(x), 0, 5, 1)` says how far it is off at 1, and how far it can be. `powerseries(x*e^(-x^2))` writes a function as a sum without an end, and `powerseries(ln(x), 1)` does it around 1.
+
+An equation with `y'` or `y''` in it is a differential equation, and you can simply type it: `y' = 2x*y` gives every solution, with the constant C, and `y' = 2x*y, y(0) = 3` the one through that point. Equations with two derivatives need two facts: `y'' + 4y = 0, y(0) = 1, y'(0) = 2`. You can write `dy/dx` instead of `y'`, and use other letters, as in `P' = 0.4P*(1 - P/500), P(0) = 50`. `issolution(y = 5/x, x*y' + y = 0)` puts a function in and compares both sides. `rests(y' = y*(3 - y))` finds the places where nothing changes, and says which are stable. `euler(y' = x + y, y(0) = 1, 1, 4)` goes to x = 1 in 4 steps and shows the table, and `ode(x + y, (0, 1), 1)` does it with the better method of Runge and Kutta. That works for equations without a formula, too.
+
+For a function you've defined, `f'(2)` is its slope at 2, and `f''(x)` its second derivative: `f(x) = x^3; f'(2)`.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.
 

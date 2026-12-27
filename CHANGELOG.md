@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.54.0] - 2026-12-27
+
+### Added
+
+- **Calculus, unit 6: differential equations**, with 16 lessons, CA76 to CA91: what a differential equation is, slope fields, Euler's method, separating letters, growth and decay, cooling, logistic growth, places of rest, the integrating factor, tanks and circuits, new letters, two derivatives, springs with friction, pushes from outside, resonance, and a review of the whole track. The calculus track is complete, with 92 lessons.
+- **Differential equations**, a deck of 63 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless differential equations**: twenty-four kinds of questions with new numbers on every run, on the site and with `sparkquill generate differential-equations`.
+- **Differential equations in the math tools**: type `y' = 2x*y, y(0) = 3` or `y'' + 4y = 4cos(2x)`, and SparkQuill finds the function and explains each step. It separates letters, finds integrating factors, knows exact, Bernoulli and Cauchy-Euler equations and those with y/x, solves second order equations with a push from outside, and puts every solution back into the equation before you see it. `dy/dx` and `d^2y/dx^2` work, too.
+- **New math tools**: `dsolve`, `issolution` checks whether a function solves an equation, `rests` finds the places of rest and says which are stable, and `euler` shows Euler's method as a table.
+- `f'(2)` and `f''(x)` work for a function you've written down: `f(x) = x^3; f'(2)`.
+- **Slope fields in graphs**: `slopes x - y` draws the field, and `follow x - y from (0, 1)` the solution through a point, which can be one you drag. The math page draws the field of an equation for you.
+
+### Fixed
+
+- A right answer could be called wrong when it was written with other numbers below the line, such as `1/(5(1 - x^2/5))` for `1/(5 - x^2)`: one of the places where answers are compared was too close to the root of 5.
+
 ## [2.53.0] - 2026-12-27
 
 ### Added
@@ -2829,7 +2845,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.53.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.54.0...HEAD
+[2.54.0]: https://github.com/EthicSyber/sparkquill/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/EthicSyber/sparkquill/compare/v2.52.0...v2.53.0
 [2.52.0]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...v2.52.0
 [2.51.0]: https://github.com/EthicSyber/sparkquill/compare/v2.50.0...v2.51.0

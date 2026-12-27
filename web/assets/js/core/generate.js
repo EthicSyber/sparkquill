@@ -5777,6 +5777,333 @@ function serBounce(rng) {
   };
 }
 
+const SOLVE_START = 'Solve this. Find the function that fits the start.';
+const DOORS = [
+  'It swings back and forth forever',
+  'It swings, and the swings get smaller and smaller',
+  'It goes back as fast as possible without swinging',
+  'It creeps back without swinging, slower than it could',
+];
+
+const group = (s) => (/^(\d+|\w(\^\d)?)$/.test(s) ? s : `(${s})`);
+/** The TeX of a solution as somebody types it. */
+const typing = (tex) =>
+  tex
+    .replace(/\^\{([^{}]*)\}/g, (_, up) => `^${group(up)}`)
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, top, bottom) => `${group(top)}/${group(bottom)}`)
+    .replaceAll('\\', '')
+    .replaceAll('{', '(')
+    .replaceAll('}', ')');
+
+/** `-3e^{2x}` from -3 and 2. */
+const grown = (a, k, letter = 'x') => `${lead(a)}e^{${lead(k)}${letter}}`;
+
+/** An equation, and what the function and its slope are at 0. */
+const startAt = (equation, ...facts) => [equation, ...facts.map((v, i) => `y${"'".repeat(i)}(0) = ${v}`)].join(', \\quad ');
+
+/** `y'' - 3y' + 2y = 0` from -3 and 2. */
+const second = (b, c, right = '0') => `${["y''", ...(b ? [joined(b, "y'", true)] : []), ...(c ? [joined(c, 'y', true)] : [])].join(' ')} = ${right}`;
+
+const solution = (ask, tex, right, wrong, why) => math(ask, tex, right, typing(right), without(wrong, right), why);
+
+function deqSlope(rng) {
+  const [a, b, c, p, q] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), nonzero(rng, -9, 9), rng.int(-6, 6), rng.int(-6, 6)];
+  const right = a * p + b * q + c;
+  const given = `y' = ${term(a, 1)} ${joined(b, 'y', true)} ${nextNumber(c)}`;
+  const why = `Put in ${f(`x = ${p}`)} and ${f(`y = ${q}`)}. The right side is the slope there.`;
+  const wrong = [a * q + b * p + c, a * p + b * q + 0, a * p - b * q + c, 0 - right];
+  return whole(`What slope does the solution through ${f(`(${p}, ${q})`)} have at this point?`, given, right, without(wrong, right), why);
+}
+
+const triedK = (a) => `K e^{${term(a, 1)}}`;
+
+function deqFits(rng) {
+  const a = nonzero(rng, -4, 4);
+  let b = nonzero(rng, -6, 6);
+  const c = nonzero(rng, -9, 9);
+  if (a + b === 0) b += b === -1 ? 2 : 1;
+  const both = `${lead(a + b)}K`;
+  const e = `e^{${term(a, 1)}}`;
+  const start = `The derivative of ${f(triedK(a))} is ${f(`${lead(a)}K ${e}`)}.`;
+  const why = `${start} So the left side is ${f(`${both} ${e}`)}, and ${f(`${both} = ${c}`)}.`;
+  const wrong = [
+    [c, a],
+    [c, b],
+    [c, a - b],
+    [a + b, c],
+    [c * (a + b), 1],
+  ];
+  return fractionOf(`For which number K does ${f(`y = ${triedK(a)}`)} solve this?`, `y' ${joined(b, 'y', true)} = ${grown(c, a)}`, c, a + b, wrong, why);
+}
+
+function deqEuler(rng) {
+  const [a, b, s] = [nonzero(rng, -3, 3), nonzero(rng, -4, 4), rng.int(1, 8)];
+  const n = s * (2 + b) ** 2 + a;
+  const first = `The first step goes to ${f(frac(s * (2 + b), 2))}: the slope at the start is ${f(b * s)}, and the step is ${f(frac(1, 2))} wide.`;
+  const why = `${first} There, take the slope ${f(frac(a + b * s * (2 + b), 2))} for the second step.`;
+  const wrong = [
+    [s * (1 + b), 1],
+    [s * (2 + b) ** 2, 4],
+    [s * (2 + b), 2],
+    [n + a, 4],
+    [2 * n, 4],
+  ];
+  const ask = `What does Euler's method with two steps give for ${f('y(1)')}?`;
+  return fractionOf(ask, startAt(`y' = ${term(a, 1)} ${joined(b, 'y', true)}`, s), n, 4, wrong, why);
+}
+
+function deqDouble(rng) {
+  const [a, m, d] = [10 * rng.int(1, 9), rng.int(2, 5), rng.int(2, 12)];
+  const [times, all] = [2 ** m, m * d];
+  const start = `There's ${times} times as much, and ${f(`${times} = 2^${m}`)}.`;
+  const why = `${start} So it doubled ${m} times in ${all} hours: ${f(`${all} : ${m} = ${d}`)}.`;
+  const ask = 'Bacteria grow in proportion to how many there are. After how many hours have they doubled?';
+  return whole(ask, `y(0) = ${a}, \\quad y(${all}) = ${a * times}`, d, without([Math.floor(all / 2), all, m, 2 * d], d), why);
+}
+
+function deqHalf(rng) {
+  const [left, n, h] = [rng.int(1, 12), rng.int(2, 5), rng.int(2, 15)];
+  const a = left * 2 ** n;
+  const why = `${n * h} days are ${n} half-lives, so halve it ${n} times: ${f(`${a} : 2^${n} = ${left}`)}.`;
+  const ask = `A substance has a half-life of ${h} days. How many grams are left after ${n * h} days?`;
+  return whole(ask, `y(0) = ${a}`, left, without([left * 2, Math.floor(a / n), a / 2, 2 ** n], left), why);
+}
+
+function deqRest(rng) {
+  const [a, b, down] = [rng.int(2, 9), rng.int(1, 30), rng.int(0, 1)];
+  const given = down ? `y' = ${b} - ${a}y` : `y' = ${a}y - ${b}`;
+  const kind = down ? "It's stable, because the number in front of y is negative." : "It's unstable, because the number in front of y is positive.";
+  const why = `It rests where the slope is 0. ${f(`${a}y = ${b}`)} gives ${f(`y = ${frac(b, a)}`)}. ${kind}`;
+  const wrong = [
+    [-b, a],
+    [a, b],
+    [b, 1],
+    [0, 1],
+    [b - a, 1],
+  ];
+  return fractionOf('At which height does nothing change?', given, b, a, wrong, why);
+}
+
+function deqStable(rng) {
+  const [p, up] = [rng.int(-9, 7), rng.int(0, 1)];
+  const q = p + rng.int(1, 8);
+  const both = [p, q].map((v) => (v ? `(${poly([1, -v], 'y')})` : 'y')).join('');
+  const [best, other] = up ? [p, q] : [q, p];
+  const start = `The slope is 0 at ${f(p)} and ${f(q)}, and it's ${up ? 'negative' : 'positive'} in between.`;
+  const why = `${start} So everything between them moves to ${f(best)}, and so does everything on its other side.`;
+  return whole('Which place of rest is stable?', `y' = ${up ? '' : '-'}${both}`, best, without([other, 0 - best, 0 - other, p + q], best), why);
+}
+
+function deqGap(rng) {
+  const [k, rest, gap, out] = [rng.int(1, 6), nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const s = rest + gap;
+  const given = out ? `y' = ${lead(-k)}(${poly([1, -rest], 'y')})` : `y' = ${k * rest} - ${inFront(k)}y`;
+  const put = (a, b, c) => `y = ${a} ${joined(b, `e^{${term(c, 1)}}`, true)}`;
+  const start = `It rests at ${f(rest)}. The gap at the start is ${f(`${s} ${nextNumber(-rest)} = ${gap}`)}`;
+  const wrong = [put(rest, -gap, -k), put(rest, gap, k), put(gap, rest, -k), put(rest, s || 1, -k), put(-rest, gap, -k)];
+  return solution(SOLVE_START, startAt(given, s), put(rest, gap, -k), wrong, `${start}, and it shrinks with ${f(`e^{${term(-k, 1)}}`)}.`);
+}
+
+function deqLogistic(rng) {
+  const [r, c, p] = [rng.int(1, 6), rng.int(2, 9), 5 * rng.int(1, 12)];
+  const room = p * (c + 1);
+  const put = (k, front, up) => `P = ${tall(k, `1 ${joined(front, grown(1, up, 't'), true)}`)}`;
+  const why = `There are ${room - p} free places for ${p}, so C is ${f(`${room - p} : ${p} = ${c}`)}. The room is ${f(`K = ${room}`)}.`;
+  const given = `P' = ${inFront(r)}P\\left(1 - ${tall('P', room)}\\right), \\quad P(0) = ${p}`;
+  const wrong = [put(room, c, r), put(room, c + 1, -r), put(p, c, -r), put(room, p, -r), put(room, -c, -r)];
+  return solution(SOLVE_START, given, put(room, c, -r), wrong, why);
+}
+
+const powerOfX = (n) => ['', 'x', 'x^2', 'x^3', 'x^4'][n];
+
+function deqApart(rng) {
+  const [n, m, c] = [rng.int(0, 3), nonzero(rng, -5, 5), nonzero(rng, -9, 9)];
+  const a = m * (n + 1);
+  const put = (front, k, up) => `y = ${lead(front)}e^{${term(k, up)}}`;
+  const separated = f(`${tall(1, 'y')} \\, dy = ${term(a, n)} \\, dx`);
+  const why = `Separate: ${separated}. Integrating gives ${f(`\\ln|y| = ${term(m, n + 1)} + C`)}, and the start gives the ${f(c)}.`;
+  const wrong = [put(c, -m, n + 1), put(c, n ? a : 2 * m, n + 1), put(c, m, n + 2), put(c === 1 ? 2 : 1, m, n + 1), put(-c, m, n + 1)];
+  return solution(SOLVE_START, startAt(`y' = ${lead(a)}${powerOfX(n)}${n ? ' ' : ''}y`, c), put(c, m, n + 1), wrong, why);
+}
+
+function deqSquare(rng) {
+  const [a, c] = [nonzero(rng, -6, 6), rng.int(2, 9)];
+  const put = (front, k) => `y = ${tall(1, `${front} ${joined(-k, 'x^2', true)}`)}`;
+  const separated = f(`${tall(1, 'y^2')} \\, dy = ${term(2 * a, 1)} \\, dx`);
+  const why = `Separate: ${separated}. Integrating gives ${f(`-${tall(1, 'y')} = ${term(a, 2)} + C`)}, and the start gives ${f(`C = ${-c}`)}.`;
+  const wrong = [put(c, -a), put(c, 2 * a), put(c + 1, a), `y = ${over(1, c)} ${joined(a, 'x^2', true)}`, put(c * c, a)];
+  return solution(SOLVE_START, `y' = ${term(2 * a, 1)} y^2, \\quad y(0) = ${over(1, c)}`, put(c, a), wrong, why);
+}
+
+function deqRoot(rng) {
+  const [a, c] = [nonzero(rng, -9, 9), rng.int(1, 9)];
+  const put = (s, k, sign = '') => `y = ${sign}${ROOT}{${s} ${joined(k, 'x^2', true)}}`;
+  const separated = f(`y \\, dy = ${term(a, 1)} \\, dx`);
+  const start = `Separate: ${separated}. Integrating gives ${f(`y^2 = ${term(a, 2)} + C`)}, and the start gives ${f(`C = ${c * c}`)}.`;
+  const why = `${start} It starts above 0, so take the positive root.`;
+  const wrong = [put(c * c, -a), put(c * c, a, '-'), put(c > 1 ? c : 2, a), put(c * c, 2 * a), `y = ${c} ${joined(a, 'x', true)}`];
+  return solution(SOLVE_START, startAt(`y' = ${a < 0 ? '-' : ''}${tall(term(abs(a), 1), 'y')}`, c), put(c * c, a), wrong, why);
+}
+
+function deqFactor(rng) {
+  const [n, m, end] = [rng.int(-1, 2), nonzero(rng, -5, 5), rng.pick(['x', 'x^2', 'e^x', '1'])];
+  const up = (k, power) => `e^{${term(k, power)}}`;
+  const ask = `Which factor turns the left side into one derivative? Take the simplest one, for ${f('x > 0')}.`;
+  if (n < 0) {
+    const part = tall(abs(m), 'x');
+    const log = `${lead(m)}\\ln x`;
+    const why = `The integral of ${f(m > 0 ? part : `-${part}`)} is ${f(log)}, and ${f(`e^{${log}} = x^{${m}}`)}.`;
+    const wrong = [`x^{${-m}}`, up(m, 1), `${abs(m) > 1 ? m : 2 * m}x`, `x^{${m === -1 ? -2 : m + 1}}`, log];
+    return solution(ask, `y' ${m < 0 ? '-' : '+'} ${part} \\, y = ${end}`, `x^{${m}}`, wrong, why);
+  }
+  const a = m * (n + 1);
+  const why = `The factor is e to the power of the integral of ${f(term(a, n))}. That integral is ${f(term(m, n + 1))}.`;
+  const wrong = [up(-m, n + 1), n ? up(a, n) : up(2 * m, 1), up(m, n + 2), term(m, n + 1), up(2 * a, n + 1)];
+  return solution(ask, `y' ${joined(a, `${powerOfX(n)}${n ? ' ' : ''}y`, true)} = ${end}`, up(m, n + 1), wrong, why);
+}
+
+function deqLinear(rng) {
+  const [n, m, k, rest] = [rng.int(1, 3), rng.int(1, 3), rng.int(1, 5), nonzero(rng, -6, 6)];
+  const put = (front, up, c, down) => `y = ${term(front, up)} ${c < 0 ? '-' : '+'} ${tall(abs(c), powerOfX(down))}`;
+  const factor = powerOfX(n);
+  const line = f(`\\left(${factor} y\\right)' = ${term(k * (m + n), m + n - 1)}`);
+  const why = `Divide by x. The factor is ${f(factor)}, and it gives ${line}. Integrate, divide by ${f(factor)}, and use the start.`;
+  const given = `x y' + ${inFront(n)}y = ${term(k * (m + n), m)}, \\quad y(1) = ${k + rest}`;
+  const wrong = [put(k, m, -rest, n), put(k, m, rest, n + 1), put(k * (m + n), m, rest, n), put(k, m + 1, rest, n), put(k + 1, m, rest, n)];
+  return solution(SOLVE_START, given, put(k, m, rest, n), wrong, why);
+}
+
+function deqTank(rng) {
+  const [r, share, c, j] = [rng.int(2, 8), rng.pick([10, 20, 25, 50]), rng.int(5, 30), rng.int(0, 60)];
+  const [into, all] = [r * c, r * share];
+  const right = into - j;
+  const tank = `A tank holds ${all} liters. Salt water with ${c} grams per liter flows in, ${r} liters a minute. It mixes, and ${r} liters a minute flow out.`;
+  const ask = `${tank} How fast does the salt change, in grams a minute, when Q grams are in the tank?`;
+  const start = `In: ${f(`${r} ${DOT} ${c} = ${into}`)} grams a minute.`;
+  const why = `${start} Out: ${r} of the ${all} liters, so ${f(tall('Q', share))}, and that's ${f(j)}.`;
+  return whole(ask, `Q = ${share * j}`, right, without([into, 0 - right, into + j, j, c - j], right), why);
+}
+
+function deqZeros(rng) {
+  const q = rng.int(-7, 5);
+  const p = q + rng.int(1, 8);
+  const [b, c] = [0 - (p + q), p * q + 0];
+  const quadratic = ['r^2', ...(b ? [joined(b, 'r', true)] : []), ...(c ? [nextNumber(c)] : [])].join(' ');
+  const why = `Put it in and divide by ${f('e^{rx}')}: ${f(`${quadratic} = 0`)}. The zeros are ${f(p)} and ${f(q)}.`;
+  const ask = `${f('y = e^{rx}')} solves this for two numbers r. What is the larger one?`;
+  return whole(ask, second(b, c), p, without([q, 0 - q, 0 - p, b], p), why);
+}
+
+function deqTwo(rng) {
+  const [p, a, b] = [nonzero(rng, -3, 4), nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const q = p - rng.int(1, 4) || -1;
+  const put = (c, up, d, down) => `y = ${grown(c, up)} ${joined(d, grown(1, down), true)}`;
+  const slope = p * a + q * b;
+  const facts = `${f(`A + B = ${a + b}`)} and ${f(`${lead(p)}A ${joined(q, 'B', true)} = ${slope}`)}`;
+  const why = `The zeros of the quadratic are ${f(p)} and ${f(q)}. The start gives ${facts}.`;
+  const wrong = [put(b, p, a, q), put(a, p + 1 || 1, b, q), put(a, p, -b, q), put(-a, p, b, q), put(a + 1 || 1, p, b, q), put(a, p, b + 1 || 1, q)];
+  return solution(SOLVE_START, startAt(second(0 - (p + q), p * q), a + b, slope), put(a, p, b, q), wrong, why);
+}
+
+function deqTwin(rng) {
+  const [r, a, b] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const put = (c, d, up) => `y = (${c} ${joined(d, 'x', true)})e^{${term(up, 1)}}`;
+  const start = `The quadratic is ${f(`(${poly([1, -r], 'r')})^2 = 0`)}, with only one zero.`;
+  const why = `${start} So it's ${f(`(A + Bx)e^{${term(r, 1)}}`)}. The slope at 0 is ${f(`${lead(r)}A + B`)}.`;
+  const wrong = [put(a, r * a + b || 1, r), put(a, b, -r), put(b, a, r), put(a, -b, r), put(-a, b, r)];
+  return solution(SOLVE_START, startAt(second(-2 * r, r * r), a, r * a + b), put(a, b, r), wrong, why);
+}
+
+const turned = (name, w) => `\\${name}(${inFront(w)}x)`;
+
+function deqWave(rng) {
+  const [w, a, b] = [rng.int(1, 7), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const put = (c, d, k) => `y = ${lead(c)}${turned('cos', k)} ${joined(d, turned('sin', k), true)}`;
+  const i = `${inFront(w)}i`;
+  const why = `The zeros of ${f(`r^2 + ${w * w} = 0`)} are ${f(i)} and ${f(`-${i}`)}. The height at 0 is A, and the slope is ${f(`${inFront(w)}B`)}.`;
+  const wrong = [put(b, a, w), put(a, w > 1 ? b * w : b + 1 || 2, w), put(a, b, w > 1 ? w * w : 2), put(a, -b, w), put(-a, b, w)];
+  return solution(SOLVE_START, startAt(second(0, w * w), a, b * w), put(a, b, w), wrong, why);
+}
+
+function deqFade(rng) {
+  const [a, w] = [nonzero(rng, -4, 4), rng.int(1, 6)];
+  const put = (up, k) => `y = e^{${term(up, 1)}}\\left(A ${turned('cos', k)} + B ${turned('sin', k)}\\right)`;
+  const right = put(a, w);
+  const [b, c] = [-2 * a, a * a + w * w];
+  const wrong = [put(-a, w), put(a, w > 1 ? w * w : 2), put(2 * a, w), `y = A e^{${term(a, 1)}} + B e^{${term(w, 1)}}`, put(a, w + 1)];
+  const zeros = `${f(`${a} + ${inFront(w)}i`)} and ${f(`${a} - ${inFront(w)}i`)}`;
+  const start = `The zeros of ${f(`r^2 ${joined(b, 'r', true)} + ${c} = 0`)} are ${zeros}.`;
+  return {
+    prompt: `What are all solutions?\n\n${f(second(b, c))}`,
+    right: f(right),
+    wrong: without(wrong, right).map(f),
+    why: `${start} The real part goes into the exponent, the imaginary part into the waves.`,
+  };
+}
+
+const DOOR_REASONS = [
+  "There's no friction, so the swings never get smaller.",
+  "That's negative, so there are waves, and the friction makes them smaller.",
+  "That's 0, the case between swinging and creeping.",
+  "That's positive, so there are two real zeros and no waves.",
+];
+
+function deqDoor(rng) {
+  const [kind, m, more] = [rng.int(0, 3), rng.int(1, 5), rng.int(1, 6)];
+  const [b, c] = [
+    [0, m * m + more],
+    [2 * m, m * m + more],
+    [2 * m, m * m],
+    [2 * m + more, m * (m + more)],
+  ][kind];
+  return {
+    prompt: `A door closes by this equation. What does it do?\n\n${f(second(b, c))}`,
+    right: DOORS[kind],
+    wrong: DOORS.filter((_, i) => i !== kind),
+    why: `Under the root stands ${f(`${b}^2 - 4 ${DOT} ${c} = ${b * b - 4 * c}`)}. ${DOOR_REASONS[kind]}`,
+  };
+}
+
+function deqPush(rng) {
+  const b = rng.int(-4, 4);
+  let c = nonzero(rng, -6, 6);
+  const [m, k] = [nonzero(rng, -3, 3), nonzero(rng, -5, 5)];
+  if (m * m + b * m + c === 0) c += c === -1 ? 2 : 1;
+  const size = m * m + b * m + c;
+  const put = (front, up) => `y = ${grown(front, up)}`;
+  const left = `${lead(size)}K`;
+  const why = `Try ${f(`y = ${triedK(m)}`)}. The left side is ${f(`${left} e^{${term(m, 1)}}`)}, so ${f(`${left} = ${k * size}`)}.`;
+  const ask = "Find one solution. It's a number times the function on the right side.";
+  const wrong = [put(k * size, m), put(-k, m), put(k, -m), put(k + 1 || 1, m), put(k - 1 || -1, m)];
+  return solution(ask, second(b, c, grown(k * size, m)), put(k, m), wrong, why);
+}
+
+function deqLine(rng) {
+  const [b, c, k, n] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.int(-6, 6)];
+  const put = (up, more) => `y = ${poly([up, more])}`;
+  const end = b * k + c * n;
+  const start = `Try ${f('y = Kx + L')}. In front of x, ${f(`${lead(c)}K = ${c * k}`)}.`;
+  const why = `${start} Without x, ${f(`${lead(b)}K ${joined(c, 'L', true)} = ${end}`)}.`;
+  const wrong = [put(k, end), put(k, n ? -n : 1), put(c * k, n), put(-k, n), put(k, n + 1), put(k, n - 1)];
+  return solution('Find the solution that is a straight line.', second(b, c, poly([c * k, end])), put(k, n), wrong, why);
+}
+
+function deqRhythm(rng) {
+  const [w, h] = [rng.int(1, 6), rng.int(1, 9)];
+  const m = rng.int(0, 1) || w === 1 ? w + rng.int(1, 4) : rng.int(1, w - 1);
+  const d = w * w - m * m;
+  const why = `Put it in: ${f(`\\left(${w * w} - ${m * m}\\right)K = ${h}`)}. The closer the two rhythms are, the higher it swings.`;
+  const wrong = [
+    [-h, d],
+    [h, w * w + m * m],
+    [h, w - m],
+    [h, w * w],
+    [h, m * m],
+  ];
+  const wave = turned('cos', m);
+  return fractionOf(`One solution is ${f(`y = K ${wave}`)}. What is K?`, second(0, w * w, `${inFront(h)}${wave}`), h, d, wrong, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -6390,6 +6717,30 @@ export const KINDS = Object.freeze({
   'ser-bound': kind('series', 'What series are for', 'intermediate', serBound),
   'ser-any': kind('series', 'What series are for', 'intermediate', serAny),
   'ser-turn': kind('series', 'What series are for', 'intermediate', serTurn),
+  'deq-slope': kind('differential-equations', 'Slopes and steps', 'entry', deqSlope),
+  'deq-fits': kind('differential-equations', 'Slopes and steps', 'entry', deqFits),
+  'deq-euler': kind('differential-equations', 'Slopes and steps', 'intermediate', deqEuler),
+  'deq-double': kind('differential-equations', 'Growth and places of rest', 'entry', deqDouble),
+  'deq-half': kind('differential-equations', 'Growth and places of rest', 'entry', deqHalf),
+  'deq-rest': kind('differential-equations', 'Growth and places of rest', 'entry', deqRest),
+  'deq-stable': kind('differential-equations', 'Growth and places of rest', 'entry', deqStable),
+  'deq-gap': kind('differential-equations', 'Growth and places of rest', 'intermediate', deqGap),
+  'deq-logistic': kind('differential-equations', 'Growth and places of rest', 'intermediate', deqLogistic),
+  'deq-apart': kind('differential-equations', 'Each letter to its side', 'entry', deqApart),
+  'deq-square': kind('differential-equations', 'Each letter to its side', 'intermediate', deqSquare),
+  'deq-root': kind('differential-equations', 'Each letter to its side', 'intermediate', deqRoot),
+  'deq-factor': kind('differential-equations', 'The helpful factor', 'entry', deqFactor),
+  'deq-linear': kind('differential-equations', 'The helpful factor', 'intermediate', deqLinear),
+  'deq-tank': kind('differential-equations', 'The helpful factor', 'intermediate', deqTank),
+  'deq-zeros': kind('differential-equations', 'Two derivatives', 'entry', deqZeros),
+  'deq-two': kind('differential-equations', 'Two derivatives', 'intermediate', deqTwo),
+  'deq-twin': kind('differential-equations', 'Two derivatives', 'intermediate', deqTwin),
+  'deq-wave': kind('differential-equations', 'Two derivatives', 'intermediate', deqWave),
+  'deq-fade': kind('differential-equations', 'Two derivatives', 'intermediate', deqFade, false),
+  'deq-door': kind('differential-equations', 'Two derivatives', 'entry', deqDoor, false),
+  'deq-push': kind('differential-equations', 'Two derivatives', 'intermediate', deqPush),
+  'deq-line': kind('differential-equations', 'Two derivatives', 'intermediate', deqLine),
+  'deq-rhythm': kind('differential-equations', 'Two derivatives', 'entry', deqRhythm),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

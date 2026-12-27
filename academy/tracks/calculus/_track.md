@@ -4,7 +4,7 @@ summary: "How fast, and how much? Two questions, a few short rules, and the math
 project: rockets, cooling coffee, and the shape of everything that moves
 school: Mathematics
 order: 105
-decks: [derivatives, derivatives-at-work, integrals, integrals-at-work, series]
+decks: [derivatives, derivatives-at-work, integrals, integrals-at-work, series, differential-equations]
 quiz: calculus-quiz
 tags: [calculus]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 Do the practice problems on paper. Derivatives are like scales on a piano: after fifty of them, your hand knows the way, and your head is free for the real question.
 
-The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves. `byparts` integrates by parts, `simpson` measures an area without a formula, and `volume`, `shells`, `arclength` and `centroid` measure solids, curves and balance points. `converges` tests a series, `interval` finds where a power series works, and `taylor` and `powerseries` turn functions into polynomials, with or without an end.
+The [math tools](/math) show every step. `diff(x^2*sin(x))` says which rule comes first and what goes into it. `tangent(x^2, 3)` and `normal(x^2, 3)` give the lines at a point, `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and `logdiff(x^x)` goes through the logarithm. `climbs`, `bends`, `extremes` and `sketch` tell you what a curve looks like, `newton` solves equations step by step, and `lhopital` settles limits. `integrate` finds antiderivatives and areas, `usub` substitutes the part you choose, and `areabetween` measures the space between two curves. `byparts` integrates by parts, `simpson` measures an area without a formula, and `volume`, `shells`, `arclength` and `centroid` measure solids, curves and balance points. `converges` tests a series, `interval` finds where a power series works, and `taylor` and `powerseries` turn functions into polynomials, with or without an end. Type an equation such as `y' = 2x*y, y(0) = 3`, and you get the function, with every step.
 
-After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes), [Endless integrals](/decks/generate:integrals), [Endless integration](/decks/generate:integration) and [Endless series](/decks/generate:series) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work), [Integrals](/decks/integrals), [Integrals at work](/decks/integrals-at-work) and [Series](/decks/series) decks you type your answers.
+After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivatives), [Endless hills and valleys](/decks/generate:extremes), [Endless integrals](/decks/generate:integrals), [Endless integration](/decks/generate:integration), [Endless series](/decks/generate:series) and [Endless differential equations](/decks/generate:differential-equations) have new functions on every run. In the [Derivatives](/decks/derivatives), [Derivatives at work](/decks/derivatives-at-work), [Integrals](/decks/integrals), [Integrals at work](/decks/integrals-at-work), [Series](/decks/series) and [Differential equations](/decks/differential-equations) decks you type your answers.
 
 ## The path
 
@@ -131,6 +131,27 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 | CA74 | An imaginary exponent turns |
 | CA75 | Does it converge, and what does it add up to? |
 
-### What comes next
+### Unit 6: Differential equations
 
-Unit 6 is about equations that say how something changes, and leave you to find out what it is.
+| Lesson | The new idea |
+|---|---|
+| CA76 | The unknown can be a whole function |
+| CA77 | You can draw every slope before you know a single solution |
+| CA78 | Small steps along the slope get you there |
+| CA79 | Sort the letters, then integrate both sides |
+| CA80 | What changes in proportion to itself is an exponential function |
+| CA81 | The gap shrinks in proportion to itself |
+| CA82 | Growth slows down when it gets crowded |
+| CA83 | Where nothing changes, look at what a push does |
+| CA84 | The right factor turns the left side into one derivative |
+| CA85 | In minus out gives the equation |
+| CA86 | A new letter makes an equation easy |
+| CA87 | Two derivatives lead to a quadratic equation |
+| CA88 | Complex zeros are waves, and friction makes them fade |
+| CA89 | Guess the shape of the answer, then find the numbers |
+| CA90 | A push in the right rhythm makes the swings grow |
+| CA91 | One page with every method, and a look back |
+
+### Where to go from here
+
+That's calculus with one variable, all of it. The next step is more than one variable: surfaces instead of curves, and slopes in every direction.

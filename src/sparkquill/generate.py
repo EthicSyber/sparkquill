@@ -67,6 +67,7 @@ TOPICS = (
     Topic("integrals", "Endless integrals", "Antiderivatives, areas, limits, substitution, averages and rates that add up.", "math"),
     Topic("integration", "Endless integration", "By parts, waves, fractions, areas without end, volumes, lengths, work and balance.", "math"),
     Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
+    Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
 )
 
 
@@ -4131,6 +4132,269 @@ def _ser_bounce(rng: Rng) -> Made:
     return dict(prompt=ask, right=_f(_frac(n, d)), accept=[_slash(n, d)], match="math", form="simplest", wrong=[_f(_frac(*w)) for w in near], why=why)
 
 
+SOLVE_START = "Solve this. Find the function that fits the start."
+DOORS = ("It swings back and forth forever", "It swings, and the swings get smaller and smaller", "It goes back as fast as possible without swinging", "It creeps back without swinging, slower than it could")
+
+
+def _typing(tex: str) -> str:
+    """The TeX of a solution as somebody types it."""
+    group = lambda s: s if re.fullmatch(r"\d+|\w(\^\d)?", s) else f"({s})"  # noqa: E731
+    tex = re.sub(r"\^\{([^{}]*)\}", lambda m: "^" + group(m[1]), tex)
+    tex = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", lambda m: f"{group(m[1])}/{group(m[2])}", tex)
+    return tex.replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def _grown(a: int, k: int, letter: str = "x") -> str:
+    """``-3e^{2x}`` from -3 and 2."""
+    return f"{_lead(a)}e^{{{_lead(k)}{letter}}}"
+
+
+def _start(equation: str, *facts: int) -> str:
+    """An equation, and what the function and its slope are at 0."""
+    return ", \\quad ".join([equation, *(f"y{chr(39) * i}(0) = {v}" for i, v in enumerate(facts))])
+
+
+def _second(b: int, c: int, right: str = "0") -> str:
+    """``y'' - 3y' + 2y = 0`` from -3 and 2."""
+    parts = ["y''", *([_joined(b, "y'", True)] if b else []), *([_joined(c, "y", True)] if c else [])]
+    return f"{' '.join(parts)} = {right}"
+
+
+def _solution(ask: str, tex: str, right: str, wrong: list[str], why: str) -> Made:
+    return _math(ask, tex, right, _typing(right), _without(wrong, right), why)
+
+
+def _deq_slope(rng: Rng) -> Made:
+    a, b, c, p, q = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -9, 9), rng.int(-6, 6), rng.int(-6, 6)
+    right = a * p + b * q + c
+    given = f"y' = {_term(a, 1)} {_joined(b, 'y', True)} {_poly_next_number(c)}"
+    why = f"Put in {_f(f'x = {p}')} and {_f(f'y = {q}')}. The right side is the slope there."
+    return _whole(f"What slope does the solution through {_f(f'({p}, {q})')} have at this point?", given, right, _without([a * q + b * p + c, a * p + b * q, a * p - b * q + c, -right], right), why)
+
+
+def _deq_fits(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    if a + b == 0:
+        b += 1 if b != -1 else 2
+    why = f"The derivative of {_f(_typed_k(a))} is {_f(f'{_lead(a)}K e^{{{_term(a, 1)}}}')}. So the left side is {_f(f'{_lead(a + b)}K e^{{{_term(a, 1)}}}')}, and {_f(f'{_lead(a + b)}K = {c}')}."
+    return _fraction_answer(f"For which number K does {_f(f'y = {_typed_k(a)}')} solve this?", f"y' {_joined(b, 'y', True)} = {_grown(c, a)}", c, a + b, [(c, a), (c, b), (c, a - b), (a + b, c), (c * (a + b), 1)], why)
+
+
+def _typed_k(a: int) -> str:
+    return f"K e^{{{_term(a, 1)}}}"
+
+
+def _deq_euler(rng: Rng) -> Made:
+    a, b, s = _nonzero(rng, -3, 3), _nonzero(rng, -4, 4), rng.int(1, 8)
+    n = s * (2 + b) ** 2 + a
+    half = _frac(1, 2)
+    why = f"The first step goes to {_f(_frac(s * (2 + b), 2))}: the slope at the start is {_f(str(b * s))}, and the step is {_f(half)} wide. There, take the slope {_f(_frac(a + b * s * (2 + b), 2))} for the second step."
+    return _fraction_answer("What does Euler's method with two steps give for " + _f("y(1)") + "?", _start(f"y' = {_term(a, 1)} {_joined(b, 'y', True)}", s), n, 4, [(s * (1 + b), 1), (s * (2 + b) ** 2, 4), (s * (2 + b), 2), (n + a, 4), (2 * n, 4)], why)
+
+
+def _deq_double(rng: Rng) -> Made:
+    a, m, d = 10 * rng.int(1, 9), rng.int(2, 5), rng.int(2, 12)
+    why = f"There's {2 ** m} times as much, and {_f(f'{2 ** m} = 2^{m}')}. So it doubled {m} times in {m * d} hours: {_f(f'{m * d} : {m} = {d}')}."
+    return _whole("Bacteria grow in proportion to how many there are. After how many hours have they doubled?", f"y(0) = {a}, \\quad y({m * d}) = {a * 2 ** m}", d, _without([m * d // 2, m * d, m, 2 * d], d), why)
+
+
+def _deq_half(rng: Rng) -> Made:
+    left, n, h = rng.int(1, 12), rng.int(2, 5), rng.int(2, 15)
+    a = left * 2 ** n
+    why = f"{n * h} days are {n} half-lives, so halve it {n} times: {_f(f'{a} : 2^{n} = {left}')}."
+    return _whole(f"A substance has a half-life of {h} days. How many grams are left after {n * h} days?", f"y(0) = {a}", left, _without([left * 2, a // n, a // 2, 2 ** n], left), why)
+
+
+def _deq_rest(rng: Rng) -> Made:
+    a, b, down = rng.int(2, 9), rng.int(1, 30), rng.int(0, 1)
+    given = f"y' = {b} - {a}y" if down else f"y' = {a}y - {b}"
+    why = f"It rests where the slope is 0. {_f(f'{a}y = {b}')} gives {_f(f'y = {_frac(b, a)}')}." + (" It's stable, because the number in front of y is negative." if down else " It's unstable, because the number in front of y is positive.")
+    return _fraction_answer("At which height does nothing change?", given, b, a, [(-b, a), (a, b), (b, 1), (0, 1), (b - a, 1)], why)
+
+
+def _deq_stable(rng: Rng) -> Made:
+    p, up = rng.int(-9, 7), rng.int(0, 1)
+    q = p + rng.int(1, 8)
+    left, right = (f"({_poly(1, -v, letter='y')})" if v else "y" for v in (p, q))
+    given = f"y' = {left}{right}" if up else f"y' = -{left}{right}"
+    best, other = (p, q) if up else (q, p)
+    why = f"The slope is 0 at {_f(str(p))} and {_f(str(q))}, and it's {'negative' if up else 'positive'} in between. So everything between them moves to {_f(str(best))}, and so does everything on its other side."
+    return _whole("Which place of rest is stable?", given, best, _without([other, -best, -other, p + q], best), why)
+
+
+def _deq_gap(rng: Rng) -> Made:
+    k, rest, gap, out = rng.int(1, 6), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(0, 1)
+    s = rest + gap
+    given = f"y' = {_lead(-k)}({_poly(1, -rest, letter='y')})" if out else f"y' = {k * rest} - {_in_front(k)}y"
+    put = lambda a, b, c: f"y = {a} {_joined(b, f'e^{{{_term(c, 1)}}}', True)}"  # noqa: E731
+    why = f"It rests at {_f(str(rest))}. The gap at the start is {_f(f'{s} {_poly_next_number(-rest)} = {gap}')}, and it shrinks with {_f(f'e^{{{_term(-k, 1)}}}')}."
+    return _solution(SOLVE_START, _start(given, s), put(rest, gap, -k), [put(rest, -gap, -k), put(rest, gap, k), put(gap, rest, -k), put(rest, s or 1, -k), put(-rest, gap, -k)], why)
+
+
+def _deq_logistic(rng: Rng) -> Made:
+    r, c, p = rng.int(1, 6), rng.int(2, 9), 5 * rng.int(1, 12)
+    room = p * (c + 1)
+    put = lambda k, c, r: f"P = {_tall(str(k), f'1 {_joined(c, _grown(1, r, chr(116)), True)}')}"  # noqa: E731
+    right = put(room, c, -r)
+    why = f"There are {room - p} free places for {p}, so C is {_f(f'{room - p} : {p} = {c}')}. The room is {_f(f'K = {room}')}."
+    return _solution(SOLVE_START, f"P' = {_in_front(r)}P\\left(1 - {_tall('P', str(room))}\\right), \\quad P(0) = {p}", right, [put(room, c, r), put(room, c + 1, -r), put(p, c, -r), put(room, p, -r), put(room, -c, -r)], why)
+
+
+def _deq_apart(rng: Rng) -> Made:
+    n, m, c = rng.int(0, 3), _nonzero(rng, -5, 5), _nonzero(rng, -9, 9)
+    a = m * (n + 1)
+    put = lambda c, m, n: f"y = {_lead(c)}e^{{{_term(m, n)}}}"  # noqa: E731
+    front = f"{_lead(a)}{'' if n == 0 else 'x' if n == 1 else f'x^{n}'}"
+    why = f"Separate: {_f(_tall('1', 'y') + ' ' + chr(92) + ', dy = ' + _term(a, n) + ' ' + chr(92) + ', dx')}. Integrating gives {_f(chr(92) + 'ln|y| = ' + _term(m, n + 1) + ' + C')}, and the start gives the {_f(str(c))}."
+    return _solution(SOLVE_START, _start(f"y' = {front}{' ' if n else ''}y", c), put(c, m, n + 1), [put(c, -m, n + 1), put(c, a if n else 2 * m, n + 1), put(c, m, n + 2), put(1 if c != 1 else 2, m, n + 1), put(-c, m, n + 1)], why)
+
+
+def _deq_square(rng: Rng) -> Made:
+    a, c = _nonzero(rng, -6, 6), rng.int(2, 9)
+    why = f"Separate: {_f(_tall('1', 'y^2') + ' ' + chr(92) + ', dy = ' + _term(2 * a, 1) + ' ' + chr(92) + ', dx')}. Integrating gives {_f('-' + _tall('1', 'y') + ' = ' + _term(a, 2) + ' + C')}, and the start gives {_f(f'C = {-c}')}."
+    return _solution(SOLVE_START, f"y' = {_term(2 * a, 1)} y^2, \\quad y(0) = {_over(1, c)}", _one_over(c, a), [_one_over(c, -a), _one_over(c, 2 * a), _one_over(c + 1, a), f"y = {_over(1, c)} {_joined(a, 'x^2', True)}", _one_over(c * c, a)], why)
+
+
+def _one_over(c: int, a: int) -> str:
+    end = _joined(-a, "x^2", True)
+    return f"y = {_tall('1', f'{c} {end}')}"
+
+
+def _deq_root(rng: Rng) -> Made:
+    a, c = _nonzero(rng, -9, 9), rng.int(1, 9)
+    top = _term(a, 1)
+    put = lambda s, a, sign="": f"y = {sign}{ROOT}{{{s} {_joined(a, 'x^2', True)}}}"  # noqa: E731
+    why = f"Separate: {_f(f'y {chr(92)}, dy = {top} {chr(92)}, dx')}. Integrating gives {_f(f'y^2 = {_term(a, 2)} + C')}, and the start gives {_f(f'C = {c * c}')}. It starts above 0, so take the positive root."
+    return _solution(SOLVE_START, _start(f"y' = {'-' if a < 0 else ''}{_tall(top.removeprefix('-'), 'y')}", c), put(c * c, a), [put(c * c, -a), put(c * c, a, "-"), put(c, a) if c > 1 else put(2, a), put(c * c, 2 * a), f"y = {c} {_joined(a, 'x', True)}"], why)
+
+
+def _deq_factor(rng: Rng) -> Made:
+    n, m, right_side = rng.int(-1, 2), _nonzero(rng, -5, 5), rng.pick(["x", "x^2", "e^x", "1"])
+    up = lambda m, n: f"e^{{{_term(m, n)}}}"  # noqa: E731
+    if n < 0:
+        over = _tall(str(abs(m)), "x")
+        why = f"The integral of {_f(over if m > 0 else '-' + over)} is {_f(f'{_lead(m)}{chr(92)}ln x')}, and {_f(f'e^{{{_lead(m)}{chr(92)}ln x}} = x^{{{m}}}')}."
+        given = f"y' {'-' if m < 0 else '+'} {over} \\, y = {right_side}"
+        right, wrong = f"x^{{{m}}}", [f"x^{{{-m}}}", up(m, 1), f"{m}x" if abs(m) > 1 else f"{2 * m}x", f"x^{{{m + 1}}}" if m != -1 else "x^{-2}", f"{_lead(m)}\\ln x"]
+    else:
+        a = m * (n + 1)
+        p = _term(a, n)
+        why = f"The factor is e to the power of the integral of {_f(p)}. That integral is {_f(_term(m, n + 1))}."
+        given = f"y' {_joined(a, ('' if n == 0 else 'x ' if n == 1 else f'x^{n} ') + 'y', True)} = {right_side}"
+        right, wrong = up(m, n + 1), [up(-m, n + 1), up(a, n) if n else up(2 * m, 1), up(m, n + 2), _term(m, n + 1), up(2 * a, n + 1)]
+    return _solution(f"Which factor turns the left side into one derivative? Take the simplest one, for {_f('x > 0')}.", given, right, wrong, why)
+
+
+def _deq_linear(rng: Rng) -> Made:
+    n, m, k, rest = rng.int(1, 3), rng.int(1, 3), rng.int(1, 5), _nonzero(rng, -6, 6)
+    up = lambda n: "x" if n == 1 else f"x^{n}"  # noqa: E731
+    put = lambda k, m, c, n: f"y = {_term(k, m)} {'-' if c < 0 else '+'} {_tall(str(abs(c)), up(n))}"  # noqa: E731
+    divided = f"{_term(k * (m + n), m + n - 1)}"
+    line = f"\\left({up(n)} y\\right)' = {divided}"
+    why = f"Divide by x. The factor is {_f(up(n))}, and it gives {_f(line)}. Integrate, divide by {_f(up(n))}, and use the start."
+    given = f"x y' + {_in_front(n)}y = {_term(k * (m + n), m)}, \\quad y(1) = {k + rest}"
+    return _solution(SOLVE_START, given, put(k, m, rest, n), [put(k, m, -rest, n), put(k, m, rest, n + 1), put(k * (m + n), m, rest, n), put(k, m + 1, rest, n), put(k + 1, m, rest, n)], why)
+
+
+def _deq_tank(rng: Rng) -> Made:
+    r, share, c, j = rng.int(2, 8), rng.pick([10, 20, 25, 50]), rng.int(5, 30), rng.int(0, 60)
+    right = r * c - j
+    ask = f"A tank holds {r * share} liters. Salt water with {c} grams per liter flows in, {r} liters a minute. It mixes, and {r} liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?"
+    why = f"In: {_f(f'{r} {DOT} {c} = {r * c}')} grams a minute. Out: {r} of the {r * share} liters, so {_f(_tall('Q', str(share)))}, and that's {_f(str(j))}."
+    return _whole(ask, f"Q = {share * j}", right, _without([r * c, -right, r * c + j, j, c - j], right), why)
+
+
+def _deq_zeros(rng: Rng) -> Made:
+    q = rng.int(-7, 5)
+    p = q + rng.int(1, 8)
+    b, c = -(p + q), p * q
+    quadratic = " ".join(["r^2", *([_joined(b, "r", True)] if b else []), *([_poly_next_number(c)] if c else [])])
+    ask = f"{_f('y = e^{rx}')} solves this for two numbers r. What is the larger one?"
+    why = f"Put it in and divide by {_f('e^{rx}')}: {_f(f'{quadratic} = 0')}. The zeros are {_f(str(p))} and {_f(str(q))}."
+    return _whole(ask, _second(b, c), p, _without([q, -q, -p, b], p), why)
+
+
+def _deq_two(rng: Rng) -> Made:
+    p, a, b = _nonzero(rng, -3, 4), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    q = p - rng.int(1, 4)
+    if q == 0:
+        q = -1
+    put = lambda a, p, b, q: f"y = {_grown(a, p)} {_joined(b, _grown(1, q), True)}"  # noqa: E731
+    slopes = f"{_lead(p)}A {_joined(q, 'B', True)} = {p * a + q * b}"
+    why = f"The zeros of the quadratic are {_f(str(p))} and {_f(str(q))}. The start gives {_f(f'A + B = {a + b}')} and {_f(slopes)}."
+    return _solution(SOLVE_START, _start(_second(-(p + q), p * q), a + b, p * a + q * b), put(a, p, b, q), [put(b, p, a, q), put(a, p + 1 or 1, b, q), put(a, p, -b, q), put(-a, p, b, q), put(a + 1 or 1, p, b, q), put(a, p, b + 1 or 1, q)], why)
+
+
+def _deq_twin(rng: Rng) -> Made:
+    r, a, b = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    put = lambda a, b, r: f"y = ({a} {_joined(b, 'x', True)})e^{{{_term(r, 1)}}}"  # noqa: E731
+    why = f"The quadratic is {_f(f'({_poly(1, -r, letter=chr(114))})^2 = 0')}, with only one zero. So it's {_f(f'(A + Bx)e^{{{_term(r, 1)}}}')}. The slope at 0 is {_f(f'{_lead(r)}A + B')}."
+    return _solution(SOLVE_START, _start(_second(-2 * r, r * r), a, r * a + b), put(a, b, r), [put(a, r * a + b or 1, r), put(a, b, -r), put(b, a, r), put(a, -b, r), put(-a, b, r)], why)
+
+
+def _deq_wave(rng: Rng) -> Made:
+    w, a, b = rng.int(1, 7), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    put = lambda a, b, w: f"y = {_lead(a)}{_turned('cos', w)} {_joined(b, _turned('sin', w), True)}"  # noqa: E731
+    why = f"The zeros of {_f(f'r^2 + {w * w} = 0')} are {_f(f'{_in_front(w)}i')} and {_f(f'-{_in_front(w)}i')}. The height at 0 is A, and the slope is {_f(f'{_in_front(w)}B')}."
+    return _solution(SOLVE_START, _start(_second(0, w * w), a, b * w), put(a, b, w), [put(b, a, w), put(a, b * w if w > 1 else b + 1 or 2, w), put(a, b, w * w if w > 1 else 2), put(a, -b, w), put(-a, b, w)], why)
+
+
+def _turned(name: str, w: int) -> str:
+    return f"\\{name}({_in_front(w)}x)"
+
+
+def _deq_fade(rng: Rng) -> Made:
+    a, w = _nonzero(rng, -4, 4), rng.int(1, 6)
+    put = lambda a, w: f"y = e^{{{_term(a, 1)}}}\\left(A {_turned('cos', w)} + B {_turned('sin', w)}\\right)"  # noqa: E731
+    right = put(a, w)
+    b, c = -2 * a, a * a + w * w
+    wrong = [put(-a, w), put(a, w * w if w > 1 else 2), put(2 * a, w), f"y = {_typed_a(a)} + {_typed_b(w)}", put(a, w + 1)]
+    why = f"The zeros of {_f(f'r^2 {_joined(b, chr(114), True)} + {c} = 0')} are {_f(f'{a} + {_in_front(w)}i')} and {_f(f'{a} - {_in_front(w)}i')}. The real part goes into the exponent, the imaginary part into the waves."
+    return dict(prompt=f"What are all solutions?\n\n{_f(_second(b, c))}", right=_f(right), wrong=[_f(v) for v in _without(wrong, right)], why=why)
+
+
+def _typed_a(k: int) -> str:
+    return f"A e^{{{_term(k, 1)}}}"
+
+
+def _typed_b(k: int) -> str:
+    return f"B e^{{{_term(k, 1)}}}"
+
+
+def _deq_door(rng: Rng) -> Made:
+    kind, m, more = rng.int(0, 3), rng.int(1, 5), rng.int(1, 6)
+    b, c = ((0, m * m + more), (2 * m, m * m + more), (2 * m, m * m), (2 * m + more, m * (m + more)))[kind]
+    under = b * b - 4 * c
+    why = f"Under the root stands {_f(f'{b}^2 - 4 {DOT} {c} = {under}')}. " + ("There's no friction, so the swings never get smaller.", "That's negative, so there are waves, and the friction makes them smaller.", "That's 0, the case between swinging and creeping.", "That's positive, so there are two real zeros and no waves.")[kind]
+    return dict(prompt=f"A door closes by this equation. What does it do?\n\n{_f(_second(b, c))}", right=DOORS[kind], wrong=[d for d in DOORS if d != DOORS[kind]], why=why)
+
+
+def _deq_push(rng: Rng) -> Made:
+    b, c, m, k = rng.int(-4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -3, 3), _nonzero(rng, -5, 5)
+    if m * m + b * m + c == 0:
+        c += 1 if c != -1 else 2
+    size = m * m + b * m + c
+    put = lambda k, m: f"y = {_grown(k, m)}"  # noqa: E731
+    why = f"Try {_f(f'y = {_typed_k(m)}')}. The left side is {_f(f'{_lead(size)}K e^{{{_term(m, 1)}}}')}, so {_f(f'{_lead(size)}K = {k * size}')}."
+    return _solution("Find one solution. It's a number times the function on the right side.", _second(b, c, _grown(k * size, m)), put(k, m), [put(k * size, m), put(-k, m), put(k, -m), put(k + 1 or 1, m), put(k - 1 or -1, m)], why)
+
+
+def _deq_line(rng: Rng) -> Made:
+    b, c, k, n = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(-6, 6)
+    put = lambda k, n: f"y = {_poly(k, n)}"  # noqa: E731
+    why = f"Try {_f('y = Kx + L')}. In front of x, {_f(f'{_lead(c)}K = {c * k}')}. Without x, {_f(f'{_lead(b)}K {_joined(c, chr(76), True)} = {b * k + c * n}')}."
+    return _solution("Find the solution that is a straight line.", _second(b, c, _poly(c * k, b * k + c * n)), put(k, n), [put(k, b * k + c * n), put(k, -n if n else 1), put(c * k, n), put(-k, n), put(k, n + 1), put(k, n - 1)], why)
+
+
+def _deq_rhythm(rng: Rng) -> Made:
+    w, h = rng.int(1, 6), rng.int(1, 9)
+    m = w + rng.int(1, 4) if rng.int(0, 1) or w == 1 else rng.int(1, w - 1)
+    d = w * w - m * m
+    why = f"Put it in: {_f(f'{chr(92)}left({w * w} - {m * m}{chr(92)}right)K = {h}')}. The closer the two rhythms are, the higher it swings."
+    tried = "y = K " + _turned("cos", m)
+    return _fraction_answer(f"One solution is {_f(tried)}. What is K?", _second(0, w * w, f"{_in_front(h)}{_turned('cos', m)}"), h, d, [(-h, d), (h, w * w + m * m), (h, w - m), (h, w * w), (h, m * m)], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -4660,6 +4924,30 @@ KINDS: dict[str, Kind] = {
     "ser-bound": Kind("series", "What series are for", "intermediate", _ser_bound),
     "ser-any": Kind("series", "What series are for", "intermediate", _ser_any),
     "ser-turn": Kind("series", "What series are for", "intermediate", _ser_turn),
+    "deq-slope": Kind("differential-equations", "Slopes and steps", "entry", _deq_slope),
+    "deq-fits": Kind("differential-equations", "Slopes and steps", "entry", _deq_fits),
+    "deq-euler": Kind("differential-equations", "Slopes and steps", "intermediate", _deq_euler),
+    "deq-double": Kind("differential-equations", "Growth and places of rest", "entry", _deq_double),
+    "deq-half": Kind("differential-equations", "Growth and places of rest", "entry", _deq_half),
+    "deq-rest": Kind("differential-equations", "Growth and places of rest", "entry", _deq_rest),
+    "deq-stable": Kind("differential-equations", "Growth and places of rest", "entry", _deq_stable),
+    "deq-gap": Kind("differential-equations", "Growth and places of rest", "intermediate", _deq_gap),
+    "deq-logistic": Kind("differential-equations", "Growth and places of rest", "intermediate", _deq_logistic),
+    "deq-apart": Kind("differential-equations", "Each letter to its side", "entry", _deq_apart),
+    "deq-square": Kind("differential-equations", "Each letter to its side", "intermediate", _deq_square),
+    "deq-root": Kind("differential-equations", "Each letter to its side", "intermediate", _deq_root),
+    "deq-factor": Kind("differential-equations", "The helpful factor", "entry", _deq_factor),
+    "deq-linear": Kind("differential-equations", "The helpful factor", "intermediate", _deq_linear),
+    "deq-tank": Kind("differential-equations", "The helpful factor", "intermediate", _deq_tank),
+    "deq-zeros": Kind("differential-equations", "Two derivatives", "entry", _deq_zeros),
+    "deq-two": Kind("differential-equations", "Two derivatives", "intermediate", _deq_two),
+    "deq-twin": Kind("differential-equations", "Two derivatives", "intermediate", _deq_twin),
+    "deq-wave": Kind("differential-equations", "Two derivatives", "intermediate", _deq_wave),
+    "deq-fade": Kind("differential-equations", "Two derivatives", "intermediate", _deq_fade, typed=False),
+    "deq-door": Kind("differential-equations", "Two derivatives", "entry", _deq_door, typed=False),
+    "deq-push": Kind("differential-equations", "Two derivatives", "intermediate", _deq_push),
+    "deq-line": Kind("differential-equations", "Two derivatives", "intermediate", _deq_line),
+    "deq-rhythm": Kind("differential-equations", "Two derivatives", "entry", _deq_rhythm),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

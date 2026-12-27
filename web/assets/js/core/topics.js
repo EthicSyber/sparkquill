@@ -57,4 +57,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless series',
     about: 'Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.',
   },
+  {
+    id: 'differential-equations',
+    title: 'Endless differential equations',
+    about: 'Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.',
+  },
 ]);

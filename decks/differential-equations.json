@@ -1,0 +1,768 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "differential-equations",
+  "title": "Differential equations",
+  "description": "Slope fields, Euler's method, separating letters, growth, cooling, places of rest, the helpful factor, springs and pushes from outside. You type every answer, and it's compared as math.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "check-power",
+      "type": "command",
+      "prompt": "For which $`n`$ does $`y = x^n`$ solve $`x y' = 7y`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "entry",
+      "explanation": "$`x \\cdot n x^{n-1} = n x^n`$"
+    },
+    {
+      "id": "check-exp",
+      "type": "command",
+      "prompt": "For which $`r`$ does $`y = e^{rx}`$ solve $`y' + 5y = 0`$?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "entry",
+      "explanation": "$`r e^{rx} + 5e^{rx} = 0`$"
+    },
+    {
+      "id": "check-line",
+      "type": "command",
+      "prompt": "The line $`y = 2x + b`$ solves $`y' = 2x - y + 3`$. What's $`b`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 2, so $`2 = 2x - (2x + b) + 3`$."
+    },
+    {
+      "id": "check-start",
+      "type": "command",
+      "prompt": "All solutions of $`y' = 4x^3`$ are $`y = x^4 + C`$. Which one goes through $`(1, 5)`$?",
+      "accept": [
+        "x^4 + 4"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "entry",
+      "explanation": "$`1 + C = 5`$"
+    },
+    {
+      "id": "field-slope",
+      "type": "command",
+      "prompt": "What's the slope of the stroke at $`(2, -1)`$ in the slope field of $`y' = x^2 - 3y`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "entry",
+      "explanation": "$`4 + 3`$"
+    },
+    {
+      "id": "field-flat",
+      "type": "command",
+      "prompt": "At which height are the strokes of $`y' = e^y - 1`$ flat?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "intermediate",
+      "explanation": "$`e^y = 1`$"
+    },
+    {
+      "id": "field-line",
+      "type": "command",
+      "prompt": "Along which line do the strokes of $`y' = 2x + y`$ have the slope 3?",
+      "accept": [
+        "y = 3 - 2x"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + y = 3`$, solved for $`y`$"
+    },
+    {
+      "id": "euler-one",
+      "type": "command",
+      "prompt": "$`y' = x^2 + y`$ and $`y(1) = 2`$. Where does one step of Euler's method with $`h = 0.1`$ land?",
+      "accept": [
+        "2.3"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "entry",
+      "explanation": "$`2 + 0.1 \\cdot 3`$"
+    },
+    {
+      "id": "euler-two",
+      "type": "command",
+      "prompt": "$`y' = 3y`$ and $`y(0) = 2`$. What does Euler's method give for $`y(1)`$ with two steps?",
+      "accept": [
+        "25/2"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "intermediate",
+      "explanation": "Each step multiplies by $`1 + \\frac{3}{2}`$."
+    },
+    {
+      "id": "euler-three",
+      "type": "command",
+      "prompt": "$`y' = y`$ and $`y(0) = 1`$. What does Euler's method give for $`y(1)`$ with three steps?",
+      "accept": [
+        "64/27"
+      ],
+      "match": "math",
+      "category": "Check and draw",
+      "difficulty": "advanced",
+      "explanation": "$`\\left(1 + \\frac{1}{3}\\right)^3`$, which is about $`2.37`$. The real value is $`e`$."
+    },
+    {
+      "id": "sort-exp",
+      "type": "command",
+      "prompt": "Solve $`y' = 8x y`$ with $`y(0) = 3`$.",
+      "accept": [
+        "3e^(4x^2)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "entry",
+      "explanation": "$`\\ln|y| = 4x^2 + C`$"
+    },
+    {
+      "id": "sort-root",
+      "type": "command",
+      "prompt": "Solve $`y' = \\dfrac{3x^2}{2y}`$ with $`y(0) = 4`$.",
+      "accept": [
+        "sqrt(x^3 + 16)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "entry",
+      "explanation": "$`y^2 = x^3 + C`$"
+    },
+    {
+      "id": "sort-over",
+      "type": "command",
+      "prompt": "Solve $`y' = -y^2`$ with $`y(0) = \\dfrac{1}{5}`$.",
+      "accept": [
+        "1/(x + 5)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{y} = x + C`$"
+    },
+    {
+      "id": "sort-wave",
+      "type": "command",
+      "prompt": "Solve $`y' = -y \\sin x`$ with $`y(0) = e`$.",
+      "accept": [
+        "e^cos(x)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "intermediate",
+      "explanation": "$`\\ln|y| = \\cos x + C`$, and $`C = 0`$."
+    },
+    {
+      "id": "sort-log",
+      "type": "command",
+      "prompt": "Solve $`y' = 2x e^{-y}`$ with $`y(0) = 0`$.",
+      "accept": [
+        "ln(x^2 + 1)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "intermediate",
+      "explanation": "$`e^y = x^2 + C`$"
+    },
+    {
+      "id": "sort-power",
+      "type": "command",
+      "prompt": "Solve $`y' = \\dfrac{4y}{x}`$ with $`y(1) = 2`$.",
+      "accept": [
+        "2x^4"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "intermediate",
+      "explanation": "$`\\ln|y| = 4\\ln|x| + C`$"
+    },
+    {
+      "id": "sort-tangent",
+      "type": "command",
+      "prompt": "Solve $`y' = 2x(1 + y^2)`$ with $`y(0) = 0`$.",
+      "accept": [
+        "tan(x^2)"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "advanced",
+      "explanation": "$`\\arctan y = x^2 + C`$"
+    },
+    {
+      "id": "sort-wall",
+      "type": "command",
+      "prompt": "The solution of $`y' = 3y^2`$ with $`y(0) = \\dfrac{1}{6}`$ shoots up to infinity. At which $`x`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Sort the letters",
+      "difficulty": "advanced",
+      "explanation": "$`y = \\frac{1}{6 - 3x}`$"
+    },
+    {
+      "id": "grow-formula",
+      "type": "command",
+      "prompt": "Something grows by $`y' = 0.3y`$, and $`y(0) = 40`$. What's $`y`$? Use $`t`$ for the time.",
+      "accept": [
+        "40e^(0.3t)"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "entry",
+      "explanation": "$`y = y_0 e^{kt}`$"
+    },
+    {
+      "id": "grow-double",
+      "type": "command",
+      "prompt": "What's the exact doubling time for $`y' = \\dfrac{y}{10}`$?",
+      "accept": [
+        "10ln(2)"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\ln 2}{k}`$"
+    },
+    {
+      "id": "grow-rate",
+      "type": "command",
+      "prompt": "$`y' = ky`$, $`y(0) = 5`$ and $`y(4) = 35`$. What's $`k`$? Write it exactly.",
+      "accept": [
+        "ln(7)/4"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "intermediate",
+      "explanation": "$`35 = 5e^{4k}`$"
+    },
+    {
+      "id": "grow-triple",
+      "type": "command",
+      "prompt": "A colony triples every 5 hours. It has 100 cells now. How many does it have after 20 hours?",
+      "accept": [
+        "8100"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "intermediate",
+      "explanation": "Four times as long as it takes to triple"
+    },
+    {
+      "id": "grow-old",
+      "type": "command",
+      "prompt": "A sample has one eighth of its carbon-14 left. The half-life is 5730 years. How many years old is it?",
+      "accept": [
+        "17190"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{8} = \\frac{1}{2^3}`$, so three half-lives."
+    },
+    {
+      "id": "cool-limit",
+      "type": "command",
+      "prompt": "To what value does every solution of $`y' = 18 - 3y`$ go?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "entry",
+      "explanation": "$`18 - 3y = 0`$"
+    },
+    {
+      "id": "cool-solve",
+      "type": "command",
+      "prompt": "Solve $`y' = -4(y - 3)`$ with $`y(0) = 10`$.",
+      "accept": [
+        "3 + 7e^(-4x)"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "entry",
+      "explanation": "The gap at the start is 7."
+    },
+    {
+      "id": "cool-form",
+      "type": "command",
+      "prompt": "Solve $`y' = 10 - 5y`$ with $`y(0) = 0`$.",
+      "accept": [
+        "2 - 2e^(-5x)"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "intermediate",
+      "explanation": "$`y' = -5(y - 2)`$"
+    },
+    {
+      "id": "cool-tea",
+      "type": "command",
+      "prompt": "Tea has 80°C, and the room has 20°C. After 6 minutes it has 50°C. How many °C does it have after 18 minutes?",
+      "accept": [
+        "27.5"
+      ],
+      "match": "math",
+      "category": "Growth and cooling",
+      "difficulty": "intermediate",
+      "explanation": "The gap halves every 6 minutes: 60, 30, 15, $`7.5`$."
+    },
+    {
+      "id": "crowd-fastest",
+      "type": "command",
+      "prompt": "$`P' = 0.7P\\left(1 - \\dfrac{P}{900}\\right)`$. For which $`P`$ is the growth fastest?",
+      "accept": [
+        "450"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "entry",
+      "explanation": "In the middle between 0 and 900"
+    },
+    {
+      "id": "crowd-c",
+      "type": "command",
+      "prompt": "$`P = \\dfrac{600}{1 + Ce^{-rt}}`$, and there are 40 at the start. What's $`C`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{K - P_0}{P_0}`$"
+    },
+    {
+      "id": "crowd-solve",
+      "type": "command",
+      "prompt": "Solve $`P' = 3P\\left(1 - \\dfrac{P}{40}\\right)`$ with $`P(0) = 8`$. Use $`t`$ for the time.",
+      "accept": [
+        "40/(1 + 4e^(-3t))"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "intermediate",
+      "explanation": "$`C = \\frac{40 - 8}{8} = 4`$"
+    },
+    {
+      "id": "crowd-half",
+      "type": "command",
+      "prompt": "$`P = \\dfrac{100}{1 + 25e^{-2t}}`$. When is $`P = 50`$? Write it exactly.",
+      "accept": [
+        "ln(5)"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "advanced",
+      "explanation": "$`25e^{-2t} = 1`$, so $`t = \\frac{\\ln 25}{2}`$."
+    },
+    {
+      "id": "crowd-room",
+      "type": "command",
+      "prompt": "$`P' = 0.8P - 0.004P^2`$. How many can live there in the long run?",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "intermediate",
+      "explanation": "$`0.8P\\left(1 - \\frac{P}{200}\\right)`$"
+    },
+    {
+      "id": "rest-stable",
+      "type": "command",
+      "prompt": "$`y' = (y - 2)(7 - y)`$. Which place of rest is stable?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "entry",
+      "explanation": "Between 2 and 7 the slope is positive, and above 7 it's negative."
+    },
+    {
+      "id": "rest-slope",
+      "type": "command",
+      "prompt": "$`y' = f(y)`$ with $`f(y) = y^3 - 4y`$ rests at $`y = 0`$. What's $`f'(0)`$? (It tells you whether that's stable.)",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "intermediate",
+      "explanation": "It's negative, so 0 is stable."
+    },
+    {
+      "id": "rest-catch",
+      "type": "command",
+      "prompt": "A lake grows by $`P\\left(1 - \\dfrac{P}{40}\\right)`$ tons a year. How many tons can you catch each year at most, without emptying it in the end?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Crowds and rest",
+      "difficulty": "advanced",
+      "explanation": "The growth is largest at $`P = 20`$."
+    },
+    {
+      "id": "factor-number",
+      "type": "command",
+      "prompt": "What's the integrating factor for $`y' - 7y = x`$?",
+      "accept": [
+        "e^(-7x)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The integral of $`-7`$ is $`-7x`$."
+    },
+    {
+      "id": "factor-power",
+      "type": "command",
+      "prompt": "What's the integrating factor for $`x y' + 5y = x^3`$ with $`x > 0`$? Divide by $`x`$ first.",
+      "accept": [
+        "x^5"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{5 \\ln x} = x^5`$"
+    },
+    {
+      "id": "factor-line",
+      "type": "command",
+      "prompt": "Solve $`y' + 2y = 4x`$ with $`y(0) = 0`$.",
+      "accept": [
+        "2x - 1 + e^(-2x)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`(e^{2x} y)' = 4x e^{2x}`$, and then integrate by parts."
+    },
+    {
+      "id": "factor-same",
+      "type": "command",
+      "prompt": "Solve $`y' - 3y = e^{3x}`$ with $`y(0) = 4`$.",
+      "accept": [
+        "(x + 4)e^(3x)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`(e^{-3x} y)' = 1`$"
+    },
+    {
+      "id": "factor-over",
+      "type": "command",
+      "prompt": "Solve $`x y' + y = 6x^2`$ with $`y(1) = 5`$.",
+      "accept": [
+        "2x^2 + 3/x"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`(xy)' = 6x^2`$"
+    },
+    {
+      "id": "factor-shrink",
+      "type": "command",
+      "prompt": "Solve $`x y' - 2y = x^3`$ with $`y(1) = 4`$.",
+      "accept": [
+        "x^3 + 3x^2"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "advanced",
+      "explanation": "The factor is $`x^{-2}`$: $`\\left(\\frac{y}{x^2}\\right)' = 1`$"
+    },
+    {
+      "id": "tank-end",
+      "type": "command",
+      "prompt": "A tank holds 80 liters. Water with 15 grams of salt per liter flows in, and just as much flows out. How many grams are in the tank in the long run?",
+      "accept": [
+        "1200"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "In the end, the tank is as salty as what flows in."
+    },
+    {
+      "id": "tank-out",
+      "type": "command",
+      "prompt": "A tank holds 60 liters, and 4 liters a minute flow in and out. Only clean water comes in. There are 300 grams of salt at the start. What's $`Q`$? Use $`t`$ for the time in minutes.",
+      "accept": [
+        "300e^(-t/15)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`Q' = -\\frac{4Q}{60}`$"
+    },
+    {
+      "id": "circuit-end",
+      "type": "command",
+      "prompt": "A circuit follows $`3I' + 12I = 60`$, and $`I(0) = 0`$. What's $`I`$? Use $`t`$ for the time.",
+      "accept": [
+        "5 - 5e^(-4t)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "$`I' = -4(I - 5)`$"
+    },
+    {
+      "id": "new-quotient",
+      "type": "command",
+      "prompt": "Solve $`y' = \\dfrac{y}{x} + 3`$ with $`y(1) = 2`$.",
+      "accept": [
+        "3x*ln(x) + 2x"
+      ],
+      "match": "math",
+      "category": "New letters",
+      "difficulty": "intermediate",
+      "explanation": "With $`v = \\frac{y}{x}`$ it's $`x v' = 3`$."
+    },
+    {
+      "id": "new-bernoulli",
+      "type": "command",
+      "prompt": "Solve $`y' + 2y = 2y^2`$ with $`y(0) = \\dfrac{1}{4}`$.",
+      "accept": [
+        "1/(1 + 3e^(2x))"
+      ],
+      "match": "math",
+      "category": "New letters",
+      "difficulty": "advanced",
+      "explanation": "With $`v = \\frac{1}{y}`$ it's $`v' - 2v = -2`$."
+    },
+    {
+      "id": "new-power",
+      "type": "command",
+      "prompt": "Which letter $`v`$ makes $`y' + y = x y^3`$ linear? Answer with $`y`$.",
+      "accept": [
+        "y^(-2)"
+      ],
+      "match": "math",
+      "category": "New letters",
+      "difficulty": "intermediate",
+      "explanation": "$`v = y^{1-n}`$"
+    },
+    {
+      "id": "two-large",
+      "type": "command",
+      "prompt": "$`y = e^{rx}`$ solves $`y'' - 8y' + 15y = 0`$ for two values of $`r`$. What's the larger one?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "$`(r - 3)(r - 5) = 0`$"
+    },
+    {
+      "id": "two-real",
+      "type": "command",
+      "prompt": "Solve $`y'' - 3y' + 2y = 0`$ with $`y(0) = 3`$ and $`y'(0) = 5`$.",
+      "accept": [
+        "2e^(2x) + e^x"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`A + B = 3`$ and $`2A + B = 5`$"
+    },
+    {
+      "id": "two-same",
+      "type": "command",
+      "prompt": "Solve $`y'' + 2y' + y = 0`$ with $`y(0) = 1`$ and $`y'(0) = 3`$.",
+      "accept": [
+        "(1 + 4x)e^(-x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`(r + 1)^2 = 0`$, so $`(A + Bx)e^{-x}`$."
+    },
+    {
+      "id": "two-wave",
+      "type": "command",
+      "prompt": "Solve $`y'' + 64y = 0`$ with $`y(0) = 0`$ and $`y'(0) = 24`$.",
+      "accept": [
+        "3sin(8x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "$`8B = 24`$"
+    },
+    {
+      "id": "two-fade",
+      "type": "command",
+      "prompt": "Solve $`y'' + 4y' + 5y = 0`$ with $`y(0) = 0`$ and $`y'(0) = 6`$.",
+      "accept": [
+        "6e^(-2x)*sin(x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "advanced",
+      "explanation": "$`r = -2 \\pm i`$"
+    },
+    {
+      "id": "two-swing",
+      "type": "command",
+      "prompt": "A weight swings by $`y'' + \\dfrac{y}{4} = 0`$. How long does one swing take?",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`\\omega = \\frac{1}{2}`$, and a swing takes $`\\frac{2\\pi}{\\omega}`$."
+    },
+    {
+      "id": "two-door",
+      "type": "command",
+      "prompt": "For which $`c`$ does the door $`y'' + 10y' + cy = 0`$ close as fast as possible without swinging?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`100 - 4c = 0`$"
+    },
+    {
+      "id": "two-stiff",
+      "type": "command",
+      "prompt": "A spring stretches so that $`4y'' + 36y = 0`$. How often does it swing in $`2\\pi`$ seconds?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "advanced",
+      "explanation": "$`y'' + 9y = 0`$, so $`\\omega = 3`$."
+    },
+    {
+      "id": "push-number",
+      "type": "command",
+      "prompt": "Which constant function solves $`y'' + 3y' + 8y = 40`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "entry",
+      "explanation": "Both derivatives are 0."
+    },
+    {
+      "id": "push-line",
+      "type": "command",
+      "prompt": "Which straight line solves $`y'' + 2y' + y = x + 5`$?",
+      "accept": [
+        "x + 3"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "intermediate",
+      "explanation": "With $`y = Kx + L`$ it's $`K = 1`$ and $`2K + L = 5`$."
+    },
+    {
+      "id": "push-exp",
+      "type": "command",
+      "prompt": "$`y = Ke^{2x}`$ solves $`y'' + y = 30e^{2x}`$. What's $`K`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "intermediate",
+      "explanation": "$`4K + K = 30`$"
+    },
+    {
+      "id": "push-wave",
+      "type": "command",
+      "prompt": "$`y = K\\sin(3x)`$ solves $`y'' + 4y = 10\\sin(3x)`$. What's $`K`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "intermediate",
+      "explanation": "$`-9K + 4K = 10`$"
+    },
+    {
+      "id": "push-start",
+      "type": "command",
+      "prompt": "Solve $`y'' + y = 5`$ with $`y(0) = 0`$ and $`y'(0) = 0`$.",
+      "accept": [
+        "5 - 5cos(x)"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "advanced",
+      "explanation": "$`5 + A\\cos x + B\\sin x`$, and the start gives $`A = -5`$."
+    },
+    {
+      "id": "push-same",
+      "type": "command",
+      "prompt": "$`y = Kxe^{4x}`$ solves $`y'' - 16y = 24e^{4x}`$. What's $`K`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "advanced",
+      "explanation": "Everything with $`x`$ in front cancels, and $`8Ke^{4x}`$ is left."
+    },
+    {
+      "id": "push-step",
+      "type": "command",
+      "prompt": "For which $`w > 0`$ do the swings of $`y'' + 81y = \\cos(wx)`$ grow without end?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "entry",
+      "explanation": "The push has to be in step with the spring."
+    },
+    {
+      "id": "push-grow",
+      "type": "command",
+      "prompt": "Solve $`y'' + 25y = 10\\cos(5x)`$ with $`y(0) = 0`$ and $`y'(0) = 0`$.",
+      "accept": [
+        "x*sin(5x)"
+      ],
+      "match": "math",
+      "category": "A push from outside",
+      "difficulty": "advanced",
+      "explanation": "It's in step, so there's a factor $`x`$."
+    }
+  ]
+}

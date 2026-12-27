@@ -3070,6 +3070,172 @@
       }
     },
     {
+      "line": "dsolve(y' = 2x*y, y(0) = 3)",
+      "result": {
+        "typed": "\\operatorname{dsolve}\\left(y' = 2x y, y\\left(0\\right) = 3\\right)",
+        "text": "y = 3e^(x^2)",
+        "tex": "y = 3e^{x^{2}}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y = 2x",
+            "tex": "\\frac{y'}{y} = 2x"
+          },
+          {
+            "say": "Integrate both sides over x. On the left, y' dx is dy.",
+            "text": "ln(abs(y)) = x^2 + C",
+            "tex": "\\ln\\left(\\left|y\\right|\\right) = x^{2} + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "y = C*e^(x^2)",
+            "tex": "y = C e^{x^{2}}"
+          },
+          {
+            "say": "All solutions together: y = C*e^(x^2). Put in the start, y(0) = 3.",
+            "text": "C = 3",
+            "tex": "C = 3"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 3",
+            "tex": "C = 3"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = 3e^(x^2)",
+            "tex": "y = 3e^{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "issolution(y = x^2, x*y' = 2y)",
+      "result": {
+        "typed": "\\operatorname{issolution}\\left(y = x^{2}, x y' = 2y\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "y' = 2x",
+            "tex": "y' = 2x"
+          },
+          {
+            "say": "Put everything into the equation. Both sides are the same for every x.",
+            "text": "2x^2 = 2x^2",
+            "tex": "2x^{2} = 2x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rests(y' = y*(3 - y))",
+      "result": {
+        "typed": "\\operatorname{rests}\\left(y' = y \\left(3 - y\\right)\\right)",
+        "text": "y = 0 or y = 3",
+        "tex": "y = 0 \\text{ or } y = 3",
+        "steps": [
+          {
+            "say": "y rests where its slope is 0.",
+            "text": "3y - y^2 = 0",
+            "tex": "3y - y^{2} = 0"
+          },
+          {
+            "say": "Look at the sign of y' between these places. Where y comes back from both sides, the rest is stable."
+          }
+        ],
+        "note": "y = 0 is unstable; y = 3 is stable.",
+        "table": {
+          "head": [
+            "y",
+            "what happens"
+          ],
+          "rows": [
+            [
+              "below 0",
+              "falls"
+            ],
+            [
+              "y = 0",
+              "rests, unstable"
+            ],
+            [
+              "between 0 and 3",
+              "climbs"
+            ],
+            [
+              "y = 3",
+              "rests, stable"
+            ],
+            [
+              "above 3",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "euler(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{euler}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "2.8828125",
+        "tex": "2.8828125",
+        "steps": [
+          {
+            "say": "The slope at any point is x + y. 4 steps, each 0.25 wide.",
+            "text": "h = 0.25",
+            "tex": "h = 0.25"
+          },
+          {
+            "say": "In each step, go along the slope at the start of the step: new y = y + h * slope."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope",
+            "step up"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "0.25"
+            ],
+            [
+              "0.25",
+              "1.25",
+              "1.5",
+              "0.375"
+            ],
+            [
+              "0.5",
+              "1.625",
+              "2.125",
+              "0.53125"
+            ],
+            [
+              "0.75",
+              "2.15625",
+              "2.90625",
+              "0.7265625"
+            ],
+            [
+              "1",
+              "2.8828125",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "ode(x + y, (0, 1), 1)",
       "result": {
         "typed": "\\operatorname{ode}\\left(x + y, \\left(0, 1\\right), 1\\right)",
@@ -50764,9 +50930,1334 @@
         "message": "This needs a whole number.",
         "hint": "Only whole numbers work here."
       }
+    },
+    {
+      "line": "y' = 2y, y(0) = 3",
+      "result": {
+        "typed": "y' = 2y,\\; y\\left(0\\right) = 3",
+        "text": "y = 3e^(2x)",
+        "tex": "y = 3e^{2x}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y = 2",
+            "tex": "\\frac{y'}{y} = 2"
+          },
+          {
+            "say": "Integrate both sides over x. On the left, y' dx is dy.",
+            "text": "ln(abs(y)) = 2x + C",
+            "tex": "\\ln\\left(\\left|y\\right|\\right) = 2x + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "y = C*e^(2x)",
+            "tex": "y = C e^{2x}"
+          },
+          {
+            "say": "All solutions together: y = C*e^(2x). Put in the start, y(0) = 3.",
+            "text": "C = 3",
+            "tex": "C = 3"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 3",
+            "tex": "C = 3"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = 3e^(2x)",
+            "tex": "y = 3e^{2x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = 2x*y",
+      "result": {
+        "typed": "y' = 2x y",
+        "text": "y = C*e^(x^2)",
+        "tex": "y = C e^{x^{2}}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y = 2x",
+            "tex": "\\frac{y'}{y} = 2x"
+          },
+          {
+            "say": "Integrate both sides over x. On the left, y' dx is dy.",
+            "text": "ln(abs(y)) = x^2 + C",
+            "tex": "\\ln\\left(\\left|y\\right|\\right) = x^{2} + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "y = C*e^(x^2)",
+            "tex": "y = C e^{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dy/dx = -x/y, y(0) = 5",
+      "result": {
+        "typed": "y' = -\\frac{x}{y},\\; y\\left(0\\right) = 5",
+        "text": "y = sqrt(25 - x^2)",
+        "tex": "y = \\sqrt{25 - x^{2}}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y*y' = -x",
+            "tex": "y y' = -x"
+          },
+          {
+            "say": "Integrate both sides. One + C is enough.",
+            "text": "y^2/2 = -x^2/2 + C",
+            "tex": "\\frac{y^{2}}{2} = -\\frac{x^{2}}{2} + C"
+          },
+          {
+            "say": "Tidy up. A number times C is just another C.",
+            "text": "y^2 = -x^2 + C",
+            "tex": "y^{2} = -x^{2} + C"
+          },
+          {
+            "say": "Put in the start, y(0) = 5.",
+            "text": "C = 25",
+            "tex": "C = 25"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = sqrt(25 - x^2)",
+            "tex": "y = \\sqrt{25 - x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = y^2, y(0) = 1",
+      "result": {
+        "typed": "y' = y^{2},\\; y\\left(0\\right) = 1",
+        "text": "y = 1/(1 - x)",
+        "tex": "y = \\frac{1}{1 - x}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y^2 = 1",
+            "tex": "\\frac{y'}{y^{2}} = 1"
+          },
+          {
+            "say": "Integrate both sides. One + C is enough.",
+            "text": "-1/y = x + C",
+            "tex": "-\\frac{1}{y} = x + C"
+          },
+          {
+            "say": "Tidy up. A number times C is just another C.",
+            "text": "1/y = -x + C",
+            "tex": "\\frac{1}{y} = -x + C"
+          },
+          {
+            "say": "Put in the start, y(0) = 1.",
+            "text": "C = 1",
+            "tex": "C = 1"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = 1/(1 - x)",
+            "tex": "y = \\frac{1}{1 - x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' + y = x",
+      "result": {
+        "typed": "y' + y = x",
+        "text": "y = x - 1 + C*e^(-x)",
+        "tex": "y = x - 1 + C e^{-x}",
+        "steps": [
+          {
+            "say": "Get y' alone.",
+            "text": "y' = x - y",
+            "tex": "y' = x - y"
+          },
+          {
+            "say": "Bring it into the form y' + p*y = q.",
+            "text": "y' + y = x",
+            "tex": "y' + y = x"
+          },
+          {
+            "say": "The helpful factor is e to the power of the integral of p, which is x.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "Multiply by it. The left side is now the derivative of the factor times y.",
+            "text": "diff(y*e^x, x) = x*e^x",
+            "tex": "\\operatorname{diff}\\left(y e^{x}, x\\right) = x e^{x}"
+          },
+          {
+            "say": "Integrate both sides.",
+            "text": "y*e^x = x*e^x - e^x + C",
+            "tex": "y e^{x} = x e^{x} - e^{x} + C"
+          },
+          {
+            "say": "Divide by e^x.",
+            "text": "y = x - 1 + C*e^(-x)",
+            "tex": "y = x - 1 + C e^{-x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x*y' + y = x^2, y(1) = 2",
+      "result": {
+        "typed": "x y' + y = x^{2},\\; y\\left(1\\right) = 2",
+        "text": "y = x^2/3 + 5/(3x)",
+        "tex": "y = \\frac{x^{2}}{3} + \\frac{5}{3x}",
+        "steps": [
+          {
+            "say": "Get y' alone.",
+            "text": "y' = x - y/x",
+            "tex": "y' = x - \\frac{y}{x}"
+          },
+          {
+            "say": "Bring it into the form y' + p*y = q.",
+            "text": "y' + y/x = x",
+            "tex": "y' + \\frac{y}{x} = x"
+          },
+          {
+            "say": "The helpful factor is e to the power of the integral of p, which is ln(abs(x)).",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Multiply by it. The left side is now the derivative of the factor times y.",
+            "text": "diff(x*y, x) = x^2",
+            "tex": "\\operatorname{diff}\\left(x y, x\\right) = x^{2}"
+          },
+          {
+            "say": "Integrate both sides.",
+            "text": "x*y = x^3/3 + C",
+            "tex": "x y = \\frac{x^{3}}{3} + C"
+          },
+          {
+            "say": "Divide by x."
+          },
+          {
+            "say": "All solutions together: y = x^2/3 + C/x. Put in the start, y(1) = 2.",
+            "text": "C + 1/3 = 2",
+            "tex": "C + \\frac{1}{3} = 2"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 5/3",
+            "tex": "C = \\frac{5}{3}"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = x^2/3 + 5/(3x)",
+            "tex": "y = \\frac{x^{2}}{3} + \\frac{5}{3x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' + y = y^2*e^x",
+      "result": {
+        "typed": "y' + y = y^{2}e^{x}",
+        "text": "y = 1/(C*e^x - x*e^x)",
+        "tex": "y = \\frac{1}{C e^{x} - x e^{x}}",
+        "steps": [
+          {
+            "say": "Get y' alone.",
+            "text": "y' = y^2*e^x - y",
+            "tex": "y' = y^{2}e^{x} - y"
+          },
+          {
+            "say": "With the new letter v = 1/y, the equation becomes linear. v' is -1/y^2*y'.",
+            "text": "v' = v - e^x",
+            "tex": "v' = v - e^{x}"
+          },
+          {
+            "say": "Bring it into the form v' + p*v = q.",
+            "text": "v' - v = -e^x",
+            "tex": "v' - v = -e^{x}"
+          },
+          {
+            "say": "The helpful factor is e to the power of the integral of p, which is -x.",
+            "text": "1/e^x",
+            "tex": "\\frac{1}{e^{x}}"
+          },
+          {
+            "say": "Multiply by it. The left side is now the derivative of the factor times v.",
+            "text": "diff(v/e^x, x) = -1",
+            "tex": "\\operatorname{diff}\\left(\\frac{v}{e^{x}}, x\\right) = -1"
+          },
+          {
+            "say": "Integrate both sides.",
+            "text": "v/e^x = -x + C",
+            "tex": "\\frac{v}{e^{x}} = -x + C"
+          },
+          {
+            "say": "Divide by 1/e^x."
+          },
+          {
+            "say": "So:",
+            "text": "v = C*e^x - x*e^x",
+            "tex": "v = C e^{x} - x e^{x}"
+          },
+          {
+            "say": "Put y back in.",
+            "text": "1/y = C*e^x - x*e^x",
+            "tex": "\\frac{1}{y} = C e^{x} - x e^{x}"
+          },
+          {
+            "say": "So:",
+            "text": "y = 1/(C*e^x - x*e^x)",
+            "tex": "y = \\frac{1}{C e^{x} - x e^{x}}"
+          }
+        ],
+        "note": "y = 0 is a solution, too."
+      }
+    },
+    {
+      "line": "y' = y/x + y^2/x^2",
+      "result": {
+        "typed": "y' = \\frac{y}{x} + \\frac{y^{2}}{x^{2}}",
+        "text": "y = 1/(C/x - ln(abs(x))/x)",
+        "tex": "y = \\frac{1}{\\frac{C}{x} - \\frac{\\ln\\left(\\left|x\\right|\\right)}{x}}",
+        "steps": [
+          {
+            "say": "With the new letter v = 1/y, the equation becomes linear. v' is -1/y^2*y'.",
+            "text": "v' = -v/x - 1/x^2",
+            "tex": "v' = -\\frac{v}{x} - \\frac{1}{x^{2}}"
+          },
+          {
+            "say": "Bring it into the form v' + p*v = q.",
+            "text": "v' + v/x = -1/x^2",
+            "tex": "v' + \\frac{v}{x} = -\\frac{1}{x^{2}}"
+          },
+          {
+            "say": "The helpful factor is e to the power of the integral of p, which is ln(abs(x)).",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Multiply by it. The left side is now the derivative of the factor times v.",
+            "text": "diff(v*x, x) = -1/x",
+            "tex": "\\operatorname{diff}\\left(v x, x\\right) = -\\frac{1}{x}"
+          },
+          {
+            "say": "Integrate both sides.",
+            "text": "v*x = -ln(abs(x)) + C",
+            "tex": "v x = -\\ln\\left(\\left|x\\right|\\right) + C"
+          },
+          {
+            "say": "Divide by x."
+          },
+          {
+            "say": "So:",
+            "text": "v = C/x - ln(abs(x))/x",
+            "tex": "v = \\frac{C}{x} - \\frac{\\ln\\left(\\left|x\\right|\\right)}{x}"
+          },
+          {
+            "say": "Put y back in.",
+            "text": "1/y = C/x - ln(abs(x))/x",
+            "tex": "\\frac{1}{y} = \\frac{C}{x} - \\frac{\\ln\\left(\\left|x\\right|\\right)}{x}"
+          },
+          {
+            "say": "So:",
+            "text": "y = 1/(C/x - ln(abs(x))/x)",
+            "tex": "y = \\frac{1}{\\frac{C}{x} - \\frac{\\ln\\left(\\left|x\\right|\\right)}{x}}"
+          }
+        ],
+        "note": "y = 0 is a solution, too."
+      }
+    },
+    {
+      "line": "P' = 0.4P*(1 - P/500), P(0) = 50",
+      "result": {
+        "typed": "P' = 0.4P \\left(1 - \\frac{P}{500}\\right),\\; P\\left(0\\right) = 50",
+        "text": "P = 500/(1 + 9e^(-2t/5))",
+        "tex": "P = \\frac{500}{1 + 9e^{-\\frac{2t}{5}}}",
+        "steps": [
+          {
+            "say": "Everything with P goes to the left, everything with t to the right.",
+            "text": "P'/(P*(500 - P)) = 1/1250",
+            "tex": "\\frac{P'}{P \\left(500 - P\\right)} = \\frac{1}{1250}"
+          },
+          {
+            "say": "Partial fractions and logarithms on the left. Multiplied by -500, it's one logarithm.",
+            "text": "ln(abs(500 - P)/abs(P)) = -2t/5 + C",
+            "tex": "\\ln\\left(\\frac{\\left|500 - P\\right|}{\\left|P\\right|}\\right) = -\\frac{2t}{5} + C"
+          },
+          {
+            "say": "Take e to the power of both sides, with a new C.",
+            "text": "(500 - P)/P = C*e^(-2t/5)",
+            "tex": "\\frac{500 - P}{P} = C e^{-\\frac{2t}{5}}"
+          },
+          {
+            "say": "Put in the start, P(0) = 50.",
+            "text": "C = 9",
+            "tex": "C = 9"
+          },
+          {
+            "say": "Solve for P.",
+            "text": "P = 500/(1 + 9e^(-2t/5))",
+            "tex": "P = \\frac{500}{1 + 9e^{-\\frac{2t}{5}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = sin(x*y)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't solve this equation with a formula.",
+        "hint": "euler and ode still find numbers, and a graph can show the slopes."
+      }
+    },
+    {
+      "line": "2x*y + (x^2 + 2y)*y' = 0",
+      "result": {
+        "typed": "2x y + \\left(x^{2} + 2y\\right)y' = 0",
+        "text": "x^2*y + y^2 = C",
+        "tex": "x^{2}y + y^{2} = C",
+        "steps": [
+          {
+            "say": "Get y' alone.",
+            "text": "y' = -2x*y/(x^2 + 2y)",
+            "tex": "y' = -\\frac{2x y}{x^{2} + 2y}"
+          },
+          {
+            "say": "Everything on one side: M + N*y' = 0.",
+            "text": "2x*y + (x^2 + 2y)*y' = 0",
+            "tex": "2x y + \\left(x^{2} + 2y\\right)y' = 0"
+          },
+          {
+            "say": "The derivative of M for y and of N for x are the same, so both come from one function F.",
+            "text": "F = x^2*y + y^2",
+            "tex": "F = x^{2}y + y^{2}"
+          },
+          {
+            "say": "The equation says that F never changes.",
+            "text": "x^2*y + y^2 = C",
+            "tex": "x^{2}y + y^{2} = C"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = (x + y)^2",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't solve this equation with a formula.",
+        "hint": "euler and ode still find numbers, and a graph can show the slopes."
+      }
+    },
+    {
+      "line": "T' = -0.1*(T - 20), T(0) = 90",
+      "result": {
+        "typed": "T' = -0.1 \\left(T - 20\\right),\\; T\\left(0\\right) = 90",
+        "text": "T = 20 + 70e^(-t/10)",
+        "tex": "T = 20 + 70e^{-\\frac{t}{10}}",
+        "steps": [
+          {
+            "say": "Everything with T goes to the left, everything with t to the right.",
+            "text": "T'/(T - 20) = -1/10",
+            "tex": "\\frac{T'}{T - 20} = -\\frac{1}{10}"
+          },
+          {
+            "say": "Integrate both sides over t. On the left, T' dt is dT.",
+            "text": "ln(abs(T - 20)) = -t/10 + C",
+            "tex": "\\ln\\left(\\left|T - 20\\right|\\right) = -\\frac{t}{10} + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "T - 20 = C*e^(-t/10)",
+            "tex": "T - 20 = C e^{-\\frac{t}{10}}"
+          },
+          {
+            "say": "All solutions together: T = 20 + C*e^(-t/10). Put in the start, T(0) = 90.",
+            "text": "C + 20 = 90",
+            "tex": "C + 20 = 90"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 70",
+            "tex": "C = 70"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "T = 20 + 70e^(-t/10)",
+            "tex": "T = 20 + 70e^{-\\frac{t}{10}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = k*y, y(0) = a",
+      "result": {
+        "typed": "y' = k y,\\; y\\left(0\\right) = a",
+        "text": "y = a*e^(k*x)",
+        "tex": "y = a e^{k x}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y = k",
+            "tex": "\\frac{y'}{y} = k"
+          },
+          {
+            "say": "Integrate both sides over x. On the left, y' dx is dy.",
+            "text": "ln(abs(y)) = k*x + C",
+            "tex": "\\ln\\left(\\left|y\\right|\\right) = k x + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "y = C*e^(k*x)",
+            "tex": "y = C e^{k x}"
+          },
+          {
+            "say": "All solutions together: y = C*e^(k*x). Put in the start, y(0) = a.",
+            "text": "C = a",
+            "tex": "C = a"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = a",
+            "tex": "C = a"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = a*e^(k*x)",
+            "tex": "y = a e^{k x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y' = y - y^3",
+      "result": {
+        "typed": "y' = y - y^{3}",
+        "text": "ln(sqrt(abs(y + 1))*sqrt(abs(y - 1))/abs(y)) = -x + C",
+        "tex": "\\ln\\left(\\frac{\\sqrt{\\left|y + 1\\right|} \\cdot \\sqrt{\\left|y - 1\\right|}}{\\left|y\\right|}\\right) = -x + C",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/(y^3 - y) = -1",
+            "tex": "\\frac{y'}{y^{3} - y} = -1"
+          },
+          {
+            "say": "Integrate both sides. One + C is enough.",
+            "text": "ln(sqrt(abs(y + 1))*sqrt(abs(y - 1))/abs(y)) = -x + C",
+            "tex": "\\ln\\left(\\frac{\\sqrt{\\left|y + 1\\right|} \\cdot \\sqrt{\\left|y - 1\\right|}}{\\left|y\\right|}\\right) = -x + C"
+          }
+        ],
+        "note": "y = -1, y = 0 and y = 1 are solutions, too. Dividing lost them, because there you divide by 0."
+      }
+    },
+    {
+      "line": "y(0) = 3, y' = y",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "That's only a start. The equation comes first.",
+        "hint": "Write it like dsolve(y' = 2x*y), or with a start: dsolve(y' = 2x*y, y(0) = 3)."
+      }
+    },
+    {
+      "line": "y''' = y",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves equations with y' and y'', not with higher derivatives.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "diff(y')",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "diff can't read a derivative such as y'.",
+        "hint": "For the derivative of a function, write diff(x^3)."
+      }
+    },
+    {
+      "line": "y' = y*(x - 1)^2, y(0) = 2",
+      "result": {
+        "typed": "y' = y \\left(x - 1\\right)^{2},\\; y\\left(0\\right) = 2",
+        "text": "y = 2e^(x^3/3 - x^2 + x)",
+        "tex": "y = 2e^{\\frac{x^{3}}{3} - x^{2} + x}",
+        "steps": [
+          {
+            "say": "Everything with y goes to the left, everything with x to the right.",
+            "text": "y'/y = (x - 1)^2",
+            "tex": "\\frac{y'}{y} = \\left(x - 1\\right)^{2}"
+          },
+          {
+            "say": "Integrate both sides over x. On the left, y' dx is dy.",
+            "text": "ln(abs(y)) = (x - 1)^3/3 + C",
+            "tex": "\\ln\\left(\\left|y\\right|\\right) = \\frac{\\left(x - 1\\right)^{3}}{3} + C"
+          },
+          {
+            "say": "Take e to the power of both sides. e^C and the sign of the absolute value go into a new C.",
+            "text": "y = C*e^((x - 1)^3/3)",
+            "tex": "y = C e^{\\frac{\\left(x - 1\\right)^{3}}{3}}"
+          },
+          {
+            "say": "All solutions together: y = C*e^((x - 1)^3/3). Put in the start, y(0) = 2.",
+            "text": "C/cbrt(e) = 2",
+            "tex": "\\frac{C}{\\sqrt[3]{e}} = 2"
+          },
+          {
+            "say": "Solve for C.",
+            "text": "C = 2cbrt(e)",
+            "tex": "C = 2 \\sqrt[3]{e}"
+          },
+          {
+            "say": "So this is the function:",
+            "text": "y = 2e^(x^3/3 - x^2 + x)",
+            "tex": "y = 2e^{\\frac{x^{3}}{3} - x^{2} + x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' - y' - 6y = 0, y(0) = 1, y'(0) = 8",
+      "result": {
+        "typed": "y'' - y' - 6y = 0,\\; y\\left(0\\right) = 1,\\; y'\\left(0\\right) = 8",
+        "text": "y = 2e^(3x) - e^(-2x)",
+        "tex": "y = 2e^{3x} - e^{-2x}",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 - r - 6 = 0",
+            "tex": "r^{2} - r - 6 = 0"
+          },
+          {
+            "say": "Two solutions, so two building blocks.",
+            "text": "r = 3 or r = -2",
+            "tex": "r = 3 \\text{ or } r = -2"
+          },
+          {
+            "say": "All solutions together:",
+            "text": "y = A*e^(3x) + B*e^(-2x)",
+            "tex": "y = A e^{3x} + B e^{-2x}"
+          },
+          {
+            "say": "Put in y(0) = 1.",
+            "text": "A + B = 1",
+            "tex": "A + B = 1"
+          },
+          {
+            "say": "Put in y'(0) = 8.",
+            "text": "3A - 2B = 8",
+            "tex": "3A - 2B = 8"
+          },
+          {
+            "say": "Solve for A and B.",
+            "text": "A = 2, B = -1",
+            "tex": "A = 2,\\; B = -1"
+          },
+          {
+            "say": "Put them in.",
+            "text": "y = 2e^(3x) - e^(-2x)",
+            "tex": "y = 2e^{3x} - e^{-2x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' - 4y' + 4y = 0",
+      "result": {
+        "typed": "y'' - 4y' + 4y = 0",
+        "text": "y = e^(2x)(A + B*x)",
+        "tex": "y = e^{2x} \\left(A + B x\\right)",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 - 4r + 4 = 0",
+            "tex": "r^{2} - 4r + 4 = 0"
+          },
+          {
+            "say": "There's only one r. Then x times the function is the second one.",
+            "text": "r = 2",
+            "tex": "r = 2"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = e^(2x)(A + B*x)",
+            "tex": "y = e^{2x} \\left(A + B x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' + 2y' + 5y = 0",
+      "result": {
+        "typed": "y'' + 2y' + 5y = 0",
+        "text": "y = e^(-x)(A*cos(2x) + B*sin(2x))",
+        "tex": "y = e^{-x} \\left(A \\cos\\left(2x\\right) + B \\sin\\left(2x\\right)\\right)",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 + 2r + 5 = 0",
+            "tex": "r^{2} + 2r + 5 = 0"
+          },
+          {
+            "say": "Two complex solutions. By Euler's formula, the real part gives e to a power, and the i gives waves.",
+            "text": "r = -1 ± 2i",
+            "tex": "r = -1 \\pm 2i"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = e^(-x)(A*cos(2x) + B*sin(2x))",
+            "tex": "y = e^{-x} \\left(A \\cos\\left(2x\\right) + B \\sin\\left(2x\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' + 4y = 4cos(2x), y(0) = 0, y'(0) = 0",
+      "result": {
+        "typed": "y'' + 4y = 4 \\cos\\left(2x\\right),\\; y\\left(0\\right) = 0,\\; y'\\left(0\\right) = 0",
+        "text": "y = x*sin(2x)",
+        "tex": "y = x \\sin\\left(2x\\right)",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 + 4 = 0",
+            "tex": "r^{2} + 4 = 0"
+          },
+          {
+            "say": "Two complex solutions. By Euler's formula, the i gives waves.",
+            "text": "r = ±2i",
+            "tex": "r = \\pm 2i"
+          },
+          {
+            "say": "Without 4cos(2x) on the right side, these are the solutions.",
+            "text": "y = A*cos(2x) + B*sin(2x)",
+            "tex": "y = A \\cos\\left(2x\\right) + B \\sin\\left(2x\\right)"
+          },
+          {
+            "say": "One more function is enough for the right side. Try one of the same kind, with open numbers. The usual trial function already solves the left side, so there's an extra x.",
+            "text": "y = x*K*cos(2x) + x*L*sin(2x)",
+            "tex": "y = x K \\cos\\left(2x\\right) + x L \\sin\\left(2x\\right)"
+          },
+          {
+            "say": "Put it in and compare both sides.",
+            "text": "K = 0, L = 1",
+            "tex": "K = 0,\\; L = 1"
+          },
+          {
+            "say": "All solutions together:",
+            "text": "y = x*sin(2x) + A*cos(2x) + B*sin(2x)",
+            "tex": "y = x \\sin\\left(2x\\right) + A \\cos\\left(2x\\right) + B \\sin\\left(2x\\right)"
+          },
+          {
+            "say": "Put in y(0) = 0.",
+            "text": "A = 0",
+            "tex": "A = 0"
+          },
+          {
+            "say": "Put in y'(0) = 0.",
+            "text": "2B = 0",
+            "tex": "2B = 0"
+          },
+          {
+            "say": "Solve for A and B.",
+            "text": "A = 0, B = 0",
+            "tex": "A = 0,\\; B = 0"
+          },
+          {
+            "say": "Put them in.",
+            "text": "y = x*sin(2x)",
+            "tex": "y = x \\sin\\left(2x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' + 3y' + 2y = 4x",
+      "result": {
+        "typed": "y'' + 3y' + 2y = 4x",
+        "text": "y = 2x - 3 + A*e^(-x) + B*e^(-2x)",
+        "tex": "y = 2x - 3 + A e^{-x} + B e^{-2x}",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 + 3r + 2 = 0",
+            "tex": "r^{2} + 3r + 2 = 0"
+          },
+          {
+            "say": "Two solutions, so two building blocks.",
+            "text": "r = -1 or r = -2",
+            "tex": "r = -1 \\text{ or } r = -2"
+          },
+          {
+            "say": "Without 4x on the right side, these are the solutions.",
+            "text": "y = A*e^(-x) + B*e^(-2x)",
+            "tex": "y = A e^{-x} + B e^{-2x}"
+          },
+          {
+            "say": "One more function is enough for the right side. Try one of the same kind, with open numbers.",
+            "text": "y = K*x + L",
+            "tex": "y = K x + L"
+          },
+          {
+            "say": "Put it in and compare both sides.",
+            "text": "K = 2, L = -3",
+            "tex": "K = 2,\\; L = -3"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = 2x - 3 + A*e^(-x) + B*e^(-2x)",
+            "tex": "y = 2x - 3 + A e^{-x} + B e^{-2x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' - y = 6e^x",
+      "result": {
+        "typed": "y'' - y = 6e^{x}",
+        "text": "y = 3x*e^x + A*e^x + B*e^(-x)",
+        "tex": "y = 3x e^{x} + A e^{x} + B e^{-x}",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 - 1 = 0",
+            "tex": "r^{2} - 1 = 0"
+          },
+          {
+            "say": "Two solutions, so two building blocks.",
+            "text": "r = 1 or r = -1",
+            "tex": "r = 1 \\text{ or } r = -1"
+          },
+          {
+            "say": "Without 6e^x on the right side, these are the solutions.",
+            "text": "y = A*e^x + B*e^(-x)",
+            "tex": "y = A e^{x} + B e^{-x}"
+          },
+          {
+            "say": "One more function is enough for the right side. Try one of the same kind, with open numbers. The usual trial function already solves the left side, so there's an extra x.",
+            "text": "y = x*K*e^x",
+            "tex": "y = x K e^{x}"
+          },
+          {
+            "say": "Put it in and compare both sides.",
+            "text": "K = 3",
+            "tex": "K = 3"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = 3x*e^x + A*e^x + B*e^(-x)",
+            "tex": "y = 3x e^{x} + A e^{x} + B e^{-x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' + y = 1/cos(x)",
+      "result": {
+        "typed": "y'' + y = \\frac{1}{\\cos\\left(x\\right)}",
+        "text": "y = x*sin(x) + cos(x)*ln(abs(cos(x))) + A*cos(x) + B*sin(x)",
+        "tex": "y = x \\sin\\left(x\\right) + \\cos\\left(x\\right) \\ln\\left(\\left|\\cos\\left(x\\right)\\right|\\right) + A \\cos\\left(x\\right) + B \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "Try e^(r*x). Every derivative brings down one r, so r has to solve this:",
+            "text": "r^2 + 1 = 0",
+            "tex": "r^{2} + 1 = 0"
+          },
+          {
+            "say": "Two complex solutions. By Euler's formula, the i gives waves.",
+            "text": "r = ±i",
+            "tex": "r = \\pm i"
+          },
+          {
+            "say": "Without 1/cos(x) on the right side, these are the solutions.",
+            "text": "y = A*cos(x) + B*sin(x)",
+            "tex": "y = A \\cos\\left(x\\right) + B \\sin\\left(x\\right)"
+          },
+          {
+            "say": "No trial function fits 1/cos(x). Let the numbers in front of the building blocks change with x. These are the two functions, from integrals:",
+            "text": "ln(abs(cos(x))), x",
+            "tex": "\\ln\\left(\\left|\\cos\\left(x\\right)\\right|\\right),\\; x"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = x*sin(x) + cos(x)*ln(abs(cos(x))) + A*cos(x) + B*sin(x)",
+            "tex": "y = x \\sin\\left(x\\right) + \\cos\\left(x\\right) \\ln\\left(\\left|\\cos\\left(x\\right)\\right|\\right) + A \\cos\\left(x\\right) + B \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^2*y'' - 2y = 0",
+      "result": {
+        "typed": "x^{2}y'' - 2y = 0",
+        "text": "y = A*x^2 + B/x",
+        "tex": "y = A x^{2} + \\frac{B}{x}",
+        "steps": [
+          {
+            "say": "The powers of x fit the derivatives, so try x^r.",
+            "text": "r^2 - r - 2 = 0",
+            "tex": "r^{2} - r - 2 = 0"
+          },
+          {
+            "say": "Two solutions, so two building blocks.",
+            "text": "r = 2 or r = -1",
+            "tex": "r = 2 \\text{ or } r = -1"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = A*x^2 + B/x",
+            "tex": "y = A x^{2} + \\frac{B}{x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "d^2y/dx^2 = 6x",
+      "result": {
+        "typed": "y'' = 6x",
+        "text": "y = x^3 + A*x + B",
+        "tex": "y = x^{3} + A x + B",
+        "steps": [
+          {
+            "say": "There's no y and no y' in it, so integrate twice.",
+            "text": "y' = 3x^2 + A",
+            "tex": "y' = 3x^{2} + A"
+          },
+          {
+            "say": "So these are all the solutions:",
+            "text": "y = x^3 + A*x + B",
+            "tex": "y = x^{3} + A x + B"
+          }
+        ]
+      }
+    },
+    {
+      "line": "y'' = x*y",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill solves equations with y'' only when there are numbers in front of y, y' and y''.",
+        "hint": "euler and ode still find numbers, and a graph can show the slopes."
+      }
+    },
+    {
+      "line": "dsolve(y' = 3x^2)",
+      "result": {
+        "typed": "\\operatorname{dsolve}\\left(y' = 3x^{2}\\right)",
+        "text": "y = x^3 + C",
+        "tex": "y = x^{3} + C",
+        "steps": [
+          {
+            "say": "There's no y on the right side, so integrate.",
+            "text": "y = x^3 + C",
+            "tex": "y = x^{3} + C"
+          }
+        ]
+      }
+    },
+    {
+      "line": "issolution(y = 5/x, x*y' + y = 0)",
+      "result": {
+        "typed": "\\operatorname{issolution}\\left(y = \\frac{5}{x}, x y' + y = 0\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "y' = -5/x^2",
+            "tex": "y' = -\\frac{5}{x^{2}}"
+          },
+          {
+            "say": "Put everything into the equation. Both sides are the same for every x.",
+            "text": "0 = 0",
+            "tex": "0 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "issolution(y = x^2, y' = 2y)",
+      "result": {
+        "typed": "\\operatorname{issolution}\\left(y = x^{2}, y' = 2y\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "y' = 2x",
+            "tex": "y' = 2x"
+          },
+          {
+            "say": "Put everything into the equation. The two sides are not the same.",
+            "text": "2x != 2x^2",
+            "tex": "2x \\ne 2x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "issolution(y = sin(x), y'' + y = 0)",
+      "result": {
+        "typed": "\\operatorname{issolution}\\left(y = \\sin\\left(x\\right), y'' + y = 0\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Take the derivative.",
+            "text": "y' = cos(x)",
+            "tex": "y' = \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative again.",
+            "text": "y'' = -sin(x)",
+            "tex": "y'' = -\\sin\\left(x\\right)"
+          },
+          {
+            "say": "Put everything into the equation. Both sides are the same for every x.",
+            "text": "0 = 0",
+            "tex": "0 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rests(y' = y*(3 - y))",
+      "result": {
+        "typed": "\\operatorname{rests}\\left(y' = y \\left(3 - y\\right)\\right)",
+        "text": "y = 0 or y = 3",
+        "tex": "y = 0 \\text{ or } y = 3",
+        "steps": [
+          {
+            "say": "y rests where its slope is 0.",
+            "text": "3y - y^2 = 0",
+            "tex": "3y - y^{2} = 0"
+          },
+          {
+            "say": "Look at the sign of y' between these places. Where y comes back from both sides, the rest is stable."
+          }
+        ],
+        "note": "y = 0 is unstable; y = 3 is stable.",
+        "table": {
+          "head": [
+            "y",
+            "what happens"
+          ],
+          "rows": [
+            [
+              "below 0",
+              "falls"
+            ],
+            [
+              "y = 0",
+              "rests, unstable"
+            ],
+            [
+              "between 0 and 3",
+              "climbs"
+            ],
+            [
+              "y = 3",
+              "rests, stable"
+            ],
+            [
+              "above 3",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rests(y' = y^2)",
+      "result": {
+        "typed": "\\operatorname{rests}\\left(y' = y^{2}\\right)",
+        "text": "y = 0",
+        "tex": "y = 0",
+        "steps": [
+          {
+            "say": "y rests where its slope is 0.",
+            "text": "y^2 = 0",
+            "tex": "y^{2} = 0"
+          },
+          {
+            "say": "Look at the sign of y' between these places. Where y comes back from both sides, the rest is stable."
+          }
+        ],
+        "note": "y = 0 is stable from one side.",
+        "table": {
+          "head": [
+            "y",
+            "what happens"
+          ],
+          "rows": [
+            [
+              "below 0",
+              "climbs"
+            ],
+            [
+              "y = 0",
+              "rests, stable from one side"
+            ],
+            [
+              "above 0",
+              "climbs"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rests(y' = y^2 + 1)",
+      "result": {
+        "typed": "\\operatorname{rests}\\left(y' = y^{2} + 1\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "y rests where its slope is 0.",
+            "text": "y^2 + 1 = 0",
+            "tex": "y^{2} + 1 = 0"
+          }
+        ],
+        "note": "y' is never 0, so nothing rests."
+      }
+    },
+    {
+      "line": "rests(y' = x*y)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The slope depends on x, so y can't rest. This needs an equation such as y' = y*(1 - y).",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rests(P' = P*(1 - P/10) - 8/5)",
+      "result": {
+        "typed": "\\operatorname{rests}\\left(P' = P \\left(1 - \\frac{P}{10}\\right) - \\frac{8}{5}\\right)",
+        "text": "P = 2 or P = 8",
+        "tex": "P = 2 \\text{ or } P = 8",
+        "steps": [
+          {
+            "say": "P rests where its slope is 0.",
+            "text": "-P^2/10 + P - 8/5 = 0",
+            "tex": "-\\frac{P^{2}}{10} + P - \\frac{8}{5} = 0"
+          },
+          {
+            "say": "Look at the sign of P' between these places. Where P comes back from both sides, the rest is stable."
+          }
+        ],
+        "note": "P = 2 is unstable; P = 8 is stable.",
+        "table": {
+          "head": [
+            "P",
+            "what happens"
+          ],
+          "rows": [
+            [
+              "below 2",
+              "falls"
+            ],
+            [
+              "P = 2",
+              "rests, unstable"
+            ],
+            [
+              "between 2 and 8",
+              "climbs"
+            ],
+            [
+              "P = 8",
+              "rests, stable"
+            ],
+            [
+              "above 8",
+              "falls"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "euler(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{euler}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "2.8828125",
+        "tex": "2.8828125",
+        "steps": [
+          {
+            "say": "The slope at any point is x + y. 4 steps, each 0.25 wide.",
+            "text": "h = 0.25",
+            "tex": "h = 0.25"
+          },
+          {
+            "say": "In each step, go along the slope at the start of the step: new y = y + h * slope."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope",
+            "step up"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "0.25"
+            ],
+            [
+              "0.25",
+              "1.25",
+              "1.5",
+              "0.375"
+            ],
+            [
+              "0.5",
+              "1.625",
+              "2.125",
+              "0.53125"
+            ],
+            [
+              "0.75",
+              "2.15625",
+              "2.90625",
+              "0.7265625"
+            ],
+            [
+              "1",
+              "2.8828125",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "euler(y' = -10y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{euler}\\left(y' = -10y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "5.0625",
+        "tex": "5.0625",
+        "steps": [
+          {
+            "say": "The slope at any point is -10y. 4 steps, each 0.25 wide.",
+            "text": "h = 0.25",
+            "tex": "h = 0.25"
+          },
+          {
+            "say": "In each step, go along the slope at the start of the step: new y = y + h * slope."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope",
+            "step up"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "-10",
+              "-2.5"
+            ],
+            [
+              "0.25",
+              "-1.5",
+              "15",
+              "3.75"
+            ],
+            [
+              "0.5",
+              "2.25",
+              "-22.5",
+              "-5.625"
+            ],
+            [
+              "0.75",
+              "-3.375",
+              "33.75",
+              "8.4375"
+            ],
+            [
+              "1",
+              "5.0625",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "euler(y' = y, 1, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "euler got 3 values.",
+        "hint": "Write euler(equation, start, end, steps), for example euler(y' = x + y, y(0) = 1, 1, 4)."
+      }
+    },
+    {
+      "line": "f(x) = x^3; f'(2)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{3},\\; f'\\left(2\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "3*2^2",
+            "tex": "3 \\cdot 2^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "g(t) = sin(2t); g''(t)",
+      "result": {
+        "typed": "g\\left(t\\right) = \\sin\\left(2t\\right),\\; g''\\left(t\\right)",
+        "text": "-4sin(2t)",
+        "tex": "-4 \\sin\\left(2t\\right)",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "-4sin(2t)",
+            "tex": "-4 \\sin\\left(2t\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "f(x) = x^2; f'(x) + f(x)",
+      "result": {
+        "typed": "f\\left(x\\right) = x^{2},\\; f'\\left(x\\right) + f\\left(x\\right)",
+        "text": "x^2 + 2x",
+        "tex": "x^{2} + 2x",
+        "steps": [
+          {
+            "say": "Put in what the function does.",
+            "text": "2x + x^2",
+            "tex": "2x + x^{2}"
+          }
+        ]
+      }
     }
   ],
   "answers": [
+    {
+      "call": [
+        "1/(5(1 - x^2/5))",
+        "1/(5 - x^2)"
+      ],
+      "result": "right"
+    },
     {
       "call": [
         "x^3 + c",
@@ -52623,6 +54114,102 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Slopes and a path.\nx: -3..3\ny: -3..3\ndrag A = (0, 1)\nslider k = 1 (0..2)\nslopes k*x - y\nfollow k*x - y from A \"path\"\ndashed follow x - y from (0, -1)",
+      "problem": null,
+      "result": {
+        "alt": "Slopes and a path.",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -3.0,
+          3.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "A",
+            "at": [
+              "0",
+              "1"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "slopes",
+            "value": "k*x - y",
+            "label": ""
+          },
+          {
+            "kind": "follow",
+            "value": "k*x - y",
+            "at": [
+              "A_x",
+              "A_y"
+            ],
+            "label": "path"
+          },
+          {
+            "kind": "follow",
+            "value": "x - y",
+            "at": [
+              "0",
+              "-1"
+            ],
+            "label": "",
+            "dashed": true
+          }
+        ],
+        "sliders": [
+          {
+            "name": "k",
+            "value": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.02
+          }
+        ],
+        "points": [
+          "A"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\nslopes x - z",
+      "problem": "line 2: \"z\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nfollow x - y",
+      "problem": "line 2: A path along slopes is written like: follow x - y from (0, 1).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nfollow x - y from 3",
+      "problem": "line 2: A point is a name such as A, or two numbers such as (1, 2).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: Polar curves.\ngrid: polar\nx: -3..3\ny: -3..3\nslider a = 1 (0..2)\nr = 1 + a*cos(t) \"heart\"\nr = t/2 for t in 0..3pi\ndashed r = 1/2\nr = 3cos(2t) for 0..pi",
       "problem": null,

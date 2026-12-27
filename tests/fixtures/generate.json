@@ -57733,9 +57733,3761 @@
       "explanation": "$`e^{ix} = \\cos x + i \\sin x`$ is on the unit circle, at the angle $`225^\\circ`$. Its parts are $`\\frac{1}{\\sqrt{2}}`$ in size. Then stretch it."
     },
     {
-      "id": "angle-letter-t-9e380219",
+      "id": "deq-slope-t-9e380219",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 74`$",
+      "prompt": "What slope does the solution through $`(-5, 5)`$ have at this point?\n\n$`y' = 4x + 2y + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -5`$ and $`y = 5`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-t-3c6f7bca",
+      "type": "command",
+      "prompt": "What slope does the solution through $`(-5, -3)`$ have at this point?\n\n$`y' = 5x + 3y - 3`$",
+      "shell": "answer>",
+      "accept": [
+        "-37"
+      ],
+      "match": "math",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -5`$ and $`y = -3`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-t-daa6f57b",
+      "type": "command",
+      "prompt": "What slope does the solution through $`(-3, 1)`$ have at this point?\n\n$`y' = -x - y + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -3`$ and $`y = 1`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-t-78de6f2c",
+      "type": "command",
+      "prompt": "What slope does the solution through $`(3, -1)`$ have at this point?\n\n$`y' = -4x + 2y + 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = 3`$ and $`y = -1`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-c-9e380219",
+      "type": "multiple-choice",
+      "prompt": "What slope does the solution through $`(-5, 5)`$ have at this point?\n\n$`y' = 4x + 2y + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -5`$ and $`y = 5`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-c-3c6f7bca",
+      "type": "multiple-choice",
+      "prompt": "What slope does the solution through $`(-5, -3)`$ have at this point?\n\n$`y' = 5x + 3y - 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -5`$ and $`y = -3`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-c-daa6f57b",
+      "type": "multiple-choice",
+      "prompt": "What slope does the solution through $`(-3, 1)`$ have at this point?\n\n$`y' = -x - y + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = -3`$ and $`y = 1`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-slope-c-78de6f2c",
+      "type": "multiple-choice",
+      "prompt": "What slope does the solution through $`(3, -1)`$ have at this point?\n\n$`y' = -4x + 2y + 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "Put in $`x = 3`$ and $`y = -1`$. The right side is the slope there."
+    },
+    {
+      "id": "deq-fits-t-9e38027a",
+      "type": "command",
+      "prompt": "For which number K does $`y = K e^{x}`$ solve this?\n\n$`y' + 4y = -8e^{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "-8/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{x}`$ is $`K e^{x}`$. So the left side is $`5K e^{x}`$, and $`5K = -8`$."
+    },
+    {
+      "id": "deq-fits-t-3c6f7c2b",
+      "type": "command",
+      "prompt": "For which number K does $`y = K e^{-x}`$ solve this?\n\n$`y' + 4y = 4e^{-x}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-x}`$ is $`-K e^{-x}`$. So the left side is $`3K e^{-x}`$, and $`3K = 4`$."
+    },
+    {
+      "id": "deq-fits-t-daa6f5dc",
+      "type": "command",
+      "prompt": "For which number K does $`y = K e^{-4x}`$ solve this?\n\n$`y' - 6y = -4e^{-4x}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-4x}`$ is $`-4K e^{-4x}`$. So the left side is $`-10K e^{-4x}`$, and $`-10K = -4`$."
+    },
+    {
+      "id": "deq-fits-t-78de6f8d",
+      "type": "command",
+      "prompt": "For which number K does $`y = K e^{-x}`$ solve this?\n\n$`y' - 5y = -3e^{-x}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-x}`$ is $`-K e^{-x}`$. So the left side is $`-6K e^{-x}`$, and $`-6K = -3`$."
+    },
+    {
+      "id": "deq-fits-c-9e38027a",
+      "type": "multiple-choice",
+      "prompt": "For which number K does $`y = K e^{x}`$ solve this?\n\n$`y' + 4y = -8e^{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{8}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{x}`$ is $`K e^{x}`$. So the left side is $`5K e^{x}`$, and $`5K = -8`$."
+    },
+    {
+      "id": "deq-fits-c-3c6f7c2b",
+      "type": "multiple-choice",
+      "prompt": "For which number K does $`y = K e^{-x}`$ solve this?\n\n$`y' + 4y = 4e^{-x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{4}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-x}`$ is $`-K e^{-x}`$. So the left side is $`3K e^{-x}`$, and $`3K = 4`$."
+    },
+    {
+      "id": "deq-fits-c-daa6f5dc",
+      "type": "multiple-choice",
+      "prompt": "For which number K does $`y = K e^{-4x}`$ solve this?\n\n$`y' - 6y = -4e^{-4x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-4x}`$ is $`-4K e^{-4x}`$. So the left side is $`-10K e^{-4x}`$, and $`-10K = -4`$."
+    },
+    {
+      "id": "deq-fits-c-78de6f8d",
+      "type": "multiple-choice",
+      "prompt": "For which number K does $`y = K e^{-x}`$ solve this?\n\n$`y' - 5y = -3e^{-x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "entry",
+      "explanation": "The derivative of $`K e^{-x}`$ is $`-K e^{-x}`$. So the left side is $`-6K e^{-x}`$, and $`-6K = -3`$."
+    },
+    {
+      "id": "deq-euler-t-9e3802db",
+      "type": "command",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = 2x - 3y, \\quad y(0) = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`-2`$: the slope at the start is $`-12`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`7`$ for the second step."
+    },
+    {
+      "id": "deq-euler-t-3c6f7c8c",
+      "type": "command",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -2x - y, \\quad y(0) = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`2`$: the slope at the start is $`-4`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`-3`$ for the second step."
+    },
+    {
+      "id": "deq-euler-t-daa6f63d",
+      "type": "command",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -3x - 2y, \\quad y(0) = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`0`$: the slope at the start is $`-10`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`-\\frac{3}{2}`$ for the second step."
+    },
+    {
+      "id": "deq-euler-t-78de6fee",
+      "type": "command",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -3x - 3y, \\quad y(0) = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`-4`$: the slope at the start is $`-24`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`\\frac{21}{2}`$ for the second step."
+    },
+    {
+      "id": "deq-euler-c-9e3802db",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = 2x - 3y, \\quad y(0) = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`-2`$: the slope at the start is $`-12`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`7`$ for the second step."
+    },
+    {
+      "id": "deq-euler-c-3c6f7c8c",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -2x - y, \\quad y(0) = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`2`$: the slope at the start is $`-4`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`-3`$ for the second step."
+    },
+    {
+      "id": "deq-euler-c-daa6f63d",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -3x - 2y, \\quad y(0) = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`0`$: the slope at the start is $`-10`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`-\\frac{3}{2}`$ for the second step."
+    },
+    {
+      "id": "deq-euler-c-78de6fee",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's method with two steps give for $`y(1)`$?\n\n$`y' = -3x - 3y, \\quad y(0) = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes and steps",
+      "difficulty": "intermediate",
+      "explanation": "The first step goes to $`-4`$: the slope at the start is $`-24`$, and the step is $`\\frac{1}{2}`$ wide. There, take the slope $`\\frac{21}{2}`$ for the second step."
+    },
+    {
+      "id": "deq-double-t-9e38033c",
+      "type": "command",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 50, \\quad y(48) = 800`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 48 hours: $`48 : 4 = 12`$."
+    },
+    {
+      "id": "deq-double-t-3c6f7ced",
+      "type": "command",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 50, \\quad y(40) = 800`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 40 hours: $`40 : 4 = 10`$."
+    },
+    {
+      "id": "deq-double-t-daa6f69e",
+      "type": "command",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 70, \\quad y(60) = 2240`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 32 times as much, and $`32 = 2^5`$. So it doubled 5 times in 60 hours: $`60 : 5 = 12`$."
+    },
+    {
+      "id": "deq-double-t-78de704f",
+      "type": "command",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 90, \\quad y(20) = 1440`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 20 hours: $`20 : 4 = 5`$."
+    },
+    {
+      "id": "deq-double-c-9e38033c",
+      "type": "multiple-choice",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 50, \\quad y(48) = 800`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 48 hours: $`48 : 4 = 12`$."
+    },
+    {
+      "id": "deq-double-c-3c6f7ced",
+      "type": "multiple-choice",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 50, \\quad y(40) = 800`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 40 hours: $`40 : 4 = 10`$."
+    },
+    {
+      "id": "deq-double-c-daa6f69e",
+      "type": "multiple-choice",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 70, \\quad y(60) = 2240`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 32 times as much, and $`32 = 2^5`$. So it doubled 5 times in 60 hours: $`60 : 5 = 12`$."
+    },
+    {
+      "id": "deq-double-c-78de704f",
+      "type": "multiple-choice",
+      "prompt": "Bacteria grow in proportion to how many there are. After how many hours have they doubled?\n\n$`y(0) = 90, \\quad y(20) = 1440`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "There's 16 times as much, and $`16 = 2^4`$. So it doubled 4 times in 20 hours: $`20 : 4 = 5`$."
+    },
+    {
+      "id": "deq-half-t-9e38039d",
+      "type": "command",
+      "prompt": "A substance has a half-life of 14 days. How many grams are left after 56 days?\n\n$`y(0) = 128`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "56 days are 4 half-lives, so halve it 4 times: $`128 : 2^4 = 8`$."
+    },
+    {
+      "id": "deq-half-t-3c6f7d4e",
+      "type": "command",
+      "prompt": "A substance has a half-life of 7 days. How many grams are left after 14 days?\n\n$`y(0) = 12`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "14 days are 2 half-lives, so halve it 2 times: $`12 : 2^2 = 3`$."
+    },
+    {
+      "id": "deq-half-t-daa6f6ff",
+      "type": "command",
+      "prompt": "A substance has a half-life of 10 days. How many grams are left after 30 days?\n\n$`y(0) = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "30 days are 3 half-lives, so halve it 3 times: $`8 : 2^3 = 1`$."
+    },
+    {
+      "id": "deq-half-t-78de70b0",
+      "type": "command",
+      "prompt": "A substance has a half-life of 14 days. How many grams are left after 42 days?\n\n$`y(0) = 64`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "42 days are 3 half-lives, so halve it 3 times: $`64 : 2^3 = 8`$."
+    },
+    {
+      "id": "deq-half-c-9e38039d",
+      "type": "multiple-choice",
+      "prompt": "A substance has a half-life of 14 days. How many grams are left after 56 days?\n\n$`y(0) = 128`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "56 days are 4 half-lives, so halve it 4 times: $`128 : 2^4 = 8`$."
+    },
+    {
+      "id": "deq-half-c-3c6f7d4e",
+      "type": "multiple-choice",
+      "prompt": "A substance has a half-life of 7 days. How many grams are left after 14 days?\n\n$`y(0) = 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "14 days are 2 half-lives, so halve it 2 times: $`12 : 2^2 = 3`$."
+    },
+    {
+      "id": "deq-half-c-daa6f6ff",
+      "type": "multiple-choice",
+      "prompt": "A substance has a half-life of 10 days. How many grams are left after 30 days?\n\n$`y(0) = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "30 days are 3 half-lives, so halve it 3 times: $`8 : 2^3 = 1`$."
+    },
+    {
+      "id": "deq-half-c-78de70b0",
+      "type": "multiple-choice",
+      "prompt": "A substance has a half-life of 14 days. How many grams are left after 42 days?\n\n$`y(0) = 64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "42 days are 3 half-lives, so halve it 3 times: $`64 : 2^3 = 8`$."
+    },
+    {
+      "id": "deq-rest-t-9e3803fe",
+      "type": "command",
+      "prompt": "At which height does nothing change?\n\n$`y' = 22 - 5y`$",
+      "shell": "answer>",
+      "accept": [
+        "22/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`5y = 22`$ gives $`y = \\frac{22}{5}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-t-3c6f7daf",
+      "type": "command",
+      "prompt": "At which height does nothing change?\n\n$`y' = 24 - 5y`$",
+      "shell": "answer>",
+      "accept": [
+        "24/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`5y = 24`$ gives $`y = \\frac{24}{5}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-t-daa6f760",
+      "type": "command",
+      "prompt": "At which height does nothing change?\n\n$`y' = 30 - 2y`$",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`2y = 30`$ gives $`y = 15`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-t-78de7111",
+      "type": "command",
+      "prompt": "At which height does nothing change?\n\n$`y' = 26 - 6y`$",
+      "shell": "answer>",
+      "accept": [
+        "13/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`6y = 26`$ gives $`y = \\frac{13}{3}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-c-9e3803fe",
+      "type": "multiple-choice",
+      "prompt": "At which height does nothing change?\n\n$`y' = 22 - 5y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{22}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{26}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{24}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`5y = 22`$ gives $`y = \\frac{22}{5}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-c-3c6f7daf",
+      "type": "multiple-choice",
+      "prompt": "At which height does nothing change?\n\n$`y' = 24 - 5y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{26}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{24}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`5y = 24`$ gives $`y = \\frac{24}{5}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-c-daa6f760",
+      "type": "multiple-choice",
+      "prompt": "At which height does nothing change?\n\n$`y' = 30 - 2y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{31}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`2y = 30`$ gives $`y = 15`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-rest-c-78de7111",
+      "type": "multiple-choice",
+      "prompt": "At which height does nothing change?\n\n$`y' = 26 - 6y`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "It rests where the slope is 0. $`6y = 26`$ gives $`y = \\frac{13}{3}`$. It's stable, because the number in front of y is negative."
+    },
+    {
+      "id": "deq-stable-t-9e38045f",
+      "type": "command",
+      "prompt": "Which place of rest is stable?\n\n$`y' = -(y - 5)(y - 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`5`$ and $`6`$, and it's positive in between. So everything between them moves to $`6`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-t-3c6f7e10",
+      "type": "command",
+      "prompt": "Which place of rest is stable?\n\n$`y' = -(y - 4)(y - 12)`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`4`$ and $`12`$, and it's positive in between. So everything between them moves to $`12`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-t-daa6f7c1",
+      "type": "command",
+      "prompt": "Which place of rest is stable?\n\n$`y' = (y + 6)(y + 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`-6`$ and $`-2`$, and it's negative in between. So everything between them moves to $`-6`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-t-78de7172",
+      "type": "command",
+      "prompt": "Which place of rest is stable?\n\n$`y' = (y + 5)(y - 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`-5`$ and $`2`$, and it's negative in between. So everything between them moves to $`-5`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-c-9e38045f",
+      "type": "multiple-choice",
+      "prompt": "Which place of rest is stable?\n\n$`y' = -(y - 5)(y - 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`5`$ and $`6`$, and it's positive in between. So everything between them moves to $`6`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-c-3c6f7e10",
+      "type": "multiple-choice",
+      "prompt": "Which place of rest is stable?\n\n$`y' = -(y - 4)(y - 12)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`4`$ and $`12`$, and it's positive in between. So everything between them moves to $`12`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-c-daa6f7c1",
+      "type": "multiple-choice",
+      "prompt": "Which place of rest is stable?\n\n$`y' = (y + 6)(y + 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`-6`$ and $`-2`$, and it's negative in between. So everything between them moves to $`-6`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-stable-c-78de7172",
+      "type": "multiple-choice",
+      "prompt": "Which place of rest is stable?\n\n$`y' = (y + 5)(y - 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth and places of rest",
+      "difficulty": "entry",
+      "explanation": "The slope is 0 at $`-5`$ and $`2`$, and it's negative in between. So everything between them moves to $`-5`$, and so does everything on its other side."
+    },
+    {
+      "id": "deq-gap-t-9e3804c0",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -6(y - 6), \\quad y(0) = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 6 - 8e^(-6x)"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`6`$. The gap at the start is $`-2 - 6 = -8`$, and it shrinks with $`e^{-6x}`$."
+    },
+    {
+      "id": "deq-gap-t-3c6f7e71",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 10 - 5y, \\quad y(0) = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 2 - e^(-5x)"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`2`$. The gap at the start is $`1 - 2 = -1`$, and it shrinks with $`e^{-5x}`$."
+    },
+    {
+      "id": "deq-gap-t-daa6f822",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 15 - 3y, \\quad y(0) = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5 + 4e^(-3x)"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`5`$. The gap at the start is $`9 - 5 = 4`$, and it shrinks with $`e^{-3x}`$."
+    },
+    {
+      "id": "deq-gap-t-78de71d3",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -(y - 5), \\quad y(0) = 14`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5 + 9e^(-x)"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`5`$. The gap at the start is $`14 - 5 = 9`$, and it shrinks with $`e^{-x}`$."
+    },
+    {
+      "id": "deq-gap-c-9e3804c0",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -6(y - 6), \\quad y(0) = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -8 + 6e^{-6x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 6 - 8e^{-6x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 6 + 8e^{-6x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -6 - 8e^{-6x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`6`$. The gap at the start is $`-2 - 6 = -8`$, and it shrinks with $`e^{-6x}`$."
+    },
+    {
+      "id": "deq-gap-c-3c6f7e71",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 10 - 5y, \\quad y(0) = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 2 - e^{5x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -2 - e^{-5x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2 - e^{-5x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2 + e^{-5x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`2`$. The gap at the start is $`1 - 2 = -1`$, and it shrinks with $`e^{-5x}`$."
+    },
+    {
+      "id": "deq-gap-c-daa6f822",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 15 - 3y, \\quad y(0) = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5 + 9e^{-3x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 5 + 4e^{-3x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5 - 4e^{-3x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4 + 5e^{-3x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`5`$. The gap at the start is $`9 - 5 = 4`$, and it shrinks with $`e^{-3x}`$."
+    },
+    {
+      "id": "deq-gap-c-78de71d3",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -(y - 5), \\quad y(0) = 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5 + 9e^{-x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 9 + 5e^{-x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5 + 14e^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -5 + 9e^{-x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "It rests at $`5`$. The gap at the start is $`14 - 5 = 9`$, and it shrinks with $`e^{-x}`$."
+    },
+    {
+      "id": "deq-logistic-t-9e380521",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 3P\\left(1 - \\frac{P}{160}\\right), \\quad P(0) = 20`$",
+      "shell": "answer>",
+      "accept": [
+        "P = 160/(1 + 7e^(-3t))"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 140 free places for 20, so C is $`140 : 20 = 7`$. The room is $`K = 160`$."
+    },
+    {
+      "id": "deq-logistic-t-3c6f7ed2",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 3P\\left(1 - \\frac{P}{40}\\right), \\quad P(0) = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "P = 40/(1 + 3e^(-3t))"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 30 free places for 10, so C is $`30 : 10 = 3`$. The room is $`K = 40`$."
+    },
+    {
+      "id": "deq-logistic-t-daa6f883",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = P\\left(1 - \\frac{P}{50}\\right), \\quad P(0) = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "P = 50/(1 + 4e^(-t))"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 40 free places for 10, so C is $`40 : 10 = 4`$. The room is $`K = 50`$."
+    },
+    {
+      "id": "deq-logistic-t-78de7234",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 5P\\left(1 - \\frac{P}{120}\\right), \\quad P(0) = 40`$",
+      "shell": "answer>",
+      "accept": [
+        "P = 120/(1 + 2e^(-5t))"
+      ],
+      "match": "math",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 80 free places for 40, so C is $`80 : 40 = 2`$. The room is $`K = 120`$."
+    },
+    {
+      "id": "deq-logistic-c-9e380521",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 3P\\left(1 - \\frac{P}{160}\\right), \\quad P(0) = 20`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P = \\frac{160}{1 + 20e^{-3t}}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P = \\frac{20}{1 + 7e^{-3t}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P = \\frac{160}{1 + 7e^{-3t}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`P = \\frac{160}{1 + 8e^{-3t}}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 140 free places for 20, so C is $`140 : 20 = 7`$. The room is $`K = 160`$."
+    },
+    {
+      "id": "deq-logistic-c-3c6f7ed2",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 3P\\left(1 - \\frac{P}{40}\\right), \\quad P(0) = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P = \\frac{40}{1 + 3e^{3t}}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P = \\frac{10}{1 + 3e^{-3t}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P = \\frac{40}{1 - 3e^{-3t}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`P = \\frac{40}{1 + 3e^{-3t}}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 30 free places for 10, so C is $`30 : 10 = 3`$. The room is $`K = 40`$."
+    },
+    {
+      "id": "deq-logistic-c-daa6f883",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = P\\left(1 - \\frac{P}{50}\\right), \\quad P(0) = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P = \\frac{50}{1 + 5e^{-t}}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P = \\frac{50}{1 + 4e^{-t}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P = \\frac{50}{1 + 4e^{t}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`P = \\frac{50}{1 - 4e^{-t}}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 40 free places for 10, so C is $`40 : 10 = 4`$. The room is $`K = 50`$."
+    },
+    {
+      "id": "deq-logistic-c-78de7234",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`P' = 5P\\left(1 - \\frac{P}{120}\\right), \\quad P(0) = 40`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P = \\frac{120}{1 + 2e^{5t}}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P = \\frac{120}{1 + 2e^{-5t}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P = \\frac{120}{1 + 3e^{-5t}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`P = \\frac{120}{1 - 2e^{-5t}}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Growth and places of rest",
+      "difficulty": "intermediate",
+      "explanation": "There are 80 free places for 40, so C is $`80 : 40 = 2`$. The room is $`K = 120`$."
+    },
+    {
+      "id": "deq-apart-t-9e380582",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 20x^3 y, \\quad y(0) = -9`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -9e^(5x^4)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 20x^3 \\, dx`$. Integrating gives $`\\ln|y| = 5x^4 + C`$, and the start gives the $`-9`$."
+    },
+    {
+      "id": "deq-apart-t-3c6f7f33",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -9x^2 y, \\quad y(0) = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 6e^(-3x^3)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = -9x^2 \\, dx`$. Integrating gives $`\\ln|y| = -3x^3 + C`$, and the start gives the $`6`$."
+    },
+    {
+      "id": "deq-apart-t-daa6f8e4",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 6x^2 y, \\quad y(0) = -9`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -9e^(2x^3)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 6x^2 \\, dx`$. Integrating gives $`\\ln|y| = 2x^3 + C`$, and the start gives the $`-9`$."
+    },
+    {
+      "id": "deq-apart-t-78de7295",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 5y, \\quad y(0) = -4`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -4e^(5x)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 5 \\, dx`$. Integrating gives $`\\ln|y| = 5x + C`$, and the start gives the $`-4`$."
+    },
+    {
+      "id": "deq-apart-c-9e380582",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 20x^3 y, \\quad y(0) = -9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = e^{5x^4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -9e^{5x^4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -9e^{-5x^4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -9e^{5x^5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 20x^3 \\, dx`$. Integrating gives $`\\ln|y| = 5x^4 + C`$, and the start gives the $`-9`$."
+    },
+    {
+      "id": "deq-apart-c-3c6f7f33",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -9x^2 y, \\quad y(0) = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 6e^{-3x^3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -6e^{-3x^3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 6e^{-3x^4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 6e^{3x^3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = -9x^2 \\, dx`$. Integrating gives $`\\ln|y| = -3x^3 + C`$, and the start gives the $`6`$."
+    },
+    {
+      "id": "deq-apart-c-daa6f8e4",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 6x^2 y, \\quad y(0) = -9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = e^{2x^3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -9e^{2x^4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -9e^{6x^3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -9e^{2x^3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 6x^2 \\, dx`$. Integrating gives $`\\ln|y| = 2x^3 + C`$, and the start gives the $`-9`$."
+    },
+    {
+      "id": "deq-apart-c-78de7295",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 5y, \\quad y(0) = -4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -4e^{10x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -4e^{5x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 4e^{5x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = e^{5x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Each letter to its side",
+      "difficulty": "entry",
+      "explanation": "Separate: $`\\frac{1}{y} \\, dy = 5 \\, dx`$. Integrating gives $`\\ln|y| = 5x + C`$, and the start gives the $`-4`$."
+    },
+    {
+      "id": "deq-square-t-9e3805e3",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -2x y^2, \\quad y(0) = \\frac{1}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 1/(9 + x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = -2x \\, dx`$. Integrating gives $`-\\frac{1}{y} = -x^2 + C`$, and the start gives $`C = -9`$."
+    },
+    {
+      "id": "deq-square-t-3c6f7f94",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 2x y^2, \\quad y(0) = \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 1/(8 - x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = 2x \\, dx`$. Integrating gives $`-\\frac{1}{y} = x^2 + C`$, and the start gives $`C = -8`$."
+    },
+    {
+      "id": "deq-square-t-daa6f945",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -12x y^2, \\quad y(0) = \\frac{1}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 1/(9 + 6x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = -12x \\, dx`$. Integrating gives $`-\\frac{1}{y} = -6x^2 + C`$, and the start gives $`C = -9`$."
+    },
+    {
+      "id": "deq-square-t-78de72f6",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 8x y^2, \\quad y(0) = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 1/(4 - 4x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = 8x \\, dx`$. Integrating gives $`-\\frac{1}{y} = 4x^2 + C`$, and the start gives $`C = -4`$."
+    },
+    {
+      "id": "deq-square-c-9e3805e3",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -2x y^2, \\quad y(0) = \\frac{1}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\frac{1}{9 - x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\frac{1}{9 + 2x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\frac{1}{9 + x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\frac{1}{81 + x^2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = -2x \\, dx`$. Integrating gives $`-\\frac{1}{y} = -x^2 + C`$, and the start gives $`C = -9`$."
+    },
+    {
+      "id": "deq-square-c-3c6f7f94",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 2x y^2, \\quad y(0) = \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\frac{1}{8 - x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\frac{1}{8 - 2x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\frac{1}{9 - x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\frac{1}{64 - x^2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = 2x \\, dx`$. Integrating gives $`-\\frac{1}{y} = x^2 + C`$, and the start gives $`C = -8`$."
+    },
+    {
+      "id": "deq-square-c-daa6f945",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -12x y^2, \\quad y(0) = \\frac{1}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\frac{1}{9 + 6x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\frac{1}{10 + 6x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\frac{1}{81 + 6x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\frac{1}{9} - 6x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = -12x \\, dx`$. Integrating gives $`-\\frac{1}{y} = -6x^2 + C`$, and the start gives $`C = -9`$."
+    },
+    {
+      "id": "deq-square-c-78de72f6",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = 8x y^2, \\quad y(0) = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\frac{1}{4 - 8x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\frac{1}{4 + 4x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\frac{1}{4 - 4x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\frac{1}{4} + 4x^2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`\\frac{1}{y^2} \\, dy = 8x \\, dx`$. Integrating gives $`-\\frac{1}{y} = 4x^2 + C`$, and the start gives $`C = -4`$."
+    },
+    {
+      "id": "deq-root-t-9e380644",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{5x}{y}, \\quad y(0) = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(49 - 5x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -5x \\, dx`$. Integrating gives $`y^2 = -5x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-t-3c6f7ff5",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{5x}{y}, \\quad y(0) = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(49 - 5x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -5x \\, dx`$. Integrating gives $`y^2 = -5x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-t-daa6f9a6",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = \\frac{2x}{y}, \\quad y(0) = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(49 + 2x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = 2x \\, dx`$. Integrating gives $`y^2 = 2x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-t-78de7357",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{6x}{y}, \\quad y(0) = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "y = sqrt(1 - 6x^2)"
+      ],
+      "match": "math",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -6x \\, dx`$. Integrating gives $`y^2 = -6x^2 + C`$, and the start gives $`C = 1`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-c-9e380644",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{5x}{y}, \\quad y(0) = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sqrt{49 - 5x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 7 - 5x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\sqrt{49 - 10x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{7 - 5x^2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -5x \\, dx`$. Integrating gives $`y^2 = -5x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-c-3c6f7ff5",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{5x}{y}, \\quad y(0) = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sqrt{49 - 10x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 7 - 5x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\sqrt{49 + 5x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{49 - 5x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -5x \\, dx`$. Integrating gives $`y^2 = -5x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-c-daa6f9a6",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = \\frac{2x}{y}, \\quad y(0) = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -\\sqrt{49 + 2x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = \\sqrt{49 + 2x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 7 + 2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{49 + 4x^2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = 2x \\, dx`$. Integrating gives $`y^2 = 2x^2 + C`$, and the start gives $`C = 49`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-root-c-78de7357",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y' = -\\frac{6x}{y}, \\quad y(0) = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sqrt{2 - 6x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 1 - 6x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\sqrt{1 - 12x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{1 - 6x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Each letter to its side",
+      "difficulty": "intermediate",
+      "explanation": "Separate: $`y \\, dy = -6x \\, dx`$. Integrating gives $`y^2 = -6x^2 + C`$, and the start gives $`C = 1`$. It starts above 0, so take the positive root."
+    },
+    {
+      "id": "deq-factor-t-9e3806a5",
+      "type": "command",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' - \\frac{2}{x} \\, y = e^x`$",
+      "shell": "answer>",
+      "accept": [
+        "x^(-2)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The integral of $`-\\frac{2}{x}`$ is $`-2\\ln x`$, and $`e^{-2\\ln x} = x^{-2}`$."
+    },
+    {
+      "id": "deq-factor-t-3c6f8056",
+      "type": "command",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' + \\frac{5}{x} \\, y = x`$",
+      "shell": "answer>",
+      "accept": [
+        "x^5"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The integral of $`\\frac{5}{x}`$ is $`5\\ln x`$, and $`e^{5\\ln x} = x^{5}`$."
+    },
+    {
+      "id": "deq-factor-t-daa6fa07",
+      "type": "command",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' + 2y = 1`$",
+      "shell": "answer>",
+      "accept": [
+        "e^(2x)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The factor is e to the power of the integral of $`2`$. That integral is $`2x`$."
+    },
+    {
+      "id": "deq-factor-t-78de73b8",
+      "type": "command",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' - 2x y = x^2`$",
+      "shell": "answer>",
+      "accept": [
+        "e^(-x^2)"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The factor is e to the power of the integral of $`-2x`$. That integral is $`-x^2`$."
+    },
+    {
+      "id": "deq-factor-c-9e3806a5",
+      "type": "multiple-choice",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' - \\frac{2}{x} \\, y = e^x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{-2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{-2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{-1}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The integral of $`-\\frac{2}{x}`$ is $`-2\\ln x`$, and $`e^{-2\\ln x} = x^{-2}`$."
+    },
+    {
+      "id": "deq-factor-c-3c6f8056",
+      "type": "multiple-choice",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' + \\frac{5}{x} \\, y = x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\ln x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{5x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The integral of $`\\frac{5}{x}`$ is $`5\\ln x`$, and $`e^{5\\ln x} = x^{5}`$."
+    },
+    {
+      "id": "deq-factor-c-daa6fa07",
+      "type": "multiple-choice",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' + 2y = 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{4x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{-2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{2x}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The factor is e to the power of the integral of $`2`$. That integral is $`2x`$."
+    },
+    {
+      "id": "deq-factor-c-78de73b8",
+      "type": "multiple-choice",
+      "prompt": "Which factor turns the left side into one derivative? Take the simplest one, for $`x > 0`$.\n\n$`y' - 2x y = x^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{-x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{-4x^2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The helpful factor",
+      "difficulty": "entry",
+      "explanation": "The factor is e to the power of the integral of $`-2x`$. That integral is $`-x^2`$."
+    },
+    {
+      "id": "deq-linear-t-9e380706",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 4x^3, \\quad y(1) = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "y = x^3 - 3/x"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 4x^3`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-t-3c6f80b7",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 12x^3, \\quad y(1) = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 3x^3 + 6/x"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 12x^3`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-t-daa6fa68",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 6x, \\quad y(1) = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 3x - 3/x"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 6x`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-t-78de7419",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + 2y = 12x, \\quad y(1) = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 4x + 1/x^2"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x^2`$, and it gives $`\\left(x^2 y\\right)' = 12x^2`$. Integrate, divide by $`x^2`$, and use the start."
+    },
+    {
+      "id": "deq-linear-c-9e380706",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 4x^3, \\quad y(1) = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = x^3 - \\frac{3}{x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = x^3 - \\frac{3}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 4x^3 - \\frac{3}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = x^3 + \\frac{3}{x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 4x^3`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-c-3c6f80b7",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 12x^3, \\quad y(1) = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 4x^3 + \\frac{6}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3x^3 + \\frac{6}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3x^4 + \\frac{6}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 3x^3 + \\frac{6}{x^2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 12x^3`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-c-daa6fa68",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + y = 6x, \\quad y(1) = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 3x^2 - \\frac{3}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3x + \\frac{3}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3x - \\frac{3}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4x - \\frac{3}{x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x`$, and it gives $`\\left(x y\\right)' = 6x`$. Integrate, divide by $`x`$, and use the start."
+    },
+    {
+      "id": "deq-linear-c-78de7419",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`x y' + 2y = 12x, \\quad y(1) = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 4x + \\frac{1}{x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 4x - \\frac{1}{x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5x + \\frac{1}{x^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4x^2 + \\frac{1}{x^2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "Divide by x. The factor is $`x^2`$, and it gives $`\\left(x^2 y\\right)' = 12x^2`$. Integrate, divide by $`x^2`$, and use the start."
+    },
+    {
+      "id": "deq-tank-t-9e380767",
+      "type": "command",
+      "prompt": "A tank holds 120 liters. Salt water with 25 grams per liter flows in, 6 liters a minute. It mixes, and 6 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 1120`$",
+      "shell": "answer>",
+      "accept": [
+        "94"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`6 \\cdot 25 = 150`$ grams a minute. Out: 6 of the 120 liters, so $`\\frac{Q}{20}`$, and that's $`56`$."
+    },
+    {
+      "id": "deq-tank-t-3c6f8118",
+      "type": "command",
+      "prompt": "A tank holds 60 liters. Salt water with 21 grams per liter flows in, 6 liters a minute. It mixes, and 6 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 110`$",
+      "shell": "answer>",
+      "accept": [
+        "115"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`6 \\cdot 21 = 126`$ grams a minute. Out: 6 of the 60 liters, so $`\\frac{Q}{10}`$, and that's $`11`$."
+    },
+    {
+      "id": "deq-tank-t-daa6fac9",
+      "type": "command",
+      "prompt": "A tank holds 350 liters. Salt water with 23 grams per liter flows in, 7 liters a minute. It mixes, and 7 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 1100`$",
+      "shell": "answer>",
+      "accept": [
+        "139"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`7 \\cdot 23 = 161`$ grams a minute. Out: 7 of the 350 liters, so $`\\frac{Q}{50}`$, and that's $`22`$."
+    },
+    {
+      "id": "deq-tank-t-78de747a",
+      "type": "command",
+      "prompt": "A tank holds 30 liters. Salt water with 24 grams per liter flows in, 3 liters a minute. It mixes, and 3 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 110`$",
+      "shell": "answer>",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`3 \\cdot 24 = 72`$ grams a minute. Out: 3 of the 30 liters, so $`\\frac{Q}{10}`$, and that's $`11`$."
+    },
+    {
+      "id": "deq-tank-c-9e380767",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 120 liters. Salt water with 25 grams per liter flows in, 6 liters a minute. It mixes, and 6 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 1120`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`94`$"
+        },
+        {
+          "id": "C",
+          "text": "$`206`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-31`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`6 \\cdot 25 = 150`$ grams a minute. Out: 6 of the 120 liters, so $`\\frac{Q}{20}`$, and that's $`56`$."
+    },
+    {
+      "id": "deq-tank-c-3c6f8118",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 60 liters. Salt water with 21 grams per liter flows in, 6 liters a minute. It mixes, and 6 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 110`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-115`$"
+        },
+        {
+          "id": "B",
+          "text": "$`126`$"
+        },
+        {
+          "id": "C",
+          "text": "$`115`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`6 \\cdot 21 = 126`$ grams a minute. Out: 6 of the 60 liters, so $`\\frac{Q}{10}`$, and that's $`11`$."
+    },
+    {
+      "id": "deq-tank-c-daa6fac9",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 350 liters. Salt water with 23 grams per liter flows in, 7 liters a minute. It mixes, and 7 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 1100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`139`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`183`$"
+        },
+        {
+          "id": "D",
+          "text": "$`161`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`7 \\cdot 23 = 161`$ grams a minute. Out: 7 of the 350 liters, so $`\\frac{Q}{50}`$, and that's $`22`$."
+    },
+    {
+      "id": "deq-tank-c-78de747a",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 30 liters. Salt water with 24 grams per liter flows in, 3 liters a minute. It mixes, and 3 liters a minute flow out. How fast does the salt change, in grams a minute, when Q grams are in the tank?\n\n$`Q = 110`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`61`$"
+        },
+        {
+          "id": "C",
+          "text": "$`62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The helpful factor",
+      "difficulty": "intermediate",
+      "explanation": "In: $`3 \\cdot 24 = 72`$ grams a minute. Out: 3 of the 30 liters, so $`\\frac{Q}{10}`$, and that's $`11`$."
+    },
+    {
+      "id": "deq-zeros-t-9e3807c8",
+      "type": "command",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' + 4y' - 12y = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 + 4r - 12 = 0`$. The zeros are $`2`$ and $`-6`$."
+    },
+    {
+      "id": "deq-zeros-t-3c6f8179",
+      "type": "command",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' - 4y' - 5y = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 - 4r - 5 = 0`$. The zeros are $`5`$ and $`-1`$."
+    },
+    {
+      "id": "deq-zeros-t-daa6fb2a",
+      "type": "command",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' + 10y' + 24y = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 + 10r + 24 = 0`$. The zeros are $`-4`$ and $`-6`$."
+    },
+    {
+      "id": "deq-zeros-t-78de74db",
+      "type": "command",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' - 11y' + 24y = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 - 11r + 24 = 0`$. The zeros are $`8`$ and $`3`$."
+    },
+    {
+      "id": "deq-zeros-c-9e3807c8",
+      "type": "multiple-choice",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' + 4y' - 12y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 + 4r - 12 = 0`$. The zeros are $`2`$ and $`-6`$."
+    },
+    {
+      "id": "deq-zeros-c-3c6f8179",
+      "type": "multiple-choice",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' - 4y' - 5y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 - 4r - 5 = 0`$. The zeros are $`5`$ and $`-1`$."
+    },
+    {
+      "id": "deq-zeros-c-daa6fb2a",
+      "type": "multiple-choice",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' + 10y' + 24y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 + 10r + 24 = 0`$. The zeros are $`-4`$ and $`-6`$."
+    },
+    {
+      "id": "deq-zeros-c-78de74db",
+      "type": "multiple-choice",
+      "prompt": "$`y = e^{rx}`$ solves this for two numbers r. What is the larger one?\n\n$`y'' - 11y' + 24y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in and divide by $`e^{rx}`$: $`r^2 - 11r + 24 = 0`$. The zeros are $`8`$ and $`3`$."
+    },
+    {
+      "id": "deq-two-t-9e380829",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 5y' + 6y = 0, \\quad y(0) = 2, \\quad y'(0) = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -e^(3x) + 3e^(2x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`2`$. The start gives $`A + B = 2`$ and $`3A + 2B = 3`$."
+    },
+    {
+      "id": "deq-two-t-3c6f81da",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 4y' + 3y = 0, \\quad y(0) = 5, \\quad y'(0) = 11`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 3e^(3x) + 2e^x"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`1`$. The start gives $`A + B = 5`$ and $`3A + B = 11`$."
+    },
+    {
+      "id": "deq-two-t-daa6fb8b",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 2y' - 3y = 0, \\quad y(0) = -7, \\quad y'(0) = -1`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -2e^(3x) - 5e^(-x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`-1`$. The start gives $`A + B = -7`$ and $`3A - B = -1`$."
+    },
+    {
+      "id": "deq-two-t-78de753c",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 3y' + 2y = 0, \\quad y(0) = -9, \\quad y'(0) = -13`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -4e^(2x) - 5e^x"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`2`$ and $`1`$. The start gives $`A + B = -9`$ and $`2A + B = -13`$."
+    },
+    {
+      "id": "deq-two-c-9e380829",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 5y' + 6y = 0, \\quad y(0) = 2, \\quad y'(0) = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -e^{3x} + 3e^{2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -e^{3x} + 4e^{2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3e^{3x} - e^{2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = e^{3x} + 3e^{2x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`2`$. The start gives $`A + B = 2`$ and $`3A + 2B = 3`$."
+    },
+    {
+      "id": "deq-two-c-3c6f81da",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 4y' + 3y = 0, \\quad y(0) = 5, \\quad y'(0) = 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 3e^{3x} + 2e^{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3e^{3x} + 3e^{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 4e^{3x} + 2e^{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 3e^{4x} + 2e^{x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`1`$. The start gives $`A + B = 5`$ and $`3A + B = 11`$."
+    },
+    {
+      "id": "deq-two-c-daa6fb8b",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 2y' - 3y = 0, \\quad y(0) = -7, \\quad y'(0) = -1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -2e^{4x} - 5e^{-x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -2e^{3x} - 4e^{-x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -2e^{3x} - 5e^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -5e^{3x} - 2e^{-x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`3`$ and $`-1`$. The start gives $`A + B = -7`$ and $`3A - B = -1`$."
+    },
+    {
+      "id": "deq-two-c-78de753c",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 3y' + 2y = 0, \\quad y(0) = -9, \\quad y'(0) = -13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -4e^{3x} - 5e^{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -4e^{2x} - 5e^{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -4e^{2x} - 4e^{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -5e^{2x} - 4e^{x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of the quadratic are $`2`$ and $`1`$. The start gives $`A + B = -9`$ and $`2A + B = -13`$."
+    },
+    {
+      "id": "deq-twin-t-9e38088a",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 2y' + y = 0, \\quad y(0) = -6, \\quad y'(0) = -15`$",
+      "shell": "answer>",
+      "accept": [
+        "y = (-6 - 9x)e^x"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 1)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{x}`$. The slope at 0 is $`A + B`$."
+    },
+    {
+      "id": "deq-twin-t-3c6f823b",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 8y' + 16y = 0, \\quad y(0) = -8, \\quad y'(0) = 38`$",
+      "shell": "answer>",
+      "accept": [
+        "y = (-8 + 6x)e^(-4x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r + 4)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{-4x}`$. The slope at 0 is $`-4A + B`$."
+    },
+    {
+      "id": "deq-twin-t-daa6fbec",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 8y' + 16y = 0, \\quad y(0) = -9, \\quad y'(0) = -37`$",
+      "shell": "answer>",
+      "accept": [
+        "y = (-9 - x)e^(4x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 4)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{4x}`$. The slope at 0 is $`4A + B`$."
+    },
+    {
+      "id": "deq-twin-t-78de759d",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 10y' + 25y = 0, \\quad y(0) = 8, \\quad y'(0) = 34`$",
+      "shell": "answer>",
+      "accept": [
+        "y = (8 - 6x)e^(5x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 5)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{5x}`$. The slope at 0 is $`5A + B`$."
+    },
+    {
+      "id": "deq-twin-c-9e38088a",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 2y' + y = 0, \\quad y(0) = -6, \\quad y'(0) = -15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = (-6 - 9x)e^{-x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = (-6 + 9x)e^{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = (6 - 9x)e^{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = (-6 - 9x)e^{x}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 1)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{x}`$. The slope at 0 is $`A + B`$."
+    },
+    {
+      "id": "deq-twin-c-3c6f823b",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 8y' + 16y = 0, \\quad y(0) = -8, \\quad y'(0) = 38`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = (-8 + 6x)e^{4x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = (8 + 6x)e^{-4x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = (-8 + 6x)e^{-4x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = (-8 - 6x)e^{-4x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r + 4)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{-4x}`$. The slope at 0 is $`-4A + B`$."
+    },
+    {
+      "id": "deq-twin-c-daa6fbec",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 8y' + 16y = 0, \\quad y(0) = -9, \\quad y'(0) = -37`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = (9 - x)e^{4x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = (-1 - 9x)e^{4x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = (-9 - 37x)e^{4x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = (-9 - x)e^{4x}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 4)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{4x}`$. The slope at 0 is $`4A + B`$."
+    },
+    {
+      "id": "deq-twin-c-78de759d",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' - 10y' + 25y = 0, \\quad y(0) = 8, \\quad y'(0) = 34`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = (8 + 34x)e^{5x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = (-8 - 6x)e^{5x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = (8 - 6x)e^{5x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = (-6 + 8x)e^{5x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The quadratic is $`(r - 5)^2 = 0`$, with only one zero. So it's $`(A + Bx)e^{5x}`$. The slope at 0 is $`5A + B`$."
+    },
+    {
+      "id": "deq-wave-t-9e3808eb",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 16y = 0, \\quad y(0) = 8, \\quad y'(0) = -36`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 8cos(4x) - 9sin(4x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 16 = 0`$ are $`4i`$ and $`-4i`$. The height at 0 is A, and the slope is $`4B`$."
+    },
+    {
+      "id": "deq-wave-t-3c6f829c",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 4y = 0, \\quad y(0) = 9, \\quad y'(0) = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 9cos(2x) + sin(2x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 4 = 0`$ are $`2i`$ and $`-2i`$. The height at 0 is A, and the slope is $`2B`$."
+    },
+    {
+      "id": "deq-wave-t-daa6fc4d",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 25y = 0, \\quad y(0) = 5, \\quad y'(0) = -5`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5cos(5x) - sin(5x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 25 = 0`$ are $`5i`$ and $`-5i`$. The height at 0 is A, and the slope is $`5B`$."
+    },
+    {
+      "id": "deq-wave-t-78de75fe",
+      "type": "command",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 36y = 0, \\quad y(0) = -5, \\quad y'(0) = 54`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -5cos(6x) + 9sin(6x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 36 = 0`$ are $`6i`$ and $`-6i`$. The height at 0 is A, and the slope is $`6B`$."
+    },
+    {
+      "id": "deq-wave-c-9e3808eb",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 16y = 0, \\quad y(0) = 8, \\quad y'(0) = -36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 8\\cos(4x) + 9\\sin(4x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 8\\cos(4x) - 36\\sin(4x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -9\\cos(4x) + 8\\sin(4x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 8\\cos(4x) - 9\\sin(4x)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 16 = 0`$ are $`4i`$ and $`-4i`$. The height at 0 is A, and the slope is $`4B`$."
+    },
+    {
+      "id": "deq-wave-c-3c6f829c",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 4y = 0, \\quad y(0) = 9, \\quad y'(0) = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 9\\cos(2x) - \\sin(2x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 9\\cos(4x) + \\sin(4x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -9\\cos(2x) + \\sin(2x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 9\\cos(2x) + \\sin(2x)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 4 = 0`$ are $`2i`$ and $`-2i`$. The height at 0 is A, and the slope is $`2B`$."
+    },
+    {
+      "id": "deq-wave-c-daa6fc4d",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 25y = 0, \\quad y(0) = 5, \\quad y'(0) = -5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5\\cos(5x) + \\sin(5x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 5\\cos(5x) - \\sin(5x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5\\cos(25x) - \\sin(25x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 5\\cos(5x) - 5\\sin(5x)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 25 = 0`$ are $`5i`$ and $`-5i`$. The height at 0 is A, and the slope is $`5B`$."
+    },
+    {
+      "id": "deq-wave-c-78de75fe",
+      "type": "multiple-choice",
+      "prompt": "Solve this. Find the function that fits the start.\n\n$`y'' + 36y = 0, \\quad y(0) = -5, \\quad y'(0) = 54`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 9\\cos(6x) - 5\\sin(6x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -5\\cos(36x) + 9\\sin(36x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -5\\cos(6x) + 9\\sin(6x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -5\\cos(6x) + 54\\sin(6x)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 36 = 0`$ are $`6i`$ and $`-6i`$. The height at 0 is A, and the slope is $`6B`$."
+    },
+    {
+      "id": "deq-fade-c-9e38094c",
+      "type": "multiple-choice",
+      "prompt": "What are all solutions?\n\n$`y'' - 8y' + 32y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = A e^{4x} + B e^{4x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = e^{4x}\\left(A \\cos(4x) + B \\sin(4x)\\right)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = e^{-4x}\\left(A \\cos(4x) + B \\sin(4x)\\right)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = e^{8x}\\left(A \\cos(4x) + B \\sin(4x)\\right)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 - 8r + 32 = 0`$ are $`4 + 4i`$ and $`4 - 4i`$. The real part goes into the exponent, the imaginary part into the waves."
+    },
+    {
+      "id": "deq-fade-c-3c6f82fd",
+      "type": "multiple-choice",
+      "prompt": "What are all solutions?\n\n$`y'' - 4y' + 29y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = e^{2x}\\left(A \\cos(5x) + B \\sin(5x)\\right)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = e^{4x}\\left(A \\cos(5x) + B \\sin(5x)\\right)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = e^{2x}\\left(A \\cos(25x) + B \\sin(25x)\\right)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = e^{-2x}\\left(A \\cos(5x) + B \\sin(5x)\\right)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 - 4r + 29 = 0`$ are $`2 + 5i`$ and $`2 - 5i`$. The real part goes into the exponent, the imaginary part into the waves."
+    },
+    {
+      "id": "deq-fade-c-daa6fcae",
+      "type": "multiple-choice",
+      "prompt": "What are all solutions?\n\n$`y'' + 8y' + 52y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = e^{-4x}\\left(A \\cos(36x) + B \\sin(36x)\\right)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = e^{4x}\\left(A \\cos(6x) + B \\sin(6x)\\right)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = e^{-4x}\\left(A \\cos(6x) + B \\sin(6x)\\right)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = A e^{-4x} + B e^{6x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 8r + 52 = 0`$ are $`-4 + 6i`$ and $`-4 - 6i`$. The real part goes into the exponent, the imaginary part into the waves."
+    },
+    {
+      "id": "deq-fade-c-78de765f",
+      "type": "multiple-choice",
+      "prompt": "What are all solutions?\n\n$`y'' + 2y' + 10y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = e^{-x}\\left(A \\cos(4x) + B \\sin(4x)\\right)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = A e^{-x} + B e^{3x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = e^{-x}\\left(A \\cos(9x) + B \\sin(9x)\\right)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = e^{-x}\\left(A \\cos(3x) + B \\sin(3x)\\right)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The zeros of $`r^2 + 2r + 10 = 0`$ are $`-1 + 3i`$ and $`-1 - 3i`$. The real part goes into the exponent, the imaginary part into the waves."
+    },
+    {
+      "id": "deq-door-c-9e3809ad",
+      "type": "multiple-choice",
+      "prompt": "A door closes by this equation. What does it do?\n\n$`y'' + 4y' + 10y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes back as fast as possible without swinging"
+        },
+        {
+          "id": "B",
+          "text": "It swings, and the swings get smaller and smaller"
+        },
+        {
+          "id": "C",
+          "text": "It swings back and forth forever"
+        },
+        {
+          "id": "D",
+          "text": "It creeps back without swinging, slower than it could"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Under the root stands $`4^2 - 4 \\cdot 10 = -24`$. That's negative, so there are waves, and the friction makes them smaller."
+    },
+    {
+      "id": "deq-door-c-3c6f835e",
+      "type": "multiple-choice",
+      "prompt": "A door closes by this equation. What does it do?\n\n$`y'' + 8y' + 7y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It creeps back without swinging, slower than it could"
+        },
+        {
+          "id": "B",
+          "text": "It swings, and the swings get smaller and smaller"
+        },
+        {
+          "id": "C",
+          "text": "It goes back as fast as possible without swinging"
+        },
+        {
+          "id": "D",
+          "text": "It swings back and forth forever"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Under the root stands $`8^2 - 4 \\cdot 7 = 36`$. That's positive, so there are two real zeros and no waves."
+    },
+    {
+      "id": "deq-door-c-daa6fd0f",
+      "type": "multiple-choice",
+      "prompt": "A door closes by this equation. What does it do?\n\n$`y'' + 2y' + 2y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It swings, and the swings get smaller and smaller"
+        },
+        {
+          "id": "B",
+          "text": "It goes back as fast as possible without swinging"
+        },
+        {
+          "id": "C",
+          "text": "It swings back and forth forever"
+        },
+        {
+          "id": "D",
+          "text": "It creeps back without swinging, slower than it could"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Under the root stands $`2^2 - 4 \\cdot 2 = -4`$. That's negative, so there are waves, and the friction makes them smaller."
+    },
+    {
+      "id": "deq-door-c-78de76c0",
+      "type": "multiple-choice",
+      "prompt": "A door closes by this equation. What does it do?\n\n$`y'' + 6y' + 14y = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It swings back and forth forever"
+        },
+        {
+          "id": "B",
+          "text": "It goes back as fast as possible without swinging"
+        },
+        {
+          "id": "C",
+          "text": "It swings, and the swings get smaller and smaller"
+        },
+        {
+          "id": "D",
+          "text": "It creeps back without swinging, slower than it could"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Under the root stands $`6^2 - 4 \\cdot 14 = -20`$. That's negative, so there are waves, and the friction makes them smaller."
+    },
+    {
+      "id": "deq-push-t-9e380a0e",
+      "type": "command",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' + 2y' - 5y = -20e^{-2x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 4e^(-2x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{-2x}`$. The left side is $`-5K e^{-2x}`$, so $`-5K = -20`$."
+    },
+    {
+      "id": "deq-push-t-3c6f83bf",
+      "type": "command",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' - 2y' - 4y = 10e^{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -2e^x"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{x}`$. The left side is $`-5K e^{x}`$, so $`-5K = 10`$."
+    },
+    {
+      "id": "deq-push-t-daa6fd70",
+      "type": "command",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' + 4y = 16e^{2x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 2e^(2x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{2x}`$. The left side is $`8K e^{2x}`$, so $`8K = 16`$."
+    },
+    {
+      "id": "deq-push-t-78de7721",
+      "type": "command",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' - 4y' - 6y = -30e^{2x}`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 3e^(2x)"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{2x}`$. The left side is $`-10K e^{2x}`$, so $`-10K = -30`$."
+    },
+    {
+      "id": "deq-push-c-9e380a0e",
+      "type": "multiple-choice",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' + 2y' - 5y = -20e^{-2x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 3e^{-2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -4e^{-2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5e^{-2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 4e^{-2x}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{-2x}`$. The left side is $`-5K e^{-2x}`$, so $`-5K = -20`$."
+    },
+    {
+      "id": "deq-push-c-3c6f83bf",
+      "type": "multiple-choice",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' - 2y' - 4y = 10e^{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -2e^{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -3e^{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -2e^{-x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -e^{x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{x}`$. The left side is $`-5K e^{x}`$, so $`-5K = 10`$."
+    },
+    {
+      "id": "deq-push-c-daa6fd70",
+      "type": "multiple-choice",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' + 4y = 16e^{2x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 2e^{2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 16e^{2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3e^{2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2e^{-2x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{2x}`$. The left side is $`8K e^{2x}`$, so $`8K = 16`$."
+    },
+    {
+      "id": "deq-push-c-78de7721",
+      "type": "multiple-choice",
+      "prompt": "Find one solution. It's a number times the function on the right side.\n\n$`y'' - 4y' - 6y = -30e^{2x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 4e^{2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3e^{2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3e^{-2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -3e^{2x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = K e^{2x}`$. The left side is $`-10K e^{2x}`$, so $`-10K = -30`$."
+    },
+    {
+      "id": "deq-line-t-9e380a6f",
+      "type": "command",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 5y' + 4y = -16x + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -4x + 6"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`4K = -16`$. Without x, $`5K + 4L = 4`$."
+    },
+    {
+      "id": "deq-line-t-3c6f8420",
+      "type": "command",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' - 2y' + y = 3x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 3x - 1"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`K = 3`$. Without x, $`-2K + L = -7`$."
+    },
+    {
+      "id": "deq-line-t-daa6fdd1",
+      "type": "command",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 3y' + 3y = -6x + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "y = -2x + 5"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`3K = -6`$. Without x, $`3K + 3L = 9`$."
+    },
+    {
+      "id": "deq-line-t-78de7782",
+      "type": "command",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 5y' - 3y = -15x + 40`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5x - 5"
+      ],
+      "match": "math",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`-3K = -15`$. Without x, $`5K - 3L = 40`$."
+    },
+    {
+      "id": "deq-line-c-9e380a6f",
+      "type": "multiple-choice",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 5y' + 4y = -16x + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = -16x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 4x + 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -4x - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -4x + 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`4K = -16`$. Without x, $`5K + 4L = 4`$."
+    },
+    {
+      "id": "deq-line-c-3c6f8420",
+      "type": "multiple-choice",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' - 2y' + y = 3x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 3x - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 3x - 7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 3x - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 3x + 1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`K = 3`$. Without x, $`-2K + L = -7`$."
+    },
+    {
+      "id": "deq-line-c-daa6fdd1",
+      "type": "multiple-choice",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 3y' + 3y = -6x + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 2x + 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -2x + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -2x + 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -2x + 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`3K = -6`$. Without x, $`3K + 3L = 9`$."
+    },
+    {
+      "id": "deq-line-c-78de7782",
+      "type": "multiple-choice",
+      "prompt": "Find the solution that is a straight line.\n\n$`y'' + 5y' - 3y = -15x + 40`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5x - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -15x - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5x + 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 5x - 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Two derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Try $`y = Kx + L`$. In front of x, $`-3K = -15`$. Without x, $`5K - 3L = 40`$."
+    },
+    {
+      "id": "deq-rhythm-t-9e380ad0",
+      "type": "command",
+      "prompt": "One solution is $`y = K \\cos(2x)`$. What is K?\n\n$`y'' + y = 5\\cos(2x)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(1 - 4\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-t-3c6f8481",
+      "type": "command",
+      "prompt": "One solution is $`y = K \\cos(10x)`$. What is K?\n\n$`y'' + 36y = 5\\cos(10x)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(36 - 100\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-t-daa6fe32",
+      "type": "command",
+      "prompt": "One solution is $`y = K \\cos(3x)`$. What is K?\n\n$`y'' + 25y = 5\\cos(3x)`$",
+      "shell": "answer>",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(25 - 9\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-t-78de77e3",
+      "type": "command",
+      "prompt": "One solution is $`y = K \\cos(7x)`$. What is K?\n\n$`y'' + 36y = 5\\cos(7x)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(36 - 49\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-c-9e380ad0",
+      "type": "multiple-choice",
+      "prompt": "One solution is $`y = K \\cos(2x)`$. What is K?\n\n$`y'' + y = 5\\cos(2x)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{5}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(1 - 4\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-c-3c6f8481",
+      "type": "multiple-choice",
+      "prompt": "One solution is $`y = K \\cos(10x)`$. What is K?\n\n$`y'' + 36y = 5\\cos(10x)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{5}{64}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{7}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{36}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{32}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(36 - 100\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-c-daa6fe32",
+      "type": "multiple-choice",
+      "prompt": "One solution is $`y = K \\cos(3x)`$. What is K?\n\n$`y'' + 25y = 5\\cos(3x)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{5}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(25 - 9\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "deq-rhythm-c-78de77e3",
+      "type": "multiple-choice",
+      "prompt": "One solution is $`y = K \\cos(7x)`$. What is K?\n\n$`y'' + 36y = 5\\cos(7x)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{5}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{49}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{36}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Two derivatives",
+      "difficulty": "entry",
+      "explanation": "Put it in: $`\\left(36 - 49\\right)K = 5`$. The closer the two rhythms are, the higher it swings."
+    },
+    {
+      "id": "angle-letter-t-9e380b31",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 18) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 23"
@@ -57743,154 +61495,154 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 74`$. Add $`74`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
     },
     {
-      "id": "angle-letter-t-3c6f7bca",
+      "id": "angle-letter-t-3c6f84e2",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 40`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 11) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 40`$. Add $`40`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-daa6f57b",
+      "id": "angle-letter-t-daa6fe93",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 31`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 15) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "x = 25"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 31`$. Add $`31`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-t-78de6f2c",
+      "id": "angle-letter-t-78de7844",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 125) + (3x + 11) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "x = 25"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-9e380219",
+      "id": "angle-letter-c-9e380b31",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 74`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 18) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{59}{3}`$"
+          "text": "$`x = 45`$"
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "C",
-          "text": "$`x = 24`$"
+          "text": "$`x = \\frac{1}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = -14`$"
+          "text": "$`x = 23`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-3c6f84e2",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 94) + (4x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 14`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 74`$. Add $`74`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-3c6f7bca",
+      "id": "angle-letter-c-daa6fe93",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 40`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 65) + (3x + 15) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "C",
           "text": "$`x = 25`$"
         },
         {
-          "id": "D",
-          "text": "$`x = -16`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 40`$. Add $`40`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
-    },
-    {
-      "id": "angle-letter-c-daa6f57b",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 31`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 17`$"
-        },
-        {
           "id": "B",
-          "text": "$`x = 37`$"
+          "text": "$`x = 40`$"
         },
         {
           "id": "C",
-          "text": "$`x = -\\frac{11}{3}`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "D",
-          "text": "$`x = 16`$"
+          "text": "$`x = 45`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 31`$. Add $`31`$ to both sides: $`51 = 3x`$. So $`x = 17`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-78de6f2c",
+      "id": "angle-letter-c-78de7844",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 125) + (3x + 11) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 15 = 3x - 10`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -\\frac{23}{2}`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "B",
-          "text": "$`x = 45`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "C",
-          "text": "$`x = 11`$"
+          "text": "$`x = 27`$"
         },
         {
           "id": "D",
-          "text": "$`x = 10`$"
+          "text": "$`x = 24`$"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`15 = x - 10`$. Add $`10`$ to both sides: $`25 = x`$. So $`x = 25`$."
     }
   ],
   "runs": [

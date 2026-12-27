@@ -12,6 +12,7 @@ import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
 import * as de from './derivatives.js';
+import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
@@ -30,7 +31,7 @@ import { TOOLS } from './catalog.js';
 import { Expr, HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
   mul, neg, num, partsOf, power, sameValue, splitCoef, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
-import { BACK, DEFINES, MAX_MATH, parse, plainInput, same, toTex, toText } from './syntax.js';
+import { BACK, DEFINES, MAX_MATH, SLOPE, parse, plainInput, same, toTex, toText } from './syntax.js';
 
 export { TOOLS };
 
@@ -2015,6 +2016,10 @@ const RUN = {
   logdiff: (e) => explained(de.throughTheLog(expression(e))),
   sum: sumTool,
   product: (e, x, a, b) => over(e, x, a, b, ONE, mul),
+  dsolve: (...trees) => explained(dq.dsolve(...trees)),
+  issolution: (f, ...trees) => explained(dq.isSolution(f, ...trees)),
+  rests: (...trees) => explained(dq.rests(...trees)),
+  euler: (...trees) => explained(dq.euler(...trees)),
   ode: odeTool,
   grad: gradient,
   jacobian: (fs, names) => mx.vector(fs).map((f) => gradient(f, names)),
@@ -2107,7 +2112,9 @@ export const NAMES = new Set(Object.keys(RUN));
 /** The tools that take more than one value: a comma in them divides two values, also in `gcd(12,180)`. */
 export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name));
 
-const TAKES_TREES = new Set(['truth', 'equiv', 'domain', 'asymptotes']);
+/** The tools that read an equation with y' in it. */
+const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
+const TAKES_TREES = new Set(['truth', 'equiv', 'domain', 'asymptotes', ...EQUATIONS]);
 
 function call(t) {
   const [, name, ...args] = t;
@@ -2115,6 +2122,9 @@ function call(t) {
   const n = args.length;
   if (n < tool.least || n > tool.most) {
     throw new MathSyntaxError(`${name} got ${n} value${n === 1 ? '' : 's'}.`, { hint: `Write ${tool.call}, for example ${tool.example}.` });
+  }
+  if (!EQUATIONS.includes(name) && dq.hasMarks(t)) {
+    throw new MathSyntaxError(`${name} can't read a derivative such as y'.`, { hint: 'For the derivative of a function, write diff(x^3).' });
   }
   let out;
   if (TAKES_TREES.has(name)) out = RUN[name](...args);
@@ -2163,6 +2173,7 @@ function constants(t) {
 function work(t) {
   const [kind] = t;
   if (isTool(t)) return call(t);
+  if (dq.hasMarks(t)) return explained(dq.dsolve(...(kind === 'seq' ? t.slice(1) : [t])));
   if (kind === 'seq') {
     if (t.slice(1).every((x) => x[0] === 'rel')) return solveTool(...t.slice(1).map(valueOf));
     throw new MathSyntaxError('Type one thing at a time.', { hint: 'For a list, use brackets: [1, 2, 3].' });
@@ -2196,14 +2207,15 @@ class Functions {
         throw new MathDomainError(`Nothing says what ${name} does.`, { hint: `Define it first, such as ${name}(x) = x + 1.` });
       }
     }
-    const names = [...this.known.keys()].flatMap((n) => [n, `${n}inverse`]);
-    return parse(text.replace(BACK, '$1inverse'), new Set([...NAMES, ...names]), { lists: LISTS });
+    const names = [...this.known.keys()].flatMap((n) => ['', 'inverse', 'prime', 'primeprime', 'primeprimeprime'].map((more) => n + more));
+    const line = plainInput(text, true, LISTS).replace(SLOPE, (m, name, marks) => name + 'prime'.repeat(marks.length));
+    return parse(line.replace(BACK, '$1inverse'), new Set([...NAMES, ...names]), { lists: LISTS });
   }
 
   define(name, x, body) {
     this.known.set(name, [x, ['word', 'undefined']]);
     const t = this.read(body);
-    const isUsed = (u) => (u[0] === 'call' && (u[1] === name || u[1] === `${name}inverse`)) || u.some((v) => Array.isArray(v) && isUsed(v));
+    const isUsed = (u) => (u[0] === 'call' && u[1].replace(/inverse|prime/g, '') === name) || u.some((v) => Array.isArray(v) && isUsed(v));
     if (isUsed(t)) throw new MathDomainError(`${name} can't be defined by itself.`);
     this.known.set(name, [x, this.putIn(t)]);
   }
@@ -2217,12 +2229,15 @@ class Functions {
   putIn(t) {
     this.count();
     const name = t[0] === 'call' ? t[1] : '';
-    const isBack = name.length > 1;
-    const found = this.known.get(isBack ? name.replace(/inverse$/, '') : name);
+    const found = this.known.get(name.replace(/inverse|prime/g, ''));
     if (!found) return t.map((x) => (Array.isArray(x) ? this.putIn(x) : x));
     if (t.length !== 3) throw new MathSyntaxError('A function takes one value here, such as f(3).');
     let [x, body] = found;
-    if (isBack) {
+    if (name.endsWith('prime')) {
+      let slope = numberOf(body);
+      for (let k = 1; k < name.length; k += 5) slope = simplify(ca.diff(slope, x));
+      body = treeOf(slope);
+    } else if (name.length > 1) {
       const back = undoFunction(numberOf(body)).value;
       if (!isExpr(back)) {
         throw new MathDomainError(`${name[0]} has no inverse function: it takes different numbers to the same place.`, {

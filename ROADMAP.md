@@ -323,7 +323,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Calculus, unit 3: integrals** (v2.51.0): 14 lessons, from the way back to rates that add up, a deck with typed answers, endless practice, and integrals with steps in the math tools
 - ✅ **Calculus, unit 4: more ways to integrate, and what integrals are good for** (v2.52.0): 16 lessons, from integration by parts to areas around the pole, a deck with typed answers, endless practice, and tools for volumes, lengths and balance points
 - ✅ **Calculus, unit 5: series** (v2.53.0): 16 lessons, from sums without an end to Euler's formula, a deck with typed answers, endless practice, and tools that test series and find what they add up to
-- ⬜ **Calculus, unit 6**: differential equations
+- ✅ **Calculus, unit 6: differential equations** (v2.54.0): 16 lessons, from slope fields to resonance, a deck with typed answers, endless practice, slope fields in graphs, and tools that solve equations with derivatives step by step. The calculus track is complete
 - ⬜ **Calculus with several variables**
 - ⬜ **Statistics and probability**
 - ⬜ **Linear algebra, discrete math and number theory**

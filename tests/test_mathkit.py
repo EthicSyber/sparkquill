@@ -10,7 +10,7 @@ import pytest
 from sparkquill.cli import run as cli
 from sparkquill.engine import QuizSession
 from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, MathUnsolvedError, QuizStateError, SparkQuillError
-from sparkquill.generate import KINDS, SERIES_ENDS, TOPICS, build_question, generate_deck
+from sparkquill.generate import DOORS, KINDS, SERIES_ENDS, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
 from sparkquill.mathkit.answer import answer_problem
@@ -82,6 +82,9 @@ FACTS = [
     ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
     ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
+    ("y' = 2y, y(0) = 3", "y = 3e^(2x)"), ("dy/dx = -x/y, y(0) = 5", "y = sqrt(25 - x^2)"), ("y' = y^2, y(0) = 1", "y = 1/(1 - x)"), ("y' + y = x, y(0) = 0", "y = x - 1 + e^(-x)"), ("x*y' + y = x^2, y(1) = 2", "y = x^2/3 + 5/(3x)"),
+    ("P' = 0.4P*(1 - P/500), P(0) = 50", "P = 500/(1 + 9e^(-2t/5))"), ("y'' - y' - 6y = 0, y(0) = 1, y'(0) = 8", "y = 2e^(3x) - e^(-2x)"), ("y'' + 9y = 0, y(0) = 2, y'(0) = 3", "y = 2cos(3x) + sin(3x)"), ("y'' + 4y = 4cos(2x), y(0) = 0, y'(0) = 0", "y = x*sin(2x)"),
+    ("issolution(y = 5/x, x*y' + y = 0)", "true"), ("issolution(y = x^2, y' = 2y)", "false"), ("euler(y' = x + y, y(0) = 1, 1, 4)", "2.8828125"), ("f(x) = x^3; f'(2)", "12"),
     ("limit(n!/n^n, n, inf)", "0"), ("limit(2^n/n^5, n, inf)", "inf"), ("limit(-n!, n, inf)", "-inf"), ("limit((-2)^n/n!, n, inf)", "0"), ("converges(1/n^2)", "converges"), ("converges(1/n)", "diverges"), ("converges((-1)^n/n)", "converges"), ("converges(n!/n^n)", "converges"), ("converges(1/(n*ln(n)), n, 2)", "diverges"), ("converges(1/(n*ln(n)^2), n, 2)", "converges"),
     ("interval((x-2)^n/(n*3^n), n, x)", "-1 <= x < 5"), ("interval(x^n/n!, n, x)", "all real numbers"), ("interval(n!*x^n, n, x)", "x = 0"), ("partialsums(1/n^2, n, 1, 3)", "49/36"),
     ("sum(1/n^2, n, 1, inf)", "pi^2/6"), ("sum(1/(n*(n+1)), n, 1, inf)", "1"), ("sum((-1)^n/(2n+1), n, 0, inf)", "pi/4"), ("sum(n^2/n!, n, 0, inf)", "2e"), ("sum(x^n/n, n, 1, inf)", "-ln(1 - x)"), ("sum(n/2^n, n, 1, inf)", "2"),
@@ -202,6 +205,19 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,words", [("y' = sin(x*y)", "can't solve this equation"), ("y''' = y", "not with higher derivatives"), ("y(0) = 3, y' = y", "The equation comes first"), ("rests(y' = x*y)", "can't rest"), ("diff(y')", "can't read a derivative such as y'"),
+                                        ("euler(y' = y, 1, 3)", "euler got 3 values")])
+def test_what_an_equation_with_derivatives_cannot_do(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line,word", [("y' = 2x*y", "Everything with y goes to the left"), ("y' + y = x", "The helpful factor"), ("y' + y = y^2*e^x", "v = 1/y"), ("y'' - 5y' + 6y = 0", "Try e^(r*x)"), ("x^2*y'' - 2y = 0", "so try x^r")])
+def test_a_differential_equation_names_its_method(line, word):
+    assert any(word in say for say, _ in run(line).steps)
 
 
 @pytest.mark.parametrize("line,words", [("sum(1/n, n, 1, inf)", "This series has no sum"), ("sum(1/n^3, n, 1, inf)", "knows no exact sum"), ("converges(x^n)", "interval(x^n/n, n, x)"), ("converges(1/(n^2-4))", "The term for n = 2 has no value"),
@@ -850,6 +866,66 @@ def measure_answer(kind: str, prompt: str) -> str:
     return run(f"polararea({rules[0]}, {ends})").text
 
 
+def in_words(tex: str) -> str:
+    """A formula from a question about change, as somebody types it."""
+    tex = re.sub(r"\^\{([^{}]+)\}", r"^(\1)", tex.replace("\\left", "").replace("\\right", "").replace("\\,", ""))
+    tex = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex)
+    return tex.replace("\\cdot", "*").replace("\\ln x", "ln(x)").replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def change_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about differential equations, from the math tools."""
+    maths = re.findall(r"\$`(.+?)`\$", prompt)
+    equation, *starts = map(in_words, maths[-1].split(r", \quad "))
+    left, right = equation.split(" = ")
+    if kind == "deq-slope":
+        x, y = maths[0].strip("()").split(", ")
+        return run(f"subs({right}, x = {x}, y = {y})").text
+    if kind == "deq-euler":
+        return run(f"euler({equation}, {starts[0]}, 1, 2)").text
+    if kind == "deq-half":
+        life, time = re.findall(r"(\d+) days", prompt)
+        return run(f"{right}*(1/2)^({time}/{life})").text
+    if kind == "deq-double":
+        time, more = re.fullmatch(r"y\((\d+)\) = (\d+)", starts[0]).groups()
+        return run(f"{time}/log2({more}/{right})").text
+    if kind == "deq-rest":
+        return run(f"rests({equation})").text
+    if kind == "deq-stable":
+        return re.search(r"(-?\d+) is stable", run(f"rests({equation})").note)[1]
+    if kind == "deq-factor":
+        part = left.removeprefix("y'").strip().removesuffix("y").replace("+ ", "").replace("- ", "-")
+        return run(f"subs(e^(integrate({part + '1' if part in ('', '-') else part}, x)), C = 0)").text.replace("abs(x)", "x")
+    if kind == "deq-tank":
+        volume, grams, liters = re.search(r"holds (\d+) liters.* with (\d+) grams.* flows in, (\d+) liters", prompt).groups()
+        return run(f"{grams}*{liters} - {liters}*{right}/{volume}").text
+    if kind == "deq-zeros":
+        quadratic = left.replace("y''", "r^2").replace("y'", "r").replace("y", "")
+        return max(run(f"solve({quadratic} = 0, r)").text.replace("r = ", "").split(" or "), key=int)
+    if kind == "deq-door":  # the solution says it: waves or not, and an exponent or not
+        found = run(equation).text
+        return DOORS[(1 if "e^" in found else 0) if "cos" in found else 2 if "B*x" in found else 3]
+    return run(", ".join([equation, *starts])).text
+
+
+def check_change(kind: str, q: dict, asked: dict) -> None:
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    assert len(set(choices.values())) == 4, q
+    if kind in ("deq-fits", "deq-push", "deq-line", "deq-rhythm", "deq-fade"):  # each choice is put into the equation
+        maths = re.findall(r"\$`(.+?)`\$", q["prompt"])
+        for key, choice in choices.items():
+            there = in_words(maths[0]).replace("K", f"({in_words(choice)})*") if kind in ("deq-fits", "deq-rhythm") else in_words(choice)
+            assert run(f"issolution({there}, {in_words(maths[-1])})").text == ("true" if key == q["answer"] else "false"), (q, there)
+        return
+    solved = change_answer(kind, q["prompt"])
+    if kind == "deq-door":
+        assert solved == choices[q["answer"]], (q["prompt"], solved)
+        return
+    assert judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+    for key, choice in choices.items():
+        assert judge(in_words(choice), asked["accept"], "any") == ("right" if key == q["answer"] else "wrong"), (q, choice)
+
+
 def series_answer(kind: str, prompt: str) -> str:
     """The answer to a question about series, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -1185,6 +1261,9 @@ def test_generated_math_is_right(kind):
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
+        if kind.startswith("deq-"):
+            check_change(kind, q, asked)
+            continue
         if kind.startswith("ser-"):
             from .test_trigonometry_lessons import plain
             solved = series_answer(kind, q["prompt"])
@@ -1444,6 +1523,7 @@ def test_the_unit_circle_shows_its_steps():
 
 
 @pytest.mark.parametrize("typed, accepted, verdict", [
+    ("1/(5(1 - x^2/5))", "1/(5 - x^2)", "right"), ("y = 1/(5(1 + x^2/5))", "1/(5 - x^2)", "wrong"),
     ("x = pi/3 + 2pi n or x = 5pi/3 + 2pi n", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "right"), ("x = ±pi/3 + 360°k", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "right"), ("x = pi/3 + pi n", "x = -pi/3 + 2pi*n or x = pi/3 + 2pi*n", "wrong"),
     ("5pi/4 - pi n", "x = pi*n + pi/4", "right"), ("x = pi/4", "x = pi*n + pi/4", "wrong"), ("2n + 1", "2n - 1", "wrong"), ("13pi/6 + 2pi n < x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6", "right"),
     ("13pi/6 + 2pi n <= x < 17pi/6 + 2pi n", "2pi*n + pi/6 < x < 2pi*n + 5pi/6", "wrong"), ("2pi n < x < pi/2 + 2pi n or pi + 2pi n < x < 3pi/2 + 2pi n", "pi*n < x < pi*n + pi/2", "right"),

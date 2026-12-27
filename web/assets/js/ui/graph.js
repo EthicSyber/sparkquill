@@ -80,7 +80,7 @@ function prepare(graph) {
     const out = { ...item };
     for (const key of ['at', 'value', 'span', 'radius', 'points']) if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
-    const isPlain = ['point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
+    const isPlain = ['slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
     const isSide = graph.bare && ['segment', 'line', 'ray', 'vector', 'curve'].includes(item.kind);
     if (graph.bare && !series) series = 1;
@@ -438,6 +438,65 @@ class Drawing {
     }
     this.stroke(item, runs.map((r) => path(this.scale, r)).join(''));
     if (runs[0].length) this.spot(runs[0][Math.floor(runs[0].length / 8)], item.label);
+  }
+
+  /** A slope as an angle on the page, or NaN where there is none. */
+  leanAt(item, x, y) {
+    const slope = item.value({ ...this.env, x, y });
+    const { scale } = this;
+    return Math.atan((slope * (scale.py(0) - scale.py(1))) / (scale.px(1) - scale.px(0)));
+  }
+
+  /** Short strokes all over the drawing, each along the slope at its place. */
+  slopes(item) {
+    const { scale } = this;
+    const [across, up] = [scale.width, scale.height].map((v) => Math.max(8, Math.round(v / 30)));
+    let d = '';
+    for (let i = 0; i < across; i += 1) {
+      for (let j = 0; j < up; j += 1) {
+        const [px, py] = [((i + 0.5) * scale.width) / across, ((j + 0.5) * scale.height) / up];
+        const lean = this.leanAt(item, scale.fromX(px), scale.fromY(py));
+        if (Number.isNaN(lean)) continue;
+        const [dx, dy] = [Math.cos(lean) * 8, Math.sin(lean) * 8];
+        d += `M${(px - dx).toFixed(1)},${(py + dy).toFixed(1)}L${(px + dx).toFixed(1)},${(py - dy).toFixed(1)}`;
+      }
+    }
+    this.back.append(s('path', { class: 'graph__slopes', d }));
+  }
+
+  /** The path along the slopes, both ways from its start: Runge and Kutta's method, in steps of 2 pixels. */
+  follow(item) {
+    const start = this.of(item.at);
+    const { scale } = this;
+    if (!allFinite(start)) return;
+    const lean = (px, py) => this.leanAt(item, scale.fromX(px), scale.fromY(py));
+    const walk = (step) => {
+      let [px, py] = this.pixels(start);
+      const out = [];
+      let before = lean(px, py);
+      for (let n = 0; n < 4000; n += 1) {
+        const go = (a, by) => [px + Math.cos(a) * by, py - Math.sin(a) * by];
+        const a = lean(px, py);
+        const b = lean(...go(a, step / 2));
+        const c = lean(...go(b, step / 2));
+        const d = lean(...go(c, step));
+        const turn = Math.max(a, b, c, d) - Math.min(a, b, c, d);
+        // Where the slope flips from straight up to straight down, the function ends.
+        if (!Number.isFinite(turn) || turn > 2 || Math.abs(a - before) > 2) break;
+        before = a;
+        [px, py] = go((a + 2 * b + 2 * c + d) / 6, step);
+        if (px < -4 || px > scale.width + 4 || py < -40 || py > scale.height + 40) {
+          out.push([px, py]);
+          break;
+        }
+        out.push([px, py]);
+      }
+      return out;
+    };
+    const line = [...walk(-2).reverse(), this.pixels(start), ...walk(2)];
+    this.stroke(item, `M${line.map((p) => p.map((v) => v.toFixed(2)).join(',')).join('L')}`);
+    const inside = line.filter(([x, y]) => x < scale.width - 30 && y > 20 && y < scale.height - 12);
+    if (inside.length) this.spot([scale.fromX(inside.at(-1)[0]), scale.fromY(inside.at(-1)[1])], item.label);
   }
 
   circle(item) {

@@ -768,7 +768,7 @@ export function decimal(x, digits = 10) {
 
 // --- the same value ---------------------------------------------------------
 
-const SAMPLES = [0.7310585786, 1.6487212707, -0.5772156649, 2.2360679775, -1.3247179572, 3.3598856662, 0.2614972128, -2.685452001];
+const SAMPLES = [0.7310585786, 1.6487212707, -0.5772156649, 2.5029078751, -1.3247179572, 3.3598856662, 0.2614972128, -2.685452001];
 
 /** Functions that change their rule somewhere, or don't take every number. */
 const BENDS = new Set(['abs', 'sign', 'floor', 'ceil', 'round', 'ln']);

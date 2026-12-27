@@ -1027,6 +1027,42 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "dsolve",
+    "call": "dsolve(equation, start, ...)",
+    "topic": "Calculus",
+    "about": "The functions that solve an equation with y' or y''. With a start, the one function that fits.",
+    "example": "dsolve(y' = 2x*y, y(0) = 3)",
+    "least": 1,
+    "most": 4
+  },
+  {
+    "name": "issolution",
+    "call": "issolution(function, equation, start, ...)",
+    "topic": "Calculus",
+    "about": "Whether a function solves a differential equation.",
+    "example": "issolution(y = x^2, x*y' = 2y)",
+    "least": 2,
+    "most": 5
+  },
+  {
+    "name": "rests",
+    "call": "rests(equation)",
+    "topic": "Calculus",
+    "about": "Where a quantity stays as it is, and whether it comes back after a push.",
+    "example": "rests(y' = y*(3 - y))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "euler",
+    "call": "euler(equation, start, end, steps)",
+    "topic": "Calculus",
+    "about": "Follows the slopes in small straight steps, with a table.",
+    "example": "euler(y' = x + y, y(0) = 1, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
     "name": "ode",
     "call": "ode(slope, start, end, steps)",
     "topic": "Calculus",

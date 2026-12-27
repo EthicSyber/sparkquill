@@ -25,7 +25,7 @@ const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12]
 /** These can start with how many strokes the mark has. */
 const MARKS = new Set(['angle', 'equal', 'parallel']);
 /** What `dashed` can stand in front of. */
-const DASHED = ['segment', 'line', 'ray', 'curve', 'r'];
+const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
 
 const len = (s) => [...s].length;
 const strip = (s) => s.replace(/^ +| +$/g, '');
@@ -258,6 +258,12 @@ function item(r, line) {
     const parts = operands(rest);
     if (parts.length < 2) throw wrong('A circle is written like: circle (0, 0) 2.');
     return { kind: 'circle', at: r.point(parts[0]), radius: r.expr(parts.slice(1).join(' ')), label };
+  }
+  if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
+  if (word === 'follow') {
+    const m = /^(.+) +from +(.+)$/s.exec(rest);
+    if (!m) throw wrong('A path along slopes is written like: follow x - y from (0, 1).');
+    return { kind: 'follow', value: r.expr(m[1], ['x', 'y']), at: r.point(m[2]), label };
   }
   if (word === 'text') {
     if (!label) throw wrong('Text is written like: text (1, 2) "words".');

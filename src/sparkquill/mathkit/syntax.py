@@ -13,6 +13,8 @@ Nodes::
     ("call", name, a, ...)  ("pct", a)  ("deg", a)
     ("rel", ops, a, b, ...)  ("not", a)  ("and", a, ...)  ("or", a, ...)  ("imp", a, b)  ("iff", a, b)
     ("group", open, close, a, ...)  ("seq", a, ...)  ("word", "no solution")
+
+A derivative is a letter with its mark: ``("sym", "y'")``. In a line with ``y'``, the start ``y(0) = 3`` has ``("call", "y", a)`` on its left.
 """
 from __future__ import annotations
 
@@ -46,20 +48,24 @@ _SWAP = (("\u2212", "-"), ("\u2013", "-"), ("\u00d7", "*"), ("\u00b7", "*"), ("\
          ("\u2265", ">="), ("\u2260", "!="), ("=<", "<="), ("=>", ">="), ("==", "="), ("**", "^"), ("+/-", "\u00b1"), ("+-", "\u00b1"),
          ("\u03c0", " pi "), ("\u221e", " inf "), ("\u221a", " sqrt "), ("\u03b8", " theta "), ("\u00bd", " 1/2"), ("\u00bc", " 1/4"),
          ("\u00be", " 3/4"), ("\u2227", " and "), ("\u2228", " or "), ("\u00ac", " not "), ("\u2192", "->"), ("\u2194", "<->"),
-         ("\u00a0", " "), ("\u2061", ""))
+         ("\u00a0", " "), ("\u2061", ""), ("\u2019", "'"), ("\u2032", "'"), ("\u2033", "''"))
 _SUPER = {"\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2074": "4", "\u2075": "5", "\u2076": "6", "\u2077": "7",
           "\u2078": "8", "\u2079": "9", "\u207b": "-"}
 _SUPER_RUN = re.compile("[" + "".join(_SUPER) + "]+")
 _TIMES_TEN = re.compile(r"(?<=[0-9]) ?x ?10 ?\^")  # 4.2x10^-4
 _DEGREES = re.compile(r"(?<=[0-9)]) ?deg(?:rees?)?(?![A-Za-z_]| ?\()")  # 30 deg
 _THOUSANDS = re.compile(r"(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9]|,[0-9])")
-_TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
+_TOKEN = re.compile(r"[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|'+|[-+*/^=<>(),;\[\]{}|!%\u00b0\u00b1]))")
+_RATE = re.compile(r"(?<![A-Za-z])d([A-Za-z]) ?/ ?d([a-z])(?![A-Za-z])")   # dy/dx
+_RATE_2 = re.compile(r"(?<![A-Za-z])d\^\(?2\)? ?([A-Za-z]) ?/ ?d ?([a-z]) ?\^(?:\(2\)|2)")
+_PRIMED = re.compile(r"([A-Za-z])'")
 _LOG_BASE = re.compile(r"([0-9]+)(?= *\()")
 _RELS = ("=", "<", ">", "<=", ">=", "!=")
 #: ``f(x) = ``, ``g(t) = ``: the names a function can have in a line of math.
 DEFINES = re.compile(r"^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)(.+)$", re.S)
 BACK = re.compile(r"(?<![A-Za-z])([fghFGH]) ?(?:\^ ?\(? ?-1 ?\)?|\u207b\u00b9)(?= ?\()")
-_FUNCTION_NAME = re.compile(r"^[fghFGH](?:inverse)?$")
+SLOPE = re.compile(r"(?<![A-Za-z])([fghFGH]) ?('{1,3})(?= ?\()")   # f'(3)
+_FUNCTION_NAME = re.compile(r"^[fghFGH](?:inverse|(?:prime){1,3})?$")
 _CLOSE = {"(": ")]", "[": "])", "{": "}"}
 
 
@@ -88,12 +94,14 @@ def _in_list(text: str, start: int, end: int, lists: Iterable[str]) -> bool:
 
 def plain_input(text: str, thousands: bool = True, lists: Iterable[str] = ()) -> str:
     """``text`` with the signs of a keyboard: ``×`` becomes ``*``, ``x²`` becomes ``x^(2)``, ``1,000`` becomes ``1000``,
-    ``30 deg`` becomes ``30°``, and in ``4.2x10^3`` the x is a times sign."""
+    ``30 deg`` becomes ``30°``, ``dy/dx`` becomes ``y'``, and in ``4.2x10^3`` the x is a times sign."""
     out = text
     for a, b in _SWAP:
         out = out.replace(a, b)
     out = _SUPER_RUN.sub(lambda m: "^(" + "".join(_SUPER[c] for c in m.group(0)) + ")", out)
     out = _TIMES_TEN.sub("*10^", out)
+    out = _RATE_2.sub(lambda m: m.group(1) + "''" if (m.group(1) == "y") == (m.group(2) == "x") else m.group(0), out)
+    out = _RATE.sub(lambda m: m.group(1) + "'" if (m.group(1) == "y") == (m.group(2) == "x") else m.group(0), out)
     out = _DEGREES.sub("\u00b0", out)
     if thousands:
         whole = out
@@ -109,6 +117,7 @@ class _Parser:
         self.depth = 0
         self.bars = 0
         self.text = text
+        self.unknown = frozenset(_PRIMED.findall(text))   # y in y' = 2y
         self._read()
 
     # --- tokens
@@ -134,6 +143,11 @@ class _Parser:
                 self.toks.append(("num", m.group(1), pos, space))
             elif m.group(2):
                 self._word(m.group(2), m.group(3), pos, space)
+            elif m.group(4)[0] == "'":
+                last = self.toks[-1] if self.toks else ("", "", 0, False)
+                if last[0] != "sym" or len(last[1]) != 1 or space:
+                    raise MathSyntaxError('"\'" can\'t be read as math.', details={"position": pos})
+                self.toks[-1] = ("sym", last[1] + m.group(4), last[2], last[3])
             else:
                 self.toks.append(("op", m.group(4), pos, space))
             pos = m.end()
@@ -242,8 +256,25 @@ class _Parser:
             return out
         return self.relation()
 
+    def _value_at(self):
+        """``y(0)`` in ``y(0) = 3``, when y is what an equation with y' looks for."""
+        t = self.peek()
+        if t[0] != "sym" or t[1].rstrip("'") not in self.unknown or self.toks[self.at + 1:self.at + 2] == [] or self.toks[self.at + 1][1] != "(":
+            return None
+        end, depth = self.at + 2, 1
+        while end < len(self.toks) and depth:
+            kind, text = self.toks[end][:2]
+            if kind == "sym" and text.rstrip("'") in self.unknown:
+                return None
+            depth += (text == "(") - (text == ")")
+            end += 1
+        if depth or self.toks[end:end + 1] == [] or self.toks[end][1] != "=":
+            return None
+        self.take()
+        return ("call", t[1], *self.group()[2])
+
     def relation(self):
-        items = [self.sum()]
+        items = [self._value_at() or self.sum()]
         ops = []
         while self.is_op(*_RELS):
             ops.append(self.take()[1])
@@ -478,6 +509,11 @@ def _wrap(t, least: int) -> str:
     return f"({s})" if level(t) < least else s
 
 
+def _mark(name: str, back: str) -> str:
+    """What stands after the letter of a function: a mark for each derivative, or the sign of the inverse."""
+    return back if name.endswith("inverse") else "'" * name.count("prime")
+
+
 def to_text(t) -> str:
     """The tree as plain text that :func:`parse` reads back to the same thing."""
     kind = t[0]
@@ -513,7 +549,7 @@ def to_text(t) -> str:
         if t[1] == "factorial":
             return _wrap(t[2], 11) + "!"
         if _FUNCTION_NAME.match(t[1]):
-            return f"{t[1][0]}{'^-1' if len(t[1]) > 1 else ''}({', '.join(to_text(x) for x in t[2:])})"
+            return f"{t[1][0]}{_mark(t[1], '^-1')}({', '.join(to_text(x) for x in t[2:])})"
         return f"{t[1]}({', '.join(to_text(x) for x in t[2:])})"
     if kind == "rel":
         ops = t[1].split(" ")
@@ -634,11 +670,13 @@ def to_tex(t) -> str:
         if name == "log" and len(args) == 2:
             return rf"\log_{{{to_tex(args[1])}}}\left({to_tex(args[0])}\right)"
         if _FUNCTION_NAME.match(name):  # one that a line of math defines
-            return rf"{name[0]}{'^{-1}' if len(name) > 1 else ''}\left({', '.join(to_tex(x) for x in args)}\right)"
+            return rf"{name[0]}{_mark(name, '^{-1}')}\left({', '.join(to_tex(x) for x in args)}\right)"
         if name in ("integrate", "nint") and (made := _tex_integral(args)):
             return made
         if name in ("sum", "product") and (made := _tex_sum(name, args)):
             return made
+        if len(name.rstrip("'")) == 1:  # y(0), y'(0)
+            return rf"{name}\left({', '.join(to_tex(x) for x in args)}\right)"
         head = {"asin": r"\sin^{-1}", "acos": r"\cos^{-1}", "atan": r"\tan^{-1}"}.get(name)
         head = head or (f"\\{name}" if name in _TEX_FN else rf"\operatorname{{{name.replace('_', '')}}}")
         return rf"{head}\left({', '.join(to_tex(x) for x in args)}\right)"

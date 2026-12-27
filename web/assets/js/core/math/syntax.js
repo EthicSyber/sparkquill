@@ -16,8 +16,12 @@ const INVERSE = { sin: 'asin', cos: 'acos', tan: 'atan', sinh: 'asinh', cosh: 'a
 /** `f(x) = `, `g(t) = `: the names a function can have in a line of math, and `f^-1` for the way back. */
 export const DEFINES = /^ *([fghFGH]) *\( *([a-z]) *\) *=(?!=)([^]+)$/;
 export const BACK = /(?<![A-Za-z])([fghFGH]) ?(?:\^ ?\(? ?-1 ?\)?|\u207b\u00b9)(?= ?\()/g;
+/** f'(3), for a function that a line of math defines. */
+export const SLOPE = /(?<![A-Za-z])([fghFGH]) ?('{1,3})(?= ?\()/g;
+const RATE = /(?<![A-Za-z])d([A-Za-z]) ?\/ ?d([a-z])(?![A-Za-z])/g; // dy/dx
+const RATE_2 = /(?<![A-Za-z])d\^\(?2\)? ?([A-Za-z]) ?\/ ?d ?([a-z]) ?\^(?:\(2\)|2)/g;
 const LOG_BASE = /([0-9]+)(?= *\()/y;
-const FUNCTION_NAME = /^[fghFGH](?:inverse)?$/;
+const FUNCTION_NAME = /^[fghFGH](?:inverse|(?:prime){1,3})?$/;
 const CONSTANTS = { pi: 'pi', e: 'e', i: 'i', inf: 'inf', infinity: 'inf' };
 export const GREEK = Object.freeze('alpha beta gamma delta epsilon theta lambda mu rho sigma tau phi omega'.split(' '));
 
@@ -54,13 +58,13 @@ const SWAP = [['\u2212', '-'], ['\u2013', '-'], ['\u00d7', '*'], ['\u00b7', '*']
   ['\u2265', '>='], ['\u2260', '!='], ['=<', '<='], ['=>', '>='], ['==', '='], ['**', '^'], ['+/-', '\u00b1'], ['+-', '\u00b1'],
   ['\u03c0', ' pi '], ['\u221e', ' inf '], ['\u221a', ' sqrt '], ['\u03b8', ' theta '], ['\u00bd', ' 1/2'], ['\u00bc', ' 1/4'],
   ['\u00be', ' 3/4'], ['\u2227', ' and '], ['\u2228', ' or '], ['\u00ac', ' not '], ['\u2192', '->'], ['\u2194', '<->'],
-  ['\u00a0', ' '], ['\u2061', '']];
+  ['\u00a0', ' '], ['\u2061', ''], ['\u2019', "'"], ['\u2032', "'"], ['\u2033', "''"]];
 const SUPER = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 const SUPER_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g;
 const TIMES_TEN = /(?<=[0-9]) ?x ?10 ?\^/g; // 4.2x10^-4
 const DEGREES = /(?<=[0-9)]) ?deg(?:rees?)?(?![A-Za-z_]| ?\()/g; // 30 deg
 const THOUSANDS = /(?<![0-9.,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9]|,[0-9])/g;
-const TOKEN = /[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|[-+*/^=<>(),;[\]{}|!%°±]))/y;
+const TOKEN = /[ \t\r\n]*(?:([0-9]+(?:\.[0-9]+)?|\.[0-9]+)|([A-Za-z]+)((?:_[A-Za-z0-9]+)?)|(<->|->|<=|>=|!=|'+|[-+*/^=<>(),;[\]{}|!%°±]))/y;
 const RELS = ['=', '<', '>', '<=', '>=', '!='];
 const CLOSE = { '(': ')]', '[': '])', '{': '}' };
 
@@ -91,12 +95,15 @@ function inList(text, start, end, lists) {
   return at + 1 === start && stop === end && at > 0 && '(,['.includes(text[at - 1]);
 }
 
-/** `text` with the signs of a keyboard: `×` becomes `*`, `x²` becomes `x^(2)`, `1,000` becomes `1000`, and in `4.2x10^3` the x is a times sign. */
+/** `text` with the signs of a keyboard: `×` becomes `*`, `x²` becomes `x^(2)`, `1,000` becomes `1000`, `dy/dx` becomes `y'`, and in `4.2x10^3` the x is a times sign. */
 export function plainInput(text, thousands = true, lists = NO_NAMES) {
   let out = text;
   for (const [a, b] of SWAP) out = out.replaceAll(a, b);
   out = out.replace(SUPER_RUN, (m) => `^(${[...m].map((c) => SUPER[c]).join('')})`);
   out = out.replace(TIMES_TEN, '*10^');
+  const isUsual = (y, x) => (y === 'y') === (x === 'x');
+  out = out.replace(RATE_2, (m, y, x) => (isUsual(y, x) ? `${y}''` : m));
+  out = out.replace(RATE, (m, y, x) => (isUsual(y, x) ? `${y}'` : m));
   out = out.replace(DEGREES, '°');
   if (thousands) {
     const whole = out;
@@ -113,6 +120,7 @@ class Parser {
     this.depth = 0;
     this.bars = 0;
     this.text = text;
+    this.unknown = new Set([...text.matchAll(/([A-Za-z])'/g)].map((m) => m[1])); // y in y' = 2y
     this.read();
   }
 
@@ -140,7 +148,13 @@ class Parser {
       }
       if (m[1]) this.toks.push(['num', m[1], pos, space]);
       else if (m[2]) this.word(m[2], m[3], pos, space);
-      else this.toks.push(['op', m[4], pos, space]);
+      else if (m[4][0] === "'") {
+        const last = this.toks.at(-1);
+        if (last?.[0] !== 'sym' || last[1].length !== 1 || space) {
+          throw new MathSyntaxError('"\'" can\'t be read as math.', { details: { position: pos } });
+        }
+        this.toks[this.toks.length - 1] = ['sym', last[1] + m[4], last[2], last[3]];
+      } else this.toks.push(['op', m[4], pos, space]);
       pos = TOKEN.lastIndex;
     }
   }
@@ -267,8 +281,24 @@ class Parser {
     return out;
   }
 
+  /** `y(0)` in `y(0) = 3`, when y is what an equation with y' looks for. */
+  valueAt() {
+    const isUnknown = ([kind, text]) => kind === 'sym' && this.unknown.has(text.replace(/'+$/, ''));
+    const t = this.peek();
+    if (!isUnknown(t) || this.toks[this.at + 1]?.[1] !== '(') return null;
+    let end = this.at + 2;
+    for (let depth = 1; depth; end += 1) {
+      const tok = this.toks[end];
+      if (!tok || isUnknown(tok)) return null;
+      depth += (tok[1] === '(') - (tok[1] === ')');
+    }
+    if (this.toks[end]?.[1] !== '=') return null;
+    this.take();
+    return ['call', t[1], ...this.group()[2]];
+  }
+
   relation() {
-    const items = [this.sum()];
+    const items = [this.valueAt() || this.sum()];
     const ops = [];
     while (this.isOp(...RELS)) {
       ops.push(this.take()[1]);
@@ -507,6 +537,9 @@ function wrap(t, least) {
 }
 
 /** The tree as plain text that `parse` reads back to the same thing. */
+/** What stands after the letter of a function: a mark for each derivative, or the sign of the inverse. */
+const markOf = (name, back) => (name.endsWith('inverse') ? back : "'".repeat(name.split('prime').length - 1));
+
 export function toText(t) {
   const [kind, a, b] = t;
   const rest = t.slice(1);
@@ -549,7 +582,7 @@ export function toText(t) {
       return `${wrap(a, 10)}°`;
     case 'call':
       if (a === 'factorial') return `${wrap(b, 11)}!`;
-      return `${FUNCTION_NAME.test(a) && a.length > 1 ? `${a[0]}^-1` : a}(${t.slice(2).map(toText).join(', ')})`;
+      return `${FUNCTION_NAME.test(a) ? a[0] + markOf(a, '^-1') : a}(${t.slice(2).map(toText).join(', ')})`;
     case 'rel':
       return a.split(' ').reduce((out, op, i) => `${out} ${op} ${wrap(t[i + 3], 6)}`, wrap(b, 6));
     case 'not':
@@ -613,10 +646,11 @@ function texCall(name, args) {
   if (name === 'ceil') return `\\left\\lceil ${toTex(a)}\\right\\rceil`;
   if (name === 'factorial') return `${texWrap(a, 11)}!`;
   if (name === 'log' && args.length === 2) return `\\log_{${toTex(b)}}\\left(${toTex(a)}\\right)`;
-  if (FUNCTION_NAME.test(name)) return `${name[0]}${name.length > 1 ? '^{-1}' : ''}\\left(${args.map(toTex).join(', ')}\\right)`; // a line of math defines it
+  if (FUNCTION_NAME.test(name)) return `${name[0]}${markOf(name, '^{-1}')}\\left(${args.map(toTex).join(', ')}\\right)`; // a line of math defines it
   const makes = { integrate: texIntegral, nint: texIntegral, sum: (vs) => texSum(name, vs), product: (vs) => texSum(name, vs) }[name];
   const made = makes ? makes(args) : '';
   if (made) return made;
+  if (/^.'*$/.test(name)) return `${name}\\left(${args.map(toTex).join(', ')}\\right)`; // y(0), y'(0)
   const head =
     { asin: '\\sin^{-1}', acos: '\\cos^{-1}', atan: '\\tan^{-1}' }[name] ||
     (TEX_FN.includes(name) ? `\\${name}` : `\\operatorname{${name.replaceAll('_', '')}}`);

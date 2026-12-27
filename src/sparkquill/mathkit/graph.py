@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -39,7 +39,8 @@ _MARK = re.compile(r"^x[ ]*(<=|>=|=|<|>)[ ]*(.+)$")
 _BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
 _KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number line")
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
-_DASHED = ("segment", "line", "ray", "curve", "r")   # what `dashed` can stand in front of
+_FROM = re.compile(r"^(.+)[ ]+from[ ]+(.+)$")
+_DASHED = ("segment", "line", "ray", "curve", "r", "follow")   # what `dashed` can stand in front of
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
 
@@ -223,6 +224,13 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         if len(parts) < 2:
             raise MathSyntaxError("A circle is written like: circle (0, 0) 2.")
         return {"kind": "circle", "at": r.point(parts[0]), "radius": r.expr(" ".join(parts[1:])), "label": label}
+    if word == "slopes":
+        return {"kind": "slopes", "value": r.expr(rest, ("x", "y")), "label": label}
+    if word == "follow":
+        m = _FROM.match(rest)
+        if not m:
+            raise MathSyntaxError("A path along slopes is written like: follow x - y from (0, 1).")
+        return {"kind": "follow", "value": r.expr(m.group(1), ("x", "y")), "at": r.point(m.group(2)), "label": label}
     if word == "text":
         if not label:
             raise MathSyntaxError('Text is written like: text (1, 2) "words".')

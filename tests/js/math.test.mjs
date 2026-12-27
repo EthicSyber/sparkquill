@@ -81,10 +81,29 @@ test('the graph of a line on the math page can be drawn', () => {
     '|x - 1/3| < sqrt(2)',
     'x^2 <= 0',
     'x < 1 or x > 1',
+    "y' = x - y, y(0) = 1",
+    "P' = P*(1 - P/10), P(0) = 1",
+    "rests(y' = y*(3 - y))",
+    "euler(y' = x + y, y(0) = 1, 1, 4)",
   ]) {
     assert.equal(graphProblem(graphOf(line)), null, line);
   }
-  for (const line of ['3', 'x + y = 1', 'i x', '2 +', 'gcd(4, 6)', '{1, 2}', '[1, 2]', 'p and q', 'x < x', '1 < 2', 'x*y < 1', 'x > 0 and y > 0'])
+  for (const line of [
+    '3',
+    'x + y = 1',
+    'i x',
+    '2 +',
+    'gcd(4, 6)',
+    '{1, 2}',
+    '[1, 2]',
+    'p and q',
+    'x < x',
+    '1 < 2',
+    'x*y < 1',
+    'x > 0 and y > 0',
+    "y'' = y",
+    "y' = a*y",
+  ])
     assert.equal(graphOf(line), null, line);
 });
 

@@ -1,5 +1,6 @@
 /** The graph that goes with a line typed on the math page, as text for graph.js. */
 import { MathError } from '../errors.js';
+import { hasMarks, pictured } from './diffeq.js';
 import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
 import { NAMES, solutionsOf, withFunctions } from './tools.js';
@@ -60,10 +61,31 @@ function inequalityOf(t) {
   return [`alt: A number line that shows ${words}.`, `number line: ${Math.floor(low - room)}..${Math.ceil(high + room)}`, `mark ${words}`].join('\n');
 }
 
+/** The slopes of an equation with y', and the path from its start. */
+function slopesOf(t) {
+  let trees = t[0] === 'seq' ? t.slice(1) : [t];
+  if (t[0] === 'call') trees = { dsolve: t.slice(2), rests: t.slice(2), euler: t.slice(2, 4), issolution: t.slice(3) }[t[1]] ?? [];
+  const found = trees.length ? pictured(trees) : null;
+  if (!found) return null;
+  const { slope, start } = found;
+  const at = start?.map((v) => evalf(v)) ?? [0, 0];
+  const reach = Math.max(5, Math.ceil(Math.abs(at[1]) * 1.6));
+  if (reach > 1e5 || Math.abs(at[0]) > 1e5) return null;
+  const middle = Math.round(at[0]);
+  return [
+    `alt: The slopes of y' = ${slope}, as short strokes${start ? `, and the path through (${start[0]}, ${start[1]})` : ''}.`,
+    `x: ${middle - 5}..${middle + 5}`,
+    `y: ${-reach}..${reach}`,
+    `slopes ${slope}`,
+    ...(start ? [`follow ${slope} from (${start[0]}, ${start[1]})`, `point (${start[0]}, ${start[1]})`] : []),
+  ].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
     let t = withFunctions(text)?.t ?? parse(text, NAMES);
+    if (hasMarks(t)) return slopesOf(t);
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
     if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];

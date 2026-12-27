@@ -1230,10 +1230,16 @@ sum(x^n/n!, n, 0, inf) | sum(x^n/n, n, 1, inf) | sum(n*x^n, n, 1, inf) | sum(1/(
 taylor(sin(x), 0, 5) | taylor(ln(x), 1, 4) | taylor(e^x, 0, 0) | taylorerror(sin(x), 0, 5, 1) | taylorerror(e^x, 0, 3, 1/2) | taylorerror(a*x, 0, 1, 1)
 powerseries(e^x) | powerseries(x*e^(-x^2), 0) | powerseries(sin(x)/x) | powerseries(ln(x), 2) | powerseries(1/x, 2) | powerseries(1/(1+x^2)) | powerseries(x^2/(3-x)^2) | powerseries(e^x*sin(x)) | powerseries(x^2)
 limit(n!/n^n, n, inf) | limit(-n!, n, inf) | limit((-2)^n/n!, n, inf) | limit((-1)^n*2^n, n, inf) | limit(a^n/n!, n, inf) | e^(i*pi/3) | 3e^(i*pi/4) | e^(-i*pi/2) | e^(i*pi/7) | product(k/(k+1), k, 1, n)
+y' = 2y, y(0) = 3 | y' = 2x*y | dy/dx = -x/y, y(0) = 5 | y' = y^2, y(0) = 1 | y' + y = x | x*y' + y = x^2, y(1) = 2 | y' + y = y^2*e^x | y' = y/x + y^2/x^2 | P' = 0.4P*(1 - P/500), P(0) = 50 | y' = sin(x*y)
+2x*y + (x^2 + 2y)*y' = 0 | y' = (x + y)^2 | T' = -0.1*(T - 20), T(0) = 90 | y' = k*y, y(0) = a | y' = y - y^3 | y(0) = 3, y' = y | y''' = y | diff(y') | y' = y*(x - 1)^2, y(0) = 2
+y'' - y' - 6y = 0, y(0) = 1, y'(0) = 8 | y'' - 4y' + 4y = 0 | y'' + 2y' + 5y = 0 | y'' + 4y = 4cos(2x), y(0) = 0, y'(0) = 0 | y'' + 3y' + 2y = 4x | y'' - y = 6e^x | y'' + y = 1/cos(x) | x^2*y'' - 2y = 0 | d^2y/dx^2 = 6x | y'' = x*y
+dsolve(y' = 3x^2) | issolution(y = 5/x, x*y' + y = 0) | issolution(y = x^2, y' = 2y) | issolution(y = sin(x), y'' + y = 0) | rests(y' = y*(3 - y)) | rests(y' = y^2) | rests(y' = y^2 + 1) | rests(y' = x*y) | rests(P' = P*(1 - P/10) - 8/5)
+euler(y' = x + y, y(0) = 1, 1, 4) | euler(y' = -10y, y(0) = 1, 1, 4) | euler(y' = y, 1, 3) | f(x) = x^3; f'(2) | g(t) = sin(2t); g''(t) | f(x) = x^2; f'(x) + f(x)
 """
 
 #: (typed, right, form, tolerance)
 MATH_ANSWERS = [
+    ("1/(5(1 - x^2/5))", "1/(5 - x^2)"),
     *((a, "x^3 + C", "general") for a in ("x^3 + c", "x^3 + K", "x^3 + 5 + C", "x^3 - 2C", "x^3", "x^3 + 5", "x^3 + C*x", "3x^2 + C", "C", "x^3 + C + D", "y = x^3 + c", "x = 2", "1/0", "(x^3, C)")),
     *((a, "ln(abs(x)) + C", "general") for a in ("ln|5x| + C", "ln(x) + C", "ln(abs(x))", "2ln(x) + C")),
     ("sin(x)^2 + C", "-cos(x)^2 + C", "general"), ("-cos(2x)/2 + C", "sin(x)^2 + C", "general"), ("a*x^2/2 + C", "a*x^2/2 + C", "general"), ("x^2", "x^2", "general"),
@@ -1297,6 +1303,8 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Slopes and a path.\nx: -3..3\ny: -3..3\ndrag A = (0, 1)\nslider k = 1 (0..2)\nslopes k*x - y\nfollow k*x - y from A \"path\"\ndashed follow x - y from (0, -1)",
+    "alt: x\nslopes x - z", "alt: x\nfollow x - y", "alt: x\nfollow x - y from 3",
     "alt: Polar curves.\ngrid: polar\nx: -3..3\ny: -3..3\nslider a = 1 (0..2)\nr = 1 + a*cos(t) \"heart\"\nr = t/2 for t in 0..3pi\ndashed r = 1/2\nr = 3cos(2t) for 0..pi",
     "alt: x\ngrid: polar\nr = a + 1 for a in 0..1", "alt: x\ngrid: round\nr = x", "alt: x\nr < 2",
     "alt: A line you can tilt.\nx: -5..5\nslider m = 1 (-3..3 step 0.5)\ny = m*x + 1 \"line\"\nshow \"Slope\" = m",

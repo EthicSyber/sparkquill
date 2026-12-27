@@ -17,6 +17,7 @@ from . import algebra as al
 from . import conics
 from . import calculus as ca
 from . import derivatives as de
+from . import diffeq as dq
 from . import endless as en
 from . import shape as sh
 from . import integrals as it
@@ -34,7 +35,7 @@ from .algebra import number_tree, simplify
 from .expr import (HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
                    tree_of, walk)
-from .syntax import BACK, DEFINES, MAX_MATH, parse, plain_input, to_tex, to_text
+from .syntax import BACK, DEFINES, SLOPE, MAX_MATH, parse, plain_input, to_tex, to_text
 
 
 @dataclass(frozen=True)
@@ -1778,6 +1779,22 @@ def t_ode(e, start, end, steps=None):
                   table={"head": ["x", "y"], "rows": [[decimal(pts[k][0], 8), decimal(pts[k][1], 8)] for k in show]})
 
 
+def t_dsolve(*trees):
+    return Answer(*dq.dsolve(*trees))
+
+
+def t_issolution(f, *trees):
+    return Answer(*dq.is_solution(f, *trees))
+
+
+def t_euler(eq, start, end, steps):
+    return Answer(*dq.euler(eq, start, end, steps))
+
+
+def t_rests(*trees):
+    return Answer(*dq.rests(*trees))
+
+
 def t_grad(e, names):
     return [simplify(ca.diff(_expr(e), _letter(x))) for x in mx.vector(names)]
 
@@ -2412,6 +2429,10 @@ TOOLS = (
     _t(4, "logdiff(expression)", "The derivative by way of the logarithm, for powers and long products.", "logdiff(x^x)", t_logdiff, 1),
     _t(4, "sum(expression, letter, from, to)", "Terms added up. The end can be a letter, and many series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
     _t(4, "product(expression, letter, from, to)", "Terms multiplied.", "product(k, k, 1, 6)", t_product, 4),
+    _t(4, "dsolve(equation, start, ...)", "The functions that solve an equation with y' or y''. With a start, the one function that fits.", "dsolve(y' = 2x*y, y(0) = 3)", t_dsolve, 1, 4),
+    _t(4, "issolution(function, equation, start, ...)", "Whether a function solves a differential equation.", "issolution(y = x^2, x*y' = 2y)", t_issolution, 2, 5),
+    _t(4, "rests(equation)", "Where a quantity stays as it is, and whether it comes back after a push.", "rests(y' = y*(3 - y))", t_rests, 1, 2),
+    _t(4, "euler(equation, start, end, steps)", "Follows the slopes in small straight steps, with a table.", "euler(y' = x + y, y(0) = 1, 1, 4)", t_euler, 4),
     _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),
     _t(4, "grad(expression, letters)", "The gradient: one derivative for each letter.", "grad(x^2*y, [x, y])", t_grad, 2),
     _t(4, "jacobian(expressions, letters)", "All first derivatives, as a matrix.", "jacobian([x*y, x + y], [x, y])", t_jacobian, 2),
@@ -2487,13 +2508,18 @@ NAMES = frozenset(BY_NAME)
 #: The tools that take more than one value: a comma in them divides two values, also in ``gcd(12,180)``.
 LISTS = frozenset(t.name for t in TOOLS if t.most > 1)
 
+#: The tools that read an equation with ``y'`` in it.
+EQUATIONS = ("dsolve", "issolution", "euler", "rests")
+
 
 def _call(t) -> Answer:
     tool = BY_NAME[t[1]]
     count = len(t) - 2
     if not tool.least <= count <= tool.most:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
-    if tool.name in ("truth", "equiv", "domain", "asymptotes"):
+    if tool.name not in EQUATIONS and dq.has_marks(t):
+        raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
+    if tool.name in ("truth", "equiv", "domain", "asymptotes", *EQUATIONS):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])
@@ -2552,12 +2578,13 @@ class _Functions:
 
     @property
     def names(self) -> frozenset[str]:
-        return NAMES | set(self.known) | {f"{n}inverse" for n in self.known}
+        return NAMES | set(self.known) | {n + more for n in self.known for more in ("inverse", "prime", "primeprime", "primeprimeprime")}
 
     def read(self, text: str):
         for name in sorted(set("fghFGH") - set(self.known)):
             if re.search(rf"(?<![A-Za-z]){name} ?\(", text) and self.known:
                 raise MathDomainError(f"Nothing says what {name} does.", hint=f"Define it first, such as {name}(x) = x + 1.")
+        text = SLOPE.sub(lambda m: m[1] + "prime" * len(m[2]), plain_input(text, lists=LISTS))
         return parse(BACK.sub(r"\1inverse", text), self.names, lists=LISTS)
 
     def define(self, name: str, letter: str, body: str) -> None:
@@ -2568,7 +2595,7 @@ class _Functions:
         self.known[name] = (letter, self.put_in(t))
 
     def _uses(self, t, name: str) -> bool:
-        return t[0] == "call" and t[1] in (name, f"{name}inverse") or any(self._uses(x, name) for x in t if isinstance(x, tuple))
+        return t[0] == "call" and re.sub("inverse|prime", "", t[1]) == name or any(self._uses(x, name) for x in t if isinstance(x, tuple))
 
     def put_in(self, t):
         """The tree with every f(...) replaced by what f does."""
@@ -2576,12 +2603,18 @@ class _Functions:
         if self.parts > MAX_PARTS:
             raise MathLimitError("With the functions put in, that is too long.")
         name = t[1] if t[0] == "call" else ""
-        if name.removesuffix("inverse") not in self.known:
+        plain = re.sub("inverse|prime", "", name)
+        if plain not in self.known:
             return tuple(self.put_in(x) if isinstance(x, tuple) else x for x in t)
         if len(t) != 3:
             raise MathSyntaxError("A function takes one value here, such as f(3).")
-        letter, body = self.known[name.removesuffix("inverse")]
-        if len(name) > 1:
+        letter, body = self.known[plain]
+        if name.endswith("prime"):
+            slope = _number(body)
+            for _ in range(name.count("prime")):
+                slope = simplify(ca.diff(slope, letter))
+            body = tree_of(slope)
+        elif len(name) > 1:
             found = t_inverse(_number(body)).value
             if not isinstance(found, Expr):
                 raise MathDomainError(f"{name[0]} has no inverse function: it takes different numbers to the same place.", hint="Two numbers that go to the same place have no single way back.")
@@ -2647,6 +2680,8 @@ def _work(t) -> Answer:
     kind = t[0]
     if kind == "call" and t[1] in BY_NAME:
         a = _call(t)
+    elif dq.has_marks(t):
+        a = t_dsolve(*(t[1:] if kind == "seq" else (t,)))
     elif kind != "seq" and _is_compound(t) and (kind != "rel" or " " in t[1]):
         a = _compound(t, None)
     elif kind == "seq" and all(x[0] == "rel" for x in t[1:]):

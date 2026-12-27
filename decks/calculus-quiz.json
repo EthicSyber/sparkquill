@@ -7913,6 +7913,1670 @@
       "answer": "B",
       "category": "CA75: What series are for",
       "explanation": "The tests say whether there is a value, not which one."
+    },
+    {
+      "id": "ca76-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you look for when you solve a differential equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number, or a list of numbers"
+        },
+        {
+          "id": "B",
+          "text": "A derivative at one place"
+        },
+        {
+          "id": "C",
+          "text": "A function"
+        },
+        {
+          "id": "D",
+          "text": "The area below a curve"
+        }
+      ],
+      "answer": "C",
+      "category": "CA76: An equation for a change",
+      "explanation": "The unknown is a whole function, and the equation has to be true for every $`x`$."
+    },
+    {
+      "id": "ca76-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find out whether a function solves a differential equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Compare its graph with a slope field"
+        },
+        {
+          "id": "B",
+          "text": "Integrate the function and add a constant"
+        },
+        {
+          "id": "C",
+          "text": "Look whether its value at 0 fits"
+        },
+        {
+          "id": "D",
+          "text": "Put it and its derivatives into the equation"
+        }
+      ],
+      "answer": "D",
+      "category": "CA76: An equation for a change",
+      "explanation": "That always works, even if you don't know how to solve the equation."
+    },
+    {
+      "id": "ca76-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you need a start, such as $`y(0) = 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To pick one of many solutions"
+        },
+        {
+          "id": "B",
+          "text": "Because the equation isn't true without it"
+        },
+        {
+          "id": "C",
+          "text": "To find the order of the equation"
+        },
+        {
+          "id": "D",
+          "text": "Because $`y`$ can't be negative"
+        }
+      ],
+      "answer": "A",
+      "category": "CA76: An equation for a change",
+      "explanation": "The change alone doesn't say how much there was at the beginning."
+    },
+    {
+      "id": "ca76-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`y'' + (y')^3 = x^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3, because of $`(y')^3`$"
+        },
+        {
+          "id": "C",
+          "text": "4, because of $`x^4`$"
+        },
+        {
+          "id": "D",
+          "text": "1, because $`y`$ itself is missing"
+        }
+      ],
+      "answer": "A",
+      "category": "CA76: An equation for a change",
+      "explanation": "Only the highest derivative counts, not the powers."
+    },
+    {
+      "id": "ca77-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a stroke in a slope field show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How high the solution is at this point"
+        },
+        {
+          "id": "B",
+          "text": "How large the error is at this point"
+        },
+        {
+          "id": "C",
+          "text": "Which way a solution goes at this point"
+        },
+        {
+          "id": "D",
+          "text": "Where the solution starts"
+        }
+      ],
+      "answer": "C",
+      "category": "CA77: A field full of slopes",
+      "explanation": "Its tilt is the slope $`y'`$ there."
+    },
+    {
+      "id": "ca77-q2",
+      "type": "multiple-choice",
+      "prompt": "In a slope field, all strokes above each other are parallel. What does the equation look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $`y`$ stands on the right"
+        },
+        {
+          "id": "B",
+          "text": "Only $`x`$ stands on the right"
+        },
+        {
+          "id": "C",
+          "text": "The right side is always 0"
+        },
+        {
+          "id": "D",
+          "text": "It has the order 2"
+        }
+      ],
+      "answer": "B",
+      "category": "CA77: A field full of slopes",
+      "explanation": "The slope doesn't depend on the height, as in $`y' = 2x`$."
+    },
+    {
+      "id": "ca77-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't two solutions of $`y' = x - y`$ cross?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They'd both have to be straight lines"
+        },
+        {
+          "id": "B",
+          "text": "At a crossing, both would have to go on the same way"
+        },
+        {
+          "id": "C",
+          "text": "The field has no strokes at a crossing"
+        },
+        {
+          "id": "D",
+          "text": "Two solutions always go in opposite directions"
+        }
+      ],
+      "answer": "B",
+      "category": "CA77: A field full of slopes",
+      "explanation": "One point and one slope: there's only one way from there."
+    },
+    {
+      "id": "ca77-q4",
+      "type": "multiple-choice",
+      "prompt": "Which line in the field of $`y' = x - y`$ carries only flat strokes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = x - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = -x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA77: A field full of slopes",
+      "explanation": "There, $`x - y = 0`$. Along $`y = x - 1`$ the slope is 1."
+    },
+    {
+      "id": "ca78-q1",
+      "type": "multiple-choice",
+      "prompt": "How does Euler's method choose its next point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It follows the slope at the goal"
+        },
+        {
+          "id": "B",
+          "text": "It draws a parabola through three points"
+        },
+        {
+          "id": "C",
+          "text": "It takes the average of all slopes so far"
+        },
+        {
+          "id": "D",
+          "text": "It follows the slope at the current point"
+        }
+      ],
+      "answer": "D",
+      "category": "CA78: Step by step",
+      "explanation": "One step along the tangent, and then it looks again."
+    },
+    {
+      "id": "ca78-q2",
+      "type": "multiple-choice",
+      "prompt": "You take ten times as many steps with Euler's method. What happens to the error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets about a hundred times smaller"
+        },
+        {
+          "id": "B",
+          "text": "It gets about ten times smaller"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same, but the curve is smoother"
+        },
+        {
+          "id": "D",
+          "text": "It gets larger, because errors add up"
+        }
+      ],
+      "answer": "B",
+      "category": "CA78: Step by step",
+      "explanation": "Honest, but slow. That's why better methods were invented."
+    },
+    {
+      "id": "ca78-q3",
+      "type": "multiple-choice",
+      "prompt": "Euler's method gives $`1, -1.5, 2.25, -3.375`$ for a solution that quietly goes to 0. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The steps are too large"
+        },
+        {
+          "id": "B",
+          "text": "The steps are too small"
+        },
+        {
+          "id": "C",
+          "text": "The start was wrong"
+        },
+        {
+          "id": "D",
+          "text": "The equation has no solution"
+        }
+      ],
+      "answer": "A",
+      "category": "CA78: Step by step",
+      "explanation": "Each step jumps over the goal, and a bit further each time."
+    },
+    {
+      "id": "ca78-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the method of Runge and Kutta do better?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It finds a formula for the solution"
+        },
+        {
+          "id": "B",
+          "text": "It goes back to the start after each step"
+        },
+        {
+          "id": "C",
+          "text": "It looks at the slope several times within one step"
+        },
+        {
+          "id": "D",
+          "text": "It works without knowing the slope"
+        }
+      ],
+      "answer": "C",
+      "category": "CA78: Step by step",
+      "explanation": "At the start, in the middle and at the end, and then it takes an average."
+    },
+    {
+      "id": "ca79-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these equations can you separate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y' = x + y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y' = \\sin(x + y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y' = x e^y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y' = 1 + xy`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA79: Each letter to its side",
+      "explanation": "The right side has to be a function of $`x`$ times a function of $`y`$."
+    },
+    {
+      "id": "ca79-q2",
+      "type": "multiple-choice",
+      "prompt": "Both sides get a constant when you integrate. Why do you only write one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one on the left is always 0"
+        },
+        {
+          "id": "B",
+          "text": "Only the side with $`x`$ is really integrated"
+        },
+        {
+          "id": "C",
+          "text": "The start cancels both of them"
+        },
+        {
+          "id": "D",
+          "text": "Their difference is just another constant"
+        }
+      ],
+      "answer": "D",
+      "category": "CA79: Each letter to its side",
+      "explanation": "Move it to the other side, and call the result $`C`$."
+    },
+    {
+      "id": "ca79-q3",
+      "type": "multiple-choice",
+      "prompt": "You divide by $`y - 4`$ to separate. Which solution could get lost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = C`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA79: Each letter to its side",
+      "explanation": "You divided by 0 there. Check it by hand."
+    },
+    {
+      "id": "ca79-q4",
+      "type": "multiple-choice",
+      "prompt": "What is special about the solution of $`y' = y^2`$ with $`y(0) = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes to 0 for large $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "It's a straight line up to $`x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "It swings between -1 and 1"
+        },
+        {
+          "id": "D",
+          "text": "It grows to infinity at $`x = 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA79: Each letter to its side",
+      "explanation": "$`y = \\frac{1}{1 - x}`$. A harmless equation can have a wall."
+    },
+    {
+      "id": "ca80-q1",
+      "type": "multiple-choice",
+      "prompt": "Which sentence belongs to $`y' = ky`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes by the same amount every year"
+        },
+        {
+          "id": "B",
+          "text": "It changes in proportion to the time"
+        },
+        {
+          "id": "C",
+          "text": "It changes until it reaches $`k`$"
+        },
+        {
+          "id": "D",
+          "text": "It changes in proportion to how much there is"
+        }
+      ],
+      "answer": "D",
+      "category": "CA80: Growing like itself",
+      "explanation": "That's true for interest, bacteria and atoms."
+    },
+    {
+      "id": "ca80-q2",
+      "type": "multiple-choice",
+      "prompt": "How long does it take from 400 to 800, if it takes 3 hours from 100 to 200?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6 hours"
+        },
+        {
+          "id": "B",
+          "text": "12 hours"
+        },
+        {
+          "id": "C",
+          "text": "24 hours"
+        },
+        {
+          "id": "D",
+          "text": "3 hours"
+        }
+      ],
+      "answer": "D",
+      "category": "CA80: Growing like itself",
+      "explanation": "With this growth, the doubling time is always the same."
+    },
+    {
+      "id": "ca80-q3",
+      "type": "multiple-choice",
+      "prompt": "Which measurements do you need to find $`k`$ in $`y = y_0 e^{kt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two amounts and the time between them"
+        },
+        {
+          "id": "B",
+          "text": "The amount at the start is enough"
+        },
+        {
+          "id": "C",
+          "text": "One amount and the doubling of it"
+        },
+        {
+          "id": "D",
+          "text": "The amounts at three different times"
+        }
+      ],
+      "answer": "A",
+      "category": "CA80: Growing like itself",
+      "explanation": "One gives the start, the other gives the rate."
+    },
+    {
+      "id": "ca80-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't you date a dinosaur with carbon-14?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dinosaurs didn't take in any carbon"
+        },
+        {
+          "id": "B",
+          "text": "Carbon-14 grows back in stones"
+        },
+        {
+          "id": "C",
+          "text": "The half-life was different in those days"
+        },
+        {
+          "id": "D",
+          "text": "After 65 million years, nothing measurable is left"
+        }
+      ],
+      "answer": "D",
+      "category": "CA80: Growing like itself",
+      "explanation": "After 50,000 years, it's already less than 0.3 percent."
+    },
+    {
+      "id": "ca81-q1",
+      "type": "multiple-choice",
+      "prompt": "What shrinks in proportion to itself when soup cools down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The temperature in °C"
+        },
+        {
+          "id": "B",
+          "text": "The time until it's cold"
+        },
+        {
+          "id": "C",
+          "text": "The gap to the room"
+        },
+        {
+          "id": "D",
+          "text": "The size of the bowl"
+        }
+      ],
+      "answer": "C",
+      "category": "CA81: Cooling down",
+      "explanation": "That's why it's as warm as the room in the end, and not at 0 degrees."
+    },
+    {
+      "id": "ca81-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does $`y' = 12 - 3y`$ go in the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To 12"
+        },
+        {
+          "id": "B",
+          "text": "To 3"
+        },
+        {
+          "id": "C",
+          "text": "To 0"
+        },
+        {
+          "id": "D",
+          "text": "To 4"
+        }
+      ],
+      "answer": "D",
+      "category": "CA81: Cooling down",
+      "explanation": "Nothing changes when $`12 = 3y`$."
+    },
+    {
+      "id": "ca81-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`C`$ mean in $`T = 20 + Ce^{-kt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The temperature at the start"
+        },
+        {
+          "id": "B",
+          "text": "The temperature of the room"
+        },
+        {
+          "id": "C",
+          "text": "The time until it's cold"
+        },
+        {
+          "id": "D",
+          "text": "The gap at the start"
+        }
+      ],
+      "answer": "D",
+      "category": "CA81: Cooling down",
+      "explanation": "At $`t = 0`$, $`T`$ is $`20 + C`$."
+    },
+    {
+      "id": "ca81-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a stone in the air stop getting faster?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gravity gets weaker close to the ground"
+        },
+        {
+          "id": "B",
+          "text": "The stone gets lighter while it falls"
+        },
+        {
+          "id": "C",
+          "text": "The air pushes only at the beginning"
+        },
+        {
+          "id": "D",
+          "text": "At some speed, the air pulls as hard as gravity does"
+        }
+      ],
+      "answer": "D",
+      "category": "CA81: Cooling down",
+      "explanation": "Then $`v' = 0`$. You can read the speed off the equation."
+    },
+    {
+      "id": "ca82-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the bracket in $`P' = rP\\left(1 - \\frac{P}{K}\\right)`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the growth faster and faster"
+        },
+        {
+          "id": "B",
+          "text": "It keeps $`P`$ from getting negative"
+        },
+        {
+          "id": "C",
+          "text": "It slows the growth down as it gets crowded"
+        },
+        {
+          "id": "D",
+          "text": "It counts how many have died"
+        }
+      ],
+      "answer": "C",
+      "category": "CA82: Room for only so many",
+      "explanation": "For a small $`P`$ it's nearly 1, and at $`P = K`$ it's 0."
+    },
+    {
+      "id": "ca82-q2",
+      "type": "multiple-choice",
+      "prompt": "When does a logistic population grow fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it has reached half of its limit"
+        },
+        {
+          "id": "B",
+          "text": "Right at the start"
+        },
+        {
+          "id": "C",
+          "text": "Just before it reaches its limit"
+        },
+        {
+          "id": "D",
+          "text": "When it's as large as $`r`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA82: Room for only so many",
+      "explanation": "$`P(K - P)`$ is a parabola with its top in the middle."
+    },
+    {
+      "id": "ca82-q3",
+      "type": "multiple-choice",
+      "prompt": "There's room for 300 deer, and 350 live there. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They die out"
+        },
+        {
+          "id": "B",
+          "text": "They stay at 350"
+        },
+        {
+          "id": "C",
+          "text": "They get fewer, down to 300"
+        },
+        {
+          "id": "D",
+          "text": "They grow, but more slowly"
+        }
+      ],
+      "answer": "C",
+      "category": "CA82: Room for only so many",
+      "explanation": "The bracket is negative above the limit."
+    },
+    {
+      "id": "ca82-q4",
+      "type": "multiple-choice",
+      "prompt": "Which method solves the logistic equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate by parts, twice"
+        },
+        {
+          "id": "B",
+          "text": "Separate, then take a fraction apart"
+        },
+        {
+          "id": "C",
+          "text": "A substitution with a sine"
+        },
+        {
+          "id": "D",
+          "text": "Find an integrating factor of the form $`x^n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA82: Room for only so many",
+      "explanation": "$`\\frac{K}{P(K - P)} = \\frac{1}{P} + \\frac{1}{K - P}`$"
+    },
+    {
+      "id": "ca83-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the places of rest of $`y' = f(y)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve $`f'(y) = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "Solve $`f(y) = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "Put in $`y = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the limit for large $`x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA83: Places of rest",
+      "explanation": "Nothing changes where the slope is 0."
+    },
+    {
+      "id": "ca83-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f'`$ is negative at a place of rest. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's unstable"
+        },
+        {
+          "id": "B",
+          "text": "It lies below 0"
+        },
+        {
+          "id": "C",
+          "text": "It isn't a place of rest"
+        },
+        {
+          "id": "D",
+          "text": "It's stable"
+        }
+      ],
+      "answer": "D",
+      "category": "CA83: Places of rest",
+      "explanation": "Below it $`y`$ climbs, above it $`y`$ falls. So everything comes back."
+    },
+    {
+      "id": "ca83-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to the lake when you catch a little more than it can grow at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fish settle at a slightly lower number"
+        },
+        {
+          "id": "B",
+          "text": "The fish grow faster to make up for it"
+        },
+        {
+          "id": "C",
+          "text": "There's no place of rest left, and it empties"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, as long as you stop at night"
+        }
+      ],
+      "answer": "C",
+      "category": "CA83: Places of rest",
+      "explanation": "The two places meet and disappear. The lake tips over."
+    },
+    {
+      "id": "ca83-q4",
+      "type": "multiple-choice",
+      "prompt": "Does $`y' = x - y`$ rest at the points of $`y = x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, the slope is 0 there"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but only at $`(0, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "No, the slope is 1 there"
+        },
+        {
+          "id": "D",
+          "text": "No, because $`x`$ goes on"
+        }
+      ],
+      "answer": "D",
+      "category": "CA83: Places of rest",
+      "explanation": "The slope is 0 for a moment only. Places of rest need an equation without $`x`$."
+    },
+    {
+      "id": "ca84-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the integrating factor do to the left side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "B",
+          "text": "It becomes the derivative of one product"
+        },
+        {
+          "id": "C",
+          "text": "It loses its $`y'`$"
+        },
+        {
+          "id": "D",
+          "text": "It becomes a quadratic equation"
+        }
+      ],
+      "answer": "B",
+      "category": "CA84: The helpful factor",
+      "explanation": "$`(my)' = my' + m'y`$, the product rule read backwards."
+    },
+    {
+      "id": "ca84-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these equations is linear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y' + y^2 = x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y \\, y' = x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y' + x^2 y = \\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y' = \\cos y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA84: The helpful factor",
+      "explanation": "Only $`y`$ and $`y'`$ have to stand alone. $`x`$ can do what it likes."
+    },
+    {
+      "id": "ca84-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`4y' + 8y = x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply by $`e^{8x}`$"
+        },
+        {
+          "id": "B",
+          "text": "Divide by 4"
+        },
+        {
+          "id": "C",
+          "text": "Integrate both sides"
+        },
+        {
+          "id": "D",
+          "text": "Separate the letters"
+        }
+      ],
+      "answer": "B",
+      "category": "CA84: The helpful factor",
+      "explanation": "The number in front of $`y'`$ has to be 1 before you read off $`p`$."
+    },
+    {
+      "id": "ca84-q4",
+      "type": "multiple-choice",
+      "prompt": "How do all solutions of a linear equation look?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One solution, times any number you like"
+        },
+        {
+          "id": "B",
+          "text": "The sum of any two of its solutions"
+        },
+        {
+          "id": "C",
+          "text": "One solution, plus all those with 0 on the right side"
+        },
+        {
+          "id": "D",
+          "text": "The average of the largest and the smallest one"
+        }
+      ],
+      "answer": "C",
+      "category": "CA84: The helpful factor",
+      "explanation": "That's true for every order, and you use it again with springs."
+    },
+    {
+      "id": "ca85-q1",
+      "type": "multiple-choice",
+      "prompt": "Which sentence gives you the equation for a tank?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The change is what's in the tank, times the volume"
+        },
+        {
+          "id": "B",
+          "text": "What comes in is always as much as what goes out"
+        },
+        {
+          "id": "C",
+          "text": "The change is what comes in minus what goes out"
+        },
+        {
+          "id": "D",
+          "text": "The change is the salt divided by the time"
+        }
+      ],
+      "answer": "C",
+      "category": "CA85: Tanks and circuits",
+      "explanation": "In grams per minute on both sides."
+    },
+    {
+      "id": "ca85-q2",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 200 liters with $`Q`$ grams of salt, and 6 liters a minute flow out. How much salt leaves each minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6Q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{200}{6Q}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6Q}{200}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6 \\cdot 200`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA85: Tanks and circuits",
+      "explanation": "6 of the 200 liters, and with them the same share of the salt."
+    },
+    {
+      "id": "ca85-q3",
+      "type": "multiple-choice",
+      "prompt": "4 liters a minute flow in and 3 flow out. The tank starts with 50 liters. How many are in it after $`t`$ minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50 + t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50 + 4t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50 - 3t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50 + 7t`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA85: Tanks and circuits",
+      "explanation": "One liter more each minute. That changes the equation, too."
+    },
+    {
+      "id": "ca85-q4",
+      "type": "multiple-choice",
+      "prompt": "What do a tank and an electric coil have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are full after one minute"
+        },
+        {
+          "id": "B",
+          "text": "Both need a second derivative"
+        },
+        {
+          "id": "C",
+          "text": "The same differential equation"
+        },
+        {
+          "id": "D",
+          "text": "Neither ever settles down"
+        }
+      ],
+      "answer": "C",
+      "category": "CA85: Tanks and circuits",
+      "explanation": "Whoever has solved one has solved both."
+    },
+    {
+      "id": "ca86-q1",
+      "type": "multiple-choice",
+      "prompt": "Which new letter helps with $`y' = \\frac{y}{x} + \\frac{x^2}{y^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`v = \\frac{y}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`v = x + y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`v = y^{-2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`v = x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA86: A new letter, again",
+      "explanation": "$`x`$ and $`y`$ only appear as a quotient."
+    },
+    {
+      "id": "ca86-q2",
+      "type": "multiple-choice",
+      "prompt": "What becomes of $`y'`$ with $`y = xv`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`v + x v'`$"
+        },
+        {
+          "id": "B",
+          "text": "$`v'`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x v'`$"
+        },
+        {
+          "id": "D",
+          "text": "$`v + v'`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA86: A new letter, again",
+      "explanation": "It's a product of two functions of $`x`$, so take the product rule."
+    },
+    {
+      "id": "ca86-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's trick turn $`y' + py = qy^n`$ into?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An equation without $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "A quadratic equation for $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "An equation of the order 2"
+        },
+        {
+          "id": "D",
+          "text": "A linear equation"
+        }
+      ],
+      "answer": "D",
+      "category": "CA86: A new letter, again",
+      "explanation": "With $`v = y^{1-n}`$, the power is gone."
+    },
+    {
+      "id": "ca86-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you test whether the slope only depends on $`\\frac{y}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Double both $`x`$ and $`y`$, and see whether it changes"
+        },
+        {
+          "id": "B",
+          "text": "Put in $`x = y`$, and see whether it's 1"
+        },
+        {
+          "id": "C",
+          "text": "Set $`x = 0`$, and see whether it's 0"
+        },
+        {
+          "id": "D",
+          "text": "Swap $`x`$ and $`y`$, and see whether it changes"
+        }
+      ],
+      "answer": "A",
+      "category": "CA86: A new letter, again",
+      "explanation": "The quotient stays the same, so the slope has to stay the same, too."
+    },
+    {
+      "id": "ca87-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you try $`y = e^{rx}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the only function with two derivatives"
+        },
+        {
+          "id": "B",
+          "text": "It's always 1 at the start"
+        },
+        {
+          "id": "C",
+          "text": "It's positive for every $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Its derivatives are multiples of itself"
+        }
+      ],
+      "answer": "D",
+      "category": "CA87: Two derivatives",
+      "explanation": "So it can be divided out, and a quadratic equation is left."
+    },
+    {
+      "id": "ca87-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the characteristic equation of $`y'' + 6y' + 8y = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r^2 + 6 + 8r = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2r + 6r + 8 = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r^2 + 6r + 8 = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r^2 + 6r + 8 = r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA87: Two derivatives",
+      "explanation": "Each derivative brings down one $`r`$."
+    },
+    {
+      "id": "ca87-q3",
+      "type": "multiple-choice",
+      "prompt": "The quadratic has only the zero $`r = 3`$. What's the second building block?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x e^{3x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{-3x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2e^{3x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3e^x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA87: Two derivatives",
+      "explanation": "$`2e^{3x}`$ is no help, because $`Ae^{3x}`$ has it already."
+    },
+    {
+      "id": "ca87-q4",
+      "type": "multiple-choice",
+      "prompt": "How many facts do you need to pick one solution of $`y'' - y = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, the height at 0"
+        },
+        {
+          "id": "B",
+          "text": "2, such as the height and the slope at 0"
+        },
+        {
+          "id": "C",
+          "text": "3, one for each letter"
+        },
+        {
+          "id": "D",
+          "text": "None, there's only one solution"
+        }
+      ],
+      "answer": "B",
+      "category": "CA87: Two derivatives",
+      "explanation": "There are two open numbers, $`A`$ and $`B`$."
+    },
+    {
+      "id": "ca88-q1",
+      "type": "multiple-choice",
+      "prompt": "The zeros are $`r = -2 \\pm 5i`$. What does the solution do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It swings higher and higher"
+        },
+        {
+          "id": "B",
+          "text": "It swings and fades away"
+        },
+        {
+          "id": "C",
+          "text": "It creeps to 0 without swinging"
+        },
+        {
+          "id": "D",
+          "text": "It swings forever at the same height"
+        }
+      ],
+      "answer": "B",
+      "category": "CA88: Springs and swings",
+      "explanation": "The real part $`-2`$ makes it fade, and the imaginary part 5 makes it swing."
+    },
+    {
+      "id": "ca88-q2",
+      "type": "multiple-choice",
+      "prompt": "You pull a spring twice as far before you let go. How long does a swing take now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As long as before"
+        },
+        {
+          "id": "B",
+          "text": "Twice as long"
+        },
+        {
+          "id": "C",
+          "text": "Half as long"
+        },
+        {
+          "id": "D",
+          "text": "Four times as long"
+        }
+      ],
+      "answer": "A",
+      "category": "CA88: Springs and swings",
+      "explanation": "One swing takes $`\\frac{2\\pi}{\\omega}`$, and the start isn't in it."
+    },
+    {
+      "id": "ca88-q3",
+      "type": "multiple-choice",
+      "prompt": "Which door closes fastest without swinging?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one with 0 under the root"
+        },
+        {
+          "id": "B",
+          "text": "The one with a negative number under the root"
+        },
+        {
+          "id": "C",
+          "text": "The one with a large number under the root"
+        },
+        {
+          "id": "D",
+          "text": "The one without any friction"
+        }
+      ],
+      "answer": "A",
+      "category": "CA88: Springs and swings",
+      "explanation": "It's the case right between swinging and creeping."
+    },
+    {
+      "id": "ca88-q4",
+      "type": "multiple-choice",
+      "prompt": "What are the solutions of $`y'' + 36y = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A\\cos(6x) + B\\sin(6x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`A\\cos(36x) + B\\sin(36x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Ae^{6x} + Be^{-6x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(A + Bx)e^{6x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA88: Springs and swings",
+      "explanation": "$`r^2 = -36`$, so $`r = \\pm 6i`$."
+    },
+    {
+      "id": "ca89-q1",
+      "type": "multiple-choice",
+      "prompt": "The right side is $`5\\sin(3x)`$. What do you try?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`K\\sin(5x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Kx + L`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Ke^{3x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`K\\cos(3x) + L\\sin(3x)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA89: A push from outside",
+      "explanation": "Take both, because the derivatives turn one into the other."
+    },
+    {
+      "id": "ca89-q2",
+      "type": "multiple-choice",
+      "prompt": "$`e^{2x}`$ solves the equation with 0 on the right side, and the push is $`7e^{2x}`$. What do you try?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Ke^{2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7e^{2x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Kxe^{2x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Ke^{4x}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA89: A push from outside",
+      "explanation": "$`Ke^{2x}`$ would only give 0 on the left side."
+    },
+    {
+      "id": "ca89-q3",
+      "type": "multiple-choice",
+      "prompt": "When do you put in the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the beginning, into the equation"
+        },
+        {
+          "id": "B",
+          "text": "At the very end, into the whole solution"
+        },
+        {
+          "id": "C",
+          "text": "After you've found the part without the push"
+        },
+        {
+          "id": "D",
+          "text": "As soon as you know what to try"
+        }
+      ],
+      "answer": "B",
+      "category": "CA89: A push from outside",
+      "explanation": "$`A`$ and $`B`$ have to make up for the part from the push, too."
+    },
+    {
+      "id": "ca89-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you try if the right side is $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Kx^2 + Lx + M`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Kx^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Kx^2 + L`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Kx^3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA89: A push from outside",
+      "explanation": "The derivatives bring in the lower powers."
+    },
+    {
+      "id": "ca90-q1",
+      "type": "multiple-choice",
+      "prompt": "What is resonance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A push that's stronger than the spring breaks it"
+        },
+        {
+          "id": "B",
+          "text": "Two springs with the same length swing against each other"
+        },
+        {
+          "id": "C",
+          "text": "A push in the spring's own rhythm makes the swings grow"
+        },
+        {
+          "id": "D",
+          "text": "A swing that has stopped starts again by itself"
+        }
+      ],
+      "answer": "C",
+      "category": "CA90: In step",
+      "explanation": "Small pushes at the right moment are enough."
+    },
+    {
+      "id": "ca90-q2",
+      "type": "multiple-choice",
+      "prompt": "Which push brings $`y'' + 16y = f(x)`$ into resonance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos(16x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{4x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos(4x)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA90: In step",
+      "explanation": "The spring's own rhythm is $`\\sqrt{16}`$."
+    },
+    {
+      "id": "ca90-q3",
+      "type": "multiple-choice",
+      "prompt": "What does friction do at resonance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The swings grow only up to a certain height"
+        },
+        {
+          "id": "B",
+          "text": "It makes the swings grow faster"
+        },
+        {
+          "id": "C",
+          "text": "It changes the push into a constant"
+        },
+        {
+          "id": "D",
+          "text": "It has no effect in the long run"
+        }
+      ],
+      "answer": "A",
+      "category": "CA90: In step",
+      "explanation": "Half as much friction makes them twice as high."
+    },
+    {
+      "id": "ca90-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do soldiers break step on a bridge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their weight is too large for the bridge"
+        },
+        {
+          "id": "B",
+          "text": "Their steps could match the bridge's own rhythm"
+        },
+        {
+          "id": "C",
+          "text": "They walk faster when they aren't in step"
+        },
+        {
+          "id": "D",
+          "text": "The bridge would swing against the wind"
+        }
+      ],
+      "answer": "B",
+      "category": "CA90: In step",
+      "explanation": "A bridge near Manchester broke that way in 1831."
+    },
+    {
+      "id": "ca91-q1",
+      "type": "multiple-choice",
+      "prompt": "Most differential equations have no formula as a solution. What helps then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A slope field and small steps"
+        },
+        {
+          "id": "B",
+          "text": "A longer table of integrals"
+        },
+        {
+          "id": "C",
+          "text": "A different start"
+        },
+        {
+          "id": "D",
+          "text": "Leaving out the hardest term"
+        }
+      ],
+      "answer": "A",
+      "category": "CA91: What calculus is for",
+      "explanation": "The picture always works, and a computer takes the steps."
+    },
+    {
+      "id": "ca91-q2",
+      "type": "multiple-choice",
+      "prompt": "Which method fits $`y' + \\frac{y}{x} = x^2 y^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new letter, $`v = y^{-3}`$"
+        },
+        {
+          "id": "B",
+          "text": "Sorting the letters"
+        },
+        {
+          "id": "C",
+          "text": "The characteristic equation"
+        },
+        {
+          "id": "D",
+          "text": "Integrating both sides at once"
+        }
+      ],
+      "answer": "A",
+      "category": "CA91: What calculus is for",
+      "explanation": "It's linear apart from the power $`y^4`$, so $`v = y^{1-4}`$."
+    },
+    {
+      "id": "ca91-q3",
+      "type": "multiple-choice",
+      "prompt": "Which idea stands behind derivatives, integrals and series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Numbers that are larger than all others"
+        },
+        {
+          "id": "B",
+          "text": "Curves without any corners"
+        },
+        {
+          "id": "C",
+          "text": "Equations with only one solution"
+        },
+        {
+          "id": "D",
+          "text": "Tiny pieces that go to 0"
+        }
+      ],
+      "answer": "D",
+      "category": "CA91: What calculus is for",
+      "explanation": "Do something easy with each piece, and then take the limit."
+    },
+    {
+      "id": "ca91-q4",
+      "type": "multiple-choice",
+      "prompt": "What's new about a differential equation, compared with an integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no constant any more"
+        },
+        {
+          "id": "B",
+          "text": "The solution is always a wave"
+        },
+        {
+          "id": "C",
+          "text": "You need a computer for every one of them"
+        },
+        {
+          "id": "D",
+          "text": "The function you look for is in its own slope"
+        }
+      ],
+      "answer": "D",
+      "category": "CA91: What calculus is for",
+      "explanation": "So you can't just integrate the right side, because you don't know it yet."
     }
   ]
 }
