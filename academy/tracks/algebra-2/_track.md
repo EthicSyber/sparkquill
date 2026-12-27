@@ -1,10 +1,10 @@
 ---
 title: "Algebra 2 from the ground up"
 summary: "Functions first, then everything they open up. Each lesson has one new idea, and it uses only what came before."
-project: functions and complex numbers, from f(x) to a plane that turns
+project: functions, complex numbers, and fractions made of polynomials
 school: Mathematics
 order: 102
-decks: [functions, complex-numbers]
+decks: [functions, complex-numbers, zeros-fractions-roots]
 quiz: algebra-2-quiz
 tags: [algebra-2]
 ---
@@ -27,7 +27,7 @@ Sketch the graph whenever a lesson talks about a function. A rough one is enough
 
 The [math tools](/math) know functions, too. Type `f(x) = x^2 - 4x, f(-3)`, and you can check every step you do by hand.
 
-After each lesson, take its quiz. [Endless functions](/decks/generate:functions) and [Endless complex numbers](/decks/generate:complex) have new numbers on every run.
+After each lesson, take its quiz. [Endless functions](/decks/generate:functions), [Endless complex numbers](/decks/generate:complex) and [Endless zeros and fractions](/decks/generate:rational) have new numbers on every run.
 
 ## The path
 
@@ -63,6 +63,26 @@ After each lesson, take its quiz. [Endless functions](/decks/generate:functions)
 | AT20 | Multiplying by $`i`$ is a quarter turn |
 | AT21 | With real coefficients, complex zeros come in pairs |
 
+### Unit 3: Polynomials, fractions and roots
+
+| Lesson | The new idea |
+|---|---|
+| AT22 | A polynomial of degree $`n`$ has $`n`$ zeros |
+| AT23 | How often a zero counts decides whether the graph crosses or touches |
+| AT24 | Dividing by $`x - a`$ takes one row of numbers |
+| AT25 | Try, divide, and go on until every zero is found |
+| AT26 | Zeros and one point decide the polynomial |
+| AT27 | A polynomial changes its sign only at a zero |
+| AT28 | Fractions with letters need a common denominator |
+| AT29 | One multiplication clears all the small fractions |
+| AT30 | Multiplying by $`x`$ can add a false solution |
+| AT31 | Rates add up, times don't |
+| AT32 | A zero below the line makes an asymptote or a hole |
+| AT33 | Far out, only the leading terms count |
+| AT34 | A fraction changes its sign at zeros and at breaks |
+| AT35 | Squaring makes a number and its opposite the same |
+| AT36 | Two roots need two squarings |
+
 ### What comes next
 
-Polynomials of any degree and their zeros, and fractions with letters. After that come exponentials and logarithms, and sequences.
+Exponentials and logarithms, where $`x`$ moves up into the exponent. After that come sequences and series.

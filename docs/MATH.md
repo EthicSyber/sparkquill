@@ -204,7 +204,7 @@ $ sparkquill math "f(x) = 2x + 1, f^-1(7)"
 
 `domain(sqrt(x - 2)/(x - 5))` finds the numbers you can put in, `parity(x^3 - 4x)` says whether a function is even or odd, `rate(x^2, 1, 4)` is the average rate of change, and `inverse(2x + 3)` undoes a function.
 
-The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `(3 + 2i)(1 - 4i)`. `solve` looks for real solutions. `zeros(x^2 - 4x + 13)` finds the complex ones, too, and says which of them count more than once.
+The letter `i` is the number with `i^2 = -1`. You can calculate with it, as in `(3 + 2i)(1 - 4i)`. `solve` looks for real solutions. `zeros(x^2 - 4x + 13)` finds the complex ones, too, and says which of them count more than once. For a fraction of two polynomials, `asymptotes((x^2 - 9)/(x^2 + 5x + 6))` finds the lines that the graph gets close to, and the holes in it.
 
 Answers are exact: `sqrt(8)` is `2sqrt(2)`, with the decimal next to it. When there is no exact method for a problem, SparkQuill says so instead of guessing. You can link to a problem: `math.html#x^2 = 2`.
 

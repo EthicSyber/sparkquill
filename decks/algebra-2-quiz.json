@@ -2297,6 +2297,1566 @@
       "answer": "C",
       "category": "AT21: Zeros in pairs",
       "explanation": "So after $`i`$, no further new numbers are needed."
+    },
+    {
+      "id": "at22-q1",
+      "type": "multiple-choice",
+      "prompt": "How many zeros does a polynomial of degree 6 have, if you count complex and double ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most 6, and maybe fewer"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 6"
+        },
+        {
+          "id": "C",
+          "text": "5, one less than the degree"
+        },
+        {
+          "id": "D",
+          "text": "3 pairs, so 3"
+        }
+      ],
+      "answer": "B",
+      "category": "AT22: Count the zeros",
+      "explanation": "Every step takes out one factor and lowers the degree by 1."
+    },
+    {
+      "id": "at22-q2",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that 5 is a double zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The factor $`x - 5`$ is there twice"
+        },
+        {
+          "id": "B",
+          "text": "The value at 5 is 2"
+        },
+        {
+          "id": "C",
+          "text": "-5 is a zero as well"
+        },
+        {
+          "id": "D",
+          "text": "The graph crosses the axis at 5 and 10"
+        }
+      ],
+      "answer": "A",
+      "category": "AT22: Count the zeros",
+      "explanation": "So it counts twice."
+    },
+    {
+      "id": "at22-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a cubic with real coefficients always have a real zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zeros that aren't real come in pairs, and 3 is odd"
+        },
+        {
+          "id": "B",
+          "text": "Every cubic can be factored with whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "Its graph has a vertex on the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "Complex zeros only exist for even degrees"
+        }
+      ],
+      "answer": "A",
+      "category": "AT22: Count the zeros",
+      "explanation": "At most two of the three can be a pair."
+    },
+    {
+      "id": "at22-q4",
+      "type": "multiple-choice",
+      "prompt": "Which set of zeros can't belong to a polynomial of degree 4 with real coefficients?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 1, 1 and 1"
+        },
+        {
+          "id": "B",
+          "text": "$`i`$, $`-i`$, $`2i`$ and $`-2i`$"
+        },
+        {
+          "id": "C",
+          "text": "1, 2, 3 and $`i`$"
+        },
+        {
+          "id": "D",
+          "text": "0, 7, $`1 + i`$ and $`1 - i`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT22: Count the zeros",
+      "explanation": "$`i`$ would need its partner $`-i`$."
+    },
+    {
+      "id": "at23-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the graph of $`y = (x - 3)^2 (x + 1)`$ do at 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It crosses the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "It breaks off"
+        },
+        {
+          "id": "C",
+          "text": "It touches the x-axis and turns back"
+        },
+        {
+          "id": "D",
+          "text": "It cuts the y-axis"
+        }
+      ],
+      "answer": "C",
+      "category": "AT23: Touch, cross or flatten",
+      "explanation": "The zero counts twice, and a square never changes its sign."
+    },
+    {
+      "id": "at23-q2",
+      "type": "multiple-choice",
+      "prompt": "What's special about a graph at a triple zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It touches the axis three times"
+        },
+        {
+          "id": "B",
+          "text": "It turns back there"
+        },
+        {
+          "id": "C",
+          "text": "It crosses the axis at three places close together"
+        },
+        {
+          "id": "D",
+          "text": "It crosses the axis, and lies flat for a moment"
+        }
+      ],
+      "answer": "D",
+      "category": "AT23: Touch, cross or flatten",
+      "explanation": "Three is odd, so the sign changes."
+    },
+    {
+      "id": "at23-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do the ends of $`y = -x^4 + 9x^3`$ go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both go down"
+        },
+        {
+          "id": "B",
+          "text": "Both go up"
+        },
+        {
+          "id": "C",
+          "text": "Left down, right up"
+        },
+        {
+          "id": "D",
+          "text": "Left up, right down"
+        }
+      ],
+      "answer": "A",
+      "category": "AT23: Touch, cross or flatten",
+      "explanation": "The leading term $`-x^4`$ decides, and it's never positive."
+    },
+    {
+      "id": "at23-q4",
+      "type": "multiple-choice",
+      "prompt": "How often can the graph of a polynomial of degree 4 turn, at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 times"
+        },
+        {
+          "id": "B",
+          "text": "3 times"
+        },
+        {
+          "id": "C",
+          "text": "5 times"
+        },
+        {
+          "id": "D",
+          "text": "Twice"
+        }
+      ],
+      "answer": "B",
+      "category": "AT23: Touch, cross or flatten",
+      "explanation": "At most one less than the degree."
+    },
+    {
+      "id": "at24-q1",
+      "type": "multiple-choice",
+      "prompt": "You divide by $`x + 7`$ with synthetic division. What stands on the left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "-7"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "AT24: A faster division",
+      "explanation": "It's the number that makes the divisor 0."
+    },
+    {
+      "id": "at24-q2",
+      "type": "multiple-choice",
+      "prompt": "What are the two steps that you repeat in a synthetic division?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide and subtract"
+        },
+        {
+          "id": "B",
+          "text": "Multiply and add"
+        },
+        {
+          "id": "C",
+          "text": "Square and add"
+        },
+        {
+          "id": "D",
+          "text": "Multiply and divide"
+        }
+      ],
+      "answer": "B",
+      "category": "AT24: A faster division",
+      "explanation": "That's one multiplication and one addition for each degree."
+    },
+    {
+      "id": "at24-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you begin a synthetic division of $`x^3 - 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write 1, -5"
+        },
+        {
+          "id": "B",
+          "text": "Write 1, 0, 0, -5"
+        },
+        {
+          "id": "C",
+          "text": "Write 3, -5"
+        },
+        {
+          "id": "D",
+          "text": "Write 1, 0, -5"
+        }
+      ],
+      "answer": "B",
+      "category": "AT24: A faster division",
+      "explanation": "Every missing power needs a 0."
+    },
+    {
+      "id": "at24-q4",
+      "type": "multiple-choice",
+      "prompt": "The bottom row of a synthetic division by $`x - 4`$ is 1, 3, 0. What does the 0 say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 is a zero of the polynomial"
+        },
+        {
+          "id": "B",
+          "text": "The polynomial has no constant term"
+        },
+        {
+          "id": "C",
+          "text": "The quotient is 0"
+        },
+        {
+          "id": "D",
+          "text": "The division isn't possible"
+        }
+      ],
+      "answer": "A",
+      "category": "AT24: A faster division",
+      "explanation": "The remainder is the value at 4."
+    },
+    {
+      "id": "at25-q1",
+      "type": "multiple-choice",
+      "prompt": "You've found one zero of a polynomial of degree 4 and divided. What do you do next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look for a zero of the quotient"
+        },
+        {
+          "id": "B",
+          "text": "Divide the old polynomial again"
+        },
+        {
+          "id": "C",
+          "text": "Stop, because there's only one"
+        },
+        {
+          "id": "D",
+          "text": "Use the quadratic formula on the polynomial of degree 4"
+        }
+      ],
+      "answer": "A",
+      "category": "AT25: Find all of them",
+      "explanation": "The quotient has all the zeros that are left."
+    },
+    {
+      "id": "at25-q2",
+      "type": "multiple-choice",
+      "prompt": "When can you stop trying numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After three numbers that don't work"
+        },
+        {
+          "id": "B",
+          "text": "When the remainder isn't 0"
+        },
+        {
+          "id": "C",
+          "text": "When all coefficients are positive"
+        },
+        {
+          "id": "D",
+          "text": "When the quotient has degree 2"
+        }
+      ],
+      "answer": "D",
+      "category": "AT25: Find all of them",
+      "explanation": "Then the quadratic formula finds the rest."
+    },
+    {
+      "id": "at25-q3",
+      "type": "multiple-choice",
+      "prompt": "A polynomial with real coefficients has the zero $`2 + 3i`$. Which factor does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + 4x + 13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 - 13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 - 4x + 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - 4x - 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT25: Find all of them",
+      "explanation": "The partner is $`2 - 3i`$. The sum is 4, and the product is 13."
+    },
+    {
+      "id": "at25-q4",
+      "type": "multiple-choice",
+      "prompt": "Which step helps with $`x^4 - 7x^2 + 10 = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "Write $`u`$ for $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "Take the fourth root of both sides"
+        },
+        {
+          "id": "D",
+          "text": "Write $`u`$ for $`x^4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT25: Find all of them",
+      "explanation": "Then it's $`u^2 - 7u + 10 = 0`$."
+    },
+    {
+      "id": "at26-q1",
+      "type": "multiple-choice",
+      "prompt": "Why aren't its zeros enough to find a polynomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zeros can be negative"
+        },
+        {
+          "id": "B",
+          "text": "A number in front doesn't change them"
+        },
+        {
+          "id": "C",
+          "text": "Two polynomials never share a zero"
+        },
+        {
+          "id": "D",
+          "text": "The degree could be odd"
+        }
+      ],
+      "answer": "B",
+      "category": "AT26: A polynomial made to order",
+      "explanation": "$`(x - 1)`$ and $`5(x - 1)`$ are 0 at the same place."
+    },
+    {
+      "id": "at26-q2",
+      "type": "multiple-choice",
+      "prompt": "How many points decide which parabola it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "C",
+      "category": "AT26: A polynomial made to order",
+      "explanation": "$`n + 1`$ points decide a polynomial of degree at most $`n`$."
+    },
+    {
+      "id": "at26-q3",
+      "type": "multiple-choice",
+      "prompt": "A polynomial with real coefficients shall have the zeros 1 and $`4i`$. How large is its degree at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "C",
+      "category": "AT26: A polynomial made to order",
+      "explanation": "$`-4i`$ has to be a zero as well."
+    },
+    {
+      "id": "at26-q4",
+      "type": "multiple-choice",
+      "prompt": "Two polynomials of degree 3 agree at four places. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have the same zeros, and nothing more"
+        },
+        {
+          "id": "B",
+          "text": "They're the same"
+        },
+        {
+          "id": "C",
+          "text": "One is a multiple of the other"
+        },
+        {
+          "id": "D",
+          "text": "They cross again somewhere"
+        }
+      ],
+      "answer": "B",
+      "category": "AT26: A polynomial made to order",
+      "explanation": "Their difference has at most degree 3, but four zeros. So it's 0 everywhere."
+    },
+    {
+      "id": "at27-q1",
+      "type": "multiple-choice",
+      "prompt": "Where can a polynomial change its sign?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At every whole number"
+        },
+        {
+          "id": "B",
+          "text": "Only at 0"
+        },
+        {
+          "id": "C",
+          "text": "Only at a zero"
+        },
+        {
+          "id": "D",
+          "text": "At its highest point"
+        }
+      ],
+      "answer": "C",
+      "category": "AT27: Above or below zero",
+      "explanation": "Its graph has no jumps, so it has to pass the axis."
+    },
+    {
+      "id": "at27-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the answer to $`x^2 < 25`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x < 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x < 5`$ or $`x > -5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x < -5`$ or $`x > 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5 < x < 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT27: Above or below zero",
+      "explanation": "-10 is less than 5, but its square is 100."
+    },
+    {
+      "id": "at27-q3",
+      "type": "multiple-choice",
+      "prompt": "Why don't you divide $`x^2 > 3x`$ by $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A square can't be divided"
+        },
+        {
+          "id": "B",
+          "text": "3 isn't a square"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$ could be negative, and the sign would turn around"
+        },
+        {
+          "id": "D",
+          "text": "The result would be a fraction"
+        }
+      ],
+      "answer": "C",
+      "category": "AT27: Above or below zero",
+      "explanation": "Bring everything to one side instead."
+    },
+    {
+      "id": "at27-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens to the sign of $`(x - 2)^2 (x - 9)`$ at 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns from plus to minus"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It turns from minus to plus"
+        },
+        {
+          "id": "D",
+          "text": "There's no value at 2"
+        }
+      ],
+      "answer": "B",
+      "category": "AT27: Above or below zero",
+      "explanation": "2 is a double zero. The sign changes only at 9."
+    },
+    {
+      "id": "at28-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest common denominator of $`\\frac{1}{x^2}`$ and $`\\frac{1}{x(x - 1)}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 (x - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 (x - 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x (x - 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + x - 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT28: A common denominator",
+      "explanation": "Each factor as often as the denominator that needs it most has it."
+    },
+    {
+      "id": "at28-q2",
+      "type": "multiple-choice",
+      "prompt": "Which mistake is in $`\\frac{1}{x} + \\frac{1}{3} = \\frac{2}{x + 3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numerators were added"
+        },
+        {
+          "id": "B",
+          "text": "The fraction wasn't shortened"
+        },
+        {
+          "id": "C",
+          "text": "The denominators were added"
+        },
+        {
+          "id": "D",
+          "text": "The 3 should be in front"
+        }
+      ],
+      "answer": "C",
+      "category": "AT28: A common denominator",
+      "explanation": "With $`x = 3`$, a third and a third would make a third."
+    },
+    {
+      "id": "at28-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you write $`\\frac{4}{5 - x}`$ with the denominator $`x - 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{x - 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{-4}{5 - x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4}{x - 5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x - 5}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT28: A common denominator",
+      "explanation": "$`5 - x = -(x - 5)`$"
+    },
+    {
+      "id": "at28-q4",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{6}{x} - \\frac{x + 1}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5 - x}{x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7 - x}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5 + x}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5 - x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT28: A common denominator",
+      "explanation": "The minus sign goes to both terms: $`6 - x - 1`$."
+    },
+    {
+      "id": "at29-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you clear small fractions inside a large one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply only the top by it"
+        },
+        {
+          "id": "B",
+          "text": "Turn all small fractions over"
+        },
+        {
+          "id": "C",
+          "text": "Multiply above and below by their common denominator"
+        },
+        {
+          "id": "D",
+          "text": "Add their denominators"
+        }
+      ],
+      "answer": "C",
+      "category": "AT29: Fractions in fractions",
+      "explanation": "The value stays the same, because you multiply by a form of 1."
+    },
+    {
+      "id": "at29-q2",
+      "type": "multiple-choice",
+      "prompt": "You multiply above and below by $`x`$. What becomes of the 3 in $`\\frac{3 + \\frac{1}{x}}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AT29: Fractions in fractions",
+      "explanation": "Every term gets multiplied, also those without a fraction."
+    },
+    {
+      "id": "at29-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\frac{1}{\\frac{1}{x}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{x^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT29: Fractions in fractions",
+      "explanation": "Multiply above and below by $`x`$."
+    },
+    {
+      "id": "at29-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is $`\\frac{1}{\\frac{1}{2} + \\frac{1}{2}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "AT29: Fractions in fractions",
+      "explanation": "Two halves are 1, and $`\\frac{1}{1} = 1`$."
+    },
+    {
+      "id": "at30-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you write down before you solve an equation with $`x`$ in a denominator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers that $`x`$ can't be"
+        },
+        {
+          "id": "B",
+          "text": "The largest possible solution"
+        },
+        {
+          "id": "C",
+          "text": "The degree of the equation"
+        },
+        {
+          "id": "D",
+          "text": "The slope of both sides"
+        }
+      ],
+      "answer": "A",
+      "category": "AT30: Equations with x below the line",
+      "explanation": "At the end, you compare the results with them."
+    },
+    {
+      "id": "at30-q2",
+      "type": "multiple-choice",
+      "prompt": "Multiplying by $`x - 3`$ can add a false solution. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For $`x = 3`$, both sides become 0"
+        },
+        {
+          "id": "B",
+          "text": "The sign can turn around"
+        },
+        {
+          "id": "C",
+          "text": "3 is an odd number"
+        },
+        {
+          "id": "D",
+          "text": "The equation gets a higher degree, so it always has more solutions"
+        }
+      ],
+      "answer": "A",
+      "category": "AT30: Equations with x below the line",
+      "explanation": "Then the new equation is true, whatever the old one said."
+    },
+    {
+      "id": "at30-q3",
+      "type": "multiple-choice",
+      "prompt": "The only result you get is a number that $`x`$ can't be. What's the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That number, because it was calculated"
+        },
+        {
+          "id": "B",
+          "text": "There's no solution"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "All real numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "AT30: Equations with x below the line",
+      "explanation": "With it, you'd divide by 0."
+    },
+    {
+      "id": "at30-q4",
+      "type": "multiple-choice",
+      "prompt": "By what do you multiply $`\\frac{2}{x} + \\frac{1}{3} = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x`$"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "category": "AT30: Equations with x below the line",
+      "explanation": "Both denominators have to divide it."
+    },
+    {
+      "id": "at31-q1",
+      "type": "multiple-choice",
+      "prompt": "A job takes one person 5 hours. How much of it gets done in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$ of it"
+        },
+        {
+          "id": "B",
+          "text": "5 parts of it"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$ of it"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{5}`$ of it"
+        }
+      ],
+      "answer": "A",
+      "category": "AT31: Work together",
+      "explanation": "After 5 hours, that's the whole job."
+    },
+    {
+      "id": "at31-q2",
+      "type": "multiple-choice",
+      "prompt": "Two people need 4 and 6 hours alone. Which result for both together can't be right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 hours"
+        },
+        {
+          "id": "B",
+          "text": "2.4 hours"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the job"
+        },
+        {
+          "id": "D",
+          "text": "They need less than 4 hours"
+        }
+      ],
+      "answer": "A",
+      "category": "AT31: Work together",
+      "explanation": "Together, they have to be faster than the faster one alone."
+    },
+    {
+      "id": "at31-q3",
+      "type": "multiple-choice",
+      "prompt": "A tank is filled by a pump and has a leak. What do you do with the rate of the leak?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add it"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by it"
+        },
+        {
+          "id": "C",
+          "text": "Leave it out"
+        },
+        {
+          "id": "D",
+          "text": "Subtract it"
+        }
+      ],
+      "answer": "D",
+      "category": "AT31: Work together",
+      "explanation": "It takes something away in every hour."
+    },
+    {
+      "id": "at31-q4",
+      "type": "multiple-choice",
+      "prompt": "You drive somewhere at 40 km/h, and back at 60 km/h. What's true for the average speed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's exactly 50 km/h"
+        },
+        {
+          "id": "B",
+          "text": "It's above 50 km/h"
+        },
+        {
+          "id": "C",
+          "text": "It's below 50 km/h"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the distance"
+        }
+      ],
+      "answer": "C",
+      "category": "AT31: Work together",
+      "explanation": "You spend more time at the lower speed. The average is 48."
+    },
+    {
+      "id": "at32-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does a rational function have a vertical asymptote?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the denominator is 0 and the numerator isn't"
+        },
+        {
+          "id": "B",
+          "text": "Where the numerator is 0 and the denominator isn't"
+        },
+        {
+          "id": "C",
+          "text": "Where both of them are 1"
+        },
+        {
+          "id": "D",
+          "text": "Where the graph crosses the y-axis"
+        }
+      ],
+      "answer": "A",
+      "category": "AT32: Where a graph breaks",
+      "explanation": "There, you divide by numbers that get closer and closer to 0."
+    },
+    {
+      "id": "at32-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens at 4 in the graph of $`y = \\frac{(x - 4)(x + 1)}{x - 4}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a hole"
+        },
+        {
+          "id": "B",
+          "text": "It has a vertical asymptote"
+        },
+        {
+          "id": "C",
+          "text": "It crosses the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "It has a maximum"
+        }
+      ],
+      "answer": "A",
+      "category": "AT32: Where a graph breaks",
+      "explanation": "$`x - 4`$ cancels completely, so it's the line $`y = x + 1`$ with one point missing."
+    },
+    {
+      "id": "at32-q3",
+      "type": "multiple-choice",
+      "prompt": "How does $`y = \\frac{1}{(x + 1)^2}`$ behave close to -1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Up on the right, down on the left"
+        },
+        {
+          "id": "B",
+          "text": "Down on both sides"
+        },
+        {
+          "id": "C",
+          "text": "It goes up on both sides"
+        },
+        {
+          "id": "D",
+          "text": "It stays close to 0"
+        }
+      ],
+      "answer": "C",
+      "category": "AT32: Where a graph breaks",
+      "explanation": "The square is positive on both sides."
+    },
+    {
+      "id": "at32-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the graph of $`y = \\frac{x + 3}{(x + 3)^2}`$ like at -3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a vertical asymptote"
+        },
+        {
+          "id": "B",
+          "text": "It has a hole"
+        },
+        {
+          "id": "C",
+          "text": "It touches the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "It's level there"
+        }
+      ],
+      "answer": "A",
+      "category": "AT32: Where a graph breaks",
+      "explanation": "One $`x + 3`$ stays below after canceling."
+    },
+    {
+      "id": "at33-q1",
+      "type": "multiple-choice",
+      "prompt": "Which terms count far out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The constants"
+        },
+        {
+          "id": "B",
+          "text": "The leading terms"
+        },
+        {
+          "id": "C",
+          "text": "The terms with the smallest power"
+        },
+        {
+          "id": "D",
+          "text": "All of them equally"
+        }
+      ],
+      "answer": "B",
+      "category": "AT33: Far out",
+      "explanation": "Compared with them, all the others hardly matter."
+    },
+    {
+      "id": "at33-q2",
+      "type": "multiple-choice",
+      "prompt": "Which horizontal asymptote does $`y = \\frac{10x^2}{5x^2 - x}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = -10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AT33: Far out",
+      "explanation": "The degrees are the same, so it's $`\\frac{10}{5}`$."
+    },
+    {
+      "id": "at33-q3",
+      "type": "multiple-choice",
+      "prompt": "When is there a slant asymptote?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both degrees are the same"
+        },
+        {
+          "id": "B",
+          "text": "When the degree above is higher by exactly 1"
+        },
+        {
+          "id": "C",
+          "text": "When the degree below is higher by 1"
+        },
+        {
+          "id": "D",
+          "text": "When the graph has a hole"
+        }
+      ],
+      "answer": "B",
+      "category": "AT33: Far out",
+      "explanation": "Then the quotient is a line that isn't level."
+    },
+    {
+      "id": "at33-q4",
+      "type": "multiple-choice",
+      "prompt": "May a graph cross its horizontal asymptote?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, an asymptote is never reached"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because it only says what happens far out"
+        },
+        {
+          "id": "C",
+          "text": "Only if it has no vertical one"
+        },
+        {
+          "id": "D",
+          "text": "Only at $`x = 0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT33: Far out",
+      "explanation": "$`\\frac{x}{x^2 + 1}`$ crosses $`y = 0`$ at 0."
+    },
+    {
+      "id": "at34-q1",
+      "type": "multiple-choice",
+      "prompt": "Where is a rational function 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where its denominator is 0"
+        },
+        {
+          "id": "B",
+          "text": "Where its numerator is 0 and its denominator isn't"
+        },
+        {
+          "id": "C",
+          "text": "Where both are 0"
+        },
+        {
+          "id": "D",
+          "text": "At its horizontal asymptote"
+        }
+      ],
+      "answer": "B",
+      "category": "AT34: Draw a fraction",
+      "explanation": "A fraction is 0 when there's nothing above the line."
+    },
+    {
+      "id": "at34-q2",
+      "type": "multiple-choice",
+      "prompt": "At which places can a fraction change its sign?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At its zeros and at its breaks"
+        },
+        {
+          "id": "B",
+          "text": "Only at its zeros"
+        },
+        {
+          "id": "C",
+          "text": "Only at its breaks"
+        },
+        {
+          "id": "D",
+          "text": "Only at $`x = 0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AT34: Draw a fraction",
+      "explanation": "At a break, the graph can jump from below to above."
+    },
+    {
+      "id": "at34-q3",
+      "type": "multiple-choice",
+      "prompt": "Why don't you multiply $`\\frac{5}{x - 2} < 1`$ by $`x - 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You'd get a quadratic"
+        },
+        {
+          "id": "B",
+          "text": "You don't know whether $`x - 2`$ is positive"
+        },
+        {
+          "id": "C",
+          "text": "5 isn't a multiple of 2"
+        },
+        {
+          "id": "D",
+          "text": "It would add a false solution"
+        }
+      ],
+      "answer": "B",
+      "category": "AT34: Draw a fraction",
+      "explanation": "If it's negative, the sign turns around."
+    },
+    {
+      "id": "at34-q4",
+      "type": "multiple-choice",
+      "prompt": "The answer to $`\\frac{x - 1}{x - 6} \\le 0`$ is $`1 \\le x < 6`$. Why isn't 6 in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fraction is positive at 6"
+        },
+        {
+          "id": "B",
+          "text": "6 is a zero"
+        },
+        {
+          "id": "C",
+          "text": "The sign $`\\le`$ never includes the larger number"
+        },
+        {
+          "id": "D",
+          "text": "The fraction has no value at 6"
+        }
+      ],
+      "answer": "D",
+      "category": "AT34: Draw a fraction",
+      "explanation": "A zero of the denominator never belongs to the answer."
+    },
+    {
+      "id": "at35-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do before you square both sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Get the root alone on one side"
+        },
+        {
+          "id": "B",
+          "text": "Bring everything to one side"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Test the solutions"
+        }
+      ],
+      "answer": "A",
+      "category": "AT35: Equations with roots",
+      "explanation": "Otherwise a root is left in the middle term."
+    },
+    {
+      "id": "at35-q2",
+      "type": "multiple-choice",
+      "prompt": "Squaring can add false solutions. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes both sides larger"
+        },
+        {
+          "id": "B",
+          "text": "It turns a root into a fraction"
+        },
+        {
+          "id": "C",
+          "text": "It makes a number and its opposite the same"
+        },
+        {
+          "id": "D",
+          "text": "It changes the domain of every function"
+        }
+      ],
+      "answer": "C",
+      "category": "AT35: Equations with roots",
+      "explanation": "From $`a = -b`$ you'd get $`a^2 = b^2`$ as well."
+    },
+    {
+      "id": "at35-q3",
+      "type": "multiple-choice",
+      "prompt": "Why has $`\\sqrt{x} = -5`$ no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25 isn't a square"
+        },
+        {
+          "id": "B",
+          "text": "A square root is never negative"
+        },
+        {
+          "id": "C",
+          "text": "5 is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ can't be negative"
+        }
+      ],
+      "answer": "B",
+      "category": "AT35: Equations with roots",
+      "explanation": "Squaring gives 25, and that's a false solution."
+    },
+    {
+      "id": "at35-q4",
+      "type": "multiple-choice",
+      "prompt": "What's different with $`\\sqrt[3]{x} = -5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a solution, -125"
+        },
+        {
+          "id": "B",
+          "text": "It has two solutions, 125 and -125"
+        },
+        {
+          "id": "C",
+          "text": "It has no solution, either"
+        },
+        {
+          "id": "D",
+          "text": "You have to test the solution twice"
+        }
+      ],
+      "answer": "A",
+      "category": "AT35: Equations with roots",
+      "explanation": "Different numbers have different cubes, so nothing false can come in."
+    },
+    {
+      "id": "at36-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`(3 + \\sqrt{x})^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9 + x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9 + 6\\sqrt{x} + x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9 + 3\\sqrt{x} + x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6 + x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT36: Two roots, and other powers",
+      "explanation": "The middle term is twice the product."
+    },
+    {
+      "id": "at36-q2",
+      "type": "multiple-choice",
+      "prompt": "How many solutions does $`x^{2/3} = 16`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "B",
+      "category": "AT36: Two roots, and other powers",
+      "explanation": "There's a square in it. They're 64 and -64."
+    },
+    {
+      "id": "at36-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you write $`u`$ for in $`x + 3\\sqrt{x} - 10 = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\sqrt{x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AT36: Two roots, and other powers",
+      "explanation": "Then $`x`$ is $`u^2`$."
+    },
+    {
+      "id": "at36-q4",
+      "type": "multiple-choice",
+      "prompt": "An equation has two roots and a number. How often do you usually have to square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once"
+        },
+        {
+          "id": "B",
+          "text": "Four times"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "Twice"
+        }
+      ],
+      "answer": "D",
+      "category": "AT36: Two roots, and other powers",
+      "explanation": "After the first time, one root is still there."
     }
   ]
 }

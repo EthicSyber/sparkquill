@@ -49,6 +49,7 @@ TOPICS = (
     Topic("coordinates", "Endless coordinates", "Midpoints, slopes and circles on a grid, and points that slide, flip, turn and grow.", "math"),
     Topic("functions", "Endless functions", "Values, domain and range, graphs that move, one function after another, and the way back.", "math"),
     Topic("complex", "Endless complex numbers", "Add, multiply and divide with i, powers of i, equations, sizes and turns.", "math"),
+    Topic("rational", "Endless zeros and fractions", "Zeros, inequalities, fractions with letters, asymptotes and equations with roots.", "math"),
 )
 
 
@@ -1410,6 +1411,94 @@ def _cx_turn(rng: Rng) -> Made:
                     f"The turn is a multiplication by {_f(by)}.")
 
 
+def _zf_remainder(rng: Rng) -> Made:
+    a, p, q, r = _nonzero(rng, -3, 3), _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), rng.int(-9, 9)
+    row = [1, p + a, q + (p + a) * a, r + (q + (p + a) * a) * a]
+    return _whole(f"What's the remainder when you divide this polynomial by {_f(_poly(1, -a))}?", _poly(1, p, q, r), row[3], [-a ** 3 + p * a * a - q * a + r, r, row[2]],
+                  f"It's the value at {_f(str(a))}. The bottom row of the synthetic division is {', '.join(map(str, row))}.")
+
+
+def _zf_others(rng: Rng) -> Made:
+    a, b = _pair_of(rng, -6, 6)
+    known = rng.pick([n for n in (1, 2, -1, -2, 3, -3) if n not in (a, b)])
+    s, p = a + b, a * b
+    return _roots(f"One zero of this polynomial is {_f(str(known))}. What are the other two? Write them like x = 1 or x = 2.", _poly(1, -s - known, p + s * known, -p * known), (a, 1), (b, 1),
+                  [((-a, 1), (-b, 1)), ((a, 1), (-b, 1)), ((-a, 1), (b, 1)), ((known, 1), (b, 1))],
+                  f"Divide by {_f(_poly(1, -known))}. That leaves {_f(f'{_poly(1, -s, p)} = {_bracket(1, -a)}{_bracket(1, -b)}')}.")
+
+
+def _zf_sign(rng: Rng) -> Made:
+    low = rng.int(-9, 6)
+    high = low + rng.int(2, 9)
+    inside, closed = rng.int(0, 1) == 1, rng.int(0, 1) == 1
+    less, more = ("\\le", "\\ge") if closed else ("<", ">")
+
+    def between(a: int, b: int) -> str:
+        return f"{a} {less} x {less} {b}"
+
+    def around(a: int, b: int) -> str:
+        return f"x {less} {a} \\text{{ or }} x {more} {b}"
+
+    show, other = (between, around) if inside else (around, between)
+    plain = show(low, high).replace("\\le", "<=").replace("\\ge", ">=").replace("\\text{ or }", "or")
+    return _math("Solve the inequality. Write it like 1 < x < 2 or like x < 1 or x > 2.", f"{_poly(1, -low - high, low * high)} {less if inside else more} 0", show(low, high), plain,
+                 [other(low, high), show(-high, -low) if low + high else show(low, high + 1), f"x {less} {high}", show(low - 1, high)],
+                 f"The zeros are {_f(str(low))} and {_f(str(high))}. The parabola opens upward, so it's below the axis between them, and above it on both sides.")
+
+
+def _zf_add(rng: Rng) -> Made:
+    a, b = _pair_of(rng, -6, 6)
+    p, q = rng.int(1, 6), rng.int(1, 6)
+    both = f"{_bracket(1, -a)}{_bracket(1, -b)}"
+
+    def show(m: int, n: int) -> str:
+        return f"\\frac{{{_poly(m, n)}}}{{{both}}}"
+
+    def times(k: int, zero: int) -> str:
+        return _poly(1, -zero) if k == 1 else f"{k}{_bracket(1, -zero)}"
+
+    n = -p * b - q * a
+    plain = f"({_poly(p + q, n)})/({both})"
+    return _math("Write this as a single fraction.", f"\\frac{{{p}}}{{{_poly(1, -a)}}} + \\frac{{{q}}}{{{_poly(1, -b)}}}", show(p + q, n), plain,
+                 [f"\\frac{{{p + q}}}{{{both}}}", show(p + q, -n) if n else show(p + q, p), show(p + q, n + 1), show(p + q, n - 1), show(p + q + 1, n)],
+                 f"The numerators become {_f(times(p, b))} and {_f(times(q, a))}. Together that's {_f(_poly(p + q, n))}.", "simplest")
+
+
+def _zf_solve(rng: Rng) -> Made:
+    b, d = _pair_of(rng, -6, 6)
+    x = rng.pick([n for n in range(-9, 10) if n not in (0, b, d)])
+    k = rng.int(1, 3)
+    p, q = k * (x - b), k * (x - d)
+    return _x_is("Solve for x. Write your answer as x = ...", f"\\frac{{{p}}}{{{_poly(1, -b)}}} = \\frac{{{q}}}{{{_poly(1, -d)}}}", x, 1, [(-x, 1), (b, 1), (d, 1)],
+                 f"Multiply crosswise: {_f(f'{p}{_bracket(1, -d)} = {q}{_bracket(1, -b)}')}. That gives {_f(f'{p - q}x = {p * d - q * b}')}, and {_f(str(x))} makes no denominator 0.")
+
+
+def _zf_level(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(1, 5), _nonzero(rng, -9, 9)
+    if a * d == b * c:
+        d += 1 if d + 1 else 2
+    square = rng.int(0, 1) == 1
+    top, low = (_poly(a, 0, b), _poly(c, d, 0)) if square else (_poly(a, b), _poly(c, d))
+    near = [(c, a), (-a, c), (b, d), (a + c, c), (a + 2 * c, c), (a + 3 * c, c)]
+    return _math("Which horizontal asymptote does the graph have? Write it as y = ...", f"y = \\frac{{{top}}}{{{low}}}", f"y = {_frac(a, c)}", f"y = {_slash(a, c)}", [f"y = {_frac(*w)}" for w in near],
+                 f"The degrees are the same, so only the leading coefficients count: {_f(f'{a}')} over {_f(f'{c}')}.")
+
+
+def _zf_break(rng: Rng) -> Made:
+    a, b = _pair_of(rng, -8, 8)
+    return _x_is("Which vertical asymptote does the graph have? Write it as x = ...", f"y = \\frac{{{_poly(1, -a)}}}{{{_poly(1, -a - b, a * b)}}}", b, 1, [(a, 1), (-b, 1), (-a, 1)],
+                 f"The denominator is {_f(f'{_bracket(1, -a)}{_bracket(1, -b)}')}. The factor {_f(_poly(1, -a))} cancels, so there's only a hole at {_f(str(a))}.")
+
+
+def _zf_root(rng: Rng) -> Made:
+    m, b = rng.int(2, 7), _nonzero(rng, -5, 6)
+    x = m + b
+    other, a = b + 1 - m, m * m - x
+    inside = _poly(1, a)
+    return _x_is("Solve for x. Write your answer as x = ...", f"\\sqrt{{{inside}}} = {_poly(1, -b)}", x, 1, [(other, 1), (-x, 1), (x + m, 1)],
+                 f"Square both sides: {_f(f'{inside} = {_bracket(1, -b)}^2')}. That gives {_f(str(x))} and {_f(str(other))}. For {_f(str(other))}, the right side is {_f(str(other - b))}, and a root is never negative.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -1549,6 +1638,14 @@ KINDS: dict[str, Kind] = {
     "cx-solve": Kind("complex", "Quadratic equations", "intermediate", _cx_solve),
     "cx-size": Kind("complex", "The complex plane", "entry", _cx_size),
     "cx-turn": Kind("complex", "The complex plane", "intermediate", _cx_turn),
+    "zf-remainder": Kind("rational", "Dividing", "entry", _zf_remainder),
+    "zf-others": Kind("rational", "Finding zeros", "intermediate", _zf_others),
+    "zf-sign": Kind("rational", "Inequalities", "intermediate", _zf_sign),
+    "zf-add": Kind("rational", "Adding fractions", "intermediate", _zf_add),
+    "zf-solve": Kind("rational", "Equations with fractions", "intermediate", _zf_solve),
+    "zf-level": Kind("rational", "Asymptotes", "entry", _zf_level),
+    "zf-break": Kind("rational", "Asymptotes", "intermediate", _zf_break),
+    "zf-root": Kind("rational", "Equations with roots", "intermediate", _zf_root),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

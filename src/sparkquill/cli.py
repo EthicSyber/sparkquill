@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Sequence
@@ -949,8 +950,13 @@ def run(argv: Sequence[str] | None = None) -> int:
         argv = ["math", *options, *(["--", *line] if line else [])]
     args = parser.parse_args(argv)
     try:
-        return int(args.fn(args) or 0)
+        code = int(args.fn(args) or 0)
+        sys.stdout.flush()
+        return code
     except SparkQuillError as err:
         return _err(err)
+    except BrokenPipeError:  # `sparkquill math ... | head`: nobody reads the rest
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
     except KeyboardInterrupt:
         return 130

@@ -897,6 +897,10 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+asymptotes((x^2 - 9)/(x^2 + 5x + 6)) | asymptotes(1/(x^2 + 1)) | asymptotes((x^2 + 1)/(x - 1)) | asymptotes((x^3 + 1)/(x - 1)) | asymptotes(x/x) | asymptotes(1/(1/x)) | asymptotes(x^2 + 1) | asymptotes(0/(x - 1))
+asymptotes(1/x + 1/(x + 1)) | asymptotes(1/(x^2 - 2)) | asymptotes(1/(x^3 + x + 1)) | asymptotes(x^-2 + 3) | asymptotes(sqrt(x)/x) | asymptotes(a/x) | asymptotes(1/(x - x)) | asymptotes((x - 1)/(x - 1)^2) | asymptotes(x*(x^2 - 3)/((x^2 - 3)(x + 1)))
+(x^2 - 1)/(x - 1) = x + 1 | 1/x = 1/x | 1/x + 1/(x + 1) = 5/6 | x/(x - 2) = 2/(x - 2) | x/(x + 1) = 1 | sqrt(x) = sqrt(x) | tan(x) = tan(x) | 1/(x - 1) <= 1/(x - 1) | 1/(x - 1) + x > 1/(x - 1) | 1/(x^3 + x + 1) > 2
+1/(x^2 - 2) > 0 | sqrt(x) + 1/x >= 0 | (x - 1)/(x + 3) >= 2/(x + 1) | 3/(2x - 1/2) = x/0.5 | x^(2/3) - x^(1/3) - 2 = 0 | sqrt(x) - x^(1/4) - 2 = 0 | x^(1/2) = x^(1/3) | 5x + 6 = x^2
 zeros(x^2 + 9) | zeros(x^2 = 6x - 9) | zeros(2x^2 + 2x + 1) | zeros(x^2 + x + 1) | zeros(x^4 - 16) | zeros(x^3 + 5) | zeros(x^4 + 1) | zeros(x^4 - 5) | zeros(x^4 + x^2 - 6)
 zeros(x^4 + 3x^2 + 1) | zeros(x^4 + x^2 + 7) | zeros((x - 1)^2*(x^2 + 1)^3) | zeros(x^5 = 3) | zeros(t^2 + 2t + 5, t) | zeros(5) | zeros(0) | zeros(1/x) | zeros(x^2 > 3) | zeros(3x + 5)
 sqrt(-12) | 1/2 + sqrt(-3) | isqrt(3) | 2isqrt(12) | xsqrt(x) | (1 + i)^8 | (5 + 10i)/(3 + 4i) | x*sqrt(-3)

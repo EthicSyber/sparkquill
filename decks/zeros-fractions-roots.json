@@ -1,0 +1,514 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "zeros-fractions-roots",
+  "title": "Zeros, Fractions and Roots",
+  "description": "Find every zero, calculate with fractions that have letters below the line, follow a graph to its asymptotes, and solve equations with roots. You type every answer, and it's compared as math.",
+  "tags": [
+    "algebra-2"
+  ],
+  "questions": [
+    {
+      "id": "count-degree",
+      "type": "command",
+      "prompt": "How many complex zeros does $`x^7 - 4x^2 + 1`$ have, if each one counts as often as it should?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Counting zeros",
+      "difficulty": "entry",
+      "explanation": "It's the degree."
+    },
+    {
+      "id": "count-double",
+      "type": "command",
+      "prompt": "How often does the zero -3 count in $`(x + 3)^4 (x - 1)`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Counting zeros",
+      "difficulty": "entry",
+      "explanation": "The factor $`x + 3`$ is there four times."
+    },
+    {
+      "id": "count-real",
+      "type": "command",
+      "prompt": "A polynomial of degree 8 has real coefficients, and exactly four of its zeros aren't real. How many real zeros does it have, counted as often as they should?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Counting zeros",
+      "difficulty": "intermediate",
+      "explanation": "All zeros together make 8."
+    },
+    {
+      "id": "count-turns",
+      "type": "command",
+      "prompt": "A curve that belongs to a polynomial turns 5 times. Which degree does it have at least?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Counting zeros",
+      "difficulty": "intermediate",
+      "explanation": "A polynomial of degree $`n`$ turns at most $`n - 1`$ times."
+    },
+    {
+      "id": "divide-plain",
+      "type": "command",
+      "prompt": "Divide $`x^3 - 2x^2 - 5x + 6`$ by $`x - 3`$.",
+      "accept": [
+        "x^2 + x - 2"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "The bottom row is 1, 1, -2, 0."
+    },
+    {
+      "id": "divide-gap",
+      "type": "command",
+      "prompt": "Divide $`x^3 + 8`$ by $`x + 2`$.",
+      "accept": [
+        "x^2 - 2x + 4"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "The first row is 1, 0, 0, 8, and -2 stands on the left."
+    },
+    {
+      "id": "divide-rest",
+      "type": "command",
+      "prompt": "What's the remainder when you divide $`2x^3 - x + 4`$ by $`x - 2`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's the value at 2: $`16 - 2 + 4`$."
+    },
+    {
+      "id": "divide-letter",
+      "type": "command",
+      "prompt": "$`x + 1`$ is a factor of $`x^3 + kx^2 - 2x - 6`$. What is $`k`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "At -1, the value is $`-1 + k + 2 - 6 = k - 5`$, and it has to be 0."
+    },
+    {
+      "id": "find-three",
+      "type": "command",
+      "prompt": "Find every zero of $`x^3 - 2x^2 + 9x - 18`$, complex ones included. Write them as x = ... or x = ..., and so on.",
+      "accept": [
+        "x = 2 or x = 3i or x = -3i"
+      ],
+      "match": "math",
+      "category": "Finding zeros",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 2)(x^2 + 9)`$"
+    },
+    {
+      "id": "find-hidden",
+      "type": "command",
+      "prompt": "Find every zero of $`x^4 - 13x^2 + 36`$. Write them as x = ... or x = ..., and so on.",
+      "accept": [
+        "x = 2 or x = -2 or x = 3 or x = -3"
+      ],
+      "match": "math",
+      "category": "Finding zeros",
+      "difficulty": "intermediate",
+      "explanation": "With $`u = x^2`$, it's $`u^2 - 13u + 36 = (u - 4)(u - 9)`$."
+    },
+    {
+      "id": "find-pair",
+      "type": "command",
+      "prompt": "Find every zero of $`x^3 - 3x^2 + 7x - 5`$, complex ones included. Write them as x = ... or x = ..., and so on.",
+      "accept": [
+        "x = 1 or x = 1 + 2i or x = 1 - 2i"
+      ],
+      "match": "math",
+      "category": "Finding zeros",
+      "difficulty": "advanced",
+      "explanation": "1 works. What's left is $`x^2 - 2x + 5`$."
+    },
+    {
+      "id": "order-front",
+      "type": "command",
+      "prompt": "A parabola has the zeros 1 and 5, and it goes through $`(0, 10)`$. Which polynomial is it? Write it as a product.",
+      "accept": [
+        "2(x - 1)(x - 5)"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Polynomials to order",
+      "difficulty": "intermediate",
+      "explanation": "$`a \\cdot (-1) \\cdot (-5) = 10`$, so $`a = 2`$."
+    },
+    {
+      "id": "order-double",
+      "type": "command",
+      "prompt": "A polynomial of degree 3 has the leading coefficient 1. Its graph touches the x-axis at 4, and crosses it at 0. Which polynomial is it? Write it as a product.",
+      "accept": [
+        "x(x - 4)^2"
+      ],
+      "match": "math",
+      "form": "factored",
+      "category": "Polynomials to order",
+      "difficulty": "intermediate",
+      "explanation": "Touching means that the zero counts twice."
+    },
+    {
+      "id": "order-real",
+      "type": "command",
+      "prompt": "A polynomial of degree 2 has real coefficients, the zero $`4 - i`$, and the leading coefficient 1. Multiply it out.",
+      "accept": [
+        "x^2 - 8x + 17"
+      ],
+      "match": "math",
+      "form": "expanded",
+      "category": "Polynomials to order",
+      "difficulty": "advanced",
+      "explanation": "The sum of the zeros is 8, and the product is $`16 + 1`$."
+    },
+    {
+      "id": "sign-between",
+      "type": "command",
+      "prompt": "Solve $`x^2 - x - 6 < 0`$. Write it like 1 < x < 5.",
+      "accept": [
+        "-2 < x < 3"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "entry",
+      "explanation": "The zeros are -2 and 3, and at 0 the value is negative."
+    },
+    {
+      "id": "sign-outside",
+      "type": "command",
+      "prompt": "Solve $`x^2 > 49`$. Write it like x < 1 or x > 5.",
+      "accept": [
+        "x < -7 or x > 7"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "intermediate",
+      "explanation": "At 0 it isn't true, so the part in the middle doesn't belong to it."
+    },
+    {
+      "id": "sign-three",
+      "type": "command",
+      "prompt": "Solve $`x^3 > 9x`$. Write it like 1 < x < 5 or x > 7.",
+      "accept": [
+        "-3 < x < 0 or x > 3"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "advanced",
+      "explanation": "$`x(x - 3)(x + 3) > 0`$. The signs are -, +, -, +."
+    },
+    {
+      "id": "sign-fraction",
+      "type": "command",
+      "prompt": "Solve $`\\frac{x - 5}{x + 1} \\le 0`$. Write it like 1 < x < 5, with <= where it belongs.",
+      "accept": [
+        "-1 < x <= 5"
+      ],
+      "match": "math",
+      "category": "Inequalities",
+      "difficulty": "intermediate",
+      "explanation": "5 is a zero and counts. At -1 there's no value."
+    },
+    {
+      "id": "add-plain",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{3}{x} - \\frac{2}{x^2}`$. Write it as a single fraction, as short as possible.",
+      "accept": [
+        "(3x - 2)/x^2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding fractions",
+      "difficulty": "entry",
+      "explanation": "The smallest common denominator is $`x^2`$."
+    },
+    {
+      "id": "add-two",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{4}{x - 3} - \\frac{4}{x + 1}`$. Write it as a single fraction, as short as possible.",
+      "accept": [
+        "16/((x - 3)(x + 1))"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`4(x + 1) - 4(x - 3) = 16`$"
+    },
+    {
+      "id": "add-cancel",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{x}{x - 4} - \\frac{16}{x^2 - 4x}`$. Write it as a single fraction, as short as possible.",
+      "accept": [
+        "(x + 4)/x"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding fractions",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{x^2 - 16}{x(x - 4)}`$, and $`x - 4`$ cancels."
+    },
+    {
+      "id": "add-turned",
+      "type": "command",
+      "prompt": "Calculate $`\\frac{x}{x - 7} + \\frac{7}{7 - x}`$, as short as possible.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Adding fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`7 - x = -(x - 7)`$, so it's $`\\frac{x - 7}{x - 7}`$."
+    },
+    {
+      "id": "nested-one",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{1 - \\frac{5}{x}}{1 + \\frac{5}{x}}`$.",
+      "accept": [
+        "(x - 5)/(x + 5)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in fractions",
+      "difficulty": "intermediate",
+      "explanation": "Multiply above and below by $`x`$."
+    },
+    {
+      "id": "nested-square",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{\\frac{1}{x} - \\frac{1}{4}}{x - 4}`$.",
+      "accept": [
+        "-1/(4x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in fractions",
+      "difficulty": "advanced",
+      "explanation": "Times $`4x`$, above and below: $`\\frac{4 - x}{4x(x - 4)}`$."
+    },
+    {
+      "id": "below-cross",
+      "type": "command",
+      "prompt": "Solve $`\\frac{6}{x + 2} = \\frac{3}{x}`$. Write it as x = ...",
+      "accept": [
+        "x = 2"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "entry",
+      "explanation": "$`6x = 3(x + 2)`$"
+    },
+    {
+      "id": "below-two",
+      "type": "command",
+      "prompt": "Solve $`\\frac{12}{x} = x + 1`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 3 or x = -4"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 + x - 12 = (x - 3)(x + 4)`$"
+    },
+    {
+      "id": "below-false",
+      "type": "command",
+      "prompt": "Solve $`\\frac{x + 1}{x - 4} = \\frac{5}{x - 4}`$. If there's no solution, write no solution.",
+      "accept": [
+        "no solution"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "intermediate",
+      "explanation": "You get 4, and 4 makes the denominators 0."
+    },
+    {
+      "id": "below-one-false",
+      "type": "command",
+      "prompt": "Solve $`\\frac{x^2}{x - 2} = \\frac{4}{x - 2}`$. Write it as x = ...",
+      "accept": [
+        "x = -2"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 = 4`$ gives 2 and -2, and 2 is forbidden."
+    },
+    {
+      "id": "work-together",
+      "type": "command",
+      "prompt": "One machine needs 12 hours for a job, another one 6. How many hours do both need together?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{12} + \\frac{1}{6} = \\frac{1}{4}`$"
+    },
+    {
+      "id": "work-speed",
+      "type": "command",
+      "prompt": "A trip is 300 km. If you were 25 km/h faster, it would take one hour less. How fast are you, in km/h?",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Equations with fractions",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{300}{x} - \\frac{300}{x + 25} = 1`$, and $`75 \\cdot 100 = 300 \\cdot 25`$."
+    },
+    {
+      "id": "far-upright",
+      "type": "command",
+      "prompt": "Which vertical asymptote does $`y = \\frac{x + 2}{x - 6}`$ have? Write it as x = ...",
+      "accept": [
+        "x = 6"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "entry",
+      "explanation": "The denominator is 0 there, and the numerator isn't."
+    },
+    {
+      "id": "far-level",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does $`y = \\frac{6x - 5}{2x + 9}`$ have? Write it as y = ...",
+      "accept": [
+        "y = 3"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "entry",
+      "explanation": "The degrees are the same, so it's $`\\frac{6}{2}`$."
+    },
+    {
+      "id": "far-low",
+      "type": "command",
+      "prompt": "Which horizontal asymptote does $`y = \\frac{8x}{x^2 + 3}`$ have? Write it as y = ...",
+      "accept": [
+        "y = 0"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "intermediate",
+      "explanation": "The degree below is higher."
+    },
+    {
+      "id": "far-slant",
+      "type": "command",
+      "prompt": "Which slant asymptote does $`y = \\frac{x^2 - 2x + 5}{x + 1}`$ have? Write it as y = ...",
+      "accept": [
+        "y = x - 3"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "advanced",
+      "explanation": "Divide: $`x - 3 + \\frac{8}{x + 1}`$."
+    },
+    {
+      "id": "far-hole",
+      "type": "command",
+      "prompt": "Where does the graph of $`y = \\frac{x^2 - 25}{x - 5}`$ have a hole? Write the point.",
+      "accept": [
+        "(5, 10)"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "intermediate",
+      "explanation": "Everywhere else it's $`x + 5`$."
+    },
+    {
+      "id": "far-only",
+      "type": "command",
+      "prompt": "Which vertical asymptote does $`y = \\frac{x - 3}{x^2 - 9}`$ have? Write it as x = ...",
+      "accept": [
+        "x = -3"
+      ],
+      "match": "math",
+      "category": "Asymptotes",
+      "difficulty": "advanced",
+      "explanation": "$`x - 3`$ cancels, so there's only a hole at 3."
+    },
+    {
+      "id": "root-false",
+      "type": "command",
+      "prompt": "Solve $`\\sqrt{x + 12} = x`$. Write it as x = ...",
+      "accept": [
+        "x = 4"
+      ],
+      "match": "math",
+      "category": "Equations with roots",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - x - 12 = (x - 4)(x + 3)`$, but -3 isn't a root."
+    },
+    {
+      "id": "root-first",
+      "type": "command",
+      "prompt": "Solve $`\\sqrt{2x - 1} + 3 = 8`$. Write it as x = ...",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Equations with roots",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 1 = 25`$"
+    },
+    {
+      "id": "root-two",
+      "type": "command",
+      "prompt": "Solve $`\\sqrt{x + 9} - \\sqrt{x} = 1`$. Write it as x = ...",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Equations with roots",
+      "difficulty": "advanced",
+      "explanation": "$`x + 9 = 1 + 2\\sqrt{x} + x`$, so $`\\sqrt{x} = 4`$."
+    },
+    {
+      "id": "root-power",
+      "type": "command",
+      "prompt": "Solve $`x^{2/3} = 25`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 125 or x = -125"
+      ],
+      "match": "math",
+      "category": "Equations with roots",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt[3]{x}`$ is 5 or -5."
+    },
+    {
+      "id": "root-hidden",
+      "type": "command",
+      "prompt": "Solve $`x - 7\\sqrt{x} + 10 = 0`$. Write both solutions, as x = ... or x = ...",
+      "accept": [
+        "x = 4 or x = 25"
+      ],
+      "match": "math",
+      "category": "Equations with roots",
+      "difficulty": "advanced",
+      "explanation": "With $`u = \\sqrt{x}`$, it's $`(u - 2)(u - 5) = 0`$."
+    }
+  ]
+}

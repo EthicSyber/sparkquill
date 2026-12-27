@@ -181,6 +181,31 @@
       }
     },
     {
+      "line": "asymptotes((2x + 1)/(x - 3))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{2x + 1}{x - 3}\\right)",
+        "text": "x = 3, y = 2",
+        "tex": "x = 3,\\; y = 2",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x - 3 = 0",
+            "tex": "x - 3 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = 3",
+            "tex": "x = 3"
+          },
+          {
+            "say": "The degrees are the same, so far out only the two leading coefficients count.",
+            "text": "y = 2",
+            "tex": "y = 2"
+          }
+        ]
+      }
+    },
+    {
       "line": "zeros(x^2 - 4x + 13)",
       "result": {
         "typed": "\\operatorname{zeros}\\left(x^{2} - 4x + 13\\right)",
@@ -1446,6 +1471,822 @@
       }
     },
     {
+      "line": "asymptotes((x^2 - 9)/(x^2 + 5x + 6))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x^{2} - 9}{x^{2} + 5x + 6}\\right)",
+        "text": "x = -2, y = 1",
+        "tex": "x = -2,\\; y = 1",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = (x - 3)/(x + 2)",
+            "tex": "y = \\frac{x - 3}{x + 2}"
+          },
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x + 2 = 0",
+            "tex": "x + 2 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = -2",
+            "tex": "x = -2"
+          },
+          {
+            "say": "The degrees are the same, so far out only the two leading coefficients count.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "note": "The graph has a hole at (-3, 6)."
+      }
+    },
+    {
+      "line": "asymptotes(1/(x^2 + 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{1}{x^{2} + 1}\\right)",
+        "text": "y = 0",
+        "tex": "y = 0",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x^2 + 1 = 0",
+            "tex": "x^{2} + 1 = 0"
+          },
+          {
+            "say": "It never is, so there is no vertical asymptote."
+          },
+          {
+            "say": "The denominator has the higher degree, so far out the fraction gets close to 0.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes((x^2 + 1)/(x - 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x^{2} + 1}{x - 1}\\right)",
+        "text": "x = 1, y = x + 1",
+        "tex": "x = 1,\\; y = x + 1",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x - 1 = 0",
+            "tex": "x - 1 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "Divide the polynomials. Far out, the remainder over the denominator gets close to 0.",
+            "text": "y = x + 1",
+            "tex": "y = x + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes((x^3 + 1)/(x - 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x^{3} + 1}{x - 1}\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x - 1 = 0",
+            "tex": "x - 1 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "Divide the polynomials. Far out, the remainder over the denominator gets close to 0.",
+            "text": "y = x^2 + x + 1",
+            "tex": "y = x^{2} + x + 1"
+          }
+        ],
+        "note": "Far out, the graph gets close to the curve y = x^2 + x + 1, which is no line."
+      }
+    },
+    {
+      "line": "asymptotes(x/x)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x}{x}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "note": "The graph has a hole at (0, 1)."
+      }
+    },
+    {
+      "line": "asymptotes(1/(1/x))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{1}{\\frac{1}{x}}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = x",
+            "tex": "y = x"
+          }
+        ],
+        "note": "The graph has a hole at (0, 0)."
+      }
+    },
+    {
+      "line": "asymptotes(x^2 + 1)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(x^{2} + 1\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "note": "This is a polynomial, and the graph of one has no asymptote."
+      }
+    },
+    {
+      "line": "asymptotes(0/(x - 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{0}{x - 1}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "note": "The graph has a hole at (1, 0)."
+      }
+    },
+    {
+      "line": "asymptotes(1/x + 1/(x + 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{1}{x} + \\frac{1}{x + 1}\\right)",
+        "text": "x = -1, x = 0, y = 0",
+        "tex": "x = -1,\\; x = 0,\\; y = 0",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x^2 + x = 0",
+            "tex": "x^{2} + x = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = -1 or x = 0",
+            "tex": "x = -1 \\text{ or } x = 0"
+          },
+          {
+            "say": "The denominator has the higher degree, so far out the fraction gets close to 0.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(1/(x^2 - 2))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{1}{x^{2} - 2}\\right)",
+        "text": "x = -sqrt(2), x = sqrt(2), y = 0",
+        "tex": "x = -\\sqrt{2},\\; x = \\sqrt{2},\\; y = 0",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x^2 - 2 = 0",
+            "tex": "x^{2} - 2 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = -sqrt(2) or x = sqrt(2)",
+            "tex": "x = -\\sqrt{2} \\text{ or } x = \\sqrt{2}"
+          },
+          {
+            "say": "The denominator has the higher degree, so far out the fraction gets close to 0.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(1/(x^3 + x + 1))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{1}{x^{3} + x + 1}\\right)",
+        "text": "x = -0.6823278038, y = 0",
+        "tex": "x = -0.6823278038,\\; y = 0",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x^3 + x + 1 = 0",
+            "tex": "x^{3} + x + 1 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = -0.6823278038",
+            "tex": "x = -0.6823278038"
+          },
+          {
+            "say": "The denominator has the higher degree, so far out the fraction gets close to 0.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(x^-2 + 3)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(x^{-2} + 3\\right)",
+        "text": "x = 0, y = 3",
+        "tex": "x = 0,\\; y = 3",
+        "steps": [
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x^2 = 0",
+            "tex": "x^{2} = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "The degrees are the same, so far out only the two leading coefficients count.",
+            "text": "y = 3",
+            "tex": "y = 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(sqrt(x)/x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Asymptotes are found for a fraction of two polynomials.",
+        "hint": "An example: asymptotes((2x + 1)/(x - 3))."
+      }
+    },
+    {
+      "line": "asymptotes(a/x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Asymptotes are found for one letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "asymptotes(1/(x - x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "asymptotes((x - 1)/(x - 1)^2)",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x - 1}{\\left(x - 1\\right)^{2}}\\right)",
+        "text": "x = 1, y = 0",
+        "tex": "x = 1,\\; y = 0",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = 1/(x - 1)",
+            "tex": "y = \\frac{1}{x - 1}"
+          },
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x - 1 = 0",
+            "tex": "x - 1 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "The denominator has the higher degree, so far out the fraction gets close to 0.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "asymptotes(x*(x^2 - 3)/((x^2 - 3)(x + 1)))",
+      "result": {
+        "typed": "\\operatorname{asymptotes}\\left(\\frac{x \\left(x^{2} - 3\\right)}{\\left(x^{2} - 3\\right) \\left(x + 1\\right)}\\right)",
+        "text": "x = -1, y = 1",
+        "tex": "x = -1,\\; y = 1",
+        "steps": [
+          {
+            "say": "Factor above and below, and cancel what's the same.",
+            "text": "y = x/(x + 1)",
+            "tex": "y = \\frac{x}{x + 1}"
+          },
+          {
+            "say": "Where is the denominator 0?",
+            "text": "x + 1 = 0",
+            "tex": "x + 1 = 0"
+          },
+          {
+            "say": "The numerator isn't 0 there, so there's a vertical asymptote in every such place.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          },
+          {
+            "say": "The degrees are the same, so far out only the two leading coefficients count.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "note": "The graph has holes at (-sqrt(3), 3/2 + sqrt(3)/2) and (sqrt(3), 3/2 - sqrt(3)/2)."
+      }
+    },
+    {
+      "line": "(x^2 - 1)/(x - 1) = x + 1",
+      "result": {
+        "typed": "\\frac{x^{2} - 1}{x - 1} = x + 1",
+        "text": "x != 1",
+        "tex": "x \\ne 1",
+        "steps": [
+          {
+            "say": "x can't be 1, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, x - 1.",
+            "text": "x^2 - 1 = x^2 - 1",
+            "tex": "x^{2} - 1 = x^{2} - 1"
+          },
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/x = 1/x",
+      "result": {
+        "typed": "\\frac{1}{x} = \\frac{1}{x}",
+        "text": "x != 0",
+        "tex": "x \\ne 0",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/x + 1/(x + 1) = 5/6",
+      "result": {
+        "typed": "\\frac{1}{x} + \\frac{1}{x + 1} = \\frac{5}{6}",
+        "text": "x = -3/5 or x = 2",
+        "tex": "x = -\\frac{3}{5} \\text{ or } x = 2",
+        "decimal": "-0.6, 2",
+        "steps": [
+          {
+            "say": "x can't be -1 or 0, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, 6x*(x + 1).",
+            "text": "12x + 6 = 5x^2 + 5x",
+            "tex": "12x + 6 = 5x^{2} + 5x"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "5x^2 - 7x - 6 = 0",
+            "tex": "5x^{2} - 7x - 6 = 0"
+          },
+          {
+            "say": "Two numbers with the product 5*(-6) = -30 and the sum -7: -10 and 3. Split the middle term with them.",
+            "text": "5x^2 - 10x + 3x - 6 = 0",
+            "tex": "5x^{2} - 10x + 3x - 6 = 0"
+          },
+          {
+            "say": "Take out what each pair shares.",
+            "text": "5x*(x - 2) + 3(x - 2) = 0",
+            "tex": "5x \\left(x - 2\\right) + 3 \\left(x - 2\\right) = 0"
+          },
+          {
+            "say": "Both parts have x - 2, so take it out.",
+            "text": "(x - 2)(5x + 3) = 0",
+            "tex": "\\left(x - 2\\right) \\left(5x + 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or 5x + 3 = 0",
+            "tex": "x - 2 = 0 \\text{ or } 5x + 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x/(x - 2) = 2/(x - 2)",
+      "result": {
+        "typed": "\\frac{x}{x - 2} = \\frac{2}{x - 2}",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "x can't be 2, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, x - 2.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "x = 2 makes a denominator 0, so it is left out."
+          }
+        ]
+      }
+    },
+    {
+      "line": "x/(x + 1) = 1",
+      "result": {
+        "typed": "\\frac{x}{x + 1} = 1",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "x can't be -1, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, x + 1.",
+            "text": "x = x + 1",
+            "tex": "x = x + 1"
+          },
+          {
+            "say": "Every x cancels out.",
+            "text": "-1 = 0",
+            "tex": "-1 = 0"
+          },
+          {
+            "say": "What is left is never true."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sqrt(x) = sqrt(x)",
+      "result": {
+        "typed": "\\sqrt{x} = \\sqrt{x}",
+        "text": "x >= 0",
+        "tex": "x \\ge 0",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tan(x) = tan(x)",
+      "result": {
+        "typed": "\\tan\\left(x\\right) = \\tan\\left(x\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are always equal."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/(x - 1) <= 1/(x - 1)",
+      "result": {
+        "typed": "\\frac{1}{x - 1} \\le \\frac{1}{x - 1}",
+        "text": "x != 1",
+        "tex": "x \\ne 1",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/(x - 1) + x > 1/(x - 1)",
+      "result": {
+        "typed": "\\frac{1}{x - 1} + x > \\frac{1}{x - 1}",
+        "text": "0 < x < 1 or x > 1",
+        "tex": "0 < x < 1 \\text{ or } x > 1",
+        "steps": [
+          {
+            "say": "x can't be 1, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, x - 1.",
+            "text": "x^2 - x + 1 = 1",
+            "tex": "x^{2} - x + 1 = 1"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - x = 0",
+            "tex": "x^{2} - x = 0"
+          },
+          {
+            "say": "Take out x, which is in every term.",
+            "text": "x*(x - 1) = 0",
+            "tex": "x \\left(x - 1\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x = 0 or x - 1 = 0",
+            "tex": "x = 0 \\text{ or } x - 1 = 0"
+          },
+          {
+            "say": "x = 1 makes a denominator 0, so it is left out."
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/(x^3 + x + 1) > 2",
+      "result": {
+        "typed": "\\frac{1}{x^{3} + x + 1} > 2",
+        "text": "-0.6823278038 < x < -0.4238537991",
+        "tex": "-0.6823278038 < x < -0.4238537991",
+        "steps": [
+          {
+            "say": "x can't be -0.6823278038, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, x^3 + x + 1.",
+            "text": "1 = 2x^3 + 2x + 2",
+            "tex": "1 = 2x^{3} + 2x + 2"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "2x^3 + 2x + 1 = 0",
+            "tex": "2x^{3} + 2x + 1 = 0"
+          },
+          {
+            "say": "There is no short exact answer, so the solutions are found as decimals."
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "1/(x^2 - 2) > 0",
+      "result": {
+        "typed": "\\frac{1}{x^{2} - 2} > 0",
+        "text": "x < -sqrt(2) or x > sqrt(2)",
+        "tex": "x < -\\sqrt{2} \\text{ or } x > \\sqrt{2}"
+      }
+    },
+    {
+      "line": "sqrt(x) + 1/x >= 0",
+      "result": {
+        "typed": "\\sqrt{x} + \\frac{1}{x} \\ge 0",
+        "text": "x > 0",
+        "tex": "x > 0"
+      }
+    },
+    {
+      "line": "(x - 1)/(x + 3) >= 2/(x + 1)",
+      "result": {
+        "typed": "\\frac{x - 1}{x + 3} \\ge \\frac{2}{x + 1}",
+        "text": "x < -3 or 1 - 2sqrt(2) <= x < -1 or x >= 1 + 2sqrt(2)",
+        "tex": "x < -3 \\text{ or } 1 - 2 \\sqrt{2} \\le x < -1 \\text{ or } x \\ge 1 + 2 \\sqrt{2}",
+        "steps": [
+          {
+            "say": "x can't be -3 or -1, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, (x + 1)(x + 3).",
+            "text": "x^2 - 1 = 2x + 6",
+            "tex": "x^{2} - 1 = 2x + 6"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 2x - 7 = 0",
+            "tex": "x^{2} - 2x - 7 = 0"
+          },
+          {
+            "say": "Use the quadratic formula.",
+            "text": "x = (-b ± sqrt(b^2 - 4a*c))/(2a)",
+            "tex": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4a c}}{2a}"
+          },
+          {
+            "say": "Here a = 1, b = -2 and c = -7, so b^2 - 4ac = 32."
+          },
+          {
+            "say": "Put the numbers in.",
+            "text": "x = (2 ± sqrt(32))/2",
+            "tex": "x = \\frac{2 \\pm \\sqrt{32}}{2}"
+          },
+          {
+            "say": "Divide both parts, and make the root as simple as you can.",
+            "text": "x = 1 ± 2sqrt(2)",
+            "tex": "x = 1 \\pm 2 \\sqrt{2}"
+          },
+          {
+            "say": "The two sides are equal there. Between those points, one side stays larger, so test one number in each part."
+          }
+        ]
+      }
+    },
+    {
+      "line": "3/(2x - 1/2) = x/0.5",
+      "result": {
+        "typed": "\\frac{3}{2x - \\frac{1}{2}} = \\frac{x}{0.5}",
+        "text": "x = -3/4 or x = 1",
+        "tex": "x = -\\frac{3}{4} \\text{ or } x = 1",
+        "decimal": "-0.75, 1",
+        "steps": [
+          {
+            "say": "x can't be 1/4, because a denominator would be 0."
+          },
+          {
+            "say": "Multiply both sides by the common denominator, 4x - 1.",
+            "text": "6 = 8x^2 - 2x",
+            "tex": "6 = 8x^{2} - 2x"
+          },
+          {
+            "say": "Bring everything to one side.",
+            "text": "8x^2 - 2x - 6 = 0",
+            "tex": "8x^{2} - 2x - 6 = 0"
+          },
+          {
+            "say": "Take out 2, which is in every term.",
+            "text": "2(4x^2 - x - 3) = 0",
+            "tex": "2 \\left(4x^{2} - x - 3\\right) = 0"
+          },
+          {
+            "say": "Two numbers with the product 4*(-3) = -12 and the sum -1: -4 and 3. Split the middle term with them.",
+            "text": "2(4x^2 - 4x + 3x - 3) = 0",
+            "tex": "2 \\left(4x^{2} - 4x + 3x - 3\\right) = 0"
+          },
+          {
+            "say": "Take out what each pair shares.",
+            "text": "2(4x*(x - 1) + 3(x - 1)) = 0",
+            "tex": "2 \\left(4x \\left(x - 1\\right) + 3 \\left(x - 1\\right)\\right) = 0"
+          },
+          {
+            "say": "Both parts have x - 1, so take it out.",
+            "text": "2(x - 1)(4x + 3) = 0",
+            "tex": "2 \\left(x - 1\\right) \\left(4x + 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 1 = 0 or 4x + 3 = 0",
+            "tex": "x - 1 = 0 \\text{ or } 4x + 3 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^(2/3) - x^(1/3) - 2 = 0",
+      "result": {
+        "typed": "x^{\\frac{2}{3}} - x^{\\frac{1}{3}} - 2 = 0",
+        "text": "x = -1 or x = 8",
+        "tex": "x = -1 \\text{ or } x = 8",
+        "steps": [
+          {
+            "say": "Write u for cbrt(x).",
+            "text": "u^2 - u - 2 = 0",
+            "tex": "u^{2} - u - 2 = 0"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "cbrt(x) = -1",
+            "tex": "\\sqrt[3]{x} = -1"
+          },
+          {
+            "say": "Raise both sides to the power 3.",
+            "text": "x = -1",
+            "tex": "x = -1"
+          },
+          {
+            "say": "u = 2, so:",
+            "text": "cbrt(x) = 2",
+            "tex": "\\sqrt[3]{x} = 2"
+          },
+          {
+            "say": "Raise both sides to the power 3.",
+            "text": "x = 8",
+            "tex": "x = 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sqrt(x) - x^(1/4) - 2 = 0",
+      "result": {
+        "typed": "\\sqrt{x} - x^{\\frac{1}{4}} - 2 = 0",
+        "text": "x = 16",
+        "tex": "x = 16",
+        "steps": [
+          {
+            "say": "Write u for x^(1/4).",
+            "text": "u^2 - u - 2 = 0",
+            "tex": "u^{2} - u - 2 = 0"
+          },
+          {
+            "say": "u = -1, so:",
+            "text": "x^(1/4) = -1",
+            "tex": "x^{\\frac{1}{4}} = -1"
+          },
+          {
+            "say": "An even root is never negative, so no real number works."
+          },
+          {
+            "say": "u = 2, so:",
+            "text": "x^(1/4) = 2",
+            "tex": "x^{\\frac{1}{4}} = 2"
+          },
+          {
+            "say": "Raise both sides to the power 4.",
+            "text": "x = 16",
+            "tex": "x = 16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "x^(1/2) = x^(1/3)",
+      "result": {
+        "typed": "x^{\\frac{1}{2}} = x^{\\frac{1}{3}}",
+        "text": "x = 0 or x = 1",
+        "tex": "x = 0 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "Write u for x^(1/6).",
+            "text": "u^3 - u^2 = 0",
+            "tex": "u^{3} - u^{2} = 0"
+          },
+          {
+            "say": "u = 0, so:",
+            "text": "x^(1/6) = 0",
+            "tex": "x^{\\frac{1}{6}} = 0"
+          },
+          {
+            "say": "Raise both sides to the power 6.",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "u = 1, so:",
+            "text": "x^(1/6) = 1",
+            "tex": "x^{\\frac{1}{6}} = 1"
+          },
+          {
+            "say": "Raise both sides to the power 6.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "5x + 6 = x^2",
+      "result": {
+        "typed": "5x + 6 = x^{2}",
+        "text": "x = -1 or x = 6",
+        "tex": "x = -1 \\text{ or } x = 6",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 5x - 6 = 0",
+            "tex": "x^{2} - 5x - 6 = 0"
+          },
+          {
+            "say": "Two numbers with the product -6 and the sum -5: -6 and 1.",
+            "text": "(x + 1)(x - 6) = 0",
+            "tex": "\\left(x + 1\\right) \\left(x - 6\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x + 1 = 0 or x - 6 = 0",
+            "tex": "x + 1 = 0 \\text{ or } x - 6 = 0"
+          }
+        ]
+      }
+    },
+    {
       "line": "zeros(x^2 + 9)",
       "result": {
         "typed": "\\operatorname{zeros}\\left(x^{2} + 9\\right)",
@@ -2400,14 +3241,15 @@
         "tex": "\\text{no solution}",
         "steps": [
           {
-            "say": "Bring everything to one side, over one denominator.",
-            "text": "1/x = 0",
-            "tex": "\\frac{1}{x} = 0"
+            "say": "x can't be 0, because a denominator would be 0."
           },
           {
-            "say": "A fraction is zero when its top is zero.",
+            "say": "Multiply both sides by the common denominator, x.",
             "text": "1 = 0",
             "tex": "1 = 0"
+          },
+          {
+            "say": "What is left is never true."
           }
         ]
       }
@@ -2904,9 +3746,7 @@
         "tex": "\\text{all real numbers}",
         "steps": [
           {
-            "say": "Subtract 2x from both sides.",
-            "text": "0 <= 0",
-            "tex": "0 \\le 0"
+            "say": "Both sides are always equal."
           }
         ]
       }
@@ -5839,19 +6679,30 @@
         "tex": "x = 3",
         "steps": [
           {
-            "say": "Bring everything to one side, over one denominator.",
-            "text": "x - 3 = 0",
-            "tex": "x - 3 = 0"
+            "say": "x can't be 2, because a denominator would be 0."
           },
           {
-            "say": "A fraction is zero when its top is zero.",
-            "text": "x - 3 = 0",
-            "tex": "x - 3 = 0"
+            "say": "Multiply both sides by the common denominator, x - 2.",
+            "text": "x^2 - 4 = 5x - 10",
+            "tex": "x^{2} - 4 = 5x - 10"
           },
           {
-            "say": "Get x on its own.",
-            "text": "x = 3",
-            "tex": "x = 3"
+            "say": "Bring everything to one side.",
+            "text": "x^2 - 5x + 6 = 0",
+            "tex": "x^{2} - 5x + 6 = 0"
+          },
+          {
+            "say": "Two numbers with the product 6 and the sum -5: -3 and -2.",
+            "text": "(x - 2)(x - 3) = 0",
+            "tex": "\\left(x - 2\\right) \\left(x - 3\\right) = 0"
+          },
+          {
+            "say": "A product is zero when one of its factors is zero.",
+            "text": "x - 2 = 0 or x - 3 = 0",
+            "tex": "x - 2 = 0 \\text{ or } x - 3 = 0"
+          },
+          {
+            "say": "x = 2 makes a denominator 0, so it is left out."
           }
         ]
       }

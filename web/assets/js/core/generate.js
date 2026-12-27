@@ -1148,14 +1148,14 @@ function factorSquares(rng) {
 const FIND_ALL = 'Solve for x. Give every solution, like x = 1 or x = 2.';
 
 /** An equation with two solutions, the smaller one first. */
-function roots(tex, pair, wrong, why) {
+function roots(tex, pair, wrong, why, ask = FIND_ALL) {
   const show = (both, make, word) => {
     const [low, high] = [...both].sort((p, q) => p[0] / p[1] - q[0] / q[1]);
     return `x = ${make(...low)}${word}x = ${make(...high)}`;
   };
   const word = '\\text{ or }';
   return math(
-    FIND_ALL,
+    ask,
     tex,
     show(pair, frac, word),
     show(pair, slash, ' or '),
@@ -2098,6 +2098,151 @@ function cxTurn(rng) {
   );
 }
 
+function zfRemainder(rng) {
+  const [a, p, q] = [nonzero(rng, -3, 3), nonzero(rng, -4, 4), nonzero(rng, -6, 6)];
+  const r = rng.int(-9, 9);
+  const row = [1, p + a, q + (p + a) * a];
+  row.push(r + row[2] * a);
+  return whole(
+    `What's the remainder when you divide this polynomial by ${f(poly([1, -a]))}?`,
+    poly([1, p, q, r]),
+    row[3],
+    [-(a ** 3) + p * a * a - q * a + r, r, row[2]],
+    `It's the value at ${f(a)}. The bottom row of the synthetic division is ${row.join(', ')}.`,
+  );
+}
+
+function zfOthers(rng) {
+  const [a, b] = pairOf(rng, -6, 6);
+  const known = rng.pick([1, 2, -1, -2, 3, -3].filter((n) => n !== a && n !== b));
+  const [s, p] = [a + b, a * b];
+  const both = (m, n) => [
+    [m, 1],
+    [n, 1],
+  ];
+  return roots(
+    poly([1, -s - known, p + s * known, -p * known]),
+    both(a, b),
+    [both(-a, -b), both(a, -b), both(-a, b), both(known, b)],
+    `Divide by ${f(poly([1, -known]))}. That leaves ${f(`${poly([1, -s, p])} = ${bracket(1, -a)}${bracket(1, -b)}`)}.`,
+    `One zero of this polynomial is ${f(known)}. What are the other two? Write them like x = 1 or x = 2.`,
+  );
+}
+
+function zfSign(rng) {
+  const low = rng.int(-9, 6);
+  const high = low + rng.int(2, 9);
+  const [isInside, isClosed] = [rng.int(0, 1) === 1, rng.int(0, 1) === 1];
+  const [less, more] = isClosed ? ['\\le', '\\ge'] : ['<', '>'];
+  const between = (a, b) => `${a} ${less} x ${less} ${b}`;
+  const around = (a, b) => `x ${less} ${a} \\text{ or } x ${more} ${b}`;
+  const [show, other] = isInside ? [between, around] : [around, between];
+  const plain = show(low, high).replaceAll('\\le', '<=').replaceAll('\\ge', '>=').replaceAll('\\text{ or }', 'or');
+  return math(
+    'Solve the inequality. Write it like 1 < x < 2 or like x < 1 or x > 2.',
+    `${poly([1, -low - high, low * high])} ${isInside ? less : more} 0`,
+    show(low, high),
+    plain,
+    [other(low, high), low + high ? show(-high, -low) : show(low, high + 1), `x ${less} ${high}`, show(low - 1, high)],
+    `The zeros are ${f(low)} and ${f(high)}. The parabola opens upward, so it's below the axis between them, and above it on both sides.`,
+  );
+}
+
+function zfAdd(rng) {
+  const [a, b] = pairOf(rng, -6, 6);
+  const [p, q] = [rng.int(1, 6), rng.int(1, 6)];
+  const both = `${bracket(1, -a)}${bracket(1, -b)}`;
+  const show = (m, n) => `\\frac{${poly([m, n])}}{${both}}`;
+  const times = (k, zero) => (k === 1 ? poly([1, -zero]) : `${k}${bracket(1, -zero)}`);
+  const n = -p * b - q * a;
+  return math(
+    'Write this as a single fraction.',
+    `\\frac{${p}}{${poly([1, -a])}} + \\frac{${q}}{${poly([1, -b])}}`,
+    show(p + q, n),
+    `(${poly([p + q, n])})/(${both})`,
+    [`\\frac{${p + q}}{${both}}`, n ? show(p + q, -n) : show(p + q, p), show(p + q, n + 1), show(p + q, n - 1), show(p + q + 1, n)],
+    `The numerators become ${f(times(p, b))} and ${f(times(q, a))}. Together that's ${f(poly([p + q, n]))}.`,
+    'simplest',
+  );
+}
+
+function zfSolve(rng) {
+  const [b, d] = pairOf(rng, -6, 6);
+  const x = rng.pick(Array.from({ length: 19 }, (_, i) => i - 9).filter((n) => n && n !== b && n !== d));
+  const k = rng.int(1, 3);
+  const [p, q] = [k * (x - b), k * (x - d)];
+  return xIs(
+    'Solve for x. Write your answer as x = ...',
+    `\\frac{${p}}{${poly([1, -b])}} = \\frac{${q}}{${poly([1, -d])}}`,
+    x,
+    1,
+    [
+      [-x, 1],
+      [b, 1],
+      [d, 1],
+    ],
+    `Multiply crosswise: ${f(`${p}${bracket(1, -d)} = ${q}${bracket(1, -b)}`)}. That gives ${f(`${p - q}x = ${p * d - q * b}`)}, and ${f(x)} makes no denominator 0.`,
+  );
+}
+
+function zfLevel(rng) {
+  const [a, b, c] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(1, 5)];
+  let d = nonzero(rng, -9, 9);
+  if (a * d === b * c) d += d + 1 ? 1 : 2;
+  const [top, low] = rng.int(0, 1) ? [poly([a, 0, b]), poly([c, d, 0])] : [poly([a, b]), poly([c, d])];
+  const near = [
+    [c, a],
+    [-a, c],
+    [b, d],
+    [a + c, c],
+    [a + 2 * c, c],
+    [a + 3 * c, c],
+  ];
+  return math(
+    'Which horizontal asymptote does the graph have? Write it as y = ...',
+    `y = \\frac{${top}}{${low}}`,
+    `y = ${frac(a, c)}`,
+    `y = ${slash(a, c)}`,
+    near.map((w) => `y = ${frac(...w)}`),
+    `The degrees are the same, so only the leading coefficients count: ${f(a)} over ${f(c)}.`,
+  );
+}
+
+function zfBreak(rng) {
+  const [a, b] = pairOf(rng, -8, 8);
+  return xIs(
+    'Which vertical asymptote does the graph have? Write it as x = ...',
+    `y = \\frac{${poly([1, -a])}}{${poly([1, -a - b, a * b])}}`,
+    b,
+    1,
+    [
+      [a, 1],
+      [-b, 1],
+      [-a, 1],
+    ],
+    `The denominator is ${f(`${bracket(1, -a)}${bracket(1, -b)}`)}. The factor ${f(poly([1, -a]))} cancels, so there's only a hole at ${f(a)}.`,
+  );
+}
+
+function zfRoot(rng) {
+  const [m, b] = [rng.int(2, 7), nonzero(rng, -5, 6)];
+  const x = m + b;
+  const other = b + 1 - m;
+  const inside = poly([1, m * m - x]);
+  return xIs(
+    'Solve for x. Write your answer as x = ...',
+    `\\sqrt{${inside}} = ${poly([1, -b])}`,
+    x,
+    1,
+    [
+      [other, 1],
+      [-x, 1],
+      [x + m, 1],
+    ],
+    `Square both sides: ${f(`${inside} = ${bracket(1, -b)}^2`)}. That gives ${f(x)} and ${f(other)}. For ${f(other)}, the right side is ${f(other - b)}, and a root is never negative.`,
+  );
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -2249,6 +2394,14 @@ export const KINDS = Object.freeze({
   'cx-solve': kind('complex', 'Quadratic equations', 'intermediate', cxSolve),
   'cx-size': kind('complex', 'The complex plane', 'entry', cxSize),
   'cx-turn': kind('complex', 'The complex plane', 'intermediate', cxTurn),
+  'zf-remainder': kind('rational', 'Dividing', 'entry', zfRemainder),
+  'zf-others': kind('rational', 'Finding zeros', 'intermediate', zfOthers),
+  'zf-sign': kind('rational', 'Inequalities', 'intermediate', zfSign),
+  'zf-add': kind('rational', 'Adding fractions', 'intermediate', zfAdd),
+  'zf-solve': kind('rational', 'Equations with fractions', 'intermediate', zfSolve),
+  'zf-level': kind('rational', 'Asymptotes', 'entry', zfLevel),
+  'zf-break': kind('rational', 'Asymptotes', 'intermediate', zfBreak),
+  'zf-root': kind('rational', 'Equations with roots', 'intermediate', zfRoot),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

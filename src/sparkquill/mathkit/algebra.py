@@ -700,6 +700,7 @@ class Solutions:
     everything: bool = False
     periodic: bool = False   # an answer has a whole number n in it
     every: bool = False   # complex numbers count as well
+    same: bool = False   # both sides are equal wherever they have a value
     complex: list[tuple[float, float]] = field(default_factory=list)   # rounded ones: real part, imaginary part
     start: str = ""   # what stood on the left when the right side was 0
     steps: list[tuple[str, tuple | None]] = field(default_factory=list)
@@ -713,6 +714,9 @@ class Solutions:
         if self.ranges is not None:
             if not self.ranges:
                 return ("word", "no solution")
+            gaps = self.gaps() if self.same else []
+            if gaps:
+                return gaps[0] if len(gaps) == 1 else ("and", *gaps)
             out = [range_tree(x, *r) for r in self.ranges]
             return out[0] if len(out) == 1 else ("or", *out)
         out = [("rel", "=", x, tree_of(e)) for e in self.exact]
@@ -721,6 +725,13 @@ class Solutions:
         if not out:
             return ("word", "no solution")
         return out[0] if len(out) == 1 else ("or", *out)
+
+    def gaps(self) -> list:
+        """``x != 2`` and so on when the ranges are all numbers but a few, else nothing."""
+        rs = self.ranges
+        if self.everything or not rs or len(rs) < 2 or rs[0][0].key != NEG_INF.key or rs[-1][1].key != "#inf" or any(a[1].key != b[0].key for a, b in zip(rs, rs[1:])):
+            return []
+        return [("rel", "!=", ("sym", self.letter), tree_of(r[1])) for r in rs[:-1]]
 
 
 def number_tree(text: str):
@@ -1005,7 +1016,7 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
             out.steps.append((f"Every {x} cancels out.", equation(d, ZERO)))
         out.everything = is_zero(d)
         if out.everything:
-            out.steps.append(("Both sides are always equal.", None))
+            _always_equal(left, right, x, out)
         else:
             out.steps.append(("What is left is never true.", None))
         return out
@@ -1020,6 +1031,21 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         inner = solve(*same, x)
         inner.steps = out.steps + inner.steps
         return inner
+    cleared = _clear_fractions(left, right, x, out)
+    if cleared:
+        a, b = cleared
+        if a.key == b.key:
+            _always_equal(left, right, x, out)
+            return out
+        inner = solve(a, b, x)
+        out.steps += inner.steps
+        for e in inner.exact:
+            if _fits(left, right, x, e):
+                out.exact.append(e)
+            else:
+                out.steps.append((f"{x} = {_by(e)} makes a denominator 0, so it is left out.", None))
+        out.rounded = [v for v in inner.rounded if _fits_float(left, right, x, v)]
+        return out
     top, low = as_fraction(f)
     if has(low, x):
         top, low = as_fraction(together(f)) if len(letters(f)) == 1 else (top, low)
@@ -1032,6 +1058,8 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
             out.exact = found
             return out
     if p and right.key != "0" and any(p[1:-1]):
+        if p[-1] < 0:  # the other side is the better one to bring it to
+            d = top = expand(neg(d))
         out.steps.append(("Bring everything to one side.", equation(d, ZERO)))
     if right.key == "0":
         out.start = left.key
@@ -1077,6 +1105,67 @@ def _in_one_place(left: Expr, right: Expr, x: str) -> tuple[Expr, Expr] | None:
     return (left, right) if counts == [1, 0] else (right, left) if counts == [0, 1] else None
 
 
+def _always_equal(left: Expr, right: Expr, x: str, out: Solutions) -> None:
+    """Both sides are the same: every number solves it, if both sides have a value there."""
+    try:
+        marks = _borders((left, right), x) if letters(add(left, right)) == [x] else []
+    except (MathDomainError, MathLimitError, MathUnsolvedError):
+        marks = []
+    if any(letters(e) for e, _ in marks):  # it repeats forever
+        marks = []
+    runs = [compile_real(side) for side in (left, right)]
+
+    def has_value(v: float) -> bool:
+        try:
+            return all(y == y for y in (run({x: v}) for run in runs))
+        except MathDomainError:
+            return False
+
+    ranges = _ranges(sorted(((e, may and _fits(left, right, x, e)) for e, may in marks), key=lambda m: evalf(m[0])), has_value)
+    if not marks or len(ranges) == 1 and ranges[0][0].key == NEG_INF.key and ranges[0][1].key == "#inf":
+        out.everything = True
+        out.steps.append(("Both sides are always equal.", None))
+        return
+    out.everything, out.same, out.ranges = False, True, ranges
+    out.steps.append(("Both sides are equal wherever they have a value.", None))
+
+
+def _clear_fractions(left: Expr, right: Expr, x: str, out: Solutions) -> tuple[Expr, Expr] | None:
+    """Both sides times the common denominator, when there is an ``x`` below a line and nothing but polynomials."""
+    if letters(sub(left, right)) != [x]:
+        return None
+    sides, common, size = [], [Q(1)], 1
+    for side in (left, right):
+        parts = []
+        for t in side.args if side.kind == "+" else (side,):
+            top, low = as_fraction(t)
+            p, q = poly_of(expand(top), x), poly_of(expand(low), x)
+            if p is None or not q or q == [0]:
+                return None
+            c, q = primitive(q)
+            p = [k / c for k in p]
+            common = primitive(poly_mul(common, poly_div(q, poly_gcd(common, q))[0]))[1]
+            for k in p:
+                size = size * k.denominator // math.gcd(size, k.denominator)
+            parts.append((p, q))
+        sides.append(parts)
+    if len(common) == 1:
+        return None
+    zeros = solve(poly_expr(common, x), ZERO, x)
+    bad = [_by(e) for e in zeros.exact] + [decimal(v) for v in zeros.rounded]
+    if bad:
+        out.steps.append((f"{x} can't be {' or '.join(bad)}, because a denominator would be 0.", None))
+    both = []
+    for parts in sides:
+        total = ZERO
+        for p, q in parts:
+            total = add(total, poly_expr([k * size for k in poly_mul(p, poly_div(common, q)[0])], x))
+        both.append(expand(total))
+    by = mul(num(size), factor(poly_expr(common, x)))
+    out.steps.append((f"Multiply both sides by the common denominator, {to_text(tree_of(by))}.", equation(*both)))
+    return both[0], both[1]
+
+
 def _fits(left: Expr, right: Expr, x: str, e: Expr) -> bool:
     if has(e, "#i"):
         return False
@@ -1085,6 +1174,13 @@ def _fits(left: Expr, right: Expr, x: str, e: Expr) -> bool:
         if letters(e):
             return True if letters(e) != ["n"] else same_value(subs(a, {"n": num(2)}), subs(b, {"n": num(2)}))
         return same_value(a, b) and not has(a, "#i")
+    except MathDomainError:
+        return False
+
+
+def _has_value(left: Expr, right: Expr, x: str, e: Expr) -> bool:
+    try:
+        return not any(has(subs(side, {x: e}), "#i") for side in (left, right))
     except MathDomainError:
         return False
 
@@ -1140,9 +1236,9 @@ def _solve_zero(f: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
             g = _map(f, lambda e: power(u, num(_ratio(e, t))) if e.kind == "^" and _ratio(e, t) else e)
         if t.kind == "^" and is_num(t.args[1]) and t.args[1].args[0].denominator > 1:
             if t.args[0].key == x:
-                q = t.args[1].args[0].denominator
-                g = expand(subs(f, {x: power(u, num(q))}))
-                g = _map(g, lambda e: e.args[0] if e.kind == "f" and e.name == "abs" and e.args[0].key == "u" else e)
+                q = math.lcm(*(e.args[1].args[0].denominator for e in walk(f) if e.kind == "^" and is_num(e.args[1]) and e.args[0].key == x))
+                g = _map(f, lambda e: power(u, num(e.args[1].args[0] * q)) if e.kind == "^" and is_num(e.args[1]) and e.args[0].key == x else e)
+                g = expand(subs(g, {x: power(u, num(q))}))
                 t = power(sym(x), num(1, q))
             elif t.args[1].key == "1/2":
                 g = _isolate_root(f, t, x, out)
@@ -1567,6 +1663,25 @@ def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
     raise MathUnsolvedError("SparkQuill has no exact method for this equation.")
 
 
+def _ranges(points: list[tuple[Expr, bool]], holds) -> list[tuple[Expr, Expr, bool, bool]]:
+    """Where ``holds`` is true. It can only change at ``points``, which say whether they count themselves."""
+    out: list = []
+    ends = [evalf(m[0]) for m in points]
+    tests = [ends[0] - 1, *((a + b) / 2 for a, b in zip(ends, ends[1:])), ends[-1] + 1] if ends else [0.7310585786]
+    for k, t in enumerate(tests):
+        low = points[k - 1] if k else (NEG_INF, False)
+        high = points[k] if k < len(points) else (INF, False)
+        if holds(t):
+            if out and out[-1][1].key == low[0].key and (out[-1][3] or low[1]):
+                a = out.pop()
+                out.append((a[0], high[0], a[2], high[1]))
+            else:
+                out.append((low[0], high[0], low[1], high[1]))
+        elif high[1] and k < len(points) and not holds(tests[k + 1]):
+            out.append((high[0], high[0], True, True))
+    return out
+
+
 def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> Solutions:
     """The ranges where ``left op right`` holds."""
     f = sub(left, right)
@@ -1574,20 +1689,22 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
     if letters(f) not in ([x], []):
         return _alone(left, right, op, x)
     out = Solutions(x, ranges=[])
+    always_equal = is_zero(expand(f))
+    if always_equal and op in ("<=", ">="):
+        _always_equal(left, right, x, out)
+        out.ranges = out.ranges or [(NEG_INF, INF, False, False)]
+        return out
 
     def holds(v: float) -> bool | None:
         try:
-            y = run({x: v})
+            y = run[0]({x: v}) - run[1]({x: v})
         except MathDomainError:
             return None
-        if y != y:
+        if y != y or always_equal:
             return None
-        if always_equal:
-            return op in ("<=", ">=")
         return y < 0 if op in ("<", "<=") else y > 0 if op in (">", ">=") else y != 0
 
-    run = compile_real(f)
-    always_equal = is_zero(expand(f))
+    run = [compile_real(side) for side in (left, right)]
     lines = linear_steps(left, right, x, op)
     if lines is not None:
         out.steps = lines
@@ -1606,23 +1723,9 @@ def solve_inequality(left: Expr, right: Expr, op: str, x: str | None = None) -> 
         if lines is None and marks:
             out.steps += [*inner.steps, ("The two sides are equal there. Between those points, one side stays larger, so test one number in each part.", None)]
     # points where f stops being defined count as borders too
-    for e in _borders(f, x):
-        marks.setdefault(e.key, (e, bool(holds(evalf(e)))))
-    points = sorted(marks.values(), key=lambda m: evalf(m[0]))
-    ends = [evalf(m[0]) for m in points]
-    tests = [ends[0] - 1, *((a + b) / 2 for a, b in zip(ends, ends[1:])), ends[-1] + 1] if ends else [0.7310585786]
-    for k, t in enumerate(tests):
-        low = points[k - 1] if k else (NEG_INF, False)
-        high = points[k] if k < len(points) else (INF, False)
-        good = holds(t)
-        if good and op in ("<=", ">=", "<", ">", "!="):
-            if out.ranges and out.ranges[-1][1].key == low[0].key and (out.ranges[-1][3] or low[1]):
-                a = out.ranges.pop()
-                out.ranges.append((a[0], high[0], a[2], high[1]))
-            else:
-                out.ranges.append((low[0], high[0], low[1], high[1]))
-        elif high[1] and k < len(points) and not holds(tests[k + 1]):
-            out.ranges.append((high[0], high[0], True, True))
+    for e, may in _borders((left, right), x):
+        marks.setdefault(e.key, (e, may and bool(holds(evalf(e))) and _has_value(left, right, x, e)))
+    out.ranges = _ranges(sorted(marks.values(), key=lambda m: evalf(m[0])), holds)
     if len(out.ranges) == 1 and out.ranges[0][0].key == NEG_INF.key and out.ranges[0][1].key == "#inf":
         out.everything = True
     return out
@@ -1661,9 +1764,10 @@ def combine(kind: str, parts: list[Solutions], x: str) -> Solutions:
     return out
 
 
-def _borders(f: Expr, x: str) -> list[Expr]:
-    out: list[Expr] = []
-    for t in walk(f):
+def _borders(sides: tuple[Expr, ...], x: str) -> list[tuple[Expr, bool]]:
+    """Where a part of the sides stops having a value, and whether it may still have one right there."""
+    out: dict[str, tuple[Expr, bool]] = {}
+    for t in (t for side in sides for t in walk(side)):
         inner = None
         if t.kind == "^" and is_num(t.args[1]) and has(t.args[0], x) and (t.args[1].args[0] < 0 or t.args[1].args[0].denominator % 2 == 0):
             inner = t.args[0]
@@ -1671,8 +1775,10 @@ def _borders(f: Expr, x: str) -> list[Expr]:
             inner = t.args[0]
         if inner is not None:
             found = solve(inner, ZERO, x)
-            out += found.exact + [num(Q(decimal(v))) for v in found.rounded]
-    return out
+            may = t.kind == "^" and t.args[1].args[0] > 0
+            for e in found.exact + [num(Q(decimal(v))) for v in found.rounded]:
+                out[e.key] = (e, may and out.get(e.key, (e, True))[1])
+    return list(out.values())
 
 
 def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = None) -> tuple[list[dict[str, Expr]], list, list[str]]:

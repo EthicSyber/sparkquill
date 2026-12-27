@@ -635,11 +635,101 @@ def _letters_in(t) -> set[str]:
 
 def _without_points(s):
     """All numbers but a few are shown as ``x != 2 and x != 5``."""
-    rs = s.ranges
-    if s.everything or not rs or len(rs) < 2 or rs[0][0].key != al.NEG_INF.key or rs[-1][1].key != "#inf" or any(a[1].key != b[0].key for a, b in zip(rs, rs[1:])):
-        return s.tree()
-    out = [("rel", "!=", ("sym", s.letter), tree_of(r[1])) for r in rs[:-1]]
-    return out[0] if len(out) == 1 else ("and", *out)
+    gaps = s.gaps()
+    return s.tree() if not gaps else gaps[0] if len(gaps) == 1 else ("and", *gaps)
+
+
+def _two_polys(t, x: str) -> tuple[list[Q], list[Q]]:
+    """A tree as one polynomial over another. Nothing is canceled, so every place without a value is still there."""
+    kind = t[0]
+    if kind in ("num", "sym"):
+        p = al.poly_of(_number(t), x)
+        return p, [Q(1)]
+    if kind == "neg":
+        top, low = _two_polys(t[1], x)
+        return [-c for c in top], low
+    if kind == "group" and len(t) == 4:
+        return _two_polys(t[3], x)
+    if kind in ("add", "mul", "div"):
+        top, low = _two_polys(t[1], x)
+        for part in t[2:]:
+            a, b = _two_polys(part, x)
+            if kind == "add":
+                more = al.poly_div(b, al.poly_gcd(low, b))[0]
+                both = al.poly_mul(low, more)
+                up, down = al.poly_mul(top, more), al.poly_mul(a, al.poly_div(both, b)[0])
+                size = max(len(up), len(down))
+                top = al.poly_of(al.poly_expr([(up[k] if k < len(up) else Q(0)) + (down[k] if k < len(down) else Q(0)) for k in range(size)], x), x)
+                low = both
+            elif kind == "mul":
+                top, low = al.poly_mul(top, a), al.poly_mul(low, b)
+            else:
+                if not any(a):
+                    raise MathDomainError("You can't divide by 0.")
+                keep = b if len(b) > 1 else [Q(1)]  # where b is 0, the whole thing has no value
+                top, low = al.poly_mul(al.poly_mul(top, b), keep), al.poly_mul(al.poly_mul(low, a), keep)
+        return top, low
+    if kind == "pow":
+        n = _number(t[2])
+        if is_int(n) and abs(_int(n)) <= 40:
+            top, low = _two_polys(t[1], x)
+            if _int(n) < 0:
+                return _two_polys(("div", ("num", "1"), ("pow", t[1], ("num", str(-_int(n))))), x)
+            up, down = [Q(1)], [Q(1)]
+            for _ in range(_int(n)):
+                up, down = al.poly_mul(up, top), al.poly_mul(down, low)
+            return up, down
+    raise MathUnsolvedError("Asymptotes are found for a fraction of two polynomials.", hint="An example: asymptotes((2x + 1)/(x - 3)).")
+
+
+def t_asymptotes(t):
+    """The lines a graph gets close to, and the holes in it."""
+    if t[0] == "call" and t[1] in BY_NAME:
+        t = tree(_call(t).value)
+    names = _letters_in(t)
+    if len(names) > 1:
+        raise MathUnsolvedError("Asymptotes are found for one letter.")
+    x = names.pop() if names else "x"
+    top, low = _two_polys(t, x)
+    shared = al.poly_gcd(top, low) if any(top) else al.primitive(low)[1]
+    c, p = al.primitive(al.poly_div(top, shared)[0])
+    d, q = al.primitive(al.poly_div(low, shared)[0])
+    c /= d
+    p, q = [k * c.numerator for k in p], [k * c.denominator for k in q]
+    f = div(al.poly_expr(p, x), al.poly_expr(q, x))
+    steps, lines, notes = [], [], []
+    if len(shared) > 1:
+        steps.append(("Factor above and below, and cancel what's the same.", al.equation(sym("y"), f)))
+        zeros = al.solve(al.poly_expr(shared, x), ZERO, x)
+        holes = [("group", "(", ")", tree_of(e), tree_of(simplify(subs(f, {x: e})))) for e in zeros.exact if not is_zero(expand(subs(al.poly_expr(q, x), {x: e})))]
+        holes += [("group", "(", ")", number_tree(decimal(v)), number_tree(decimal(evalf(f, {x: v})))) for v in zeros.rounded if abs(evalf(al.poly_expr(q, x), {x: v})) > 1e-7]
+        if holes:
+            notes.append(f"The graph has {'a hole' if len(holes) == 1 else 'holes'} at {' and '.join(to_text(h) for h in holes)}.")
+    if len(q) > 1:
+        zeros = al.solve(al.poly_expr(q, x), ZERO, x)
+        found = zeros.tree()
+        steps.append(("Where is the denominator 0?", al.equation(al.poly_expr(q, x), ZERO)))
+        if found[0] == "word":
+            steps.append(("It never is, so there is no vertical asymptote.", None))
+        else:
+            steps.append(("The numerator isn't 0 there, so there's a vertical asymptote in every such place.", found))
+            lines += found[1:] if found[0] == "or" else [found]
+        whole, _ = al.poly_div(p, q)
+        end = al.poly_expr(whole, x)
+        if len(p) < len(q):
+            say = "The denominator has the higher degree, so far out the fraction gets close to 0."
+        elif len(p) == len(q):
+            say = "The degrees are the same, so far out only the two leading coefficients count."
+        else:
+            say = "Divide the polynomials. Far out, the remainder over the denominator gets close to 0."
+        steps.append((say, al.equation(sym("y"), end)))
+        if len(whole) <= 2:
+            lines.append(al.equation(sym("y"), end))
+        else:
+            notes.append(f"Far out, the graph gets close to the curve y = {to_text(tree_of(end))}, which is no line.")
+    if not lines:
+        return Answer("none", steps, " ".join(notes or ["This is a polynomial, and the graph of one has no asymptote."]))
+    return Answer(("seq", *lines) if len(lines) > 1 else lines[0], steps, " ".join(notes))
 
 
 def t_parity(e):
@@ -1458,6 +1548,7 @@ TOOLS = (
     _t(1, "subs(expression, x = value)", "The value when a letter is replaced.", "subs(x^2 + 1, x = 3)", t_subs, 2, 9),
     _t(1, "solve(equation, letter)", "Equations, inequalities and systems, with the steps.", "solve(2x + 3 = 11)", t_solve, 1, 12),
     _t(1, "nsolve(equation, from, to)", "A solution between two points, as a decimal.", "nsolve(cos(x) = x, 0, 1)", t_nsolve, 3),
+    _t(1, "asymptotes(fraction)", "The lines a graph gets close to, and the holes in it.", "asymptotes((2x + 1)/(x - 3))", t_asymptotes, 1, 1),
     _t(1, "zeros(polynomial, letter)", "Every zero of a polynomial, complex ones included.", "zeros(x^2 - 4x + 13)", t_zeros, 1, 2),
     _t(1, "square(quadratic)", "The square completed, for a quadratic or a quadratic equation.", "square(x^2 + 6x + 5)", t_square, 1),
     _t(1, "vertex(quadratic)", "The lowest or highest point of a parabola.", "vertex(x^2 - 4x + 1)", t_vertex, 1),
@@ -1572,7 +1663,7 @@ def _call(t) -> Answer:
     count = len(t) - 2
     if not tool.least <= count <= tool.most:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
-    if tool.name in ("truth", "equiv", "domain"):
+    if tool.name in ("truth", "equiv", "domain", "asymptotes"):
         out = tool.run(*t[2:])
     else:
         out = tool.run(*(value_of(x) for x in t[2:]))

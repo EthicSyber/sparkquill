@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.36.0] - 2026-12-27
+
+### Added
+
+- **Algebra 2, unit 3: polynomials, fractions and roots**, 15 lessons, AT22 to AT36: counting zeros, what a graph does at a double zero, synthetic division, finding every zero, building a polynomial to order, inequalities, fractions with letters, equations with x below the line, work and speed, asymptotes and holes, drawing a rational function, and equations with one or two roots.
+- **Zeros, Fractions and Roots**, a deck of 41 questions with typed answers, 60 more questions in the algebra 2 lesson quiz, and ten achievements.
+- **Endless zeros and fractions**: eight kinds of questions with new numbers on every run, on the site and with `sparkquill generate rational`.
+- **`asymptotes` in the math tools** finds the vertical, horizontal and slant asymptotes of a fraction of polynomials, and the holes in its graph.
+- The math tools solve equations with several fractional powers of the same letter, such as `x^(2/3) - x^(1/3) - 2 = 0`.
+
+### Changed
+
+- For an equation with x in a denominator, the steps say which numbers x can't be, multiply by the common denominator, and name every result that isn't allowed.
+
+### Fixed
+
+- `solve((x^2 - 1)/(x - 1) = x + 1)` said "no solution". Now it says `x != 1`. When both sides are always equal, numbers where they have no value are left out of the answer, for inequalities, too.
+- An inequality could include a number where a fraction has no value, when that number is only known as a decimal.
+- `sparkquill math ... | head` no longer ends with an error message when the other program stops reading.
+
 ## [2.35.0] - 2026-12-27
 
 ### Added
@@ -2523,7 +2543,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.36.0...HEAD
+[2.36.0]: https://github.com/EthicSyber/sparkquill/compare/v2.35.0...v2.36.0
 [2.35.0]: https://github.com/EthicSyber/sparkquill/compare/v2.34.0...v2.35.0
 [2.34.0]: https://github.com/EthicSyber/sparkquill/compare/v2.33.0...v2.34.0
 [2.33.0]: https://github.com/EthicSyber/sparkquill/compare/v2.32.0...v2.33.0

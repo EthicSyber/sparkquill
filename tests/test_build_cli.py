@@ -4,6 +4,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 
 import pytest
 
@@ -19,7 +21,7 @@ from tests.conftest import FIXTURES, ROOT
 
 def test_real_repository_builds(tmp_path):
     report = build(Project(ROOT), tmp_path / "_site")
-    assert (report.decks, report.questions, report.labs) == (91, 5503, 76)
+    assert (report.decks, report.questions, report.labs) == (92, 5604, 76)
     out = report.out
     index = json.loads((out / "decks/index.json").read_text(encoding="utf-8"))
     assert [d["id"] for d in index["decks"]][:3] == ["ccna-subnetting", "ccna-switching", "ccna-routing"]
@@ -311,3 +313,13 @@ def test_console_width_survives_any_terminal(monkeypatch, columns, width):
     # Python 3.10 returns the 0 that some terminals report; textwrap then refuses to wrap.
     monkeypatch.setattr("sparkquill.tui.shutil.get_terminal_size", lambda fallback: os.terminal_size((columns, 24)))
     assert Console(io.StringIO()).width == width
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no pipes that break this way")
+def test_a_reader_that_stops_early_is_no_error():
+    p = subprocess.Popen([sys.executable, "-m", "sparkquill", "math", "solve(1/x + 1/(x+1) = 5/6)"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+    p.stdout.close()
+    assert p.stderr.read() == b""
+    p.stderr.close()
+    assert p.wait() == 141

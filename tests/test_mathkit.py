@@ -32,7 +32,8 @@ FACTS = [
     ("4^x = 8", "x = 3/2"), ("2^(2x - 1) = 8^x", "x = -1"), ("(2/3)^x = 27/8", "x = -3"), ("2^x = 4*2^x", "no solution"), ("x^(3/2)", "x*sqrt(x)"),
     ("scientific(0.00042)", "4.2*10^(-4)"), ("degree(3x^4 - x + 2)", "4"), ("degree(x^2*y + x)", "3"), ("coefficients(3x^4 - x + 2)", "[3, 0, 0, -1, 2]"), ("(x + 2)(x + 3) = x^2 + 16", "x = 2"),
     ("vertex(-x^2 + 2x + 3)", "[1, 4]"), ("discriminant(2x^2 - 4x - 1)", "24"), ("zeros(x^2 - 4x + 13)", "x = 2 - 3i or x = 2 + 3i"), ("zeros(x^4 = 16)", "x = -2 or x = 2 or x = -2i or x = 2i"),
-    ("zeros(x^4 + 4)", "x = -1 - i or x = -1 + i or x = 1 - i or x = 1 + i"), ("sqrt(-12)", "2i*sqrt(3)"), ("isqrt(3)", "i*sqrt(3)"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
+    ("asymptotes((x^2 - 9)/(x^2 + 5x + 6))", "x = -2, y = 1"), ("asymptotes((x^2 + 1)/(x - 1))", "x = 1, y = x + 1"), ("asymptotes(x^2)", "none"),
+    ("solve(x^(2/3) - x^(1/3) - 2 = 0)", "x = -1 or x = 8"), ("zeros(x^4 + 4)", "x = -1 - i or x = -1 + i or x = 1 - i or x = 1 + i"), ("sqrt(-12)", "2i*sqrt(3)"), ("isqrt(3)", "i*sqrt(3)"), ("discriminant(a*x^2 + b*x + c)", "b^2 - 4a*c"), ("square(x^2 + 2x + 5 = 0)", "no solution"),
     ("extremes(x^4 - x^2 + x)", "[-0.8846461771]"),
     ("f(x) = 2x + 1, f(3)", "7"), ("f(x) = x^2, g(x) = x + 1; f(g(2))", "9"), ("f(x) = x^2, g(x) = x + 1, g(f(2))", "5"), ("f(x) = 2x + 1, f(x) = 7", "x = 3"), ("f(x) = 2x + 1, f^-1(7)", "3"),
     ("domain((x^2 - 4)/(x - 2))", "x != 2"), ("domain(sqrt(x - 2)/(x - 5))", "2 <= x < 5 or x > 5"), ("domain(1/(x^2 + 1))", "all real numbers"), ("domain(sqrt(-1 - x^2))", "no solution"),
@@ -283,6 +284,21 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 assert judge(typed(c["text"]), asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
+        if kind.startswith("zf-"):
+            line = [typed(tex) for tex in re.findall(r"\$`.+?`\$", q["prompt"])]
+            if kind == "zf-remainder":
+                solved = run(f"polydiv({line[1]}, {line[0]})").text.strip("[]").split(", ")[1]
+            elif kind == "zf-others":
+                solved = " or ".join(x for x in run(f"solve({line[1]} = 0)").text.split(" or ") if x != f"x = {line[0]}")
+            elif kind in ("zf-level", "zf-break"):
+                x, y = run(f"asymptotes({line[0].split('=')[1]})").text.split(", ")[-2:] if kind == "zf-break" else ("", run(f"asymptotes({line[0].split('=')[1]})").text.split(", ")[-1])
+                solved = y if kind == "zf-level" else x
+            else:
+                solved = run(f"together({line[0]})" if kind == "zf-add" else f"solve({line[0]})").text
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                assert judge(typed(c["text"]), asked["accept"], asked.get("form", "any")) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
         if kind.startswith("cx-"):
             line = typed(q["prompt"])
             turn = {"counterclockwise": f"i * ({line})", "clockwise": f"-i * ({line})"}.get(next(iter(re.findall(r"\w*clockwise", q["prompt"])), ""), line)
@@ -380,6 +396,26 @@ def test_large_integrals_are_not_refused(line, text):
 def test_a_shorter_fraction_names_the_forbidden_value():
     result = run("simplify((x^2 - 9)/(x^2 + 5x + 6))")
     assert result.text == "(x - 3)/(x + 2)" and "x can't be -3." in result.note
+
+
+@pytest.mark.parametrize("line, text", [
+    ("(x^2 - 1)/(x - 1) = x + 1", "x != 1"), ("1/x = 1/x", "x != 0"), ("sqrt(x) = sqrt(x)", "x >= 0"), ("x = x", "all real numbers"),
+    ("1/(x - 1) <= 1/(x - 1)", "x != 1"), ("1/(x - 1) + x > 1/(x - 1)", "0 < x < 1 or x > 1"), ("1/(x^3 + x + 1) > 2", "-0.6823278038 < x < -0.4238537991"),
+    ("x/(x - 2) = 2/(x - 2)", "no solution"),
+])
+def test_a_number_without_a_value_is_no_solution(line, text):
+    assert run(f"solve({line})").text == text
+
+
+def test_fractions_are_cleared_with_the_common_denominator():
+    steps = [say for say, _ in run("solve(x/(x - 2) = 2/(x - 2))").steps]
+    assert steps[0] == "x can't be 2, because a denominator would be 0." and steps[1].endswith("the common denominator, x - 2.")
+    assert steps[-1] == "x = 2 makes a denominator 0, so it is left out."
+
+
+def test_asymptotes_name_the_holes():
+    assert run("asymptotes((x^2 - 9)/(x^2 + 5x + 6))").note == "The graph has a hole at (-3, 6)."
+    assert "a hole" not in run("asymptotes((x - 1)/(x - 1)^2)").note
 
 
 def test_zeros_say_how_often_they_count():

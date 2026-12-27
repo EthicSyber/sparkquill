@@ -715,6 +715,7 @@ export class Solutions {
     this.everything = false;
     this.periodic = false;
     this.every = false; // complex numbers count as well
+    this.same = false; // both sides are equal wherever they have a value
     this.complex = []; // rounded ones: [real part, imaginary part]
     this.start = ''; // what stood on the left when the right side was 0
     this.steps = [];
@@ -724,6 +725,8 @@ export class Solutions {
     const x = ['sym', this.letter];
     if (this.everything) return ['word', 'all real numbers'];
     if (this.side) return ['rel', this.side[0], x, treeOf(this.side[1])];
+    const gaps = this.same ? this.gaps() : [];
+    if (gaps.length) return gaps.length === 1 ? gaps[0] : ['and', ...gaps];
     const out = this.ranges
       ? this.ranges.map((r) => rangeTree(x, ...r))
       : [
@@ -734,9 +737,16 @@ export class Solutions {
     if (!out.length) return WORD_NONE;
     return out.length === 1 ? out[0] : ['or', ...out];
   }
+
+  /** `x != 2` and so on when the ranges are all numbers but a few, else nothing. */
+  gaps() {
+    const rs = this.ranges;
+    const isWhole = !this.everything && rs?.length > 1 && rs[0][0].key === NEG_INF.key && rs.at(-1)[1].key === '#inf';
+    if (!isWhole || rs.some((r, i) => i && rs[i - 1][1].key !== r[0].key)) return [];
+    return rs.slice(0, -1).map((r) => ['rel', '!=', ['sym', this.letter], treeOf(r[1])]);
+  }
 }
 
-/** A decimal such as `-1.5` or `2e-7` as a tree. */
 /** Two decimals as `1.5 - 2i`. */
 function complexTree(re, im) {
   const size = ['mul', numberTree(decimal(Math.abs(im))), ['const', 'i']];
@@ -744,6 +754,7 @@ function complexTree(re, im) {
   return Math.abs(re) > 1e-9 * Math.abs(im) ? ['add', numberTree(decimal(re)), signed] : signed;
 }
 
+/** A decimal such as `-1.5` or `2e-7` as a tree. */
 export function numberTree(text) {
   if (text === 'undefined') return ['word', text];
   if (text[0] === '-') return ['neg', numberTree(text.slice(1))];
@@ -999,11 +1010,12 @@ export function solve(left, right, wanted = null) {
   const f = sub(left, right);
   const x = pickLetter(f, wanted);
   const out = new Solutions(x);
-  const d = expand(f);
+  let d = expand(f);
   if (!has(d, x)) {
     out.everything = isZero(d);
     if (has(f, x) && !out.everything) out.steps.push([`Every ${x} cancels out.`, equation(d, ZERO)]);
-    out.steps.push([out.everything ? 'Both sides are always equal.' : 'What is left is never true.', null]);
+    if (out.everything) alwaysEqual(left, right, x, out);
+    else out.steps.push(['What is left is never true.', null]);
     return out;
   }
   const lines = linearSteps(left, right, x);
@@ -1019,6 +1031,21 @@ export function solve(left, right, wanted = null) {
     inner.steps.unshift(...out.steps);
     return inner;
   }
+  const cleared = clearFractions(left, right, x, out);
+  if (cleared) {
+    if (cleared[0].key === cleared[1].key) {
+      alwaysEqual(left, right, x, out);
+      return out;
+    }
+    const inner = solve(...cleared, x);
+    out.steps.push(...inner.steps);
+    for (const e of inner.exact) {
+      if (fits(left, right, x, e)) out.exact.push(e);
+      else out.steps.push([`${x} = ${by(e)} makes a denominator 0, so it is left out.`, null]);
+    }
+    out.rounded = inner.rounded.filter((v) => fitsFloat(left, right, x, v));
+    return out;
+  }
   let [top, low] = asFraction(f);
   if (has(low, x)) {
     if (letters(f).length === 1) [top, low] = asFraction(together(f));
@@ -1031,7 +1058,10 @@ export function solve(left, right, wanted = null) {
     out.exact = roots;
     return out;
   }
-  if (p && right.key !== '0' && p.slice(1, -1).some((c) => c.sign)) out.steps.push(['Bring everything to one side.', equation(d, ZERO)]);
+  if (p && right.key !== '0' && p.slice(1, -1).some((c) => c.sign)) {
+    if (p.at(-1).sign < 0) d = top = expand(neg(d)); // the other side is the better one to bring it to
+    out.steps.push(['Bring everything to one side.', equation(d, ZERO)]);
+  }
   if (right.key === '0') out.start = left.key;
   const once = has(low, x) || polyOf(top, x) || coefficients(top, x) ? null : inOnePlace(left, right, x);
   for (const e of once ? undo(...once, x, out, 0) : solveZero(top, x, out, 0)) {
@@ -1042,6 +1072,86 @@ export function solve(left, right, wanted = null) {
   out.exact = sortBy(out.exact, (e) => [letters(e).length ? Infinity : evalf(e), e.key]);
   out.rounded = out.rounded.filter((v) => fitsFloat(left, right, x, v)).sort((a, b) => a - b);
   return out;
+}
+
+/** Both sides are the same: every number solves it, if both sides have a value there. */
+function alwaysEqual(left, right, x, out) {
+  let marks = [];
+  try {
+    const names = letters(add(left, right));
+    if (names.length === 1 && names[0] === x) marks = borders([left, right], x);
+  } catch (err) {
+    onlyThese(err, MathDomainError, MathLimitError, MathUnsolvedError);
+    marks = [];
+  }
+  if (marks.some(([e]) => letters(e).length)) marks = []; // it repeats forever
+  const runs = [left, right].map((side) => compileReal(side));
+  const hasValue = (v) => {
+    try {
+      return runs.every((run) => !Number.isNaN(run({ [x]: v })));
+    } catch (err) {
+      onlyThese(err, MathDomainError);
+      return false;
+    }
+  };
+  const points = marks.map(([e, may]) => [e, may && fits(left, right, x, e)]);
+  const found = rangesOf(
+    sortBy(points, (m) => evalf(m[0])),
+    hasValue,
+  );
+  out.everything = !marks.length || (found.length === 1 && found[0][0].key === NEG_INF.key && found[0][1].key === '#inf');
+  if (out.everything) {
+    out.steps.push(['Both sides are always equal.', null]);
+    return;
+  }
+  out.same = true;
+  out.ranges = found;
+  out.steps.push(['Both sides are equal wherever they have a value.', null]);
+}
+
+/** Both sides times the common denominator, when there is an `x` below a line and nothing but polynomials. */
+function clearFractions(left, right, x, out) {
+  const names = letters(sub(left, right));
+  if (names.length !== 1 || names[0] !== x) return null;
+  let common = [Q1];
+  let size = 1n;
+  const sides = [];
+  for (const side of [left, right]) {
+    const parts = [];
+    for (const t of side.kind === '+' ? side.args : [side]) {
+      const [top, low] = asFraction(t);
+      const [p, d] = [polyOf(expand(top), x), polyOf(expand(low), x)];
+      if (!p || !d || isNilPoly(d)) return null;
+      const [c, q] = primitive(d);
+      const above = p.map((k) => k.div(c));
+      common = primitive(polyMul(common, polyDiv(q, polyGcd(common, q))[0]))[1];
+      for (const k of above) size = (size * k.d) / gcdBig(size, k.d);
+      parts.push([above, q]);
+    }
+    sides.push(parts);
+  }
+  if (common.length === 1) return null;
+  const zeros = solve(polyExpr(common, x), ZERO, x);
+  const bad = [...zeros.exact.map(by), ...zeros.rounded.map((v) => decimal(v))];
+  if (bad.length) out.steps.push([`${x} can't be ${bad.join(' or ')}, because a denominator would be 0.`, null]);
+  const both = sides.map((parts) =>
+    expand(
+      parts.reduce(
+        (total, [p, q]) =>
+          add(
+            total,
+            polyExpr(
+              polyMul(p, polyDiv(common, q)[0]).map((k) => k.mul(new Q(size))),
+              x,
+            ),
+          ),
+        ZERO,
+      ),
+    ),
+  );
+  const times = mul(num(size), factor(polyExpr(common, x)));
+  out.steps.push([`Multiply both sides by the common denominator, ${toText(treeOf(times))}.`, equation(...both)]);
+  return both;
 }
 
 /** The side with the only `x` first, when there is one. */
@@ -1058,6 +1168,15 @@ function fits(left, right, x, e) {
     const names = letters(e);
     if (names.length) return names.length !== 1 || names[0] !== 'n' || sameValue(subs(a, { n: num(2) }), subs(b, { n: num(2) }));
     return sameValue(a, b) && !has(a, '#i');
+  } catch (err) {
+    onlyThese(err, MathDomainError);
+    return false;
+  }
+}
+
+function hasValueAt(left, right, x, e) {
+  try {
+    return ![left, right].some((side) => has(subs(side, { [x]: e }), '#i'));
   } catch (err) {
     onlyThese(err, MathDomainError);
     return false;
@@ -1126,9 +1245,10 @@ function solveZero(f, x, out, depth) {
       });
     } else if (isPower && !t.args[1].q.isInt) {
       if (t.args[0].key === x) {
-        const { d } = t.args[1].q;
-        g = expand(subs(f, { [x]: power(u, num(d)) }));
-        g = mapParts(g, (e) => (e.kind === 'f' && e.name === 'abs' && e.args[0].key === 'u' ? e.args[0] : e));
+        const isPiece = (e) => e.kind === '^' && isNum(e.args[1]) && e.args[0].key === x;
+        const d = [...walk(f)].filter(isPiece).reduce((all, e) => (all * e.args[1].q.d) / gcdBig(all, e.args[1].q.d), 1n);
+        g = mapParts(f, (e) => (isPiece(e) ? power(u, num(e.args[1].q.mul(new Q(d)))) : e));
+        g = expand(subs(g, { [x]: power(u, num(d)) }));
         t = power(sym(x), num(1n, d));
       } else {
         g = t.args[1].key === '1/2' ? isolateRoot(f, t, x, out) : null;
@@ -1592,25 +1712,46 @@ function undo(f, v, x, out, depth) {
 }
 
 /** The ranges where `left op right` holds. */
+/** Where `holds` is true: [low, high, low counts, high counts]. It can only change at `points`, [place, counts itself]. */
+function rangesOf(points, holds) {
+  const out = [];
+  const ends = points.map((m) => evalf(m[0]));
+  const tests = ends.length ? [ends[0] - 1, ...ends.slice(1).map((b, i) => (ends[i] + b) / 2), ends.at(-1) + 1] : [0.7310585786];
+  tests.forEach((t, k) => {
+    const low = k ? points[k - 1] : [NEG_INF, false];
+    const high = points[k] || [INF, false];
+    if (holds(t)) {
+      const last = out.at(-1);
+      if (last && last[1].key === low[0].key && (last[3] || low[1])) out[out.length - 1] = [last[0], high[0], last[2], high[1]];
+      else out.push([low[0], high[0], low[1], high[1]]);
+    } else if (high[1] && points[k] && !holds(tests[k + 1])) out.push([high[0], high[0], true, true]);
+  });
+  return out;
+}
+
 export function solveInequality(left, right, op, wanted = null) {
   const f = sub(left, right);
   const names = letters(f);
   const x = !wanted && names.includes('x') && names.includes('y') ? 'y' : pickLetter(f, wanted);
   if (names.some((n) => n !== x)) return alone(left, right, op, x);
   const out = new Solutions(x, []);
-  const run = compileReal(f);
   const closed = op === '<=' || op === '>=';
-  const alwaysEqual = isZero(expand(f));
+  const isSame = isZero(expand(f));
+  if (isSame && closed) {
+    alwaysEqual(left, right, x, out);
+    if (!out.ranges.length) out.ranges = [[NEG_INF, INF, false, false]];
+    return out;
+  }
+  const run = [left, right].map((side) => compileReal(side));
   const holds = (v) => {
     let y;
     try {
-      y = run({ [x]: v });
+      y = run[0]({ [x]: v }) - run[1]({ [x]: v });
     } catch (err) {
       onlyThese(err, MathDomainError);
       return false;
     }
-    if (Number.isNaN(y)) return false;
-    if (alwaysEqual) return closed;
+    if (Number.isNaN(y) || isSame) return false;
     if (op[0] === '<') return y < 0;
     return op[0] === '>' ? y > 0 : y !== 0;
   };
@@ -1628,19 +1769,13 @@ export function solveInequality(left, right, op, wanted = null) {
     }
   }
   // points where f stops being defined count as borders too
-  for (const e of borders(f, x)) if (!marks.has(e.key)) marks.set(e.key, [e, holds(evalf(e))]);
-  const points = sortBy([...marks.values()], (m) => evalf(m[0]));
-  const ends = points.map((m) => evalf(m[0]));
-  const tests = ends.length ? [ends[0] - 1, ...ends.slice(1).map((b, i) => (ends[i] + b) / 2), ends.at(-1) + 1] : [0.7310585786];
-  tests.forEach((t, k) => {
-    const low = k ? points[k - 1] : [NEG_INF, false];
-    const high = points[k] || [INF, false];
-    if (holds(t)) {
-      const last = out.ranges.at(-1);
-      if (last && last[1].key === low[0].key && (last[3] || low[1])) out.ranges[out.ranges.length - 1] = [last[0], high[0], last[2], high[1]];
-      else out.ranges.push([low[0], high[0], low[1], high[1]]);
-    } else if (high[1] && points[k] && !holds(tests[k + 1])) out.ranges.push([high[0], high[0], true, true]);
-  });
+  for (const [e, may] of borders([left, right], x)) {
+    if (!marks.has(e.key)) marks.set(e.key, [e, may && holds(evalf(e)) && hasValueAt(left, right, x, e)]);
+  }
+  out.ranges = rangesOf(
+    sortBy([...marks.values()], (m) => evalf(m[0])),
+    holds,
+  );
   const [only] = out.ranges;
   if (out.ranges.length === 1 && only[0].key === NEG_INF.key && only[1].key === '#inf') out.everything = true;
   return out;
@@ -1682,16 +1817,18 @@ export function combine(kind, parts, x) {
   return out;
 }
 
-function borders(f, x) {
-  const out = [];
-  for (const t of walk(f)) {
+/** Where a part of the sides stops having a value, and whether it may still have one right there. */
+function borders(sides, x) {
+  const out = new Map();
+  for (const t of sides.flatMap((side) => [...walk(side)])) {
     const [a, n] = t.args;
     const power1 = t.kind === '^' && isNum(n) && has(a, x) && (n.q.sign < 0 || n.q.d % 2n === 0n);
     if (!power1 && !(t.kind === 'f' && t.name === 'ln' && has(t, x))) continue;
     const found = solve(a, ZERO, x);
-    out.push(...found.exact, ...found.rounded.map((v) => num(Q.parse(decimal(v)))));
+    const may = t.kind === '^' && n.q.sign > 0;
+    for (const e of [...found.exact, ...found.rounded.map((v) => num(Q.parse(decimal(v))))]) out.set(e.key, [e, may && (out.get(e.key)?.[1] ?? true)]);
   }
-  return out;
+  return [...out.values()];
 }
 
 /** Values for several letters: [answers, steps, free letters]. `equations` are [left, right] pairs. */

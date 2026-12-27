@@ -559,11 +559,108 @@ function domainOf(typed) {
 
 /** All numbers but a few are shown as `x != 2 and x != 5`. */
 function withoutPoints(s) {
-  const rs = s.ranges;
-  const isWhole = !s.everything && rs?.length > 1 && rs[0][0].key === al.NEG_INF.key && rs.at(-1)[1].key === '#inf';
-  if (!isWhole || rs.some((r, i) => i && rs[i - 1][1].key !== r[0].key)) return s.tree();
-  const out = rs.slice(0, -1).map((r) => ['rel', '!=', ['sym', s.letter], treeOf(r[1])]);
-  return out.length === 1 ? out[0] : ['and', ...out];
+  const gaps = s.gaps();
+  if (!gaps.length) return s.tree();
+  return gaps.length === 1 ? gaps[0] : ['and', ...gaps];
+}
+
+const BIG_POWER = 40;
+
+const notTwoPolys = () =>
+  new MathUnsolvedError('Asymptotes are found for a fraction of two polynomials.', { hint: 'An example: asymptotes((2x + 1)/(x - 3)).' });
+
+/** A tree as one polynomial over another. Nothing is canceled, so every place without a value is still there. */
+function twoPolys(t, x) {
+  const [kind] = t;
+  const { polyMul, polyDiv, polyGcd } = al;
+  const one = [new Q(1)];
+  if (kind === 'num' || kind === 'sym') return [al.polyOf(numberOf(t), x), one];
+  if (kind === 'neg') {
+    const [top, low] = twoPolys(t[1], x);
+    return [top.map((c) => c.neg()), low];
+  }
+  if (kind === 'group' && t.length === 4) return twoPolys(t[3], x);
+  if (kind === 'add' || kind === 'mul' || kind === 'div') {
+    let [top, low] = twoPolys(t[1], x);
+    for (const part of t.slice(2)) {
+      const [a, b] = twoPolys(part, x);
+      if (kind === 'add') {
+        const more = polyDiv(b, polyGcd(low, b))[0];
+        const both = polyMul(low, more);
+        const [up, down] = [polyMul(top, more), polyMul(a, polyDiv(both, b)[0])];
+        const sum = Array.from({ length: Math.max(up.length, down.length) }, (_, k) => (up[k] ?? new Q(0)).add(down[k] ?? new Q(0)));
+        top = al.polyOf(al.polyExpr(sum, x), x);
+        low = both;
+      } else if (kind === 'mul') [top, low] = [polyMul(top, a), polyMul(low, b)];
+      else {
+        if (a.every((c) => !c.sign)) throw new MathDomainError("You can't divide by 0.");
+        const keep = b.length > 1 ? b : one; // where b is 0, the whole thing has no value
+        [top, low] = [polyMul(polyMul(top, b), keep), polyMul(polyMul(low, a), keep)];
+      }
+    }
+    return [top, low];
+  }
+  if (kind === 'pow') {
+    const n = numberOf(t[2]);
+    const k = isInt(n) ? int(n) : null;
+    if (k !== null && absBig(k) <= BIG_POWER) {
+      if (k < 0n) return twoPolys(['div', ['num', '1'], ['pow', t[1], ['num', String(-k)]]], x);
+      const [top, low] = twoPolys(t[1], x);
+      let [up, down] = [one, one];
+      for (let i = 0n; i < k; i += 1n) [up, down] = [polyMul(up, top), polyMul(down, low)];
+      return [up, down];
+    }
+  }
+  throw notTwoPolys();
+}
+
+/** The lines a graph gets close to, and the holes in it. */
+function asymptotes(typed) {
+  const t = isTool(typed) ? tree(call(typed).value) : typed;
+  const names = [...new Set(lettersIn(t))];
+  if (names.length > 1) throw new MathUnsolvedError('Asymptotes are found for one letter.');
+  const x = names[0] ?? 'x';
+  const [top, low] = twoPolys(t, x);
+  const shared = top.some((c) => c.sign) ? al.polyGcd(top, low) : al.primitive(low)[1];
+  let [c, p] = al.primitive(al.polyDiv(top, shared)[0]);
+  let [d, q] = al.primitive(al.polyDiv(low, shared)[0]);
+  c = c.div(d);
+  p = p.map((k) => k.mul(new Q(c.n)));
+  q = q.map((k) => k.mul(new Q(c.d)));
+  const below = al.polyExpr(q, x);
+  const f = div(al.polyExpr(p, x), below);
+  const y = sym('y');
+  const [steps, lines, notes] = [[], [], []];
+  if (shared.length > 1) {
+    steps.push(["Factor above and below, and cancel what's the same.", al.equation(y, f)]);
+    const zeros = al.solve(al.polyExpr(shared, x), ZERO, x);
+    const holes = [
+      ...zeros.exact.filter((e) => !isZero(expand(subs(below, { [x]: e })))).map((e) => ['group', '(', ')', treeOf(e), treeOf(simplify(subs(f, { [x]: e })))]),
+      ...zeros.rounded
+        .filter((v) => Math.abs(evalf(below, { [x]: v })) > 1e-7)
+        .map((v) => ['group', '(', ')', numberTree(decimal(v)), numberTree(decimal(evalf(f, { [x]: v })))]),
+    ];
+    if (holes.length) notes.push(`The graph has ${holes.length === 1 ? 'a hole' : 'holes'} at ${holes.map(toText).join(' and ')}.`);
+  }
+  if (q.length > 1) {
+    const found = al.solve(below, ZERO, x).tree();
+    steps.push(['Where is the denominator 0?', al.equation(below, ZERO)]);
+    if (found[0] === 'word') steps.push(['It never is, so there is no vertical asymptote.', null]);
+    else {
+      steps.push(["The numerator isn't 0 there, so there's a vertical asymptote in every such place.", found]);
+      lines.push(...(found[0] === 'or' ? found.slice(1) : [found]));
+    }
+    const [whole] = al.polyDiv(p, q);
+    const end = al.polyExpr(whole, x);
+    let words = 'Divide the polynomials. Far out, the remainder over the denominator gets close to 0.';
+    if (p.length < q.length) words = 'The denominator has the higher degree, so far out the fraction gets close to 0.';
+    else if (p.length === q.length) words = 'The degrees are the same, so far out only the two leading coefficients count.';
+    steps.push([words, al.equation(y, end)]);
+    if (whole.length <= 2) lines.push(al.equation(y, end));
+    else notes.push(`Far out, the graph gets close to the curve y = ${toText(treeOf(end))}, which is no line.`);
+  }
+  if (!lines.length) return new Answer('none', { steps, note: notes.join(' ') || 'This is a polynomial, and the graph of one has no asymptote.' });
+  return new Answer(lines.length > 1 ? ['seq', ...lines] : lines[0], { steps, note: notes.join(' ') });
 }
 
 function parity(v) {
@@ -1176,6 +1273,7 @@ const RUN = {
   },
   square: completeSquare,
   vertex,
+  asymptotes,
   zeros: zerosTool,
   discriminant,
   degree: degreeOf,
@@ -1301,7 +1399,7 @@ const RUN = {
 export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));
 export const NAMES = new Set(Object.keys(RUN));
 
-const TAKES_TREES = new Set(['truth', 'equiv', 'domain']);
+const TAKES_TREES = new Set(['truth', 'equiv', 'domain', 'asymptotes']);
 
 function call(t) {
   const [, name, ...args] = t;

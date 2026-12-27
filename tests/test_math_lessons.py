@@ -29,7 +29,8 @@ LESSONS = [page for track in TRACKS for page in sorted(track.glob("[0-9]*.md"))]
 FUNCTIONS = [p for p in LESSONS if p.parent.name == "algebra-2" and int(p.name[:2]) <= 12]
 #: So have the ones about complex numbers, in test_complex_lessons.py.
 COMPLEX = [p for p in LESSONS if p.parent.name == "algebra-2" and 13 <= int(p.name[:2]) <= 21]
-SOLVED = [p for p in LESSONS if p not in FUNCTIONS and p not in COMPLEX]
+RATIONAL = [p for p in LESSONS if p.parent.name == "algebra-2" and 22 <= int(p.name[:2]) <= 36]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS and p not in COMPLEX and p not in RATIONAL]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 

@@ -118,6 +118,15 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "asymptotes",
+    "call": "asymptotes(fraction)",
+    "topic": "Algebra",
+    "about": "The lines a graph gets close to, and the holes in it.",
+    "example": "asymptotes((2x + 1)/(x - 3))",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "zeros",
     "call": "zeros(polynomial, letter)",
     "topic": "Algebra",
