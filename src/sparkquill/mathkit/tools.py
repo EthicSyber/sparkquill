@@ -16,6 +16,7 @@ from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError,
 from . import algebra as al
 from . import conics
 from . import calculus as ca
+from . import derivatives as de
 from . import limits as li
 from . import matrix as mx
 from . import numbers as nt
@@ -1464,12 +1465,24 @@ def t_diff(e, x=None, n=ONE):
     if isinstance(x, Expr) and is_int(x):
         x, n = None, x
     name = _of(e, x)
-    k = _int(n)
-    if not 1 <= k <= 20:
-        raise MathLimitError("From 1 to 20 derivatives can be taken at once.")
-    for _ in range(k):
-        e = simplify(ca.diff(e, name))
-    return e
+    return Answer(*de.derivative(e, name, _int(n)))
+
+
+def t_implicit(e, at=None):
+    if not _two_letters(e):
+        raise MathSyntaxError("This needs an equation with x and y.", hint="An example: implicit(x^2 + y^2 = 25).")
+    return Answer(*de.implicit(e.left, e.right, None if at is None else _spot(at)))
+
+
+def _spot(at) -> tuple[Expr, Expr]:
+    p = _point(at)
+    if len(p) != 2:
+        raise MathShapeError("A point of a curve has two coordinates, such as (3, 4).")
+    return p[0], p[1]
+
+
+def t_logdiff(e):
+    return Answer(*de.through_the_log(_expr(e)))
 
 
 def t_integrate(e, x=None, a=None, b=None):
@@ -1537,12 +1550,17 @@ def t_extremes(e):
     return Answer([p for p, _, _ in found], table={"head": [x, "value", "kind"], "rows": [[to_text(tree(p)), to_text(tree(v)), k] for p, v, k in found]})
 
 
+def _touching(e, at, across: bool) -> Answer:
+    sides, steps = de.curve_line(e.left, e.right, _spot(at), across) if _two_letters(e) else de.graph_line(_expr(e), _expr(at), across)
+    return Answer(Rel("=", *sides), steps)
+
+
 def t_tangent(e, at):
-    e, at = _expr(e), _expr(at)
-    x = al.pick_letter(e)
-    m = simplify(subs(ca.diff(e, x), {x: at}))
-    y = simplify(subs(e, {x: at}))
-    return Answer(Rel("=", sym("y"), simplify(expand(add(mul(m, sub(sym(x), at)), y)))), [(f"The slope there is {m}.", None), (f"The point is ({at}, {y}).", None)])
+    return _touching(e, at, False)
+
+
+def t_normal(e, at):
+    return _touching(e, at, True)
 
 
 def _over(e, x, a, b, start, join):
@@ -2199,7 +2217,7 @@ TOOLS = (
     _t(3, "frompolar(distance, angle)", "The point with this distance from 0 in this direction.", "frompolar(2, 60°)", t_frompolar, 2),
     _t(3, "demoivre(z, power)", "A power of a complex number through its size and angle.", "demoivre(1 + i, 10)", t_demoivre, 2),
     _t(3, "roots(z, order)", "All square roots, cube roots and so on, complex ones included.", "roots(8i, 3)", t_roots, 2),
-    _t(4, "diff(expression, letter, times)", "The derivative.", "diff(x^2*sin(x))", t_diff, 1, 3),
+    _t(4, "diff(expression, letter, times)", "The derivative, rule by rule.", "diff(x^2*sin(x))", t_diff, 1, 3),
     _t(4, "integrate(expression, letter, from, to)", "An antiderivative, or the exact area between two limits.", "integrate(x*e^x)", t_integrate, 1, 4),
     _t(4, "nint(expression, from, to)", "The area as a decimal.", "nint(e^(-x^2), -inf, inf)", t_nint, 3),
     _t(4, "limit(expression, letter, value, side)", "What it gets close to.", "limit(sin(x)/x, x, 0)", t_limit, 2, 4),
@@ -2209,7 +2227,10 @@ TOOLS = (
     _t(4, "rectangles(expression, from, to, number, side)", "The area under a curve with rectangles. With n for the number, you get a formula.", "rectangles(x^2, 0, 3, 6)", t_rectangles, 4, 5),
     _t(4, "taylor(expression, at, order)", "The Taylor polynomial.", "taylor(sin(x), 0, 5)", t_taylor, 3),
     _t(4, "extremes(expression)", "Where the slope is zero: minimum, maximum or flat.", "extremes(x^3 - 3x)", t_extremes, 1),
-    _t(4, "tangent(expression, at)", "The line that touches a curve at a point.", "tangent(x^2, 3)", t_tangent, 2),
+    _t(4, "tangent(expression, at)", "The line that touches a curve at a point. For an equation in x and y, give both coordinates.", "tangent(x^2, 3)", t_tangent, 2),
+    _t(4, "normal(expression, at)", "The line that crosses a curve at a right angle.", "normal(x^2, 3)", t_normal, 2),
+    _t(4, "implicit(equation, point)", "The slope y' of a curve given by an equation with x and y.", "implicit(x^2 + y^2 = 25)", t_implicit, 1, 2),
+    _t(4, "logdiff(expression)", "The derivative by way of the logarithm, for powers and long products.", "logdiff(x^x)", t_logdiff, 1),
     _t(4, "sum(expression, letter, from, to)", "Terms added up. The end can be a letter, and a geometric series can go on to inf.", "sum(k^2, k, 1, 10)", t_sum, 4),
     _t(4, "product(expression, letter, from, to)", "Terms multiplied.", "product(k, k, 1, 6)", t_product, 4),
     _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),

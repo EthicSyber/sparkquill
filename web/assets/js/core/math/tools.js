@@ -11,6 +11,7 @@ import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxE
 import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
+import * as de from './derivatives.js';
 import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
@@ -1361,10 +1362,24 @@ function derivative(e, x, n = ONE) {
   expression(e);
   if (x && isExpr(x) && isInt(x)) [x, n] = [null, x];
   const name = x ? letter(x) : al.pickLetter(e);
-  const k = small(n);
-  if (k < 1 || k > 20) throw new MathLimitError('From 1 to 20 derivatives can be taken at once.');
-  for (let j = 0; j < k; j += 1) e = simplify(ca.diff(e, name));
-  return e;
+  return explained(de.derivative(e, name, small(n)));
+}
+
+function implicitTool(e, at) {
+  if (!isInTwo(e)) throw new MathSyntaxError('This needs an equation with x and y.', { hint: 'An example: implicit(x^2 + y^2 = 25).' });
+  return explained(de.implicit(e.left, e.right, at ? spot(at) : null));
+}
+
+function spot(at) {
+  const p = mx.vector(at);
+  if (p.length !== 2) throw new MathShapeError('A point of a curve has two coordinates, such as (3, 4).');
+  return p;
+}
+
+/** The tangent or, with `across`, the normal. */
+function touching(e, at, across) {
+  const [sides, steps] = isInTwo(e) ? de.curveLine(e.left, e.right, spot(at), across) : de.graphLine(expression(e), expression(at), across);
+  return new Answer(new Rel('=', ...sides), { steps });
 }
 
 function integrateTool(e, x, a, b) {
@@ -1407,18 +1422,6 @@ function extremesTool(e) {
     found.map((f) => f[0]),
     { table: { head: [x, 'value', 'kind'], rows: found.map(([p, v, kind]) => [say(p), say(v), kind]) } },
   );
-}
-
-function tangent(e, at) {
-  const x = al.pickLetter(expression(e));
-  const m = simplify(subs(ca.diff(e, x), { [x]: expression(at) }));
-  const y = simplify(subs(e, { [x]: at }));
-  return new Answer(new Rel('=', sym('y'), simplify(expand(add(mul(m, sub(sym(x), at)), y)))), {
-    steps: [
-      [`The slope there is ${m}.`, null],
-      [`The point is (${at}, ${y}).`, null],
-    ],
-  });
 }
 
 function over(e, x, from, to, start, join) {
@@ -1863,7 +1866,10 @@ const RUN = {
     explained(li.rectangles(expression(e), expression(a), expression(b), expression(n), side ? sideOf(side, 'left', 'middle', 'right') : 1)),
   taylor: (e, at, order) => ca.taylor(expression(e), al.pickLetter(e), expression(at), small(order)),
   extremes: extremesTool,
-  tangent,
+  tangent: (e, at) => touching(e, at, false),
+  normal: (e, at) => touching(e, at, true),
+  implicit: implicitTool,
+  logdiff: (e) => explained(de.throughTheLog(expression(e))),
   sum: sumTool,
   product: (e, x, a, b) => over(e, x, a, b, ONE, mul),
   ode: odeTool,

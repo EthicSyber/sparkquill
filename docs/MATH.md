@@ -238,6 +238,8 @@ Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `
 
 `diffquotient(x^2)` finds the slope at every place from the difference quotient, and `diffquotient(x^2, 3)` at one place. `rectangles(x^2, 0, 3, 6)` adds up 6 rectangles under a curve. A `left`, `right` or `middle` at the end says where the heights come from, and with `n` for the number, you get a formula.
 
+`diff(x^2*sin(x))` takes a derivative and names each rule on the way. `diff(x^5, x, 2)` takes the second one. `implicit(x^2 + y^2 = 25)` finds the slope of a curve that isn't a function, and with a point at the end, it gives the number: `implicit(x^2 + y^2 = 25, (3, 4))`. `tangent` and `normal` give the lines along and across a curve: `tangent(x^2, 3)`, `tangent(x^2 + y^2 = 25, (3, 4))`, `normal(x^2, 1)`. `logdiff(x^x)` takes the logarithm first.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

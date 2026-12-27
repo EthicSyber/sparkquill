@@ -634,7 +634,7 @@ export function toTex(t) {
         const x = t[i];
         const before = t[i - 1][0];
         const s = texWrap(x, 8);
-        const digit = ['num', 'mixed', 'div'].includes(x[0]) || (x[0] === 'pow' && x[1][0] === 'num');
+        const digit = ['num', 'mixed', 'div'].includes(x[0]) || /^\d/.test(s);
         const named = (before === 'call' && x[0] === 'call' && !out.endsWith(')')) || (before === 'div' && x[0] === 'div');
         if (digit || named) out += ` \\cdot ${s}`;
         else out += s[0] === '\\' || /[A-Za-z]$/.test(out) ? ` ${s}` : s;

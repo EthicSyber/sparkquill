@@ -1190,6 +1190,15 @@ x^2+3,x,a | (x^2-2)/(x-sqrt(2)),x,sqrt(2) | sin(5x)/(3x),x,0 | (1-cos(x))/x,x,0 
 sin(x)*x,x,inf | sin(1/x)/x,x,0 | sin(x+1/x)-sin(x),x,inf | 2x-ln(x),x,inf | 3e^x-e^(2x),x,inf | (x^2-4)/(x-2)^3,x,2 | 5/(x-1)^2,x,1 | ((x+h)^2*(x+h)-x^3)/h,h,0
 (1/(x+h)^2-1/x^2)/h,h,0 | (sqrt(2x+2h+1)-sqrt(2x+1))/h,h,0 | sin(x+h),h,0 | (sin(x+h)-sin(x))/h,h,0 | (a*x^2-a)/(x-1),x,1 | 1/h+x,h,0 | sqrt(x),x,0,-1 | 1/x,x,0,1
 1/(x^2-1),x,1,-1 | x/sqrt(x^2+1),x,-inf | (sqrt(x+9)-3)/x,x,0 | (sqrt(x)-2)/(x-4),x,4 | abs(x),x,-inf
+diff(x^2*sin(x)) | diff((2x + 1)/(x - 3)) | diff((x^2 + 1)^5) | diff(sin(3x^2)) | diff(e^(-x^2)) | diff(ln(x^2 + 1)) | diff(sqrt(x + sqrt(x))) | diff(x^4 - 3x^2 + 7)
+diff(1/x^3) | diff(5) | diff(x) | diff(a*x^2 + b*x + c) | diff(2^x) | diff(x^x) | diff(x*e^x*sin(x)) | diff(sin(cos(x)))
+diff(asin(x)) | diff(atan(3x)) | diff(tan(x)) | diff(log(x)) | diff(abs(x)) | diff(x^5, x, 3) | diff(sin(x), x, 4) | diff(t^2*x, t)
+diff(x^2*y, y) | diff(ln(sin(x))) | diff(sin(x)/x) | diff(x^2/(x^2 + 1), x, 2) | diff(cbrt(x)) | diff((x + 1)^2*(x - 1)^3) | diff(e^x/(1 + e^x)) | diff(a^(1/x^2))
+diff(cos((3x - 2)*tan(1 - x^2))) | diff(x, x, 21) | diff(3 = x) | tangent(x^2, 3) | tangent(sqrt(x), 4) | tangent(cbrt(x), 0) | tangent(x^2 + y^2 = 25, (3, 4)) | tangent(x^2 + y^2 = 25, (5, 0))
+tangent(x^2 + y^2 = 25, (1, 1)) | tangent(x^2 + y^2 = 25) | tangent(x^3 + y^3 = 6x*y, (3, 3)) | tangent(abs(x), 0) | normal(x^2, 1) | normal(x^2, 0) | normal(x^2 + y^2 = 25, (3, 4)) | normal(sin(x), pi/2)
+normal(cbrt(x), 0) | normal(x*y = 6, (2, 3)) | implicit(x^2 + y^2 = 25) | implicit(x^2 + y^2 = 25, (3, 4)) | implicit(x^2 + y^2 = 25, (5, 0)) | implicit(x^2 + y^2 = 25, (3, 5)) | implicit(x^3 + y^3 = 6x*y) | implicit(sin(x*y) = x)
+implicit(x = 3) | implicit(x^2 = y^2, (0, 0)) | implicit(x^2 + 1) | implicit(e^y = x) | implicit(y^5 + y = x) | implicit(x^2*y + x*y^2 = 6, (1, 2)) | implicit(sqrt(x) + sqrt(y) = 3, (4, 1)) | implicit(x^2 + z^2 = 1)
+logdiff(x^x) | logdiff(x^sin(x)) | logdiff((x + 1)^3*sqrt(x)/(x^2 + 1)) | logdiff(x^2*e^x) | logdiff(5x) | logdiff(x + 1) | logdiff(sin(x)) | logdiff((2x - 1)^4/x^3)
 """
 
 #: (typed, right, form, tolerance)

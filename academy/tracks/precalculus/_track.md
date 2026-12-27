@@ -106,4 +106,4 @@ After each lesson, take its quiz. [Endless conic sections](/decks/generate:conic
 
 ### What comes next
 
-You've reached the end of this track. Next is calculus. It takes the last lessons of unit 4, the slope at a place and the area under a curve, and finds rules that make both of them quick. You're ready for it.
+You've reached the end of this track. Next is [Calculus from the ground up](/tracks/calculus). It takes the last lessons of unit 4, the slope at a place and the area under a curve, and finds rules that make both of them quick. You're ready for it.

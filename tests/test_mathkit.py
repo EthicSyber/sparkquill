@@ -72,6 +72,10 @@ FACTS = [
     ("limit(((x + h)^2 - x^2)/h, h, 0)", "2x"), ("limit(x^2/e^x, x, inf)", "0"), ("limit((x^2 - a^2)/(x - a), x, a)", "2a"), ("limit(sqrt(4x^2 + 1)/x, x, -inf)", "-2"), ("near((x^2 - 4)/(x - 2), 2)", "4"), ("near((2x + 1)/x, inf)", "2"),
     ("bisect(x^2 - 1, 0, 2)", "1"), ("bisect(x^3 - x - 1, 1, 2, 3)", "21/16"), ("diffquotient(x^3 - 2x)", "3x^2 - 2"), ("diffquotient(sqrt(x))", "1/(2sqrt(x))"), ("diffquotient(1/(x + 1), 2)", "-1/9"),
     ("rectangles(x^2, 0, 3, 6)", "91/8"), ("rectangles(x^2, 0, 3, 3, middle)", "35/4"), ("rectangles(x^2, 0, 3, n)", "9(n + 1)(2n + 1)/(2n^2)"), ("rectangles(4 - x^2, -2, 2, 4)", "10"),
+    ("diff(x^2*sin(x))", "x^2*cos(x) + 2x*sin(x)"), ("diff((x^2 + 1)^5)", "10x*(x^2 + 1)^4"), ("diff((2x + 1)/(x - 3))", "-7/(x - 3)^2"), ("diff(e^(-x^2))", "-2x*e^(-x^2)"), ("diff(x^5, x, 3)", "60x^2"), ("diff(sqrt(x))", "1/(2sqrt(x))"),
+    ("diff(ln(x^2 + 1))", "2x/(x^2 + 1)"), ("diff(2^x)", "2^x*ln(2)"), ("diff(atan(3x))", "3/(9x^2 + 1)"), ("logdiff(x^x)", "x^x*(ln(x) + 1)"), ("implicit(x^2 + y^2 = 25)", "-x/y"), ("implicit(x^2 + y^2 = 25, (3, 4))", "-3/4"),
+    ("implicit(x^3 + y^3 = 6x*y, (3, 3))", "-1"), ("tangent(x^2, 3)", "y = 6x - 9"), ("tangent(x^2 + y^2 = 25, (3, 4))", "y = 25/4 - 3x/4"), ("tangent(x^2 + y^2 = 25, (5, 0))", "x = 5"), ("normal(x^2, 1)", "y = 3/2 - x/2"),
+    ("normal(x^2, 0)", "x = 0"), ("normal(x^2 + y^2 = 25, (3, 4))", "y = 4x/3"),
     ("eliminate(x = 2t + 1, y = t^2)", "y = (x - 1)^2/4"), ("eliminate(x = 2 + 3cos(t), y = 3sin(t) - 1)", "(x - 2)^2 + (y + 1)^2 = 9"), ("eliminate(x = t^2, y = 2t)", "x = y^2/4"), ("eliminate(x = cos(t), y = cos(2t))", "y = 2x^2 - 1"),
     ("plane((1, 0, 0), (0, 2, 0), (0, 0, 3))", "6x + 3y + 2z = 6"), ("plane((2, 1, 3), [4, 5, 2])", "4x + 5y + 2z = 19"), ("sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)", "(x - 1)^2 + y^2 + (z + 2)^2 = 9"), ("sphere((0, 0, 1), 2)", "x^2 + y^2 + (z - 1)^2 = 4"),
     ("dist((5, 4, 6), 2x + 2y + z = 9)", "5"), ("dist((3, 5), 3x + 4y = 4)", "5"), ("dist((1, 2), y = 2x)", "0"), ("line((1, 2, 3), (3, 2, 7))", "x = 2t + 1, y = 2, z = 4t + 3"), ("area((1, 0, 0), (0, 2, 0), (0, 0, 2))", "sqrt(6)"),
@@ -146,6 +150,27 @@ def test_a_limit_is_told_step_by_step():
     assert run("near(abs(x)/x, 0)").note == "There is no limit: from the left it goes to -1, and from the right it goes to 1."
     assert run("rectangles(x^2, 0, 3, n)").note == "As n grows without end, this goes to 9, the exact area."
     assert run("bisect(x^2 - 2, 1, 2)").note == "If the graph has no gap, a zero is between 1.40625 and 1.4375."
+
+
+def test_a_derivative_names_its_rules():
+    said = " ".join(step for step, _ in run("diff(x^2*sin(3x))").steps)
+    assert said.index("Product rule") < said.index("v = sin(3x), so v' = 3cos(3x)")
+    assert "Chain rule" in " ".join(step for step, _ in run("diff((x^2 + 1)^5)").steps)
+    assert "Quotient rule" in " ".join(step for step, _ in run("diff((x + 1)/(x^2 + 3))").steps)
+    assert "factor y'" in run("implicit(x^2 + y^2 = 25)").steps[0][0]
+    assert "logarithm of both sides" in run("logdiff(x^x)").steps[0][0]
+
+
+@pytest.mark.parametrize("line,words", [("implicit(x^2 + y^2 = 25, (3, 5))", "isn't on this curve"), ("implicit(x^2 + y^2 = 25, (5, 0))", "goes straight up"), ("implicit(x^2 = y^2, (0, 0))", "no single direction"),
+                                        ("implicit(x + y = y + 3)", "no y left"), ("implicit(x^2 + 1)", "needs an equation"), ("logdiff(x + 1)", "a product, a quotient or a power"), ("diff(x, x, 21)", "From 1 to 20")])
+def test_what_has_no_slope(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+def test_a_long_derivative_does_not_take_forever():
+    assert "tan" in run("diff(cos((3x - 2)*tan(1 - x^2)))").text
 
 
 @pytest.mark.parametrize("line,words", [("limit((x + 1)/(x - 2), x, 2)", "from the left it falls without end, and from the right it grows"), ("limit(floor(x), x, 2)", "to 1, and from the right it goes to 2"), ("limit(1/x, x, 0, up)", "left or right"),
@@ -652,6 +677,35 @@ def limit_answer(kind: str, prompt: str) -> str:
     return run(f"diffquotient({rule})").text
 
 
+def derivative_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about derivatives, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    maths = re.findall(r"`(.+?)`", prompt)
+    if kind in ("der-numbers", "der-gears"):
+        given = dict(part.split(" = ") for part in maths[-1].split(r", \quad "))
+        if kind == "der-gears":
+            place = maths[1].split(" = ")[1]
+            inner, outer = given["g'(" + place + ")"], given["f'(" + given["g(" + place + ")"] + ")"]
+            return run(f"({inner})*({outer})").text
+        # u and v are lines with these values and slopes at x = 0
+        u, v = (f"({given[n]} + ({given[n + chr(39)]})*x)" for n in "uv")
+        return run(f"subs(diff({u}{'/' if 'frac' in maths[0] else '*'}{v}), x = 0)").text
+    if kind == "der-circle":
+        return run(f"implicit({maths[-1]}, {maths[0]})").text
+    if kind == "der-stop":
+        return run(f"solve(diff({maths[1].split(' = ')[1]}, t) = 0)").text.split(" = ")[1]
+    rule = re.sub(r"\^\{(.+)\}", r"^(\1)", maths[-1].split(" = ")[1])
+    rule = rule if "e^(" in rule else plain(rule)
+    if kind in ("der-slope", "der-root"):
+        return run(f"subs(diff({rule}), {maths[0]})").text
+    if kind == "der-level":
+        return run(f"solve(diff({rule}) = 0)").text.split(" = ")[1]
+    if kind == "der-inverse":
+        place = run(f"solve({rule} = {maths[0].split(' = ')[1]})").text.split(" or ")[0].split(" = ")[1]
+        return run(f"1/subs(diff({rule}), x = {place})").text
+    return run(f"diff({rule}{', x, 2' if kind == 'der-second' else ''})").text
+
+
 def space_answer(kind: str, prompt: str) -> str:
     """The answer to a question about curves with a clock and about space, from the math tools."""
     from .test_trigonometry_lessons import plain
@@ -836,6 +890,15 @@ def test_generated_math_is_right(kind):
             assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
             for c in q["choices"]:
                 choice = plain(c["text"].strip("$`").replace(r"\infty", "inf"))
+                assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("der-"):
+            from .test_trigonometry_lessons import plain
+            solved = derivative_answer(kind, q["prompt"])
+            assert len({c["text"] for c in q["choices"]}) == 4 and judge(solved, asked["accept"], "any") == "right", (q["prompt"], solved)
+            for c in q["choices"]:
+                text = c["text"].strip("$`")
+                choice = re.sub(r"\^\{(.+)\}", r"^(\1)", text) if "e^{" in text else plain(text)
                 assert judge(choice, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             continue
         if kind.startswith("mat-"):

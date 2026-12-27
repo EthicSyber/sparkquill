@@ -4254,6 +4254,205 @@ function limDerivative(rng) {
   return math('What is the derivative of this function?', `f(x) = ${poly([a, b, c, d])}`, right, right, without(wrong, right), why);
 }
 
+const DERIVATIVE = 'What is the derivative of this function?';
+/** The number in front of a letter: nothing for 1, and only the sign for -1. */
+const lead = (k) => (k === 1 ? '' : k === -1 ? '-' : String(k));
+/** `-3x^4` from -3 and 4. */
+const term = (k, n) => (n === 0 ? String(k) : `${lead(k)}x${n > 1 ? `^${n}` : ''}`);
+/** `-3/x^4` in TeX, from -3 and 4. */
+const overPower = (k, n) => over(k, n === 1 ? 'x' : `x^${n}`);
+
+function derPower(rng) {
+  const [a, n, below] = [nonzero(rng, -9, 9), rng.int(2, 8), rng.int(0, 1)];
+  if (below === 0) {
+    const why = `The ${n} comes to the front, and the exponent gets 1 smaller: ${f(`${inBrackets(a)} ${DOT} ${n}${term(1, n - 1)}`)}.`;
+    const right = term(a * n, n - 1);
+    const wrong = [term(a * n, n), term(a, n - 1), term(a * n, n + 1), term(a * (n - 1), n - 1)];
+    return math(DERIVATIVE, `y = ${term(a, n)}`, right, right, without(wrong, right), why);
+  }
+  const why = `It's ${f(`${lead(a)}x^{-${n}}`)}. The ${f(-n)} comes to the front, and the exponent gets 1 smaller: ${f(-n - 1)}.`;
+  const right = overPower(-a * n, n + 1);
+  const wrong = [overPower(-a * n, n - 1), overPower(a * n, n + 1), overPower(-a * n, n), overPower(a, n + 1)];
+  return math(DERIVATIVE, `y = ${overPower(a, n)}`, right, `${-a * n}/x^${n + 1}`, without(wrong, right), why);
+}
+
+function derSlope(rng) {
+  const [a, b, c, d, p] = [rng.int(0, 2), nonzero(rng, -4, 4), rng.int(-9, 9), nonzero(rng, -9, 9), nonzero(rng, -3, 3)];
+  const right = 3 * a * p * p + 2 * b * p + c;
+  const why = `The derivative is ${f(poly([3 * a, 2 * b, c]))}. Put ${f(p)} into it.`;
+  const wrong = [a * p ** 3 + b * p * p + c * p + d, right + d, a * p * p + b * p + c, 0 - right];
+  return whole(`How steep is this curve at ${f(`x = ${p}`)}?`, `y = ${poly([a, b, c, d])}`, right, without(wrong, right), why);
+}
+
+function derLevel(rng) {
+  const [a, p, c] = [nonzero(rng, -5, 5), nonzero(rng, -9, 9), rng.int(-9, 9)];
+  const why = `Level means that the slope is 0: ${f(`${poly([2 * a, -2 * a * p])} = 0`)}.`;
+  const curve = `y = ${poly([a, -2 * a * p, c])}`;
+  return whole(`At which ${f('x')} is this curve level?`, curve, p, without([-p, 2 * p, -2 * a * p, 0], p), why);
+}
+
+function derRoot(rng) {
+  const [a, r] = [rng.int(1, 9), rng.int(2, 9)];
+  const why = `The derivative of the root is ${f(tall(1, '2\\sqrt{x}'))}. At ${f(r * r)}, the root is ${r}, so it's ${f(over(a, 2 * r))}.`;
+  const wrong = [
+    [a, r],
+    [a * r, 1],
+    [a, 2 * r * r],
+    [2 * r, a],
+  ];
+  return fractionOf(`How steep is this curve at ${f(`x = ${r * r}`)}?`, `y = ${lead(a)}\\sqrt{x}`, a, 2 * r, wrong, why);
+}
+
+function derNumbers(rng) {
+  const [u, du, dv, divide] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), nonzero(rng, -6, 6), rng.int(0, 1)];
+  const v = divide ? rng.int(2, 5) : nonzero(rng, -6, 6);
+  const [first, second] = [du * v, u * dv];
+  const [us, dus, vs, dvs] = [u, du, v, dv].map(inBrackets);
+  const given = `u = ${u}, \\quad u' = ${du}, \\quad v = ${v}, \\quad v' = ${dv}`;
+  const what = f(divide ? tall('u', 'v') : `u ${DOT} v`);
+  const ask = `These are the values and slopes of two functions at one place. What is the slope of ${what} there?`;
+  if (divide) {
+    const why = `The quotient rule: ${f(tall(`${dus} ${DOT} ${v} - ${us} ${DOT} ${dvs}`, `${v}^2`))}.`;
+    const wrong = [
+      [second - first, v * v],
+      [first + second, v * v],
+      [du, dv],
+      [first - second, v],
+    ];
+    return fractionOf(ask, given, first - second, v * v, wrong, why);
+  }
+  const why = `The product rule: ${f(`${dus} ${DOT} ${vs} + ${us} ${DOT} ${dvs}`)}.`;
+  return fractionOf(ask, given, first + second, 1, wholes(du * dv, first - second, du + dv, u * v), why);
+}
+
+/** Functions as TeX and as somebody types them, and the same for their derivatives, without the sign. */
+const SLOPES = {
+  sin: ['\\sin x', 'sin(x)', '\\cos x', 'cos(x)'],
+  cos: ['\\cos x', 'cos(x)', '\\sin x', 'sin(x)'],
+  e: ['e^x', 'e^x', 'e^x', 'e^x'],
+  ln: ['\\ln x', 'ln(x)', '', '1'],
+};
+
+function derProduct(rng) {
+  const [n, name] = [rng.int(2, 6), rng.pick(['sin', 'cos', 'e', 'ln'])];
+  const [tex, plain, other, typed] = SLOPES[name];
+  const [sign, flipped] = name === 'cos' ? ['-', '+'] : ['+', '-'];
+  const [high, low] = [term(1, n), term(1, n - 1)];
+  const isLog = name === 'ln';
+  const power = isLog ? low : high;
+  const last = power + (other && ` ${other}`);
+  const first = `${n}${low} ${tex}`;
+  const more = isLog ? ` ${f(`${high} ${DOT} ${tall(1, 'x')}`)} is ${f(low)}.` : '';
+  const why = `The product rule: first ${f(high)} changes, and then ${f(tex)}.${more}`;
+  const wrong = [first, `${first} ${flipped} ${last}`, `${low} ${tex} ${sign} ${last}`];
+  return math(DERIVATIVE, `y = ${high} ${tex}`, `${first} ${sign} ${last}`, `${n}${low}*${plain} ${sign} ${power}*${typed}`, wrong, why);
+}
+
+function derQuotient(rng) {
+  const [a, from, c, d] = [nonzero(rng, -6, 6), nonzero(rng, -9, 9), rng.int(1, 5), nonzero(rng, -9, 9)];
+  const b = a * d === from * c ? from + Math.sign(from) : from;
+  const k = a * d - b * c;
+  const bottom = `${bracket(c, d)}^2`;
+  const right = over(k, bottom);
+  const top = `${inBrackets(a)}${bracket(c, d)} - ${c}${bracket(a, b)}`;
+  const wrong = [over(-k, bottom), over(k, poly([c, d])), over(a * d + b * c, bottom), frac(a, c)];
+  const why = `The top of the quotient rule is ${f(`${top} = ${k}`)}.`;
+  return math(DERIVATIVE, `y = ${tall(poly([a, b]), poly([c, d]))}`, right, `${k}/${bottom}`, without(wrong, right), why);
+}
+
+function derBracket(rng) {
+  const [from, b, n] = [nonzero(rng, -7, 7), nonzero(rng, -9, 9), rng.int(3, 7)];
+  const a = abs(from) === 1 ? from * 8 : from;
+  const power = (k, m) => `${lead(k)}${bracket(a, b)}${m > 1 ? `^${m}` : ''}`;
+  const right = power(a * n, n - 1);
+  const why = `The outside gives ${f(power(n, n - 1))}, and the inside gives a factor ${f(a)}.`;
+  const wrong = [power(n, n - 1), power(a * n, n), power(-a * n, n - 1), power(a, n - 1)];
+  return math(DERIVATIVE, `y = ${power(1, n)}`, right, right, without(wrong, right), why);
+}
+
+function derChain(rng) {
+  const [a, b, square, name] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(0, 1), rng.pick(['sin', 'cos', 'e', 'ln'])];
+  const [inside, gear] = square ? [poly([1, 0, b]), '2x'] : [poly([a, b]), String(a)];
+  const wave = (sign, front, of, u) => `${sign}${front}\\${of}(${u})`;
+  const [tex, right, accept, wrong] = {
+    ln: () => {
+      const out = tall(gear, inside);
+      return [`\\ln(${inside})`, out, `${gear}/(${inside})`, [tall(1, inside), `-${out}`, tall(1, gear)]];
+    },
+    e: () => {
+      const [same, out] = [`e^{${inside}}`, `${gear}e^{${inside}}`];
+      return [same, out, `${gear}*e^(${inside})`, [same, `-${out}`, `e^{${gear}}`]];
+    },
+    sin: () => [wave('', '', 'sin', inside), wave('', gear, 'cos', inside), `${gear}*cos(${inside})`, [wave('', '', 'cos', inside), wave('-', gear, 'cos', inside), wave('', '', 'cos', gear)]], // prettier-ignore
+    cos: () => [wave('', '', 'cos', inside), wave('-', gear, 'sin', inside), `-${gear}*sin(${inside})`, [wave('-', '', 'sin', inside), wave('', gear, 'sin', inside), wave('-', '', 'sin', gear)]], // prettier-ignore
+  }[name]();
+  const why = `Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, ${f(gear)}.`;
+  return math(DERIVATIVE, `y = ${tex}`, right, accept, wrong, why);
+}
+
+function derGears(rng) {
+  const [p, q, m, k, n] = [rng.int(1, 5), rng.int(6, 9), nonzero(rng, -7, 7), nonzero(rng, -7, 7), nonzero(rng, -7, 7)];
+  const given = `g(${p}) = ${q}, \\quad g'(${p}) = ${n}, \\quad f'(${p}) = ${k}, \\quad f'(${q}) = ${m}`;
+  const product = `f'(${q}) ${DOT} g'(${p}) = ${inBrackets(m)} ${DOT} ${inBrackets(n)}`;
+  const why = `The inside is ${q} there, so it's ${f(product)}.`;
+  const ask = `What is the slope of ${f('f(g(x))')} at ${f(`x = ${p}`)}?`;
+  return whole(ask, given, m * n, without([k * n, m + n, m, m * q], m * n), why);
+}
+
+function derWave(rng) {
+  const [a, b] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const out = (s, c) => `${lead(c)}\\cos x${tailTerm(s, '\\sin x')}`;
+  const right = out(-b, a);
+  const why = `The sine becomes ${f('\\cos x')}, and the cosine becomes ${f('-\\sin x')}.`;
+  const accept = `${lead(a)}cos(x) ${b > 0 ? '-' : '+'} ${inFront(abs(b))}sin(x)`;
+  const curve = `y = ${lead(a)}\\sin x${tailTerm(b, '\\cos x')}`;
+  return math(DERIVATIVE, curve, right, accept, without([out(b, a), out(-b, -a), out(b, -a)], right), why);
+}
+
+function derCircle(rng) {
+  const [a, b, r] = triple(rng, 26);
+  const [x, y] = [a * rng.pick([-1, 1]), b * rng.pick([-1, 1])];
+  const radius = `The radius has the slope ${f(frac(y, x))}, and the curve is perpendicular to it.`;
+  const why = `${f(`2x + 2y ${DOT} y' = 0`)}, so ${f(`y' = -${tall('x', 'y')}`)}. ${radius}`;
+  const wrong = [
+    [x, y],
+    [-y, x],
+    [y, x],
+  ];
+  return fractionOf(`How steep is this circle at the point ${f(`(${x}, ${y})`)}?`, `x^2 + y^2 = ${r * r}`, -x, y, wrong, why);
+}
+
+function derInverse(rng) {
+  const [a, b, p] = [rng.int(1, 9), nonzero(rng, -9, 9), nonzero(rng, -3, 3)];
+  const [q, m] = [p ** 3 + a * p + b, 3 * p * p + a];
+  const why = `${f(`f(${p}) = ${q}`)}, and ${f(`f'(${p}) = ${m}`)}. The mirror turns this slope upside down.`;
+  const wrong = [
+    [m, 1],
+    [-1, m],
+    [1, 3 * q * q + a],
+    [1, p * p + a],
+  ];
+  return fractionOf(`How steep is the inverse of this function at ${f(`x = ${q}`)}?`, `f(x) = ${poly([1, 0, a, b])}`, 1, m, wrong, why);
+}
+
+function derSecond(rng) {
+  const [a, b, c, d] = [rng.int(0, 3), nonzero(rng, -5, 5), rng.int(-7, 7), rng.int(-9, 9)];
+  const [first, right] = [poly([4 * a, 3 * b, 2 * c, d]), poly([12 * a, 6 * b, 2 * c])];
+  const near = [[12 * a, 6 * b, 2 * c + d + 1], [4 * a, 3 * b, 2 * c], [24 * a, 6 * b], [12 * a, 6 * b, c + 1]]; // prettier-ignore
+  const wrong = without([first, ...near.map((p) => poly(p))], right);
+  const why = `The first derivative is ${f(first)}. Take the derivative of that once more.`;
+  return math('What is the second derivative of this function?', `f(x) = ${poly([a, b, c, d, 0])}`, right, right, wrong, why);
+}
+
+function derStop(rng) {
+  const [t, b] = [rng.int(2, 9), rng.int(1, 5)];
+  const v = 2 * b * t;
+  const rule = f(`s(t) = ${v}t - ${inFront(b)}t^2`);
+  const why = `The speed is ${f(`${v} - ${2 * b}t`)}, and it's 0 at ${f(`t = ${t}`)}.`;
+  const ask = `A car brakes. After ${f('t')} seconds, it has gone ${rule} meters. After how many seconds does it stop?`;
+  return length(ask, t, without([2 * t, v, b * t * t, t + 1], t), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -4769,6 +4968,21 @@ export const KINDS = Object.freeze({
   'lim-tangent': kind('limits', 'Slopes and areas', 'intermediate', limTangent),
   'lim-area': kind('limits', 'Slopes and areas', 'entry', limArea),
   'lim-derivative': kind('limits', 'Slopes and areas', 'intermediate', limDerivative),
+  'der-power': kind('derivatives', 'Powers', 'entry', derPower),
+  'der-slope': kind('derivatives', 'Powers', 'entry', derSlope),
+  'der-level': kind('derivatives', 'Powers', 'entry', derLevel),
+  'der-root': kind('derivatives', 'Powers', 'intermediate', derRoot),
+  'der-numbers': kind('derivatives', 'Products and quotients', 'entry', derNumbers),
+  'der-product': kind('derivatives', 'Products and quotients', 'intermediate', derProduct),
+  'der-quotient': kind('derivatives', 'Products and quotients', 'intermediate', derQuotient),
+  'der-bracket': kind('derivatives', 'Chain rule', 'intermediate', derBracket),
+  'der-chain': kind('derivatives', 'Chain rule', 'intermediate', derChain),
+  'der-gears': kind('derivatives', 'Chain rule', 'entry', derGears),
+  'der-wave': kind('derivatives', 'Waves', 'entry', derWave),
+  'der-circle': kind('derivatives', 'Curves and inverses', 'intermediate', derCircle),
+  'der-inverse': kind('derivatives', 'Curves and inverses', 'advanced', derInverse),
+  'der-second': kind('derivatives', 'Slopes of slopes', 'entry', derSecond),
+  'der-stop': kind('derivatives', 'Slopes of slopes', 'intermediate', derStop),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

@@ -19,6 +19,7 @@ INVERSE = ("asin", "acos", "atan")
 MAX_TIMES = 12    # the largest multiple of an angle that is taken apart
 MAX_ANGLES = 4    # different angles in one formula
 MAX_SIZE = 240    # characters; a longer expression isn't reduced by simplify
+MAX_SUM = 120     # terms above and below the line; more of them take too long to reduce
 
 SUMS = {
     "sin": "The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
@@ -150,6 +151,8 @@ def shorter(e: Expr) -> Expr:
     if al._size(e) > MAX_SIZE:
         return e
     top, low = _ratio(e, _smallest(e))
+    if len(top.args) + len(low.args) > MAX_SUM:
+        return e
     if _reduce(top).key == "0" and _reduce(low).key != "0":
         return ZERO
     best = e

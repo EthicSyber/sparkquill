@@ -652,7 +652,7 @@ export const TOOLS = [
     "name": "diff",
     "call": "diff(expression, letter, times)",
     "topic": "Calculus",
-    "about": "The derivative.",
+    "about": "The derivative, rule by rule.",
     "example": "diff(x^2*sin(x))",
     "least": 1,
     "most": 3
@@ -742,10 +742,37 @@ export const TOOLS = [
     "name": "tangent",
     "call": "tangent(expression, at)",
     "topic": "Calculus",
-    "about": "The line that touches a curve at a point.",
+    "about": "The line that touches a curve at a point. For an equation in x and y, give both coordinates.",
     "example": "tangent(x^2, 3)",
     "least": 2,
     "most": 2
+  },
+  {
+    "name": "normal",
+    "call": "normal(expression, at)",
+    "topic": "Calculus",
+    "about": "The line that crosses a curve at a right angle.",
+    "example": "normal(x^2, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "implicit",
+    "call": "implicit(equation, point)",
+    "topic": "Calculus",
+    "about": "The slope y' of a curve given by an equation with x and y.",
+    "example": "implicit(x^2 + y^2 = 25)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "logdiff",
+    "call": "logdiff(expression)",
+    "topic": "Calculus",
+    "about": "The derivative by way of the logarithm, for powers and long products.",
+    "example": "logdiff(x^x)",
+    "least": 1,
+    "most": 1
   },
   {
     "name": "sum",

@@ -62,6 +62,7 @@ TOPICS = (
     Topic("space", "Endless curves and space", "Points with a clock, wheels and throws, spheres, cross products and planes.", "math"),
     Topic("matrices", "Endless matrices", "Systems with three letters, products, moves, determinants, inverses and partial fractions.", "math"),
     Topic("limits", "Endless limits", "Limits at a place, from one side and far out, gaps, slopes, tangents, derivatives and areas.", "math"),
+    Topic("derivatives", "Endless derivatives", "Powers, products, quotients, chains, waves, circles, inverse functions and second derivatives.", "math"),
 )
 
 
@@ -687,7 +688,7 @@ def _fraction_add(rng: Rng) -> Made:
                             [(a - c if minus else a + c, b + d), (a - c if minus else a + c, common), (a * c, b * d)], why)
 
 
-def _over(top: int, bottom: int) -> str:
+def _over(top: int, bottom: int | str) -> str:
     """The fraction as it is, not in lowest terms."""
     return f"{'-' if top < 0 else ''}\\frac{{{abs(top)}}}{{{bottom}}}"
 
@@ -3037,6 +3038,176 @@ def _lim_derivative(rng: Rng) -> Made:
     return _math("What is the derivative of this function?", f"f(x) = {_poly(a, b, c, d)}", right, right, _without(wrong, right), why)
 
 
+DERIVATIVE = "What is the derivative of this function?"
+
+
+def _lead(k: int) -> str:
+    """The number in front of a letter: nothing for 1, and only the sign for -1."""
+    return {1: "", -1: "-"}.get(k, str(k))
+
+
+def _term(k: int, n: int) -> str:
+    """``-3x^4`` from -3 and 4."""
+    return str(k) if n == 0 else f"{_lead(k)}x" + (f"^{n}" if n > 1 else "")
+
+
+def _over_power(k: int, n: int) -> str:
+    """``-3/x^4`` in TeX, from -3 and 4."""
+    return _over(k, "x" if n == 1 else f"x^{n}")
+
+
+def _der_power(rng: Rng) -> Made:
+    a, n, below = _nonzero(rng, -9, 9), rng.int(2, 8), rng.int(0, 1)
+    if below == 0:
+        why = f"The {n} comes to the front, and the exponent gets 1 smaller: {_f(f'{_signed(a)} {DOT} {n}{_term(1, n - 1)}')}."
+        right = _term(a * n, n - 1)
+        return _math(DERIVATIVE, f"y = {_term(a, n)}", right, right, _without([_term(a * n, n), _term(a, n - 1), _term(a * n, n + 1), _term(a * (n - 1), n - 1)], right), why)
+    why = f"It's {_f(f'{_lead(a)}x^{{-{n}}}')}. The {_f(f'-{n}')} comes to the front, and the exponent gets 1 smaller: {_f(f'-{n + 1}')}."
+    right = _over_power(-a * n, n + 1)
+    wrong = [_over_power(-a * n, n - 1), _over_power(a * n, n + 1), _over_power(-a * n, n), _over_power(a, n + 1)]
+    return _math(DERIVATIVE, f"y = {_over_power(a, n)}", right, f"{-a * n}/x^{n + 1}", _without(wrong, right), why)
+
+
+def _der_slope(rng: Rng) -> Made:
+    a, b, c, d, p = rng.int(0, 2), _nonzero(rng, -4, 4), rng.int(-9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -3, 3)
+    right = 3 * a * p * p + 2 * b * p + c
+    why = f"The derivative is {_f(_poly(3 * a, 2 * b, c))}. Put {_f(str(p))} into it."
+    return _whole(f"How steep is this curve at {_f(f'x = {p}')}?", f"y = {_poly(a, b, c, d)}", right,
+                  _without([a * p ** 3 + b * p * p + c * p + d, right + d, a * p * p + b * p + c, -right], right), why)
+
+
+def _der_level(rng: Rng) -> Made:
+    a, p, c = _nonzero(rng, -5, 5), _nonzero(rng, -9, 9), rng.int(-9, 9)
+    why = f"Level means that the slope is 0: {_f(f'{_poly(2 * a, -2 * a * p)} = 0')}."
+    return _whole(f"At which {_f('x')} is this curve level?", f"y = {_poly(a, -2 * a * p, c)}", p, _without([-p, 2 * p, -2 * a * p, 0], p), why)
+
+
+def _der_root(rng: Rng) -> Made:
+    a, r = rng.int(1, 9), rng.int(2, 9)
+    why = f"The derivative of the root is {_f(_tall('1', '2' + chr(92) + 'sqrt{x}'))}. At {_f(str(r * r))}, the root is {r}, so it's {_f(_over(a, 2 * r))}."
+    return _fraction_answer(f"How steep is this curve at {_f(f'x = {r * r}')}?", f"y = {_lead(a)}\\sqrt{{x}}", a, 2 * r, [(a, r), (a * r, 1), (a, 2 * r * r), (2 * r, a)], why)
+
+
+def _der_numbers(rng: Rng) -> Made:
+    u, du, dv, divide = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(0, 1)
+    v = rng.int(2, 5) if divide else _nonzero(rng, -6, 6)
+    first, second = du * v, u * dv
+    given = f"u = {u}, \\quad u' = {du}, \\quad v = {v}, \\quad v' = {dv}"
+    ask = f"These are the values and slopes of two functions at one place. What is the slope of {_f(_tall('u', 'v') if divide else f'u {DOT} v')} there?"
+    if divide:
+        why = f"The quotient rule: {_f(_tall(f'{_signed(du)} {DOT} {v} - {_signed(u)} {DOT} {_signed(dv)}', f'{v}^2'))}."
+        return _fraction_answer(ask, given, first - second, v * v, [(second - first, v * v), (first + second, v * v), (du, dv), (first - second, v)], why)
+    why = f"The product rule: {_f(f'{_signed(du)} {DOT} {_signed(v)} + {_signed(u)} {DOT} {_signed(dv)}')}."
+    return _fraction_answer(ask, given, first + second, 1, [(du * dv, 1), (first - second, 1), (du + dv, 1), (u * v, 1)], why)
+
+
+#: A function, its derivative without the sign, and the sign.
+SLOPES = {
+    "sin": ("\\sin", "\\cos", 1),
+    "cos": ("\\cos", "\\sin", -1),
+}
+
+
+def _der_product(rng: Rng) -> Made:
+    n, name = rng.int(2, 6), rng.pick(["sin", "cos", "e", "ln"])
+    tex, plain = {"e": ("e^x", "e^x"), "ln": ("\\ln x", "ln(x)")}.get(name, (f"\\{name} x", f"{name}(x)"))
+    other, typed = {"e": ("e^x", "e^x"), "cos": ("\\sin x", "sin(x)"), "sin": ("\\cos x", "cos(x)")}.get(name, ("", "1"))
+    sign, flipped = ("-", "+") if name == "cos" else ("+", "-")
+    high, low = _term(1, n), _term(1, n - 1)
+    last = f"{low if name == 'ln' else high}{f' {other}' if other else ''}"
+    first = f"{n}{low} {tex}"
+    right = f"{first} {sign} {last}"
+    accept = f"{n}{low}*{plain} {sign} {low if name == 'ln' else high}*{typed}"
+    why = f"The product rule: first {_f(high)} changes, and then {_f(tex)}." + (f" {_f(f'{high} {DOT} {_tall(chr(49), chr(120))}')} is {_f(low)}." if name == "ln" else "")
+    return _math(DERIVATIVE, f"y = {high} {tex}", right, accept, [first, f"{first} {flipped} {last}", f"{low} {tex} {sign} {last}"], why)
+
+
+def _der_quotient(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), rng.int(1, 5), _nonzero(rng, -9, 9)
+    if a * d == b * c:
+        b += 1 if b > 0 else -1
+    k = a * d - b * c
+    bottom = f"{_bracket(c, d)}^2"
+    right = _over(k, bottom)
+    top = f"{_signed(a)}{_bracket(c, d)} - {c}{_bracket(a, b)}"
+    wrong = [_over(-k, bottom), _over(k, _poly(c, d)), _over(a * d + b * c, bottom), _frac(a, c)]
+    return _math(DERIVATIVE, f"y = {_tall(_poly(a, b), _poly(c, d))}", right, f"{k}/{bottom}", _without(wrong, right), f"The top of the quotient rule is {_f(f'{top} = {k}')}.")
+
+
+def _der_bracket(rng: Rng) -> Made:
+    a, b, n = _nonzero(rng, -7, 7), _nonzero(rng, -9, 9), rng.int(3, 7)
+    if abs(a) == 1:
+        a *= 8
+    power = lambda k, m: f"{_lead(k)}{_bracket(a, b)}{f'^{m}' if m > 1 else ''}"  # noqa: E731
+    right = power(a * n, n - 1)
+    why = f"The outside gives {_f(power(n, n - 1))}, and the inside gives a factor {_f(str(a))}."
+    return _math(DERIVATIVE, f"y = {power(1, n)}", right, right, _without([power(n, n - 1), power(a * n, n), power(-a * n, n - 1), power(a, n - 1)], right), why)
+
+
+def _der_chain(rng: Rng) -> Made:
+    a, b, square, name = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(0, 1), rng.pick(["sin", "cos", "e", "ln"])
+    inside, gear = (_poly(1, 0, b), "2x") if square else (_poly(a, b), str(a))
+    if name == "ln":
+        tex, right, accept = f"\\ln({inside})", _tall(gear, inside), f"{gear}/({inside})"
+        wrong = [_tall("1", inside), f"-{right}", _tall("1", gear)]
+    elif name == "e":
+        tex, right, accept = f"e^{{{inside}}}", f"{gear}e^{{{inside}}}", f"{gear}*e^({inside})"
+        wrong = [tex, f"-{right}", f"e^{{{gear}}}"]
+    else:
+        same, slope, sign = SLOPES[name]
+        minus, plus = ("-", "") if sign < 0 else ("", "-")
+        tex, right, accept = f"{same}({inside})", f"{minus}{gear}{slope}({inside})", f"{minus}{gear}*{slope[1:]}({inside})"
+        wrong = [f"{minus}{slope}({inside})", f"{plus}{gear}{slope}({inside})", f"{minus}{slope}({gear})"]
+    return _math(DERIVATIVE, f"y = {tex}", right, accept, wrong, f"Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, {_f(gear)}.")
+
+
+def _der_gears(rng: Rng) -> Made:
+    p, q, m, k, n = rng.int(1, 5), rng.int(6, 9), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    given = f"g({p}) = {q}, \\quad g'({p}) = {n}, \\quad f'({p}) = {k}, \\quad f'({q}) = {m}"
+    product = f"f'({q}) {DOT} g'({p}) = {_signed(m)} {DOT} {_signed(n)}"
+    why = f"The inside is {q} there, so it's {_f(product)}."
+    return _whole(f"What is the slope of {_f('f(g(x))')} at {_f(f'x = {p}')}?", given, m * n, _without([k * n, m + n, m, m * q], m * n), why)
+
+
+def _der_wave(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    out = lambda s, c: f"{_lead(c)}\\cos x{_tail(s, f'{chr(92)}sin x')}"  # noqa: E731
+    right = out(-b, a)
+    why = f"The sine becomes {_f(f'{chr(92)}cos x')}, and the cosine becomes {_f(f'-{chr(92)}sin x')}."
+    minus = "-" if b > 0 else "+"
+    accept = f"{_lead(a)}cos(x) {minus} {_in_front(abs(b))}sin(x)"
+    return _math(DERIVATIVE, f"y = {_lead(a)}\\sin x{_tail(b, f'{chr(92)}cos x')}", right, accept, _without([out(b, a), out(-b, -a), out(b, -a)], right), why)
+
+
+def _der_circle(rng: Rng) -> Made:
+    a, b, r = _triple(rng, 26)
+    x, y = a * rng.pick([-1, 1]), b * rng.pick([-1, 1])
+    why = f"{_f(f'2x + 2y {DOT} y{chr(39)} = 0')}, so {_f(f'y{chr(39)} = -{_tall(chr(120), chr(121))}')}. The radius has the slope {_f(_frac(y, x))}, and the curve is perpendicular to it."
+    return _fraction_answer(f"How steep is this circle at the point {_f(f'({x}, {y})')}?", f"x^2 + y^2 = {r * r}", -x, y, [(x, y), (-y, x), (y, x)], why)
+
+
+def _der_inverse(rng: Rng) -> Made:
+    a, b, p = rng.int(1, 9), _nonzero(rng, -9, 9), _nonzero(rng, -3, 3)
+    q, m = p ** 3 + a * p + b, 3 * p * p + a
+    why = f"{_f(f'f({p}) = {q}')}, and {_f(f'f{chr(39)}({p}) = {m}')}. The mirror turns this slope upside down."
+    return _fraction_answer(f"How steep is the inverse of this function at {_f(f'x = {q}')}?", f"f(x) = {_poly(1, 0, a, b)}", 1, m, [(m, 1), (-1, m), (1, 3 * q * q + a), (1, p * p + a)], why)
+
+
+def _der_second(rng: Rng) -> Made:
+    a, b, c, d = rng.int(0, 3), _nonzero(rng, -5, 5), rng.int(-7, 7), rng.int(-9, 9)
+    first, right = _poly(4 * a, 3 * b, 2 * c, d), _poly(12 * a, 6 * b, 2 * c)
+    wrong = _without([first, _poly(12 * a, 6 * b, 2 * c + d + 1), _poly(4 * a, 3 * b, 2 * c), _poly(24 * a, 6 * b), _poly(12 * a, 6 * b, c + 1)], right)
+    return _math("What is the second derivative of this function?", f"f(x) = {_poly(a, b, c, d, 0)}", right, right, wrong, f"The first derivative is {_f(first)}. Take the derivative of that once more.")
+
+
+def _der_stop(rng: Rng) -> Made:
+    t, b = rng.int(2, 9), rng.int(1, 5)
+    v = 2 * b * t
+    rule = _f(f"s(t) = {v}t - {_in_front(b)}t^2")
+    why = f"The speed is {_f(f'{v} - {2 * b}t')}, and it's 0 at {_f(f't = {t}')}."
+    return _length(f"A car brakes. After {_f('t')} seconds, it has gone {rule} meters. After how many seconds does it stop?", t, _without([2 * t, v, b * t * t, t + 1], t), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -3468,6 +3639,21 @@ KINDS: dict[str, Kind] = {
     "lim-tangent": Kind("limits", "Slopes and areas", "intermediate", _lim_tangent),
     "lim-area": Kind("limits", "Slopes and areas", "entry", _lim_area),
     "lim-derivative": Kind("limits", "Slopes and areas", "intermediate", _lim_derivative),
+    "der-power": Kind("derivatives", "Powers", "entry", _der_power),
+    "der-slope": Kind("derivatives", "Powers", "entry", _der_slope),
+    "der-level": Kind("derivatives", "Powers", "entry", _der_level),
+    "der-root": Kind("derivatives", "Powers", "intermediate", _der_root),
+    "der-numbers": Kind("derivatives", "Products and quotients", "entry", _der_numbers),
+    "der-product": Kind("derivatives", "Products and quotients", "intermediate", _der_product),
+    "der-quotient": Kind("derivatives", "Products and quotients", "intermediate", _der_quotient),
+    "der-bracket": Kind("derivatives", "Chain rule", "intermediate", _der_bracket),
+    "der-chain": Kind("derivatives", "Chain rule", "intermediate", _der_chain),
+    "der-gears": Kind("derivatives", "Chain rule", "entry", _der_gears),
+    "der-wave": Kind("derivatives", "Waves", "entry", _der_wave),
+    "der-circle": Kind("derivatives", "Curves and inverses", "intermediate", _der_circle),
+    "der-inverse": Kind("derivatives", "Curves and inverses", "advanced", _der_inverse),
+    "der-second": Kind("derivatives", "Slopes of slopes", "entry", _der_second),
+    "der-stop": Kind("derivatives", "Slopes of slopes", "intermediate", _der_stop),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -19,6 +19,7 @@ export const INVERSE = ['asin', 'acos', 'atan'];
 const MAX_TIMES = 12; // the largest multiple of an angle that is taken apart
 const MAX_ANGLES = 4; // different angles in one formula
 const MAX_SIZE = 240; // characters; a longer expression isn't reduced by simplify
+const MAX_SUM = 120; // terms above and below the line; more of them take too long to reduce
 
 const SUMS = {
   sin: 'The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).',
@@ -148,6 +149,7 @@ export function isNothing(e) {
 export function shorter(e) {
   if (al.size(e) > MAX_SIZE) return e;
   const both = ratio(e, smallest(e));
+  if (both[0].args.length + both[1].args.length > MAX_SUM) return e;
   if (isNil(both)) return ZERO;
   let best = e;
   for (const [one, other] of [

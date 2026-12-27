@@ -1,0 +1,792 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "derivatives",
+  "title": "Derivatives",
+  "description": "Powers, products, quotients, chains, sines, exponentials and logarithms, curves that aren't functions, and slopes of slopes. You type every answer, and it's compared as math.",
+  "tags": [
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "power-nine",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^9`$?",
+      "accept": [
+        "9x^8"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "The exponent comes to the front, and then it gets 1 smaller."
+    },
+    {
+      "id": "power-front",
+      "type": "command",
+      "prompt": "What's the derivative of $`6x^4`$?",
+      "accept": [
+        "24x^3"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "The 6 stays, and 4 comes to the front."
+    },
+    {
+      "id": "poly-three",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^3 - 7x^2 + 4x - 11`$?",
+      "accept": [
+        "3x^2 - 14x + 4"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "Term by term. The number at the end disappears."
+    },
+    {
+      "id": "poly-fractions",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{x^6}{3} - \\frac{x^2}{2}`$?",
+      "accept": [
+        "2x^5 - x"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6x^5}{3} - \\frac{2x}{2}`$"
+    },
+    {
+      "id": "poly-brackets",
+      "type": "command",
+      "prompt": "What's the derivative of $`(x^2 - 3)^2`$?",
+      "accept": [
+        "4x^3 - 12x"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "intermediate",
+      "explanation": "Multiply out: $`x^4 - 6x^2 + 9`$. Or use the chain rule."
+    },
+    {
+      "id": "poly-slope",
+      "type": "command",
+      "prompt": "How steep is $`y = x^3 - 4x`$ at $`x = 2`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 4 - 4`$"
+    },
+    {
+      "id": "poly-level",
+      "type": "command",
+      "prompt": "At which $`x`$ is $`y = 3x^2 - 24x + 5`$ level?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "entry",
+      "explanation": "$`6x - 24 = 0`$"
+    },
+    {
+      "id": "poly-levels",
+      "type": "command",
+      "prompt": "Where is $`y = x^3 - 12x`$ level? Give all places.",
+      "accept": [
+        "x = -2 or x = 2"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`3x^2 - 12 = 0`$"
+    },
+    {
+      "id": "poly-tangent",
+      "type": "command",
+      "prompt": "What's the tangent to $`y = x^3`$ at $`x = -1`$? Answer with an equation.",
+      "accept": [
+        "y = 3x + 2"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 3, and the point is $`(-1, -1)`$."
+    },
+    {
+      "id": "poly-normal",
+      "type": "command",
+      "prompt": "Which line crosses $`y = x^2`$ at a right angle at $`x = 1`$? Answer with an equation.",
+      "accept": [
+        "y = -x/2 + 3/2"
+      ],
+      "match": "math",
+      "category": "Powers and polynomials",
+      "difficulty": "advanced",
+      "explanation": "The tangent has the slope 2, so this line has the slope $`-\\frac{1}{2}`$."
+    },
+    {
+      "id": "neg-power",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{1}{x^5}`$?",
+      "accept": [
+        "-5/x^6"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "entry",
+      "explanation": "$`x^{-5}`$ becomes $`-5x^{-6}`$."
+    },
+    {
+      "id": "neg-front",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{3}{x^2}`$?",
+      "accept": [
+        "-6/x^3"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "entry",
+      "explanation": "$`3x^{-2}`$ becomes $`-6x^{-3}`$."
+    },
+    {
+      "id": "root-front",
+      "type": "command",
+      "prompt": "What's the derivative of $`10\\sqrt{x}`$?",
+      "accept": [
+        "5/sqrt(x)"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "entry",
+      "explanation": "$`10 \\cdot \\frac{1}{2\\sqrt{x}}`$"
+    },
+    {
+      "id": "root-power",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^{\\frac{5}{2}}`$?",
+      "accept": [
+        "5x*sqrt(x)/2"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "intermediate",
+      "explanation": "The exponent goes from $`\\frac{5}{2}`$ to $`\\frac{3}{2}`$, and that's $`x\\sqrt{x}`$."
+    },
+    {
+      "id": "split-first",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{x^4 + 6}{x^2}`$?",
+      "accept": [
+        "2x - 12/x^3"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "intermediate",
+      "explanation": "Shorten first: $`x^2 + 6x^{-2}`$"
+    },
+    {
+      "id": "root-slope",
+      "type": "command",
+      "prompt": "How steep is $`y = \\sqrt{x}`$ at $`x = 25`$?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Roots and fractions as powers",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2 \\cdot 5}`$"
+    },
+    {
+      "id": "product-numbers",
+      "type": "command",
+      "prompt": "At some place, $`u = 5`$, $`u' = 2`$, $`v = 3`$ and $`v' = -1`$. What's the slope of $`u \\cdot v`$ there?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 3 + 5 \\cdot (-1)`$"
+    },
+    {
+      "id": "quotient-numbers",
+      "type": "command",
+      "prompt": "At some place, $`u = 4`$, $`u' = 6`$, $`v = 2`$ and $`v' = 1`$. What's the slope of $`\\dfrac{u}{v}`$ there?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6 \\cdot 2 - 4 \\cdot 1}{4}`$"
+    },
+    {
+      "id": "product-sine",
+      "type": "command",
+      "prompt": "What's the derivative of $`x\\sin x`$?",
+      "accept": [
+        "sin(x) + x*cos(x)"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "entry",
+      "explanation": "First $`x`$ changes, then $`\\sin x`$."
+    },
+    {
+      "id": "product-exp",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^3 e^x`$?",
+      "accept": [
+        "3x^2*e^x + x^3*e^x"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "$`e^x`$ is its own derivative."
+    },
+    {
+      "id": "product-log",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^2 \\ln x`$?",
+      "accept": [
+        "2x*ln(x) + x"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 \\cdot \\frac{1}{x}`$ is $`x`$."
+    },
+    {
+      "id": "quotient-lines",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{3x - 1}{x + 2}`$?",
+      "accept": [
+        "7/(x + 2)^2"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "$`3(x + 2) - (3x - 1) = 7`$"
+    },
+    {
+      "id": "quotient-square",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{x^2}{x + 4}`$?",
+      "accept": [
+        "(x^2 + 8x)/(x + 4)^2"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "$`2x(x + 4) - x^2 = x^2 + 8x`$"
+    },
+    {
+      "id": "quotient-sine",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{\\cos x}{x}`$?",
+      "accept": [
+        "(-x*sin(x) - cos(x))/x^2"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "intermediate",
+      "explanation": "The change of the top comes first: $`-\\sin x \\cdot x - \\cos x \\cdot 1`$"
+    },
+    {
+      "id": "product-field",
+      "type": "command",
+      "prompt": "A rectangle is 30 cm wide and 12 cm high. The width grows by 2 cm per second, and the height shrinks by 1 cm per second. How fast does the area change, in cm² per second?",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Product and quotient rule",
+      "difficulty": "advanced",
+      "explanation": "$`2 \\cdot 12 + 30 \\cdot (-1)`$"
+    },
+    {
+      "id": "chain-power",
+      "type": "command",
+      "prompt": "What's the derivative of $`(5x + 2)^3`$?",
+      "accept": [
+        "15(5x + 2)^2"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "$`3(5x + 2)^2 \\cdot 5`$"
+    },
+    {
+      "id": "chain-square",
+      "type": "command",
+      "prompt": "What's the derivative of $`(x^2 + 3)^6`$?",
+      "accept": [
+        "12x(x^2 + 3)^5"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "$`6(x^2 + 3)^5 \\cdot 2x`$"
+    },
+    {
+      "id": "chain-sine",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\sin 8x`$?",
+      "accept": [
+        "8cos(8x)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside gives a factor 8."
+    },
+    {
+      "id": "chain-cosine",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\cos(x^2 + 1)`$?",
+      "accept": [
+        "-2x*sin(x^2 + 1)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin`$, and the inside $`2x`$."
+    },
+    {
+      "id": "chain-root",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\sqrt{6x + 1}`$?",
+      "accept": [
+        "3/sqrt(6x + 1)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2\\sqrt{6x + 1}} \\cdot 6`$"
+    },
+    {
+      "id": "chain-below",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\dfrac{1}{(2x + 1)^2}`$?",
+      "accept": [
+        "-4/(2x + 1)^3"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "$`-2(2x + 1)^{-3} \\cdot 2`$"
+    },
+    {
+      "id": "chain-sine-cubed",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\sin^3 x`$?",
+      "accept": [
+        "3sin(x)^2*cos(x)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside is a cube, and the inside is a sine."
+    },
+    {
+      "id": "chain-three",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\sin^2 5x`$?",
+      "accept": [
+        "10sin(5x)*cos(5x)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "advanced",
+      "explanation": "Three layers: a square, a sine and $`5x`$."
+    },
+    {
+      "id": "chain-gears",
+      "type": "command",
+      "prompt": "$`f'(6) = 5`$, $`g(1) = 6`$ and $`g'(1) = 4`$. What's the slope of $`f(g(x))`$ at 1?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "$`f'(g(1)) \\cdot g'(1)`$"
+    },
+    {
+      "id": "chain-slope",
+      "type": "command",
+      "prompt": "How steep is $`y = (3x - 5)^4`$ at $`x = 2`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 1^3 \\cdot 3`$"
+    },
+    {
+      "id": "chain-product",
+      "type": "command",
+      "prompt": "What's the derivative of $`x(2x - 1)^4`$?",
+      "accept": [
+        "(2x - 1)^4 + 8x(2x - 1)^3"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "advanced",
+      "explanation": "The product rule comes first, because multiplying is the last step."
+    },
+    {
+      "id": "chain-in-root",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\sqrt{x + \\sqrt{x}}`$?",
+      "accept": [
+        "(1 + 1/(2sqrt(x)))/(2sqrt(x + sqrt(x)))"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "advanced",
+      "explanation": "The outer root first, and then the inside: $`1 + \\frac{1}{2\\sqrt{x}}`$."
+    },
+    {
+      "id": "wave-mix",
+      "type": "command",
+      "prompt": "What's the derivative of $`2\\sin x - 5\\cos x`$?",
+      "accept": [
+        "2cos(x) + 5sin(x)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "The minus of the cosine's derivative turns the other minus around."
+    },
+    {
+      "id": "wave-slope",
+      "type": "command",
+      "prompt": "How steep is $`y = \\cos x`$ at $`x = \\dfrac{\\pi}{2}`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "$`-\\sin\\frac{\\pi}{2}`$"
+    },
+    {
+      "id": "wave-tangent",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\tan 3x`$?",
+      "accept": [
+        "3/cos(3x)^2"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The inside gives a factor 3."
+    },
+    {
+      "id": "exp-chain",
+      "type": "command",
+      "prompt": "What's the derivative of $`e^{7x}`$?",
+      "accept": [
+        "7e^(7x)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "The inside gives a factor 7."
+    },
+    {
+      "id": "exp-square",
+      "type": "command",
+      "prompt": "What's the derivative of $`e^{x^2}`$?",
+      "accept": [
+        "2x*e^(x^2)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The inside gives $`2x`$."
+    },
+    {
+      "id": "exp-base",
+      "type": "command",
+      "prompt": "What's the derivative of $`5^x`$?",
+      "accept": [
+        "5^x*ln(5)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "The letter is above, so the power rule doesn't help."
+    },
+    {
+      "id": "exp-slope",
+      "type": "command",
+      "prompt": "The point on $`y = e^x`$ is 9 high. How steep is the curve there?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "It's always as steep as it is high."
+    },
+    {
+      "id": "log-front",
+      "type": "command",
+      "prompt": "What's the derivative of $`6\\ln x`$?",
+      "accept": [
+        "6/x"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "entry",
+      "explanation": "The slope of the logarithm is $`\\frac{1}{x}`$."
+    },
+    {
+      "id": "log-chain",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\ln(x^2 + 5)`$?",
+      "accept": [
+        "2x/(x^2 + 5)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the inside over the inside."
+    },
+    {
+      "id": "log-apart",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\ln(x^4 e^x)`$?",
+      "accept": [
+        "4/x + 1"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "Take it apart first: $`4\\ln x + x`$"
+    },
+    {
+      "id": "log-sine",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\ln(\\sin x)`$?",
+      "accept": [
+        "cos(x)/sin(x)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the inside over the inside."
+    },
+    {
+      "id": "exp-tangent",
+      "type": "command",
+      "prompt": "What's the tangent to $`y = e^x`$ at $`x = 1`$? Answer with an equation.",
+      "accept": [
+        "y = e*x"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The slope and the height are both $`e`$, so the line goes through the origin."
+    },
+    {
+      "id": "arc-tangent",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\arctan 4x`$?",
+      "accept": [
+        "4/(1 + 16x^2)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The square belongs to the whole inside."
+    },
+    {
+      "id": "arc-sine",
+      "type": "command",
+      "prompt": "What's the derivative of $`\\arcsin(x^2)`$?",
+      "accept": [
+        "2x/sqrt(1 - x^4)"
+      ],
+      "match": "math",
+      "category": "Sines, exponentials and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "Put $`x^2`$ in for the letter below the root, and multiply by $`2x`$."
+    },
+    {
+      "id": "hide-circle",
+      "type": "command",
+      "prompt": "How steep is the circle $`x^2 + y^2 = 169`$ at $`(5, 12)`$?",
+      "accept": [
+        "-5/12"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "entry",
+      "explanation": "$`y' = -\\frac{x}{y}`$"
+    },
+    {
+      "id": "hide-parabola",
+      "type": "command",
+      "prompt": "What's $`y'`$ for $`y^2 = 10x`$? Answer with $`y`$.",
+      "accept": [
+        "5/y"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "intermediate",
+      "explanation": "$`2y \\cdot y' = 10`$"
+    },
+    {
+      "id": "hide-product",
+      "type": "command",
+      "prompt": "How steep is $`x^2 + 3xy = 10`$ at $`(2, 1)`$?",
+      "accept": [
+        "-7/6"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 3y + 3xy' = 0`$"
+    },
+    {
+      "id": "hide-cubes",
+      "type": "command",
+      "prompt": "How steep is $`x^3 + y^3 = 9`$ at $`(1, 2)`$?",
+      "accept": [
+        "-1/4"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "advanced",
+      "explanation": "$`y' = -\\frac{x^2}{y^2}`$"
+    },
+    {
+      "id": "hide-tangent",
+      "type": "command",
+      "prompt": "What's the tangent to $`x^2 + y^2 = 50`$ at $`(1, 7)`$? Answer with an equation.",
+      "accept": [
+        "y = -x/7 + 50/7"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`-\\frac{1}{7}`$."
+    },
+    {
+      "id": "hide-inverse",
+      "type": "command",
+      "prompt": "$`f(3) = 8`$ and $`f'(3) = 4`$. How steep is the inverse function at 8?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "intermediate",
+      "explanation": "A mirror turns a slope upside down."
+    },
+    {
+      "id": "log-first",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^{3x}`$?",
+      "accept": [
+        "x^(3x)*(3ln(x) + 3)"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "advanced",
+      "explanation": "$`\\ln y = 3x\\ln x`$, so $`\\frac{y'}{y} = 3\\ln x + 3`$."
+    },
+    {
+      "id": "log-first-slope",
+      "type": "command",
+      "prompt": "$`y = \\dfrac{x^5}{(x + 1)^2}`$. What's $`\\dfrac{y'}{y}`$ at $`x = 1`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "When y hides",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{5}{x} - \\frac{2}{x + 1}`$"
+    },
+    {
+      "id": "second-poly",
+      "type": "command",
+      "prompt": "What's the second derivative of $`x^4 + x^2`$?",
+      "accept": [
+        "12x^2 + 2"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "First $`4x^3 + 2x`$, and then once more."
+    },
+    {
+      "id": "second-sine",
+      "type": "command",
+      "prompt": "What's the second derivative of $`\\sin 3x`$?",
+      "accept": [
+        "-9sin(3x)"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "Each time, the inside gives a factor 3."
+    },
+    {
+      "id": "third-exp",
+      "type": "command",
+      "prompt": "What's the third derivative of $`e^{-x}`$?",
+      "accept": [
+        "-e^(-x)"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The sign changes three times."
+    },
+    {
+      "id": "motion-brake",
+      "type": "command",
+      "prompt": "A car has gone $`s(t) = 40t - 4t^2`$ meters after $`t`$ seconds. What's its acceleration, in m/s²?",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "$`s'(t) = 40 - 8t`$, and the slope of this is -8. The car brakes."
+    },
+    {
+      "id": "motion-stop",
+      "type": "command",
+      "prompt": "A car has gone $`s(t) = 40t - 4t^2`$ meters after $`t`$ seconds. After how many seconds does it stop?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "$`40 - 8t = 0`$"
+    },
+    {
+      "id": "wave-hundred",
+      "type": "command",
+      "prompt": "What's the 102nd derivative of $`\\sin x`$ at $`x = \\dfrac{\\pi}{2}`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "advanced",
+      "explanation": "The sine comes back every 4 steps, and 102 leaves the remainder 2. So it's $`-\\sin x`$."
+    }
+  ]
+}

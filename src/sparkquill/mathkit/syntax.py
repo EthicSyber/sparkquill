@@ -575,7 +575,7 @@ def to_tex(t) -> str:
         out = _tex_wrap(t[1], 8)
         for i in range(2, len(t)):
             s = _tex_wrap(t[i], 8)
-            digit = t[i][0] in ("num", "mixed", "div") or (t[i][0] == "pow" and t[i][1][0] == "num")
+            digit = t[i][0] in ("num", "mixed", "div") or s[0] in "0123456789"
             named = t[i - 1][0] == "call" and t[i][0] == "call" and out[-1] != ")" or (t[i - 1][0] == "div" and t[i][0] == "div")
             out += rf" \cdot {s}" if digit or named else rf" {s}" if s[0] == "\\" or out[-1].isalpha() else s
         return out

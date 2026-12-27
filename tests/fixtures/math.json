@@ -773,7 +773,7 @@
           {
             "say": "Multiply the sides, and divide by four times the area.",
             "text": "5*6*7/(4(6sqrt(6)))",
-            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{46 \\sqrt{6}}"
+            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{4 \\cdot 6 \\sqrt{6}}"
           }
         ],
         "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
@@ -1519,7 +1519,28 @@
       "result": {
         "typed": "\\operatorname{diff}\\left(x^{2} \\sin\\left(x\\right)\\right)",
         "text": "x^2*cos(x) + 2x*sin(x)",
-        "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)"
+        "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "This is a product u*v. Product rule: u'*v + u*v'."
+          },
+          {
+            "say": "u = x^2, so u' = 2x."
+          },
+          {
+            "say": "v = sin(x), so v' = cos(x)."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "2x*sin(x) + x^2*cos(x)",
+            "tex": "2x \\sin\\left(x\\right) + x^{2} \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x^2*cos(x) + 2x*sin(x)",
+            "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)"
+          }
+        ]
       }
     },
     {
@@ -1775,6 +1796,76 @@
           },
           {
             "say": "The point is (3, 9)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "normal(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(x^{2}, 3\\right)",
+        "text": "y = 19/2 - x/6",
+        "tex": "y = \\frac{19}{2} - \\frac{x}{6}",
+        "steps": [
+          {
+            "say": "The slope there is 6."
+          },
+          {
+            "say": "The point is (3, 9)."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "implicit(x^2 + y^2 = 25)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(x^{2} + y^{2} = 25\\right)",
+        "text": "-x/y",
+        "tex": "-\\frac{x}{y}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "2x + 2y*y' = 0",
+            "tex": "2x + 2y y' = 0"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = -x/y",
+            "tex": "y' = -\\frac{x}{y}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "logdiff(x^x)",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(x^{x}\\right)",
+        "text": "x^x*(ln(x) + 1)",
+        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(x^x)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x^{x}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = x*ln(x)",
+            "tex": "\\ln\\left(y\\right) = x \\ln\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = ln(x) + 1",
+            "tex": "\\frac{y'}{y} = \\ln\\left(x\\right) + 1"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^x*(ln(x) + 1)",
+            "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
           }
         ]
       }
@@ -5747,7 +5838,20 @@
       "result": {
         "typed": "\\operatorname{diff}\\left(x^{x}\\right)",
         "text": "x^x*(ln(x) + 1)",
-        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
+        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)",
+        "steps": [
+          {
+            "say": "x is in the base and in the exponent, so take the logarithm of both sides: ln(y) = x*ln(x)."
+          },
+          {
+            "say": "The derivative of the left side is y'/y, and the one of the right side is ln(x) + 1."
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^x*(ln(x) + 1)",
+            "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
+          }
+        ]
       }
     },
     {
@@ -10200,7 +10304,14 @@
       "result": {
         "typed": "f\\left(x\\right) = x^{2},\\; \\operatorname{diff}\\left(f\\left(x\\right)\\right)",
         "text": "2x",
-        "tex": "2x"
+        "tex": "2x",
+        "steps": [
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "2x",
+            "tex": "2x"
+          }
+        ]
       }
     },
     {
@@ -13733,7 +13844,25 @@
       "result": {
         "typed": "\\operatorname{diff}\\left(\\operatorname{onewave}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right)\\right), x\\right)",
         "text": "5cos(x + atan(4/3))",
-        "tex": "5 \\cos\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)"
+        "tex": "5 \\cos\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)",
+        "steps": [
+          {
+            "say": "This is a function inside a function: sin(u) with u = x + atan(4/3)."
+          },
+          {
+            "say": "u = x + atan(4/3), so u' = 1."
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u). Chain rule: multiply it by u'.",
+            "text": "cos(x + atan(4/3))",
+            "tex": "\\cos\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)"
+          },
+          {
+            "say": "The factor 5 in front stays.",
+            "text": "5cos(x + atan(4/3))",
+            "tex": "5 \\cos\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)"
+          }
+        ]
       }
     },
     {
@@ -17361,7 +17490,7 @@
     {
       "line": "(2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°)))",
       "result": {
-        "typed": "2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)",
+        "typed": "2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right) \\cdot 3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)",
         "text": "6cos(pi/9)*cos(2pi/9) - 6sin(pi/9)*sin(2pi/9) + i*(6cos(pi/9)*sin(2pi/9) + 6cos(2pi/9)*sin(pi/9))",
         "tex": "6 \\cos\\left(\\frac{\\pi}{9}\\right) \\cos\\left(\\frac{2 \\pi}{9}\\right) - 6 \\sin\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + i \\left(6 \\cos\\left(\\frac{\\pi}{9}\\right) \\sin\\left(\\frac{2 \\pi}{9}\\right) + 6 \\cos\\left(\\frac{2 \\pi}{9}\\right) \\sin\\left(\\frac{\\pi}{9}\\right)\\right)",
         "decimal": "3 + 5.196152423i"
@@ -17833,7 +17962,7 @@
     {
       "line": "polar((2(cos(20°)+i*sin(20°)))*(3(cos(40°)+i*sin(40°))))",
       "result": {
-        "typed": "\\operatorname{polar}\\left(2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right)3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)\\right)",
+        "typed": "\\operatorname{polar}\\left(2 \\left(\\cos\\left(20^{\\circ}\\right) + i \\sin\\left(20^{\\circ}\\right)\\right) \\cdot 3 \\left(\\cos\\left(40^{\\circ}\\right) + i \\sin\\left(40^{\\circ}\\right)\\right)\\right)",
         "text": "[6, pi/3]",
         "tex": "\\left[6, \\frac{\\pi}{3}\\right]",
         "decimal": "6, 1.047197551",
@@ -19953,7 +20082,7 @@
           {
             "say": "The dot product, divided by both lengths, is the cosine of the angle.",
             "text": "12/(2(3sqrt(13)))",
-            "tex": "\\frac{12}{23 \\sqrt{13}}"
+            "tex": "\\frac{12}{2 \\cdot 3 \\sqrt{13}}"
           }
         ],
         "note": "In degrees, it is about 56.309932°."
@@ -22491,7 +22620,7 @@
           {
             "say": "Multiply the sides, and divide by four times the area.",
             "text": "5*6*7/(4(6sqrt(6)))",
-            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{46 \\sqrt{6}}"
+            "tex": "\\frac{5 \\cdot 6 \\cdot 7}{4 \\cdot 6 \\sqrt{6}}"
           }
         ],
         "note": "Each side, divided by the sine of the angle across from it, is twice this radius."
@@ -23989,7 +24118,25 @@
       "result": {
         "typed": "\\operatorname{diff}\\left(\\sin\\left(x + \\pi\\right)\\right)",
         "text": "-cos(x)",
-        "tex": "-\\cos\\left(x\\right)"
+        "tex": "-\\cos\\left(x\\right)",
+        "steps": [
+          {
+            "say": "This is a function inside a function: sin(u) with u = x + pi."
+          },
+          {
+            "say": "u = x + pi, so u' = 1."
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u). Chain rule: multiply it by u'.",
+            "text": "cos(x + pi)",
+            "tex": "\\cos\\left(x + \\pi\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-cos(x)",
+            "tex": "-\\cos\\left(x\\right)"
+          }
+        ]
       }
     },
     {
@@ -24048,7 +24195,7 @@
           {
             "say": "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The powers of 2x go down from 4, and the powers of -1 go up from 0.",
             "text": "(2x)^4 + 4(2x)^3*(-1) + 6(2x)^2*(-1)^2 + 4(2x)(-1)^3 + (-1)^4",
-            "tex": "\\left(2x\\right)^{4} + 4 \\left(2x\\right)^{3} \\left(-1\\right) + 6 \\left(2x\\right)^{2} \\left(-1\\right)^{2} + 42x \\left(-1\\right)^{3} + \\left(-1\\right)^{4}"
+            "tex": "\\left(2x\\right)^{4} + 4 \\left(2x\\right)^{3} \\left(-1\\right) + 6 \\left(2x\\right)^{2} \\left(-1\\right)^{2} + 4 \\cdot 2x \\left(-1\\right)^{3} + \\left(-1\\right)^{4}"
           },
           {
             "say": "Work out each term.",
@@ -42339,6 +42486,1473 @@
         "error": "SQ_MATH_SYNTAX",
         "message": "Type one thing at a time.",
         "hint": "For a list, use brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "diff(x^2*sin(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{2} \\sin\\left(x\\right)\\right)",
+        "text": "x^2*cos(x) + 2x*sin(x)",
+        "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "This is a product u*v. Product rule: u'*v + u*v'."
+          },
+          {
+            "say": "u = x^2, so u' = 2x."
+          },
+          {
+            "say": "v = sin(x), so v' = cos(x)."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "2x*sin(x) + x^2*cos(x)",
+            "tex": "2x \\sin\\left(x\\right) + x^{2} \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x^2*cos(x) + 2x*sin(x)",
+            "tex": "x^{2} \\cos\\left(x\\right) + 2x \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff((2x + 1)/(x - 3))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\frac{2x + 1}{x - 3}\\right)",
+        "text": "-7/(x - 3)^2",
+        "tex": "-\\frac{7}{\\left(x - 3\\right)^{2}}",
+        "steps": [
+          {
+            "say": "This is a fraction u/v. Quotient rule: (u'*v - u*v')/v^2."
+          },
+          {
+            "say": "u = 2x + 1, so u' = 2."
+          },
+          {
+            "say": "v = x - 3, so v' = 1."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "(2(x - 3) - (2x + 1))/(x - 3)^2",
+            "tex": "\\frac{2 \\left(x - 3\\right) - \\left(2x + 1\\right)}{\\left(x - 3\\right)^{2}}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-7/(x - 3)^2",
+            "tex": "-\\frac{7}{\\left(x - 3\\right)^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff((x^2 + 1)^5)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\left(x^{2} + 1\\right)^{5}\\right)",
+        "text": "10x*(x^2 + 1)^4",
+        "tex": "10x \\left(x^{2} + 1\\right)^{4}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: u^5 with u = x^2 + 1."
+          },
+          {
+            "say": "u = x^2 + 1, so u' = 2x."
+          },
+          {
+            "say": "The derivative of u^5 is 5u^4. Chain rule: multiply it by u'.",
+            "text": "5(x^2 + 1)^4*(2x)",
+            "tex": "5 \\left(x^{2} + 1\\right)^{4} \\cdot 2x"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "10x*(x^2 + 1)^4",
+            "tex": "10x \\left(x^{2} + 1\\right)^{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(sin(3x^2))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sin\\left(3x^{2}\\right)\\right)",
+        "text": "6x*cos(3x^2)",
+        "tex": "6x \\cos\\left(3x^{2}\\right)",
+        "steps": [
+          {
+            "say": "This is a function inside a function: sin(u) with u = 3x^2."
+          },
+          {
+            "say": "u = 3x^2, so u' = 6x."
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u). Chain rule: multiply it by u'.",
+            "text": "cos(3x^2)(6x)",
+            "tex": "\\cos\\left(3x^{2}\\right) \\cdot 6x"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "6x*cos(3x^2)",
+            "tex": "6x \\cos\\left(3x^{2}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(e^(-x^2))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(e^{-x^{2}}\\right)",
+        "text": "-2x/e^(x^2)",
+        "tex": "-\\frac{2x}{e^{x^{2}}}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: e^u with u = -x^2."
+          },
+          {
+            "say": "u = -x^2, so u' = -2x."
+          },
+          {
+            "say": "The derivative of e^u is e^u. Chain rule: multiply it by u'.",
+            "text": "(1/e^(x^2))(-2x)",
+            "tex": "\\frac{1}{e^{x^{2}}} \\left(-2x\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-2x/e^(x^2)",
+            "tex": "-\\frac{2x}{e^{x^{2}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(ln(x^2 + 1))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\ln\\left(x^{2} + 1\\right)\\right)",
+        "text": "2x/(x^2 + 1)",
+        "tex": "\\frac{2x}{x^{2} + 1}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: ln(u) with u = x^2 + 1."
+          },
+          {
+            "say": "u = x^2 + 1, so u' = 2x."
+          },
+          {
+            "say": "The derivative of ln(u) is 1/u. Chain rule: multiply it by u'.",
+            "text": "(1/(x^2 + 1))(2x)",
+            "tex": "\\frac{1}{x^{2} + 1} \\cdot 2x"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "2x/(x^2 + 1)",
+            "tex": "\\frac{2x}{x^{2} + 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(sqrt(x + sqrt(x)))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sqrt{x + \\sqrt{x}}\\right)",
+        "text": "(1 + 1/(2sqrt(x)))/(2sqrt(x + sqrt(x)))",
+        "tex": "\\frac{1 + \\frac{1}{2 \\sqrt{x}}}{2 \\sqrt{x + \\sqrt{x}}}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: sqrt(u) with u = x + sqrt(x)."
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "x + x^(1/2)",
+            "tex": "x + x^{\\frac{1}{2}}"
+          },
+          {
+            "say": "u = x + sqrt(x), so u' = 1 + 1/(2sqrt(x))."
+          },
+          {
+            "say": "The derivative of sqrt(u) is 1/(2sqrt(u)). Chain rule: multiply it by u'.",
+            "text": "(1/(2sqrt(x + sqrt(x))))(1 + 1/(2sqrt(x)))",
+            "tex": "\\frac{1}{2 \\sqrt{x + \\sqrt{x}}} \\left(1 + \\frac{1}{2 \\sqrt{x}}\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "(1 + 1/(2sqrt(x)))/(2sqrt(x + sqrt(x)))",
+            "tex": "\\frac{1 + \\frac{1}{2 \\sqrt{x}}}{2 \\sqrt{x + \\sqrt{x}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x^4 - 3x^2 + 7)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{4} - 3x^{2} + 7\\right)",
+        "text": "4x^3 - 6x",
+        "tex": "4x^{3} - 6x",
+        "steps": [
+          {
+            "say": "Go term by term. The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "4x^3 - 6x",
+            "tex": "4x^{3} - 6x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(1/x^3)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\frac{1}{x^{3}}\\right)",
+        "text": "-3/x^4",
+        "tex": "-\\frac{3}{x^{4}}",
+        "steps": [
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(-3)",
+            "tex": "x^{-3}"
+          },
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "-3/x^4",
+            "tex": "-\\frac{3}{x^{4}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(5)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(5\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "5 doesn't change, so its derivative is 0.",
+            "text": "0",
+            "tex": "0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "x has the same slope everywhere.",
+            "text": "1",
+            "tex": "1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(a*x^2 + b*x + c)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(a x^{2} + b x + c\\right)",
+        "text": "2a*x + b",
+        "tex": "2a x + b",
+        "steps": [
+          {
+            "say": "Go term by term. The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "2a*x + b",
+            "tex": "2a x + b"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(2^x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(2^{x}\\right)",
+        "text": "2^x*ln(2)",
+        "tex": "2^{x} \\ln\\left(2\\right)",
+        "steps": [
+          {
+            "say": "The derivative of 2^x is 2^x*ln(2).",
+            "text": "2^x*ln(2)",
+            "tex": "2^{x} \\ln\\left(2\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x^x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{x}\\right)",
+        "text": "x^x*(ln(x) + 1)",
+        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)",
+        "steps": [
+          {
+            "say": "x is in the base and in the exponent, so take the logarithm of both sides: ln(y) = x*ln(x)."
+          },
+          {
+            "say": "The derivative of the left side is y'/y, and the one of the right side is ln(x) + 1."
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^x*(ln(x) + 1)",
+            "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x*e^x*sin(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x e^{x} \\sin\\left(x\\right)\\right)",
+        "text": "x*e^x*cos(x) + x*e^x*sin(x) + e^x*sin(x)",
+        "tex": "x e^{x} \\cos\\left(x\\right) + x e^{x} \\sin\\left(x\\right) + e^{x} \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "This is a product u*v. Product rule: u'*v + u*v'."
+          },
+          {
+            "say": "u = x, so u' = 1."
+          },
+          {
+            "say": "This is a product p*q. Product rule: p'*q + p*q'."
+          },
+          {
+            "say": "p = e^x, so p' = e^x."
+          },
+          {
+            "say": "q = sin(x), so q' = cos(x)."
+          },
+          {
+            "say": "v = e^x*sin(x), so v' = e^x*cos(x) + e^x*sin(x)."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "e^x*sin(x) + x*(e^x*cos(x) + e^x*sin(x))",
+            "tex": "e^{x} \\sin\\left(x\\right) + x \\left(e^{x} \\cos\\left(x\\right) + e^{x} \\sin\\left(x\\right)\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x*e^x*cos(x) + x*e^x*sin(x) + e^x*sin(x)",
+            "tex": "x e^{x} \\cos\\left(x\\right) + x e^{x} \\sin\\left(x\\right) + e^{x} \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(sin(cos(x)))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sin\\left(\\cos\\left(x\\right)\\right)\\right)",
+        "text": "-sin(x)*cos(cos(x))",
+        "tex": "-\\sin\\left(x\\right) \\cos\\left(\\cos\\left(x\\right)\\right)",
+        "steps": [
+          {
+            "say": "This is a function inside a function: sin(u) with u = cos(x)."
+          },
+          {
+            "say": "u = cos(x), so u' = -sin(x)."
+          },
+          {
+            "say": "The derivative of sin(u) is cos(u). Chain rule: multiply it by u'.",
+            "text": "cos(cos(x))(-sin(x))",
+            "tex": "\\cos\\left(\\cos\\left(x\\right)\\right) \\left(-\\sin\\left(x\\right)\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-sin(x)*cos(cos(x))",
+            "tex": "-\\sin\\left(x\\right) \\cos\\left(\\cos\\left(x\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(asin(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sin^{-1}\\left(x\\right)\\right)",
+        "text": "1/sqrt(1 - x^2)",
+        "tex": "\\frac{1}{\\sqrt{1 - x^{2}}}",
+        "steps": [
+          {
+            "say": "The derivative of asin(x) is 1/sqrt(1 - x^2).",
+            "text": "1/sqrt(1 - x^2)",
+            "tex": "\\frac{1}{\\sqrt{1 - x^{2}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(atan(3x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\tan^{-1}\\left(3x\\right)\\right)",
+        "text": "3/(9x^2 + 1)",
+        "tex": "\\frac{3}{9x^{2} + 1}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: atan(u) with u = 3x."
+          },
+          {
+            "say": "u = 3x, so u' = 3."
+          },
+          {
+            "say": "The derivative of atan(u) is 1/(u^2 + 1). Chain rule: multiply it by u'.",
+            "text": "(1/(9x^2 + 1))*3",
+            "tex": "\\frac{1}{9x^{2} + 1} \\cdot 3"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "3/(9x^2 + 1)",
+            "tex": "\\frac{3}{9x^{2} + 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(tan(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\tan\\left(x\\right)\\right)",
+        "text": "1/cos(x)^2",
+        "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)}",
+        "steps": [
+          {
+            "say": "The derivative of tan(x) is 1/cos(x)^2.",
+            "text": "1/cos(x)^2",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(log(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\log\\left(x\\right)\\right)",
+        "text": "1/(x*ln(10))",
+        "tex": "\\frac{1}{x \\ln\\left(10\\right)}",
+        "steps": [
+          {
+            "say": "The derivative of log(x) is 1/(x*ln(10)).",
+            "text": "1/(x*ln(10))",
+            "tex": "\\frac{1}{x \\ln\\left(10\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(abs(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\left|x\\right|\\right)",
+        "text": "x/abs(x)",
+        "tex": "\\frac{x}{\\left|x\\right|}",
+        "steps": [
+          {
+            "say": "The derivative of abs(x) is x/abs(x).",
+            "text": "x/abs(x)",
+            "tex": "\\frac{x}{\\left|x\\right|}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x^5, x, 3)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{5}, x, 3\\right)",
+        "text": "60x^2",
+        "tex": "60x^{2}",
+        "steps": [
+          {
+            "say": "Derivative number 1:",
+            "text": "5x^4",
+            "tex": "5x^{4}"
+          },
+          {
+            "say": "Derivative number 2:",
+            "text": "20x^3",
+            "tex": "20x^{3}"
+          },
+          {
+            "say": "Derivative number 3:",
+            "text": "60x^2",
+            "tex": "60x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(sin(x), x, 4)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sin\\left(x\\right), x, 4\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "Derivative number 1:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Derivative number 2:",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "Derivative number 3:",
+            "text": "-cos(x)",
+            "tex": "-\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Derivative number 4:",
+            "text": "sin(x)",
+            "tex": "\\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(t^2*x, t)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(t^{2}x, t\\right)",
+        "text": "2t*x",
+        "tex": "2t x",
+        "steps": [
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "2t*x",
+            "tex": "2t x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x^2*y, y)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(x^{2}y, y\\right)",
+        "text": "x^2",
+        "tex": "x^{2}",
+        "steps": [
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "x^2",
+            "tex": "x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(ln(sin(x)))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\ln\\left(\\sin\\left(x\\right)\\right)\\right)",
+        "text": "cos(x)/sin(x)",
+        "tex": "\\frac{\\cos\\left(x\\right)}{\\sin\\left(x\\right)}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: ln(u) with u = sin(x)."
+          },
+          {
+            "say": "u = sin(x), so u' = cos(x)."
+          },
+          {
+            "say": "The derivative of ln(u) is 1/u. Chain rule: multiply it by u'.",
+            "text": "(1/sin(x))*cos(x)",
+            "tex": "\\frac{1}{\\sin\\left(x\\right)} \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "cos(x)/sin(x)",
+            "tex": "\\frac{\\cos\\left(x\\right)}{\\sin\\left(x\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(sin(x)/x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\frac{\\sin\\left(x\\right)}{x}\\right)",
+        "text": "cos(x)/x - sin(x)/x^2",
+        "tex": "\\frac{\\cos\\left(x\\right)}{x} - \\frac{\\sin\\left(x\\right)}{x^{2}}",
+        "steps": [
+          {
+            "say": "This is a fraction u/v. Quotient rule: (u'*v - u*v')/v^2."
+          },
+          {
+            "say": "u = sin(x), so u' = cos(x)."
+          },
+          {
+            "say": "v = x, so v' = 1."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "(cos(x)*x - sin(x))/x^2",
+            "tex": "\\frac{\\cos\\left(x\\right)x - \\sin\\left(x\\right)}{x^{2}}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "cos(x)/x - sin(x)/x^2",
+            "tex": "\\frac{\\cos\\left(x\\right)}{x} - \\frac{\\sin\\left(x\\right)}{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x^2/(x^2 + 1), x, 2)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\frac{x^{2}}{x^{2} + 1}, x, 2\\right)",
+        "text": "-2(3x^2 - 1)/(x^2 + 1)^3",
+        "tex": "-\\frac{2 \\left(3x^{2} - 1\\right)}{\\left(x^{2} + 1\\right)^{3}}",
+        "steps": [
+          {
+            "say": "Derivative number 1:",
+            "text": "2x/(x^2 + 1)^2",
+            "tex": "\\frac{2x}{\\left(x^{2} + 1\\right)^{2}}"
+          },
+          {
+            "say": "Derivative number 2:",
+            "text": "-2(3x^2 - 1)/(x^2 + 1)^3",
+            "tex": "-\\frac{2 \\left(3x^{2} - 1\\right)}{\\left(x^{2} + 1\\right)^{3}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(cbrt(x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\sqrt[3]{x}\\right)",
+        "text": "1/(3cbrt(x^2))",
+        "tex": "\\frac{1}{3 \\sqrt[3]{x^{2}}}",
+        "steps": [
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(1/3)",
+            "tex": "x^{\\frac{1}{3}}"
+          },
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "1/(3cbrt(x^2))",
+            "tex": "\\frac{1}{3 \\sqrt[3]{x^{2}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff((x + 1)^2*(x - 1)^3)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\left(x + 1\\right)^{2} \\left(x - 1\\right)^{3}\\right)",
+        "text": "(x + 1)(x - 1)^2*(5x + 1)",
+        "tex": "\\left(x + 1\\right) \\left(x - 1\\right)^{2} \\left(5x + 1\\right)",
+        "steps": [
+          {
+            "say": "This is a product u*v. Product rule: u'*v + u*v'."
+          },
+          {
+            "say": "This is a function inside a function: p^2 with p = x + 1."
+          },
+          {
+            "say": "p = x + 1, so p' = 1."
+          },
+          {
+            "say": "u = (x + 1)^2, so u' = 2x + 2."
+          },
+          {
+            "say": "This is a function inside a function: p^3 with p = x - 1."
+          },
+          {
+            "say": "p = x - 1, so p' = 1."
+          },
+          {
+            "say": "v = (x - 1)^3, so v' = 3(x - 1)^2."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "(2x + 2)(x - 1)^3 + (x + 1)^2*(3(x - 1)^2)",
+            "tex": "\\left(2x + 2\\right) \\left(x - 1\\right)^{3} + \\left(x + 1\\right)^{2} \\cdot 3 \\left(x - 1\\right)^{2}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "(x + 1)(x - 1)^2*(5x + 1)",
+            "tex": "\\left(x + 1\\right) \\left(x - 1\\right)^{2} \\left(5x + 1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(e^x/(1 + e^x))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\frac{e^{x}}{1 + e^{x}}\\right)",
+        "text": "e^x/(e^(2x) + 2e^x + 1)",
+        "tex": "\\frac{e^{x}}{e^{2x} + 2e^{x} + 1}",
+        "steps": [
+          {
+            "say": "This is a fraction u/v. Quotient rule: (u'*v - u*v')/v^2."
+          },
+          {
+            "say": "u = e^x, so u' = e^x."
+          },
+          {
+            "say": "Go term by term. 1 becomes 0."
+          },
+          {
+            "say": "e^x is its own derivative.",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "v = e^x + 1, so v' = e^x."
+          },
+          {
+            "say": "Put them into the rule.",
+            "text": "(e^x*(e^x + 1) - e^x*e^x)/(e^x + 1)^2",
+            "tex": "\\frac{e^{x} \\left(e^{x} + 1\\right) - e^{x}e^{x}}{\\left(e^{x} + 1\\right)^{2}}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "e^x/(e^(2x) + 2e^x + 1)",
+            "tex": "\\frac{e^{x}}{e^{2x} + 2e^{x} + 1}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(a^(1/x^2))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(a^{\\frac{1}{x^{2}}}\\right)",
+        "text": "-2a^(1/x^2)*ln(a)/x^3",
+        "tex": "-\\frac{2a^{\\frac{1}{x^{2}}} \\ln\\left(a\\right)}{x^{3}}",
+        "steps": [
+          {
+            "say": "This is a function inside a function: a^u with u = 1/x^2."
+          },
+          {
+            "say": "Write it with exponents.",
+            "text": "x^(-2)",
+            "tex": "x^{-2}"
+          },
+          {
+            "say": "u = 1/x^2, so u' = -2/x^3."
+          },
+          {
+            "say": "The derivative of a^u is a^u*ln(a). Chain rule: multiply it by u'.",
+            "text": "a^(1/x^2)*ln(a)(-2/x^3)",
+            "tex": "a^{\\frac{1}{x^{2}}} \\ln\\left(a\\right) \\left(-\\frac{2}{x^{3}}\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-2a^(1/x^2)*ln(a)/x^3",
+            "tex": "-\\frac{2a^{\\frac{1}{x^{2}}} \\ln\\left(a\\right)}{x^{3}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(cos((3x - 2)*tan(1 - x^2)))",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\cos\\left(\\left(3x - 2\\right) \\tan\\left(1 - x^{2}\\right)\\right)\\right)",
+        "text": "-sin((3x - 2)*tan(x^2 - 1))(2x*(3x - 2)/cos(x^2 - 1)^2 + 3tan(x^2 - 1))",
+        "tex": "-\\sin\\left(\\left(3x - 2\\right) \\tan\\left(x^{2} - 1\\right)\\right) \\left(\\frac{2x \\left(3x - 2\\right)}{\\cos^{2}\\left(x^{2} - 1\\right)} + 3 \\tan\\left(x^{2} - 1\\right)\\right)",
+        "steps": [
+          {
+            "say": "This is a function inside a function: cos(u) with u = (3x - 2)*tan(x^2 - 1)."
+          },
+          {
+            "say": "This is a product p*q. Product rule: p'*q + p*q'."
+          },
+          {
+            "say": "p = 3x - 2, so p' = 3."
+          },
+          {
+            "say": "This is a function inside a function: tan(r) with r = x^2 - 1."
+          },
+          {
+            "say": "r = x^2 - 1, so r' = 2x."
+          },
+          {
+            "say": "q = tan(x^2 - 1), so q' = 2x/cos(x^2 - 1)^2."
+          },
+          {
+            "say": "u = (3x - 2)*tan(x^2 - 1), so u' = 2x*(3x - 2)/cos(x^2 - 1)^2 + 3tan(x^2 - 1)."
+          },
+          {
+            "say": "The derivative of cos(u) is -sin(u). Chain rule: multiply it by u'.",
+            "text": "(-sin((3x - 2)*tan(x^2 - 1)))(2x*(3x - 2)/cos(x^2 - 1)^2 + 3tan(x^2 - 1))",
+            "tex": "\\left(-\\sin\\left(\\left(3x - 2\\right) \\tan\\left(x^{2} - 1\\right)\\right)\\right) \\left(\\frac{2x \\left(3x - 2\\right)}{\\cos^{2}\\left(x^{2} - 1\\right)} + 3 \\tan\\left(x^{2} - 1\\right)\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "-sin((3x - 2)*tan(x^2 - 1))(2x*(3x - 2)/cos(x^2 - 1)^2 + 3tan(x^2 - 1))",
+            "tex": "-\\sin\\left(\\left(3x - 2\\right) \\tan\\left(x^{2} - 1\\right)\\right) \\left(\\frac{2x \\left(3x - 2\\right)}{\\cos^{2}\\left(x^{2} - 1\\right)} + 3 \\tan\\left(x^{2} - 1\\right)\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "diff(x, x, 21)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 20 derivatives can be taken at once.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "diff(3 = x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tangent(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(x^{2}, 3\\right)",
+        "text": "y = 6x - 9",
+        "tex": "y = 6x - 9",
+        "steps": [
+          {
+            "say": "The slope there is 6."
+          },
+          {
+            "say": "The point is (3, 9)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangent(sqrt(x), 4)",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(\\sqrt{x}, 4\\right)",
+        "text": "y = x/4 + 1",
+        "tex": "y = \\frac{x}{4} + 1",
+        "steps": [
+          {
+            "say": "The slope there is 1/4."
+          },
+          {
+            "say": "The point is (4, 2)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangent(cbrt(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tangent(x^2 + y^2 = 25, (3, 4))",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(x^{2} + y^{2} = 25, \\left(3, 4\\right)\\right)",
+        "text": "y = 25/4 - 3x/4",
+        "tex": "y = \\frac{25}{4} - \\frac{3x}{4}",
+        "steps": [
+          {
+            "say": "The slope at (3, 4) is -3/4."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangent(x^2 + y^2 = 25, (5, 0))",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(x^{2} + y^{2} = 25, \\left(5, 0\\right)\\right)",
+        "text": "x = 5",
+        "tex": "x = 5",
+        "steps": [
+          {
+            "say": "The tangent goes straight up there."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangent(x^2 + y^2 = 25, (1, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point (1, 1) isn't on this curve.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tangent(x^2 + y^2 = 25)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "tangent got 1 value.",
+        "hint": "Write tangent(expression, at), for example tangent(x^2, 3)."
+      }
+    },
+    {
+      "line": "tangent(x^3 + y^3 = 6x*y, (3, 3))",
+      "result": {
+        "typed": "\\operatorname{tangent}\\left(x^{3} + y^{3} = 6x y, \\left(3, 3\\right)\\right)",
+        "text": "y = 6 - x",
+        "tex": "y = 6 - x",
+        "steps": [
+          {
+            "say": "The slope at (3, 3) is -1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangent(abs(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "normal(x^2, 1)",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(x^{2}, 1\\right)",
+        "text": "y = 3/2 - x/2",
+        "tex": "y = \\frac{3}{2} - \\frac{x}{2}",
+        "steps": [
+          {
+            "say": "The slope there is 2."
+          },
+          {
+            "say": "The point is (1, 1)."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "normal(x^2, 0)",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(x^{2}, 0\\right)",
+        "text": "x = 0",
+        "tex": "x = 0",
+        "steps": [
+          {
+            "say": "The slope there is 0."
+          },
+          {
+            "say": "The point is (0, 0)."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "normal(x^2 + y^2 = 25, (3, 4))",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(x^{2} + y^{2} = 25, \\left(3, 4\\right)\\right)",
+        "text": "y = 4x/3",
+        "tex": "y = \\frac{4x}{3}",
+        "steps": [
+          {
+            "say": "The slope at (3, 4) is -3/4."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "normal(sin(x), pi/2)",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(\\sin\\left(x\\right), \\frac{\\pi}{2}\\right)",
+        "text": "x = pi/2",
+        "tex": "x = \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "The slope there is 0."
+          },
+          {
+            "say": "The point is (pi/2, 1)."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "normal(cbrt(x), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "normal(x*y = 6, (2, 3))",
+      "result": {
+        "typed": "\\operatorname{normal}\\left(x y = 6, \\left(2, 3\\right)\\right)",
+        "text": "y = 2x/3 + 5/3",
+        "tex": "y = \\frac{2x}{3} + \\frac{5}{3}",
+        "steps": [
+          {
+            "say": "The slope at (2, 3) is -3/2."
+          },
+          {
+            "say": "The normal is perpendicular to the tangent, so turn the slope upside down and change its sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "implicit(x^2 + y^2 = 25)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(x^{2} + y^{2} = 25\\right)",
+        "text": "-x/y",
+        "tex": "-\\frac{x}{y}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "2x + 2y*y' = 0",
+            "tex": "2x + 2y y' = 0"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = -x/y",
+            "tex": "y' = -\\frac{x}{y}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "implicit(x^2 + y^2 = 25, (3, 4))",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(x^{2} + y^{2} = 25, \\left(3, 4\\right)\\right)",
+        "text": "-3/4",
+        "tex": "-\\frac{3}{4}",
+        "decimal": "-0.75",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "2x + 2y*y' = 0",
+            "tex": "2x + 2y y' = 0"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = -x/y",
+            "tex": "y' = -\\frac{x}{y}"
+          },
+          {
+            "say": "Put in the point (3, 4).",
+            "text": "-3/4",
+            "tex": "-\\frac{3}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "implicit(x^2 + y^2 = 25, (5, 0))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve goes straight up at (5, 0), so there is no slope.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "implicit(x^2 + y^2 = 25, (3, 5))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point (3, 5) isn't on this curve.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "implicit(x^3 + y^3 = 6x*y)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(x^{3} + y^{3} = 6x y\\right)",
+        "text": "(2y - x^2)/(y^2 - 2x)",
+        "tex": "\\frac{2y - x^{2}}{y^{2} - 2x}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "3x^2 + 3y^2*y' = 6y + 6x*y'",
+            "tex": "3x^{2} + 3y^{2}y' = 6y + 6x y'"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = (2y - x^2)/(y^2 - 2x)",
+            "tex": "y' = \\frac{2y - x^{2}}{y^{2} - 2x}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "implicit(sin(x*y) = x)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(\\sin\\left(x y\\right) = x\\right)",
+        "text": "1/(x*cos(x*y)) - y/x",
+        "tex": "\\frac{1}{x \\cos\\left(x y\\right)} - \\frac{y}{x}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "y*cos(x*y) + x*cos(x*y)*y' = 1",
+            "tex": "y \\cos\\left(x y\\right) + x \\cos\\left(x y\\right)y' = 1"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = 1/(x*cos(x*y)) - y/x",
+            "tex": "y' = \\frac{1}{x \\cos\\left(x y\\right)} - \\frac{y}{x}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "implicit(x = 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation with x and y.",
+        "hint": "An example: implicit(x^2 + y^2 = 25)."
+      }
+    },
+    {
+      "line": "implicit(x^2 = y^2, (0, 0))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no single direction at (0, 0). It may cross itself or have a tip there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "implicit(x^2 + 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation with x and y.",
+        "hint": "An example: implicit(x^2 + y^2 = 25)."
+      }
+    },
+    {
+      "line": "implicit(e^y = x)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(e^{y} = x\\right)",
+        "text": "1/e^y",
+        "tex": "\\frac{1}{e^{y}}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "e^y*y' = 1",
+            "tex": "e^{y}y' = 1"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = 1/e^y",
+            "tex": "y' = \\frac{1}{e^{y}}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "implicit(y^5 + y = x)",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(y^{5} + y = x\\right)",
+        "text": "1/(5y^4 + 1)",
+        "tex": "\\frac{1}{5y^{4} + 1}",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "(5y^4 + 1)*y' = 1",
+            "tex": "\\left(5y^{4} + 1\\right)y' = 1"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = 1/(5y^4 + 1)",
+            "tex": "y' = \\frac{1}{5y^{4} + 1}"
+          }
+        ],
+        "note": "This is the slope y' at a point (x, y) of the curve."
+      }
+    },
+    {
+      "line": "implicit(x^2*y + x*y^2 = 6, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(x^{2}y + x y^{2} = 6, \\left(1, 2\\right)\\right)",
+        "text": "-8/5",
+        "tex": "-\\frac{8}{5}",
+        "decimal": "-1.6",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "2x*y + y^2 + (x^2 + 2x*y)*y' = 0",
+            "tex": "2x y + y^{2} + \\left(x^{2} + 2x y\\right)y' = 0"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = -(2x*y + y^2)/(x^2 + 2x*y)",
+            "tex": "y' = -\\frac{2x y + y^{2}}{x^{2} + 2x y}"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "-8/5",
+            "tex": "-\\frac{8}{5}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "implicit(sqrt(x) + sqrt(y) = 3, (4, 1))",
+      "result": {
+        "typed": "\\operatorname{implicit}\\left(\\sqrt{x} + \\sqrt{y} = 3, \\left(4, 1\\right)\\right)",
+        "text": "-1/2",
+        "tex": "-\\frac{1}{2}",
+        "decimal": "-0.5",
+        "steps": [
+          {
+            "say": "Take the derivative of both sides. y depends on x, so the chain rule gives a factor y' for every y.",
+            "text": "1/(2sqrt(x)) + (1/(2sqrt(y)))*y' = 0",
+            "tex": "\\frac{1}{2 \\sqrt{x}} + \\frac{1}{2 \\sqrt{y}}y' = 0"
+          },
+          {
+            "say": "Solve for y'.",
+            "text": "y' = -sqrt(y)/sqrt(x)",
+            "tex": "y' = -\\frac{\\sqrt{y}}{\\sqrt{x}}"
+          },
+          {
+            "say": "Put in the point (4, 1).",
+            "text": "-1/2",
+            "tex": "-\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "implicit(x^2 + z^2 = 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation with x and y.",
+        "hint": "An example: implicit(x^2 + y^2 = 25)."
+      }
+    },
+    {
+      "line": "logdiff(x^x)",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(x^{x}\\right)",
+        "text": "x^x*(ln(x) + 1)",
+        "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(x^x)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x^{x}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = x*ln(x)",
+            "tex": "\\ln\\left(y\\right) = x \\ln\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = ln(x) + 1",
+            "tex": "\\frac{y'}{y} = \\ln\\left(x\\right) + 1"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^x*(ln(x) + 1)",
+            "tex": "x^{x} \\left(\\ln\\left(x\\right) + 1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "logdiff(x^sin(x))",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(x^{\\sin\\left(x\\right)}\\right)",
+        "text": "x^sin(x)(ln(x)*cos(x) + sin(x)/x)",
+        "tex": "x^{\\sin\\left(x\\right)} \\left(\\ln\\left(x\\right) \\cos\\left(x\\right) + \\frac{\\sin\\left(x\\right)}{x}\\right)",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(x^sin(x))",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x^{\\sin\\left(x\\right)}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = ln(x)*sin(x)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x\\right) \\sin\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = ln(x)*cos(x) + sin(x)/x",
+            "tex": "\\frac{y'}{y} = \\ln\\left(x\\right) \\cos\\left(x\\right) + \\frac{\\sin\\left(x\\right)}{x}"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^sin(x)(ln(x)*cos(x) + sin(x)/x)",
+            "tex": "x^{\\sin\\left(x\\right)} \\left(\\ln\\left(x\\right) \\cos\\left(x\\right) + \\frac{\\sin\\left(x\\right)}{x}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "logdiff((x + 1)^3*sqrt(x)/(x^2 + 1))",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(\\frac{\\left(x + 1\\right)^{3} \\sqrt{x}}{x^{2} + 1}\\right)",
+        "text": "(x + 1)^2*(3x^3 - 3x^2 + 7x + 1)/(2(x^4*sqrt(x) + 2x^2*sqrt(x) + sqrt(x)))",
+        "tex": "\\frac{\\left(x + 1\\right)^{2} \\left(3x^{3} - 3x^{2} + 7x + 1\\right)}{2 \\left(x^{4} \\sqrt{x} + 2x^{2} \\sqrt{x} + \\sqrt{x}\\right)}",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(sqrt(x)(x + 1)^3/(x^2 + 1))",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(\\frac{\\sqrt{x} \\left(x + 1\\right)^{3}}{x^{2} + 1}\\right)"
+          },
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(y) = -ln(x^2 + 1) + ln((x + 1)^3) + ln(sqrt(x))",
+            "tex": "\\ln\\left(y\\right) = -\\ln\\left(x^{2} + 1\\right) + \\ln\\left(\\left(x + 1\\right)^{3}\\right) + \\ln\\left(\\sqrt{x}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = -ln(x^2 + 1) + 3ln(x + 1) + ln(x)/2",
+            "tex": "\\ln\\left(y\\right) = -\\ln\\left(x^{2} + 1\\right) + 3 \\ln\\left(x + 1\\right) + \\frac{\\ln\\left(x\\right)}{2}"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = -2x/(x^2 + 1) + 3/(x + 1) + 1/(2x)",
+            "tex": "\\frac{y'}{y} = -\\frac{2x}{x^{2} + 1} + \\frac{3}{x + 1} + \\frac{1}{2x}"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "(sqrt(x)(x + 1)^3/(x^2 + 1))(-2x/(x^2 + 1) + 3/(x + 1) + 1/(2x))",
+            "tex": "\\frac{\\sqrt{x} \\left(x + 1\\right)^{3}}{x^{2} + 1} \\left(-\\frac{2x}{x^{2} + 1} + \\frac{3}{x + 1} + \\frac{1}{2x}\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "(x + 1)^2*(3x^3 - 3x^2 + 7x + 1)/(2(x^4*sqrt(x) + 2x^2*sqrt(x) + sqrt(x)))",
+            "tex": "\\frac{\\left(x + 1\\right)^{2} \\left(3x^{3} - 3x^{2} + 7x + 1\\right)}{2 \\left(x^{4} \\sqrt{x} + 2x^{2} \\sqrt{x} + \\sqrt{x}\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "logdiff(x^2*e^x)",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(x^{2}e^{x}\\right)",
+        "text": "x^2*e^x + 2x*e^x",
+        "tex": "x^{2}e^{x} + 2x e^{x}",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(x^2*e^x)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x^{2}e^{x}\\right)"
+          },
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(y) = x + ln(x^2)",
+            "tex": "\\ln\\left(y\\right) = x + \\ln\\left(x^{2}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = x + 2ln(x)",
+            "tex": "\\ln\\left(y\\right) = x + 2 \\ln\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = 1 + 2/x",
+            "tex": "\\frac{y'}{y} = 1 + \\frac{2}{x}"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "x^2*e^x*(1 + 2/x)",
+            "tex": "x^{2}e^{x} \\left(1 + \\frac{2}{x}\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x^2*e^x + 2x*e^x",
+            "tex": "x^{2}e^{x} + 2x e^{x}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "logdiff(5x)",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(5x\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln(5x)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(5x\\right)"
+          },
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(y) = ln(x) + ln(5)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(x\\right) + \\ln\\left(5\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = 1/x",
+            "tex": "\\frac{y'}{y} = \\frac{1}{x}"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "5x*(1/x)",
+            "tex": "5x \\cdot \\frac{1}{x}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "5",
+            "tex": "5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "logdiff(x + 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for a product, a quotient or a power.",
+        "hint": "An example: logdiff(x^x)."
+      }
+    },
+    {
+      "line": "logdiff(sin(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for a product, a quotient or a power.",
+        "hint": "An example: logdiff(x^x)."
+      }
+    },
+    {
+      "line": "logdiff((2x - 1)^4/x^3)",
+      "result": {
+        "typed": "\\operatorname{logdiff}\\left(\\frac{\\left(2x - 1\\right)^{4}}{x^{3}}\\right)",
+        "text": "(2x + 3)(2x - 1)^3/x^4",
+        "tex": "\\frac{\\left(2x + 3\\right) \\left(2x - 1\\right)^{3}}{x^{4}}",
+        "steps": [
+          {
+            "say": "Take the logarithm of both sides.",
+            "text": "ln(y) = ln((2x - 1)^4/x^3)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(\\frac{\\left(2x - 1\\right)^{4}}{x^{3}}\\right)"
+          },
+          {
+            "say": "A product becomes a sum, and a quotient becomes a difference.",
+            "text": "ln(y) = ln((2x - 1)^4) - ln(x^3)",
+            "tex": "\\ln\\left(y\\right) = \\ln\\left(\\left(2x - 1\\right)^{4}\\right) - \\ln\\left(x^{3}\\right)"
+          },
+          {
+            "say": "An exponent comes to the front.",
+            "text": "ln(y) = 4ln(2x - 1) - 3ln(x)",
+            "tex": "\\ln\\left(y\\right) = 4 \\ln\\left(2x - 1\\right) - 3 \\ln\\left(x\\right)"
+          },
+          {
+            "say": "Take the derivative of both sides. On the left, the chain rule gives y'/y.",
+            "text": "y'/y = 8/(2x - 1) - 3/x",
+            "tex": "\\frac{y'}{y} = \\frac{8}{2x - 1} - \\frac{3}{x}"
+          },
+          {
+            "say": "Multiply by y.",
+            "text": "((2x - 1)^4/x^3)(8/(2x - 1) - 3/x)",
+            "tex": "\\frac{\\left(2x - 1\\right)^{4}}{x^{3}} \\left(\\frac{8}{2x - 1} - \\frac{3}{x}\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "(2x + 3)(2x - 1)^3/x^4",
+            "tex": "\\frac{\\left(2x + 3\\right) \\left(2x - 1\\right)^{3}}{x^{4}}"
+          }
+        ]
       }
     }
   ],

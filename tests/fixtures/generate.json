@@ -41941,35 +41941,2425 @@
       "explanation": "The exponent comes to the front, and then it gets 1 smaller. The $`6`$ at the end only moves the graph, so it changes no slope."
     },
     {
-      "id": "angle-letter-t-9e37dcf7",
+      "id": "der-power-t-9e37dcf7",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 16`$",
+      "prompt": "What is the derivative of this function?\n\n$`y = -6x^3`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "-18x^2"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 16`$. Add $`16`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The 3 comes to the front, and the exponent gets 1 smaller: $`(-6) \\cdot 3x^2`$."
     },
     {
-      "id": "angle-letter-t-3c6f56a8",
+      "id": "der-power-t-3c6f56a8",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
+      "prompt": "What is the derivative of this function?\n\n$`y = 3x^7`$",
       "shell": "answer>",
       "accept": [
-        "x = 20"
+        "21x^6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The 7 comes to the front, and the exponent gets 1 smaller: $`3 \\cdot 7x^6`$."
     },
     {
-      "id": "angle-letter-t-daa6d059",
+      "id": "der-power-t-daa6d059",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{9}{x^7}`$",
+      "shell": "answer>",
+      "accept": [
+        "-63/x^8"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "It's $`9x^{-7}`$. The $`-7`$ comes to the front, and the exponent gets 1 smaller: $`-8`$."
+    },
+    {
+      "id": "der-power-t-78de4a0a",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{9}{x^4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-36/x^5"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "It's $`9x^{-4}`$. The $`-4`$ comes to the front, and the exponent gets 1 smaller: $`-5`$."
+    },
+    {
+      "id": "der-power-c-9e37dcf7",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = -6x^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-18x^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12x^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The 3 comes to the front, and the exponent gets 1 smaller: $`(-6) \\cdot 3x^2`$."
+    },
+    {
+      "id": "der-power-c-3c6f56a8",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = 3x^7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21x^7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18x^6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x^6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21x^6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The 7 comes to the front, and the exponent gets 1 smaller: $`3 \\cdot 7x^6`$."
+    },
+    {
+      "id": "der-power-c-daa6d059",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{9}{x^7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{63}{x^8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{63}{x^7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{63}{x^6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{63}{x^8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "It's $`9x^{-7}`$. The $`-7`$ comes to the front, and the exponent gets 1 smaller: $`-8`$."
+    },
+    {
+      "id": "der-power-c-78de4a0a",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{9}{x^4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{36}{x^5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{36}{x^3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{36}{x^5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{36}{x^4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "It's $`9x^{-4}`$. The $`-4`$ comes to the front, and the exponent gets 1 smaller: $`-5`$."
+    },
+    {
+      "id": "der-slope-t-9e37dd58",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 3`$?\n\n$`y = 2x^3 + 3x^2 - 6x + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "66"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x^2 + 6x - 6`$. Put $`3`$ into it."
+    },
+    {
+      "id": "der-slope-t-3c6f5709",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 1`$?\n\n$`y = 3x^2 + 3x + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 3`$. Put $`1`$ into it."
+    },
+    {
+      "id": "der-slope-t-daa6d0ba",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = -1`$?\n\n$`y = 3x^2 - 6x + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x - 6`$. Put $`-1`$ into it."
+    },
+    {
+      "id": "der-slope-t-78de4a6b",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = -1`$?\n\n$`y = x^3 + 2x^2 - 2x - 8`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`3x^2 + 4x - 2`$. Put $`-1`$ into it."
+    },
+    {
+      "id": "der-slope-c-9e37dd58",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 3`$?\n\n$`y = 2x^3 + 3x^2 - 6x + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`66`$"
+        },
+        {
+          "id": "B",
+          "text": "$`76`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`68`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x^2 + 6x - 6`$. Put $`3`$ into it."
+    },
+    {
+      "id": "der-slope-c-3c6f5709",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 1`$?\n\n$`y = 3x^2 + 3x + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x + 3`$. Put $`1`$ into it."
+    },
+    {
+      "id": "der-slope-c-daa6d0ba",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = -1`$?\n\n$`y = 3x^2 - 6x + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`6x - 6`$. Put $`-1`$ into it."
+    },
+    {
+      "id": "der-slope-c-78de4a6b",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = -1`$?\n\n$`y = x^3 + 2x^2 - 2x - 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "The derivative is $`3x^2 + 4x - 2`$. Put $`-1`$ into it."
+    },
+    {
+      "id": "der-level-t-9e37ddb9",
+      "type": "command",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 5x^2 - 40x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`10x - 40 = 0`$."
+    },
+    {
+      "id": "der-level-t-3c6f576a",
+      "type": "command",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 3x^2 + 6x - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`6x + 6 = 0`$."
+    },
+    {
+      "id": "der-level-t-daa6d11b",
+      "type": "command",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 4x^2 + 64x - 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`8x + 64 = 0`$."
+    },
+    {
+      "id": "der-level-t-78de4acc",
+      "type": "command",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = x^2 - 14x + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`2x - 14 = 0`$."
+    },
+    {
+      "id": "der-level-c-9e37ddb9",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 5x^2 - 40x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`10x - 40 = 0`$."
+    },
+    {
+      "id": "der-level-c-3c6f576a",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 3x^2 + 6x - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`6x + 6 = 0`$."
+    },
+    {
+      "id": "der-level-c-daa6d11b",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = 4x^2 + 64x - 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`8x + 64 = 0`$."
+    },
+    {
+      "id": "der-level-c-78de4acc",
+      "type": "multiple-choice",
+      "prompt": "At which $`x`$ is this curve level?\n\n$`y = x^2 - 14x + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Level means that the slope is 0: $`2x - 14 = 0`$."
+    },
+    {
+      "id": "der-root-t-9e37de1a",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 7\\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{7}{10}`$."
+    },
+    {
+      "id": "der-root-t-3c6f57cb",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 9\\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{9}{10}`$."
+    },
+    {
+      "id": "der-root-t-daa6d17c",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 36`$?\n\n$`y = 5\\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`36`$, the root is 6, so it's $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "der-root-t-78de4b2d",
+      "type": "command",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 8\\sqrt{x}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{8}{10}`$."
+    },
+    {
+      "id": "der-root-c-9e37de1a",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 7\\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{10}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{7}{10}`$."
+    },
+    {
+      "id": "der-root-c-3c6f57cb",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 9\\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{9}{10}`$."
+    },
+    {
+      "id": "der-root-c-daa6d17c",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 36`$?\n\n$`y = 5\\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{12}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`36`$, the root is 6, so it's $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "der-root-c-78de4b2d",
+      "type": "multiple-choice",
+      "prompt": "How steep is this curve at $`x = 25`$?\n\n$`y = 8\\sqrt{x}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative of the root is $`\\frac{1}{2\\sqrt{x}}`$. At $`25`$, the root is 5, so it's $`\\frac{8}{10}`$."
+    },
+    {
+      "id": "der-numbers-t-9e37de7b",
+      "type": "command",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = -3, \\quad u' = 6, \\quad v = -1, \\quad v' = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`6 \\cdot (-1) + (-3) \\cdot 4`$."
+    },
+    {
+      "id": "der-numbers-t-3c6f582c",
+      "type": "command",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`\\frac{u}{v}`$ there?\n\n$`u = 3, \\quad u' = -5, \\quad v = 2, \\quad v' = -3`$",
+      "shell": "answer>",
+      "accept": [
+        "-1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The quotient rule: $`\\frac{(-5) \\cdot 2 - 3 \\cdot (-3)}{2^2}`$."
+    },
+    {
+      "id": "der-numbers-t-daa6d1dd",
+      "type": "command",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = -2, \\quad u' = 4, \\quad v = -1, \\quad v' = -6`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`4 \\cdot (-1) + (-2) \\cdot (-6)`$."
+    },
+    {
+      "id": "der-numbers-t-78de4b8e",
+      "type": "command",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = 1, \\quad u' = 3, \\quad v = -5, \\quad v' = -4`$",
+      "shell": "answer>",
+      "accept": [
+        "-19"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`3 \\cdot (-5) + 1 \\cdot (-4)`$."
+    },
+    {
+      "id": "der-numbers-c-9e37de7b",
+      "type": "multiple-choice",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = -3, \\quad u' = 6, \\quad v = -1, \\quad v' = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`6 \\cdot (-1) + (-3) \\cdot 4`$."
+    },
+    {
+      "id": "der-numbers-c-3c6f582c",
+      "type": "multiple-choice",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`\\frac{u}{v}`$ there?\n\n$`u = 3, \\quad u' = -5, \\quad v = 2, \\quad v' = -3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The quotient rule: $`\\frac{(-5) \\cdot 2 - 3 \\cdot (-3)}{2^2}`$."
+    },
+    {
+      "id": "der-numbers-c-daa6d1dd",
+      "type": "multiple-choice",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = -2, \\quad u' = 4, \\quad v = -1, \\quad v' = -6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`4 \\cdot (-1) + (-2) \\cdot (-6)`$."
+    },
+    {
+      "id": "der-numbers-c-78de4b8e",
+      "type": "multiple-choice",
+      "prompt": "These are the values and slopes of two functions at one place. What is the slope of $`u \\cdot v`$ there?\n\n$`u = 1, \\quad u' = 3, \\quad v = -5, \\quad v' = -4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Products and quotients",
+      "difficulty": "entry",
+      "explanation": "The product rule: $`3 \\cdot (-5) + 1 \\cdot (-4)`$."
+    },
+    {
+      "id": "der-product-t-9e37dedc",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "shell": "answer>",
+      "accept": [
+        "6x^5*e^x + x^6*e^x"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-product-t-3c6f588d",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^5 \\sin x`$",
+      "shell": "answer>",
+      "accept": [
+        "5x^4*sin(x) + x^5*cos(x)"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^5`$ changes, and then $`\\sin x`$."
+    },
+    {
+      "id": "der-product-t-daa6d23e",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "shell": "answer>",
+      "accept": [
+        "6x^5*e^x + x^6*e^x"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-product-t-78de4bef",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "shell": "answer>",
+      "accept": [
+        "6x^5*e^x + x^6*e^x"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-product-c-9e37dedc",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x^5 e^x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^5 e^x - x^6 e^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^5 e^x + x^6 e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6x^5 e^x + x^6 e^x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-product-c-3c6f588d",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^5 \\sin x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x^4 \\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^4 \\sin x + x^5 \\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x^4 \\sin x - x^5 \\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5x^4 \\sin x + x^5 \\cos x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^5`$ changes, and then $`\\sin x`$."
+    },
+    {
+      "id": "der-product-c-daa6d23e",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x^5 e^x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^5 e^x + x^6 e^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^5 e^x - x^6 e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^5 e^x + x^6 e^x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-product-c-78de4bef",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = x^6 e^x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^5 e^x + x^6 e^x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x^5 e^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x^5 e^x + x^6 e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6x^5 e^x - x^6 e^x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The product rule: first $`x^6`$ changes, and then $`e^x`$."
+    },
+    {
+      "id": "der-quotient-t-9e37df3d",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-6x + 2}{4x - 7}`$",
+      "shell": "answer>",
+      "accept": [
+        "34/(4x - 7)^2"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-6)(4x - 7) - 4(-6x + 2) = 34`$."
+    },
+    {
+      "id": "der-quotient-t-3c6f58ee",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{x - 3}{4x + 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "16/(4x + 4)^2"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`1(4x + 4) - 4(x - 3) = 16`$."
+    },
+    {
+      "id": "der-quotient-t-daa6d29f",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-5x + 9}{4x - 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-16/(4x - 4)^2"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-5)(4x - 4) - 4(-5x + 9) = -16`$."
+    },
+    {
+      "id": "der-quotient-t-78de4c50",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-3x - 9}{5x + 7}`$",
+      "shell": "answer>",
+      "accept": [
+        "24/(5x + 7)^2"
+      ],
+      "match": "math",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-3)(5x + 7) - 5(-3x - 9) = 24`$."
+    },
+    {
+      "id": "der-quotient-c-9e37df3d",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-6x + 2}{4x - 7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{34}{(4x - 7)^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{34}{(4x - 7)^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{34}{4x - 7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{50}{(4x - 7)^2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-6)(4x - 7) - 4(-6x + 2) = 34`$."
+    },
+    {
+      "id": "der-quotient-c-3c6f58ee",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{x - 3}{4x + 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{8}{(4x + 4)^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{16}{(4x + 4)^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{16}{(4x + 4)^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16}{4x + 4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`1(4x + 4) - 4(x - 3) = 16`$."
+    },
+    {
+      "id": "der-quotient-c-daa6d29f",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-5x + 9}{4x - 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{16}{4x - 4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{16}{(4x - 4)^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{56}{(4x - 4)^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16}{(4x - 4)^2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-5)(4x - 4) - 4(-5x + 9) = -16`$."
+    },
+    {
+      "id": "der-quotient-c-78de4c50",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\frac{-3x - 9}{5x + 7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{66}{(5x + 7)^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{24}{(5x + 7)^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{24}{5x + 7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{24}{(5x + 7)^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Products and quotients",
+      "difficulty": "intermediate",
+      "explanation": "The top of the quotient rule is $`(-3)(5x + 7) - 5(-3x - 9) = 24`$."
+    },
+    {
+      "id": "der-bracket-t-9e37df9e",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-3x + 1)^6`$",
+      "shell": "answer>",
+      "accept": [
+        "-18(-3x + 1)^5"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`6(-3x + 1)^5`$, and the inside gives a factor $`-3`$."
+    },
+    {
+      "id": "der-bracket-t-3c6f594f",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = (3x + 4)^3`$",
+      "shell": "answer>",
+      "accept": [
+        "9(3x + 4)^2"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`3(3x + 4)^2`$, and the inside gives a factor $`3`$."
+    },
+    {
+      "id": "der-bracket-t-daa6d300",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-7x - 7)^5`$",
+      "shell": "answer>",
+      "accept": [
+        "-35(-7x - 7)^4"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`5(-7x - 7)^4`$, and the inside gives a factor $`-7`$."
+    },
+    {
+      "id": "der-bracket-t-78de4cb1",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-7x + 5)^4`$",
+      "shell": "answer>",
+      "accept": [
+        "-28(-7x + 5)^3"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`4(-7x + 5)^3`$, and the inside gives a factor $`-7`$."
+    },
+    {
+      "id": "der-bracket-c-9e37df9e",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-3x + 1)^6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18(-3x + 1)^5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6(-3x + 1)^5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-18(-3x + 1)^5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3(-3x + 1)^5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`6(-3x + 1)^5`$, and the inside gives a factor $`-3`$."
+    },
+    {
+      "id": "der-bracket-c-3c6f594f",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = (3x + 4)^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9(3x + 4)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9(3x + 4)^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3(3x + 4)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9(3x + 4)^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`3(3x + 4)^2`$, and the inside gives a factor $`3`$."
+    },
+    {
+      "id": "der-bracket-c-daa6d300",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-7x - 7)^5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-35(-7x - 7)^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7(-7x - 7)^4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5(-7x - 7)^4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-35(-7x - 7)^5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`5(-7x - 7)^4`$, and the inside gives a factor $`-7`$."
+    },
+    {
+      "id": "der-bracket-c-78de4cb1",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = (-7x + 5)^4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-28(-7x + 5)^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4(-7x + 5)^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-28(-7x + 5)^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7(-7x + 5)^3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`4(-7x + 5)^3`$, and the inside gives a factor $`-7`$."
+    },
+    {
+      "id": "der-chain-t-9e37dfff",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\ln(3x + 5)`$",
+      "shell": "answer>",
+      "accept": [
+        "3/(3x + 5)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`3`$."
+    },
+    {
+      "id": "der-chain-t-3c6f59b0",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = e^{5x + 4}`$",
+      "shell": "answer>",
+      "accept": [
+        "5*e^(5x + 4)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`5`$."
+    },
+    {
+      "id": "der-chain-t-daa6d361",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = e^{x^2 + 8}`$",
+      "shell": "answer>",
+      "accept": [
+        "2x*e^(x^2 + 8)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`2x`$."
+    },
+    {
+      "id": "der-chain-t-78de4d12",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\ln(x^2 - 4)`$",
+      "shell": "answer>",
+      "accept": [
+        "2x/(x^2 - 4)"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`2x`$."
+    },
+    {
+      "id": "der-chain-c-9e37dfff",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\ln(3x + 5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3x + 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{3x + 5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{3}{3x + 5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`3`$."
+    },
+    {
+      "id": "der-chain-c-3c6f59b0",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = e^{5x + 4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5e^{5x + 4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{5x + 4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5e^{5x + 4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`5`$."
+    },
+    {
+      "id": "der-chain-c-daa6d361",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = e^{x^2 + 8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{2x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2xe^{x^2 + 8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2xe^{x^2 + 8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{x^2 + 8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`2x`$."
+    },
+    {
+      "id": "der-chain-c-78de4d12",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = \\ln(x^2 - 4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{2x}{x^2 - 4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2x}{x^2 - 4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{x^2 - 4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2x}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chain rule",
+      "difficulty": "intermediate",
+      "explanation": "Chain rule: take the derivative of the outside, leave the inside, and multiply by the derivative of the inside, $`2x`$."
+    },
+    {
+      "id": "der-gears-t-9e37e060",
+      "type": "command",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 5`$?\n\n$`g(5) = 7, \\quad g'(5) = -2, \\quad f'(5) = -5, \\quad f'(7) = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 7 there, so it's $`f'(7) \\cdot g'(5) = 7 \\cdot (-2)`$."
+    },
+    {
+      "id": "der-gears-t-3c6f5a11",
+      "type": "command",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 1`$?\n\n$`g(1) = 8, \\quad g'(1) = 1, \\quad f'(1) = 4, \\quad f'(8) = -2`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 8 there, so it's $`f'(8) \\cdot g'(1) = (-2) \\cdot 1`$."
+    },
+    {
+      "id": "der-gears-t-daa6d3c2",
+      "type": "command",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 4`$?\n\n$`g(4) = 7, \\quad g'(4) = 4, \\quad f'(4) = 4, \\quad f'(7) = -5`$",
+      "shell": "answer>",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 7 there, so it's $`f'(7) \\cdot g'(4) = (-5) \\cdot 4`$."
+    },
+    {
+      "id": "der-gears-t-78de4d73",
+      "type": "command",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 2`$?\n\n$`g(2) = 8, \\quad g'(2) = 5, \\quad f'(2) = 6, \\quad f'(8) = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 8 there, so it's $`f'(8) \\cdot g'(2) = 4 \\cdot 5`$."
+    },
+    {
+      "id": "der-gears-c-9e37e060",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 5`$?\n\n$`g(5) = 7, \\quad g'(5) = -2, \\quad f'(5) = -5, \\quad f'(7) = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 7 there, so it's $`f'(7) \\cdot g'(5) = 7 \\cdot (-2)`$."
+    },
+    {
+      "id": "der-gears-c-3c6f5a11",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 1`$?\n\n$`g(1) = 8, \\quad g'(1) = 1, \\quad f'(1) = 4, \\quad f'(8) = -2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 8 there, so it's $`f'(8) \\cdot g'(1) = (-2) \\cdot 1`$."
+    },
+    {
+      "id": "der-gears-c-daa6d3c2",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 4`$?\n\n$`g(4) = 7, \\quad g'(4) = 4, \\quad f'(4) = 4, \\quad f'(7) = -5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 7 there, so it's $`f'(7) \\cdot g'(4) = (-5) \\cdot 4`$."
+    },
+    {
+      "id": "der-gears-c-78de4d73",
+      "type": "multiple-choice",
+      "prompt": "What is the slope of $`f(g(x))`$ at $`x = 2`$?\n\n$`g(2) = 8, \\quad g'(2) = 5, \\quad f'(2) = 6, \\quad f'(8) = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chain rule",
+      "difficulty": "entry",
+      "explanation": "The inside is 8 there, so it's $`f'(8) \\cdot g'(2) = 4 \\cdot 5`$."
+    },
+    {
+      "id": "der-wave-t-9e37e0c1",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = -\\sin x + 2\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "-cos(x) - 2sin(x)"
+      ],
+      "match": "math",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-t-3c6f5a72",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = -4\\sin x - 5\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "-4cos(x) + 5sin(x)"
+      ],
+      "match": "math",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-t-daa6d423",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = 3\\sin x + 8\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "3cos(x) - 8sin(x)"
+      ],
+      "match": "math",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-t-78de4dd4",
+      "type": "command",
+      "prompt": "What is the derivative of this function?\n\n$`y = -9\\sin x + 7\\cos x`$",
+      "shell": "answer>",
+      "accept": [
+        "-9cos(x) - 7sin(x)"
+      ],
+      "match": "math",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-c-9e37e0c1",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = -\\sin x + 2\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\cos x - 2\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x + 2\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos x - 2\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\cos x + 2\\sin x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-c-3c6f5a72",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = -4\\sin x - 5\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4\\cos x - 5\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\cos x + 5\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\cos x - 5\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4\\cos x + 5\\sin x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-c-daa6d423",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = 3\\sin x + 8\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3\\cos x + 8\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3\\cos x - 8\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\cos x - 8\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\cos x + 8\\sin x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-wave-c-78de4dd4",
+      "type": "multiple-choice",
+      "prompt": "What is the derivative of this function?\n\n$`y = -9\\sin x + 7\\cos x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9\\cos x + 7\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\cos x - 7\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9\\cos x + 7\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9\\cos x - 7\\sin x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Waves",
+      "difficulty": "entry",
+      "explanation": "The sine becomes $`\\cos x`$, and the cosine becomes $`-\\sin x`$."
+    },
+    {
+      "id": "der-circle-t-9e37e122",
+      "type": "command",
+      "prompt": "How steep is this circle at the point $`(10, -24)`$?\n\n$`x^2 + y^2 = 676`$",
+      "shell": "answer>",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{12}{5}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-t-3c6f5ad3",
+      "type": "command",
+      "prompt": "How steep is this circle at the point $`(7, -24)`$?\n\n$`x^2 + y^2 = 625`$",
+      "shell": "answer>",
+      "accept": [
+        "7/24"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{24}{7}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-t-daa6d484",
+      "type": "command",
+      "prompt": "How steep is this circle at the point $`(24, 7)`$?\n\n$`x^2 + y^2 = 625`$",
+      "shell": "answer>",
+      "accept": [
+        "-24/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`\\frac{7}{24}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-t-78de4e35",
+      "type": "command",
+      "prompt": "How steep is this circle at the point $`(9, -40)`$?\n\n$`x^2 + y^2 = 1681`$",
+      "shell": "answer>",
+      "accept": [
+        "9/40"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{40}{9}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-c-9e37e122",
+      "type": "multiple-choice",
+      "prompt": "How steep is this circle at the point $`(10, -24)`$?\n\n$`x^2 + y^2 = 676`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{12}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{12}{5}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-c-3c6f5ad3",
+      "type": "multiple-choice",
+      "prompt": "How steep is this circle at the point $`(7, -24)`$?\n\n$`x^2 + y^2 = 625`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{7}{24}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{24}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{24}{7}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-c-daa6d484",
+      "type": "multiple-choice",
+      "prompt": "How steep is this circle at the point $`(24, 7)`$?\n\n$`x^2 + y^2 = 625`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{24}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{7}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{23}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{20}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`\\frac{7}{24}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-circle-c-78de4e35",
+      "type": "multiple-choice",
+      "prompt": "How steep is this circle at the point $`(9, -40)`$?\n\n$`x^2 + y^2 = 1681`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{40}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{40}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{40}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves and inverses",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 2y \\cdot y' = 0`$, so $`y' = -\\frac{x}{y}`$. The radius has the slope $`-\\frac{40}{9}`$, and the curve is perpendicular to it."
+    },
+    {
+      "id": "der-inverse-t-9e37e183",
+      "type": "command",
+      "prompt": "How steep is the inverse of this function at $`x = 7`$?\n\n$`f(x) = x^3 + 3x + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(1) = 7`$, and $`f'(1) = 6`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-t-3c6f5b34",
+      "type": "command",
+      "prompt": "How steep is the inverse of this function at $`x = 30`$?\n\n$`f(x) = x^3 + 7x + 8`$",
+      "shell": "answer>",
+      "accept": [
+        "1/19"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(2) = 30`$, and $`f'(2) = 19`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-t-daa6d4e5",
+      "type": "command",
+      "prompt": "How steep is the inverse of this function at $`x = 2`$?\n\n$`f(x) = x^3 + 6x - 5`$",
+      "shell": "answer>",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(1) = 2`$, and $`f'(1) = 9`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-t-78de4e96",
+      "type": "command",
+      "prompt": "How steep is the inverse of this function at $`x = 33`$?\n\n$`f(x) = x^3 + 4x - 6`$",
+      "shell": "answer>",
+      "accept": [
+        "1/31"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(3) = 33`$, and $`f'(3) = 31`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-c-9e37e183",
+      "type": "multiple-choice",
+      "prompt": "How steep is the inverse of this function at $`x = 7`$?\n\n$`f(x) = x^3 + 3x + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(1) = 7`$, and $`f'(1) = 6`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-c-3c6f5b34",
+      "type": "multiple-choice",
+      "prompt": "How steep is the inverse of this function at $`x = 30`$?\n\n$`f(x) = x^3 + 7x + 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{19}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{19}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{19}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{19}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(2) = 30`$, and $`f'(2) = 19`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-c-daa6d4e5",
+      "type": "multiple-choice",
+      "prompt": "How steep is the inverse of this function at $`x = 2`$?\n\n$`f(x) = x^3 + 6x - 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{9}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(1) = 2`$, and $`f'(1) = 9`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-inverse-c-78de4e96",
+      "type": "multiple-choice",
+      "prompt": "How steep is the inverse of this function at $`x = 33`$?\n\n$`f(x) = x^3 + 4x - 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{31}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{31}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{31}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3271}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves and inverses",
+      "difficulty": "advanced",
+      "explanation": "$`f(3) = 33`$, and $`f'(3) = 31`$. The mirror turns this slope upside down."
+    },
+    {
+      "id": "der-second-t-9e37e1e4",
+      "type": "command",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 + 2x^3 - 3x^2 - 4x`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 + 12x - 6"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 + 6x^2 - 6x - 4`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-t-3c6f5b95",
+      "type": "command",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - 5x^3 - x^2 + 3x`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 - 30x - 2"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 15x^2 - 2x + 3`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-t-daa6d546",
+      "type": "command",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - x^3 + 3x^2 - 2x`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 - 6x + 6"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 3x^2 + 6x - 2`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-t-78de4ef7",
+      "type": "command",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - x^3 - 6x^2 + x`$",
+      "shell": "answer>",
+      "accept": [
+        "12x^2 - 6x - 12"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 3x^2 - 12x + 1`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-c-9e37e1e4",
+      "type": "multiple-choice",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 + 2x^3 - 3x^2 - 4x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12x^2 + 12x - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x^3 + 6x^2 - 6x - 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12x^2 + 12x - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^2 + 6x - 6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 + 6x^2 - 6x - 4`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-c-3c6f5b95",
+      "type": "multiple-choice",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - 5x^3 - x^2 + 3x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12x^2 - 30x + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24x - 30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12x^2 - 30x - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^2 - 15x - 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 15x^2 - 2x + 3`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-c-daa6d546",
+      "type": "multiple-choice",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - x^3 + 3x^2 - 2x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^2 - 3x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12x^2 - 6x + 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12x^2 - 6x + 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4x^3 - 3x^2 + 6x - 2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 3x^2 + 6x - 2`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-second-c-78de4ef7",
+      "type": "multiple-choice",
+      "prompt": "What is the second derivative of this function?\n\n$`f(x) = x^4 - x^3 - 6x^2 + x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^3 - 3x^2 - 12x + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4x^2 - 3x - 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12x^2 - 6x - 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12x^2 - 6x - 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Slopes of slopes",
+      "difficulty": "entry",
+      "explanation": "The first derivative is $`4x^3 - 3x^2 - 12x + 1`$. Take the derivative of that once more."
+    },
+    {
+      "id": "der-stop-t-9e37e245",
+      "type": "command",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 18t - 3t^2`$ meters. After how many seconds does it stop?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`18 - 6t`$, and it's 0 at $`t = 3`$."
+    },
+    {
+      "id": "der-stop-t-3c6f5bf6",
+      "type": "command",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 48t - 3t^2`$ meters. After how many seconds does it stop?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`48 - 6t`$, and it's 0 at $`t = 8`$."
+    },
+    {
+      "id": "der-stop-t-daa6d5a7",
+      "type": "command",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 12t - 3t^2`$ meters. After how many seconds does it stop?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`12 - 6t`$, and it's 0 at $`t = 2`$."
+    },
+    {
+      "id": "der-stop-t-78de4f58",
+      "type": "command",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 8t - t^2`$ meters. After how many seconds does it stop?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`8 - 2t`$, and it's 0 at $`t = 4`$."
+    },
+    {
+      "id": "der-stop-c-9e37e245",
+      "type": "multiple-choice",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 18t - 3t^2`$ meters. After how many seconds does it stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`18 - 6t`$, and it's 0 at $`t = 3`$."
+    },
+    {
+      "id": "der-stop-c-3c6f5bf6",
+      "type": "multiple-choice",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 48t - 3t^2`$ meters. After how many seconds does it stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`192`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`48 - 6t`$, and it's 0 at $`t = 8`$."
+    },
+    {
+      "id": "der-stop-c-daa6d5a7",
+      "type": "multiple-choice",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 12t - 3t^2`$ meters. After how many seconds does it stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`12 - 6t`$, and it's 0 at $`t = 2`$."
+    },
+    {
+      "id": "der-stop-c-78de4f58",
+      "type": "multiple-choice",
+      "prompt": "A car brakes. After $`t`$ seconds, it has gone $`s(t) = 8t - t^2`$ meters. After how many seconds does it stop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Slopes of slopes",
+      "difficulty": "intermediate",
+      "explanation": "The speed is $`8 - 2t`$, and it's 0 at $`t = 4`$."
+    },
+    {
+      "id": "angle-letter-t-9e37e2a6",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 25"
@@ -41977,87 +44367,59 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-t-78de4a0a",
+      "id": "angle-letter-t-3c6f5c57",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 14) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 24"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-9e37dcf7",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 8 = 4x - 16`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = \\frac{94}{3}`$"
-        }
+      "id": "angle-letter-t-daa6d608",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (4x + 3) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
       ],
-      "answer": "B",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`8 = 2x - 16`$. Add $`16`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
     },
     {
-      "id": "angle-letter-c-3c6f56a8",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 69) + (4x + 11) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 31`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
+      "id": "angle-letter-t-78de4fb9",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
       ],
-      "answer": "B",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-daa6d059",
+      "id": "angle-letter-c-9e37e2a6",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 7`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "B",
-          "text": "$`x = 27`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
@@ -42065,40 +44427,94 @@
         },
         {
           "id": "D",
-          "text": "$`x = 36`$"
+          "text": "$`x = 60`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-78de4a0a",
+      "id": "angle-letter-c-3c6f5c57",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 70) + (3x + 14) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 25`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "B",
-          "text": "$`x = \\frac{5}{2}`$"
+          "text": "$`x = 45`$"
         },
         {
           "id": "C",
-          "text": "$`x = 27`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "D",
-          "text": "$`x = 45`$"
+          "text": "$`x = 25`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-c-daa6d608",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (4x + 3) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-78de4fb9",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 76) + (3x + 16) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 23`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     }
   ],
   "runs": [

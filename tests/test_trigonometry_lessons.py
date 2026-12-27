@@ -49,7 +49,7 @@ FORMULAS = {
     "19.5": "cos(x): 4, 8, 2 to the right, y = 5, 9, 1", "19.8": "cos(x): 4, 8, none, y = 6, 10, 2", "19.9": "sin(x): 3, 4pi, none, y = 0, 3, -3",
     "22.3": "cos(t): 3/2, 3, none, y = 5/2, 4, 1", "22.6": "cos(t): 14, 24, 15 to the right, y = 24, 38, 10",
 }
-FUNCTION = re.compile(r"\\(a?sin|a?cos|a?tan|sec|csc|cot)(?![a-z])(\^\d)?\s*")
+FUNCTION = re.compile(r"\\(a?sin|a?cos|a?tan|sec|csc|cot|ln|arcsin|arccos|arctan)(?![a-z])(\^\d)?\s*")
 #: A name that is defined, not calculated: s = r theta.
 NAME = re.compile(r"\s*([Aabcfhknstvxyr]|w|u|d(\^2)?)\s*")
 #: One function of an angle that isn't known: it has a value only where the lesson gives one.

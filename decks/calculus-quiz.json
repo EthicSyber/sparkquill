@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "calculus-quiz",
+  "title": "Calculus from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Calculus from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "calculus"
+  ],
+  "questions": [
+    {
+      "id": "ca00-q1",
+      "type": "multiple-choice",
+      "prompt": "You know how far a car has gone at every moment. How do you get its speed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the slope of the distance"
+        },
+        {
+          "id": "B",
+          "text": "From the area under the distance"
+        },
+        {
+          "id": "C",
+          "text": "From the highest value of the distance"
+        },
+        {
+          "id": "D",
+          "text": "From the distance divided by 2"
+        }
+      ],
+      "answer": "A",
+      "category": "CA0: Two questions",
+      "explanation": "Speed says how fast the distance changes, and that's a slope."
+    },
+    {
+      "id": "ca00-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f'(3) = 0`$. What do you know about the curve at 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's level there"
+        },
+        {
+          "id": "B",
+          "text": "It crosses the x-axis there"
+        },
+        {
+          "id": "C",
+          "text": "It has a gap there"
+        },
+        {
+          "id": "D",
+          "text": "Its height is 3"
+        }
+      ],
+      "answer": "A",
+      "category": "CA0: Two questions",
+      "explanation": "The derivative is the slope, not the height."
+    },
+    {
+      "id": "ca00-q3",
+      "type": "multiple-choice",
+      "prompt": "A curve falls everywhere. What about its derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's never above 0"
+        },
+        {
+          "id": "B",
+          "text": "It's always above 0"
+        },
+        {
+          "id": "C",
+          "text": "It falls, too"
+        },
+        {
+          "id": "D",
+          "text": "It's always 0"
+        }
+      ],
+      "answer": "A",
+      "category": "CA0: Two questions",
+      "explanation": "Falling means a negative slope, and for a moment it may be 0."
+    },
+    {
+      "id": "ca00-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\frac{d}{dx}`$ in front of a formula mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`dx`$"
+        },
+        {
+          "id": "B",
+          "text": "Take the derivative of what follows"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by $`d`$"
+        },
+        {
+          "id": "D",
+          "text": "Put in a number for $`x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA0: Two questions",
+      "explanation": "It's an order, not a fraction to calculate with."
+    },
+    {
+      "id": "ca01-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the power rule do with $`x^n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n`$ comes to the front, and the exponent stays"
+        },
+        {
+          "id": "B",
+          "text": "The exponent gets 1 larger"
+        },
+        {
+          "id": "C",
+          "text": "The exponent gets 1 smaller, and nothing comes to the front"
+        },
+        {
+          "id": "D",
+          "text": "$`n`$ comes to the front, and the exponent gets 1 smaller"
+        }
+      ],
+      "answer": "D",
+      "category": "CA1: The exponent comes down",
+      "explanation": "$`\\frac{d}{dx} x^n = n x^{n - 1}`$"
+    },
+    {
+      "id": "ca01-q2",
+      "type": "multiple-choice",
+      "prompt": "In $`(x + h)^n`$, why is there the term $`n x^{n-1} h`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The brackets are added $`n`$ times"
+        },
+        {
+          "id": "B",
+          "text": "$`h`$ is a small number"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$ is $`n`$ times as large as $`h`$"
+        },
+        {
+          "id": "D",
+          "text": "The $`h`$ can come from each of the $`n`$ brackets"
+        }
+      ],
+      "answer": "D",
+      "category": "CA1: The exponent comes down",
+      "explanation": "You choose $`h`$ from one bracket and $`x`$ from all the others."
+    },
+    {
+      "id": "ca01-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to the terms with $`h^2`$ and higher powers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They disappear as $`h`$ goes to 0"
+        },
+        {
+          "id": "B",
+          "text": "They make the slope larger"
+        },
+        {
+          "id": "C",
+          "text": "They cancel each other"
+        },
+        {
+          "id": "D",
+          "text": "They become $`x^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA1: The exponent comes down",
+      "explanation": "After you divide by $`h`$, they still have a factor $`h`$."
+    },
+    {
+      "id": "ca01-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`4^3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48"
+        },
+        {
+          "id": "B",
+          "text": "$`3 \\cdot 4^2`$"
+        },
+        {
+          "id": "C",
+          "text": "64"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "CA1: The exponent comes down",
+      "explanation": "It's only the number 64, and a number doesn't change."
+    },
+    {
+      "id": "ca02-q1",
+      "type": "multiple-choice",
+      "prompt": "Two functions differ only by a number that's added. What about their derivatives?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They differ by the same number"
+        },
+        {
+          "id": "B",
+          "text": "One is twice the other"
+        },
+        {
+          "id": "C",
+          "text": "You can't tell"
+        },
+        {
+          "id": "D",
+          "text": "They are the same"
+        }
+      ],
+      "answer": "D",
+      "category": "CA2: Term by term",
+      "explanation": "Moving a curve up doesn't change any slope."
+    },
+    {
+      "id": "ca02-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`3x^2 + 5x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6x + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6x + 5x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x + 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA2: Term by term",
+      "explanation": "Term by term: $`6x`$, and then 5."
+    },
+    {
+      "id": "ca02-q3",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the degree 6. What's the degree of its derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "category": "CA2: Term by term",
+      "explanation": "Every exponent gets 1 smaller."
+    },
+    {
+      "id": "ca02-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find the places where a curve is level?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve $`f(x) = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "Put 0 into $`f'`$"
+        },
+        {
+          "id": "C",
+          "text": "Put 0 into $`f`$"
+        },
+        {
+          "id": "D",
+          "text": "Solve $`f'(x) = 0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA2: Term by term",
+      "explanation": "Level means that the slope is 0."
+    },
+    {
+      "id": "ca03-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you write $`\\frac{1}{x^4}`$ for the power rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^{-4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-x^4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{\\frac{1}{4}}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA3: Any exponent will do",
+      "explanation": "A power below the line has a negative exponent."
+    },
+    {
+      "id": "ca03-q2",
+      "type": "multiple-choice",
+      "prompt": "The exponent is -2. What is it after the power rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "-3"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "CA3: Any exponent will do",
+      "explanation": "1 smaller than -2 is -3."
+    },
+    {
+      "id": "ca03-q3",
+      "type": "multiple-choice",
+      "prompt": "Which exponent does $`\\sqrt[3]{x}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "-3"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA3: Any exponent will do",
+      "explanation": "Its third power is $`x`$."
+    },
+    {
+      "id": "ca03-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the easiest start for the derivative of $`\\frac{x^3 + 5}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the quotient rule"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Divide each term by $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Put in a number"
+        }
+      ],
+      "answer": "C",
+      "category": "CA3: Any exponent will do",
+      "explanation": "$`x^2 + \\frac{5}{x}`$ needs only the power rule."
+    },
+    {
+      "id": "ca04-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`u \\cdot v`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`u' \\cdot v'`$"
+        },
+        {
+          "id": "B",
+          "text": "$`u' \\cdot v + u \\cdot v'`$"
+        },
+        {
+          "id": "C",
+          "text": "$`u' + v'`$"
+        },
+        {
+          "id": "D",
+          "text": "$`u' \\cdot v - u \\cdot v'`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA4: Two factors",
+      "explanation": "One changes while the other one waits, and then the other way around."
+    },
+    {
+      "id": "ca04-q2",
+      "type": "multiple-choice",
+      "prompt": "Both sides of a rectangle grow a little. What does the area gain, apart from a tiny corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One strip"
+        },
+        {
+          "id": "B",
+          "text": "Two strips"
+        },
+        {
+          "id": "C",
+          "text": "The whole rectangle again"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "CA4: Two factors",
+      "explanation": "One strip at the side, and one on top."
+    },
+    {
+      "id": "ca04-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the corner between the two strips count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It belongs to the rectangle"
+        },
+        {
+          "id": "B",
+          "text": "It is negative"
+        },
+        {
+          "id": "C",
+          "text": "It has the size of a small step squared"
+        },
+        {
+          "id": "D",
+          "text": "It cancels one of the strips"
+        }
+      ],
+      "answer": "C",
+      "category": "CA4: Two factors",
+      "explanation": "Divided by the step, it still goes to 0."
+    },
+    {
+      "id": "ca04-q4",
+      "type": "multiple-choice",
+      "prompt": "How many terms does the product rule have for three factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "D",
+      "category": "CA4: Two factors",
+      "explanation": "Each factor gets its turn, while the other two wait."
+    },
+    {
+      "id": "ca05-q1",
+      "type": "multiple-choice",
+      "prompt": "What stands below the line in the quotient rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The derivative of the old bottom"
+        },
+        {
+          "id": "B",
+          "text": "The old bottom"
+        },
+        {
+          "id": "C",
+          "text": "The square of the old top"
+        },
+        {
+          "id": "D",
+          "text": "The square of the old bottom"
+        }
+      ],
+      "answer": "D",
+      "category": "CA5: One over the other",
+      "explanation": "$`\\frac{u'v - uv'}{v^2}`$"
+    },
+    {
+      "id": "ca05-q2",
+      "type": "multiple-choice",
+      "prompt": "What goes wrong if you swap the two terms above?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer gets the wrong sign"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "The answer is twice as large"
+        },
+        {
+          "id": "D",
+          "text": "The bottom becomes 0"
+        }
+      ],
+      "answer": "A",
+      "category": "CA5: One over the other",
+      "explanation": "In a difference, the order matters."
+    },
+    {
+      "id": "ca05-q3",
+      "type": "multiple-choice",
+      "prompt": "For which one do you **not** need the quotient rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{x}{x + 7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\sin x}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{x^5}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{x + 1}{x^2 + 7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA5: One over the other",
+      "explanation": "Below there's only a number, and it stays in front as $`\\frac{1}{7}`$."
+    },
+    {
+      "id": "ca05-q4",
+      "type": "multiple-choice",
+      "prompt": "The bottom of a fraction grows, and the top stays the same and positive. What does the fraction do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets smaller"
+        },
+        {
+          "id": "B",
+          "text": "It grows"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It becomes negative"
+        }
+      ],
+      "answer": "A",
+      "category": "CA5: One over the other",
+      "explanation": "That's why the quotient rule has a minus. Here the bottom is positive."
+    },
+    {
+      "id": "ca06-q1",
+      "type": "multiple-choice",
+      "prompt": "Where is the sine curve steepest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the top"
+        },
+        {
+          "id": "B",
+          "text": "Where it crosses the axis"
+        },
+        {
+          "id": "C",
+          "text": "At the bottom"
+        },
+        {
+          "id": "D",
+          "text": "It's equally steep everywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "CA6: The slope of a wave",
+      "explanation": "There the cosine is 1 or -1."
+    },
+    {
+      "id": "ca06-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`\\cos x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\sin x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA6: The slope of a wave",
+      "explanation": "The cosine starts at the top, and then it falls."
+    },
+    {
+      "id": "ca06-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the rules for waves need radians?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only in radians does $`\\frac{\\sin h}{h}`$ go to 1"
+        },
+        {
+          "id": "B",
+          "text": "Degrees can't be negative"
+        },
+        {
+          "id": "C",
+          "text": "The sine has no value in degrees"
+        },
+        {
+          "id": "D",
+          "text": "Radians are always whole numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "CA6: The slope of a wave",
+      "explanation": "In degrees, each slope would have a factor $`\\frac{\\pi}{180}`$."
+    },
+    {
+      "id": "ca06-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule gives you the derivative of the tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The power rule"
+        },
+        {
+          "id": "B",
+          "text": "The rule for sums"
+        },
+        {
+          "id": "C",
+          "text": "The quotient rule, for $`\\frac{\\sin x}{\\cos x}`$"
+        },
+        {
+          "id": "D",
+          "text": "None, you have to measure it"
+        }
+      ],
+      "answer": "C",
+      "category": "CA6: The slope of a wave",
+      "explanation": "Then Pythagoras makes the top 1."
+    },
+    {
+      "id": "ca07-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the inside of $`\\sqrt{x^2 + 9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "B",
+      "category": "CA7: Gears",
+      "explanation": "You calculate it first, and then you take the root."
+    },
+    {
+      "id": "ca07-q2",
+      "type": "multiple-choice",
+      "prompt": "$`y`$ changes 4 times as fast as $`u`$, and $`u`$ changes 3 times as fast as $`x`$. How fast does $`y`$ change compared with $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 times as fast"
+        },
+        {
+          "id": "B",
+          "text": "12 times as fast"
+        },
+        {
+          "id": "C",
+          "text": "4 times as fast"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$ times as fast"
+        }
+      ],
+      "answer": "B",
+      "category": "CA7: Gears",
+      "explanation": "Speeds multiply, like gears."
+    },
+    {
+      "id": "ca07-q3",
+      "type": "multiple-choice",
+      "prompt": "Somebody says the derivative of $`\\sin 4x`$ is $`\\cos 4x`$. What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A minus"
+        },
+        {
+          "id": "B",
+          "text": "A square"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "The factor 4"
+        }
+      ],
+      "answer": "D",
+      "category": "CA7: Gears",
+      "explanation": "The derivative of the inside is 4."
+    },
+    {
+      "id": "ca07-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you do with the inside while you take the derivative of the outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take its derivative first"
+        },
+        {
+          "id": "B",
+          "text": "Replace it with $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Multiply it out"
+        },
+        {
+          "id": "D",
+          "text": "Leave it as it is"
+        }
+      ],
+      "answer": "D",
+      "category": "CA7: Gears",
+      "explanation": "Its derivative comes as a factor afterwards."
+    },
+    {
+      "id": "ca08-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question tells you the first rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What would I calculate first?"
+        },
+        {
+          "id": "B",
+          "text": "How many letters are there?"
+        },
+        {
+          "id": "C",
+          "text": "What's the highest power?"
+        },
+        {
+          "id": "D",
+          "text": "What would I calculate last?"
+        }
+      ],
+      "answer": "D",
+      "category": "CA8: Rules inside rules",
+      "explanation": "You take the function apart from the outside in."
+    },
+    {
+      "id": "ca08-q2",
+      "type": "multiple-choice",
+      "prompt": "Which rule comes first for $`x^2 \\sin 3x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chain rule"
+        },
+        {
+          "id": "B",
+          "text": "The product rule"
+        },
+        {
+          "id": "C",
+          "text": "The quotient rule"
+        },
+        {
+          "id": "D",
+          "text": "The power rule"
+        }
+      ],
+      "answer": "B",
+      "category": "CA8: Rules inside rules",
+      "explanation": "Multiplying is the last thing you'd calculate."
+    },
+    {
+      "id": "ca08-q3",
+      "type": "multiple-choice",
+      "prompt": "Which rule comes first for $`\\sin(x^2 e^x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product rule"
+        },
+        {
+          "id": "B",
+          "text": "The chain rule"
+        },
+        {
+          "id": "C",
+          "text": "The quotient rule"
+        },
+        {
+          "id": "D",
+          "text": "The power rule"
+        }
+      ],
+      "answer": "B",
+      "category": "CA8: Rules inside rules",
+      "explanation": "The last step is a sine. The product is inside."
+    },
+    {
+      "id": "ca08-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a factored derivative useful?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always shorter"
+        },
+        {
+          "id": "B",
+          "text": "You see at once where it's 0"
+        },
+        {
+          "id": "C",
+          "text": "It's the only correct form"
+        },
+        {
+          "id": "D",
+          "text": "It has no brackets"
+        }
+      ],
+      "answer": "B",
+      "category": "CA8: Rules inside rules",
+      "explanation": "A product is 0 where one of its factors is 0."
+    },
+    {
+      "id": "ca09-q1",
+      "type": "multiple-choice",
+      "prompt": "What's special about $`e^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its slope is always equal to its height"
+        },
+        {
+          "id": "B",
+          "text": "Its slope is always 1"
+        },
+        {
+          "id": "C",
+          "text": "It never has a slope"
+        },
+        {
+          "id": "D",
+          "text": "Its slope is always $`e`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA9: Its own slope",
+      "explanation": "$`\\frac{d}{dx} e^x = e^x`$"
+    },
+    {
+      "id": "ca09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the power rule work for $`2^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 isn't a power"
+        },
+        {
+          "id": "B",
+          "text": "The letter is in the exponent"
+        },
+        {
+          "id": "C",
+          "text": "The curve isn't smooth"
+        },
+        {
+          "id": "D",
+          "text": "2 is too small"
+        }
+      ],
+      "answer": "B",
+      "category": "CA9: Its own slope",
+      "explanation": "The power rule is for a letter below and a number above."
+    },
+    {
+      "id": "ca09-q3",
+      "type": "multiple-choice",
+      "prompt": "Which factor does the derivative of $`10^x`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "$`\\ln 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA9: Its own slope",
+      "explanation": "$`\\frac{d}{dx} a^x = a^x \\ln a`$"
+    },
+    {
+      "id": "ca09-q4",
+      "type": "multiple-choice",
+      "prompt": "Something always changes in proportion to what's there. Which function describes it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line"
+        },
+        {
+          "id": "B",
+          "text": "A parabola"
+        },
+        {
+          "id": "C",
+          "text": "An exponential"
+        },
+        {
+          "id": "D",
+          "text": "A sine"
+        }
+      ],
+      "answer": "C",
+      "category": "CA9: Its own slope",
+      "explanation": "The slope of $`e^{kx}`$ is $`k`$ times its height."
+    },
+    {
+      "id": "ca10-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the curve of $`\\ln x`$ do far out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes level at some point"
+        },
+        {
+          "id": "B",
+          "text": "It falls"
+        },
+        {
+          "id": "C",
+          "text": "It gets steeper"
+        },
+        {
+          "id": "D",
+          "text": "It still climbs, but more and more slowly"
+        }
+      ],
+      "answer": "D",
+      "category": "CA10: The slope of a logarithm",
+      "explanation": "The slope $`\\frac{1}{x}`$ gets tiny, but it's never 0."
+    },
+    {
+      "id": "ca10-q2",
+      "type": "multiple-choice",
+      "prompt": "Which function has the derivative $`\\frac{1}{x}`$, for $`x > 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{x^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "CA10: The slope of a logarithm",
+      "explanation": "No power does it. The logarithm fills the gap."
+    },
+    {
+      "id": "ca10-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do $`\\ln x`$ and $`\\ln 7x`$ have the same derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They differ only by the number $`\\ln 7`$"
+        },
+        {
+          "id": "B",
+          "text": "The 7 cancels above and below the root"
+        },
+        {
+          "id": "C",
+          "text": "They are the same function"
+        },
+        {
+          "id": "D",
+          "text": "The derivative of 7 is 7"
+        }
+      ],
+      "answer": "A",
+      "category": "CA10: The slope of a logarithm",
+      "explanation": "$`\\ln 7x = \\ln 7 + \\ln x`$"
+    },
+    {
+      "id": "ca10-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with $`\\ln(x^2(x + 1)^5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply out the brackets"
+        },
+        {
+          "id": "B",
+          "text": "Use the product rule"
+        },
+        {
+          "id": "C",
+          "text": "Put in a number"
+        },
+        {
+          "id": "D",
+          "text": "Take it apart with the rules for logarithms"
+        }
+      ],
+      "answer": "D",
+      "category": "CA10: The slope of a logarithm",
+      "explanation": "A sum of two simple logarithms is left."
+    },
+    {
+      "id": "ca11-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`y^2`$ with respect to $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2y \\cdot y'`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(y')^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA11: When y hides",
+      "explanation": "$`y`$ depends on $`x`$, so the chain rule brings a factor $`y'`$."
+    },
+    {
+      "id": "ca11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the slope of a circle depend on $`x`$ **and** $`y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Above and below each $`x`$ there are two points with different slopes"
+        },
+        {
+          "id": "B",
+          "text": "A circle has two centers"
+        },
+        {
+          "id": "C",
+          "text": "The radius changes"
+        },
+        {
+          "id": "D",
+          "text": "The slope isn't defined"
+        }
+      ],
+      "answer": "A",
+      "category": "CA11: When y hides",
+      "explanation": "You have to say which of the two points you mean."
+    },
+    {
+      "id": "ca11-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`xy`$ with respect to $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y'`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x y'`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 \\cdot y'`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y + x y'`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA11: When y hides",
+      "explanation": "It's a product of two things that change."
+    },
+    {
+      "id": "ca11-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the point of taking the derivative of both sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The equation gets a new solution"
+        },
+        {
+          "id": "B",
+          "text": "The curve becomes a function"
+        },
+        {
+          "id": "C",
+          "text": "You don't have to solve for $`y`$"
+        },
+        {
+          "id": "D",
+          "text": "It's shorter than the power rule"
+        }
+      ],
+      "answer": "C",
+      "category": "CA11: When y hides",
+      "explanation": "Some equations can't even be solved for $`y`$."
+    },
+    {
+      "id": "ca12-q1",
+      "type": "multiple-choice",
+      "prompt": "A function has the slope 5 at some point. What's the slope of the inverse at the mirrored point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "-5"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA12: The way back has a slope",
+      "explanation": "In the mirror, up and to the side change places."
+    },
+    {
+      "id": "ca12-q2",
+      "type": "multiple-choice",
+      "prompt": "Which function has the derivative $`\\frac{1}{1 + x^2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\arcsin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\tan x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\ln(1 + x^2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\arctan x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA12: The way back has a slope",
+      "explanation": "Start with $`\\tan y = x`$, and take the derivative of both sides."
+    },
+    {
+      "id": "ca12-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get rid of $`\\cos y`$ when $`\\sin y = x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos y = 1 - x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos y = \\frac{1}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "Divide by $`y`$"
+        },
+        {
+          "id": "D",
+          "text": "Pythagoras: $`\\cos y = \\sqrt{1 - x^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA12: The way back has a slope",
+      "explanation": "The hypotenuse is 1, and one leg is $`x`$."
+    },
+    {
+      "id": "ca12-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens to the curve of the arcsine at $`x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's level"
+        },
+        {
+          "id": "B",
+          "text": "It has a slope of 1"
+        },
+        {
+          "id": "C",
+          "text": "It goes on to the right"
+        },
+        {
+          "id": "D",
+          "text": "It goes straight up"
+        }
+      ],
+      "answer": "D",
+      "category": "CA12: The way back has a slope",
+      "explanation": "The formula has a 0 below there."
+    },
+    {
+      "id": "ca13-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does neither the power rule nor the rule for exponentials work for $`x^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The letter is below and above"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ could be 0"
+        },
+        {
+          "id": "C",
+          "text": "The curve has gaps"
+        },
+        {
+          "id": "D",
+          "text": "It has no derivative"
+        }
+      ],
+      "answer": "A",
+      "category": "CA13: Take the logarithm first",
+      "explanation": "One rule needs a fixed exponent, and the other one a fixed base."
+    },
+    {
+      "id": "ca13-q2",
+      "type": "multiple-choice",
+      "prompt": "You take the derivative of $`\\ln y`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{y'}{y}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y'`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\ln y'`$"
+        }
+      ],
+      "answer": "B",
+      "category": "CA13: Take the logarithm first",
+      "explanation": "The chain rule: the derivative of the inside over the inside."
+    },
+    {
+      "id": "ca13-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\frac{y'}{y}`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How high the curve is"
+        },
+        {
+          "id": "B",
+          "text": "Where the curve is level"
+        },
+        {
+          "id": "C",
+          "text": "How much area is below"
+        },
+        {
+          "id": "D",
+          "text": "How fast $`y`$ grows in proportion to its size"
+        }
+      ],
+      "answer": "D",
+      "category": "CA13: Take the logarithm first",
+      "explanation": "0.05 means 5 percent of what's there."
+    },
+    {
+      "id": "ca13-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the last step after you've found $`\\frac{y'}{y}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by $`y`$"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by $`y`$"
+        },
+        {
+          "id": "C",
+          "text": "Take the logarithm again"
+        },
+        {
+          "id": "D",
+          "text": "Add 1"
+        }
+      ],
+      "answer": "B",
+      "category": "CA13: Take the logarithm first",
+      "explanation": "You're looking for $`y'`$ alone."
+    },
+    {
+      "id": "ca14-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the second derivative of a distance tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed"
+        },
+        {
+          "id": "B",
+          "text": "The time"
+        },
+        {
+          "id": "C",
+          "text": "The acceleration"
+        },
+        {
+          "id": "D",
+          "text": "The average distance"
+        }
+      ],
+      "answer": "C",
+      "category": "CA14: Slopes of slopes",
+      "explanation": "It says how fast the speed changes."
+    },
+    {
+      "id": "ca14-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f''(x) > 0`$ everywhere. What does the curve look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It climbs everywhere"
+        },
+        {
+          "id": "B",
+          "text": "It bends downward, like a hill"
+        },
+        {
+          "id": "C",
+          "text": "It's a line"
+        },
+        {
+          "id": "D",
+          "text": "It bends upward, like a bowl"
+        }
+      ],
+      "answer": "D",
+      "category": "CA14: Slopes of slopes",
+      "explanation": "Its slope grows, but it may still fall in one part."
+    },
+    {
+      "id": "ca14-q3",
+      "type": "multiple-choice",
+      "prompt": "A ball is at the very top of its flight. Which one is 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its acceleration"
+        },
+        {
+          "id": "B",
+          "text": "Its height"
+        },
+        {
+          "id": "C",
+          "text": "Both speed and acceleration"
+        },
+        {
+          "id": "D",
+          "text": "Its speed"
+        }
+      ],
+      "answer": "D",
+      "category": "CA14: Slopes of slopes",
+      "explanation": "Gravity pulls all the time, also at the top."
+    },
+    {
+      "id": "ca14-q4",
+      "type": "multiple-choice",
+      "prompt": "After how many derivatives is $`\\cos x`$ back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "A",
+      "category": "CA14: Slopes of slopes",
+      "explanation": "$`-\\sin x`$, $`-\\cos x`$, $`\\sin x`$, $`\\cos x`$"
+    },
+    {
+      "id": "ca15-q1",
+      "type": "multiple-choice",
+      "prompt": "$`x`$ is in the base and in the exponent. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the logarithm of both sides first"
+        },
+        {
+          "id": "B",
+          "text": "Use the power rule"
+        },
+        {
+          "id": "C",
+          "text": "Use the quotient rule"
+        },
+        {
+          "id": "D",
+          "text": "Give up"
+        }
+      ],
+      "answer": "A",
+      "category": "CA15: Every rule on one page",
+      "explanation": "Then the exponent comes to the front."
+    },
+    {
+      "id": "ca15-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the derivative of $`e^{5x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5e^{5x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{5x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x e^{5x - 1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "CA15: Every rule on one page",
+      "explanation": "The inside gives the factor 5."
+    },
+    {
+      "id": "ca15-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is the derivative of $`x\\cos x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x + x\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - \\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos x - x\\sin x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA15: Every rule on one page",
+      "explanation": "Product rule: first $`x`$ changes, then the cosine."
+    },
+    {
+      "id": "ca15-q4",
+      "type": "multiple-choice",
+      "prompt": "Which function is **not** changed by taking the derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\ln x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "CA15: Every rule on one page",
+      "explanation": "It's its own slope."
+    }
+  ]
+}

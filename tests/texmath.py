@@ -11,7 +11,7 @@ import re
 
 from sparkquill.errors import MathError
 
-_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z]'?(?:_(?:\w|\{\w+\}))?)|\S")
+_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z]'*(?:_(?:\w|\{\w+\}))?)|\S")
 
 
 class Grid(tuple):
@@ -37,7 +37,8 @@ class Grid(tuple):
         return out
 
 
-_FUNCTIONS = {r"\sin": math.sin, r"\cos": math.cos, r"\tan": math.tan, r"\ln": math.log, r"\det": Grid.det}
+_FUNCTIONS = {r"\sin": math.sin, r"\cos": math.cos, r"\tan": math.tan, r"\ln": math.log, r"\det": Grid.det, r"\arcsin": math.asin, r"\arccos": math.acos,
+              r"\arctan": math.atan}
 _SKIP = {r"\left", r"\right", r"\;", r"\,", "&"}
 _ENDS = {None, "+", "-", ")", "}", "]", ",", "=", r"\cdot", r"\times", ":", r"\cell", r"\row", r"\close"}
 _TABLE = re.compile(r"\\begin\{(b|v)matrix\}(.*?)\\end\{\1matrix\}", re.S)
@@ -171,6 +172,11 @@ class _Reader:
         if m[0] == r"\frac":
             return self.braces() / self.braces()
         if m[0] == r"\sqrt":
+            if self.next() == "[":
+                self.take()
+                order = self.atom()
+                self.take("]")
+                return self.braces() ** (1 / order)
             return math.sqrt(self.braces())
         if m[0] in _FUNCTIONS:
             return self.function(_FUNCTIONS[m[0]])

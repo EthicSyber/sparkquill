@@ -37,7 +37,9 @@ SEQUENCES = [p for p in LESSONS if p.parent.name == "algebra-2" and 49 <= int(p.
 TRIGONOMETRY = [p for p in LESSONS if p.parent.name == "trigonometry"]
 #: And precalculus: conic sections in test_conic_lessons.py.
 PRECALCULUS = [p for p in LESSONS if p.parent.name == "precalculus"]
-SOLVED = [p for p in LESSONS if p not in FUNCTIONS + COMPLEX + RATIONAL + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS]
+#: And calculus: derivatives in test_derivative_lessons.py.
+CALCULUS = [p for p in LESSONS if p.parent.name == "calculus"]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS + COMPLEX + RATIONAL + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
@@ -543,7 +545,7 @@ def test_every_answer_solves_its_problem(path):
                     assert check_answer(said[0], said[0], "factored") == "right", where
 
 
-@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS], ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS], ids=lambda p: p.stem)
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):
