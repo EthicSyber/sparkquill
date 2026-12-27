@@ -478,6 +478,42 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "onewave",
+    "call": "onewave(sum)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "A sine and a cosine with the same period as one wave.",
+    "example": "onewave(3sin(x) + 4cos(x))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "expandtrig",
+    "call": "expandtrig(expression)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "Sums and multiples of angles taken apart.",
+    "example": "expandtrig(sin(x + y))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "jointrig",
+    "call": "jointrig(expression)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "Products and powers of sines and cosines as a sum.",
+    "example": "jointrig(sin(x)*cos(x))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "verify",
+    "call": "verify(equation)",
+    "topic": "Trigonometry and complex numbers",
+    "about": "Whether an equation is true for every value, with the proof.",
+    "example": "verify(tan(x)^2 + 1 = sec(x)^2)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "re",
     "call": "re(z)",
     "topic": "Trigonometry and complex numbers",

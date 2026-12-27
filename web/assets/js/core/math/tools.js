@@ -13,10 +13,11 @@ import * as ca from './calculus.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
+import * as tr from './trig.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
-  mul, neg, num, partsOf, power, sameValue, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
+  mul, neg, num, partsOf, power, sameValue, splitCoef, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
 import { Q, absBig, floorDiv, gcdBig, sortBy } from './rational.js';
 import { BACK, DEFINES, MAX_MATH, parse, plainInput, same, toTex, toText } from './syntax.js';
 
@@ -672,16 +673,44 @@ function wavesOf(typed, what) {
   const hint = `An example: ${what}(3sin(2x) + 1).`;
   if (!has(e, x)) throw new MathDomainError('This needs a function that repeats, such as sin(x).', { hint });
   if (letters(e).length > 1) throw new MathUnsolvedError('This works for one letter, with numbers in all other places.', { hint });
-  const terms = e.kind === '+' ? e.args : [e];
-  const found = terms.filter((t) => has(t, x)).map((t) => oneWave(t, x));
+  let terms = e.kind === '+' ? e.args : [e];
+  const waves = () => terms.filter((t) => has(t, x)).map((t) => oneWave(t, x));
+  let found = waves();
+  if (found.includes(null)) {
+    const joined = expand(tr.putTogether(e)[0]); // sin(x)^2 is a wave, too
+    if (has(joined, x)) {
+      terms = joined.kind === '+' ? joined.args : [joined];
+      found = waves();
+    }
+  }
   if (found.includes(null)) throw new MathUnsolvedError('This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.', { hint });
   return [x, found, simplify(add(...terms.filter((t) => !has(t, x))))];
 }
 
 function singleWave(e, what) {
   const [x, found, middle] = wavesOf(e, what);
-  if (found.length > 1) throw new MathUnsolvedError('This works for one wave, not for a sum of them.', { hint: 'period works for a sum, too.' });
-  return [x, found[0], middle];
+  if (found.length < 2) return [x, found[0], middle];
+  const [a, b] = sineAndCosine(found);
+  if (isZero(a) && isZero(b)) throw new MathDomainError('The waves cancel each other out, so nothing goes up and down.');
+  const [size, ahead] = tr.oneWave(a, b);
+  const { speed } = found[0];
+  const w = { size, name: 'sin', speed, ahead, period: simplify(div(mul(TWO, PI), speed)), start: simplify(neg(div(ahead, speed))) };
+  return [x, w, middle];
+}
+
+/** What stands in front of the sine and of the cosine when waves with the same period are added. */
+function sineAndCosine(found) {
+  found.forEach(needsHeight);
+  if (found.some((w) => w.speed.key !== found[0].speed.key)) {
+    throw new MathUnsolvedError('Only waves with the same period make one wave together.', { hint: 'period finds out when their sum repeats.' });
+  }
+  const [sines, cosines] = [[], []];
+  for (const w of found) {
+    const [s, c] = ['sin', 'cos'].map((name) => mul(w.size, fn(name, w.ahead)));
+    sines.push(w.name === 'sin' ? c : neg(s));
+    cosines.push(w.name === 'sin' ? s : c);
+  }
+  return [sines, cosines].map((list) => simplify(add(...list)));
 }
 
 const isWave = (w) => w.name === 'sin' || w.name === 'cos';
@@ -754,6 +783,65 @@ function waveOf(e) {
   } else rows.push(['asymptotes', toText(uprightLines(x, w).value)]);
   const note = evalf(w.size) < 0 ? `The minus in front turns the graph of ${w.name} upside down.` : '';
   return new Answer(tidyWave(x, w, middle), { steps, note, table: { head: ['what', 'value'], rows } });
+}
+
+function oneWaveOf(e) {
+  const [x, found, middle] = wavesOf(e, 'onewave');
+  const [a, b] = sineAndCosine(found);
+  if (isZero(a) && isZero(b)) return new Answer(middle, { note: 'The waves cancel each other out.' });
+  const [size, angle] = tr.oneWave(a, b);
+  let out = ['call', 'sin', treeOf(add(mul(found[0].speed, sym(x)), angle))];
+  if (size.key !== '1') out = ['mul', treeOf(size), out];
+  if (!isZero(middle)) {
+    const rest = treeOf(middle);
+    out = ['add', out, ...(rest[0] === 'add' ? rest.slice(1) : [rest])];
+  }
+  const legs = ['add', ...[a, b].map((leg) => ['pow', treeOf(leg), ['num', '2']])];
+  const steps = [
+    [
+      `The size comes from the theorem of Pythagoras, with ${say(a)} for the sine and ${say(b)} for the cosine.`,
+      ['rel', '=', ['call', 'sqrt', legs], treeOf(size)],
+    ],
+    [`The angle leads to the point (${say(a)}, ${say(b)}).`, treeOf(angle)],
+  ];
+  const about = isInt(simplify(div(mul(num(180), angle), PI))) ? '' : 'about ';
+  return new Answer(out, { steps, note: `In degrees, the angle is ${about}${inDegrees(angle)}.` });
+}
+
+function expandTrig(e) {
+  const [out, steps] = tr.takeApart(expression(e));
+  if (!steps.length) return new Answer(out, { note: 'There is no sum and no multiple of an angle to take apart.' });
+  const double = [...walk(e)].some((f) => f.kind === 'f' && f.name === 'cos' && splitCoef(f.args[0])[0].is(2));
+  return new Answer(out, { steps, note: double ? 'Because of sin(a)^2 + cos(a)^2 = 1, cos(2a) is also 2cos(a)^2 - 1 and 1 - 2sin(a)^2.' : '' });
+}
+
+function joinTrig(e) {
+  const [out, steps] = tr.putTogether(expression(e));
+  return new Answer(out, { steps, note: steps.length ? '' : 'There is no product of sines and cosines to put together.' });
+}
+
+function verify(rel) {
+  if (!(rel instanceof Rel) || rel.op !== '=') throw new MathSyntaxError('This needs an equation.', { hint: 'Write verify(sin(2x) = 2sin(x)cos(x)).' });
+  const { left, right } = rel;
+  if (has(left, '#i') || has(right, '#i')) throw new MathUnsolvedError('This works for real numbers.');
+  const open = letters(left).length + letters(right).length > 0;
+  const steps = tr.proof(left, right);
+  if (steps) {
+    const where = tr.mayBreak(left) || tr.mayBreak(right) ? 'wherever both sides have a value' : 'for every value';
+    return new Answer(true, { steps, note: open ? `This is an identity: it is true ${where}.` : '' });
+  }
+  const found = tr.differentAt(left, right);
+  if (!found) throw new MathUnsolvedError('SparkQuill found no proof, and no place where the two sides are different.');
+  const [env, a, b] = found;
+  const differ = al.equation(a, b, '!=');
+  if (!open) return new Answer(false, { steps: [['The two sides have different values.', differ]] });
+  const at = Object.entries(env)
+    .map(([name, v]) => `${name} = ${say(v)}`)
+    .join(' and ');
+  return new Answer(false, {
+    steps: [[`Try ${at}. The left side and the right side are not the same.`, differ]],
+    note: 'One such place is enough: this is no identity. It can still be true for some values.',
+  });
 }
 
 function amplitude(e) {
@@ -1646,6 +1734,10 @@ const RUN = {
   reference,
   unitcircle: unitCircle,
   wave: waveOf,
+  onewave: oneWaveOf,
+  expandtrig: expandTrig,
+  jointrig: joinTrig,
+  verify,
   amplitude,
   period: periodOf,
   midline,
@@ -1765,9 +1857,14 @@ function call(t) {
   let out;
   if (TAKES_TREES.has(name)) out = RUN[name](...args);
   else if (['terms', 'sum', 'product'].includes(name) && args[1][0] === 'sym' && toolWith(args[0], args[1])) out = oneByOne(name, ...args);
-  else out = RUN[name](...args.map(valueOf));
+  else out = RUN[name](...args.map((t) => asExpr(valueOf(t))));
   return out instanceof Answer ? out : new Answer(out);
 }
+
+const WRITTEN = new Set(['add', 'neg', 'mul', 'div', 'pow', 'call']);
+
+/** What another tool wrote in its own way, as an expression again. */
+const asExpr = (v) => (Array.isArray(v) && WRITTEN.has(v[0]) ? fromTree(v) : v);
 
 /** Whether a tool in the tree works on `letter`, as in `comb(5, k)`. It needs a number there. */
 function toolWith(t, letter, inside = false) {

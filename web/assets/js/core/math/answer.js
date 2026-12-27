@@ -5,8 +5,8 @@
  */
 import { MathDomainError, MathError, MathSyntaxError } from '../errors.js';
 import { Q, absBig, gcdBig } from './rational.js';
-import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges } from './algebra.js';
-import { INF, content, evalf, expand, fromTree, has, isInt, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym } from './expr.js';
+import { NEG_INF, coefficients, factor, factorPoly, mergeRanges, onlyThese, polyGcd, polyOf, shareRanges, simplify, size } from './algebra.js';
+import { INF, content, evalf, expand, fromTree, has, isInt, isNum, letters, mul, neg, num, sameValue, splitCoef, sub, sym, treeOf } from './expr.js';
 import { parse, same } from './syntax.js';
 
 const kids = (t) => t.slice(1).filter(Array.isArray);
@@ -322,7 +322,8 @@ function isSimplest(t) {
         const isWhole = (f) => f.kind === '^' && isInt(f.args[1]) && absBig(f.args[1].q.n) >= index; // sqrt(x^3) is x*sqrt(x)
         return !(inside.kind === '*' ? inside.args : [inside]).some(isWhole) && isSimplest(t[2]);
       }
-      return (v.kind === 'f' || v.kind === '*') && parts.every(isSimplest);
+      const isBelow = v.kind === '^' && ['sec', 'csc'].includes(t[1]); // kept as 1/cos and 1/sin
+      return (v.kind === 'f' || v.kind === '*' || isBelow) && parts.every(isSimplest);
     }
     case 'pm':
       return parts.every((x) => same(x, ['num', '0']) || isSimplest(x));
@@ -400,20 +401,53 @@ function isScientific(t) {
 
 const isLog = (t) => t[0] === 'call' && (t[1] === 'ln' || t[1] === 'log');
 
-/** No logarithm holds a product, a quotient, a power or a root, and none has a value of its own, such as `log(100)`. */
+const WAVES = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot']);
+/** How many functions of an angle are written down. */
+const waves = (t) => Number(t[0] === 'call' && WAVES.has(t[1])) + kids(t).reduce((n, x) => n + waves(x), 0);
+const isWave = (t) => t[0] === 'call' && WAVES.has(t[1]) && letters(fromTree(t)).length > 0;
+const hasWave = (t) => isWave(t) || kids(t).some(hasWave);
+
+/** One logarithm, or one function of an angle with a number in front. */
+function isJoined(t) {
+  const [kind] = t;
+  if (kind === 'neg') return isJoined(t[1]) && hasWave(t);
+  if (kind === 'mul' || kind === 'div') {
+    const waves = kids(t).filter(hasWave);
+    const others = kids(t).filter((x) => !hasWave(x));
+    return waves.length === 1 && isJoined(waves[0]) && (kind === 'mul' || hasWave(t[1])) && !others.some((x) => letters(fromTree(x)).length);
+  }
+  return isLog(t) || isWave(t);
+}
+
+/**
+ * Nothing is left to take apart. No logarithm holds a product, a quotient, a power or a root, and none has a value of its own,
+ * such as `log(100)`. No two functions of an angle are multiplied or divided, and none is raised to a power.
+ */
 function isSplit(t) {
+  if (isWave(t)) return true;
+  const [kind, a, b] = t;
+  if ((kind === 'mul' || kind === 'div') && kids(t).filter(hasWave).length > 1) return false;
+  if ((kind === 'div' && hasWave(b)) || (kind === 'pow' && hasWave(a))) return false;
   if (!isLog(t)) return kids(t).every(isSplit);
   const inside = fromTree(t[2]);
   return inside.kind !== '*' && inside.kind !== '^' && !(inside.kind === 'n' && !inside.q.isInt) && fromTree(t).kind === 'f';
 }
 
+/** Whether an identity makes it shorter, such as `1 - sin(x)^2`. */
+function isLonger(t) {
+  if (['rel', 'or', 'and', 'seq', 'group', 'pm'].includes(t[0])) return kids(t).some(isLonger);
+  const e = fromTree(t);
+  const short = simplify(e);
+  return size(short) < size(e) || waves(treeOf(short)) < waves(t);
+}
+
 /** Whether a tree is written in `form` (one of FORMS in ../matching.js). */
 export function inForm(t, form) {
-  if (form === 'simplest') return isSimplest(t);
+  if (form === 'simplest') return isSimplest(t) && !(hasWave(t) && isLonger(t));
   if (form === 'expanded') return isExpanded(t);
   if (form === 'scientific') return isScientific(t);
   if (form === 'split') return isSplit(t);
-  if (form === 'joined') return isLog(t);
+  if (form === 'joined') return isJoined(t);
   return form !== 'factored' || isFactored(t);
 }
 
@@ -463,8 +497,8 @@ const NOT_YET = {
   expanded: 'is not multiplied out',
   factored: 'is not fully factored',
   scientific: 'is not in scientific notation',
-  split: 'has a logarithm that can still be taken apart',
-  joined: 'is not written as one logarithm',
+  split: 'can still be taken apart',
+  joined: 'is not written as one function',
 };
 
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */

@@ -108,6 +108,8 @@ class _Tex:
                     bar["form"] = "postfix"
             if before and before[0] == "mo" and before[2] == "\u2061" and not (node[0] == "mo" and node[2] in ("(", "[", "|")) and node[0] != "mrow":
                 out.append(("mspace", {"width": "0.1667em"}, []))
+            elif not starts and self._function(node):  # 2 sin x, and not 2sin x
+                out.append(("mspace", {"width": "0.1667em"}, []))
             out.append(node)
             if self._function(node):
                 out.append(_mo("\u2061"))

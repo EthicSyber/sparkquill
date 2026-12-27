@@ -135,8 +135,8 @@ export const FORM_NOTES = Object.freeze({
   expanded: 'That is equal to the answer, but it is not multiplied out yet.',
   factored: 'That is equal to the answer, but it is not fully factored yet.',
   scientific: 'That is equal to the answer, but it is not in scientific notation yet.',
-  split: 'That is equal to the answer, but a logarithm in it can still be taken apart.',
-  joined: 'That is equal to the answer, but it is not written as one logarithm yet.',
+  split: 'That is equal to the answer, but it can still be taken apart.',
+  joined: 'That is equal to the answer, but it is not written as one function yet.',
 });
 
 /** `right`, `form` or `wrong` for a `math` answer. Throws a MathError when `typed` can't be read. */

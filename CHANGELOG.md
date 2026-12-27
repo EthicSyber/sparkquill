@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.41.0] - 2026-12-27
+
+### Added
+
+- **Trigonometry, unit 3: identities**, 11 lessons, TR24 to TR34: equations that are always true, short forms, proofs, the cosine of a difference, sums of angles, the tangent of a sum and the angle between two lines, double angles, squares without squares, half angles, products and beats, and two waves that become one.
+- **Identities**, a deck of 47 questions with typed answers, 44 more questions in the trigonometry lesson quiz, and 12 achievements.
+- **Endless identities**: eleven kinds of questions with new numbers on every run, on the site and with `sparkquill generate identities`.
+- **Identities in the math tools**: `verify(tan(x) + cot(x) = sec(x)csc(x))` proves an identity step by step, or finds a place where the two sides are different. `expandtrig` takes sums and multiples of angles apart, `jointrig` turns products and powers into sums, and `onewave` puts two waves with the same period together.
+- Exact values for 15° and 75°, and for all angles that belong to them.
+
+### Changed
+
+- Formulas have a small space in front of `sin`, `ln` and the like, so that a product such as `sin a cos b` is easier to read.
+- `simplify` knows the identities, too: `simplify(sec(x)^2 - tan(x)^2)` is `1`. `solve` says when an equation is true for every angle.
+- `wave`, `amplitude` and `midline` accept waves with the same period that are added, and squares such as `sin(x)^2`.
+- The answer forms `simplest`, `split` and `joined` work for sines and cosines. An answer such as `1 - sin(x)^2` isn't in simplest form, `split` asks for a sum without products and powers, and `joined` for a single function.
+- A math tool can work with the result of another one in more places, as in `amplitude(onewave(8sin(x) + 6cos(x)))`.
+
 ## [2.40.0] - 2026-12-27
 
 ### Added
@@ -2610,7 +2628,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.41.0...HEAD
+[2.41.0]: https://github.com/EthicSyber/sparkquill/compare/v2.40.0...v2.41.0
 [2.40.0]: https://github.com/EthicSyber/sparkquill/compare/v2.39.0...v2.40.0
 [2.39.0]: https://github.com/EthicSyber/sparkquill/compare/v2.38.0...v2.39.0
 [2.38.0]: https://github.com/EthicSyber/sparkquill/compare/v2.37.0...v2.38.0

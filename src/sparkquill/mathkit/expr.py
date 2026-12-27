@@ -351,8 +351,9 @@ def content(e: Expr) -> Fraction:
 
 # --- functions ----------------------------------------------------------------
 
-_SIN = {0: ZERO, 2: HALF, 3: mul(HALF, power(TWO, HALF)), 4: mul(HALF, power(num(3), HALF)), 6: ONE}  # in twelfths of pi
-_TAN = {0: ZERO, 2: power(num(3), num(-1, 2)), 3: ONE, 4: power(num(3), HALF)}
+_ROOT_2, _ROOT_6 = (mul(num(1, 4), power(num(k), HALF)) for k in (2, 6))
+_SIN = {0: ZERO, 1: add(_ROOT_6, neg(_ROOT_2)), 2: HALF, 3: mul(HALF, power(TWO, HALF)), 4: mul(HALF, power(num(3), HALF)), 5: add(_ROOT_6, _ROOT_2), 6: ONE}  # in twelfths of pi
+_TAN = {0: ZERO, 1: add(TWO, neg(power(num(3), HALF))), 2: power(num(3), num(-1, 2)), 3: ONE, 4: power(num(3), HALF), 5: add(TWO, power(num(3), HALF))}
 
 
 def _turn(a: Expr) -> Fraction | None:
@@ -372,7 +373,7 @@ def _sin_of(turn: Fraction) -> Expr | None:
     if k >= 12:
         k, sign = k - 12, -1
     v = _SIN.get(min(k, 12 - k))
-    return None if v is None else v if sign > 0 else neg(v)
+    return None if v is None else v if sign > 0 else _flip(v)
 
 
 def _negative(e: Expr) -> bool:
@@ -386,6 +387,19 @@ def _negative(e: Expr) -> bool:
 def _flip(e: Expr) -> Expr:
     """``-e``, with the minus inside a sum."""
     return add(*(neg(t) for t in e.args)) if e.kind == "+" else neg(e)
+
+
+def _look_up(table: dict[int, Expr], a: Expr) -> int | None:
+    """The angle in twelfths of pi that has the value ``a``."""
+    if letters(a):
+        return None
+    a = expand(a)
+    for k, v in table.items():
+        if v.key == a.key:
+            return k
+        if _flip(v).key == a.key:
+            return -k
+    return None
 
 
 def _func(name: str, *args: Expr) -> Expr:
@@ -417,7 +431,7 @@ def fn(name: str, *args: Expr) -> Expr:
                     raise MathDomainError(f"tan({to_text(tree_of(a))}) is not defined.")
                 if n.denominator == 1 and min(n.numerator, 12 - n.numerator) in _TAN:
                     v = _TAN[min(n.numerator, 12 - n.numerator)]
-                    return neg(v) if n > 6 else v
+                    return _flip(v) if n > 6 else v
             else:
                 v = _sin_of(turn if name == "sin" else turn + Q(1, 2))
                 if v is not None:
@@ -429,16 +443,15 @@ def fn(name: str, *args: Expr) -> Expr:
         if name == "atan":
             if a.kind != "n" and split_coef(a)[1].key == "#inf":
                 return mul(num(1 if split_coef(a)[0] > 0 else -1, 2), PI)
-            for k, v in _TAN.items():
-                if v.key == a.key or neg(v).key == a.key:
-                    return mul(num(k if v.key == a.key else -k, 12), PI)
+            k = _look_up(_TAN, a)
+            if k is not None:
+                return mul(num(k, 12), PI)
         else:
             if a.kind == "n" and abs(a.args[0]) > 1:
                 raise MathDomainError(f"{name}({a}) is not a real number: the value must be from -1 to 1.")
-            for k, v in _SIN.items():
-                if v.key == a.key or neg(v).key == a.key:
-                    t = Q(k if v.key == a.key else -k, 12)
-                    return mul(num(t if name == "asin" else Q(1, 2) - t), PI)
+            k = _look_up(_SIN, a)
+            if k is not None:
+                return mul(num(Q(k if name == "asin" else 6 - k, 12)), PI)
         if _negative(a) and name != "acos":
             return neg(_func(name, _flip(a)))
         return _func(name, a)

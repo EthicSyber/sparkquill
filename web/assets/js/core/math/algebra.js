@@ -9,6 +9,7 @@ import { Q, absBig, gcdBig, sortBy } from './rational.js';
 import { E, HALF, I, INF, MINUS, ONE, PI, ZERO, Expr, add, cdiv, compileReal, content, decimal, div, evalf, expand, fn, has, isInt, isNum, isZero,
   letters, mul, neg, num, partsOf, power, rebuild, sameValue, splitCoef, sub, subs, sym, treeOf, walk, writtenTerms } from './expr.js';
 import { toText } from './syntax.js';
+import * as trig from './trig.js';
 
 const MAX_DEGREE = 12;
 const MAX_COEF = new Q(10n ** 12n);
@@ -602,9 +603,9 @@ function exactRoot(e) {
 
 // --- simplify ---------------------------------------------------------------
 
-const size = (e) => toText(treeOf(e)).length;
+export const size = (e) => toText(treeOf(e)).length;
 
-function mapParts(e, change) {
+export function mapParts(e, change) {
   return change(
     e.kind === 'n' || e.kind === 's' || e.kind === 'c'
       ? e
@@ -616,7 +617,7 @@ function mapParts(e, change) {
 }
 
 /** sin^2 as 1 - cos^2, or the other way around. */
-const squares = (e, one, other) =>
+export const squares = (e, one, other) =>
   expand(
     mapParts(expand(e), (x) => {
       const [f, n] = x.kind === '^' ? x.args : [];
@@ -766,6 +767,7 @@ export function simplify(typed) {
     );
   }
   if (names.has('tan')) forms.push(() => expand(mapParts(e, tanAsRatio)));
+  if (trig.hasAngles(e)) forms.push(() => trig.shorter(e));
   if (names.has('ln') || names.has('log')) {
     forms.push(
       () => mapParts(expand(e), joinTheLogs),
@@ -1144,6 +1146,10 @@ export function solve(left, right, wanted = null) {
     out.steps = lines;
     return out;
   }
+  if (trig.hasAngles(d) && trig.isNothing(f)) {
+    alwaysEqual(left, right, x, out);
+    return out;
+  }
   const both = has(left, x) && has(right, x) ? sameBase(left, right, x, out) : null;
   if (both) {
     const inner = solve(...both, x);
@@ -1332,7 +1338,8 @@ function alwaysEqual(left, right, x, out) {
   );
   out.everything = !marks.length || (found.length === 1 && found[0][0].key === NEG_INF.key && found[0][1].key === '#inf');
   if (out.everything) {
-    out.steps.push(['Both sides are always equal.', null]);
+    const broken = trig.hasAngles(add(left, right)) && (trig.mayBreak(left) || trig.mayBreak(right));
+    out.steps.push([broken ? 'Both sides are equal wherever they have a value.' : 'Both sides are always equal.', null]);
     return;
   }
   out.same = true;

@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathLimitError, MathSyntaxError, MathUnsolvedError
+from . import trig
 from .expr import (E, HALF, I, INF, MINUS, ONE, PI, ZERO, Expr, add, as_float, compile_real, content, decimal, div, evalf, expand, fn,
                    has, is_int, is_num, is_zero, letters, mul, neg, num, parts_of, power, rebuild, same_value, split_coef, sub, subs, sym,
                    terms_of, tree_of, walk)
@@ -612,6 +613,17 @@ def _map(e: Expr, change) -> Expr:
     return change(rebuild(e, [_map(a, change) for a in e.args]))
 
 
+def squares(e: Expr, one: str, other: str) -> Expr:
+    """``sin(a)^2`` as ``1 - cos(a)^2``, or the other way round."""
+    def change(x: Expr) -> Expr:
+        if x.kind == "^" and x.args[0].kind == "f" and x.args[0].name == one and is_int(x.args[1]) and x.args[1].args[0] >= 2:
+            k = x.args[1].args[0].numerator
+            a = x.args[0].args[0]
+            return mul(power(x.args[0], num(k % 2)), power(sub(ONE, power(fn(other, a), num(2))), num(k // 2)))
+        return x
+    return expand(_map(expand(e), change))
+
+
 def _without_turns(e: Expr) -> Expr:
     """``sin(pi - x)`` as ``sin(x)``: half and quarter turns next to a letter leave the brackets."""
     if e.kind != "f" or e.name not in ("sin", "cos", "tan") or e.args[0].kind != "+":
@@ -647,15 +659,6 @@ def simplify(e: Expr) -> Expr:
     if e.kind != "n" and not letters(e):
         forms.append(lambda: _clear_root(e))
     if names & {"sin", "cos"}:
-        def squares(one: str, other: str):
-            def change(x: Expr) -> Expr:
-                if x.kind == "^" and x.args[0].kind == "f" and x.args[0].name == one and is_int(x.args[1]) and x.args[1].args[0] >= 2:
-                    k = x.args[1].args[0].numerator
-                    a = x.args[0].args[0]
-                    return mul(power(x.args[0], num(k % 2)), power(sub(ONE, power(fn(other, a), num(2))), num(k // 2)))
-                return x
-            return lambda: expand(_map(expand(e), change))
-
         def quotient(x: Expr) -> Expr:
             if x.kind != "*":
                 return x
@@ -665,9 +668,11 @@ def simplify(e: Expr) -> Expr:
                     if any(g.key == cos.key for g in x.args):
                         return mul(*(g for g in x.args if g.key not in (f.key, cos.key)), fn("tan", f.args[0]))
             return x
-        forms += [squares("sin", "cos"), squares("cos", "sin"), lambda: _map(e, quotient)]
+        forms += [lambda: squares(e, "sin", "cos"), lambda: squares(e, "cos", "sin"), lambda: _map(e, quotient)]
     if names & {"tan"}:
         forms.append(lambda: expand(_map(e, lambda x: div(fn("sin", x.args[0]), fn("cos", x.args[0])) if x.kind == "f" and x.name == "tan" else x)))
+    if trig.has_angles(e):
+        forms.append(lambda: trig.shorter(e))
     if names & {"ln", "log"}:
         forms += [lambda: _map(expand(e), _join_logs), lambda: _map(e, _change_base), lambda: _map(e, _whole_front)]
     if len(letters(e)) == 1 and not names:
@@ -1140,6 +1145,9 @@ def solve(left: Expr, right: Expr, x: str | None = None) -> Solutions:
         out.exact = [num(-p[0] / p[1])]
         out.steps = lines
         return out
+    if trig.has_angles(d) and trig.is_nothing(f):
+        _always_equal(left, right, x, out)
+        return out
     same = _same_base(left, right, x, out) if has(left, x) and has(right, x) else None
     if same:
         inner = solve(*same, x)
@@ -1361,7 +1369,8 @@ def _always_equal(left: Expr, right: Expr, x: str, out: Solutions) -> None:
     ranges = _ranges(sorted(((e, may and _fits(left, right, x, e)) for e, may in marks), key=lambda m: evalf(m[0])), has_value)
     if not marks or len(ranges) == 1 and ranges[0][0].key == NEG_INF.key and ranges[0][1].key == "#inf":
         out.everything = True
-        out.steps.append(("Both sides are always equal.", None))
+        broken = trig.has_angles(add(left, right)) and (trig.may_break(left) or trig.may_break(right))
+        out.steps.append(("Both sides are equal wherever they have a value." if broken else "Both sides are always equal.", None))
         return
     out.everything, out.same, out.ranges = False, True, ranges
     out.steps.append(("Both sides are equal wherever they have a value.", None))

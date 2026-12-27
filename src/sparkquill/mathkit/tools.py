@@ -18,6 +18,7 @@ from . import calculus as ca
 from . import matrix as mx
 from . import numbers as nt
 from . import series as se
+from . import trig as tr
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
@@ -227,6 +228,11 @@ def _matrix_sum(kind: str, kids: list):
 
 
 # --- checking arguments -------------------------------------------------------
+
+def _as_expr(v):
+    """What another tool wrote in its own way, as an expression again."""
+    return from_tree(v) if isinstance(v, tuple) and v and v[0] in ("add", "neg", "mul", "div", "pow", "call") else v
+
 
 def _expr(v, what: str = "an expression") -> Expr:
     if not isinstance(v, Expr):
@@ -769,6 +775,9 @@ def _waves(e, what: str) -> tuple[str, list[_Wave], Expr]:
         raise MathUnsolvedError("This works for one letter, with numbers in all other places.", hint=hint)
     terms = e.args if e.kind == "+" else (e,)
     found = [_one_wave(t, x) for t in terms if has(t, x)]
+    if None in found and has(joined := expand(tr.put_together(e)[0]), x):  # sin(x)^2 is a wave, too
+        terms = joined.args if joined.kind == "+" else (joined,)
+        found = [_one_wave(t, x) for t in terms if has(t, x)]
     if None in found:
         raise MathUnsolvedError("This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.", hint=hint)
     return x, found, simplify(add(*(t for t in terms if not has(t, x))))
@@ -777,8 +786,26 @@ def _waves(e, what: str) -> tuple[str, list[_Wave], Expr]:
 def _single_wave(e, what: str) -> tuple[str, _Wave, Expr]:
     x, found, middle = _waves(e, what)
     if len(found) > 1:
-        raise MathUnsolvedError("This works for one wave, not for a sum of them.", hint="period works for a sum, too.")
+        a, b = _sine_and_cosine(found)
+        if is_zero(a) and is_zero(b):
+            raise MathDomainError("The waves cancel each other out, so nothing goes up and down.")
+        size, angle = tr.one_wave(a, b)
+        return x, _Wave(size, "sin", found[0].speed, angle), middle
     return x, found[0], middle
+
+
+def _sine_and_cosine(found: list[_Wave]) -> tuple[Expr, Expr]:
+    """What stands in front of the sine and of the cosine when waves with the same period are added."""
+    for w in found:
+        _no_height(w)
+    if any(w.speed.key != found[0].speed.key for w in found):
+        raise MathUnsolvedError("Only waves with the same period make one wave together.", hint="period finds out when their sum repeats.")
+    a, b = [], []
+    for w in found:
+        s, c = (mul(w.size, fn(name, w.ahead)) for name in ("sin", "cos"))
+        a.append(c if w.name == "sin" else neg(s))
+        b.append(s if w.name == "sin" else c)
+    return simplify(add(*a)), simplify(add(*b))
 
 
 def _no_height(w: _Wave) -> None:
@@ -850,6 +877,58 @@ def t_wave(e):
         rows.append(["asymptotes", to_text(_upright_lines(x, w).value)])
     note = f"The minus in front turns the graph of {w.name} upside down." if evalf(w.size) < 0 else ""
     return Answer(_tidy_wave(x, w, middle), steps, note, {"head": ["what", "value"], "rows": rows})
+
+
+def t_onewave(e):
+    x, found, middle = _waves(e, "onewave")
+    a, b = _sine_and_cosine(found)
+    if is_zero(a) and is_zero(b):
+        return Answer(middle, note="The waves cancel each other out.")
+    size, angle = tr.one_wave(a, b)
+    inside = tree_of(add(mul(found[0].speed, sym(x)), angle))
+    out = ("call", "sin", inside)
+    out = out if size.key == "1" else ("mul", tree_of(size), out)
+    steps = [(f"The size comes from the theorem of Pythagoras, with {_say(a)} for the sine and {_say(b)} for the cosine.", ("rel", "=", ("call", "sqrt", ("add", *(("pow", tree_of(leg), ("num", "2")) for leg in (a, b)))), tree_of(size)))]
+    steps.append((f"The angle leads to the point ({_say(a)}, {_say(b)}).", tree_of(angle)))
+    if not is_zero(middle):
+        rest = tree_of(middle)
+        out = ("add", out, *(rest[1:] if rest[0] == "add" else (rest,)))
+    return Answer(out, steps, f"In degrees, the angle is {'' if is_int(simplify(div(mul(num(180), angle), PI))) else 'about '}{_in_degrees(angle)}.")
+
+
+def t_expandtrig(e):
+    e = _expr(e)
+    out, steps = tr.take_apart(e)
+    if not steps:
+        return Answer(out, note="There is no sum and no multiple of an angle to take apart.")
+    double = any(f.kind == "f" and f.name == "cos" and al.split_coef(f.args[0])[0] == 2 for f in al.walk(e))
+    return Answer(out, steps, "Because of sin(a)^2 + cos(a)^2 = 1, cos(2a) is also 2cos(a)^2 - 1 and 1 - 2sin(a)^2." if double else "")
+
+
+def t_jointrig(e):
+    out, steps = tr.put_together(_expr(e))
+    return Answer(out, steps, "" if steps else "There is no product of sines and cosines to put together.")
+
+
+def t_verify(rel):
+    if not isinstance(rel, Rel) or rel.op != "=":
+        raise MathSyntaxError("This needs an equation.", hint="Write verify(sin(2x) = 2sin(x)cos(x)).")
+    left, right = rel.left, rel.right
+    if any(has(side, "#i") for side in (left, right)):
+        raise MathUnsolvedError("This works for real numbers.")
+    names = letters(left) + letters(right)
+    steps = tr.proof(left, right)
+    if steps is not None:
+        where = "wherever both sides have a value" if tr.may_break(left) or tr.may_break(right) else "for every value"
+        return Answer(True, steps, f"This is an identity: it is true {where}." if names else "")
+    found = tr.different_at(left, right)
+    if not found:
+        raise MathUnsolvedError("SparkQuill found no proof, and no place where the two sides are different.")
+    env, a, b = found
+    if not names:
+        return Answer(False, [("The two sides have different values.", al.equation(a, b, "!="))])
+    at = " and ".join(f"{name} = {_say(v)}" for name, v in env.items())
+    return Answer(False, [(f"Try {at}. The left side and the right side are not the same.", al.equation(a, b, "!="))], "One such place is enough: this is no identity. It can still be true for some values.")
 
 
 def t_amplitude(e):
@@ -1938,6 +2017,10 @@ TOOLS = (
     _t(3, "amplitude(wave)", "How far a wave goes from its midline.", "amplitude(3sin(2x) + 1)", t_amplitude, 1),
     _t(3, "period(wave)", "How long a wave is until it starts again.", "period(sin(2x) + cos(3x))", t_period, 1),
     _t(3, "midline(wave)", "The line halfway between the highest and the lowest place.", "midline(3sin(2x) + 1)", t_midline, 1),
+    _t(3, "onewave(sum)", "A sine and a cosine with the same period as one wave.", "onewave(3sin(x) + 4cos(x))", t_onewave, 1),
+    _t(3, "expandtrig(expression)", "Sums and multiples of angles taken apart.", "expandtrig(sin(x + y))", t_expandtrig, 1),
+    _t(3, "jointrig(expression)", "Products and powers of sines and cosines as a sum.", "jointrig(sin(x)*cos(x))", t_jointrig, 1),
+    _t(3, "verify(equation)", "Whether an equation is true for every value, with the proof.", "verify(tan(x)^2 + 1 = sec(x)^2)", t_verify, 1),
     _t(3, "re(z)", "The real part.", "re((3 + 4i)/(1 - 2i))", t_re, 1),
     _t(3, "im(z)", "The imaginary part.", "im((2 + i)^3)", t_im, 1),
     _t(3, "conj(z)", "The conjugate.", "conj(3 + 4i)", t_conj, 1),
@@ -2034,7 +2117,7 @@ def _call(t) -> Answer:
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])
     else:
-        out = tool.run(*(value_of(x) for x in t[2:]))
+        out = tool.run(*(_as_expr(value_of(x)) for x in t[2:]))
     return out if isinstance(out, Answer) else Answer(out)
 
 

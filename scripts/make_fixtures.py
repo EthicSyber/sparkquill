@@ -965,12 +965,35 @@ wave(sin(x)/cos(x)) | wave(7.5sin(0.25t - 1) + 12) | wave(sin(30°*t)) | wave(si
 wave(sin(x^2)) | wave(3x) | wave(5) | wave(a*sin(x)) | wave(sin(x) + cos(x))
 wave(sqrt(2)*sin(x)) | wave(0.5cos(2pi*x)) | wave(cos(x)/cos(x+1)) | wave(sin(i*x)) | wave(sin(x) = 1)
 wave([1,2]) | wave(sin(880pi*t)) | wave(-3/4*cos(pi*n/2 + pi/3) - 1/4) | wave(ln(x)) | wave(1/tan(x))
-wave(sin(x)+sin(x)) | amplitude(-4cos(x) + 1) | amplitude(tan(x)) | amplitude(3sin(2x)+x) | midline(2sin(x) - 5)
+wave(sin(x)+sin(x)) | wave(3sin(x) + 4cos(x) + 1) | wave(sin(x)^2) | amplitude(sin(x) + cos(x + pi/6)) | amplitude(sin(x) - cos(x - pi/2)) | amplitude(sin(x) + sin(2x)) | amplitude(sin(x) + tan(x)) | midline(6sin(2x)^2) | period(cos(x)^4) | wave(sin(x)^2 + cos(x)^2) | amplitude(onewave(8sin(x) + 6cos(x))) | amplitude(wave(2sin(x))) | simplify(onewave(sin(x)+cos(x)) - sin(x)) | diff(onewave(3sin(x) + 4cos(x)), x) | expand(factor(x^2 - 9)) | det([[onewave(sin(x)), 1], [2, 3]]) | integrate(vertex(x^2 + 2x), x) | period(x*sin(x)) | amplitude(-4cos(x) + 1) | amplitude(tan(x)) | amplitude(3sin(2x)+x) | midline(2sin(x) - 5)
 midline(sin(x)) | midline(tan(x)) | period(sin(2x) + cos(3x)) | period(sin(x/2) + cos(x/3)) | period(sin(x) + sin(pi*x))
 period(sin(x) + cos(x)) | period(sin(x) - cos(x - pi/2)) | period(sin(2pi*x) + sin(3pi*x) + 4) | period(sin(sqrt(2)*x) + sin(3sqrt(2)*x)) | period(tan(3x))
 period(tan(x)+sin(x)) | period(cos(5x)) | period(sin(x)+1/x) | asymptotes(tan(x)) | asymptotes(tan(2x - pi/3))
 asymptotes(sec(x) + 1) | asymptotes(csc(pi*n)) | asymptotes(cot(x)) | asymptotes(5sin(x)) | asymptotes(tan(x + 1))
 asymptotes(tan(x) + x) | asymptotes(-2csc(x/2)+3) | period()
+sin(15°) | cos(15°) | sin(195°) | cos(105°)
+tan(75°) | tan(-15°) | tan(165°) | asin(sqrt(6)/4 - sqrt(2)/4)
+acos((sqrt(2)-sqrt(6))/4) | atan(2+sqrt(3)) | atan(sqrt(3)-2) | unitcircle(75°)
+expandtrig(sin(x + y)) | expandtrig(cos(x - y)) | expandtrig(tan(x + y)) | expandtrig(sin(2x))
+expandtrig(cos(2x) + 1) | expandtrig(tan(2x)) | expandtrig(sin(3x)) | expandtrig(cos(4x))
+expandtrig(sin(x + pi/3)) | expandtrig(tan(x + pi/4)) | expandtrig(sin(x)) | expandtrig(sin(3x/2))
+expandtrig(sin(20x)) | expandtrig(3sin(2x)*cos(x + 1)) | expandtrig(sin(x + y + z)) | expandtrig(x^2)
+jointrig(sin(x)*cos(x)) | jointrig(sin(x)^2) | jointrig(cos(x)^4) | jointrig(sin(x)cos(y) + cos(x)sin(y))
+jointrig(sin(3x)*sin(5x)) | jointrig(2cos(5x)*cos(2x)) | jointrig(x*sin(x)^3) | jointrig(sin(x))
+jointrig(sin(x)^50) | jointrig(sin(x)^2/cos(x)) | verify(tan(x)^2 + 1 = sec(x)^2) | verify(sin(2x) = 2sin(x)cos(x))
+verify(sin(x)^2 + cos(x)^2 = 1) | verify(cos(3x) = 4cos(x)^3 - 3cos(x)) | verify(sin(x)/(1 - cos(x)) = (1 + cos(x))/sin(x)) | verify(sin(x + y) = sin(x) + sin(y))
+verify(sin(x)^2 = sin(2x)) | verify(tan(x) + cot(x) = sec(x)*csc(x)) | verify((x + 1)^2 = x^2 + 2x + 1) | verify((x^2 - 1)/(x - 1) = x + 1)
+verify((x + 1)^2 = x^2 + 1) | verify(sin(75°) = (sqrt(6) + sqrt(2))/4) | verify(1 = 2) | verify(sin(x + pi) = -sin(x))
+verify(tan(x/2) = sin(x)/(1 + cos(x))) | verify(cos(x)^4 - sin(x)^4 = cos(2x)) | verify(sin(x) < 1) | verify(sin(x))
+verify(sqrt(x^2) = x) | verify(sqrt(x^2) = |x|) | verify(sin(x + y)*sin(x - y) = sin(x)^2 - sin(y)^2) | verify(ln(x^2) = 2ln(x))
+verify(i*x = x) | verify(sin(10x) = 2sin(5x)cos(5x)) | verify(cos(36°) = (1 + sqrt(5))/4) | onewave(3sin(x) + 4cos(x))
+onewave(sin(x) + cos(x)) | onewave(sin(x) - sqrt(3)*cos(x) + 2) | onewave(-sin(2x) + cos(2x)) | onewave(-sin(x) - cos(x))
+onewave(5cos(x)) | onewave(-cos(3x)) | onewave(sin(x) + sin(2x)) | onewave(sin(x + pi/3) + cos(x))
+onewave(sin(x) - cos(x - pi/2)) | onewave(tan(x)) | onewave(2sin(pi*t) - 5cos(pi*t)) | solve(sin(2x) = 2sin(x)cos(x))
+solve(tan(x) = sin(x)/cos(x)) | solve(1 + tan(x)^2 = 1/cos(x)^2) | solve(sin(x + pi) = -sin(x)) | solve(sin(x)^2 = 1)
+simplify(sin(2x) - 2sin(x)cos(x)) | simplify(sec(x)^2 - tan(x)^2) | simplify(1/(1-sin(x))+1/(1+sin(x))) | simplify(cos(x) + sin(x)*tan(x))
+simplify(sin(x)^4 - cos(x)^4) | simplify((1 - cos(x)^2)/(1 - cos(x))) | simplify(sin(2x)/sin(x)) | simplify((sin(x) + sin(x)*cos(x))/(1 + cos(x)))
+simplify(sin(x)cos(y) + cos(x)sin(y)) | simplify(tan(x) + cot(x)) | simplify(sin(x)*x + cos(x)^2*x^2)
 unitcircle(-840°) | unitcircle(90°) | unitcircle(270°) | unitcircle(0) | unitcircle(360°) | unitcircle(45°) | unitcircle(20°)
 unitcircle(2) | unitcircle(-1) | unitcircle(100) | unitcircle(x) | unitcircle(2i) | unitcircle(75°) | unitcircle(1000000000)
 unitcircle(12.5°) | coterminal(765°) | coterminal(-45°) | coterminal(17pi/3) | coterminal(2pi) | coterminal(30°) | coterminal(-10)
@@ -1011,6 +1034,10 @@ MATH_ANSWERS = [
     ("(2x)^3", "8x^3", "simplest", 0), ("x^-2", "1/x^2", "simplest", 0), ("x^-2", "1/x^2", "any", 0), ("x*sqrt(x)", "sqrt(x^3)", "simplest", 0),
     ("sqrt(x^3)", "x*sqrt(x)", "simplest", 0), ("3x*sqrt(2x)", "sqrt(18x^3)", "simplest", 0), ("(x + 1)^3", "(x + 1)^3", "simplest", 0),
     ("2ln(x) + ln(y)", "ln(x^2*y)", "split", 0), ("ln(x^2) + ln(y)", "ln(x^2*y)", "split", 0), ("log(100) + log(x)", "2 + log(x)", "split", 0), ("2 + log(x)", "2 + log(x)", "split", 0),
+    *((a, b, form, 0) for form in ("simplest", "split", "joined") for a, b in (
+        ("sin(x)^2", "1 - cos(x)^2"), ("1 - cos(x)^2", "sin(x)^2"), ("(1 - cos(2x))/2", "sin(x)^2"), ("1/2 - 1/2cos(2x)", "sin(x)^2"), ("sec(x)", "1/cos(x)"), ("1/cos(x)", "sec(x)"), ("csc(3x)", "csc(3x)"),
+        ("sin(2x)", "2sin(x)cos(x)"), ("2sin(x)cos(x)", "sin(2x)"), ("-3cos(4x)", "-3cos(4x)"), ("sin(3x)/2", "sin(3x)/2"), ("x*sin(x)", "x*sin(x)"), ("cos(5x)cos(3x)", "(cos(2x) + cos(8x))/2"), ("(cos(2x) + cos(8x))/2", "cos(5x)cos(3x)"),
+        ("sin(x)/cos(x)", "tan(x)"), ("tan(x)cos(x)", "sin(x)"), ("sqrt(2)sin(x + pi/4)", "sin(x) + cos(x)"), ("sin(30°)*sin(x)", "sin(x)/2"), ("y = 2sin(x)", "2sin(x)"))),
     ("ln(x*y^3)", "ln(x) + 3ln(y)", "joined", 0), ("ln(x) + ln(y^3)", "ln(x) + 3ln(y)", "joined", 0), ("3ln(y)", "ln(y^3)", "joined", 0),
     ("4.2*10^-4", "0.00042", "scientific", 0), ("4.2 x 10^-4", "0.00042", "scientific", 0), ("4.2 × 10⁻⁴", "0.00042", "scientific", 0),
     ("42*10^-5", "0.00042", "scientific", 0), ("0.00042", "0.00042", "scientific", 0), ("10^5", "100000", "scientific", 0), ("-3*10^2", "-300", "scientific", 0),

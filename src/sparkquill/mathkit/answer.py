@@ -18,9 +18,9 @@ import re
 from fractions import Fraction as Q
 
 from ..errors import MathDomainError, MathError, MathSyntaxError
-from .algebra import NEG_INF, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges
+from .algebra import NEG_INF, _size, coefficients, factor_poly, merge_ranges, poly_gcd, poly_of, share_ranges, simplify
 from .expr import (INF, Expr, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
-                   sub, sym)
+                   sub, sym, tree_of)
 from .syntax import parse
 
 #: How an answer has to be written: any way, or in one of these forms.
@@ -351,6 +351,8 @@ def _is_simplest(t) -> bool:
                 if f.kind == "^" and is_int(f.args[1]) and abs(f.args[1].args[0]) >= index:
                     return False
             return _is_simplest(t[2])
+        if t[1] in ("sec", "csc") and v.kind == "^":  # kept as 1/cos and 1/sin
+            return all(_is_simplest(x) for x in t[2:])
         return not is_num(v) and v.kind in "f*" and all(_is_simplest(x) for x in t[2:])
     if kind == "rel":
         return all(_is_simplest(x) for x in t[2:])
@@ -439,18 +441,61 @@ def _is_log(t) -> bool:
     return t[0] == "call" and t[1] in ("ln", "log")
 
 
+_WAVES = ("sin", "cos", "tan", "sec", "csc", "cot")
+
+
+def _waves(t) -> int:
+    """How many functions of an angle are written down."""
+    return (t[0] == "call" and t[1] in _WAVES) + sum(_waves(x) for x in t if isinstance(x, tuple))
+
+
+def _is_wave(t) -> bool:
+    return t[0] == "call" and t[1] in _WAVES and bool(letters(from_tree(t)))
+
+
+def _has_wave(t) -> bool:
+    return _is_wave(t) or any(_has_wave(x) for x in t if isinstance(x, tuple))
+
+
+def _is_joined(t) -> bool:
+    """One logarithm, or one function of an angle with a number in front."""
+    if t[0] == "neg":
+        return _is_joined(t[1]) and _has_wave(t)
+    if t[0] in ("mul", "div"):
+        with_wave = [x for x in t[1:] if _has_wave(x)]
+        return len(with_wave) == 1 and _is_joined(with_wave[0]) and (t[0] == "mul" or _has_wave(t[1])) and not any(letters(from_tree(x)) for x in t[1:] if x not in with_wave)
+    return _is_log(t) or _is_wave(t)
+
+
 def _is_split(t) -> bool:
-    """No logarithm holds a product, a quotient, a power or a root, and none has a value of its own, such as ``log(100)``."""
+    """Nothing is left to take apart.
+
+    No logarithm holds a product, a quotient, a power or a root, and none has a value of its own, such as ``log(100)``. No two
+    functions of an angle are multiplied or divided, and none is raised to a power.
+    """
+    if _is_wave(t):
+        return True
+    if t[0] in ("mul", "div") and sum(map(_has_wave, t[1:])) > 1 or t[0] == "div" and _has_wave(t[2]) or t[0] == "pow" and _has_wave(t[1]):
+        return False
     if _is_log(t):
         inside = from_tree(t[2])
         return inside.kind not in "*^" and not (inside.kind == "n" and inside.args[0].denominator > 1) and from_tree(t).kind == "f"
     return all(_is_split(x) for x in t if isinstance(x, tuple))
 
 
+def _is_longer(t) -> bool:
+    """Whether an identity makes it shorter, such as ``1 - sin(x)^2``."""
+    if t[0] in ("rel", "or", "and", "seq", "group", "pm"):
+        return any(_is_longer(x) for x in t if isinstance(x, tuple))
+    e = from_tree(t)
+    short = simplify(e)
+    return _size(short) < _size(e) or _waves(tree_of(short)) < _waves(t)
+
+
 def in_form(t, form: str) -> bool:
     """Whether a tree is written in ``form`` (one of :data:`FORMS`)."""
     if form == "simplest":
-        return _is_simplest(t)
+        return _is_simplest(t) and not (_has_wave(t) and _is_longer(t))
     if form == "expanded":
         return _is_expanded(t)
     if form == "factored":
@@ -460,7 +505,7 @@ def in_form(t, form: str) -> bool:
     if form == "split":
         return _is_split(t)
     if form == "joined":
-        return _is_log(t)
+        return _is_joined(t)
     return True
 
 
@@ -525,7 +570,7 @@ def answer_problem(accepted: str, form: str = "any") -> str | None:
         _read(t)
         if form != "any" and not in_form(t, form):
             return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",
-                    "scientific": "is not in scientific notation", "split": "has a logarithm that can still be taken apart", "joined": "is not written as one logarithm"}[form]
+                    "scientific": "is not in scientific notation", "split": "can still be taken apart", "joined": "is not written as one function"}[form]
     except MathError as err:
         return "can't be read as math: " + err.message
     return None

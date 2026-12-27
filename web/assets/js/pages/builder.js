@@ -50,8 +50,8 @@ const FORM_LABEL = {
   expanded: 'Multiplied out',
   factored: 'Factored',
   scientific: 'Scientific notation',
-  split: 'Logarithms taken apart',
-  joined: 'One logarithm',
+  split: 'Taken apart',
+  joined: 'One function',
 };
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',

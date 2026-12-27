@@ -4,7 +4,7 @@ summary: "From a right triangle to the unit circle, and from there to everything
 project: angles that turn, and the circle that knows every sine
 school: Mathematics
 order: 103
-decks: [angles-and-the-unit-circle, waves]
+decks: [angles-and-the-unit-circle, waves, identities]
 quiz: trigonometry-quiz
 tags: [trigonometry]
 ---
@@ -24,9 +24,9 @@ As before, each lesson has one new idea and uses only what the lessons before it
 
 Draw a circle whenever a lesson talks about an angle. A rough one is enough. Most formulas of this track are something you can see on it, and then you don't have to learn them.
 
-The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart.
+The [math tools](/math) know the circle, too. Type `unitcircle(210°)`, and you get the point, the reference angle and all values. Without a degree sign, a number is in radians. And `wave(3sin(2x) + 1)` takes a wave apart, and `verify(sin(2x) = 2sin(x)cos(x))` proves an identity.
 
-After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, and [Endless waves](/decks/generate:waves) has new waves.
+After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-circle) has new angles on every run, [Endless waves](/decks/generate:waves) has new waves, and [Endless identities](/decks/generate:identities) has expressions to shorten.
 
 ## The path
 
@@ -64,6 +64,22 @@ After each lesson, take its quiz. [Endless unit circle](/decks/generate:unit-cir
 | TR22 | Four questions turn a story into a wave |
 | TR23 | Waves add up, and the sum can repeat |
 
+### Unit 3: Identities
+
+| Lesson | The new idea |
+|---|---|
+| TR24 | Some equations are true for every angle |
+| TR25 | Pythagoras in three forms makes long things short |
+| TR26 | A proof is a path from one side to the other |
+| TR27 | One distance, measured twice, gives the cosine of a difference |
+| TR28 | Three more formulas for sums follow from it |
+| TR29 | The tangent of a sum finds the angle between two lines |
+| TR30 | The same angle twice gives the double angle |
+| TR31 | A squared wave is a smaller wave, twice as fast |
+| TR32 | The cosine of an angle knows everything about its half |
+| TR33 | A product of two waves is a sum, and close tones beat |
+| TR34 | A sine and a cosine with one period make one wave |
+
 ### What comes next
 
-Identities: equations that are true for every angle, and what they're good for. After that come equations, triangles without a right angle, and at the end vectors and polar coordinates.
+From a value back to the angle: the inverse functions. After that come equations, triangles without a right angle, and at the end vectors and polar coordinates.

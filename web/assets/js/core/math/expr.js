@@ -295,18 +295,23 @@ export function content(e) {
 
 const root = (n) => power(num(n), HALF);
 // in twelfths of pi
+const [ROOT_2, ROOT_6] = [2, 6].map((k) => mul(num(1, 4), root(k)));
 const SIN = new Map([
   [0, ZERO],
+  [1, add(ROOT_6, neg(ROOT_2))],
   [2, HALF],
   [3, mul(HALF, root(2))],
   [4, mul(HALF, root(3))],
+  [5, add(ROOT_6, ROOT_2)],
   [6, ONE],
 ]);
 const TAN = new Map([
   [0, ZERO],
+  [1, add(TWO, neg(root(3)))],
   [2, power(num(3), num(-1, 2))],
   [3, ONE],
   [4, root(3)],
+  [5, add(TWO, root(3))],
 ]);
 
 /** `a/pi` when it is a plain number. */
@@ -323,7 +328,7 @@ function sinOf(turn) {
   const minus = k >= 12;
   if (minus) k -= 12;
   const v = SIN.get(Math.min(k, 12 - k));
-  return v ? (minus ? neg(v) : v) : null;
+  return v ? (minus ? flip(v) : v) : null;
 }
 
 /** Whether to write `-a` instead: the first term has a minus. */
@@ -340,10 +345,13 @@ const func = (name, ...args) => new Expr('f', args, `(${name} ${args.map((a) => 
 export const roundHalf = (x) => Math.floor(x + 0.5);
 
 /** The table entry for a value or its opposite: [key, sign], or null. */
-function lookUp(table, a) {
+/** The angle in twelfths of pi that has this value. */
+function lookUp(table, value) {
+  if (letters(value).length) return null;
+  const a = expand(value);
   for (const [k, v] of table) {
     if (v.key === a.key) return k;
-    if (neg(v).key === a.key) return -k;
+    if (flip(v).key === a.key) return -k;
   }
   return null;
 }
@@ -407,7 +415,7 @@ function circular(name, a) {
       if (n.is(6)) throw new MathDomainError(`tan(${toText(treeOf(a))}) is not defined.`);
       const k = Number(n.n);
       const v = n.isInt ? TAN.get(Math.min(k, 12 - k)) : null;
-      if (v) return k > 6 ? neg(v) : v;
+      if (v) return k > 6 ? flip(v) : v;
     } else {
       const v = sinOf(name === 'sin' ? turn : turn.add(new Q(1, 2)));
       if (v) return v;

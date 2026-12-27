@@ -809,9 +809,9 @@ function proper(rng) {
 }
 
 const FRACTION = 'Work this out. Give a fraction in simplest form.';
-const fractionAnswer = (tex, n, d, wrong, why) =>
+const fractionOf = (ask, tex, n, d, wrong, why) =>
   math(
-    FRACTION,
+    ask,
     tex,
     frac(n, d),
     slash(n, d),
@@ -819,6 +819,7 @@ const fractionAnswer = (tex, n, d, wrong, why) =>
     why,
     'simplest',
   );
+const fractionAnswer = (...rest) => fractionOf(FRACTION, ...rest);
 const reduced = (top, bottom) => (lowest(top, bottom)[1] === bottom ? '' : ` In simplest form that is ${f(frac(top, bottom))}.`);
 
 function fractionAdd(rng) {
@@ -2913,6 +2914,165 @@ function wvTone(rng) {
   return whole('Which frequency does this tone have, in Hz? The time is in seconds.', tex, hertz, [2 * hertz, 4 * hertz, hertz / 2], why);
 }
 
+const inFront = (k) => (k === 1 ? '' : String(k));
+
+/** `3sin(2x)` as TeX and as somebody types it. */
+const waveTex = (k, name, inside) => [`${inFront(k)}\\${name} ${inside}`, `${inFront(k)}${name}(${inside})`];
+
+function idShorten(rng) {
+  const [k, n, which] = [rng.int(2, 9), rng.int(1, 5), rng.int(0, 6)];
+  const x = `${inFront(n)}x`;
+  const [s, c, t] = ['sin', 'cos', 'tan'].map((name) => waveTex(k, name, x));
+  const one = [String(k), String(k)];
+  const [ss, cc] = ['sin', 'cos'].map((name) => [`${k}\\${name}^2 ${x}`, `${k}${name}(${x})^2`]);
+  const [tex, right, near, why] = [
+    () => [`${t[0]} \\cos ${x}`, s, [c, t, one], `${f(`\\tan ${x}`)} is the sine divided by the cosine, and the cosine cancels.`],
+    () => [`\\frac{${k} - ${cc[0]}}{\\sin ${x}}`, s, [c, ss, one], `By Pythagoras, ${f(`${k} - ${cc[0]} = ${ss[0]}`)}.`],
+    () => [`\\frac{${s[0]}}{\\tan ${x}}`, c, [s, t, one], 'Dividing by the tangent is multiplying by the cosine over the sine.'],
+    () => [`${s[0]} \\cot ${x}`, c, [s, t, one], 'The cotangent is the cosine divided by the sine, and the sine cancels.'],
+    () => {
+      const why2 = `Pythagoras, divided by the square of the cosine, says ${f(`\\tan^2 ${x} + 1 = \\sec^2 ${x}`)}.`;
+      return [`${k}\\sec^2 ${x} - ${k}\\tan^2 ${x}`, one, [s, ss, cc], why2];
+    },
+    () => [`${k} - ${ss[0]}`, cc, [c, ss, one], `Factor out ${k}. By Pythagoras, ${f(`1 - \\sin^2 ${x} = \\cos^2 ${x}`)}.`],
+    () => [`${ss[0]} + ${cc[0]}`, one, [s, ss, [String(2 * k)]], `Factor out ${k}. Pythagoras makes a 1 of the rest.`],
+  ][which]();
+  const wrong = near.map(([w]) => w);
+  return math('Simplify this as far as you can.', tex, ...right, wrong, why, 'simplest');
+}
+
+const OTHER = { sin: 'cos', cos: 'sin' };
+
+/** `sin a cos b + cos a sin b` for the names sin and cos. */
+const twoProducts = (first, second, a, b, sign) => `\\${first} ${a} \\${second} ${b} ${sign} \\${OTHER[first]} ${a} \\${OTHER[second]} ${b}`;
+
+function idValue(rng) {
+  const [d, sine, plus] = [rng.pick([30, 45, 60, 90, 120, 135, 150]), rng.int(0, 1) === 1, rng.int(0, 1) === 1];
+  const b = rng.int(3, 28);
+  const a = plus ? d - b : d + b;
+  const name = sine ? 'sin' : 'cos';
+  const sign = plus === sine ? '+' : '-';
+  const [right, other] = sine ? [sineAt(d), sineAt(d + 90)] : [sineAt(d + 90), sineAt(d)];
+  const turned = [right, other].map((v) => (v[0].startsWith('-') ? v[0].slice(1) : signed(v, true)[0]));
+  const why = `That's ${f(`\\${name}(${a}^\\circ ${plus ? '+' : '-'} ${b}^\\circ) = \\${name} ${d}^\\circ`)}, taken apart.`;
+  const tex = twoProducts(name, 'cos', `${a}^\\circ`, `${b}^\\circ`, sign);
+  const made = math("What is the exact value? You don't need a calculator.", tex, ...right, [other[0], ...turned], why, 'simplest');
+  return { ...made, more: SINES.map(([s]) => f(s)) };
+}
+
+function idJoin(rng) {
+  const [a, b, sine, plus] = [rng.int(4, 9), rng.int(2, 3), rng.int(0, 1) === 1, rng.int(0, 1) === 1];
+  const name = sine ? 'sin' : 'cos';
+  const [x, wrong] = (plus ? [a + b, a - b] : [a - b, a + b]).map((n) => `${inFront(n)}x`);
+  const near = [
+    [name, wrong],
+    [OTHER[name], x],
+    [OTHER[name], wrong],
+  ].map(([one, inside]) => waveTex(1, one, inside)[0]);
+  const why = `It's the pattern of ${f(`\\${name}(a ${plus ? '+' : '-'} b)`)}.`;
+  const tex = twoProducts(name, 'cos', `${a}x`, `${b}x`, plus === sine ? '+' : '-');
+  return math('Write this as one function.', tex, ...waveTex(1, name, x), near, why, 'joined');
+}
+
+function idDouble(rng) {
+  const under = rng.int(3, 9);
+  const [over1, sine] = [rng.int(1, under - 1), rng.int(0, 1) === 1];
+  const [a, c] = lowest(over1, under);
+  const top = sine ? c * c - 2 * a * a : 2 * a * a - c * c;
+  const rule = sine ? `1 - 2\\sin^2 ${THETA}` : `2\\cos^2 ${THETA} - 1`;
+  const near = [
+    [-top, c * c],
+    [2 * a, c],
+    [c * c - a * a, c * c],
+  ];
+  const why = `${f(`\\cos 2${THETA} = ${rule}`)}, and that's ${f(frac(top, c * c))}.`;
+  return fractionOf(`What is ${f(`\\cos 2${THETA}`)}?`, `\\${sine ? 'sin' : 'cos'} ${THETA} = ${frac(a, c)}`, top, c * c, near, why);
+}
+
+function idDoubleSine(rng) {
+  let [[a, b, c], quarter] = [rng.pick(TRIPLES), rng.int(0, 3)];
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  if (quarter >= 2) a = -a;
+  if (quarter === 1 || quarter === 2) b = -b;
+  const near = [
+    [-2 * a * b, c * c],
+    [2 * a, c],
+    [a * b, c * c],
+  ];
+  const why = `There, ${f(`\\cos ${THETA} = ${frac(b, c)}`)}, and ${f(`\\sin 2${THETA} = 2\\sin ${THETA} \\cos ${THETA}`)}.`;
+  const ask = `The angle ends in the ${QUADRANTS[quarter]} quadrant. What is ${f(`\\sin 2${THETA}`)}?`;
+  return fractionOf(ask, `\\sin ${THETA} = ${frac(a, c)}`, 2 * a * b, c * c, near, why);
+}
+
+function idOne(rng) {
+  const [k, n, sine] = [rng.int(1, 6), rng.int(1, 6), rng.int(0, 1) === 1];
+  const [x, twice] = [`${inFront(n)}x`, `${2 * n}x`];
+  const name = sine ? 'sin' : 'cos';
+  const tex = sine ? `${2 * k}\\sin ${x} \\cos ${x}` : `${inFront(k)}\\cos^2 ${x} - ${inFront(k)}\\sin^2 ${x}`;
+  const rule = sine ? '2\\sin a \\cos a = \\sin 2a' : '\\cos^2 a - \\sin^2 a = \\cos 2a';
+  const near = [waveTex(2 * k, name, x), waveTex(2 * k, name, twice), waveTex(k, OTHER[name], twice)].map(([w]) => w);
+  return math('Write this as one function.', tex, ...waveTex(k, name, twice), near, `${f(rule)}, and the angle doubles.`, 'joined');
+}
+
+function idSquare(rng) {
+  const [k, n, name] = [rng.int(1, 6), rng.int(1, 6), waveName(rng)];
+  const [x, twice, front] = [`${inFront(n)}x`, `${2 * n}x`, inFront(k)];
+  const [sign, other] = name === 'sin' ? ['-', '+'] : ['+', '-'];
+  const near = [`${k} ${other} ${front}\\cos ${twice}`, `${k} ${sign} ${front}\\cos ${x}`, `${k} ${sign} ${front}\\sin ${twice}`];
+  const why = `${f(`2\\${name}^2 a = 1 ${sign} \\cos 2a`)}, and the angle doubles.`;
+  const right = [`${k} ${sign} ${front}\\cos ${twice}`, `${k} ${sign} ${front}cos(${twice})`];
+  return math('Write this without a square.', `${2 * k}\\${name}^2 ${x}`, ...right, near, why, 'split');
+}
+
+function idProduct(rng) {
+  const [a, b, which] = [rng.int(4, 9), rng.int(1, 3), rng.int(0, 2)];
+  const [y, low, high] = [`${inFront(b)}x`, `${inFront(a - b)}x`, `${a + b}x`];
+  const [first, second, name, sign] = [
+    ['sin', 'cos', 'sin', '+'],
+    ['cos', 'cos', 'cos', '+'],
+    ['sin', 'sin', 'cos', '-'],
+  ][which];
+  const total = (one, mark, left, right) => `\\${one} ${left} ${mark} \\${one} ${right}`;
+  const near = [total(OTHER[name], sign, low, high), total(name, sign === '+' ? '-' : '+', low, high), total(name, sign, y, `${a}x`)];
+  const why = `Its two waves have the difference and the sum of the angles, ${f(low)} and ${f(high)}.`;
+  const right = [total(name, sign, low, high), `${name}(${low}) ${sign} ${name}(${high})`];
+  return math('Write this product as a sum or a difference.', `2\\${first} ${a}x \\${second} ${y}`, ...right, near, why, 'split');
+}
+
+const TANGENT_PAIRS = [[2, 3], [2, 5], [3, 4], [3, 5], [4, 2], [4, 5], [5, 2], [5, 3], [6, 2], [6, 5], [7, 2], [7, 3]]; // prettier-ignore
+
+function idTangent(rng) {
+  const plus = rng.int(0, 1) === 1;
+  const [a, b] = rng.pick(TANGENT_PAIRS);
+  const [top, below] = plus ? [a + b, 1 - a * b] : [a - b, 1 + a * b];
+  const [sign, turned] = plus ? ['+', '-'] : ['-', '+'];
+  const near = [
+    [top, 1],
+    [-top, below],
+    [top, 2 - below],
+  ];
+  const why = f(`\\frac{${a} ${sign} ${b}}{1 ${turned} ${a} ${DOT} ${b}}`);
+  return fractionOf(`What is ${f(`\\tan(a ${sign} b)`)}?`, `\\tan a = ${a}, \\quad \\tan b = ${b}`, top, below, near, why);
+}
+
+function idHeight(rng) {
+  let [[a, b, c], k, asked] = [rng.pick(TRIPLES), nonzero(rng, -9, 9), rng.int(0, 2)];
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const values = [c, k + c, k - c];
+  const word = ['amplitude', 'highest value', 'lowest value'][asked];
+  const sign = rng.pick(['+', '-']);
+  const near = [[a + b, k + a + b, k - a - b][asked], ...[...values, k].filter((v) => v !== values[asked])];
+  const why = `The two make one wave with the amplitude ${f(`${ROOT}{${a}^2 + ${b}^2} = ${c}`)}${asked ? `, around the height ${k}` : ''}.`;
+  return whole(`What's the ${word} of this function?`, `y = ${a}\\sin x ${sign} ${b}\\cos x${plusEnd(k)}`, values[asked], near, why);
+}
+
+function idBeats(rng) {
+  const [low, step] = [rng.int(110, 880), rng.int(2, 12)];
+  const why = `The number of beats is the difference: ${f(`${low + step} - ${low} = ${step}`)}.`;
+  const ask = 'Two tones with these frequencies sound together. How many beats do you hear per second?';
+  return whole(ask, `${low} \\text{ Hz}, \\quad ${low + step} \\text{ Hz}`, step, [2 * step, 2 * low + step, step + 2], why);
+}
+
 function angleLetter(rng) {
   const [x, a, b] = [rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)];
   if (rng.int(0, 1)) {
@@ -3110,6 +3270,17 @@ export const KINDS = Object.freeze({
   'wv-read': kind('waves', 'Formulas', 'advanced', wvRead),
   'wv-sum': kind('waves', 'Sums and tones', 'advanced', wvSum),
   'wv-tone': kind('waves', 'Sums and tones', 'entry', wvTone),
+  'id-shorten': kind('identities', 'Short forms', 'entry', idShorten),
+  'id-value': kind('identities', 'Sums of angles', 'entry', idValue),
+  'id-join': kind('identities', 'Sums of angles', 'intermediate', idJoin),
+  'id-tangent': kind('identities', 'Sums of angles', 'intermediate', idTangent),
+  'id-double': kind('identities', 'Double angles', 'entry', idDouble),
+  'id-double-sine': kind('identities', 'Double angles', 'intermediate', idDoubleSine),
+  'id-one': kind('identities', 'Double angles', 'intermediate', idOne),
+  'id-square': kind('identities', 'Squares and products', 'intermediate', idSquare),
+  'id-product': kind('identities', 'Squares and products', 'advanced', idProduct),
+  'id-height': kind('identities', 'Waves together', 'advanced', idHeight),
+  'id-beats': kind('identities', 'Waves together', 'entry', idBeats),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

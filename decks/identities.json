@@ -1,0 +1,603 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "identities",
+  "title": "Identities",
+  "description": "Pythagoras, sums of angles, double and half angles, products, beats and two waves in one. You type every answer, and it's compared as math.",
+  "tags": [
+    "trigonometry"
+  ],
+  "questions": [
+    {
+      "id": "short-tangent",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{\\sin x}{\\tan x}`$.",
+      "accept": [
+        "cos(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "entry",
+      "explanation": "$`\\sin x \\cdot \\frac{\\cos x}{\\sin x}`$"
+    },
+    {
+      "id": "short-square",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{1 - \\sin^2 x}{\\cos x}`$.",
+      "accept": [
+        "cos(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "entry",
+      "explanation": "The numerator is $`\\cos^2 x`$, by Pythagoras."
+    },
+    {
+      "id": "short-secant",
+      "type": "command",
+      "prompt": "Simplify $`(\\sec^2 x - 1) \\cdot \\cos^2 x`$.",
+      "accept": [
+        "sin(x)^2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "entry",
+      "explanation": "$`\\sec^2 x - 1 = \\tan^2 x`$, and the cosines cancel."
+    },
+    {
+      "id": "short-sum",
+      "type": "command",
+      "prompt": "Simplify $`(\\sin x + \\cos x)^2 + (\\sin x - \\cos x)^2`$ to a number.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "intermediate",
+      "explanation": "The mixed terms cancel, and $`2\\sin^2 x + 2\\cos^2 x`$ is left."
+    },
+    {
+      "id": "short-factor",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{\\cos x - \\cos^3 x}{\\sin x \\cos x}`$.",
+      "accept": [
+        "sin(x)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos x(1 - \\cos^2 x) = \\cos x \\sin^2 x`$"
+    },
+    {
+      "id": "short-conjugate",
+      "type": "command",
+      "prompt": "Simplify $`\\frac{\\sin^2 x}{1 + \\cos x} + \\cos x`$ to a number.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Pythagoras and friends",
+      "difficulty": "advanced",
+      "explanation": "$`\\sin^2 x = (1 - \\cos x)(1 + \\cos x)`$, so the fraction is $`1 - \\cos x`$."
+    },
+    {
+      "id": "counterexample",
+      "type": "command",
+      "prompt": "How much is $`\\sin 2x - 2\\sin x`$ at $`x = 270^\\circ`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Pythagoras and friends",
+      "difficulty": "entry",
+      "explanation": "$`\\sin 540^\\circ = 0`$, and $`\\sin 270^\\circ = -1`$. So it's not 0 everywhere, and the two are not the same."
+    },
+    {
+      "id": "identity-number",
+      "type": "command",
+      "prompt": "For which number $`c`$ is $`(\\sin x + \\cos x)^2 = 1 + c\\sin x\\cos x`$ an identity?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Pythagoras and friends",
+      "difficulty": "intermediate",
+      "explanation": "The mixed term of a squared sum is there twice."
+    },
+    {
+      "id": "tangent-secant",
+      "type": "command",
+      "prompt": "$`\\tan \\theta = 4`$. How large is $`\\sec^2 \\theta`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Pythagoras and friends",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + \\tan^2 \\theta`$"
+    },
+    {
+      "id": "sum-cos-fifteen",
+      "type": "command",
+      "prompt": "What is $`\\cos 165^\\circ`$? Give the exact value.",
+      "accept": [
+        "-(sqrt(6) + sqrt(2))/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "It's $`-\\cos 15^\\circ`$, or $`\\cos(120^\\circ + 45^\\circ)`$."
+    },
+    {
+      "id": "sum-sin-minus",
+      "type": "command",
+      "prompt": "What is $`\\sin 195^\\circ`$? Give the exact value.",
+      "accept": [
+        "(sqrt(2) - sqrt(6))/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "It's $`-\\sin 15^\\circ`$, or $`\\sin(150^\\circ + 45^\\circ)`$."
+    },
+    {
+      "id": "sum-radians",
+      "type": "command",
+      "prompt": "What is $`\\cos \\frac{\\pi}{12}`$? Give the exact value.",
+      "accept": [
+        "(sqrt(6) + sqrt(2))/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\pi}{12}`$ is $`\\frac{\\pi}{3} - \\frac{\\pi}{4}`$, or 15°."
+    },
+    {
+      "id": "back-sine",
+      "type": "command",
+      "prompt": "What is $`\\sin 100^\\circ \\cos 35^\\circ + \\cos 100^\\circ \\sin 35^\\circ`$? Give the exact value.",
+      "accept": [
+        "sqrt(2)/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "entry",
+      "explanation": "It's $`\\sin 135^\\circ`$."
+    },
+    {
+      "id": "back-cosine",
+      "type": "command",
+      "prompt": "What is $`\\cos 70^\\circ \\cos 50^\\circ - \\sin 70^\\circ \\sin 50^\\circ`$?",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "entry",
+      "explanation": "It's $`\\cos 120^\\circ`$."
+    },
+    {
+      "id": "back-letters",
+      "type": "command",
+      "prompt": "Write $`\\sin 5x \\cos 2x - \\cos 5x \\sin 2x`$ as one function.",
+      "accept": [
+        "sin(3x)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "The pattern of $`\\sin(a - b)`$."
+    },
+    {
+      "id": "back-letters-cosine",
+      "type": "command",
+      "prompt": "Write $`\\cos 4x \\cos 3x + \\sin 4x \\sin 3x`$ as one function.",
+      "accept": [
+        "cos(x)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "The pattern of $`\\cos(a - b)`$."
+    },
+    {
+      "id": "sum-values",
+      "type": "command",
+      "prompt": "$`\\sin a = \\frac{8}{17}`$ and $`\\cos b = \\frac{4}{5}`$, both in the first quadrant. What is $`\\sin(a + b)`$?",
+      "accept": [
+        "77/85"
+      ],
+      "match": "math",
+      "category": "Sums of angles",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{8}{17} \\cdot \\frac{4}{5} + \\frac{15}{17} \\cdot \\frac{3}{5}`$"
+    },
+    {
+      "id": "sum-values-second",
+      "type": "command",
+      "prompt": "$`\\sin a = \\frac{3}{5}`$ in the second quadrant, and $`\\cos b = \\frac{5}{13}`$ in the first. What is $`\\cos(a - b)`$?",
+      "accept": [
+        "16/65"
+      ],
+      "match": "math",
+      "category": "Sums of angles",
+      "difficulty": "advanced",
+      "explanation": "$`-\\frac{4}{5} \\cdot \\frac{5}{13} + \\frac{3}{5} \\cdot \\frac{12}{13}`$"
+    },
+    {
+      "id": "sum-tangent",
+      "type": "command",
+      "prompt": "What is $`\\tan 165^\\circ`$? Give the exact value.",
+      "accept": [
+        "sqrt(3) - 2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "It's $`-\\tan 15^\\circ`$, or $`\\tan(120^\\circ + 45^\\circ)`$."
+    },
+    {
+      "id": "sum-tangents",
+      "type": "command",
+      "prompt": "$`\\tan a = 4`$ and $`\\tan b = \\frac{1}{2}`$. What is $`\\tan(a + b)`$?",
+      "accept": [
+        "-9/2"
+      ],
+      "match": "math",
+      "category": "Sums of angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4 + \\frac{1}{2}}{1 - 4 \\cdot \\frac{1}{2}}`$"
+    },
+    {
+      "id": "lines-angle",
+      "type": "command",
+      "prompt": "Two lines have the slopes $`\\frac{1}{3}`$ and 2. How many degrees is the sharp angle between them?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Sums of angles",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{2 - \\frac{1}{3}}{1 + 2 \\cdot \\frac{1}{3}} = 1`$"
+    },
+    {
+      "id": "double-cosine",
+      "type": "command",
+      "prompt": "$`\\sin \\theta = \\frac{2}{5}`$. What is $`\\cos 2\\theta`$?",
+      "accept": [
+        "17/25"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "entry",
+      "explanation": "$`1 - 2 \\cdot \\frac{4}{25}`$"
+    },
+    {
+      "id": "double-cosine-root",
+      "type": "command",
+      "prompt": "$`\\cos \\theta = \\frac{\\sqrt{3}}{4}`$. What is $`\\cos 2\\theta`$?",
+      "accept": [
+        "-5/8"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\frac{3}{16} - 1`$"
+    },
+    {
+      "id": "double-sine",
+      "type": "command",
+      "prompt": "$`\\sin \\theta = -\\frac{8}{17}`$, and $`\\theta`$ is in the third quadrant. What is $`\\sin 2\\theta`$?",
+      "accept": [
+        "240/289"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot \\left(-\\frac{8}{17}\\right) \\cdot \\left(-\\frac{15}{17}\\right)`$"
+    },
+    {
+      "id": "double-tangent",
+      "type": "command",
+      "prompt": "$`\\tan \\theta = \\frac{2}{3}`$. What is $`\\tan 2\\theta`$?",
+      "accept": [
+        "12/5"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4}{3} \\div \\left(1 - \\frac{4}{9}\\right)`$"
+    },
+    {
+      "id": "double-back",
+      "type": "command",
+      "prompt": "What is $`\\cos^2 75^\\circ - \\sin^2 75^\\circ`$? Give the exact value.",
+      "accept": [
+        "-sqrt(3)/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Double and half angles",
+      "difficulty": "entry",
+      "explanation": "It's $`\\cos 150^\\circ`$."
+    },
+    {
+      "id": "double-one",
+      "type": "command",
+      "prompt": "Write $`6\\sin 4x \\cos 4x`$ as one function.",
+      "accept": [
+        "3sin(8x)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "Double and half angles",
+      "difficulty": "entry",
+      "explanation": "$`2\\sin 4x \\cos 4x = \\sin 8x`$, three times."
+    },
+    {
+      "id": "double-one-cosine",
+      "type": "command",
+      "prompt": "Write $`10\\cos^2 x - 5`$ as one function.",
+      "accept": [
+        "5cos(2x)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "Factor out the 5: $`5(2\\cos^2 x - 1)`$"
+    },
+    {
+      "id": "throw",
+      "type": "command",
+      "prompt": "A ball flies $`d = 40\\sin 2x`$ meters far, thrown at the angle $`x`$. At 75°, how many meters is that?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`40 \\sin 150^\\circ`$"
+    },
+    {
+      "id": "throw-other",
+      "type": "command",
+      "prompt": "Without the drag of the air, a throw at 25° reaches as far as a second, higher one. How many degrees does that one have?",
+      "accept": [
+        "65"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "Two angles that make 90° together have the same $`\\sin 2x`$."
+    },
+    {
+      "id": "square-sine",
+      "type": "command",
+      "prompt": "Write $`\\sin^2 5x`$ without a square.",
+      "accept": [
+        "(1 - cos(10x))/2"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sin^2 a = \\frac{1 - \\cos 2a}{2}`$, and the angle doubles."
+    },
+    {
+      "id": "square-cosine",
+      "type": "command",
+      "prompt": "Write $`6\\cos^2 2x`$ without a square.",
+      "accept": [
+        "3 + 3cos(4x)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot \\frac{1 + \\cos 4x}{2}`$"
+    },
+    {
+      "id": "square-value",
+      "type": "command",
+      "prompt": "$`\\cos 2\\theta = \\frac{7}{9}`$. What is $`\\cos^2 \\theta`$?",
+      "accept": [
+        "8/9"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot \\frac{16}{9}`$"
+    },
+    {
+      "id": "half-cosine",
+      "type": "command",
+      "prompt": "What is $`\\cos 157.5^\\circ`$? Give the exact value.",
+      "accept": [
+        "-sqrt(2 + sqrt(2))/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Double and half angles",
+      "difficulty": "advanced",
+      "explanation": "Half of 315°, in the second quadrant. The cosine of 315° is $`\\frac{\\sqrt{2}}{2}`$."
+    },
+    {
+      "id": "half-tangent",
+      "type": "command",
+      "prompt": "What is $`\\tan 67.5^\\circ`$? Give the exact value.",
+      "accept": [
+        "1 + sqrt(2)"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Double and half angles",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1 - \\cos 135^\\circ}{\\sin 135^\\circ}`$"
+    },
+    {
+      "id": "half-sine",
+      "type": "command",
+      "prompt": "$`\\cos a = \\frac{1}{8}`$, and $`a`$ is between 270° and 360°. What is $`\\sin \\frac{a}{2}`$?",
+      "accept": [
+        "sqrt(7)/4"
+      ],
+      "match": "math",
+      "category": "Double and half angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{\\frac{1}{2} \\cdot \\frac{7}{8}}`$. The half is between 135° and 180°, so the sine is positive."
+    },
+    {
+      "id": "product-cosines",
+      "type": "command",
+      "prompt": "Write $`2\\cos 5x \\cos 3x`$ as a sum.",
+      "accept": [
+        "cos(2x) + cos(8x)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Products and beats",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos(a - b) + \\cos(a + b)`$"
+    },
+    {
+      "id": "product-sines",
+      "type": "command",
+      "prompt": "Write $`2\\sin 7x \\sin x`$ as a difference.",
+      "accept": [
+        "cos(6x) - cos(8x)"
+      ],
+      "match": "math",
+      "form": "split",
+      "category": "Products and beats",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos(a - b) - \\cos(a + b)`$"
+    },
+    {
+      "id": "product-value",
+      "type": "command",
+      "prompt": "What is $`\\cos 52.5^\\circ \\cos 7.5^\\circ`$? Give the exact value.",
+      "accept": [
+        "(sqrt(2) + 1)/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Products and beats",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\cos 45^\\circ + \\cos 60^\\circ}{2}`$"
+    },
+    {
+      "id": "beats",
+      "type": "command",
+      "prompt": "Two pipes sound at 256 Hz and 261 Hz. How many beats per second do you hear?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Products and beats",
+      "difficulty": "entry",
+      "explanation": "The difference of the two."
+    },
+    {
+      "id": "beats-tune",
+      "type": "command",
+      "prompt": "A 440 Hz fork and a string make 4 beats per second. The string is too high. How many Hz does it have?",
+      "accept": [
+        "444"
+      ],
+      "match": "math",
+      "category": "Products and beats",
+      "difficulty": "intermediate",
+      "explanation": "The difference is 4, and the string is the higher one."
+    },
+    {
+      "id": "beats-middle",
+      "type": "command",
+      "prompt": "Two tones of 500 Hz and 508 Hz sound together. How many Hz does the one tone have that you hear?",
+      "accept": [
+        "504"
+      ],
+      "match": "math",
+      "category": "Products and beats",
+      "difficulty": "intermediate",
+      "explanation": "The average of both."
+    },
+    {
+      "id": "one-height",
+      "type": "command",
+      "prompt": "What's the amplitude of $`y = 15\\sin x + 8\\cos x`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "One wave",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{225 + 64}`$"
+    },
+    {
+      "id": "one-lowest",
+      "type": "command",
+      "prompt": "What's the lowest value of $`y = 24\\sin x - 7\\cos x + 5`$?",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "category": "One wave",
+      "difficulty": "intermediate",
+      "explanation": "The amplitude is 25, and the midline is 5."
+    },
+    {
+      "id": "one-sixty",
+      "type": "command",
+      "prompt": "Write $`3\\sin x + 3\\sqrt{3}\\cos x`$ as one wave.",
+      "accept": [
+        "6sin(x + pi/3)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "One wave",
+      "difficulty": "intermediate",
+      "explanation": "The point $`(3, 3\\sqrt{3})`$ is 6 away from the origin, at 60°."
+    },
+    {
+      "id": "one-second",
+      "type": "command",
+      "prompt": "Write $`-\\sqrt{3}\\sin x + \\cos x`$ as one wave.",
+      "accept": [
+        "2sin(x + 5pi/6)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "One wave",
+      "difficulty": "advanced",
+      "explanation": "The point $`(-\\sqrt{3}, 1)`$ is in the second quadrant, at 150°."
+    },
+    {
+      "id": "one-cancel",
+      "type": "command",
+      "prompt": "Two waves are added: $`\\sin x + \\sin\\left(x + \\frac{2\\pi}{3}\\right)`$. Write the sum as one wave.",
+      "accept": [
+        "sin(x + pi/3)"
+      ],
+      "match": "math",
+      "form": "joined",
+      "category": "One wave",
+      "difficulty": "advanced",
+      "explanation": "$`2\\sin\\left(x + \\frac{\\pi}{3}\\right)\\cos\\frac{\\pi}{3}`$, and that cosine is $`\\frac{1}{2}`$."
+    }
+  ]
+}

@@ -82,8 +82,8 @@ When the point of the question is how the answer is written, add `form`:
 | `expanded` | multiplied out |
 | `factored` | factored all the way |
 | `scientific` | in scientific notation, such as `4.2*10^-4` |
-| `split` | with every logarithm taken apart, so `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is |
-| `joined` | a single logarithm |
+| `split` | taken apart. For logarithms, `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is. For sines and cosines, `sin(x)^2` isn't finished, and `(1 - cos(2x))/2` is |
+| `joined` | a single logarithm, or a single function of an angle with a number in front: `3sin(2x)`, not `6sin(x)*cos(x)` |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
 
@@ -212,7 +212,9 @@ For logarithms, `log(8, 2)`, `log_2(8)` and `log2(8)` have the base 2, `log(8)` 
 
 `unitcircle(210°)` shows where an angle ends on the unit circle, with its quadrant, its reference angle, and its sine, cosine and tangent. `coterminal(765°)`, `quadrant(200°)` and `reference(5pi/6)` answer one of those questions. An angle without the degree sign is in radians. You can write `30°` or `30 deg`. `degrees(3pi/4)` and `radians(150)` change the unit.
 
-`wave(3sin(2x - pi/2) + 1)` takes a wave apart: how high it goes, how long it is, how far it is moved, and the line in its middle. It works for `tan`, `cot`, `sec` and `csc`, too. `amplitude`, `period` and `midline` answer one question each, `period` for a sum as well: `period(sin(2x) + cos(3x))` is `2pi`. `asymptotes(tan(2x))` finds the lines a graph never crosses.
+`wave(3sin(2x - pi/2) + 1)` takes a wave apart: how high it goes, how long it is, how far it is moved, and the line in its middle. It works for `tan`, `cot`, `sec` and `csc`, too. `amplitude`, `period` and `midline` answer one question each, `period` for any sum as well: `period(sin(2x) + cos(3x))` is `2pi`. Waves with the same period count as one, so `amplitude(3sin(x) + 4cos(x))` is `5`, and `period(sin(x)^2)` is `pi`. `asymptotes(tan(2x))` finds the lines a graph never crosses.
+
+`verify(tan(x)^2 + 1 = sec(x)^2)` finds out whether an equation is true for every value. If it is, you see the proof, and if not, a place where the two sides are different. `expandtrig(sin(x + y))` takes sums and multiples of angles apart, `jointrig(sin(x)*cos(x))` turns products into sums, and `onewave(3sin(x) + 4cos(x))` makes one wave out of two.
 
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 

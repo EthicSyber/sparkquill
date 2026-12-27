@@ -935,6 +935,76 @@
       }
     },
     {
+      "line": "onewave(3sin(x) + 4cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right)\\right)",
+        "text": "5sin(x + atan(4/3))",
+        "tex": "5 \\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 3 for the sine and 4 for the cosine.",
+            "text": "sqrt(3^2 + 4^2) = 5",
+            "tex": "\\sqrt{3^{2} + 4^{2}} = 5"
+          },
+          {
+            "say": "The angle leads to the point (3, 4).",
+            "text": "atan(4/3)",
+            "tex": "\\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          }
+        ],
+        "note": "In degrees, the angle is about 53.130102°."
+      }
+    },
+    {
+      "line": "expandtrig(sin(x + y))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(x + y\\right)\\right)",
+        "text": "cos(x)*sin(y) + cos(y)*sin(x)",
+        "tex": "\\cos\\left(x\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(x + y) = cos(x)*sin(y) + cos(y)*sin(x)",
+            "tex": "\\sin\\left(x + y\\right) = \\cos\\left(x\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(sin(x)*cos(x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "sin(2x)/2",
+        "tex": "\\frac{\\sin\\left(2x\\right)}{2}",
+        "steps": [
+          {
+            "say": "A sine and a cosine: sin(a)cos(b) = (sin(a + b) + sin(a - b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "verify(tan(x)^2 + 1 = sec(x)^2)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\tan^{2}\\left(x\\right) + 1 = \\sec^{2}\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "(cos(x)^2 + sin(x)^2)/cos(x)^2 = 1/cos(x)^2",
+            "tex": "\\frac{\\cos^{2}\\left(x\\right) + \\sin^{2}\\left(x\\right)}{\\cos^{2}\\left(x\\right)} = \\frac{1}{\\cos^{2}\\left(x\\right)}"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "1/cos(x)^2 = 1/cos(x)^2",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)} = \\frac{1}{\\cos^{2}\\left(x\\right)}"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
       "line": "re((3 + 4i)/(1 - 2i))",
       "result": {
         "typed": "\\operatorname{re}\\left(\\frac{3 + 4i}{1 - 2i}\\right)",
@@ -3326,7 +3396,7 @@
         "tex": "\\text{all real numbers}",
         "steps": [
           {
-            "say": "Both sides are always equal."
+            "say": "Both sides are equal wherever they have a value."
           }
         ]
       }
@@ -11982,17 +12052,116 @@
     {
       "line": "wave(sin(x)^2)",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
-        "hint": "An example: wave(3sin(2x) + 1)."
+        "typed": "\\operatorname{wave}\\left(\\sin^{2}\\left(x\\right)\\right)",
+        "text": "-(1/2)*cos(2x) + 1/2",
+        "tex": "-\\frac{1}{2} \\cos\\left(2x\\right) + \\frac{1}{2}",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, 2.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1/2",
+            "tex": "y = \\frac{1}{2}"
+          }
+        ],
+        "note": "The minus in front turns the graph of cos upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1/2"
+            ],
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 1/2"
+            ],
+            [
+              "highest",
+              "1"
+            ],
+            [
+              "lowest",
+              "0"
+            ]
+          ]
+        }
       }
     },
     {
       "line": "wave(sin(x)*cos(x))",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
-        "hint": "An example: wave(3sin(2x) + 1)."
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "(1/2)*sin(2x)",
+        "tex": "\\frac{1}{2} \\sin\\left(2x\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 2.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1/2"
+            ],
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "1/2"
+            ],
+            [
+              "lowest",
+              "-1/2"
+            ]
+          ]
+        }
       }
     },
     {
@@ -12030,9 +12199,63 @@
     {
       "line": "wave(sin(x) + cos(x))",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "This works for one wave, not for a sum of them.",
-        "hint": "period works for a sum, too."
+        "typed": "\\operatorname{wave}\\left(\\sin\\left(x\\right) + \\cos\\left(x\\right)\\right)",
+        "text": "sqrt(2)*sin(x + pi/4)",
+        "tex": "\\sqrt{2} \\cdot \\sin\\left(x + \\frac{\\pi}{4}\\right)",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the left.",
+            "text": "x = -pi/4",
+            "tex": "x = -\\frac{\\pi}{4}"
+          },
+          {
+            "say": "Nothing is added at the end, so the midline is the x-axis.",
+            "text": "y = 0",
+            "tex": "y = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "sqrt(2)"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "pi/4 to the left"
+            ],
+            [
+              "midline",
+              "y = 0"
+            ],
+            [
+              "highest",
+              "sqrt(2)"
+            ],
+            [
+              "lowest",
+              "-sqrt(2)"
+            ]
+          ]
+        }
       }
     },
     {
@@ -12404,6 +12627,296 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "wave(3sin(x) + 4cos(x) + 1)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right) + 1\\right)",
+        "text": "5sin(x + atan(4/3)) + 1",
+        "tex": "5 \\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right) + 1",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "A full turn, 2pi, brings sin back to the same values. So divide 2pi by the number in front of the letter, 1.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          },
+          {
+            "say": "Where are the brackets 0? That is where the wave starts, so it is moved to the left.",
+            "text": "x = -atan(4/3)",
+            "tex": "x = -\\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1",
+            "tex": "y = 1"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "5"
+            ],
+            [
+              "period",
+              "2pi"
+            ],
+            [
+              "shift",
+              "atan(4/3) to the left"
+            ],
+            [
+              "midline",
+              "y = 1"
+            ],
+            [
+              "highest",
+              "6"
+            ],
+            [
+              "lowest",
+              "-4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "wave(sin(x)^2)",
+      "result": {
+        "typed": "\\operatorname{wave}\\left(\\sin^{2}\\left(x\\right)\\right)",
+        "text": "-(1/2)*cos(2x) + 1/2",
+        "tex": "-\\frac{1}{2} \\cos\\left(2x\\right) + \\frac{1}{2}",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of cos.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "A full turn, 2pi, brings cos back to the same values. So divide 2pi by the number in front of the letter, 2.",
+            "text": "pi",
+            "tex": "\\pi"
+          },
+          {
+            "say": "What is added at the end is the height of the midline.",
+            "text": "y = 1/2",
+            "tex": "y = \\frac{1}{2}"
+          }
+        ],
+        "note": "The minus in front turns the graph of cos upside down.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "amplitude",
+              "1/2"
+            ],
+            [
+              "period",
+              "pi"
+            ],
+            [
+              "shift",
+              "none"
+            ],
+            [
+              "midline",
+              "y = 1/2"
+            ],
+            [
+              "highest",
+              "1"
+            ],
+            [
+              "lowest",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "amplitude(sin(x) + cos(x + pi/6))",
+      "result": {
+        "typed": "\\operatorname{amplitude}\\left(\\sin\\left(x\\right) + \\cos\\left(x + \\frac{\\pi}{6}\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "1",
+            "tex": "1"
+          }
+        ],
+        "note": "It is the way from the midline up to the highest place."
+      }
+    },
+    {
+      "line": "amplitude(sin(x) - cos(x - pi/2))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The waves cancel each other out, so nothing goes up and down.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "amplitude(sin(x) + sin(2x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only waves with the same period make one wave together.",
+        "hint": "period finds out when their sum repeats."
+      }
+    },
+    {
+      "line": "amplitude(sin(x) + tan(x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The graph of tan goes up and down without end, so it has no amplitude.",
+        "hint": "wave shows its period and its asymptotes."
+      }
+    },
+    {
+      "line": "midline(6sin(2x)^2)",
+      "result": {
+        "typed": "\\operatorname{midline}\\left(6 \\sin^{2}\\left(2x\\right)\\right)",
+        "text": "y = 3",
+        "tex": "y = 3",
+        "note": "The wave goes equally far above this line and below it."
+      }
+    },
+    {
+      "line": "period(cos(x)^4)",
+      "result": {
+        "typed": "\\operatorname{period}\\left(\\cos^{4}\\left(x\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "The periods of the parts are:",
+            "text": "pi, pi/2",
+            "tex": "\\pi,\\; \\frac{\\pi}{2}"
+          },
+          {
+            "say": "The sum repeats after the shortest stretch into which whole waves of every part fit.",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "wave(sin(x)^2 + cos(x)^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: wave(3sin(2x) + 1)."
+      }
+    },
+    {
+      "line": "amplitude(onewave(8sin(x) + 6cos(x)))",
+      "result": {
+        "typed": "\\operatorname{amplitude}\\left(\\operatorname{onewave}\\left(8 \\sin\\left(x\\right) + 6 \\cos\\left(x\\right)\\right)\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "10",
+            "tex": "10"
+          }
+        ],
+        "note": "It is the way from the midline up to the highest place."
+      }
+    },
+    {
+      "line": "amplitude(wave(2sin(x)))",
+      "result": {
+        "typed": "\\operatorname{amplitude}\\left(\\operatorname{wave}\\left(2 \\sin\\left(x\\right)\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The amplitude is the size of the number in front of sin.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "It is the way from the midline up to the highest place."
+      }
+    },
+    {
+      "line": "simplify(onewave(sin(x)+cos(x)) - sin(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\operatorname{onewave}\\left(\\sin\\left(x\\right) + \\cos\\left(x\\right)\\right) - \\sin\\left(x\\right)\\right)",
+        "text": "cos(x)",
+        "tex": "\\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "diff(onewave(3sin(x) + 4cos(x)), x)",
+      "result": {
+        "typed": "\\operatorname{diff}\\left(\\operatorname{onewave}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right)\\right), x\\right)",
+        "text": "5cos(x + atan(4/3))",
+        "tex": "5 \\cos\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)"
+      }
+    },
+    {
+      "line": "expand(factor(x^2 - 9))",
+      "result": {
+        "typed": "\\operatorname{expand}\\left(\\operatorname{factor}\\left(x^{2} - 9\\right)\\right)",
+        "text": "x^2 - 9",
+        "tex": "x^{2} - 9",
+        "steps": [
+          {
+            "say": "Multiply every term of one bracket by every term of the other.",
+            "text": "x^2 - 3x + 3x - 9",
+            "tex": "x^{2} - 3x + 3x - 9"
+          },
+          {
+            "say": "Collect like terms.",
+            "text": "x^2 - 9",
+            "tex": "x^{2} - 9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[onewave(sin(x)), 1], [2, 3]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The values of a matrix must be numbers or expressions.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "integrate(vertex(x^2 + 2x), x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "period(x*sin(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for sin, cos, tan, sec, csc and cot of a line such as 2x + 1.",
+        "hint": "An example: period(3sin(2x) + 1)."
       }
     },
     {
@@ -12798,6 +13311,1269 @@
         "error": "SQ_MATH_SYNTAX",
         "message": "period got 0 values.",
         "hint": "Write period(wave), for example period(sin(2x) + cos(3x))."
+      }
+    },
+    {
+      "line": "sin(15°)",
+      "result": {
+        "typed": "\\sin\\left(15^{\\circ}\\right)",
+        "text": "sqrt(6)/4 - sqrt(2)/4",
+        "tex": "\\frac{\\sqrt{6}}{4} - \\frac{\\sqrt{2}}{4}",
+        "decimal": "0.2588190451"
+      }
+    },
+    {
+      "line": "cos(15°)",
+      "result": {
+        "typed": "\\cos\\left(15^{\\circ}\\right)",
+        "text": "sqrt(2)/4 + sqrt(6)/4",
+        "tex": "\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}",
+        "decimal": "0.9659258263"
+      }
+    },
+    {
+      "line": "sin(195°)",
+      "result": {
+        "typed": "\\sin\\left(195^{\\circ}\\right)",
+        "text": "sqrt(2)/4 - sqrt(6)/4",
+        "tex": "\\frac{\\sqrt{2}}{4} - \\frac{\\sqrt{6}}{4}",
+        "decimal": "-0.2588190451"
+      }
+    },
+    {
+      "line": "cos(105°)",
+      "result": {
+        "typed": "\\cos\\left(105^{\\circ}\\right)",
+        "text": "sqrt(2)/4 - sqrt(6)/4",
+        "tex": "\\frac{\\sqrt{2}}{4} - \\frac{\\sqrt{6}}{4}",
+        "decimal": "-0.2588190451"
+      }
+    },
+    {
+      "line": "tan(75°)",
+      "result": {
+        "typed": "\\tan\\left(75^{\\circ}\\right)",
+        "text": "2 + sqrt(3)",
+        "tex": "2 + \\sqrt{3}",
+        "decimal": "3.732050808"
+      }
+    },
+    {
+      "line": "tan(-15°)",
+      "result": {
+        "typed": "\\tan\\left(-15^{\\circ}\\right)",
+        "text": "sqrt(3) - 2",
+        "tex": "\\sqrt{3} - 2",
+        "decimal": "-0.2679491924"
+      }
+    },
+    {
+      "line": "tan(165°)",
+      "result": {
+        "typed": "\\tan\\left(165^{\\circ}\\right)",
+        "text": "sqrt(3) - 2",
+        "tex": "\\sqrt{3} - 2",
+        "decimal": "-0.2679491924"
+      }
+    },
+    {
+      "line": "asin(sqrt(6)/4 - sqrt(2)/4)",
+      "result": {
+        "typed": "\\sin^{-1}\\left(\\frac{\\sqrt{6}}{4} - \\frac{\\sqrt{2}}{4}\\right)",
+        "text": "pi/12",
+        "tex": "\\frac{\\pi}{12}",
+        "decimal": "0.2617993878"
+      }
+    },
+    {
+      "line": "acos((sqrt(2)-sqrt(6))/4)",
+      "result": {
+        "typed": "\\cos^{-1}\\left(\\frac{\\sqrt{2} - \\sqrt{6}}{4}\\right)",
+        "text": "7pi/12",
+        "tex": "\\frac{7 \\pi}{12}",
+        "decimal": "1.832595715"
+      }
+    },
+    {
+      "line": "atan(2+sqrt(3))",
+      "result": {
+        "typed": "\\tan^{-1}\\left(2 + \\sqrt{3}\\right)",
+        "text": "5pi/12",
+        "tex": "\\frac{5 \\pi}{12}",
+        "decimal": "1.308996939"
+      }
+    },
+    {
+      "line": "atan(sqrt(3)-2)",
+      "result": {
+        "typed": "\\tan^{-1}\\left(\\sqrt{3} - 2\\right)",
+        "text": "-pi/12",
+        "tex": "-\\frac{\\pi}{12}",
+        "decimal": "-0.2617993878"
+      }
+    },
+    {
+      "line": "unitcircle(75°)",
+      "result": {
+        "typed": "\\operatorname{unitcircle}\\left(75^{\\circ}\\right)",
+        "text": "[sqrt(6)/4 - sqrt(2)/4, sqrt(2)/4 + sqrt(6)/4]",
+        "tex": "\\left[\\frac{\\sqrt{6}}{4} - \\frac{\\sqrt{2}}{4}, \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\right]",
+        "decimal": "0.2588190451, 0.9659258263",
+        "steps": [
+          {
+            "say": "It is in the first quadrant, so it is its own reference angle."
+          }
+        ],
+        "note": "The point on the unit circle: the cosine across, the sine up.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "angle",
+              "75° = 5pi/12"
+            ],
+            [
+              "quadrant",
+              "1"
+            ],
+            [
+              "reference angle",
+              "75° = 5pi/12"
+            ],
+            [
+              "cos",
+              "sqrt(6)/4 - sqrt(2)/4"
+            ],
+            [
+              "sin",
+              "sqrt(2)/4 + sqrt(6)/4"
+            ],
+            [
+              "tan",
+              "2 + sqrt(3)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expandtrig(sin(x + y))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(x + y\\right)\\right)",
+        "text": "cos(x)*sin(y) + cos(y)*sin(x)",
+        "tex": "\\cos\\left(x\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(x + y) = cos(x)*sin(y) + cos(y)*sin(x)",
+            "tex": "\\sin\\left(x + y\\right) = \\cos\\left(x\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(cos(x - y))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\cos\\left(x - y\\right)\\right)",
+        "text": "cos(x)*cos(y) + sin(x)*sin(y)",
+        "tex": "\\cos\\left(x\\right) \\cos\\left(y\\right) + \\sin\\left(x\\right) \\sin\\left(y\\right)",
+        "steps": [
+          {
+            "say": "The cosine of a sum: cos(a + b) = cos(a)cos(b) - sin(a)sin(b).",
+            "text": "cos(x - y) = cos(x)*cos(y) + sin(x)*sin(y)",
+            "tex": "\\cos\\left(x - y\\right) = \\cos\\left(x\\right) \\cos\\left(y\\right) + \\sin\\left(x\\right) \\sin\\left(y\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(tan(x + y))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\tan\\left(x + y\\right)\\right)",
+        "text": "(tan(x) + tan(y))/(1 - tan(x)*tan(y))",
+        "tex": "\\frac{\\tan\\left(x\\right) + \\tan\\left(y\\right)}{1 - \\tan\\left(x\\right) \\tan\\left(y\\right)}",
+        "steps": [
+          {
+            "say": "The tangent of a sum: tan(a + b) = (tan(a) + tan(b))/(1 - tan(a)tan(b)).",
+            "text": "tan(x + y) = (tan(x) + tan(y))/(1 - tan(x)*tan(y))",
+            "tex": "\\tan\\left(x + y\\right) = \\frac{\\tan\\left(x\\right) + \\tan\\left(y\\right)}{1 - \\tan\\left(x\\right) \\tan\\left(y\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(2x))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(2x\\right)\\right)",
+        "text": "2cos(x)*sin(x)",
+        "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right)",
+        "steps": [
+          {
+            "say": "2x is a sum of equal angles. The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(2x) = 2cos(x)*sin(x)",
+            "tex": "\\sin\\left(2x\\right) = 2 \\cos\\left(x\\right) \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(cos(2x) + 1)",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\cos\\left(2x\\right) + 1\\right)",
+        "text": "cos(x)^2 - sin(x)^2 + 1",
+        "tex": "\\cos^{2}\\left(x\\right) - \\sin^{2}\\left(x\\right) + 1",
+        "steps": [
+          {
+            "say": "2x is a sum of equal angles. The cosine of a sum: cos(a + b) = cos(a)cos(b) - sin(a)sin(b).",
+            "text": "cos(2x) = cos(x)^2 - sin(x)^2",
+            "tex": "\\cos\\left(2x\\right) = \\cos^{2}\\left(x\\right) - \\sin^{2}\\left(x\\right)"
+          }
+        ],
+        "note": "Because of sin(a)^2 + cos(a)^2 = 1, cos(2a) is also 2cos(a)^2 - 1 and 1 - 2sin(a)^2."
+      }
+    },
+    {
+      "line": "expandtrig(tan(2x))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\tan\\left(2x\\right)\\right)",
+        "text": "2tan(x)/(1 - tan(x)^2)",
+        "tex": "\\frac{2 \\tan\\left(x\\right)}{1 - \\tan^{2}\\left(x\\right)}",
+        "steps": [
+          {
+            "say": "2x is a sum of equal angles. The tangent of a sum: tan(a + b) = (tan(a) + tan(b))/(1 - tan(a)tan(b)).",
+            "text": "tan(2x) = 2tan(x)/(1 - tan(x)^2)",
+            "tex": "\\tan\\left(2x\\right) = \\frac{2 \\tan\\left(x\\right)}{1 - \\tan^{2}\\left(x\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(3x))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(3x\\right)\\right)",
+        "text": "3cos(x)^2*sin(x) - sin(x)^3",
+        "tex": "3 \\cos^{2}\\left(x\\right) \\sin\\left(x\\right) - \\sin^{3}\\left(x\\right)",
+        "steps": [
+          {
+            "say": "3x is a sum of equal angles. The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(3x) = 3cos(x)^2*sin(x) - sin(x)^3",
+            "tex": "\\sin\\left(3x\\right) = 3 \\cos^{2}\\left(x\\right) \\sin\\left(x\\right) - \\sin^{3}\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(cos(4x))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\cos\\left(4x\\right)\\right)",
+        "text": "-6cos(x)^2*sin(x)^2 + cos(x)^4 + sin(x)^4",
+        "tex": "-6 \\cos^{2}\\left(x\\right) \\sin^{2}\\left(x\\right) + \\cos^{4}\\left(x\\right) + \\sin^{4}\\left(x\\right)",
+        "steps": [
+          {
+            "say": "4x is a sum of equal angles. The cosine of a sum: cos(a + b) = cos(a)cos(b) - sin(a)sin(b).",
+            "text": "cos(4x) = -6cos(x)^2*sin(x)^2 + cos(x)^4 + sin(x)^4",
+            "tex": "\\cos\\left(4x\\right) = -6 \\cos^{2}\\left(x\\right) \\sin^{2}\\left(x\\right) + \\cos^{4}\\left(x\\right) + \\sin^{4}\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(x + pi/3))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(x + \\frac{\\pi}{3}\\right)\\right)",
+        "text": "sqrt(3)*cos(x)/2 + sin(x)/2",
+        "tex": "\\frac{\\sqrt{3} \\cdot \\cos\\left(x\\right)}{2} + \\frac{\\sin\\left(x\\right)}{2}",
+        "steps": [
+          {
+            "say": "The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(x + pi/3) = sqrt(3)*cos(x)/2 + sin(x)/2",
+            "tex": "\\sin\\left(x + \\frac{\\pi}{3}\\right) = \\frac{\\sqrt{3} \\cdot \\cos\\left(x\\right)}{2} + \\frac{\\sin\\left(x\\right)}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(tan(x + pi/4))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\tan\\left(x + \\frac{\\pi}{4}\\right)\\right)",
+        "text": "(tan(x) + 1)/(1 - tan(x))",
+        "tex": "\\frac{\\tan\\left(x\\right) + 1}{1 - \\tan\\left(x\\right)}",
+        "steps": [
+          {
+            "say": "The tangent of a sum: tan(a + b) = (tan(a) + tan(b))/(1 - tan(a)tan(b)).",
+            "text": "tan(x + pi/4) = (tan(x) + 1)/(1 - tan(x))",
+            "tex": "\\tan\\left(x + \\frac{\\pi}{4}\\right) = \\frac{\\tan\\left(x\\right) + 1}{1 - \\tan\\left(x\\right)}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(x))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)",
+        "note": "There is no sum and no multiple of an angle to take apart."
+      }
+    },
+    {
+      "line": "expandtrig(sin(3x/2))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(\\frac{3x}{2}\\right)\\right)",
+        "text": "3cos(x/2)^2*sin(x/2) - sin(x/2)^3",
+        "tex": "3 \\cos^{2}\\left(\\frac{x}{2}\\right) \\sin\\left(\\frac{x}{2}\\right) - \\sin^{3}\\left(\\frac{x}{2}\\right)",
+        "steps": [
+          {
+            "say": "3x/2 is a sum of equal angles. The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(3x/2) = 3cos(x/2)^2*sin(x/2) - sin(x/2)^3",
+            "tex": "\\sin\\left(\\frac{3x}{2}\\right) = 3 \\cos^{2}\\left(\\frac{x}{2}\\right) \\sin\\left(\\frac{x}{2}\\right) - \\sin^{3}\\left(\\frac{x}{2}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(20x))",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That is too many times the same angle.",
+        "hint": "Up to 12 times an angle can be taken apart."
+      }
+    },
+    {
+      "line": "expandtrig(3sin(2x)*cos(x + 1))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(3 \\sin\\left(2x\\right) \\cos\\left(x + 1\\right)\\right)",
+        "text": "6cos(x)*sin(x)(cos(1)*cos(x) - sin(1)*sin(x))",
+        "tex": "6 \\cos\\left(x\\right) \\sin\\left(x\\right) \\left(\\cos\\left(1\\right) \\cos\\left(x\\right) - \\sin\\left(1\\right) \\sin\\left(x\\right)\\right)",
+        "steps": [
+          {
+            "say": "The cosine of a sum: cos(a + b) = cos(a)cos(b) - sin(a)sin(b).",
+            "text": "cos(x + 1) = cos(1)*cos(x) - sin(1)*sin(x)",
+            "tex": "\\cos\\left(x + 1\\right) = \\cos\\left(1\\right) \\cos\\left(x\\right) - \\sin\\left(1\\right) \\sin\\left(x\\right)"
+          },
+          {
+            "say": "2x is a sum of equal angles. The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(2x) = 2cos(x)*sin(x)",
+            "tex": "\\sin\\left(2x\\right) = 2 \\cos\\left(x\\right) \\sin\\left(x\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(sin(x + y + z))",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(\\sin\\left(x + y + z\\right)\\right)",
+        "text": "cos(x)*cos(y)*sin(z) + cos(x)*cos(z)*sin(y) + cos(y)*cos(z)*sin(x) - sin(x)*sin(y)*sin(z)",
+        "tex": "\\cos\\left(x\\right) \\cos\\left(y\\right) \\sin\\left(z\\right) + \\cos\\left(x\\right) \\cos\\left(z\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\cos\\left(z\\right) \\sin\\left(x\\right) - \\sin\\left(x\\right) \\sin\\left(y\\right) \\sin\\left(z\\right)",
+        "steps": [
+          {
+            "say": "The sine of a sum: sin(a + b) = sin(a)cos(b) + cos(a)sin(b).",
+            "text": "sin(x + y + z) = cos(x)*cos(y)*sin(z) + cos(x)*cos(z)*sin(y) + cos(y)*cos(z)*sin(x) - sin(x)*sin(y)*sin(z)",
+            "tex": "\\sin\\left(x + y + z\\right) = \\cos\\left(x\\right) \\cos\\left(y\\right) \\sin\\left(z\\right) + \\cos\\left(x\\right) \\cos\\left(z\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\cos\\left(z\\right) \\sin\\left(x\\right) - \\sin\\left(x\\right) \\sin\\left(y\\right) \\sin\\left(z\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expandtrig(x^2)",
+      "result": {
+        "typed": "\\operatorname{expandtrig}\\left(x^{2}\\right)",
+        "text": "x^2",
+        "tex": "x^{2}",
+        "note": "There is no sum and no multiple of an angle to take apart."
+      }
+    },
+    {
+      "line": "jointrig(sin(x)*cos(x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "sin(2x)/2",
+        "tex": "\\frac{\\sin\\left(2x\\right)}{2}",
+        "steps": [
+          {
+            "say": "A sine and a cosine: sin(a)cos(b) = (sin(a + b) + sin(a - b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(sin(x)^2)",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin^{2}\\left(x\\right)\\right)",
+        "text": "1/2 - cos(2x)/2",
+        "tex": "\\frac{1}{2} - \\frac{\\cos\\left(2x\\right)}{2}",
+        "steps": [
+          {
+            "say": "Two sines: sin(a)sin(b) = (cos(a - b) - cos(a + b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(cos(x)^4)",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\cos^{4}\\left(x\\right)\\right)",
+        "text": "cos(2x)/2 + cos(4x)/8 + 3/8",
+        "tex": "\\frac{\\cos\\left(2x\\right)}{2} + \\frac{\\cos\\left(4x\\right)}{8} + \\frac{3}{8}",
+        "steps": [
+          {
+            "say": "Two cosines: cos(a)cos(b) = (cos(a - b) + cos(a + b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(sin(x)cos(y) + cos(x)sin(y))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin\\left(x\\right) \\cos\\left(y\\right) + \\cos\\left(x\\right) \\sin\\left(y\\right)\\right)",
+        "text": "sin(x + y)",
+        "tex": "\\sin\\left(x + y\\right)",
+        "steps": [
+          {
+            "say": "A sine and a cosine: sin(a)cos(b) = (sin(a + b) + sin(a - b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(sin(3x)*sin(5x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin\\left(3x\\right) \\sin\\left(5x\\right)\\right)",
+        "text": "cos(2x)/2 - cos(8x)/2",
+        "tex": "\\frac{\\cos\\left(2x\\right)}{2} - \\frac{\\cos\\left(8x\\right)}{2}",
+        "steps": [
+          {
+            "say": "Two sines: sin(a)sin(b) = (cos(a - b) - cos(a + b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(2cos(5x)*cos(2x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(2 \\cos\\left(5x\\right) \\cos\\left(2x\\right)\\right)",
+        "text": "cos(3x) + cos(7x)",
+        "tex": "\\cos\\left(3x\\right) + \\cos\\left(7x\\right)",
+        "steps": [
+          {
+            "say": "Two cosines: cos(a)cos(b) = (cos(a - b) + cos(a + b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(x*sin(x)^3)",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(x \\sin^{3}\\left(x\\right)\\right)",
+        "text": "3x*sin(x)/4 - x*sin(3x)/4",
+        "tex": "\\frac{3x \\sin\\left(x\\right)}{4} - \\frac{x \\sin\\left(3x\\right)}{4}",
+        "steps": [
+          {
+            "say": "Two sines: sin(a)sin(b) = (cos(a - b) - cos(a + b))/2."
+          },
+          {
+            "say": "A sine and a cosine: sin(a)cos(b) = (sin(a + b) + sin(a - b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "jointrig(sin(x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\sin\\left(x\\right)\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)",
+        "note": "There is no product of sines and cosines to put together."
+      }
+    },
+    {
+      "line": "jointrig(sin(x)^50)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That power is too large.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "jointrig(sin(x)^2/cos(x))",
+      "result": {
+        "typed": "\\operatorname{jointrig}\\left(\\frac{\\sin^{2}\\left(x\\right)}{\\cos\\left(x\\right)}\\right)",
+        "text": "1/(2cos(x)) - cos(2x)/(2cos(x))",
+        "tex": "\\frac{1}{2 \\cos\\left(x\\right)} - \\frac{\\cos\\left(2x\\right)}{2 \\cos\\left(x\\right)}",
+        "steps": [
+          {
+            "say": "Two sines: sin(a)sin(b) = (cos(a - b) - cos(a + b))/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "verify(tan(x)^2 + 1 = sec(x)^2)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\tan^{2}\\left(x\\right) + 1 = \\sec^{2}\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "(cos(x)^2 + sin(x)^2)/cos(x)^2 = 1/cos(x)^2",
+            "tex": "\\frac{\\cos^{2}\\left(x\\right) + \\sin^{2}\\left(x\\right)}{\\cos^{2}\\left(x\\right)} = \\frac{1}{\\cos^{2}\\left(x\\right)}"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "1/cos(x)^2 = 1/cos(x)^2",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)} = \\frac{1}{\\cos^{2}\\left(x\\right)}"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify(sin(2x) = 2sin(x)cos(x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(2x\\right) = 2 \\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "2cos(x)*sin(x) = 2cos(x)*sin(x)",
+            "tex": "2 \\cos\\left(x\\right) \\sin\\left(x\\right) = 2 \\cos\\left(x\\right) \\sin\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(sin(x)^2 + cos(x)^2 = 1)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin^{2}\\left(x\\right) + \\cos^{2}\\left(x\\right) = 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "1 = 1",
+            "tex": "1 = 1"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(cos(3x) = 4cos(x)^3 - 3cos(x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\cos\\left(3x\\right) = 4 \\cos^{3}\\left(x\\right) - 3 \\cos\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "cos(x)^3 - 3cos(x)*sin(x)^2 = 4cos(x)^3 - 3cos(x)",
+            "tex": "\\cos^{3}\\left(x\\right) - 3 \\cos\\left(x\\right) \\sin^{2}\\left(x\\right) = 4 \\cos^{3}\\left(x\\right) - 3 \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "4cos(x)^3 - 3cos(x) = 4cos(x)^3 - 3cos(x)",
+            "tex": "4 \\cos^{3}\\left(x\\right) - 3 \\cos\\left(x\\right) = 4 \\cos^{3}\\left(x\\right) - 3 \\cos\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(sin(x)/(1 - cos(x)) = (1 + cos(x))/sin(x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\frac{\\sin\\left(x\\right)}{1 - \\cos\\left(x\\right)} = \\frac{1 + \\cos\\left(x\\right)}{\\sin\\left(x\\right)}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Multiply both sides by both denominators, and do the same again.",
+            "text": "1 - cos(x)^2 = 1 - cos(x)^2",
+            "tex": "1 - \\cos^{2}\\left(x\\right) = 1 - \\cos^{2}\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify(sin(x + y) = sin(x) + sin(y))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(x + y\\right) = \\sin\\left(x\\right) + \\sin\\left(y\\right)\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Try x = pi/6 and y = pi/4. The left side and the right side are not the same.",
+            "text": "sqrt(2)/4 + sqrt(6)/4 != 1/2 + sqrt(2)/2",
+            "tex": "\\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4} \\ne \\frac{1}{2} + \\frac{\\sqrt{2}}{2}"
+          }
+        ],
+        "note": "One such place is enough: this is no identity. It can still be true for some values."
+      }
+    },
+    {
+      "line": "verify(sin(x)^2 = sin(2x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin^{2}\\left(x\\right) = \\sin\\left(2x\\right)\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Try x = pi/6. The left side and the right side are not the same.",
+            "text": "1/4 != sqrt(3)/2",
+            "tex": "\\frac{1}{4} \\ne \\frac{\\sqrt{3}}{2}"
+          }
+        ],
+        "note": "One such place is enough: this is no identity. It can still be true for some values."
+      }
+    },
+    {
+      "line": "verify(tan(x) + cot(x) = sec(x)*csc(x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\tan\\left(x\\right) + \\cot\\left(x\\right) = \\sec\\left(x\\right) \\csc\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "(cos(x)^2 + sin(x)^2)/(cos(x)*sin(x)) = 1/(cos(x)*sin(x))",
+            "tex": "\\frac{\\cos^{2}\\left(x\\right) + \\sin^{2}\\left(x\\right)}{\\cos\\left(x\\right) \\sin\\left(x\\right)} = \\frac{1}{\\cos\\left(x\\right) \\sin\\left(x\\right)}"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "1/(cos(x)*sin(x)) = 1/(cos(x)*sin(x))",
+            "tex": "\\frac{1}{\\cos\\left(x\\right) \\sin\\left(x\\right)} = \\frac{1}{\\cos\\left(x\\right) \\sin\\left(x\\right)}"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify((x + 1)^2 = x^2 + 2x + 1)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\left(x + 1\\right)^{2} = x^{2} + 2x + 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write each side as one fraction, and multiply out.",
+            "text": "x^2 + 2x + 1 = x^2 + 2x + 1",
+            "tex": "x^{2} + 2x + 1 = x^{2} + 2x + 1"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify((x^2 - 1)/(x - 1) = x + 1)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\frac{x^{2} - 1}{x - 1} = x + 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Multiply both sides by both denominators, and do the same again.",
+            "text": "x^2 - 1 = x^2 - 1",
+            "tex": "x^{2} - 1 = x^{2} - 1"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify((x + 1)^2 = x^2 + 1)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\left(x + 1\\right)^{2} = x^{2} + 1\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Try x = 1. The left side and the right side are not the same.",
+            "text": "4 != 2",
+            "tex": "4 \\ne 2"
+          }
+        ],
+        "note": "One such place is enough: this is no identity. It can still be true for some values."
+      }
+    },
+    {
+      "line": "verify(sin(75°) = (sqrt(6) + sqrt(2))/4)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(75^{\\circ}\\right) = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write each side as one fraction, and multiply out.",
+            "text": "(sqrt(2) + sqrt(6))/4 = (sqrt(2) + sqrt(6))/4",
+            "tex": "\\frac{\\sqrt{2} + \\sqrt{6}}{4} = \\frac{\\sqrt{2} + \\sqrt{6}}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "verify(1 = 2)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(1 = 2\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "The two sides have different values.",
+            "text": "1 != 2",
+            "tex": "1 \\ne 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "verify(sin(x + pi) = -sin(x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(x + \\pi\\right) = -\\sin\\left(x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "-sin(x) = -sin(x)",
+            "tex": "-\\sin\\left(x\\right) = -\\sin\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(tan(x/2) = sin(x)/(1 + cos(x)))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\tan\\left(\\frac{x}{2}\\right) = \\frac{\\sin\\left(x\\right)}{1 + \\cos\\left(x\\right)}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "sin(x/2)/cos(x/2) = 2cos(x/2)*sin(x/2)/(cos(x/2)^2 - sin(x/2)^2 + 1)",
+            "tex": "\\frac{\\sin\\left(\\frac{x}{2}\\right)}{\\cos\\left(\\frac{x}{2}\\right)} = \\frac{2 \\cos\\left(\\frac{x}{2}\\right) \\sin\\left(\\frac{x}{2}\\right)}{\\cos^{2}\\left(\\frac{x}{2}\\right) - \\sin^{2}\\left(\\frac{x}{2}\\right) + 1}"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "sin(x/2)/cos(x/2) = sin(x/2)/cos(x/2)",
+            "tex": "\\frac{\\sin\\left(\\frac{x}{2}\\right)}{\\cos\\left(\\frac{x}{2}\\right)} = \\frac{\\sin\\left(\\frac{x}{2}\\right)}{\\cos\\left(\\frac{x}{2}\\right)}"
+          }
+        ],
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify(cos(x)^4 - sin(x)^4 = cos(2x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\cos^{4}\\left(x\\right) - \\sin^{4}\\left(x\\right) = \\cos\\left(2x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "cos(x)^4 - sin(x)^4 = cos(x)^2 - sin(x)^2",
+            "tex": "\\cos^{4}\\left(x\\right) - \\sin^{4}\\left(x\\right) = \\cos^{2}\\left(x\\right) - \\sin^{2}\\left(x\\right)"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "2cos(x)^2 - 1 = 2cos(x)^2 - 1",
+            "tex": "2 \\cos^{2}\\left(x\\right) - 1 = 2 \\cos^{2}\\left(x\\right) - 1"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(sin(x) < 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation.",
+        "hint": "Write verify(sin(2x) = 2sin(x)cos(x))."
+      }
+    },
+    {
+      "line": "verify(sin(x))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation.",
+        "hint": "Write verify(sin(2x) = 2sin(x)cos(x))."
+      }
+    },
+    {
+      "line": "verify(sqrt(x^2) = x)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sqrt{x^{2}} = x\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Try x = -1. The left side and the right side are not the same.",
+            "text": "1 != -1",
+            "tex": "1 \\ne -1"
+          }
+        ],
+        "note": "One such place is enough: this is no identity. It can still be true for some values."
+      }
+    },
+    {
+      "line": "verify(sqrt(x^2) = |x|)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sqrt{x^{2}} = \\left|x\\right|\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "This is an identity: it is true wherever both sides have a value."
+      }
+    },
+    {
+      "line": "verify(sin(x + y)*sin(x - y) = sin(x)^2 - sin(y)^2)",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(x + y\\right) \\sin\\left(x - y\\right) = \\sin^{2}\\left(x\\right) - \\sin^{2}\\left(y\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "cos(y)^2*sin(x)^2 - cos(x)^2*sin(y)^2 = sin(x)^2 - sin(y)^2",
+            "tex": "\\cos^{2}\\left(y\\right) \\sin^{2}\\left(x\\right) - \\cos^{2}\\left(x\\right) \\sin^{2}\\left(y\\right) = \\sin^{2}\\left(x\\right) - \\sin^{2}\\left(y\\right)"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "cos(y)^2 - cos(x)^2 = cos(y)^2 - cos(x)^2",
+            "tex": "\\cos^{2}\\left(y\\right) - \\cos^{2}\\left(x\\right) = \\cos^{2}\\left(y\\right) - \\cos^{2}\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(ln(x^2) = 2ln(x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill found no proof, and no place where the two sides are different.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "verify(i*x = x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works for real numbers.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "verify(sin(10x) = 2sin(5x)cos(5x))",
+      "result": {
+        "typed": "\\operatorname{verify}\\left(\\sin\\left(10x\\right) = 2 \\sin\\left(5x\\right) \\cos\\left(5x\\right)\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Write everything with the sine and the cosine of the same angle, and multiply out.",
+            "text": "-120cos(x)^3*sin(x)^7 + 252cos(x)^5*sin(x)^5 - 120cos(x)^7*sin(x)^3 + 10cos(x)^9*sin(x) + 10cos(x)*sin(x)^9 = -120cos(x)^3*sin(x)^7 + 252cos(x)^5*sin(x)^5 - 120cos(x)^7*sin(x)^3 + 10cos(x)^9*sin(x) + 10cos(x)*sin(x)^9",
+            "tex": "-120 \\cos^{3}\\left(x\\right) \\sin^{7}\\left(x\\right) + 252 \\cos^{5}\\left(x\\right) \\sin^{5}\\left(x\\right) - 120 \\cos^{7}\\left(x\\right) \\sin^{3}\\left(x\\right) + 10 \\cos^{9}\\left(x\\right) \\sin\\left(x\\right) + 10 \\cos\\left(x\\right) \\sin^{9}\\left(x\\right) = -120 \\cos^{3}\\left(x\\right) \\sin^{7}\\left(x\\right) + 252 \\cos^{5}\\left(x\\right) \\sin^{5}\\left(x\\right) - 120 \\cos^{7}\\left(x\\right) \\sin^{3}\\left(x\\right) + 10 \\cos^{9}\\left(x\\right) \\sin\\left(x\\right) + 10 \\cos\\left(x\\right) \\sin^{9}\\left(x\\right)"
+          },
+          {
+            "say": "Use sin(a)^2 = 1 - cos(a)^2.",
+            "text": "-160cos(x)^3*sin(x) + 672cos(x)^5*sin(x) - 1024cos(x)^7*sin(x) + 512cos(x)^9*sin(x) + 10cos(x)*sin(x) = -160cos(x)^3*sin(x) + 672cos(x)^5*sin(x) - 1024cos(x)^7*sin(x) + 512cos(x)^9*sin(x) + 10cos(x)*sin(x)",
+            "tex": "-160 \\cos^{3}\\left(x\\right) \\sin\\left(x\\right) + 672 \\cos^{5}\\left(x\\right) \\sin\\left(x\\right) - 1024 \\cos^{7}\\left(x\\right) \\sin\\left(x\\right) + 512 \\cos^{9}\\left(x\\right) \\sin\\left(x\\right) + 10 \\cos\\left(x\\right) \\sin\\left(x\\right) = -160 \\cos^{3}\\left(x\\right) \\sin\\left(x\\right) + 672 \\cos^{5}\\left(x\\right) \\sin\\left(x\\right) - 1024 \\cos^{7}\\left(x\\right) \\sin\\left(x\\right) + 512 \\cos^{9}\\left(x\\right) \\sin\\left(x\\right) + 10 \\cos\\left(x\\right) \\sin\\left(x\\right)"
+          }
+        ],
+        "note": "This is an identity: it is true for every value."
+      }
+    },
+    {
+      "line": "verify(cos(36°) = (1 + sqrt(5))/4)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill found no proof, and no place where the two sides are different.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "onewave(3sin(x) + 4cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(3 \\sin\\left(x\\right) + 4 \\cos\\left(x\\right)\\right)",
+        "text": "5sin(x + atan(4/3))",
+        "tex": "5 \\sin\\left(x + \\tan^{-1}\\left(\\frac{4}{3}\\right)\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 3 for the sine and 4 for the cosine.",
+            "text": "sqrt(3^2 + 4^2) = 5",
+            "tex": "\\sqrt{3^{2} + 4^{2}} = 5"
+          },
+          {
+            "say": "The angle leads to the point (3, 4).",
+            "text": "atan(4/3)",
+            "tex": "\\tan^{-1}\\left(\\frac{4}{3}\\right)"
+          }
+        ],
+        "note": "In degrees, the angle is about 53.130102°."
+      }
+    },
+    {
+      "line": "onewave(sin(x) + cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(\\sin\\left(x\\right) + \\cos\\left(x\\right)\\right)",
+        "text": "sqrt(2)*sin(x + pi/4)",
+        "tex": "\\sqrt{2} \\cdot \\sin\\left(x + \\frac{\\pi}{4}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 1 for the sine and 1 for the cosine.",
+            "text": "sqrt(1^2 + 1^2) = sqrt(2)",
+            "tex": "\\sqrt{1^{2} + 1^{2}} = \\sqrt{2}"
+          },
+          {
+            "say": "The angle leads to the point (1, 1).",
+            "text": "pi/4",
+            "tex": "\\frac{\\pi}{4}"
+          }
+        ],
+        "note": "In degrees, the angle is 45°."
+      }
+    },
+    {
+      "line": "onewave(sin(x) - sqrt(3)*cos(x) + 2)",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(\\sin\\left(x\\right) - \\sqrt{3} \\cdot \\cos\\left(x\\right) + 2\\right)",
+        "text": "2sin(x - pi/3) + 2",
+        "tex": "2 \\sin\\left(x - \\frac{\\pi}{3}\\right) + 2",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 1 for the sine and -sqrt(3) for the cosine.",
+            "text": "sqrt(1^2 + (-sqrt(3))^2) = 2",
+            "tex": "\\sqrt{1^{2} + \\left(-\\sqrt{3}\\right)^{2}} = 2"
+          },
+          {
+            "say": "The angle leads to the point (1, -sqrt(3)).",
+            "text": "-pi/3",
+            "tex": "-\\frac{\\pi}{3}"
+          }
+        ],
+        "note": "In degrees, the angle is -60°."
+      }
+    },
+    {
+      "line": "onewave(-sin(2x) + cos(2x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(-\\sin\\left(2x\\right) + \\cos\\left(2x\\right)\\right)",
+        "text": "sqrt(2)*sin(2x + 3pi/4)",
+        "tex": "\\sqrt{2} \\cdot \\sin\\left(2x + \\frac{3 \\pi}{4}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with -1 for the sine and 1 for the cosine.",
+            "text": "sqrt((-1)^2 + 1^2) = sqrt(2)",
+            "tex": "\\sqrt{\\left(-1\\right)^{2} + 1^{2}} = \\sqrt{2}"
+          },
+          {
+            "say": "The angle leads to the point (-1, 1).",
+            "text": "3pi/4",
+            "tex": "\\frac{3 \\pi}{4}"
+          }
+        ],
+        "note": "In degrees, the angle is 135°."
+      }
+    },
+    {
+      "line": "onewave(-sin(x) - cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(-\\sin\\left(x\\right) - \\cos\\left(x\\right)\\right)",
+        "text": "sqrt(2)*sin(x - 3pi/4)",
+        "tex": "\\sqrt{2} \\cdot \\sin\\left(x - \\frac{3 \\pi}{4}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with -1 for the sine and -1 for the cosine.",
+            "text": "sqrt((-1)^2 + (-1)^2) = sqrt(2)",
+            "tex": "\\sqrt{\\left(-1\\right)^{2} + \\left(-1\\right)^{2}} = \\sqrt{2}"
+          },
+          {
+            "say": "The angle leads to the point (-1, -1).",
+            "text": "-3pi/4",
+            "tex": "-\\frac{3 \\pi}{4}"
+          }
+        ],
+        "note": "In degrees, the angle is -135°."
+      }
+    },
+    {
+      "line": "onewave(5cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(5 \\cos\\left(x\\right)\\right)",
+        "text": "5sin(x + pi/2)",
+        "tex": "5 \\sin\\left(x + \\frac{\\pi}{2}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 0 for the sine and 5 for the cosine.",
+            "text": "sqrt(0^2 + 5^2) = 5",
+            "tex": "\\sqrt{0^{2} + 5^{2}} = 5"
+          },
+          {
+            "say": "The angle leads to the point (0, 5).",
+            "text": "pi/2",
+            "tex": "\\frac{\\pi}{2}"
+          }
+        ],
+        "note": "In degrees, the angle is 90°."
+      }
+    },
+    {
+      "line": "onewave(-cos(3x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(-\\cos\\left(3x\\right)\\right)",
+        "text": "sin(3x - pi/2)",
+        "tex": "\\sin\\left(3x - \\frac{\\pi}{2}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 0 for the sine and -1 for the cosine.",
+            "text": "sqrt(0^2 + (-1)^2) = 1",
+            "tex": "\\sqrt{0^{2} + \\left(-1\\right)^{2}} = 1"
+          },
+          {
+            "say": "The angle leads to the point (0, -1).",
+            "text": "-pi/2",
+            "tex": "-\\frac{\\pi}{2}"
+          }
+        ],
+        "note": "In degrees, the angle is -90°."
+      }
+    },
+    {
+      "line": "onewave(sin(x) + sin(2x))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Only waves with the same period make one wave together.",
+        "hint": "period finds out when their sum repeats."
+      }
+    },
+    {
+      "line": "onewave(sin(x + pi/3) + cos(x))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(\\sin\\left(x + \\frac{\\pi}{3}\\right) + \\cos\\left(x\\right)\\right)",
+        "text": "sqrt(2 + sqrt(3))*sin(x + 5pi/12)",
+        "tex": "\\sqrt{2 + \\sqrt{3}} \\cdot \\sin\\left(x + \\frac{5 \\pi}{12}\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 1/2 for the sine and 1 + sqrt(3)/2 for the cosine.",
+            "text": "sqrt((1/2)^2 + (1 + sqrt(3)/2)^2) = sqrt(2 + sqrt(3))",
+            "tex": "\\sqrt{\\left(\\frac{1}{2}\\right)^{2} + \\left(1 + \\frac{\\sqrt{3}}{2}\\right)^{2}} = \\sqrt{2 + \\sqrt{3}}"
+          },
+          {
+            "say": "The angle leads to the point (1/2, 1 + sqrt(3)/2).",
+            "text": "5pi/12",
+            "tex": "\\frac{5 \\pi}{12}"
+          }
+        ],
+        "note": "In degrees, the angle is 75°."
+      }
+    },
+    {
+      "line": "onewave(sin(x) - cos(x - pi/2))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(\\sin\\left(x\\right) - \\cos\\left(x - \\frac{\\pi}{2}\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "The waves cancel each other out."
+      }
+    },
+    {
+      "line": "onewave(tan(x))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The graph of tan goes up and down without end, so it has no amplitude.",
+        "hint": "wave shows its period and its asymptotes."
+      }
+    },
+    {
+      "line": "onewave(2sin(pi*t) - 5cos(pi*t))",
+      "result": {
+        "typed": "\\operatorname{onewave}\\left(2 \\sin\\left(\\pi t\\right) - 5 \\cos\\left(\\pi t\\right)\\right)",
+        "text": "sqrt(29)*sin(pi*t - atan(5/2))",
+        "tex": "\\sqrt{29} \\cdot \\sin\\left(\\pi t - \\tan^{-1}\\left(\\frac{5}{2}\\right)\\right)",
+        "steps": [
+          {
+            "say": "The size comes from the theorem of Pythagoras, with 2 for the sine and -5 for the cosine.",
+            "text": "sqrt(2^2 + (-5)^2) = sqrt(29)",
+            "tex": "\\sqrt{2^{2} + \\left(-5\\right)^{2}} = \\sqrt{29}"
+          },
+          {
+            "say": "The angle leads to the point (2, -5).",
+            "text": "-atan(5/2)",
+            "tex": "-\\tan^{-1}\\left(\\frac{5}{2}\\right)"
+          }
+        ],
+        "note": "In degrees, the angle is about -68.198591°."
+      }
+    },
+    {
+      "line": "solve(sin(2x) = 2sin(x)cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(2x\\right) = 2 \\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are always equal."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(tan(x) = sin(x)/cos(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\tan\\left(x\\right) = \\frac{\\sin\\left(x\\right)}{\\cos\\left(x\\right)}\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(1 + tan(x)^2 = 1/cos(x)^2)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(1 + \\tan^{2}\\left(x\\right) = \\frac{1}{\\cos^{2}\\left(x\\right)}\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are equal wherever they have a value."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x + pi) = -sin(x))",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin\\left(x + \\pi\\right) = -\\sin\\left(x\\right)\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are always equal."
+          }
+        ]
+      }
+    },
+    {
+      "line": "solve(sin(x)^2 = 1)",
+      "result": {
+        "typed": "\\operatorname{solve}\\left(\\sin^{2}\\left(x\\right) = 1\\right)",
+        "text": "x = 2pi*n - pi/2 or x = 2pi*n + pi/2",
+        "tex": "x = 2 \\pi n - \\frac{\\pi}{2} \\text{ or } x = 2 \\pi n + \\frac{\\pi}{2}",
+        "steps": [
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "sin(x) = ±1",
+            "tex": "\\sin\\left(x\\right) = \\pm 1"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n - pi/2",
+            "tex": "x = 2 \\pi n - \\frac{\\pi}{2}"
+          },
+          {
+            "say": "sin repeats, so n can be any whole number.",
+            "text": "x = 2pi*n + pi/2",
+            "tex": "x = 2 \\pi n + \\frac{\\pi}{2}"
+          }
+        ],
+        "note": "n is any whole number."
+      }
+    },
+    {
+      "line": "simplify(sin(2x) - 2sin(x)cos(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(2x\\right) - 2 \\sin\\left(x\\right) \\cos\\left(x\\right)\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "simplify(sec(x)^2 - tan(x)^2)",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sec^{2}\\left(x\\right) - \\tan^{2}\\left(x\\right)\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "simplify(1/(1-sin(x))+1/(1+sin(x)))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\frac{1}{1 - \\sin\\left(x\\right)} + \\frac{1}{1 + \\sin\\left(x\\right)}\\right)",
+        "text": "2/cos(x)^2",
+        "tex": "\\frac{2}{\\cos^{2}\\left(x\\right)}"
+      }
+    },
+    {
+      "line": "simplify(cos(x) + sin(x)*tan(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\cos\\left(x\\right) + \\sin\\left(x\\right) \\tan\\left(x\\right)\\right)",
+        "text": "1/cos(x)",
+        "tex": "\\frac{1}{\\cos\\left(x\\right)}"
+      }
+    },
+    {
+      "line": "simplify(sin(x)^4 - cos(x)^4)",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin^{4}\\left(x\\right) - \\cos^{4}\\left(x\\right)\\right)",
+        "text": "1 - 2cos(x)^2",
+        "tex": "1 - 2 \\cos^{2}\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify((1 - cos(x)^2)/(1 - cos(x)))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\frac{1 - \\cos^{2}\\left(x\\right)}{1 - \\cos\\left(x\\right)}\\right)",
+        "text": "cos(x) + 1",
+        "tex": "\\cos\\left(x\\right) + 1"
+      }
+    },
+    {
+      "line": "simplify(sin(2x)/sin(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\frac{\\sin\\left(2x\\right)}{\\sin\\left(x\\right)}\\right)",
+        "text": "2cos(x)",
+        "tex": "2 \\cos\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify((sin(x) + sin(x)*cos(x))/(1 + cos(x)))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\frac{\\sin\\left(x\\right) + \\sin\\left(x\\right) \\cos\\left(x\\right)}{1 + \\cos\\left(x\\right)}\\right)",
+        "text": "sin(x)",
+        "tex": "\\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(sin(x)cos(y) + cos(x)sin(y))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x\\right) \\cos\\left(y\\right) + \\cos\\left(x\\right) \\sin\\left(y\\right)\\right)",
+        "text": "cos(x)*sin(y) + cos(y)*sin(x)",
+        "tex": "\\cos\\left(x\\right) \\sin\\left(y\\right) + \\cos\\left(y\\right) \\sin\\left(x\\right)"
+      }
+    },
+    {
+      "line": "simplify(tan(x) + cot(x))",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\tan\\left(x\\right) + \\cot\\left(x\\right)\\right)",
+        "text": "1/(cos(x)*sin(x))",
+        "tex": "\\frac{1}{\\cos\\left(x\\right) \\sin\\left(x\\right)}"
+      }
+    },
+    {
+      "line": "simplify(sin(x)*x + cos(x)^2*x^2)",
+      "result": {
+        "typed": "\\operatorname{simplify}\\left(\\sin\\left(x\\right)x + \\cos^{2}\\left(x\\right)x^{2}\\right)",
+        "text": "x^2*cos(x)^2 + x*sin(x)",
+        "tex": "x^{2} \\cos^{2}\\left(x\\right) + x \\sin\\left(x\\right)"
       }
     },
     {
@@ -13308,8 +15084,8 @@
       "line": "unitcircle(75°)",
       "result": {
         "typed": "\\operatorname{unitcircle}\\left(75^{\\circ}\\right)",
-        "text": "[cos(5pi/12), sin(5pi/12)]",
-        "tex": "\\left[\\cos\\left(\\frac{5 \\pi}{12}\\right), \\sin\\left(\\frac{5 \\pi}{12}\\right)\\right]",
+        "text": "[sqrt(6)/4 - sqrt(2)/4, sqrt(2)/4 + sqrt(6)/4]",
+        "tex": "\\left[\\frac{\\sqrt{6}}{4} - \\frac{\\sqrt{2}}{4}, \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\right]",
         "decimal": "0.2588190451, 0.9659258263",
         "steps": [
           {
@@ -13337,15 +15113,15 @@
             ],
             [
               "cos",
-              "cos(5pi/12)"
+              "sqrt(6)/4 - sqrt(2)/4"
             ],
             [
               "sin",
-              "sin(5pi/12)"
+              "sqrt(2)/4 + sqrt(6)/4"
             ],
             [
               "tan",
-              "tan(5pi/12)"
+              "2 + sqrt(3)"
             ]
           ]
         }
@@ -13823,9 +15599,14 @@
     {
       "line": "sin(x+pi)=-sin(x)",
       "result": {
-        "error": "SQ_MATH_UNSOLVED",
-        "message": "SparkQuill has no exact method for this equation.",
-        "hint": "Try nsolve, or draw it."
+        "typed": "\\sin\\left(x + \\pi\\right) = -\\sin\\left(x\\right)",
+        "text": "all real numbers",
+        "tex": "\\text{all real numbers}",
+        "steps": [
+          {
+            "say": "Both sides are always equal."
+          }
+        ]
       }
     },
     {
@@ -16083,6 +17864,519 @@
         0
       ],
       "result": "right"
+    },
+    {
+      "call": [
+        "sin(x)^2",
+        "1 - cos(x)^2",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "1 - cos(x)^2",
+        "sin(x)^2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(1 - cos(2x))/2",
+        "sin(x)^2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "1/2 - 1/2cos(2x)",
+        "sin(x)^2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sec(x)",
+        "1/cos(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "1/cos(x)",
+        "sec(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "csc(3x)",
+        "csc(3x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(2x)",
+        "2sin(x)cos(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2sin(x)cos(x)",
+        "sin(2x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "-3cos(4x)",
+        "-3cos(4x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(3x)/2",
+        "sin(3x)/2",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x*sin(x)",
+        "x*sin(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "cos(5x)cos(3x)",
+        "(cos(2x) + cos(8x))/2",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(cos(2x) + cos(8x))/2",
+        "cos(5x)cos(3x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(x)/cos(x)",
+        "tan(x)",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "tan(x)cos(x)",
+        "sin(x)",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sqrt(2)sin(x + pi/4)",
+        "sin(x) + cos(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(30°)*sin(x)",
+        "sin(x)/2",
+        "simplest",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "y = 2sin(x)",
+        "2sin(x)",
+        "simplest",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(x)^2",
+        "1 - cos(x)^2",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "1 - cos(x)^2",
+        "sin(x)^2",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(1 - cos(2x))/2",
+        "sin(x)^2",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "1/2 - 1/2cos(2x)",
+        "sin(x)^2",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sec(x)",
+        "1/cos(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "1/cos(x)",
+        "sec(x)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "csc(3x)",
+        "csc(3x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(2x)",
+        "2sin(x)cos(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2sin(x)cos(x)",
+        "sin(2x)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "-3cos(4x)",
+        "-3cos(4x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(3x)/2",
+        "sin(3x)/2",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x*sin(x)",
+        "x*sin(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "cos(5x)cos(3x)",
+        "(cos(2x) + cos(8x))/2",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(cos(2x) + cos(8x))/2",
+        "cos(5x)cos(3x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(x)/cos(x)",
+        "tan(x)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "tan(x)cos(x)",
+        "sin(x)",
+        "split",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sqrt(2)sin(x + pi/4)",
+        "sin(x) + cos(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(30°)*sin(x)",
+        "sin(x)/2",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "y = 2sin(x)",
+        "2sin(x)",
+        "split",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(x)^2",
+        "1 - cos(x)^2",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "1 - cos(x)^2",
+        "sin(x)^2",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(1 - cos(2x))/2",
+        "sin(x)^2",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "1/2 - 1/2cos(2x)",
+        "sin(x)^2",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sec(x)",
+        "1/cos(x)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "1/cos(x)",
+        "sec(x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "csc(3x)",
+        "csc(3x)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(2x)",
+        "2sin(x)cos(x)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "2sin(x)cos(x)",
+        "sin(2x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "-3cos(4x)",
+        "-3cos(4x)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(3x)/2",
+        "sin(3x)/2",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "x*sin(x)",
+        "x*sin(x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "cos(5x)cos(3x)",
+        "(cos(2x) + cos(8x))/2",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "(cos(2x) + cos(8x))/2",
+        "cos(5x)cos(3x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sin(x)/cos(x)",
+        "tan(x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "tan(x)cos(x)",
+        "sin(x)",
+        "joined",
+        0
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "sqrt(2)sin(x + pi/4)",
+        "sin(x) + cos(x)",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "sin(30°)*sin(x)",
+        "sin(x)/2",
+        "joined",
+        0
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "y = 2sin(x)",
+        "2sin(x)",
+        "joined",
+        0
+      ],
+      "result": "form"
     },
     {
       "call": [

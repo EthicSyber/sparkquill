@@ -54,6 +54,7 @@ TOPICS = (
     Topic("sequences", "Endless sequences", "Rules for rows of numbers, sums with and without an end, and Pascal's triangle.", "math"),
     Topic("unit-circle", "Endless unit circle", "Turns, radians, arcs, and exact values in all four quadrants.", "math"),
     Topic("waves", "Endless waves", "Amplitude, midline, period, shift, and formulas from pictures.", "math"),
+    Topic("identities", "Endless identities", "Short forms, sums of angles, double angles, squares, products and beats.", "math"),
 )
 
 
@@ -1950,6 +1951,136 @@ def _wv_tone(rng: Rng) -> Made:
     return _whole("Which frequency does this tone have, in Hz? The time is in seconds.", f"y = \\sin({2 * hertz}{PI_TEX} t)", hertz, [2 * hertz, 4 * hertz, hertz // 2], f"One wave is {_f(f'2{PI_TEX}')}, so divide {_f(f'{2 * hertz}{PI_TEX}')} by {_f(f'2{PI_TEX}')}.")
 
 
+def _in_front(k: int) -> str:
+    return "" if k == 1 else str(k)
+
+
+def _wave_of(k: int, name: str, inside: str) -> tuple[str, str]:
+    """``3sin(2x)`` as TeX and as somebody types it."""
+    return f"{_in_front(k)}\\{name} {inside}", f"{_in_front(k)}{name}({inside})"
+
+
+def _id_shorten(rng: Rng) -> Made:
+    k, n, which = rng.int(2, 9), rng.int(1, 5), rng.int(0, 6)
+    x = f"{_in_front(n)}x"
+    s, c, t, one = (*(_wave_of(k, name, x) for name in ("sin", "cos", "tan")), (str(k), str(k)))
+    ss, cc = ((f"{k}\\{name}^2 {x}", f"{k}{name}({x})^2") for name in ("sin", "cos"))
+    tex, right, near, why = (
+        (f"{t[0]} \\cos {x}", s, (c, t, one), f"{_f(f'{chr(92)}tan {x}')} is the sine divided by the cosine, and the cosine cancels."),
+        (f"\\frac{{{k} - {cc[0]}}}{{\\sin {x}}}", s, (c, ss, one), f"By Pythagoras, {_f(f'{k} - {cc[0]} = {ss[0]}')}."),
+        (f"\\frac{{{s[0]}}}{{\\tan {x}}}", c, (s, t, one), "Dividing by the tangent is multiplying by the cosine over the sine."),
+        (f"{s[0]} \\cot {x}", c, (s, t, one), "The cotangent is the cosine divided by the sine, and the sine cancels."),
+        (f"{k}\\sec^2 {x} - {k}\\tan^2 {x}", one, (s, ss, cc), f"Pythagoras, divided by the square of the cosine, says {_f(f'{chr(92)}tan^2 {x} + 1 = {chr(92)}sec^2 {x}')}."),
+        (f"{k} - {ss[0]}", cc, (c, ss, one), f"Factor out {k}. By Pythagoras, {_f(f'1 - {chr(92)}sin^2 {x} = {chr(92)}cos^2 {x}')}."),
+        (f"{ss[0]} + {cc[0]}", one, (s, ss, (str(2 * k), str(2 * k))), f"Factor out {k}. Pythagoras makes a 1 of the rest."),
+    )[which]
+    return _math("Simplify this as far as you can.", tex, *right, [w[0] for w in near], why, "simplest")
+
+
+def _two_products(first: str, second: str, a: str, b: str, sign: str) -> str:
+    """``sin a cos b + cos a sin b`` for the names sin and cos."""
+    others = {"sin": "cos", "cos": "sin"}
+    return f"\\{first} {a} \\{second} {b} {sign} \\{others[first]} {a} \\{others[second]} {b}"
+
+
+def _id_value(rng: Rng) -> Made:
+    d, sine, plus = rng.pick((30, 45, 60, 90, 120, 135, 150)), rng.int(0, 1) == 1, rng.int(0, 1) == 1
+    b = rng.int(3, 28)
+    a = d - b if plus else d + b
+    name, sign = ("sin", "+" if plus else "-") if sine else ("cos", "-" if plus else "+")
+    right, other = (_sine_at(d), _sine_at(d + 90)) if sine else (_sine_at(d + 90), _sine_at(d))
+    turned = [_with_sign(v, True)[0] if v[0][0] != "-" else v[0][1:] for v in (right, other)]
+    made = _math("What is the exact value? You don't need a calculator.", _two_products(name, "cos", f"{a}^\\circ", f"{b}^\\circ", sign), *right, [other[0], turned[0], turned[1]],
+                 f"That's {_f(f'{chr(92)}{name}({a}^{chr(92)}circ {chr(43) if plus else chr(45)} {b}^{chr(92)}circ) = {chr(92)}{name} {d}^{chr(92)}circ')}, taken apart.", "simplest")
+    return {**made, "more": [_f(SINES[k][0]) for k in range(5)]}
+
+
+def _id_join(rng: Rng) -> Made:
+    a, b, sine, plus = rng.int(4, 9), rng.int(2, 3), rng.int(0, 1) == 1, rng.int(0, 1) == 1
+    name, other = ("sin", "cos") if sine else ("cos", "sin")
+    sign = "+" if plus == sine else "-"
+    total, wrong = (a + b, a - b) if plus else (a - b, a + b)
+    x = [f"{_in_front(n)}x" for n in (total, wrong, a * b)]
+    return _math("Write this as one function.", _two_products(name, "cos", f"{a}x", f"{b}x", sign), *_wave_of(1, name, x[0]), [_wave_of(1, name, x[1])[0], _wave_of(1, other, x[0])[0], _wave_of(1, other, x[1])[0]],
+                 f"It's the pattern of {_f(f'{chr(92)}{name}(a {chr(43) if plus else chr(45)} b)')}.", "joined")
+
+
+def _id_double(rng: Rng) -> Made:
+    c = rng.int(3, 9)
+    a, sine = rng.int(1, c - 1), rng.int(0, 1) == 1
+    a, c = _lowest(a, c)
+    top = c * c - 2 * a * a if sine else 2 * a * a - c * c
+    given = "sin" if sine else "cos"
+    rule = f"1 - 2\\sin^2 {THETA}" if sine else f"2\\cos^2 {THETA} - 1"
+    return _fraction_answer(f"What is {_f(f'{chr(92)}cos 2{THETA}')}?", f"\\{given} {THETA} = {_frac(a, c)}", top, c * c, [(-top, c * c), (2 * a, c), (c * c - a * a, c * c)], f"{_f(f'{chr(92)}cos 2{THETA} = {rule}')}, and that's {_f(_frac(top, c * c))}.")
+
+
+def _id_double_sine(rng: Rng) -> Made:
+    (a, b, c), quarter = rng.pick(TRIPLES), rng.int(0, 3)
+    if rng.int(0, 1):
+        a, b = b, a
+    a, b = (-a if quarter >= 2 else a), (-b if quarter in (1, 2) else b)
+    return _fraction_answer(f"The angle ends in the {QUADRANTS[quarter]} quadrant. What is {_f(f'{chr(92)}sin 2{THETA}')}?", f"\\sin {THETA} = {_frac(a, c)}", 2 * a * b, c * c, [(-2 * a * b, c * c), (2 * a, c), (a * b, c * c)],
+                            f"There, {_f(f'{chr(92)}cos {THETA} = {_frac(b, c)}')}, and {_f(f'{chr(92)}sin 2{THETA} = 2{chr(92)}sin {THETA} {chr(92)}cos {THETA}')}.")
+
+
+def _id_one(rng: Rng) -> Made:
+    k, n, sine = rng.int(1, 6), rng.int(1, 6), rng.int(0, 1) == 1
+    x, twice = f"{_in_front(n)}x", f"{2 * n}x"
+    if sine:
+        tex, name, why = f"{2 * k}\\sin {x} \\cos {x}", "sin", f"{_f(f'2{chr(92)}sin a {chr(92)}cos a = {chr(92)}sin 2a')}"
+    else:
+        tex, name, why = f"{_in_front(k)}\\cos^2 {x} - {_in_front(k)}\\sin^2 {x}", "cos", f"{_f(f'{chr(92)}cos^2 a - {chr(92)}sin^2 a = {chr(92)}cos 2a')}"
+    near = [_wave_of(2 * k, name, x), _wave_of(2 * k, name, twice), _wave_of(k, "cos" if sine else "sin", twice)]
+    return _math("Write this as one function.", tex, *_wave_of(k, name, twice), [w[0] for w in near], f"{why}, and the angle doubles.", "joined")
+
+
+def _id_square(rng: Rng) -> Made:
+    k, n, name = rng.int(1, 6), rng.int(1, 6), _wave_name(rng)
+    x, twice = f"{_in_front(n)}x", f"{2 * n}x"
+    sign, other = ("-", "+") if name == "sin" else ("+", "-")
+    right, wrong, slow = f"{k} {sign} {_in_front(k)}\\cos {twice}", f"{k} {other} {_in_front(k)}\\cos {twice}", f"{k} {sign} {_in_front(k)}\\cos {x}"
+    return _math("Write this without a square.", f"{2 * k}\\{name}^2 {x}", right, f"{k} {sign} {_in_front(k)}cos({twice})", [wrong, slow, f"{k} {sign} {_in_front(k)}\\sin {twice}"],
+                 f"{_f(f'2{chr(92)}{name}^2 a = 1 {sign} {chr(92)}cos 2a')}, and the angle doubles.", "split")
+
+
+def _id_product(rng: Rng) -> Made:
+    a, b, which = rng.int(4, 9), rng.int(1, 3), rng.int(0, 2)
+    y, low, high = f"{_in_front(b)}x", f"{_in_front(a - b)}x", f"{a + b}x"
+    first, second, name, sign = (("sin", "cos", "sin", "+"), ("cos", "cos", "cos", "+"), ("sin", "sin", "cos", "-"))[which]
+
+    def total(one: str, mark: str, left: str, right: str) -> str:
+        return f"\\{one} {left} {mark} \\{one} {right}"
+
+    return _math("Write this product as a sum or a difference.", f"2\\{first} {a}x \\{second} {y}", total(name, sign, low, high), f"{name}({low}) {sign} {name}({high})",
+                 [total("cos" if name == "sin" else "sin", sign, low, high), total(name, "-" if sign == "+" else "+", low, high), total(name, sign, y, f"{a}x")],
+                 f"Its two waves have the difference and the sum of the angles, {_f(low)} and {_f(high)}.", "split")
+
+
+def _id_tangent(rng: Rng) -> Made:
+    plus = rng.int(0, 1) == 1
+    a, b = rng.pick(((2, 3), (2, 5), (3, 4), (3, 5), (4, 2), (4, 5), (5, 2), (5, 3), (6, 2), (6, 5), (7, 2), (7, 3)))
+    top, below = (a + b, 1 - a * b) if plus else (a - b, 1 + a * b)
+    sign, turned = ("+", "-") if plus else ("-", "+")
+    return _fraction_answer(f"What is {_f(f'{chr(92)}tan(a {sign} b)')}?", f"\\tan a = {a}, \\quad \\tan b = {b}", top, below, [(top, 1), (-top, below), (top, 2 - below)], f"{_f(f'{chr(92)}frac{{{a} {sign} {b}}}{{1 {turned} {a} {DOT} {b}}}')}")
+
+
+def _id_height(rng: Rng) -> Made:
+    (a, b, c), k, asked = rng.pick(TRIPLES), _nonzero(rng, -9, 9), rng.int(0, 2)
+    if rng.int(0, 1):
+        a, b = b, a
+    values = (c, k + c, k - c)
+    word, sign = ("amplitude", "highest value", "lowest value")[asked], rng.pick(("+", "-"))
+    return _whole(f"What's the {word} of this function?", f"y = {a}\\sin x {sign} {b}\\cos x{_plus_end(k)}", values[asked], [(a + b, k + a + b, k - a - b)[asked], *(v for v in (*values, k) if v != values[asked])],
+                  f"The two make one wave with the amplitude {_f(f'{ROOT}{{{a}^2 + {b}^2}} = {c}')}" + (f", around the height {k}." if asked else "."))
+
+
+def _id_beats(rng: Rng) -> Made:
+    low, step = rng.int(110, 880), rng.int(2, 12)
+    return _whole("Two tones with these frequencies sound together. How many beats do you hear per second?", f"{low} \\text{{ Hz}}, \\quad {low + step} \\text{{ Hz}}", step, [2 * step, 2 * low + step, step + 2],
+                  f"The number of beats is the difference: {_f(f'{low + step} - {low} = {step}')}.")
+
+
 def _angle_letter(rng: Rng) -> Made:
     x, a, b = rng.int(10, 25), rng.int(2, 4), rng.int(2, 20)
     if rng.int(0, 1):
@@ -2135,6 +2266,17 @@ KINDS: dict[str, Kind] = {
     "wv-read": Kind("waves", "Formulas", "advanced", _wv_read),
     "wv-sum": Kind("waves", "Sums and tones", "advanced", _wv_sum),
     "wv-tone": Kind("waves", "Sums and tones", "entry", _wv_tone),
+    "id-shorten": Kind("identities", "Short forms", "entry", _id_shorten),
+    "id-value": Kind("identities", "Sums of angles", "entry", _id_value),
+    "id-join": Kind("identities", "Sums of angles", "intermediate", _id_join),
+    "id-tangent": Kind("identities", "Sums of angles", "intermediate", _id_tangent),
+    "id-double": Kind("identities", "Double angles", "entry", _id_double),
+    "id-double-sine": Kind("identities", "Double angles", "intermediate", _id_double_sine),
+    "id-one": Kind("identities", "Double angles", "intermediate", _id_one),
+    "id-square": Kind("identities", "Squares and products", "intermediate", _id_square),
+    "id-product": Kind("identities", "Squares and products", "advanced", _id_product),
+    "id-height": Kind("identities", "Waves together", "advanced", _id_height),
+    "id-beats": Kind("identities", "Waves together", "entry", _id_beats),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

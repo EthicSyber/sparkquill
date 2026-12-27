@@ -2505,6 +2505,1150 @@
       "answer": "B",
       "category": "TR23: Waves on waves",
       "explanation": "440 Hz and 880 Hz are both an A."
+    },
+    {
+      "id": "tr24-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes an equation an identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true for every value both sides allow"
+        },
+        {
+          "id": "B",
+          "text": "It has exactly one solution"
+        },
+        {
+          "id": "C",
+          "text": "It has no solution"
+        },
+        {
+          "id": "D",
+          "text": "It has a sine on both sides"
+        }
+      ],
+      "answer": "A",
+      "category": "TR24: Always true",
+      "explanation": "There's nothing to solve, but you can put one side in the place of the other."
+    },
+    {
+      "id": "tr24-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show that an equation is not an identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find one value where the sides are equal"
+        },
+        {
+          "id": "B",
+          "text": "Find one value where the sides differ"
+        },
+        {
+          "id": "C",
+          "text": "Show that it has two solutions"
+        },
+        {
+          "id": "D",
+          "text": "Try 0 on both sides"
+        }
+      ],
+      "answer": "B",
+      "category": "TR24: Always true",
+      "explanation": "One counterexample is enough."
+    },
+    {
+      "id": "tr24-q3",
+      "type": "multiple-choice",
+      "prompt": "Two graphs look exactly the same on the screen. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's an identity for sure"
+        },
+        {
+          "id": "B",
+          "text": "It isn't an identity"
+        },
+        {
+          "id": "C",
+          "text": "It may well be an identity, but that's no proof"
+        },
+        {
+          "id": "D",
+          "text": "The two only touch at a few places"
+        }
+      ],
+      "answer": "C",
+      "category": "TR24: Always true",
+      "explanation": "A picture shows some of the values, with some precision."
+    },
+    {
+      "id": "tr24-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these is an identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin(-x) = -\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin 2x = 2\\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin x = \\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin x + \\cos x = 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR24: Always true",
+      "explanation": "The sine is odd. The others are true for some angles only."
+    },
+    {
+      "id": "tr25-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you get when you divide $`\\sin^2 x + \\cos^2 x = 1`$ by $`\\cos^2 x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\tan^2 x + 1 = \\cos^2 x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + \\cot^2 x = \\csc^2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\tan^2 x + 1 = \\sec^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\tan^2 x = \\sec^2 x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR25: Shorten it",
+      "explanation": "Every one of the three terms is divided."
+    },
+    {
+      "id": "tr25-q2",
+      "type": "multiple-choice",
+      "prompt": "You see $`1 - \\cos^2 x`$ in a long expression. What can you write instead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - \\sin^2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\tan^2 x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR25: Shorten it",
+      "explanation": "That's Pythagoras, solved for one of the squares."
+    },
+    {
+      "id": "tr25-q3",
+      "type": "multiple-choice",
+      "prompt": "What may you cancel in $`\\frac{\\sin x + 1}{\\sin x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "The $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "The 1"
+        }
+      ],
+      "answer": "B",
+      "category": "TR25: Shorten it",
+      "explanation": "Only factors cancel, and in the numerator the sine is a term of a sum."
+    },
+    {
+      "id": "tr25-q4",
+      "type": "multiple-choice",
+      "prompt": "Which is the shortest form of $`\\sin x \\cot x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\tan x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin^2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sec x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR25: Shorten it",
+      "explanation": "$`\\sin x \\cdot \\frac{\\cos x}{\\sin x}`$"
+    },
+    {
+      "id": "tr26-q1",
+      "type": "multiple-choice",
+      "prompt": "With which side do you usually start a proof of an identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the longer one"
+        },
+        {
+          "id": "B",
+          "text": "With the shorter one"
+        },
+        {
+          "id": "C",
+          "text": "Always with the left one"
+        },
+        {
+          "id": "D",
+          "text": "With both at the same time"
+        }
+      ],
+      "answer": "A",
+      "category": "TR26: Prove it",
+      "explanation": "It's easier to make something shorter than longer."
+    },
+    {
+      "id": "tr26-q2",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with changing both sides together until $`1 = 1`$ comes out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You use what you still have to prove"
+        },
+        {
+          "id": "B",
+          "text": "It takes too long"
+        },
+        {
+          "id": "C",
+          "text": "$`1 = 1`$ isn't an equation"
+        },
+        {
+          "id": "D",
+          "text": "Nothing is wrong with it"
+        }
+      ],
+      "answer": "A",
+      "category": "TR26: Prove it",
+      "explanation": "From something false, you can also get something true, for example by squaring."
+    },
+    {
+      "id": "tr26-q3",
+      "type": "multiple-choice",
+      "prompt": "A denominator is $`1 + \\sin x`$. Which factor helps, above and below?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + \\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - \\sin x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + \\sin x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR26: Prove it",
+      "explanation": "The product is $`1 - \\sin^2 x = \\cos^2 x`$."
+    },
+    {
+      "id": "tr26-q4",
+      "type": "multiple-choice",
+      "prompt": "You're stuck in the middle of a proof. What's a good first check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the root of both sides"
+        },
+        {
+          "id": "B",
+          "text": "Put a number into both sides"
+        },
+        {
+          "id": "C",
+          "text": "Leave out the longest term"
+        },
+        {
+          "id": "D",
+          "text": "Swap sine and cosine"
+        }
+      ],
+      "answer": "B",
+      "category": "TR26: Prove it",
+      "explanation": "If the two sides differ, there's no proof to be found."
+    },
+    {
+      "id": "tr27-q1",
+      "type": "multiple-choice",
+      "prompt": "Which formula is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos(a - b) = \\cos a - \\cos b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos(a - b) = \\cos a \\cos b - \\sin a \\sin b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos(a - b) = \\sin a \\cos b - \\cos a \\sin b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos(a - b) = \\cos a \\cos b + \\sin a \\sin b`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR27: The cosine of a difference",
+      "explanation": "The sign is the opposite of the one in the brackets."
+    },
+    {
+      "id": "tr27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the proof for $`\\cos(a - b)`$ compare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two areas on the unit circle"
+        },
+        {
+          "id": "B",
+          "text": "The slopes of two lines"
+        },
+        {
+          "id": "C",
+          "text": "The same distance, before and after a turn"
+        },
+        {
+          "id": "D",
+          "text": "Two different circles"
+        }
+      ],
+      "answer": "C",
+      "category": "TR27: The cosine of a difference",
+      "explanation": "A turn moves both points, but the distance between them stays."
+    },
+    {
+      "id": "tr27-q3",
+      "type": "multiple-choice",
+      "prompt": "Which difference helps with the exact value of $`\\cos 15^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45^\\circ - 30^\\circ`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20^\\circ - 5^\\circ`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90^\\circ - 75^\\circ`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50^\\circ - 35^\\circ`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR27: The cosine of a difference",
+      "explanation": "You know the values of 45° and 30° exactly."
+    },
+    {
+      "id": "tr27-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the formula for $`\\cos(a - b)`$ say when $`a = b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0 = \\cos^2 a - \\sin^2 a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 = 2\\cos a`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0 = \\sin a \\cos a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 = \\cos^2 a + \\sin^2 a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR27: The cosine of a difference",
+      "explanation": "The cosine of 0 is 1, so it's Pythagoras."
+    },
+    {
+      "id": "tr28-q1",
+      "type": "multiple-choice",
+      "prompt": "Which formula mixes sines with cosines in each product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one for $`\\cos(a + b)`$"
+        },
+        {
+          "id": "B",
+          "text": "The one for $`\\sin(a + b)`$"
+        },
+        {
+          "id": "C",
+          "text": "Both of them"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them"
+        }
+      ],
+      "answer": "B",
+      "category": "TR28: Sums of angles",
+      "explanation": "$`\\sin a \\cos b + \\cos a \\sin b`$"
+    },
+    {
+      "id": "tr28-q2",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\cos(a + b)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos a \\cos b - \\sin a \\sin b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos a \\cos b + \\sin a \\sin b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin a \\cos b + \\cos a \\sin b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos a + \\cos b`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR28: Sums of angles",
+      "explanation": "The cosine turns the sign around."
+    },
+    {
+      "id": "tr28-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin 20^\\circ \\cos 70^\\circ + \\cos 20^\\circ \\sin 70^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 50^\\circ`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR28: Sums of angles",
+      "explanation": "It's $`\\sin(20^\\circ + 70^\\circ) = \\sin 90^\\circ`$."
+    },
+    {
+      "id": "tr28-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get $`\\cos(a + b)`$ from the formula for $`\\cos(a - b)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Square both sides"
+        },
+        {
+          "id": "B",
+          "text": "Put $`-b`$ in for $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "Divide by $`\\cos b`$"
+        },
+        {
+          "id": "D",
+          "text": "Swap $`a`$ and $`b`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR28: Sums of angles",
+      "explanation": "The cosine is even and the sine is odd, so only one sign changes."
+    },
+    {
+      "id": "tr29-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get the formula for $`\\tan(a + b)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add $`\\tan a`$ and $`\\tan b`$"
+        },
+        {
+          "id": "B",
+          "text": "Divide $`\\sin(a + b)`$ by $`\\cos(a + b)`$"
+        },
+        {
+          "id": "C",
+          "text": "Multiply $`\\sin(a + b)`$ by $`\\cos(a + b)`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the root of $`\\sin(a + b)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR29: The tangent of a sum",
+      "explanation": "Then divide all four terms by $`\\cos a \\cos b`$."
+    },
+    {
+      "id": "tr29-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\tan a \\tan b = 1`$ for two sharp angles. What do you know about $`a + b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a right angle"
+        },
+        {
+          "id": "B",
+          "text": "It's 45°"
+        },
+        {
+          "id": "C",
+          "text": "It's a straight angle"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "A",
+      "category": "TR29: The tangent of a sum",
+      "explanation": "The denominator $`1 - \\tan a \\tan b`$ is 0, so the tangent of the sum doesn't exist."
+    },
+    {
+      "id": "tr29-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the angle between two lines from their slopes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the formula for $`\\tan(a - b)`$"
+        },
+        {
+          "id": "B",
+          "text": "Subtract one slope from the other"
+        },
+        {
+          "id": "C",
+          "text": "Multiply the slopes"
+        },
+        {
+          "id": "D",
+          "text": "With the theorem of Pythagoras"
+        }
+      ],
+      "answer": "A",
+      "category": "TR29: The tangent of a sum",
+      "explanation": "A slope is the tangent of the angle of a line."
+    },
+    {
+      "id": "tr29-q4",
+      "type": "multiple-choice",
+      "prompt": "Which is the formula for $`\\tan(a - b)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{\\tan a - \\tan b}{1 + \\tan a \\tan b}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\tan a - \\tan b}{1 - \\tan a \\tan b}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\tan a - \\tan b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\tan a + \\tan b}{1 - \\tan a \\tan b}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "TR29: The tangent of a sum",
+      "explanation": "Compared with the sum, both signs change."
+    },
+    {
+      "id": "tr30-q1",
+      "type": "multiple-choice",
+      "prompt": "Which is the formula for $`\\sin 2x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\sin x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\sin x \\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin^2 x - \\cos^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin x + \\cos x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR30: Twice the angle",
+      "explanation": "Put the same angle into $`\\sin(a + b)`$ twice."
+    },
+    {
+      "id": "tr30-q2",
+      "type": "multiple-choice",
+      "prompt": "You only know $`\\sin x`$. Which form of $`\\cos 2x`$ fits best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\cos^2 x - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos^2 x - \\sin^2 x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - 2\\sin^2 x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\cos x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR30: Twice the angle",
+      "explanation": "It has nothing but the sine in it."
+    },
+    {
+      "id": "tr30-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a ball fly farthest at 45°, without the drag of the air?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin 2x`$ is largest there"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin x`$ is largest there"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos x`$ is largest there"
+        },
+        {
+          "id": "D",
+          "text": "The path is a straight line there"
+        }
+      ],
+      "answer": "A",
+      "category": "TR30: Twice the angle",
+      "explanation": "The distance is $`\\frac{v^2 \\sin 2x}{g}`$, and $`\\sin 90^\\circ = 1`$."
+    },
+    {
+      "id": "tr30-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't $`\\sin 2x`$ be the same as $`2\\sin x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\sin x`$ is never negative"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin 2x`$ has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\sin x`$ can be larger than 1"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 2x`$ is always larger"
+        }
+      ],
+      "answer": "C",
+      "category": "TR30: Twice the angle",
+      "explanation": "A sine stays between -1 and 1."
+    },
+    {
+      "id": "tr31-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`\\sin^2 x`$ without a square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1 + \\cos 2x}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\sin 2x}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1 - \\cos 2x}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 - \\cos x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR31: Squares without squares",
+      "explanation": "The minus belongs to the sine: at $`x = 0`$, it has to be 0."
+    },
+    {
+      "id": "tr31-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the midline of $`y = \\sin^2 x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = \\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = -\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR31: Squares without squares",
+      "explanation": "It swings between 0 and 1."
+    },
+    {
+      "id": "tr31-q3",
+      "type": "multiple-choice",
+      "prompt": "The square of a sine wave repeats:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half as often as the sine"
+        },
+        {
+          "id": "B",
+          "text": "As often as the sine"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "Twice as often as the sine"
+        }
+      ],
+      "answer": "D",
+      "category": "TR31: Squares without squares",
+      "explanation": "A valley becomes a hill, too."
+    },
+    {
+      "id": "tr31-q4",
+      "type": "multiple-choice",
+      "prompt": "Why would you write a power of a cosine as a sum of plain waves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sum is always shorter"
+        },
+        {
+          "id": "B",
+          "text": "A sum is easier to work with"
+        },
+        {
+          "id": "C",
+          "text": "A power has no graph"
+        },
+        {
+          "id": "D",
+          "text": "A power isn't exact"
+        }
+      ],
+      "answer": "B",
+      "category": "TR31: Squares without squares",
+      "explanation": "Above all when you want the area below the curve."
+    },
+    {
+      "id": "tr32-q1",
+      "type": "multiple-choice",
+      "prompt": "What decides about the sign in $`\\sin \\frac{a}{2} = \\pm\\sqrt{\\frac{1 - \\cos a}{2}}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The quadrant of $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "The sign of $`\\cos a`$"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, both are right"
+        },
+        {
+          "id": "D",
+          "text": "The quadrant of $`\\frac{a}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR32: Half the angle",
+      "explanation": "The angle whose sine you want is the half."
+    },
+    {
+      "id": "tr32-q2",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is between 180° and 360°. What sign does $`\\cos \\frac{a}{2}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Negative"
+        },
+        {
+          "id": "B",
+          "text": "Positive"
+        },
+        {
+          "id": "C",
+          "text": "It can be both"
+        },
+        {
+          "id": "D",
+          "text": "It's always 0"
+        }
+      ],
+      "answer": "A",
+      "category": "TR32: Half the angle",
+      "explanation": "The half is between 90° and 180°, in the second quadrant."
+    },
+    {
+      "id": "tr32-q3",
+      "type": "multiple-choice",
+      "prompt": "Which formula for $`\\tan \\frac{a}{2}`$ needs no root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1 + \\cos a}{\\sin a}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{\\tan a}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\sin a}{1 + \\cos a}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{\\sin a}{2\\cos a}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR32: Half the angle",
+      "explanation": "The sign takes care of itself, too."
+    },
+    {
+      "id": "tr32-q4",
+      "type": "multiple-choice",
+      "prompt": "Which angle's cosine do you need for the exact value of $`\\sin 22.5^\\circ`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11.25°"
+        },
+        {
+          "id": "B",
+          "text": "45°"
+        },
+        {
+          "id": "C",
+          "text": "22.5°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "B",
+      "category": "TR32: Half the angle",
+      "explanation": "22.5° is half of it."
+    },
+    {
+      "id": "tr33-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you get when you add the formulas for $`\\sin(a + b)`$ and $`\\sin(a - b)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\cos a \\sin b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\sin a \\sin b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\sin a \\cos b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 2a`$"
+        }
+      ],
+      "answer": "C",
+      "category": "TR33: Products and beats",
+      "explanation": "The products $`\\cos a \\sin b`$ cancel."
+    },
+    {
+      "id": "tr33-q2",
+      "type": "multiple-choice",
+      "prompt": "Two strings at 330 Hz and 332 Hz sound together. What do you hear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two clearly different tones"
+        },
+        {
+          "id": "B",
+          "text": "One tone that throbs 662 times a second"
+        },
+        {
+          "id": "C",
+          "text": "One tone that throbs twice a second"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, they cancel"
+        }
+      ],
+      "answer": "C",
+      "category": "TR33: Products and beats",
+      "explanation": "The number of beats is the difference of the frequencies."
+    },
+    {
+      "id": "tr33-q3",
+      "type": "multiple-choice",
+      "prompt": "The beats of two strings get slower while you tune. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two tones get closer"
+        },
+        {
+          "id": "B",
+          "text": "The two tones get farther apart"
+        },
+        {
+          "id": "C",
+          "text": "Both tones get lower"
+        },
+        {
+          "id": "D",
+          "text": "The strings get louder"
+        }
+      ],
+      "answer": "A",
+      "category": "TR33: Products and beats",
+      "explanation": "When they're the same, the beats are gone."
+    },
+    {
+      "id": "tr33-q4",
+      "type": "multiple-choice",
+      "prompt": "Which two waves make up $`\\cos 6x \\cos 2x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos 6x`$ and $`\\cos 2x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos 4x`$ and $`\\cos 8x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos 12x`$ and $`\\cos 3x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin 4x`$ and $`\\sin 8x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "TR33: Products and beats",
+      "explanation": "The difference and the sum of the two factors in front of $`x`$, and half of each wave."
+    },
+    {
+      "id": "tr34-q1",
+      "type": "multiple-choice",
+      "prompt": "A sine and a cosine with the same period are added. What comes out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A wave with half the period"
+        },
+        {
+          "id": "B",
+          "text": "A wave with twice the period"
+        },
+        {
+          "id": "C",
+          "text": "A straight line"
+        },
+        {
+          "id": "D",
+          "text": "One wave with that same period"
+        }
+      ],
+      "answer": "D",
+      "category": "TR34: Two waves become one",
+      "explanation": "Only the height and the start change."
+    },
+    {
+      "id": "tr34-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the amplitude of $`a\\sin x + b\\cos x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a + b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{a + b}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a^2 + b^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{a^2 + b^2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "TR34: Two waves become one",
+      "explanation": "It's the distance of the point $`(a, b)`$ from the origin."
+    },
+    {
+      "id": "tr34-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can $`3\\sin x + 4\\cos x`$ never be 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cosine is always negative"
+        },
+        {
+          "id": "B",
+          "text": "The sum has no top"
+        },
+        {
+          "id": "C",
+          "text": "The two tops are at different places"
+        },
+        {
+          "id": "D",
+          "text": "The periods are different"
+        }
+      ],
+      "answer": "C",
+      "category": "TR34: Two waves become one",
+      "explanation": "When one is at its top, the other one is at 0. The most you get is 5."
+    },
+    {
+      "id": "tr34-q4",
+      "type": "multiple-choice",
+      "prompt": "How do headphones cancel noise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They add the same wave at the same time"
+        },
+        {
+          "id": "B",
+          "text": "They add the same wave, half a period later"
+        },
+        {
+          "id": "C",
+          "text": "They double the frequency"
+        },
+        {
+          "id": "D",
+          "text": "They make every wave longer"
+        }
+      ],
+      "answer": "B",
+      "category": "TR34: Two waves become one",
+      "explanation": "$`\\sin x + \\sin(x + \\pi) = 0`$"
     }
   ]
 }

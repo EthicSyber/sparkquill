@@ -15,7 +15,7 @@ from sparkquill.mathkit import check_answer, run
 from .test_math_lessons import ANSWERS, BLOCK, INLINE, ITEM, TRIGONOMETRY, rows
 
 #: Practice answers that were checked by a person: the number of the lesson, and of the problem.
-BY_HAND = {"4.9", "8.10", "10.10", "21.10"}
+BY_HAND = {"32.8", "4.9", "8.10", "10.10", "21.10"}
 #: Questions in words: a line for the math tools that gives the answer.
 LINES = {
     "0.6": "6*sin(60°)", "0.7": "20*sin(45°)", "0.8": "20", "0.9": "5/sin(30°)", "0.10": "reference(150°)",
@@ -30,7 +30,10 @@ LINES = {
     "19.1": "y = (9 + 1)/2", "19.2": "(9 - 1)/2", "19.3": "2(6 - 2)", "19.4": "2pi/8", "19.6": "2pi/pi", "19.7": "4(6 - 5)", "19.10": "4cos(pi/4*(4 - 2)) + 5",
     "20.9": "3pi/pi + 1", "20.10": "round(tan(1 + pi), 2)", "21.9": "4sec(0)",
     "22.1": "y = (1 + 4)/2", "22.2": "(4 - 1)/2", "22.4": "1.5cos(2pi/3) + 2.5", "22.5": "2(15 - 3)", "22.7": "14cos(pi/12*(9 - 15)) + 24", "22.8": "14cos(pi/12*(11 - 15)) + 24", "22.9": "2cos(pi/6*(7 - 3)) + 5", "22.10": "27 - 25cos(2pi/8*2)",
-    "23.1": "1/4", "23.2": "1/50", "23.3": "1/period(sin(600pi*t))", "23.4": "2pi*100", "23.5": "440*2^2",
+    "24.9": "cos(120°) - 2cos(60°)", "24.10": "1", "27.8": "3/5*12/13 + 4/5*5/13", "28.8": "3/5*12/13 + 4/5*5/13", "28.9": "4/5*12/13 - 3/5*5/13", "29.3": "(2 + 3)/(1 - 2*3)", "29.4": "(1/2 + 1/3)/(1 - 1/2*1/3)",
+    "29.5": "(5 - 2)/(1 + 5*2)", "29.8": "-atan((2 + 3)/(1 - 2*3))", "29.9": "90°", "31.1": "(1 - 1/8)/2", "31.2": "(1 - 1/5)/2", "31.6": "period(jointrig(cos(x)^2))", "31.7": "amplitude(jointrig(6sin(x)^2))", "31.8": "midline(jointrig(6sin(x)^2))",
+    "32.3": "sqrt((1 - 7/25)/2)", "32.4": "sqrt((1 + 7/25)/2)", "32.5": "sqrt((1 + 1/8)/2)", "32.6": "-sqrt((1 - 1/8)/2)", "32.7": "(4/5)/(1 - 3/5)", "33.8": "306 - 300", "33.9": "440 - 3",
+    "34.1": "amplitude(8sin(x) + 6cos(x))", "34.2": "amplitude(onewave(2sin(x) - 5cos(x)))", "34.7": "10 + sqrt(3^2 + 4^2)", "34.8": "sqrt(15^2 - 9^2)", "23.1": "1/4", "23.2": "1/50", "23.3": "1/period(sin(600pi*t))", "23.4": "2pi*100", "23.5": "440*2^2",
 }
 #: Waves that a problem asks for: the name, and the amplitude, period, shift, midline, highest and lowest value.
 FORMULAS = {
@@ -38,16 +41,17 @@ FORMULAS = {
     "19.5": "cos(x): 4, 8, 2 to the right, y = 5, 9, 1", "19.8": "cos(x): 4, 8, none, y = 6, 10, 2", "19.9": "sin(x): 3, 4pi, none, y = 0, 3, -3",
     "22.3": "cos(t): 3/2, 3, none, y = 5/2, 4, 1", "22.6": "cos(t): 14, 24, 15 to the right, y = 24, 38, 10",
 }
-FUNCTION = re.compile(r"\\(sin|cos|tan|sec|csc|cot)(?![a-z])(\^2)?\s*")
+FUNCTION = re.compile(r"\\(sin|cos|tan|sec|csc|cot)(?![a-z])(\^\d)?\s*")
 #: A name that is defined, not calculated: s = r theta.
-NAME = re.compile(r"\s*([Aabfhksvxyr]|w|u)\s*")
+NAME = re.compile(r"\s*([Aabcfhksvxyr]|w|u|d(\^2)?)\s*")
 #: One function of an angle that isn't known: it has a value only where the lesson gives one.
-GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(w\)(\^2)?\s*")
+GIVEN = re.compile(r"\s*(sin|cos|tan|sec|csc|cot)\(([^()]*(?<![a-z])[abwx](?![a-z])[^()]*|\(a\)/\(2\))\)(\^2)?\s*")
 #: Equations about one angle, and names with numbers.
-ABOUT_ONE = {r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
+ABOUT_ONE = {r"\sin 2x = 2\sin x", r"\sin^2 x + \cos^2 x = 1 ", r"-1 = 1", "a + b = p", "a - b = q", r"1 + m_1 m_2 = 0", "m_1 m_2 = -1", r"\tan a \tan b = 1", r"a\sin x + b\cos x = r\sin(x + \theta)",
+             r"bx = 2\pi", r"2x - \pi &= 0", r"2\pi f = 600\pi", r"\sin \theta = \cos \theta", r"\cos x = \sin 20^\circ", "x^2 + y^2 = 1", r"r_1 \omega_1 = r_2 \omega_2", r"\frac{1}{2} \cdot 25 \cdot \theta = 25"}
 ORDINALS = ("first", "second", "third", "fourth")
 #: Angles in every quadrant, with a radius, a time and an angular speed.
-PLACES = [{"w": w, "u": 1.3 + w / 7, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
+PLACES = [{"w": w, "u": 1.3 + w / 7, "a": 0.8 - w / 3, "b": 0.3 + w / 5, "p": 1.1 - w, "q": 2 + w / 2, "v": 3 + w, "g": 9.8, "r": 2.5, "t": 0.7, "x": 2.5 * math.cos(w), "y": 2.5 * math.sin(w)} for w in (0.4, 1.9, 3.7, 5.5, -0.9)]
 
 
 def closing(text: str, start: int) -> int:
@@ -62,7 +66,7 @@ def closing(text: str, start: int) -> int:
 
 def plain(tex: str) -> str:
     """One side of an equation as a line for the math tools: theta is w, and omega is u."""
-    tex = re.sub(r"\\(left|right|q?quad)(?![a-z])", "", tex).replace("&", "")
+    tex = re.sub(r"\\(left|right|q?quad)(?![a-z])", "", tex).replace("&", "").replace(r"\dfrac", r"\frac")
     tex = re.sub(r"\^(\\circ|\{\\circ\})", "°", tex).replace(r"\theta", " w ").replace(r"\omega", " u ")
     before = None
     while before != tex:
@@ -75,8 +79,9 @@ def plain(tex: str) -> str:
         else:
             end = re.compile(r"[\d.]*(°|(\s*(pi|[a-z])(?![a-z]))*)").match(tex, m.end()).end()
         inside = tex[m.end():end].strip()
+        inside = inside[1:-1] if inside.startswith("(") else inside
         assert inside, tex
-        tex = f"{tex[:m.start()]}{m[1]}({inside}){m[2] or ''} {tex[end:]}"
+        tex = f"{tex[:m.start()]} {m[1]}({inside}){m[2] or ''} {tex[end:]}"
     assert "\\" not in tex, f"no way to check {tex}"
     return re.sub(r"(?<=\d),(?=\d{3})", "", tex).strip()
 
@@ -113,12 +118,13 @@ def check_chain(tex: str, where: str) -> None:
 
 
 def is_claim(tex: str) -> bool:
-    return bool(re.search(r"=|\\approx", tex)) and not re.search(r"\\(text|le|ge|ne|dots)(?![a-z])|[<>]", tex) and tex not in ABOUT_ONE
+    return bool(re.search(r"=|\\approx", tex)) and not re.search(r"\\(text|le|ge|ne|dots|pm)(?![a-z])|[<>]", tex) and tex not in ABOUT_ONE
 
 
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_formula_is_true(path):
     text = re.sub(r"^```(?!math).*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
+    text = re.sub(r"Is \$`[^`]+`\$ an identity\?", "", text)
     for tex in INLINE.findall(BLOCK.sub("", text)):
         if is_claim(tex):
             check_chain(tex, path.name)
@@ -127,8 +133,11 @@ def test_every_formula_is_true(path):
 @pytest.mark.parametrize("path", TRIGONOMETRY, ids=lambda p: p.stem)
 def test_every_worked_line_follows(path):
     for block in BLOCK.findall(path.read_text(encoding="utf-8")):
-        before = None
+        before, left = None, ""
         for line in rows(block):
+            if line.startswith("&="):  # it goes on from the end of the line above
+                line = f"{left} {line}"
+            left = line.split("=")[-1]
             for tex in re.split(r"\\qquad", line):
                 if r"\text{ or }" in tex:  # the roots of the line above
                     for root in tex.split("=")[1].split(r"\text{ or }"):
@@ -202,6 +211,22 @@ def check_wave(key: str, problem: str, asked: list[str], answer: str, first: str
     return True
 
 
+def check_identity(problem: str, asked: list[str], answer: str, first: str) -> bool:
+    """Problems about identities. False when no rule fits."""
+    line = plain(asked[0]) if asked else ""
+    if problem.startswith("Is "):
+        assert answer.startswith("Yes" if run(f"verify({line})").text == "true" else "No"), problem
+    elif problem.startswith("Prove "):
+        assert run(f"verify({line})").text == "true" and answer.count("=") >= 2, problem
+    elif re.match("Simplify|Write|Which formula|What is", problem):
+        assert all(is_near(value(line, p), value(first, p)) for p in PLACES), f"{problem}: it isn't {first}"
+        form = "split" if re.search("without a square|as a sum", problem) else "joined" if re.search("as one (function|wave)", problem) else "simplest" if re.match("Simplify|What is", problem) else "any"
+        assert check_answer(first, first, form) == "right", first
+    else:
+        return False
+    return True
+
+
 def check_practice(key: str, problem: str, answer: str, before: str = "") -> bool:
     """Work out one practice problem. False when no rule fits."""
     asked, said = ([f.split(r"\approx")[0] for f in INLINE.findall(t)] for t in (problem, answer))
@@ -221,6 +246,8 @@ def check_practice(key: str, problem: str, answer: str, before: str = "") -> boo
         return True
     if int(key.split(".")[0]) in range(13, 24):
         return check_wave(key, problem, asked, answer, first)
+    if int(key.split(".")[0]) in range(24, 35) and r"\theta" not in problem:
+        return check_identity(problem, asked, answer, first)
     words = re.match(r"(?:The )?(first|second|third|fourth)\b", answer, re.I)
     if words and "is $`\\theta`$" in problem:  # two signs lead to a quadrant
         signs = {m[1]: m[2] for m in re.finditer(r"\\(sin|cos|tan) \\theta`\$ is (positive|negative)", problem)}
@@ -289,7 +316,9 @@ def test_the_checks_can_fail():
                                  ("5.9", "$`\\cos \\theta`$ is negative and $`\\sin \\theta`$ is positive. In which quadrant is $`\\theta`$?", "The third.")]:
         with pytest.raises(AssertionError):
             check_practice(key, problem, answer)
-    for key, problem, answer in [("16.1", "What's the period of $`y = \\sin 5x`$?", "$`\\frac{\\pi}{5}`$"), ("17.3", "By how much is $`y = \\sin(3x - 6)`$ moved to the right?", "$`6`$"), ("20.6", "Which is the first asymptote of $`y = \\tan x`$ to the right of $`x = 2`$?", "$`x = \\frac{\\pi}{2}`$"),
+    for key, problem, answer in [("24.1", "Is $`\\cos 2x = 2\\cos x`$ an identity?", "Yes."), ("25.1", "Simplify $`1 - \\sin^2 x`$.", "$`1 - \\sin^2 x`$"), ("26.1", "Prove $`\\sin 2x = 2\\sin x`$.", "$`\\sin 2x = \\sin x + \\sin x = 2\\sin x`$"),
+                                 ("27.3", "What is $`\\cos 80^\\circ \\cos 20^\\circ + \\sin 80^\\circ \\sin 20^\\circ`$?", "$`\\frac{\\sqrt{3}}{2}`$"), ("31.3", "Write $`\\sin^2 3x`$ without a square.", "$`\\frac{1 - \\cos 3x}{2}`$"), ("33.1", "Write $`\\cos 4x \\cos x`$ as a sum.", "$`\\cos 4x \\cos x`$"),
+                                 ("34.5", "Write $`\\sin x - \\cos x`$ as one wave, with a sine.", "$`\\sqrt{2}\\sin\\left(x + \\frac{\\pi}{4}\\right)`$"), ("16.1", "What's the period of $`y = \\sin 5x`$?", "$`\\frac{\\pi}{5}`$"), ("17.3", "By how much is $`y = \\sin(3x - 6)`$ moved to the right?", "$`6`$"), ("20.6", "Which is the first asymptote of $`y = \\tan x`$ to the right of $`x = 2`$?", "$`x = \\frac{\\pi}{2}`$"),
                                  ("18.9", "What's its formula?", "$`y = 2\\cos\\left(\\frac{\\pi}{4}(x + 1)\\right)`$"), ("15.5", "What's the lowest value of $`y = 10 - 4\\sin x`$?", "$`14`$")]:
         with pytest.raises(AssertionError):
             check_practice(key, problem, answer)

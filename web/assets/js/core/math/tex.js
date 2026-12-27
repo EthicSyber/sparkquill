@@ -110,7 +110,8 @@ class Tex {
         barOf(out[bars.pop()]).form = 'prefix';
         bar.form = 'postfix';
       }
-      if (before && isMo(before, APPLY) && !isMo(node, '([|') && node[0] !== 'mrow') out.push(['mspace', { width: '0.1667em' }, []]);
+      const isInside = before && isMo(before, APPLY) && !isMo(node, '([|') && node[0] !== 'mrow';
+      if (isInside || (!starts && isFunction(node))) out.push(['mspace', { width: '0.1667em' }, []]);
       out.push(node);
       if (isFunction(node)) out.push(mo(APPLY));
     }
