@@ -862,6 +862,163 @@
       }
     },
     {
+      "line": "eliminate(x = 3cos(t), y = 2sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3 \\cos\\left(t\\right), y = 2 \\sin\\left(t\\right)\\right)",
+        "text": "x^2/9 + y^2/4 = 1",
+        "tex": "\\frac{x^{2}}{9} + \\frac{y^{2}}{4} = 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x/3",
+            "tex": "\\cos\\left(t\\right) = \\frac{x}{3}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = y/2",
+            "tex": "\\sin\\left(t\\right) = \\frac{y}{2}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(x/3)^2 + (y/2)^2 = 1",
+            "tex": "\\left(\\frac{x}{3}\\right)^{2} + \\left(\\frac{y}{2}\\right)^{2} = 1"
+          }
+        ],
+        "note": "An ellipse around (0, 0), wider than it is high.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(0, 0)"
+            ],
+            [
+              "vertices",
+              "(-3, 0) and (3, 0)"
+            ],
+            [
+              "co-vertices",
+              "(0, -2) and (0, 2)"
+            ],
+            [
+              "foci",
+              "(-sqrt(5), 0) and (sqrt(5), 0)"
+            ],
+            [
+              "long axis",
+              "6"
+            ],
+            [
+              "short axis",
+              "4"
+            ],
+            [
+              "eccentricity",
+              "sqrt(5)/3 ≈ 0.74536"
+            ],
+            [
+              "directrices",
+              "x = -9sqrt(5)/5 and x = 9sqrt(5)/5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((1, 0, 0), (0, 2, 0), (0, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(1, 0, 0\\right), \\left(0, 2, 0\\right), \\left(0, 0, 3\\right)\\right)",
+        "text": "6x + 3y + 2z = 6",
+        "tex": "6x + 3y + 2z = 6",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [-1, 2, 0] and [-1, 0, 3]. Their cross product is perpendicular to the plane.",
+            "text": "[6, 3, 2]",
+            "tex": "\\left[6, 3, 2\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (1, 0, 0) for the right side.",
+            "text": "6x + 3y + 2z = 6",
+            "tex": "6x + 3y + 2z = 6"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[6, 3, 2]"
+            ],
+            [
+              "cuts the x-axis",
+              "(1, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 3)"
+            ],
+            [
+              "from the origin",
+              "6/7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(x^{2} + y^{2} + z^{2} - 2x + 4z = 4\\right)",
+        "text": "(x - 1)^2 + y^2 + (z + 2)^2 = 9",
+        "tex": "\\left(x - 1\\right)^{2} + y^{2} + \\left(z + 2\\right)^{2} = 9",
+        "steps": [
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 - 2x = (x - 1)^2 - 1",
+            "tex": "x^{2} - 2x = \\left(x - 1\\right)^{2} - 1"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 4z = (z + 2)^2 - 4",
+            "tex": "z^{2} + 4z = \\left(z + 2\\right)^{2} - 4"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x - 1)^2 + y^2 + (z + 2)^2 = 9",
+            "tex": "\\left(x - 1\\right)^{2} + y^{2} + \\left(z + 2\\right)^{2} = 9"
+          }
+        ],
+        "note": "A sphere with the center (1, 0, -2) and the radius 3.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(1, 0, -2)"
+            ],
+            [
+              "radius",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "polygon(6)",
       "result": {
         "typed": "\\operatorname{polygon}\\left(6\\right)",
@@ -1653,7 +1810,15 @@
       "result": {
         "typed": "\\operatorname{cross}\\left(\\left[1, 0, 0\\right], \\left[0, 1, 0\\right]\\right)",
         "text": "[0, 0, 1]",
-        "tex": "\\left[0, 0, 1\\right]"
+        "tex": "\\left[0, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[0*0 - 0*1, 0*0 - 1*0, 1*1 - 0*0]",
+            "tex": "\\left[0 \\cdot 0 - 0 \\cdot 1, 0 \\cdot 0 - 1 \\cdot 0, 1 \\cdot 1 - 0 \\cdot 0\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, 1, is the area of the parallelogram between them."
       }
     },
     {
@@ -33727,6 +33892,3132 @@
             "tex": "x = \\frac{\\sqrt{12469}}{37}"
           }
         ]
+      }
+    },
+    {
+      "line": "eliminate(x = 3cos(t), y = 2sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3 \\cos\\left(t\\right), y = 2 \\sin\\left(t\\right)\\right)",
+        "text": "x^2/9 + y^2/4 = 1",
+        "tex": "\\frac{x^{2}}{9} + \\frac{y^{2}}{4} = 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x/3",
+            "tex": "\\cos\\left(t\\right) = \\frac{x}{3}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = y/2",
+            "tex": "\\sin\\left(t\\right) = \\frac{y}{2}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(x/3)^2 + (y/2)^2 = 1",
+            "tex": "\\left(\\frac{x}{3}\\right)^{2} + \\left(\\frac{y}{2}\\right)^{2} = 1"
+          }
+        ],
+        "note": "An ellipse around (0, 0), wider than it is high.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(0, 0)"
+            ],
+            [
+              "vertices",
+              "(-3, 0) and (3, 0)"
+            ],
+            [
+              "co-vertices",
+              "(0, -2) and (0, 2)"
+            ],
+            [
+              "foci",
+              "(-sqrt(5), 0) and (sqrt(5), 0)"
+            ],
+            [
+              "long axis",
+              "6"
+            ],
+            [
+              "short axis",
+              "4"
+            ],
+            [
+              "eccentricity",
+              "sqrt(5)/3 ≈ 0.74536"
+            ],
+            [
+              "directrices",
+              "x = -9sqrt(5)/5 and x = 9sqrt(5)/5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 2t + 1, y = t^2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 2t + 1, y = t^{2}\\right)",
+        "text": "y = (x - 1)^2/4",
+        "tex": "y = \\frac{\\left(x - 1\\right)^{2}}{4}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = (x - 1)/2",
+            "tex": "t = \\frac{x - 1}{2}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = (x - 1)^2/4",
+            "tex": "y = \\frac{\\left(x - 1\\right)^{2}}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = t^2, y = t^4 + 1)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = t^{2}, y = t^{4} + 1\\right)",
+        "text": "y = x^2 + 1",
+        "tex": "y = x^{2} + 1",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = -sqrt(x) or t = sqrt(x)",
+            "tex": "t = -\\sqrt{x} \\text{ or } t = \\sqrt{x}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = x^2 + 1",
+            "tex": "y = x^{2} + 1"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = t^2 - 1, y = t)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = t^{2} - 1, y = t\\right)",
+        "text": "x = y^2 - 1",
+        "tex": "x = y^{2} - 1",
+        "steps": [
+          {
+            "say": "Solve the equation for y for t.",
+            "text": "t = y",
+            "tex": "t = y"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "x = y^2 - 1",
+            "tex": "x = y^{2} - 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = t^2 + t, y = 2t - 3)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = t^{2} + t, y = 2t - 3\\right)",
+        "text": "x = (y + 3)(y + 5)/4",
+        "tex": "x = \\frac{\\left(y + 3\\right) \\left(y + 5\\right)}{4}",
+        "steps": [
+          {
+            "say": "Solve the equation for y for t.",
+            "text": "t = (y + 3)/2",
+            "tex": "t = \\frac{y + 3}{2}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "x = (y + 3)(y + 5)/4",
+            "tex": "x = \\frac{\\left(y + 3\\right) \\left(y + 5\\right)}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = e^t, y = e^(2t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = e^{t}, y = e^{2t}\\right)",
+        "text": "y = x^2",
+        "tex": "y = x^{2}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln(x)",
+            "tex": "t = \\ln\\left(x\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = x^2",
+            "tex": "y = x^{2}"
+          }
+        ],
+        "note": "x is always above 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = 3e^t, y = 2e^(-t) + 1)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3e^{t}, y = 2e^{-t} + 1\\right)",
+        "text": "y = 1 + 6/x",
+        "tex": "y = 1 + \\frac{6}{x}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln(x/3)",
+            "tex": "t = \\ln\\left(\\frac{x}{3}\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 1 + 6/x",
+            "tex": "y = 1 + \\frac{6}{x}"
+          }
+        ],
+        "note": "x is always above 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = sqrt(t), y = t - 4)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\sqrt{t}, y = t - 4\\right)",
+        "text": "y = x^2 - 4",
+        "tex": "y = x^{2} - 4",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x^2",
+            "tex": "t = x^{2}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = x^2 - 4",
+            "tex": "y = x^{2} - 4"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = 1 + 2cos(t), y = 3 + 2sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 1 + 2 \\cos\\left(t\\right), y = 3 + 2 \\sin\\left(t\\right)\\right)",
+        "text": "(x - 1)^2 + (y - 3)^2 = 4",
+        "tex": "\\left(x - 1\\right)^{2} + \\left(y - 3\\right)^{2} = 4",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = (x - 1)/2",
+            "tex": "\\cos\\left(t\\right) = \\frac{x - 1}{2}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = (y - 3)/2",
+            "tex": "\\sin\\left(t\\right) = \\frac{y - 3}{2}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "((x - 1)/2)^2 + ((y - 3)/2)^2 = 1",
+            "tex": "\\left(\\frac{x - 1}{2}\\right)^{2} + \\left(\\frac{y - 3}{2}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A circle with the center (1, 3) and the radius 2.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(1, 3)"
+            ],
+            [
+              "radius",
+              "2"
+            ],
+            [
+              "eccentricity",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 5sin(2t), y = 5cos(2t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 5 \\sin\\left(2t\\right), y = 5 \\cos\\left(2t\\right)\\right)",
+        "text": "x^2 + y^2 = 25",
+        "tex": "x^{2} + y^{2} = 25",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(2t) = y/5",
+            "tex": "\\cos\\left(2t\\right) = \\frac{y}{5}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(2t) = x/5",
+            "tex": "\\sin\\left(2t\\right) = \\frac{x}{5}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(y/5)^2 + (x/5)^2 = 1",
+            "tex": "\\left(\\frac{y}{5}\\right)^{2} + \\left(\\frac{x}{5}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A circle with the center (0, 0) and the radius 5.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(0, 0)"
+            ],
+            [
+              "radius",
+              "5"
+            ],
+            [
+              "eccentricity",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = cos(t), y = cos(2t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\cos\\left(t\\right), y = \\cos\\left(2t\\right)\\right)",
+        "text": "y = 2x^2 - 1",
+        "tex": "y = 2x^{2} - 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x",
+            "tex": "\\cos\\left(t\\right) = x"
+          },
+          {
+            "say": "Write the other part with it, too, and put it in.",
+            "text": "y = 2x^2 - 1",
+            "tex": "y = 2x^{2} - 1"
+          }
+        ],
+        "note": "Only the part with x from -1 to 1 is drawn, back and forth."
+      }
+    },
+    {
+      "line": "eliminate(x = cos(t), y = sin(t)^2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\cos\\left(t\\right), y = \\sin^{2}\\left(t\\right)\\right)",
+        "text": "y = 1 - x^2",
+        "tex": "y = 1 - x^{2}",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x",
+            "tex": "\\cos\\left(t\\right) = x"
+          },
+          {
+            "say": "Write the other part with it, too, and put it in.",
+            "text": "y = 1 - x^2",
+            "tex": "y = 1 - x^{2}"
+          }
+        ],
+        "note": "Only the part with x from -1 to 1 is drawn, back and forth."
+      }
+    },
+    {
+      "line": "eliminate(x = 2cos(t)+1, y = 4cos(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 2 \\cos\\left(t\\right) + 1, y = 4 \\cos\\left(t\\right)\\right)",
+        "text": "y = 2x - 2",
+        "tex": "y = 2x - 2",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = (x - 1)/2",
+            "tex": "\\cos\\left(t\\right) = \\frac{x - 1}{2}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 2x - 2",
+            "tex": "y = 2x - 2"
+          }
+        ],
+        "note": "Only the part with x from -1 to 3 is drawn, back and forth."
+      }
+    },
+    {
+      "line": "eliminate(x = cos(t)+sin(t), y = cos(t)-sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\cos\\left(t\\right) + \\sin\\left(t\\right), y = \\cos\\left(t\\right) - \\sin\\left(t\\right)\\right)",
+        "text": "x^2 + y^2 = 2",
+        "tex": "x^{2} + y^{2} = 2",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x/2 + y/2",
+            "tex": "\\cos\\left(t\\right) = \\frac{x}{2} + \\frac{y}{2}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = x/2 - y/2",
+            "tex": "\\sin\\left(t\\right) = \\frac{x}{2} - \\frac{y}{2}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(x/2 + y/2)^2 + (x/2 - y/2)^2 = 1",
+            "tex": "\\left(\\frac{x}{2} + \\frac{y}{2}\\right)^{2} + \\left(\\frac{x}{2} - \\frac{y}{2}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A circle with the center (0, 0) and the radius sqrt(2).",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(0, 0)"
+            ],
+            [
+              "radius",
+              "sqrt(2) ≈ 1.4142"
+            ],
+            [
+              "eccentricity",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = cos(t)+sin(t), y = 2cos(t)-sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\cos\\left(t\\right) + \\sin\\left(t\\right), y = 2 \\cos\\left(t\\right) - \\sin\\left(t\\right)\\right)",
+        "text": "(5x^2 - 2x*y + 2y^2)/9 = 1",
+        "tex": "\\frac{5x^{2} - 2x y + 2y^{2}}{9} = 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = x/3 + y/3",
+            "tex": "\\cos\\left(t\\right) = \\frac{x}{3} + \\frac{y}{3}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = 2x/3 - y/3",
+            "tex": "\\sin\\left(t\\right) = \\frac{2x}{3} - \\frac{y}{3}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(x/3 + y/3)^2 + (2x/3 - y/3)^2 = 1",
+            "tex": "\\left(\\frac{x}{3} + \\frac{y}{3}\\right)^{2} + \\left(\\frac{2x}{3} - \\frac{y}{3}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A turned ellipse."
+      }
+    },
+    {
+      "line": "eliminate(x = cos(3t), y = sin(2t))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = t - sin(t), y = 1 - cos(t))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = 20t, y = 15t - 5t^2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 20t, y = 15t - 5t^{2}\\right)",
+        "text": "y = 3x/4 - x^2/80",
+        "tex": "y = \\frac{3x}{4} - \\frac{x^{2}}{80}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x/20",
+            "tex": "t = \\frac{x}{20}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 3x/4 - x^2/80",
+            "tex": "y = \\frac{3x}{4} - \\frac{x^{2}}{80}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 3, y = 2t)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3, y = 2t\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "note": "x stays the same all the time, so the curve lies on this line."
+      }
+    },
+    {
+      "line": "eliminate(x = t^3, y = t^2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = t^{3}, y = t^{2}\\right)",
+        "text": "y = cbrt(x^2)",
+        "tex": "y = \\sqrt[3]{x^{2}}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = cbrt(x)",
+            "tex": "t = \\sqrt[3]{x}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = cbrt(x^2)",
+            "tex": "y = \\sqrt[3]{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 1/t, y = t^2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\frac{1}{t}, y = t^{2}\\right)",
+        "text": "y = 1/x^2",
+        "tex": "y = \\frac{1}{x^{2}}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = 1/x",
+            "tex": "t = \\frac{1}{x}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 1/x^2",
+            "tex": "y = \\frac{1}{x^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = t^3 - t, y = t^2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = a*t, y = t)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Both parts need the same letter, such as t, and no other one.",
+        "hint": "Write both parts, such as eliminate(x = 2t + 1, y = t^2)."
+      }
+    },
+    {
+      "line": "eliminate(x = 2t)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "eliminate got 1 value.",
+        "hint": "Write eliminate(x = ..., y = ...), for example eliminate(x = 3cos(t), y = 2sin(t))."
+      }
+    },
+    {
+      "line": "eliminate(y = 5 - t, x = 1 + 3t)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(y = 5 - t, x = 1 + 3t\\right)",
+        "text": "y = 16/3 - x/3",
+        "tex": "y = \\frac{16}{3} - \\frac{x}{3}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = (x - 1)/3",
+            "tex": "t = \\frac{x - 1}{3}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 16/3 - x/3",
+            "tex": "y = \\frac{16}{3} - \\frac{x}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = t + 1/t, y = t - 1/t)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = 3sin(pi*t/6), y = 3cos(pi*t/6))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3 \\sin\\left(\\frac{\\pi t}{6}\\right), y = 3 \\cos\\left(\\frac{\\pi t}{6}\\right)\\right)",
+        "text": "x^2 + y^2 = 9",
+        "tex": "x^{2} + y^{2} = 9",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(pi*t/6) = y/3",
+            "tex": "\\cos\\left(\\frac{\\pi t}{6}\\right) = \\frac{y}{3}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(pi*t/6) = x/3",
+            "tex": "\\sin\\left(\\frac{\\pi t}{6}\\right) = \\frac{x}{3}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(y/3)^2 + (x/3)^2 = 1",
+            "tex": "\\left(\\frac{y}{3}\\right)^{2} + \\left(\\frac{x}{3}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A circle with the center (0, 0) and the radius 3.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(0, 0)"
+            ],
+            [
+              "radius",
+              "3"
+            ],
+            [
+              "eccentricity",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = (t-1)^2, y = t + 2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\left(t - 1\\right)^{2}, y = t + 2\\right)",
+        "text": "x = (y - 3)^2",
+        "tex": "x = \\left(y - 3\\right)^{2}",
+        "steps": [
+          {
+            "say": "Solve the equation for y for t.",
+            "text": "t = y - 2",
+            "tex": "t = y - 2"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "x = (y - 3)^2",
+            "tex": "x = \\left(y - 3\\right)^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "plane((1, 0, 0), (0, 2, 0), (0, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(1, 0, 0\\right), \\left(0, 2, 0\\right), \\left(0, 0, 3\\right)\\right)",
+        "text": "6x + 3y + 2z = 6",
+        "tex": "6x + 3y + 2z = 6",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [-1, 2, 0] and [-1, 0, 3]. Their cross product is perpendicular to the plane.",
+            "text": "[6, 3, 2]",
+            "tex": "\\left[6, 3, 2\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (1, 0, 0) for the right side.",
+            "text": "6x + 3y + 2z = 6",
+            "tex": "6x + 3y + 2z = 6"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[6, 3, 2]"
+            ],
+            [
+              "cuts the x-axis",
+              "(1, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 3)"
+            ],
+            [
+              "from the origin",
+              "6/7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((1, 2, 3), (4, 5, 6), (7, 8, 9))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Those three points are on one line, so many planes go through them.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "plane((1, 1, 1), [2, -1, 3])",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(1, 1, 1\\right), \\left[2, -1, 3\\right]\\right)",
+        "text": "2x - y + 3z = 4",
+        "tex": "2x - y + 3z = 4",
+        "steps": [
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (1, 1, 1) for the right side.",
+            "text": "2x - y + 3z = 4",
+            "tex": "2x - y + 3z = 4"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[2, -1, 3]"
+            ],
+            [
+              "cuts the x-axis",
+              "(2, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -4, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 4/3)"
+            ],
+            [
+              "from the origin",
+              "2sqrt(14)/7 ≈ 1.069"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane(2x + 3y + z = 6)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(2x + 3y + z = 6\\right)",
+        "text": "2x + 3y + z = 6",
+        "tex": "2x + 3y + z = 6",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[2, 3, 1]",
+            "tex": "\\left[2, 3, 1\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[2, 3, 1]"
+            ],
+            [
+              "cuts the x-axis",
+              "(3, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 6)"
+            ],
+            [
+              "from the origin",
+              "3sqrt(14)/7 ≈ 1.6036"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane(2x - z = 0)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(2x - z = 0\\right)",
+        "text": "2x - z = 0",
+        "tex": "2x - z = 0",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[2, 0, -1]",
+            "tex": "\\left[2, 0, -1\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[2, 0, -1]"
+            ],
+            [
+              "cuts the x-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "everywhere"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "from the origin",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane(z = 4)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(z = 4\\right)",
+        "text": "z = 4",
+        "tex": "z = 4",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[0, 0, 1]"
+            ],
+            [
+              "cuts the x-axis",
+              "never"
+            ],
+            [
+              "cuts the y-axis",
+              "never"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 4)"
+            ],
+            [
+              "from the origin",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane(x*y + z = 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Every letter may only be multiplied by a number here.",
+        "hint": "Write an equation such as 2x + 3y + z = 6, three points, or a point and the arrow that is perpendicular to the plane."
+      }
+    },
+    {
+      "line": "plane(5)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation or points.",
+        "hint": "Write an equation such as 2x + 3y + z = 6, three points, or a point and the arrow that is perpendicular to the plane."
+      }
+    },
+    {
+      "line": "plane(x + w = 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This needs an equation in x, y and z, and with numbers for everything else.",
+        "hint": "Write an equation such as 2x + 3y + z = 6, three points, or a point and the arrow that is perpendicular to the plane."
+      }
+    },
+    {
+      "line": "plane((0,0,0),(1,1,0),(0,1,1))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(0, 0, 0\\right), \\left(1, 1, 0\\right), \\left(0, 1, 1\\right)\\right)",
+        "text": "x - y + z = 0",
+        "tex": "x - y + z = 0",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [1, 1, 0] and [0, 1, 1]. Their cross product is perpendicular to the plane.",
+            "text": "[1, -1, 1]",
+            "tex": "\\left[1, -1, 1\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (0, 0, 0) for the right side.",
+            "text": "x - y + z = 0",
+            "tex": "x - y + z = 0"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[1, -1, 1]"
+            ],
+            [
+              "cuts the x-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "from the origin",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(x^{2} + y^{2} + z^{2} - 2x + 4z = 4\\right)",
+        "text": "(x - 1)^2 + y^2 + (z + 2)^2 = 9",
+        "tex": "\\left(x - 1\\right)^{2} + y^{2} + \\left(z + 2\\right)^{2} = 9",
+        "steps": [
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 - 2x = (x - 1)^2 - 1",
+            "tex": "x^{2} - 2x = \\left(x - 1\\right)^{2} - 1"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 4z = (z + 2)^2 - 4",
+            "tex": "z^{2} + 4z = \\left(z + 2\\right)^{2} - 4"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x - 1)^2 + y^2 + (z + 2)^2 = 9",
+            "tex": "\\left(x - 1\\right)^{2} + y^{2} + \\left(z + 2\\right)^{2} = 9"
+          }
+        ],
+        "note": "A sphere with the center (1, 0, -2) and the radius 3.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(1, 0, -2)"
+            ],
+            [
+              "radius",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(2x^2 + 2y^2 + 2z^2 - 4x = 6)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(2x^{2} + 2y^{2} + 2z^{2} - 4x = 6\\right)",
+        "text": "(x - 1)^2 + y^2 + z^2 = 4",
+        "tex": "\\left(x - 1\\right)^{2} + y^{2} + z^{2} = 4",
+        "steps": [
+          {
+            "say": "Divide by 2.",
+            "text": "x^2 + y^2 + z^2 - 2x = 3",
+            "tex": "x^{2} + y^{2} + z^{2} - 2x = 3"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 - 2x = (x - 1)^2 - 1",
+            "tex": "x^{2} - 2x = \\left(x - 1\\right)^{2} - 1"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x - 1)^2 + y^2 + z^2 = 4",
+            "tex": "\\left(x - 1\\right)^{2} + y^{2} + z^{2} = 4"
+          }
+        ],
+        "note": "A sphere with the center (1, 0, 0) and the radius 2.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(1, 0, 0)"
+            ],
+            [
+              "radius",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(x^2+y^2+z^2 = 0)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(x^{2} + y^{2} + z^{2} = 0\\right)",
+        "text": "(0, 0, 0)",
+        "tex": "\\left(0, 0, 0\\right)",
+        "steps": [
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "x^2 + y^2 + z^2 = 0",
+            "tex": "x^{2} + y^{2} + z^{2} = 0"
+          }
+        ],
+        "note": "Only this one point fits, because the squares add up to 0 only if all of them are 0."
+      }
+    },
+    {
+      "line": "sphere(x^2+y^2+z^2 = -3)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(x^{2} + y^{2} + z^{2} = -3\\right)",
+        "text": "no points",
+        "tex": "\\text{no points}",
+        "steps": [
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "x^2 + y^2 + z^2 = -3",
+            "tex": "x^{2} + y^{2} + z^{2} = -3"
+          }
+        ],
+        "note": "Three squares never add up to a negative number, so no point fits."
+      }
+    },
+    {
+      "line": "sphere(x^2+y^2 = 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This is no sphere. It needs x^2, y^2 and z^2, all with the same number in front, and no products of letters.",
+        "hint": "Write an equation such as x^2 + y^2 + z^2 - 4z = 5, or the center and the radius."
+      }
+    },
+    {
+      "line": "sphere(x^2+y^2+2z^2 = 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This is no sphere. It needs x^2, y^2 and z^2, all with the same number in front, and no products of letters.",
+        "hint": "Write an equation such as x^2 + y^2 + z^2 - 4z = 5, or the center and the radius."
+      }
+    },
+    {
+      "line": "sphere((1, -2, 3), 4)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(\\left(1, -2, 3\\right), 4\\right)",
+        "text": "(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 16",
+        "tex": "\\left(x - 1\\right)^{2} + \\left(y + 2\\right)^{2} + \\left(z - 3\\right)^{2} = 16",
+        "steps": [
+          {
+            "say": "Every point is as far from the center as the radius. Square the distance."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sphere((1, 2), 4)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "These points need three coordinates each.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sphere((1,2,3), -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The radius must be a number above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dist((1, 2, 3), 2x + 2y + z = 0)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2, 3\\right), 2x + 2y + z = 0\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "9",
+            "tex": "9"
+          },
+          {
+            "say": "Divide by the length of the arrow [2, 2, 1], which is perpendicular to the plane.",
+            "text": "abs(9)/3",
+            "tex": "\\frac{\\left|9\\right|}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((1, 2), 3x + 4y = 1)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2\\right), 3x + 4y = 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "Divide by the length of the arrow [3, 4], which is perpendicular to the line.",
+            "text": "abs(10)/5",
+            "tex": "\\frac{\\left|10\\right|}{5}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((1, 2), y = 2x)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2\\right), y = 2x\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side. It is 0, so the point lies on it.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Divide by the length of the arrow [-2, 1], which is perpendicular to the line.",
+            "text": "abs(0)/sqrt(5)",
+            "tex": "\\frac{\\left|0\\right|}{\\sqrt{5}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((1, 2), y = x + 3)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2\\right), y = x + 3\\right)",
+        "text": "sqrt(2)",
+        "tex": "\\sqrt{2}",
+        "decimal": "1.414213562",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "-2",
+            "tex": "-2"
+          },
+          {
+            "say": "Divide by the length of the arrow [-1, 1], which is perpendicular to the line.",
+            "text": "abs(-2)/sqrt(2)",
+            "tex": "\\frac{\\left|-2\\right|}{\\sqrt{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((1,2,3), 4)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a vector.",
+        "hint": "Write one in brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "dist((1,2,3),(4,6,3))",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 2, 3\\right), \\left(4, 6, 3\\right)\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Subtract each pair of coordinates, square the differences, add them and take the root.",
+            "text": "sqrt(3^2 + 4^2 + 0^2)",
+            "tex": "\\sqrt{3^{2} + 4^{2} + 0^{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "line((1, 2, 3), (4, 6, 3))",
+      "result": {
+        "typed": "\\operatorname{line}\\left(\\left(1, 2, 3\\right), \\left(4, 6, 3\\right)\\right)",
+        "text": "x = 3t + 1, y = 4t + 2, z = 3",
+        "tex": "x = 3t + 1,\\; y = 4t + 2,\\; z = 3",
+        "steps": [
+          {
+            "say": "Subtract the points. This arrow leads from the first one to the second one.",
+            "text": "[3, 4, 0]",
+            "tex": "\\left[3, 4, 0\\right]"
+          },
+          {
+            "say": "Start at the first point, and go t times along the arrow."
+          }
+        ],
+        "note": "At t = 0 you are at the first point, and at t = 1 at the second one."
+      }
+    },
+    {
+      "line": "line((1, 2, 3), (1, 2, 3))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Two different points are needed for a line.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "line((1,2),(3,8))",
+      "result": {
+        "typed": "\\operatorname{line}\\left(\\left(1, 2\\right), \\left(3, 8\\right)\\right)",
+        "text": "y = 3x - 1",
+        "tex": "y = 3x - 1",
+        "steps": [
+          {
+            "say": "The slope is 3."
+          },
+          {
+            "say": "The line crosses the y-axis at -1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "area((0,0,0),(3,0,0),(0,4,0))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(0, 0, 0\\right), \\left(3, 0, 0\\right), \\left(0, 4, 0\\right)\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Two sides are the arrows [3, 0, 0] and [0, 4, 0]. This is their cross product.",
+            "text": "[0, 0, 12]",
+            "tex": "\\left[0, 0, 12\\right]"
+          },
+          {
+            "say": "Its length is the area of the parallelogram. The triangle is half of it.",
+            "text": "12/2",
+            "tex": "\\frac{12}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "area((1,2,3),(4,5,6),(0,0,1))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(1, 2, 3\\right), \\left(4, 5, 6\\right), \\left(0, 0, 1\\right)\\right)",
+        "text": "3sqrt(2)/2",
+        "tex": "\\frac{3 \\sqrt{2}}{2}",
+        "decimal": "2.121320344",
+        "steps": [
+          {
+            "say": "Two sides are the arrows [3, 3, 3] and [-1, -2, -2]. This is their cross product.",
+            "text": "[0, 3, -3]",
+            "tex": "\\left[0, 3, -3\\right]"
+          },
+          {
+            "say": "Its length is the area of the parallelogram. The triangle is half of it.",
+            "text": "3sqrt(2)/2",
+            "tex": "\\frac{3 \\sqrt{2}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "area((0,0),(4,0),(4,3))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(0, 0\\right), \\left(4, 0\\right), \\left(4, 3\\right)\\right)",
+        "text": "6",
+        "tex": "6"
+      }
+    },
+    {
+      "line": "cross([1, 2, 3], [4, 5, 6])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[1, 2, 3\\right], \\left[4, 5, 6\\right]\\right)",
+        "text": "[-3, 6, -3]",
+        "tex": "\\left[-3, 6, -3\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[2*6 - 3*5, 3*4 - 1*6, 1*5 - 2*4]",
+            "tex": "\\left[2 \\cdot 6 - 3 \\cdot 5, 3 \\cdot 4 - 1 \\cdot 6, 1 \\cdot 5 - 2 \\cdot 4\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, 3sqrt(6) ≈ 7.3485, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "cross([1, 2, 3], [2, 4, 6])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 6\\right]\\right)",
+        "text": "[0, 0, 0]",
+        "tex": "\\left[0, 0, 0\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[2*6 - 3*4, 3*2 - 1*6, 1*4 - 2*2]",
+            "tex": "\\left[2 \\cdot 6 - 3 \\cdot 4, 3 \\cdot 2 - 1 \\cdot 6, 1 \\cdot 4 - 2 \\cdot 2\\right]"
+          }
+        ],
+        "note": "It is the zero vector, so the two are parallel."
+      }
+    },
+    {
+      "line": "cross([1,0,0],[0,1,0])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[1, 0, 0\\right], \\left[0, 1, 0\\right]\\right)",
+        "text": "[0, 0, 1]",
+        "tex": "\\left[0, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[0*0 - 0*1, 0*0 - 1*0, 1*1 - 0*0]",
+            "tex": "\\left[0 \\cdot 0 - 0 \\cdot 1, 0 \\cdot 0 - 1 \\cdot 0, 1 \\cdot 1 - 0 \\cdot 0\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, 1, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "cross([a, 2, 3], [4, 5, 6])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[a, 2, 3\\right], \\left[4, 5, 6\\right]\\right)",
+        "text": "[-3, 12 - 6a, 5a - 8]",
+        "tex": "\\left[-3, 12 - 6a, 5a - 8\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[2*6 - 3*5, 3*4 - a*6, a*5 - 2*4]",
+            "tex": "\\left[2 \\cdot 6 - 3 \\cdot 5, 3 \\cdot 4 - a \\cdot 6, a \\cdot 5 - 2 \\cdot 4\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cross([1,2],[3,4])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A cross product needs two vectors with 3 values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cross(cross([1,2,3],[4,5,6]),[1,0,0])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\operatorname{cross}\\left(\\left[1, 2, 3\\right], \\left[4, 5, 6\\right]\\right), \\left[1, 0, 0\\right]\\right)",
+        "text": "[0, -3, -6]",
+        "tex": "\\left[0, -3, -6\\right]",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[6*0 - (-3)*0, (-3)*1 - (-3)*0, (-3)*0 - 6*1]",
+            "tex": "\\left[6 \\cdot 0 - \\left(-3\\right) \\cdot 0, \\left(-3\\right) \\cdot 1 - \\left(-3\\right) \\cdot 0, \\left(-3\\right) \\cdot 0 - 6 \\cdot 1\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, 3sqrt(5) ≈ 6.7082, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "sphere(2*(x^2+y^2+z^2)+(-8)*x+(9)*y+(-3)*z = 30)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(2 \\left(x^{2} + y^{2} + z^{2}\\right) + \\left(-8\\right)x + 9y + \\left(-3\\right)z = 30\\right)",
+        "text": "(x - 2)^2 + (y + 9/4)^2 + (z - 3/4)^2 = 197/8",
+        "tex": "\\left(x - 2\\right)^{2} + \\left(y + \\frac{9}{4}\\right)^{2} + \\left(z - \\frac{3}{4}\\right)^{2} = \\frac{197}{8}",
+        "steps": [
+          {
+            "say": "Divide by 2.",
+            "text": "x^2 + y^2 + z^2 - 4x + 9y/2 - 3z/2 = 15",
+            "tex": "x^{2} + y^{2} + z^{2} - 4x + \\frac{9y}{2} - \\frac{3z}{2} = 15"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 - 4x = (x - 2)^2 - 4",
+            "tex": "x^{2} - 4x = \\left(x - 2\\right)^{2} - 4"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 + 9y/2 = (y + 9/4)^2 - 81/16",
+            "tex": "y^{2} + \\frac{9y}{2} = \\left(y + \\frac{9}{4}\\right)^{2} - \\frac{81}{16}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 - 3z/2 = (z - 3/4)^2 - 9/16",
+            "tex": "z^{2} - \\frac{3z}{2} = \\left(z - \\frac{3}{4}\\right)^{2} - \\frac{9}{16}"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x - 2)^2 + (y + 9/4)^2 + (z - 3/4)^2 = 197/8",
+            "tex": "\\left(x - 2\\right)^{2} + \\left(y + \\frac{9}{4}\\right)^{2} + \\left(z - \\frac{3}{4}\\right)^{2} = \\frac{197}{8}"
+          }
+        ],
+        "note": "A sphere with the center (2, -9/4, 3/4) and the radius sqrt(394)/4.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(2, -9/4, 3/4)"
+            ],
+            [
+              "radius",
+              "sqrt(394)/4 ≈ 4.9624"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere((7, -2, -8/2), 2)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(\\left(7, -2, -\\frac{8}{2}\\right), 2\\right)",
+        "text": "(x - 7)^2 + (y + 2)^2 + (z + 4)^2 = 4",
+        "tex": "\\left(x - 7\\right)^{2} + \\left(y + 2\\right)^{2} + \\left(z + 4\\right)^{2} = 4",
+        "steps": [
+          {
+            "say": "Every point is as far from the center as the radius. Square the distance."
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 3t^3, y = sqrt(t+3))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3t^{3}, y = \\sqrt{t + 3}\\right)",
+        "text": "y = sqrt(cbrt(9)*cbrt(x)/3 + 3)",
+        "tex": "y = \\sqrt{\\frac{\\sqrt[3]{9} \\cdot \\sqrt[3]{x}}{3} + 3}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = cbrt(9)*cbrt(x)/3",
+            "tex": "t = \\frac{\\sqrt[3]{9} \\cdot \\sqrt[3]{x}}{3}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = sqrt(cbrt(9)*cbrt(x)/3 + 3)",
+            "tex": "y = \\sqrt{\\frac{\\sqrt[3]{9} \\cdot \\sqrt[3]{x}}{3} + 3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = sqrt(t+3), y = -3e^(-t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\sqrt{t + 3}, y = -3e^{-t}\\right)",
+        "text": "y = -3e^(3 - x^2)",
+        "tex": "y = -3e^{3 - x^{2}}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x^2 - 3",
+            "tex": "t = x^{2} - 3"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -3e^(3 - x^2)",
+            "tex": "y = -3e^{3 - x^{2}}"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = 7t^3, y = 6t^2-1t-7)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 7t^{3}, y = 6t^{2} - 1t - 7\\right)",
+        "text": "y = 6cbrt(7)*cbrt(x^2)/7 - cbrt(49)*cbrt(x)/7 - 7",
+        "tex": "y = \\frac{6 \\sqrt[3]{7} \\cdot \\sqrt[3]{x^{2}}}{7} - \\frac{\\sqrt[3]{49} \\cdot \\sqrt[3]{x}}{7} - 7",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = cbrt(49)*cbrt(x)/7",
+            "tex": "t = \\frac{\\sqrt[3]{49} \\cdot \\sqrt[3]{x}}{7}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 6cbrt(7)*cbrt(x^2)/7 - cbrt(49)*cbrt(x)/7 - 7",
+            "tex": "y = \\frac{6 \\sqrt[3]{7} \\cdot \\sqrt[3]{x^{2}}}{7} - \\frac{\\sqrt[3]{49} \\cdot \\sqrt[3]{x}}{7} - 7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sphere((-7, 3/2, 2/3), 4)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(\\left(-7, \\frac{3}{2}, \\frac{2}{3}\\right), 4\\right)",
+        "text": "(x + 7)^2 + (y - 3/2)^2 + (z - 2/3)^2 = 16",
+        "tex": "\\left(x + 7\\right)^{2} + \\left(y - \\frac{3}{2}\\right)^{2} + \\left(z - \\frac{2}{3}\\right)^{2} = 16",
+        "steps": [
+          {
+            "say": "Every point is as far from the center as the radius. Square the distance."
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((6/1, 5), (-7)*x+(2)*y = -2)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(\\frac{6}{1}, 5\\right), \\left(-7\\right)x + 2y = -2\\right)",
+        "text": "30sqrt(53)/53",
+        "tex": "\\frac{30 \\sqrt{53}}{53}",
+        "decimal": "4.120816918",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "-30",
+            "tex": "-30"
+          },
+          {
+            "say": "Divide by the length of the arrow [-7, 2], which is perpendicular to the line.",
+            "text": "abs(-30)/sqrt(53)",
+            "tex": "\\frac{\\left|-30\\right|}{\\sqrt{53}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = sqrt(t+3), y = 5t^3)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\sqrt{t + 3}, y = 5t^{3}\\right)",
+        "text": "y = 5(x^2 - 3)^3",
+        "tex": "y = 5 \\left(x^{2} - 3\\right)^{3}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x^2 - 3",
+            "tex": "t = x^{2} - 3"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 5(x^2 - 3)^3",
+            "tex": "y = 5 \\left(x^{2} - 3\\right)^{3}"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "sphere(3*(x^2+y^2+z^2)+(2)*x+(4)*y+(-3)*z = 19)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(3 \\left(x^{2} + y^{2} + z^{2}\\right) + 2x + 4y + \\left(-3\\right)z = 19\\right)",
+        "text": "(x + 1/3)^2 + (y + 2/3)^2 + (z - 1/2)^2 = 257/36",
+        "tex": "\\left(x + \\frac{1}{3}\\right)^{2} + \\left(y + \\frac{2}{3}\\right)^{2} + \\left(z - \\frac{1}{2}\\right)^{2} = \\frac{257}{36}",
+        "steps": [
+          {
+            "say": "Divide by 3.",
+            "text": "x^2 + y^2 + z^2 + 2x/3 + 4y/3 - z = 19/3",
+            "tex": "x^{2} + y^{2} + z^{2} + \\frac{2x}{3} + \\frac{4y}{3} - z = \\frac{19}{3}"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 + 2x/3 = (x + 1/3)^2 - 1/9",
+            "tex": "x^{2} + \\frac{2x}{3} = \\left(x + \\frac{1}{3}\\right)^{2} - \\frac{1}{9}"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 + 4y/3 = (y + 2/3)^2 - 4/9",
+            "tex": "y^{2} + \\frac{4y}{3} = \\left(y + \\frac{2}{3}\\right)^{2} - \\frac{4}{9}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 - z = (z - 1/2)^2 - 1/4",
+            "tex": "z^{2} - z = \\left(z - \\frac{1}{2}\\right)^{2} - \\frac{1}{4}"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x + 1/3)^2 + (y + 2/3)^2 + (z - 1/2)^2 = 257/36",
+            "tex": "\\left(x + \\frac{1}{3}\\right)^{2} + \\left(y + \\frac{2}{3}\\right)^{2} + \\left(z - \\frac{1}{2}\\right)^{2} = \\frac{257}{36}"
+          }
+        ],
+        "note": "A sphere with the center (-1/3, -2/3, 1/2) and the radius sqrt(257)/6.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(-1/3, -2/3, 1/2)"
+            ],
+            [
+              "radius",
+              "sqrt(257)/6 ≈ 2.6719"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cross([-4, -8, 2], [-9/4, 5, 6])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[-4, -8, 2\\right], \\left[-\\frac{9}{4}, 5, 6\\right]\\right)",
+        "text": "[-58, 39/2, -38]",
+        "tex": "\\left[-58, \\frac{39}{2}, -38\\right]",
+        "decimal": "-58, 19.5, -38",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[(-8)*6 - 2*5, 2(-9/4) - (-4)*6, (-4)*5 - (-8)(-9/4)]",
+            "tex": "\\left[\\left(-8\\right) \\cdot 6 - 2 \\cdot 5, 2 \\left(-\\frac{9}{4}\\right) - \\left(-4\\right) \\cdot 6, \\left(-4\\right) \\cdot 5 - \\left(-8\\right) \\left(-\\frac{9}{4}\\right)\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, sqrt(20753)/2 ≈ 72.03, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "dist((1, 4), (2)*x+(-9)*y = -2)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(1, 4\\right), 2x + \\left(-9\\right)y = -2\\right)",
+        "text": "32sqrt(85)/85",
+        "tex": "\\frac{32 \\sqrt{85}}{85}",
+        "decimal": "3.470887325",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "-32",
+            "tex": "-32"
+          },
+          {
+            "say": "Divide by the length of the arrow [2, -9], which is perpendicular to the line.",
+            "text": "abs(-32)/sqrt(85)",
+            "tex": "\\frac{\\left|-32\\right|}{\\sqrt{85}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((9, 3/4, 7), (6)*x+(-8)*y+(-3)*z = -3)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(9, \\frac{3}{4}, 7\\right), 6x + \\left(-8\\right)y + \\left(-3\\right)z = -3\\right)",
+        "text": "30sqrt(109)/109",
+        "tex": "\\frac{30 \\sqrt{109}}{109}",
+        "decimal": "2.873478856",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "30",
+            "tex": "30"
+          },
+          {
+            "say": "Divide by the length of the arrow [6, -8, -3], which is perpendicular to the plane.",
+            "text": "abs(30)/sqrt(109)",
+            "tex": "\\frac{\\left|30\\right|}{\\sqrt{109}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 6-6cos(3t), y = -5+1sin(1t))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = 5e^(-t), y = 6t^2-2)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 5e^{-t}, y = 6t^{2} - 2\\right)",
+        "text": "y = 6ln(5/x)^2 - 2",
+        "tex": "y = 6 \\ln^{2}\\left(\\frac{5}{x}\\right) - 2",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln(5/x)",
+            "tex": "t = \\ln\\left(\\frac{5}{x}\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 6ln(5/x)^2 - 2",
+            "tex": "y = 6 \\ln^{2}\\left(\\frac{5}{x}\\right) - 2"
+          }
+        ],
+        "note": "x is always above 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "plane((-6/1, -3, -5/2), (-6/1, 5, 5/1), (-6/1, 8, -4))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-\\frac{6}{1}, -3, -\\frac{5}{2}\\right), \\left(-\\frac{6}{1}, 5, \\frac{5}{1}\\right), \\left(-\\frac{6}{1}, 8, -4\\right)\\right)",
+        "text": "x = -6",
+        "tex": "x = -6",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [0, 8, 15/2] and [0, 11, -3/2]. Their cross product is perpendicular to the plane.",
+            "text": "[-189/2, 0, 0]",
+            "tex": "\\left[-\\frac{189}{2}, 0, 0\\right]"
+          },
+          {
+            "say": "Only its direction counts, so it can be shorter.",
+            "text": "[1, 0, 0]",
+            "tex": "\\left[1, 0, 0\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-6, -3, -5/2) for the right side.",
+            "text": "x = -6",
+            "tex": "x = -6"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[1, 0, 0]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-6, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "never"
+            ],
+            [
+              "cuts the z-axis",
+              "never"
+            ],
+            [
+              "from the origin",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 7e^(1t)+2, y = -8e^(-t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 7e^{1t} + 2, y = -8e^{-t}\\right)",
+        "text": "y = -56/(x - 2)",
+        "tex": "y = -\\frac{56}{x - 2}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln((x - 2)/7)",
+            "tex": "t = \\ln\\left(\\frac{x - 2}{7}\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -56/(x - 2)",
+            "tex": "y = -\\frac{56}{x - 2}"
+          }
+        ],
+        "note": "x is always above 2, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "plane((-1/3, 5, 0), (0, -8/3, -6))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-\\frac{1}{3}, 5, 0\\right), \\left(0, -\\frac{8}{3}, -6\\right)\\right)",
+        "text": "-8y/3 - 6z = -40/3",
+        "tex": "-\\frac{8y}{3} - 6z = -\\frac{40}{3}",
+        "steps": [
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-1/3, 5, 0) for the right side.",
+            "text": "-8y/3 - 6z = -40/3",
+            "tex": "-\\frac{8y}{3} - 6z = -\\frac{40}{3}"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[0, -8/3, -6]"
+            ],
+            [
+              "cuts the x-axis",
+              "never"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 5, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 20/9)"
+            ],
+            [
+              "from the origin",
+              "20sqrt(97)/97 ≈ 2.0307"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = -3t^2+6t-9, y = 2t^2-7t-6)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "dist((-2/1, 7/4), (9)*x+(9)*y = -4)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(-\\frac{2}{1}, \\frac{7}{4}\\right), 9x + 9y = -4\\right)",
+        "text": "7sqrt(2)/72",
+        "tex": "\\frac{7 \\sqrt{2}}{72}",
+        "decimal": "0.1374929852",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "7/4",
+            "tex": "\\frac{7}{4}"
+          },
+          {
+            "say": "Divide by the length of the arrow [9, 9], which is perpendicular to the line.",
+            "text": "abs(7/4)/(9sqrt(2))",
+            "tex": "\\frac{\\left|\\frac{7}{4}\\right|}{9 \\sqrt{2}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "area((7, 1/3, -5), (9, 1, 3/4), (2/1, 9, 3))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(7, \\frac{1}{3}, -5\\right), \\left(9, 1, \\frac{3}{4}\\right), \\left(\\frac{2}{1}, 9, 3\\right)\\right)",
+        "text": "sqrt(635029)/24",
+        "tex": "\\frac{\\sqrt{635029}}{24}",
+        "decimal": "33.20362786",
+        "steps": [
+          {
+            "say": "Two sides are the arrows [2, 2/3, 23/4] and [-5, 26/3, 8]. This is their cross product.",
+            "text": "[-89/2, -179/4, 62/3]",
+            "tex": "\\left[-\\frac{89}{2}, -\\frac{179}{4}, \\frac{62}{3}\\right]"
+          },
+          {
+            "say": "Its length is the area of the parallelogram. The triangle is half of it.",
+            "text": "sqrt(635029)/12/2",
+            "tex": "\\frac{\\frac{\\sqrt{635029}}{12}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 4-4t, y = -6t^2-7t+3)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 4 - 4t, y = -6t^{2} - 7t + 3\\right)",
+        "text": "y = -(x - 10)(3x - 8)/8",
+        "tex": "y = -\\frac{\\left(x - 10\\right) \\left(3x - 8\\right)}{8}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = 1 - x/4",
+            "tex": "t = 1 - \\frac{x}{4}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -(x - 10)(3x - 8)/8",
+            "tex": "y = -\\frac{\\left(x - 10\\right) \\left(3x - 8\\right)}{8}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "plane((-3, -1/2, -9/4), (-2/4, 2, -8))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-3, -\\frac{1}{2}, -\\frac{9}{4}\\right), \\left(-\\frac{2}{4}, 2, -8\\right)\\right)",
+        "text": "-x/2 + 2y - 8z = 37/2",
+        "tex": "-\\frac{x}{2} + 2y - 8z = \\frac{37}{2}",
+        "steps": [
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-3, -1/2, -9/4) for the right side.",
+            "text": "-x/2 + 2y - 8z = 37/2",
+            "tex": "-\\frac{x}{2} + 2y - 8z = \\frac{37}{2}"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[-1/2, 2, -8]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-37, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 37/4, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -37/16)"
+            ],
+            [
+              "from the origin",
+              "37sqrt(273)/273 ≈ 2.2393"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(3*(x^2+y^2+z^2)+(8)*x+(3)*y+(7)*z = 33)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(3 \\left(x^{2} + y^{2} + z^{2}\\right) + 8x + 3y + 7z = 33\\right)",
+        "text": "(x + 4/3)^2 + (y + 1/2)^2 + (z + 7/6)^2 = 259/18",
+        "tex": "\\left(x + \\frac{4}{3}\\right)^{2} + \\left(y + \\frac{1}{2}\\right)^{2} + \\left(z + \\frac{7}{6}\\right)^{2} = \\frac{259}{18}",
+        "steps": [
+          {
+            "say": "Divide by 3.",
+            "text": "x^2 + y^2 + z^2 + 8x/3 + y + 7z/3 = 11",
+            "tex": "x^{2} + y^{2} + z^{2} + \\frac{8x}{3} + y + \\frac{7z}{3} = 11"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 + 8x/3 = (x + 4/3)^2 - 16/9",
+            "tex": "x^{2} + \\frac{8x}{3} = \\left(x + \\frac{4}{3}\\right)^{2} - \\frac{16}{9}"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 + y = (y + 1/2)^2 - 1/4",
+            "tex": "y^{2} + y = \\left(y + \\frac{1}{2}\\right)^{2} - \\frac{1}{4}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 7z/3 = (z + 7/6)^2 - 49/36",
+            "tex": "z^{2} + \\frac{7z}{3} = \\left(z + \\frac{7}{6}\\right)^{2} - \\frac{49}{36}"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x + 4/3)^2 + (y + 1/2)^2 + (z + 7/6)^2 = 259/18",
+            "tex": "\\left(x + \\frac{4}{3}\\right)^{2} + \\left(y + \\frac{1}{2}\\right)^{2} + \\left(z + \\frac{7}{6}\\right)^{2} = \\frac{259}{18}"
+          }
+        ],
+        "note": "A sphere with the center (-4/3, -1/2, -7/6) and the radius sqrt(518)/6.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(-4/3, -1/2, -7/6)"
+            ],
+            [
+              "radius",
+              "sqrt(518)/6 ≈ 3.7933"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((-6)*x+(-5)*y+(6)*z = -1)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-6\\right)x + \\left(-5\\right)y + 6z = -1\\right)",
+        "text": "-6x - 5y + 6z = -1",
+        "tex": "-6x - 5y + 6z = -1",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[-6, -5, 6]",
+            "tex": "\\left[-6, -5, 6\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[-6, -5, 6]"
+            ],
+            [
+              "cuts the x-axis",
+              "(1/6, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 1/5, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -1/6)"
+            ],
+            [
+              "from the origin",
+              "sqrt(97)/97 ≈ 0.10153"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((8)*x+(-6)*y+(5)*z = -3)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(8x + \\left(-6\\right)y + 5z = -3\\right)",
+        "text": "8x - 6y + 5z = -3",
+        "tex": "8x - 6y + 5z = -3",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[8, -6, 5]",
+            "tex": "\\left[8, -6, 5\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[8, -6, 5]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-3/8, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 1/2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -3/5)"
+            ],
+            [
+              "from the origin",
+              "3sqrt(5)/25 ≈ 0.26833"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((-7/4, -1, -2), (-2, -4/2, -4), (-5, 9, -4))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-\\frac{7}{4}, -1, -2\\right), \\left(-2, -\\frac{4}{2}, -4\\right), \\left(-5, 9, -4\\right)\\right)",
+        "text": "88x + 24y - 23z = -132",
+        "tex": "88x + 24y - 23z = -132",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [-1/4, -1, -2] and [-13/4, 10, -2]. Their cross product is perpendicular to the plane.",
+            "text": "[22, 6, -23/4]",
+            "tex": "\\left[22, 6, -\\frac{23}{4}\\right]"
+          },
+          {
+            "say": "Only its direction counts, so it can be shorter.",
+            "text": "[88, 24, -23]",
+            "tex": "\\left[88, 24, -23\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-7/4, -1, -2) for the right side.",
+            "text": "88x + 24y - 23z = -132",
+            "tex": "88x + 24y - 23z = -132"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[88, 24, -23]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-3/2, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -11/2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 132/23)"
+            ],
+            [
+              "from the origin",
+              "132sqrt(8849)/8849 ≈ 1.4032"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((3, -8, 6), (2/4, -5, -1/2), (-2, -3, -4/4))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(3, -8, 6\\right), \\left(\\frac{2}{4}, -5, -\\frac{1}{2}\\right), \\left(-2, -3, -\\frac{4}{4}\\right)\\right)",
+        "text": "23x + 30y + 5z = -141",
+        "tex": "23x + 30y + 5z = -141",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [-5/2, 3, -13/2] and [-5, 5, -7]. Their cross product is perpendicular to the plane.",
+            "text": "[23/2, 15, 5/2]",
+            "tex": "\\left[\\frac{23}{2}, 15, \\frac{5}{2}\\right]"
+          },
+          {
+            "say": "Only its direction counts, so it can be shorter.",
+            "text": "[23, 30, 5]",
+            "tex": "\\left[23, 30, 5\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (3, -8, 6) for the right side.",
+            "text": "23x + 30y + 5z = -141",
+            "tex": "23x + 30y + 5z = -141"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[23, 30, 5]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-141/23, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -47/10, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -141/5)"
+            ],
+            [
+              "from the origin",
+              "141sqrt(1454)/1454 ≈ 3.6977"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((5, -5, -2), (5/3, -7, 7))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(5, -5, -2\\right), \\left(\\frac{5}{3}, -7, 7\\right)\\right)",
+        "text": "5x/3 - 7y + 7z = 88/3",
+        "tex": "\\frac{5x}{3} - 7y + 7z = \\frac{88}{3}",
+        "steps": [
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (5, -5, -2) for the right side.",
+            "text": "5x/3 - 7y + 7z = 88/3",
+            "tex": "\\frac{5x}{3} - 7y + 7z = \\frac{88}{3}"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[5/3, -7, 7]"
+            ],
+            [
+              "cuts the x-axis",
+              "(88/5, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -88/21, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 88/21)"
+            ],
+            [
+              "from the origin",
+              "88sqrt(907)/907 ≈ 2.922"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((-8, 3, 4), (1, -3, -1), (1, 1, -8))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-8, 3, 4\\right), \\left(1, -3, -1\\right), \\left(1, 1, -8\\right)\\right)",
+        "text": "62x + 63y + 36z = -163",
+        "tex": "62x + 63y + 36z = -163",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [9, -6, -5] and [9, -2, -12]. Their cross product is perpendicular to the plane.",
+            "text": "[62, 63, 36]",
+            "tex": "\\left[62, 63, 36\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-8, 3, 4) for the right side.",
+            "text": "62x + 63y + 36z = -163",
+            "tex": "62x + 63y + 36z = -163"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[62, 63, 36]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-163/62, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -163/63, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -163/36)"
+            ],
+            [
+              "from the origin",
+              "163sqrt(9109)/9109 ≈ 1.7079"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "area((6/3, -2/4, 6), (-1, 7/2, -6), (-3, -7, 2))",
+      "result": {
+        "typed": "\\operatorname{area}\\left(\\left(\\frac{6}{3}, -\\frac{2}{4}, 6\\right), \\left(-1, \\frac{7}{2}, -6\\right), \\left(-3, -7, 2\\right)\\right)",
+        "text": "sqrt(50801)/4",
+        "tex": "\\frac{\\sqrt{50801}}{4}",
+        "decimal": "56.34769294",
+        "steps": [
+          {
+            "say": "Two sides are the arrows [-3, 4, -12] and [-5, -13/2, -4]. This is their cross product.",
+            "text": "[-94, 48, 79/2]",
+            "tex": "\\left[-94, 48, \\frac{79}{2}\\right]"
+          },
+          {
+            "say": "Its length is the area of the parallelogram. The triangle is half of it.",
+            "text": "sqrt(50801)/2/2",
+            "tex": "\\frac{\\frac{\\sqrt{50801}}{2}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((-7/4, -9/2), (-3)*x+(-6)*y = 5)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(-\\frac{7}{4}, -\\frac{9}{2}\\right), \\left(-3\\right)x + \\left(-6\\right)y = 5\\right)",
+        "text": "109sqrt(5)/60",
+        "tex": "\\frac{109 \\sqrt{5}}{60}",
+        "decimal": "4.062190159",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "109/4",
+            "tex": "\\frac{109}{4}"
+          },
+          {
+            "say": "Divide by the length of the arrow [-3, -6], which is perpendicular to the line.",
+            "text": "abs(109/4)/(3sqrt(5))",
+            "tex": "\\frac{\\left|\\frac{109}{4}\\right|}{3 \\sqrt{5}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "dist((4, 8/2, 0), (4)*x+(4)*y+(-3)*z = -6)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(4, \\frac{8}{2}, 0\\right), 4x + 4y + \\left(-3\\right)z = -6\\right)",
+        "text": "38sqrt(41)/41",
+        "tex": "\\frac{38 \\sqrt{41}}{41}",
+        "decimal": "5.934602952",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "38",
+            "tex": "38"
+          },
+          {
+            "say": "Divide by the length of the arrow [4, 4, -3], which is perpendicular to the plane.",
+            "text": "abs(38)/sqrt(41)",
+            "tex": "\\frac{\\left|38\\right|}{\\sqrt{41}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 9e^(-t), y = sqrt(t+0))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 9e^{-t}, y = \\sqrt{t + 0}\\right)",
+        "text": "y = sqrt(ln(9/x))",
+        "tex": "y = \\sqrt{\\ln\\left(\\frac{9}{x}\\right)}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln(9/x)",
+            "tex": "t = \\ln\\left(\\frac{9}{x}\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = sqrt(ln(9/x))",
+            "tex": "y = \\sqrt{\\ln\\left(\\frac{9}{x}\\right)}"
+          }
+        ],
+        "note": "x is always above 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "plane((7)*x+(3)*y+(-6)*z = 0)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(7x + 3y + \\left(-6\\right)z = 0\\right)",
+        "text": "7x + 3y - 6z = 0",
+        "tex": "7x + 3y - 6z = 0",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[7, 3, -6]",
+            "tex": "\\left[7, 3, -6\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[7, 3, -6]"
+            ],
+            [
+              "cuts the x-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 0)"
+            ],
+            [
+              "from the origin",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "plane((-4/2, 6/1, -7), (-1, 6, 5/2))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-\\frac{4}{2}, \\frac{6}{1}, -7\\right), \\left(-1, 6, \\frac{5}{2}\\right)\\right)",
+        "text": "-x + 6y + 5z/2 = 41/2",
+        "tex": "-x + 6y + \\frac{5z}{2} = \\frac{41}{2}",
+        "steps": [
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (-2, 6, -7) for the right side.",
+            "text": "-x + 6y + 5z/2 = 41/2",
+            "tex": "-x + 6y + \\frac{5z}{2} = \\frac{41}{2}"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[-1, 6, 5/2]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-41/2, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 41/12, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 41/5)"
+            ],
+            [
+              "from the origin",
+              "41sqrt(173)/173 ≈ 3.1172"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = sqrt(t+0), y = -6e^(-t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\sqrt{t + 0}, y = -6e^{-t}\\right)",
+        "text": "y = -6/e^(x^2)",
+        "tex": "y = -\\frac{6}{e^{x^{2}}}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x^2",
+            "tex": "t = x^{2}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -6/e^(x^2)",
+            "tex": "y = -\\frac{6}{e^{x^{2}}}"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "plane((-9)*x+(5)*y+(3)*z = 5)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-9\\right)x + 5y + 3z = 5\\right)",
+        "text": "-9x + 5y + 3z = 5",
+        "tex": "-9x + 5y + 3z = 5",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[-9, 5, 3]",
+            "tex": "\\left[-9, 5, 3\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[-9, 5, 3]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-5/9, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 1, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 5/3)"
+            ],
+            [
+              "from the origin",
+              "sqrt(115)/23 ≈ 0.46625"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "line((-6/2, 8, -8), (-4, -8, 1))",
+      "result": {
+        "typed": "\\operatorname{line}\\left(\\left(-\\frac{6}{2}, 8, -8\\right), \\left(-4, -8, 1\\right)\\right)",
+        "text": "x = -t - 3, y = 8 - 16t, z = 9t - 8",
+        "tex": "x = -t - 3,\\; y = 8 - 16t,\\; z = 9t - 8",
+        "steps": [
+          {
+            "say": "Subtract the points. This arrow leads from the first one to the second one.",
+            "text": "[-1, -16, 9]",
+            "tex": "\\left[-1, -16, 9\\right]"
+          },
+          {
+            "say": "Start at the first point, and go t times along the arrow."
+          }
+        ],
+        "note": "At t = 0 you are at the first point, and at t = 1 at the second one."
+      }
+    },
+    {
+      "line": "eliminate(x = sqrt(t+1), y = -5e^(-t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = \\sqrt{t + 1}, y = -5e^{-t}\\right)",
+        "text": "y = -5e^(1 - x^2)",
+        "tex": "y = -5e^{1 - x^{2}}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = x^2 - 1",
+            "tex": "t = x^{2} - 1"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -5e^(1 - x^2)",
+            "tex": "y = -5e^{1 - x^{2}}"
+          }
+        ],
+        "note": "x is never below 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "sphere((8/1, 1/2, -4), 8)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(\\left(\\frac{8}{1}, \\frac{1}{2}, -4\\right), 8\\right)",
+        "text": "(x - 8)^2 + (y - 1/2)^2 + (z + 4)^2 = 64",
+        "tex": "\\left(x - 8\\right)^{2} + \\left(y - \\frac{1}{2}\\right)^{2} + \\left(z + 4\\right)^{2} = 64",
+        "steps": [
+          {
+            "say": "Every point is as far from the center as the radius. Square the distance."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sphere((6/2, -9, -2), 5)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(\\left(\\frac{6}{2}, -9, -2\\right), 5\\right)",
+        "text": "(x - 3)^2 + (y + 9)^2 + (z + 2)^2 = 25",
+        "tex": "\\left(x - 3\\right)^{2} + \\left(y + 9\\right)^{2} + \\left(z + 2\\right)^{2} = 25",
+        "steps": [
+          {
+            "say": "Every point is as far from the center as the radius. Square the distance."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sphere(1*(x^2+y^2+z^2)+(1)*x+(-7)*y+(8)*z = 5)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(1 \\left(x^{2} + y^{2} + z^{2}\\right) + 1x + \\left(-7\\right)y + 8z = 5\\right)",
+        "text": "(x + 1/2)^2 + (y - 7/2)^2 + (z + 4)^2 = 67/2",
+        "tex": "\\left(x + \\frac{1}{2}\\right)^{2} + \\left(y - \\frac{7}{2}\\right)^{2} + \\left(z + 4\\right)^{2} = \\frac{67}{2}",
+        "steps": [
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 + x = (x + 1/2)^2 - 1/4",
+            "tex": "x^{2} + x = \\left(x + \\frac{1}{2}\\right)^{2} - \\frac{1}{4}"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 - 7y = (y - 7/2)^2 - 49/4",
+            "tex": "y^{2} - 7y = \\left(y - \\frac{7}{2}\\right)^{2} - \\frac{49}{4}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 8z = (z + 4)^2 - 16",
+            "tex": "z^{2} + 8z = \\left(z + 4\\right)^{2} - 16"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x + 1/2)^2 + (y - 7/2)^2 + (z + 4)^2 = 67/2",
+            "tex": "\\left(x + \\frac{1}{2}\\right)^{2} + \\left(y - \\frac{7}{2}\\right)^{2} + \\left(z + 4\\right)^{2} = \\frac{67}{2}"
+          }
+        ],
+        "note": "A sphere with the center (-1/2, 7/2, -4) and the radius sqrt(134)/2.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(-1/2, 7/2, -4)"
+            ],
+            [
+              "radius",
+              "sqrt(134)/2 ≈ 5.7879"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "sphere(3*(x^2+y^2+z^2)+(1)*x+(-8)*y+(2)*z = 9)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(3 \\left(x^{2} + y^{2} + z^{2}\\right) + 1x + \\left(-8\\right)y + 2z = 9\\right)",
+        "text": "(x + 1/6)^2 + (y - 4/3)^2 + (z + 1/3)^2 = 59/12",
+        "tex": "\\left(x + \\frac{1}{6}\\right)^{2} + \\left(y - \\frac{4}{3}\\right)^{2} + \\left(z + \\frac{1}{3}\\right)^{2} = \\frac{59}{12}",
+        "steps": [
+          {
+            "say": "Divide by 3.",
+            "text": "x^2 + y^2 + z^2 + x/3 - 8y/3 + 2z/3 = 3",
+            "tex": "x^{2} + y^{2} + z^{2} + \\frac{x}{3} - \\frac{8y}{3} + \\frac{2z}{3} = 3"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 + x/3 = (x + 1/6)^2 - 1/36",
+            "tex": "x^{2} + \\frac{x}{3} = \\left(x + \\frac{1}{6}\\right)^{2} - \\frac{1}{36}"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 - 8y/3 = (y - 4/3)^2 - 16/9",
+            "tex": "y^{2} - \\frac{8y}{3} = \\left(y - \\frac{4}{3}\\right)^{2} - \\frac{16}{9}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 2z/3 = (z + 1/3)^2 - 1/9",
+            "tex": "z^{2} + \\frac{2z}{3} = \\left(z + \\frac{1}{3}\\right)^{2} - \\frac{1}{9}"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x + 1/6)^2 + (y - 4/3)^2 + (z + 1/3)^2 = 59/12",
+            "tex": "\\left(x + \\frac{1}{6}\\right)^{2} + \\left(y - \\frac{4}{3}\\right)^{2} + \\left(z + \\frac{1}{3}\\right)^{2} = \\frac{59}{12}"
+          }
+        ],
+        "note": "A sphere with the center (-1/6, 4/3, -1/3) and the radius sqrt(177)/6.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(-1/6, 4/3, -1/3)"
+            ],
+            [
+              "radius",
+              "sqrt(177)/6 ≈ 2.2174"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dist((-3, 7/2), (2)*x+(0)*y = 3)",
+      "result": {
+        "typed": "\\operatorname{dist}\\left(\\left(-3, \\frac{7}{2}\\right), 2x + 0y = 3\\right)",
+        "text": "9/2",
+        "tex": "\\frac{9}{2}",
+        "decimal": "4.5",
+        "steps": [
+          {
+            "say": "Put the point into the equation, left side minus right side.",
+            "text": "-9",
+            "tex": "-9"
+          },
+          {
+            "say": "Divide by the length of the arrow [2, 0], which is perpendicular to the line.",
+            "text": "abs(-9)/2",
+            "tex": "\\frac{\\left|-9\\right|}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cross([7, 5, 5], [-9, -9/4, -7])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[7, 5, 5\\right], \\left[-9, -\\frac{9}{4}, -7\\right]\\right)",
+        "text": "[-95/4, 4, 117/4]",
+        "tex": "\\left[-\\frac{95}{4}, 4, \\frac{117}{4}\\right]",
+        "decimal": "-23.75, 4, 29.25",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[5(-7) - 5(-9/4), 5(-9) - 7(-7), 7(-9/4) - 5(-9)]",
+            "tex": "\\left[5 \\left(-7\\right) - 5 \\left(-\\frac{9}{4}\\right), 5 \\left(-9\\right) - 7 \\left(-7\\right), 7 \\left(-\\frac{9}{4}\\right) - 5 \\left(-9\\right)\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, sqrt(22970)/4 ≈ 37.89, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "eliminate(x = -2t^2+3, y = -3t^2+6)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = -2t^{2} + 3, y = -3t^{2} + 6\\right)",
+        "text": "y = 3x/2 + 3/2",
+        "tex": "y = \\frac{3x}{2} + \\frac{3}{2}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = -sqrt(3/2 - x/2) or t = sqrt(3/2 - x/2)",
+            "tex": "t = -\\sqrt{\\frac{3}{2} - \\frac{x}{2}} \\text{ or } t = \\sqrt{\\frac{3}{2} - \\frac{x}{2}}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = 3x/2 + 3/2",
+            "tex": "y = \\frac{3x}{2} + \\frac{3}{2}"
+          }
+        ],
+        "note": "x is never above 3, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "sphere(3*(x^2+y^2+z^2)+(-4)*x+(7)*y+(7)*z = 13)",
+      "result": {
+        "typed": "\\operatorname{sphere}\\left(3 \\left(x^{2} + y^{2} + z^{2}\\right) + \\left(-4\\right)x + 7y + 7z = 13\\right)",
+        "text": "(x - 2/3)^2 + (y + 7/6)^2 + (z + 7/6)^2 = 15/2",
+        "tex": "\\left(x - \\frac{2}{3}\\right)^{2} + \\left(y + \\frac{7}{6}\\right)^{2} + \\left(z + \\frac{7}{6}\\right)^{2} = \\frac{15}{2}",
+        "steps": [
+          {
+            "say": "Divide by 3.",
+            "text": "x^2 + y^2 + z^2 - 4x/3 + 7y/3 + 7z/3 = 13/3",
+            "tex": "x^{2} + y^{2} + z^{2} - \\frac{4x}{3} + \\frac{7y}{3} + \\frac{7z}{3} = \\frac{13}{3}"
+          },
+          {
+            "say": "Complete the square for x.",
+            "text": "x^2 - 4x/3 = (x - 2/3)^2 - 4/9",
+            "tex": "x^{2} - \\frac{4x}{3} = \\left(x - \\frac{2}{3}\\right)^{2} - \\frac{4}{9}"
+          },
+          {
+            "say": "Complete the square for y.",
+            "text": "y^2 + 7y/3 = (y + 7/6)^2 - 49/36",
+            "tex": "y^{2} + \\frac{7y}{3} = \\left(y + \\frac{7}{6}\\right)^{2} - \\frac{49}{36}"
+          },
+          {
+            "say": "Complete the square for z.",
+            "text": "z^2 + 7z/3 = (z + 7/6)^2 - 49/36",
+            "tex": "z^{2} + \\frac{7z}{3} = \\left(z + \\frac{7}{6}\\right)^{2} - \\frac{49}{36}"
+          },
+          {
+            "say": "Bring the plain numbers to the other side.",
+            "text": "(x - 2/3)^2 + (y + 7/6)^2 + (z + 7/6)^2 = 15/2",
+            "tex": "\\left(x - \\frac{2}{3}\\right)^{2} + \\left(y + \\frac{7}{6}\\right)^{2} + \\left(z + \\frac{7}{6}\\right)^{2} = \\frac{15}{2}"
+          }
+        ],
+        "note": "A sphere with the center (2/3, -7/6, -7/6) and the radius sqrt(30)/2.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "center",
+              "(2/3, -7/6, -7/6)"
+            ],
+            [
+              "radius",
+              "sqrt(30)/2 ≈ 2.7386"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 6cos(t)-3sin(t), y = -1cos(t)+7sin(t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 6 \\cos\\left(t\\right) - 3 \\sin\\left(t\\right), y = -1 \\cos\\left(t\\right) + 7 \\sin\\left(t\\right)\\right)",
+        "text": "(50x^2 + 54x*y + 45y^2)/1521 = 1",
+        "tex": "\\frac{50x^{2} + 54x y + 45y^{2}}{1521} = 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = (7x + 3y)/39",
+            "tex": "\\cos\\left(t\\right) = \\frac{7x + 3y}{39}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = (x + 6y)/39",
+            "tex": "\\sin\\left(t\\right) = \\frac{x + 6y}{39}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "((7x + 3y)/39)^2 + ((x + 6y)/39)^2 = 1",
+            "tex": "\\left(\\frac{7x + 3y}{39}\\right)^{2} + \\left(\\frac{x + 6y}{39}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A turned ellipse."
+      }
+    },
+    {
+      "line": "eliminate(x = 5-3sin(3t), y = 3+7cos(1t))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (t^2 - 1, t^3 - t) for t in -2..2"
+      }
+    },
+    {
+      "line": "eliminate(x = 3e^(-t), y = -1e^(-t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 3e^{-t}, y = -1e^{-t}\\right)",
+        "text": "y = -x/3",
+        "tex": "y = -\\frac{x}{3}",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = ln(3/x)",
+            "tex": "t = \\ln\\left(\\frac{3}{x}\\right)"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = -x/3",
+            "tex": "y = -\\frac{x}{3}"
+          }
+        ],
+        "note": "x is always above 0, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = -7-3cos(2t), y = -6t^2+1)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = -7 - 3 \\cos\\left(2t\\right), y = -6t^{2} + 1\\right)",
+        "text": "x = -3cos(2sqrt(1/6 - y/6)) - 7",
+        "tex": "x = -3 \\cos\\left(2 \\sqrt{\\frac{1}{6} - \\frac{y}{6}}\\right) - 7",
+        "steps": [
+          {
+            "say": "Solve the equation for y for t.",
+            "text": "t = -sqrt(1/6 - y/6) or t = sqrt(1/6 - y/6)",
+            "tex": "t = -\\sqrt{\\frac{1}{6} - \\frac{y}{6}} \\text{ or } t = \\sqrt{\\frac{1}{6} - \\frac{y}{6}}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "x = -3cos(2sqrt(1/6 - y/6)) - 7",
+            "tex": "x = -3 \\cos\\left(2 \\sqrt{\\frac{1}{6} - \\frac{y}{6}}\\right) - 7"
+          }
+        ],
+        "note": "y is never above 1, so only this part of the curve is drawn."
+      }
+    },
+    {
+      "line": "eliminate(x = -1cos(t)-4sin(t), y = -1+5sin(1t))",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = -1 \\cos\\left(t\\right) - 4 \\sin\\left(t\\right), y = -1 + 5 \\sin\\left(1t\\right)\\right)",
+        "text": "(25x^2 + 40x*y + 17y^2 + 40x + 34y + 17)/25 = 1",
+        "tex": "\\frac{25x^{2} + 40x y + 17y^{2} + 40x + 34y + 17}{25} = 1",
+        "steps": [
+          {
+            "say": "Get the cosine on its own.",
+            "text": "cos(t) = -x - 4y/5 - 4/5",
+            "tex": "\\cos\\left(t\\right) = -x - \\frac{4y}{5} - \\frac{4}{5}"
+          },
+          {
+            "say": "Get the sine on its own.",
+            "text": "sin(t) = (y + 1)/5",
+            "tex": "\\sin\\left(t\\right) = \\frac{y + 1}{5}"
+          },
+          {
+            "say": "The squares of cosine and sine always add up to 1.",
+            "text": "(-x - 4y/5 - 4/5)^2 + ((y + 1)/5)^2 = 1",
+            "tex": "\\left(-x - \\frac{4y}{5} - \\frac{4}{5}\\right)^{2} + \\left(\\frac{y + 1}{5}\\right)^{2} = 1"
+          }
+        ],
+        "note": "A turned ellipse."
+      }
+    },
+    {
+      "line": "plane((9)*x+(5)*y+(3)*z = -4)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(9x + 5y + 3z = -4\\right)",
+        "text": "9x + 5y + 3z = -4",
+        "tex": "9x + 5y + 3z = -4",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[9, 5, 3]",
+            "tex": "\\left[9, 5, 3\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[9, 5, 3]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-4/9, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -4/5, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, -4/3)"
+            ],
+            [
+              "from the origin",
+              "4sqrt(115)/115 ≈ 0.373"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 1+7t, y = -8+7t)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 1 + 7t, y = -8 + 7t\\right)",
+        "text": "y = x - 9",
+        "tex": "y = x - 9",
+        "steps": [
+          {
+            "say": "Solve the equation for x for t.",
+            "text": "t = (x - 1)/7",
+            "tex": "t = \\frac{x - 1}{7}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "y = x - 9",
+            "tex": "y = x - 9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "eliminate(x = 1-1sin(2t), y = -7-9t)",
+      "result": {
+        "typed": "\\operatorname{eliminate}\\left(x = 1 - 1 \\sin\\left(2t\\right), y = -7 - 9t\\right)",
+        "text": "x = sin(2y/9 + 14/9) + 1",
+        "tex": "x = \\sin\\left(\\frac{2y}{9} + \\frac{14}{9}\\right) + 1",
+        "steps": [
+          {
+            "say": "Solve the equation for y for t.",
+            "text": "t = (-y - 7)/9",
+            "tex": "t = \\frac{-y - 7}{9}"
+          },
+          {
+            "say": "Put it into the other equation.",
+            "text": "x = sin(2y/9 + 14/9) + 1",
+            "tex": "x = \\sin\\left(\\frac{2y}{9} + \\frac{14}{9}\\right) + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "plane((-5)*x+(6)*y+(-7)*z = -9)",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(-5\\right)x + 6y + \\left(-7\\right)z = -9\\right)",
+        "text": "-5x + 6y - 7z = -9",
+        "tex": "-5x + 6y - 7z = -9",
+        "steps": [
+          {
+            "say": "The numbers in front of x, y and z are an arrow perpendicular to the plane.",
+            "text": "[-5, 6, -7]",
+            "tex": "\\left[-5, 6, -7\\right]"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[-5, 6, -7]"
+            ],
+            [
+              "cuts the x-axis",
+              "(9/5, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, -3/2, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 9/7)"
+            ],
+            [
+              "from the origin",
+              "9sqrt(110)/110 ≈ 0.85812"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cross([5, 6, 8/3], [9/3, 5, -5])",
+      "result": {
+        "typed": "\\operatorname{cross}\\left(\\left[5, 6, \\frac{8}{3}\\right], \\left[\\frac{9}{3}, 5, -5\\right]\\right)",
+        "text": "[-130/3, 33, 7]",
+        "tex": "\\left[-\\frac{130}{3}, 33, 7\\right]",
+        "decimal": "-43.33333333, 33, 7",
+        "steps": [
+          {
+            "say": "Each part leaves out its own row, and multiplies the other two crosswise.",
+            "text": "[6(-5) - (8/3)*5, (8/3)*3 - 5(-5), 5*5 - 6*3]",
+            "tex": "\\left[6 \\left(-5\\right) - \\frac{8}{3} \\cdot 5, \\frac{8}{3} \\cdot 3 - 5 \\left(-5\\right), 5 \\cdot 5 - 6 \\cdot 3\\right]"
+          }
+        ],
+        "note": "It is perpendicular to both. Its length, sqrt(27142)/3 ≈ 54.916, is the area of the parallelogram between them."
+      }
+    },
+    {
+      "line": "line((9, 1/3, -7/1), (6, 7/3, -2/4))",
+      "result": {
+        "typed": "\\operatorname{line}\\left(\\left(9, \\frac{1}{3}, -\\frac{7}{1}\\right), \\left(6, \\frac{7}{3}, -\\frac{2}{4}\\right)\\right)",
+        "text": "x = 9 - 3t, y = 2t + 1/3, z = 13t/2 - 7",
+        "tex": "x = 9 - 3t,\\; y = 2t + \\frac{1}{3},\\; z = \\frac{13t}{2} - 7",
+        "steps": [
+          {
+            "say": "Subtract the points. This arrow leads from the first one to the second one.",
+            "text": "[-3, 2, 13/2]",
+            "tex": "\\left[-3, 2, \\frac{13}{2}\\right]"
+          },
+          {
+            "say": "Start at the first point, and go t times along the arrow."
+          }
+        ],
+        "note": "At t = 0 you are at the first point, and at t = 1 at the second one."
+      }
+    },
+    {
+      "line": "plane((1/4, 6, -9), (-8/3, -3/3, 5/4), (8/2, 6, 6/2))",
+      "result": {
+        "typed": "\\operatorname{plane}\\left(\\left(\\frac{1}{4}, 6, -9\\right), \\left(-\\frac{8}{3}, -\\frac{3}{3}, \\frac{5}{4}\\right), \\left(\\frac{8}{2}, 6, \\frac{6}{2}\\right)\\right)",
+        "text": "1344x - 1175y - 420z = -2934",
+        "tex": "1344x - 1175y - 420z = -2934",
+        "steps": [
+          {
+            "say": "Two arrows in the plane are [-35/12, -7, 41/4] and [15/4, 0, 12]. Their cross product is perpendicular to the plane.",
+            "text": "[-84, 1175/16, 105/4]",
+            "tex": "\\left[-84, \\frac{1175}{16}, \\frac{105}{4}\\right]"
+          },
+          {
+            "say": "Only its direction counts, so it can be shorter.",
+            "text": "[1344, -1175, -420]",
+            "tex": "\\left[1344, -1175, -420\\right]"
+          },
+          {
+            "say": "The parts of this arrow are the numbers in front of x, y and z. Put in (1/4, 6, -9) for the right side.",
+            "text": "1344x - 1175y - 420z = -2934",
+            "tex": "1344x - 1175y - 420z = -2934"
+          }
+        ],
+        "note": "A plane.",
+        "table": {
+          "head": [
+            "part",
+            "value"
+          ],
+          "rows": [
+            [
+              "perpendicular",
+              "[1344, -1175, -420]"
+            ],
+            [
+              "cuts the x-axis",
+              "(-489/224, 0, 0)"
+            ],
+            [
+              "cuts the y-axis",
+              "(0, 2934/1175, 0)"
+            ],
+            [
+              "cuts the z-axis",
+              "(0, 0, 489/70)"
+            ],
+            [
+              "from the origin",
+              "2934sqrt(3363361)/3363361 ≈ 1.5998"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eliminate(x = 2+9sin(1t), y = 1-7sin(2t))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't get rid of the letter here.",
+        "hint": "Draw the curve in a graph instead: curve (cos(3t), sin(2t)) for t in 0..2pi"
       }
     }
   ],

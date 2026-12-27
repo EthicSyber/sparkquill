@@ -79,7 +79,7 @@ python scripts/make_fixtures.py       # after changing a validation rule (review
 | `web/offline.html`, `pages/offline.js`, `core/offline.js`, `ui/offline.js` | the Install and offline page, its words and sizes, and what every page does for the copy |
 | `web/app.webmanifest`, `web/assets/icons/` | the installed app. The icons are drawn from `favicon.svg` by `scripts/make_icons.mjs` |
 | `docpages.py`, `docs/`, `web/docs.html` | the guides and references on the site, one page per file in `PAGES` |
-| `mathkit/` | the math core: `syntax` (typing), `expr` (exact values), `algebra`, `calculus`, `matrix`, `numbers`, `trig`, `triangle`, `vectors`, `conics`, `series`, `tools` (`run`, one entry in `TOOLS` per tool), `answer` (marking), `tex` (LaTeX to MathML), `graph`; mirrored file by file in `web/assets/js/core/math/` (`tests/fixtures/math.json`) |
+| `mathkit/` | the math core: `syntax` (typing), `expr` (exact values), `algebra`, `calculus`, `matrix`, `numbers`, `trig`, `triangle`, `vectors`, `conics`, `space`, `series`, `tools` (`run`, one entry in `TOOLS` per tool), `answer` (marking), `tex` (LaTeX to MathML), `graph`; mirrored file by file in `web/assets/js/core/math/` (`tests/fixtures/math.json`) |
 | `core/mathkit.js`, `core/math/kit.js` | how schema, matching and text reach the math core without every page loading it: a page that shows questions imports `core/math/kit.js`. The quiz page loads it only for a deck that `usesMath`, or one the build hasn't checked |
 | `web/math.html`, `pages/math.js`, `core/math/plot.js` | the math tools page. `core/math/catalog.js` is **generated** from `mathkit/tools.py` |
 | `ui/graph.js`, `ui/mathpad.js` | graphs with sliders and points to drag; the buttons and the preview for typing math |

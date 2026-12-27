@@ -4,7 +4,7 @@ summary: "The last stop before calculus: the curves you get from a cone, motion 
 project: orbits, dishes, and the question what happens as you get closer
 school: Mathematics
 order: 104
-decks: [conic-sections]
+decks: [conic-sections, curves-and-space]
 quiz: precalculus-quiz
 tags: [precalculus]
 ---
@@ -18,15 +18,15 @@ As before, each lesson has one new idea and uses only what came before it. Every
 
 - **[Algebra from the ground up](/tracks/algebra)**, above all completing the square and quadratic equations.
 - **[Algebra 2 from the ground up](/tracks/algebra-2)**, unit 1 about functions, and the lessons about asymptotes.
-- **[Trigonometry from the ground up](/tracks/trigonometry)**. For unit 1, sine and cosine and the lessons about polar coordinates are enough.
+- **[Trigonometry from the ground up](/tracks/trigonometry)**. Unit 1 needs sine and cosine and the lessons about polar coordinates. Unit 2 needs the lessons about vectors, too.
 
 ## How to use it
 
 Draw every curve you meet, at least roughly. A center, two vertices and a few lines are enough, and you'll see many answers before you calculate them.
 
-The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet.
+The [math tools](/math) know the curves of this track. Type `conic(4x^2 + 9y^2 - 16x + 18y = 11)`, and you get the kind of curve, its center, its foci and everything else, with the steps. `solve(x^2 + y^2 = 25, x*y = 12)` finds where two curves meet. For unit 2 there are `eliminate(x = 2t + 1, y = t^2)`, `sphere`, `plane` and `cross`.
 
-After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run.
+After each lesson, take its quiz. [Endless conic sections](/decks/generate:conics) has new curves on every run, and [endless curves and space](/decks/generate:space) does the same for unit 2.
 
 ## The path
 
@@ -49,6 +49,24 @@ After each lesson, take its quiz. [Endless conic sections](/decks/generate:conic
 | PC12 | Two curves meet in up to four points |
 | PC13 | A term with xy is only a turned curve |
 
+### Unit 2: Curves that move, points in space
+
+| Lesson | The new idea |
+|---|---|
+| PC14 | Two formulas with a clock say where a point is |
+| PC15 | Without the clock, only the path is left |
+| PC16 | A start and an arrow make a line with a speed |
+| PC17 | Cosine and sine walk around a circle |
+| PC18 | A throw is a steady walk and a fall at once |
+| PC19 | Rolling plus turning makes loops |
+| PC20 | A third coordinate says how high |
+| PC21 | All points equally far from a center |
+| PC22 | Arrows work in space the way they do on paper |
+| PC23 | The cross product is perpendicular to both arrows |
+| PC24 | One perpendicular arrow fixes a whole plane |
+| PC25 | A line in space needs a clock |
+| PC26 | The dot product measures the shortest way |
+
 ### What comes next
 
-Unit 2 lets a point move along a curve and then leaves the plane for space. After that come matrices, and at the end limits, the door to calculus.
+Unit 3 solves systems with many letters and turns them into matrices. At the end come limits, the door to calculus.

@@ -35349,22 +35349,2262 @@
       "explanation": "Put the line into the circle. $`x = 5`$ and $`x = -12`$ solve the equation, and the line gives $`y = 12`$ for the positive one."
     },
     {
-      "id": "angle-letter-t-9e37cd6e",
+      "id": "space-where-t-9e37cd6e",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 3x - 18`$",
+      "prompt": "A point moves with $`x = 4 - 5t`$ and $`y = t^2 - 8`$. Where is it at $`t = -3`$? Answer as (x, y).",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "(19, 1)"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -3`$ into both formulas."
+    },
+    {
+      "id": "space-where-t-3c6f471f",
+      "type": "command",
+      "prompt": "A point moves with $`x = 6 + t`$ and $`y = t^2 - 2`$. Where is it at $`t = -3`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(3, 7)"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -3`$ into both formulas."
+    },
+    {
+      "id": "space-where-t-daa6c0d0",
+      "type": "command",
+      "prompt": "A point moves with $`x = 9 + t`$ and $`y = t^2 - 8`$. Where is it at $`t = -1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(8, -7)"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -1`$ into both formulas."
+    },
+    {
+      "id": "space-where-t-78de3a81",
+      "type": "command",
+      "prompt": "A point moves with $`x = -2 - 4t`$ and $`y = t^2 + 2`$. Where is it at $`t = -1`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -1`$ into both formulas."
+    },
+    {
+      "id": "space-where-c-9e37cd6e",
+      "type": "multiple-choice",
+      "prompt": "A point moves with $`x = 4 - 5t`$ and $`y = t^2 - 8`$. Where is it at $`t = -3`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(19, -17)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 19)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(19, -14)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(19, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -3`$ into both formulas."
+    },
+    {
+      "id": "space-where-c-3c6f471f",
+      "type": "multiple-choice",
+      "prompt": "A point moves with $`x = 6 + t`$ and $`y = t^2 - 2`$. Where is it at $`t = -3`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -11)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 7)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -3`$ into both formulas."
+    },
+    {
+      "id": "space-where-c-daa6c0d0",
+      "type": "multiple-choice",
+      "prompt": "A point moves with $`x = 9 + t`$ and $`y = t^2 - 8`$. Where is it at $`t = -1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(10, -7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-7, 8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -10)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, -7)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -1`$ into both formulas."
+    },
+    {
+      "id": "space-where-c-78de3a81",
+      "type": "multiple-choice",
+      "prompt": "A point moves with $`x = -2 - 4t`$ and $`y = t^2 + 2`$. Where is it at $`t = -1`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-6, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "Put $`t = -1`$ into both formulas."
+    },
+    {
+      "id": "space-clock-t-9e37cdcf",
+      "type": "command",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 3 \\qquad y = 5t + 2`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 5x + 17"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 3`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-t-3c6f4780",
+      "type": "command",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t + 2 \\qquad y = 8t + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 8x - 11"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x - 2`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-t-daa6c131",
+      "type": "command",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 1 \\qquad y = 2t + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 2x + 8"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 1`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-t-78de3ae2",
+      "type": "command",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 1 \\qquad y = 7t + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "y = 7x + 12"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 1`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-c-9e37cdcf",
+      "type": "multiple-choice",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 3 \\qquad y = 5t + 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 5x + 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 5x - 13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 5x + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 5x + 17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 3`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-c-3c6f4780",
+      "type": "multiple-choice",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t + 2 \\qquad y = 8t + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 8x + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 8x - 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 8x + 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 8x + 21`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x - 2`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-c-daa6c131",
+      "type": "multiple-choice",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 1 \\qquad y = 2t + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 2x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 2x + 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 2x + 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 2x + 4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 1`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-clock-c-78de3ae2",
+      "type": "multiple-choice",
+      "prompt": "Get rid of the clock. Answer with an equation for y.\n\n$`x = t - 1 \\qquad y = 7t + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = 7x + 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = 7x + 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = 7x + 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = 7x + 12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`t = x + 1`$, and that goes into the other formula."
+    },
+    {
+      "id": "space-speed-t-9e37ce30",
+      "type": "command",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = 3 + 28t \\qquad y = 4 - 21t`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(28, -21)`$: $`\\sqrt{784 + 441} = 35`$."
+    },
+    {
+      "id": "space-speed-t-3c6f47e1",
+      "type": "command",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = 8 - 20t \\qquad y = -7 - 21t`$",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(-20, -21)`$: $`\\sqrt{400 + 441} = 29`$."
+    },
+    {
+      "id": "space-speed-t-daa6c192",
+      "type": "command",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = -7 + 8t \\qquad y = -5 + 15t`$",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(8, 15)`$: $`\\sqrt{64 + 225} = 17`$."
+    },
+    {
+      "id": "space-speed-t-78de3b43",
+      "type": "command",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = -4 + 12t \\qquad y = -4 + 5t`$",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(12, 5)`$: $`\\sqrt{144 + 25} = 13`$."
+    },
+    {
+      "id": "space-speed-c-9e37ce30",
+      "type": "multiple-choice",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = 3 + 28t \\qquad y = 4 - 21t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(28, -21)`$: $`\\sqrt{784 + 441} = 35`$."
+    },
+    {
+      "id": "space-speed-c-3c6f47e1",
+      "type": "multiple-choice",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = 8 - 20t \\qquad y = -7 - 21t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(-20, -21)`$: $`\\sqrt{400 + 441} = 29`$."
+    },
+    {
+      "id": "space-speed-c-daa6c192",
+      "type": "multiple-choice",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = -7 + 8t \\qquad y = -5 + 15t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(8, 15)`$: $`\\sqrt{64 + 225} = 17`$."
+    },
+    {
+      "id": "space-speed-c-78de3b43",
+      "type": "multiple-choice",
+      "prompt": "How fast does this point move, in units per unit of time?\n\n$`x = -4 + 12t \\qquad y = -4 + 5t`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Curves with a clock",
+      "difficulty": "entry",
+      "explanation": "The speed is the length of the arrow $`(12, 5)`$: $`\\sqrt{144 + 25} = 13`$."
+    },
+    {
+      "id": "space-wheel-t-9e37ce91",
+      "type": "command",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 15 - 14\\cos(6^\\circ t)`$ meters. How many meters high are you after 30 seconds?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`6^\\circ \\cdot 30 = 180^\\circ`$, and its cosine is $`-1`$."
+    },
+    {
+      "id": "space-wheel-t-3c6f4842",
+      "type": "command",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 22 - 20\\cos(3^\\circ t)`$ meters. How many meters high are you after 40 seconds?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`3^\\circ \\cdot 40 = 120^\\circ`$, and its cosine is $`-\\frac{1}{2}`$."
+    },
+    {
+      "id": "space-wheel-t-daa6c1f3",
+      "type": "command",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 21 - 20\\cos(2^\\circ t)`$ meters. How many meters high are you after 90 seconds?",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`2^\\circ \\cdot 90 = 180^\\circ`$, and its cosine is $`-1`$."
+    },
+    {
+      "id": "space-wheel-t-78de3ba4",
+      "type": "command",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 39 - 38\\cos(2^\\circ t)`$ meters. How many meters high are you after 60 seconds?",
+      "shell": "answer>",
+      "accept": [
+        "58"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`2^\\circ \\cdot 60 = 120^\\circ`$, and its cosine is $`-\\frac{1}{2}`$."
+    },
+    {
+      "id": "space-wheel-c-9e37ce91",
+      "type": "multiple-choice",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 15 - 14\\cos(6^\\circ t)`$ meters. How many meters high are you after 30 seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`6^\\circ \\cdot 30 = 180^\\circ`$, and its cosine is $`-1`$."
+    },
+    {
+      "id": "space-wheel-c-3c6f4842",
+      "type": "multiple-choice",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 22 - 20\\cos(3^\\circ t)`$ meters. How many meters high are you after 40 seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`3^\\circ \\cdot 40 = 120^\\circ`$, and its cosine is $`-\\frac{1}{2}`$."
+    },
+    {
+      "id": "space-wheel-c-daa6c1f3",
+      "type": "multiple-choice",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 21 - 20\\cos(2^\\circ t)`$ meters. How many meters high are you after 90 seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`2^\\circ \\cdot 90 = 180^\\circ`$, and its cosine is $`-1`$."
+    },
+    {
+      "id": "space-wheel-c-78de3ba4",
+      "type": "multiple-choice",
+      "prompt": "In a Ferris wheel, your height after $`t`$ seconds is $`y = 39 - 38\\cos(2^\\circ t)`$ meters. How many meters high are you after 60 seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`58`$"
+        },
+        {
+          "id": "B",
+          "text": "$`77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "The angle is $`2^\\circ \\cdot 60 = 120^\\circ`$, and its cosine is $`-\\frac{1}{2}`$."
+    },
+    {
+      "id": "space-throw-t-9e37cef2",
+      "type": "command",
+      "prompt": "A ball moves with $`x = 25t`$ and $`y = 10t - 5t^2`$, in meters and seconds. How many meters high does it get?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(2 - t) = 0`$, so it lands after 2 seconds. It's highest halfway in time, after 1."
+    },
+    {
+      "id": "space-throw-t-3c6f48a3",
+      "type": "command",
+      "prompt": "A ball moves with $`x = 7t`$ and $`y = 40t - 5t^2`$, in meters and seconds. How many meters away does it land?",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(8 - t) = 0`$, so it lands after 8 seconds, and $`7 \\cdot 8 = 56`$."
+    },
+    {
+      "id": "space-throw-t-daa6c254",
+      "type": "command",
+      "prompt": "A ball moves with $`x = 8t`$ and $`y = 40t - 5t^2`$, in meters and seconds. After how many seconds does it land?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(8 - t) = 0`$, so it lands after 8 seconds."
+    },
+    {
+      "id": "space-throw-t-78de3c05",
+      "type": "command",
+      "prompt": "A ball moves with $`x = 20t`$ and $`y = 20t - 5t^2`$, in meters and seconds. How many meters high does it get?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(4 - t) = 0`$, so it lands after 4 seconds. It's highest halfway in time, after 2."
+    },
+    {
+      "id": "space-throw-c-9e37cef2",
+      "type": "multiple-choice",
+      "prompt": "A ball moves with $`x = 25t`$ and $`y = 10t - 5t^2`$, in meters and seconds. How many meters high does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(2 - t) = 0`$, so it lands after 2 seconds. It's highest halfway in time, after 1."
+    },
+    {
+      "id": "space-throw-c-3c6f48a3",
+      "type": "multiple-choice",
+      "prompt": "A ball moves with $`x = 7t`$ and $`y = 40t - 5t^2`$, in meters and seconds. How many meters away does it land?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(8 - t) = 0`$, so it lands after 8 seconds, and $`7 \\cdot 8 = 56`$."
+    },
+    {
+      "id": "space-throw-c-daa6c254",
+      "type": "multiple-choice",
+      "prompt": "A ball moves with $`x = 8t`$ and $`y = 40t - 5t^2`$, in meters and seconds. After how many seconds does it land?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(8 - t) = 0`$, so it lands after 8 seconds."
+    },
+    {
+      "id": "space-throw-c-78de3c05",
+      "type": "multiple-choice",
+      "prompt": "A ball moves with $`x = 20t`$ and $`y = 20t - 5t^2`$, in meters and seconds. How many meters high does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Curves with a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`5t(4 - t) = 0`$, so it lands after 4 seconds. It's highest halfway in time, after 2."
+    },
+    {
+      "id": "space-far-t-9e37cf53",
+      "type": "command",
+      "prompt": "How far is it from $`(-2, 9, -3)`$ to $`(0, 7, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{4 + 4 + 1} = 3`$."
+    },
+    {
+      "id": "space-far-t-3c6f4904",
+      "type": "command",
+      "prompt": "How far is it from $`(6, 3, 8)`$ to $`(5, -1, 0)`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{1 + 16 + 64} = 9`$."
+    },
+    {
+      "id": "space-far-t-daa6c2b5",
+      "type": "command",
+      "prompt": "How far is it from $`(3, -7, -7)`$ to $`(-3, -9, -10)`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{36 + 4 + 9} = 7`$."
+    },
+    {
+      "id": "space-far-t-78de3c66",
+      "type": "command",
+      "prompt": "How far is it from $`(1, -8, 2)`$ to $`(15, -13, 0)`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{196 + 25 + 4} = 15`$."
+    },
+    {
+      "id": "space-far-c-9e37cf53",
+      "type": "multiple-choice",
+      "prompt": "How far is it from $`(-2, 9, -3)`$ to $`(0, 7, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{4 + 4 + 1} = 3`$."
+    },
+    {
+      "id": "space-far-c-3c6f4904",
+      "type": "multiple-choice",
+      "prompt": "How far is it from $`(6, 3, 8)`$ to $`(5, -1, 0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`81`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{1 + 16 + 64} = 9`$."
+    },
+    {
+      "id": "space-far-c-daa6c2b5",
+      "type": "multiple-choice",
+      "prompt": "How far is it from $`(3, -7, -7)`$ to $`(-3, -9, -10)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{36 + 4 + 9} = 7`$."
+    },
+    {
+      "id": "space-far-c-78de3c66",
+      "type": "multiple-choice",
+      "prompt": "How far is it from $`(1, -8, 2)`$ to $`(15, -13, 0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`225`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points and spheres",
+      "difficulty": "entry",
+      "explanation": "Subtract, square, add, take the root: $`\\sqrt{196 + 25 + 4} = 15`$."
+    },
+    {
+      "id": "space-center-t-9e37cfb4",
+      "type": "command",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 - 8x - 4y - 2z = 15`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 2, 1)"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-t-3c6f4965",
+      "type": "command",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 10x + 14y + 12z = -61`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, -7, -6)"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-t-daa6c316",
+      "type": "command",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 8x - 4y + 8z = -27`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, 2, -4)"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-t-78de3cc7",
+      "type": "command",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 8x + 10y - 8z = -8`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, -5, 4)"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-c-9e37cfb4",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 - 8x - 4y - 2z = 15`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, -2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, 4, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -2, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 2, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-c-3c6f4965",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 10x + 14y + 12z = -61`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-10, -14, -12)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 7, -6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 7, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -7, -6)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-c-daa6c316",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 8x - 4y + 8z = -27`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 2, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-8, 4, -8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -2, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, -2, 4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-center-c-78de3cc7",
+      "type": "multiple-choice",
+      "prompt": "What is the center of the sphere $`x^2 + y^2 + z^2 + 8x + 10y - 8z = -8`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 5, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, -5, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, -10, 8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 5, -4)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    },
+    {
+      "id": "space-radius-t-9e37d015",
+      "type": "command",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 - 12x + 12y + 10z = -93`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-93 + 36 + 36 + 25 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-t-3c6f49c6",
+      "type": "command",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 + 10x + 14y - 6z = -19`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-19 + 25 + 49 + 9 = 64`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-t-daa6c377",
+      "type": "command",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 - 10x - 12y - 2z = -26`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-26 + 25 + 36 + 1 = 36`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-t-78de3d28",
+      "type": "command",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 + 4x - 8y + 8z = 0`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`0 + 4 + 16 + 16 = 36`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-c-9e37d015",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 - 12x + 12y + 10z = -93`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-93 + 36 + 36 + 25 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-c-3c6f49c6",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 + 10x + 14y - 6z = -19`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-19 + 25 + 49 + 9 = 64`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-c-daa6c377",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 - 10x - 12y - 2z = -26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`-26 + 25 + 36 + 1 = 36`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-radius-c-78de3d28",
+      "type": "multiple-choice",
+      "prompt": "What is the radius of this sphere?\n\n$`x^2 + y^2 + z^2 + 4x - 8y + 8z = 0`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Points and spheres",
+      "difficulty": "intermediate",
+      "explanation": "Complete the three squares. The right side becomes $`0 + 4 + 16 + 16 = 36`$, and that's the square of the radius."
+    },
+    {
+      "id": "space-dot-t-9e37d076",
+      "type": "command",
+      "prompt": "Work out this dot product.\n\n$`(-7, -1, 2) \\cdot (-4, 1, 3)`$",
+      "shell": "answer>",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`28 + (-1) + 6 = 33`$."
+    },
+    {
+      "id": "space-dot-t-3c6f4a27",
+      "type": "command",
+      "prompt": "Work out this dot product.\n\n$`(0, 5, -5) \\cdot (0, -7, -6)`$",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`0 + (-35) + 30 = -5`$."
+    },
+    {
+      "id": "space-dot-t-daa6c3d8",
+      "type": "command",
+      "prompt": "Work out this dot product.\n\n$`(7, 4, -2) \\cdot (-5, -2, -7)`$",
+      "shell": "answer>",
+      "accept": [
+        "-29"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`-35 + (-8) + 14 = -29`$."
+    },
+    {
+      "id": "space-dot-t-78de3d89",
+      "type": "command",
+      "prompt": "Work out this dot product.\n\n$`(-5, -5, -5) \\cdot (-7, 3, 7)`$",
+      "shell": "answer>",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`35 + (-15) + (-35) = -15`$."
+    },
+    {
+      "id": "space-dot-c-9e37d076",
+      "type": "multiple-choice",
+      "prompt": "Work out this dot product.\n\n$`(-7, -1, 2) \\cdot (-4, 1, 3)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`28 + (-1) + 6 = 33`$."
+    },
+    {
+      "id": "space-dot-c-3c6f4a27",
+      "type": "multiple-choice",
+      "prompt": "Work out this dot product.\n\n$`(0, 5, -5) \\cdot (0, -7, -6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`0 + (-35) + 30 = -5`$."
+    },
+    {
+      "id": "space-dot-c-daa6c3d8",
+      "type": "multiple-choice",
+      "prompt": "Work out this dot product.\n\n$`(7, 4, -2) \\cdot (-5, -2, -7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-126`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-29`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`-35 + (-8) + 14 = -29`$."
+    },
+    {
+      "id": "space-dot-c-78de3d89",
+      "type": "multiple-choice",
+      "prompt": "Work out this dot product.\n\n$`(-5, -5, -5) \\cdot (-7, 3, 7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arrows in space",
+      "difficulty": "entry",
+      "explanation": "$`35 + (-15) + (-35) = -15`$."
+    },
+    {
+      "id": "space-right-t-9e37d0d7",
+      "type": "command",
+      "prompt": "For which number $`k`$ are $`(k, 3, 1)`$ and $`(-6, 4, -6)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-6k + 6 = 0`$."
+    },
+    {
+      "id": "space-right-t-3c6f4a88",
+      "type": "command",
+      "prompt": "For which number $`k`$ are $`(k, -3, 1)`$ and $`(-1, 8, 18)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-k - 6 = 0`$."
+    },
+    {
+      "id": "space-right-t-daa6c439",
+      "type": "command",
+      "prompt": "For which number $`k`$ are $`(k, -2, 1)`$ and $`(1, 3, 7)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`k + 1 = 0`$."
+    },
+    {
+      "id": "space-right-t-78de3dea",
+      "type": "command",
+      "prompt": "For which number $`k`$ are $`(k, -4, 1)`$ and $`(-2, 1, 16)`$ perpendicular?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-2k + 12 = 0`$."
+    },
+    {
+      "id": "space-right-c-9e37d0d7",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ are $`(k, 3, 1)`$ and $`(-6, 4, -6)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-6k + 6 = 0`$."
+    },
+    {
+      "id": "space-right-c-3c6f4a88",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ are $`(k, -3, 1)`$ and $`(-1, 8, 18)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-k - 6 = 0`$."
+    },
+    {
+      "id": "space-right-c-daa6c439",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ are $`(k, -2, 1)`$ and $`(1, 3, 7)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`k + 1 = 0`$."
+    },
+    {
+      "id": "space-right-c-78de3dea",
+      "type": "multiple-choice",
+      "prompt": "For which number $`k`$ are $`(k, -4, 1)`$ and $`(-2, 1, 16)`$ perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`-2k + 12 = 0`$."
+    },
+    {
+      "id": "space-cross-t-9e37d138",
+      "type": "command",
+      "prompt": "What is $`(-1, 2, 3) \\times (4, 2, 0)`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 12, -10)"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`2 \\cdot 0 - 3 \\cdot 2 = -6`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-t-3c6f4ae9",
+      "type": "command",
+      "prompt": "What is $`(-5, 4, -1) \\times (3, -2, 5)`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(18, 22, -2)"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`4 \\cdot 5 - (-1) \\cdot (-2) = 18`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-t-daa6c49a",
+      "type": "command",
+      "prompt": "What is $`(-3, 2, -5) \\times (3, -1, -5)`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-15, -30, -3)"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`2 \\cdot (-5) - (-5) \\cdot (-1) = -15`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-t-78de3e4b",
+      "type": "command",
+      "prompt": "What is $`(5, -1, -1) \\times (4, -5, -5)`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 21, -21)"
+      ],
+      "match": "math",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`(-1) \\cdot (-5) - (-1) \\cdot (-5) = 0`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-c-9e37d138",
+      "type": "multiple-choice",
+      "prompt": "What is $`(-1, 2, 3) \\times (4, 2, 0)`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6, -12, -10)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, 4, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, -12, 10)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, 12, -10)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`2 \\cdot 0 - 3 \\cdot 2 = -6`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-c-3c6f4ae9",
+      "type": "multiple-choice",
+      "prompt": "What is $`(-5, 4, -1) \\times (3, -2, 5)`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-15, -8, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(18, 22, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(18, -22, -2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-18, -22, 2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`4 \\cdot 5 - (-1) \\cdot (-2) = 18`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-c-daa6c49a",
+      "type": "multiple-choice",
+      "prompt": "What is $`(-3, 2, -5) \\times (3, -1, -5)`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-15, -30, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(15, 30, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-15, 30, -3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-9, -2, 25)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`2 \\cdot (-5) - (-5) \\cdot (-1) = -15`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-cross-c-78de3e4b",
+      "type": "multiple-choice",
+      "prompt": "What is $`(5, -1, -1) \\times (4, -5, -5)`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, -21, 21)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, -21, -21)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(20, 5, 5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 21, -21)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Arrows in space",
+      "difficulty": "intermediate",
+      "explanation": "Each part leaves out its own letter: $`(-1) \\cdot (-5) - (-1) \\cdot (-5) = 0`$, and so on. Check it with two dot products that have to be 0."
+    },
+    {
+      "id": "space-plane-t-9e37d199",
+      "type": "command",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (0, 5, -1) \\qquad \\vec{n} = (1, -6, 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "x - 6y + 6z = -36"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`0 + (-30) + (-6) = -36`$."
+    },
+    {
+      "id": "space-plane-t-3c6f4b4a",
+      "type": "command",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (-3, 6, 6) \\qquad \\vec{n} = (5, 2, -1)`$",
+      "shell": "answer>",
+      "accept": [
+        "5x + 2y - z = -9"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`-15 + 12 + (-6) = -9`$."
+    },
+    {
+      "id": "space-plane-t-daa6c4fb",
+      "type": "command",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (2, 5, -5) \\qquad \\vec{n} = (2, 5, -5)`$",
+      "shell": "answer>",
+      "accept": [
+        "2x + 5y - 5z = 54"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`4 + 25 + 25 = 54`$."
+    },
+    {
+      "id": "space-plane-t-78de3eac",
+      "type": "command",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (3, -5, -1) \\qquad \\vec{n} = (-6, -5, -4)`$",
+      "shell": "answer>",
+      "accept": [
+        "-6x - 5y - 4z = 11"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`-18 + 25 + 4 = 11`$."
+    },
+    {
+      "id": "space-plane-c-9e37d199",
+      "type": "multiple-choice",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (0, 5, -1) \\qquad \\vec{n} = (1, -6, 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x - 6y + 6z = 36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x - 6y + 6z = -37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x - 6y + 6z = -36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x - 6y + 6z = -35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`0 + (-30) + (-6) = -36`$."
+    },
+    {
+      "id": "space-plane-c-3c6f4b4a",
+      "type": "multiple-choice",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (-3, 6, 6) \\qquad \\vec{n} = (5, 2, -1)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x + 2y - z = -4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x + 2y - z = -9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x + 2y - z = -7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5x + 2y - z = 0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`-15 + 12 + (-6) = -9`$."
+    },
+    {
+      "id": "space-plane-c-daa6c4fb",
+      "type": "multiple-choice",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (2, 5, -5) \\qquad \\vec{n} = (2, 5, -5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 5y - 5z = 54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + 5y - 5z = 53`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2x + 5y - 5z = 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 5y - 5z = -54`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`4 + 25 + 25 = 54`$."
+    },
+    {
+      "id": "space-plane-c-78de3eac",
+      "type": "multiple-choice",
+      "prompt": "Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.\n\n$`P = (3, -5, -1) \\qquad \\vec{n} = (-6, -5, -4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6x - 5y - 4z = -3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6x - 5y - 4z = 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6x - 5y - 4z = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6x - 5y - 4z = -11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "The normal gives the left side. Put the point in for the right side: $`-18 + 25 + 4 = 11`$."
+    },
+    {
+      "id": "space-gap-t-9e37d1fa",
+      "type": "command",
+      "prompt": "How far is $`(-3, -1, -5)`$ from the plane $`7x + 6y - 6z = -52`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`3 - (-52) = 55`$. Then divide by the length of the normal, 11."
+    },
+    {
+      "id": "space-gap-t-3c6f4bab",
+      "type": "command",
+      "prompt": "How far is $`(-2, 3, -2)`$ from the plane $`4x + 7y - 4z = -6`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`21 - (-6) = 27`$. Then divide by the length of the normal, 9."
+    },
+    {
+      "id": "space-gap-t-daa6c55c",
+      "type": "command",
+      "prompt": "How far is $`(-1, 4, -5)`$ from the plane $`2x - y - 2z = 22`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`4 - 22 = -18`$. Then divide by the length of the normal, 3."
+    },
+    {
+      "id": "space-gap-t-78de3f0d",
+      "type": "command",
+      "prompt": "How far is $`(-4, -2, 2)`$ from the plane $`-4x - 8y + z = -11`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`34 - (-11) = 45`$. Then divide by the length of the normal, 9."
+    },
+    {
+      "id": "space-gap-c-9e37d1fa",
+      "type": "multiple-choice",
+      "prompt": "How far is $`(-3, -1, -5)`$ from the plane $`7x + 6y - 6z = -52`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`3 - (-52) = 55`$. Then divide by the length of the normal, 11."
+    },
+    {
+      "id": "space-gap-c-3c6f4bab",
+      "type": "multiple-choice",
+      "prompt": "How far is $`(-2, 3, -2)`$ from the plane $`4x + 7y - 4z = -6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`21 - (-6) = 27`$. Then divide by the length of the normal, 9."
+    },
+    {
+      "id": "space-gap-c-daa6c55c",
+      "type": "multiple-choice",
+      "prompt": "How far is $`(-1, 4, -5)`$ from the plane $`2x - y - 2z = 22`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`4 - 22 = -18`$. Then divide by the length of the normal, 3."
+    },
+    {
+      "id": "space-gap-c-78de3f0d",
+      "type": "multiple-choice",
+      "prompt": "How far is $`(-4, -2, 2)`$ from the plane $`-4x - 8y + z = -11`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes",
+      "difficulty": "intermediate",
+      "explanation": "Put the point in and subtract the right side: $`34 - (-11) = 45`$. Then divide by the length of the normal, 9."
+    },
+    {
+      "id": "space-hit-t-9e37d25b",
+      "type": "command",
+      "prompt": "Where does the line $`x = 1 + 2t`$, $`y = 5 - 4t`$, $`z = 3 - 3t`$ meet the plane $`3x - 3y + z = 6`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(3, 1, 0)"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 1`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-t-3c6f4c0c",
+      "type": "command",
+      "prompt": "Where does the line $`x = -1 - 2t`$, $`y = -3 - 4t`$, $`z = -6 + t`$ meet the plane $`-2x - 2y - 3z = 53`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-7, -15, -3)"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 3`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-t-daa6c5bd",
+      "type": "command",
+      "prompt": "Where does the line $`x = 3 + 3t`$, $`y = -1 - t`$, $`z = 2 - t`$ meet the plane $`-3x + 3y + 3z = -21`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(6, -2, 1)"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 1`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-t-78de3f6e",
+      "type": "command",
+      "prompt": "Where does the line $`x = -1 - 4t`$, $`y = -4 + 4t`$, $`z = 2 - t`$ meet the plane $`-3x - 3y + 3z = 15`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-9, 4, 0)"
+      ],
+      "match": "math",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 2`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-c-9e37d25b",
+      "type": "multiple-choice",
+      "prompt": "Where does the line $`x = 1 + 2t`$, $`y = 5 - 4t`$, $`z = 3 - 3t`$ meet the plane $`3x - 3y + z = 6`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -3, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, 1, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-1, 9, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(7, -7, -6)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 1`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-c-3c6f4c0c",
+      "type": "multiple-choice",
+      "prompt": "Where does the line $`x = -1 - 2t`$, $`y = -3 - 4t`$, $`z = -6 + t`$ meet the plane $`-2x - 2y - 3z = 53`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-7, -15, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, -7, -5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 9, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-9, -19, -2)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 3`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-c-daa6c5bd",
+      "type": "multiple-choice",
+      "prompt": "Where does the line $`x = 3 + 3t`$, $`y = -1 - t`$, $`z = 2 - t`$ meet the plane $`-3x + 3y + 3z = -21`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 0, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, -3, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(12, -4, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -2, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 1`$, and the line says where that is."
+    },
+    {
+      "id": "space-hit-c-78de3f6e",
+      "type": "multiple-choice",
+      "prompt": "Where does the line $`x = -1 - 4t`$, $`y = -4 + 4t`$, $`z = 2 - t`$ meet the plane $`-3x - 3y + 3z = 15`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, 4, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-13, 8, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-5, 0, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(7, -12, 4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes",
+      "difficulty": "advanced",
+      "explanation": "Put the line into the plane. That gives $`t = 2`$, and the line says where that is."
+    },
+    {
+      "id": "angle-letter-t-9e37d2bc",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = x - 18`$. Add $`18`$ to both sides: $`21 = x`$. So $`x = 21`$."
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-3c6f471f",
+      "id": "angle-letter-t-3c6f4c6d",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 4x - 14`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 82) + (3x + 6) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 23"
@@ -35372,141 +37612,141 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = x - 14`$. Add $`14`$ to both sides: $`23 = x`$. So $`x = 23`$."
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
     },
     {
-      "id": "angle-letter-t-daa6c0d0",
+      "id": "angle-letter-t-daa6c61e",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 97`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 5 = 7x - 58`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 21"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`5 = 3x - 58`$. Add $`58`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-t-78de3a81",
+      "id": "angle-letter-t-78de3fcf",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 6x - 52`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 79) + (4x + 11) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 16"
+        "x = 18"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 4x - 52`$. Add $`52`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
+      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
     },
     {
-      "id": "angle-letter-c-9e37cd6e",
+      "id": "angle-letter-c-9e37d2bc",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 3x - 18`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 19) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 20`$"
+          "text": "$`x = 34`$"
         },
         {
           "id": "B",
-          "text": "$`x = 22`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "C",
-          "text": "$`x = 21`$"
+          "text": "$`x = 14`$"
         },
         {
           "id": "D",
-          "text": "$`x = 23`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = x - 18`$. Add $`18`$ to both sides: $`21 = x`$. So $`x = 21`$."
-    },
-    {
-      "id": "angle-letter-c-3c6f471f",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 4x - 14`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 32`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -5`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`x = 45`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = x - 14`$. Add $`14`$ to both sides: $`23 = x`$. So $`x = 23`$."
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-daa6c0d0",
+      "id": "angle-letter-c-3c6f4c6d",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 7x - 97`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 82) + (3x + 6) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 26`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
-          "text": "$`x = 28`$"
+          "text": "$`x = 29`$"
         },
         {
           "id": "C",
-          "text": "$`x = -\\frac{47}{2}`$"
+          "text": "$`x = 45`$"
         },
         {
           "id": "D",
-          "text": "$`x = 25`$"
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 88 = 180`$. Subtract $`88`$ from both sides: $`4x = 92`$. Then divide by $`4`$: $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-daa6c61e",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 5 = 7x - 58`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 21`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`5 = 3x - 58`$. Add $`58`$ to both sides: $`63 = 3x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-c-78de3a81",
+      "id": "angle-letter-c-78de3fcf",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 12 = 6x - 52`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 79) + (4x + 11) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -10`$"
+          "text": "$`x = 19`$"
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "C",
-          "text": "$`x = 15`$"
+          "text": "$`x = 0`$"
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{55}{2}`$"
+          "text": "$`x = 29`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`12 = 4x - 52`$. Add $`52`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
+      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
     }
   ],
   "runs": [

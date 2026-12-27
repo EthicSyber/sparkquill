@@ -3633,6 +3633,225 @@ function conicMeet(rng) {
   return point(ask, [a, b], wrong, why);
 }
 
+/** Whole numbers whose squares add up to a square: three parts of an arrow, and its length. */
+const QUADS = [
+  [1, 2, 2, 3],
+  [2, 3, 6, 7],
+  [1, 4, 8, 9],
+  [4, 4, 7, 9],
+  [2, 6, 9, 11],
+  [6, 6, 7, 11],
+  [3, 4, 12, 13],
+  [2, 5, 14, 15],
+];
+const spelled = (p) => `(${p.join(', ')})`;
+const dotOf = (a, b) => a.reduce((n, v, i) => n + v * b[i], 0) + 0;
+
+/** A question whose answer is a point or an arrow in space. */
+function spot(ask, right, wrong, why) {
+  const [x, y, z] = right;
+  const tex = (p) => f(spelled(p));
+  const near = [
+    [x + 1, y, z],
+    [x, y + 1, z],
+    [x, y, z + 1],
+    [x + 1, y + 1, z],
+  ];
+  return {
+    prompt: `${ask} Answer as (x, y, z).`,
+    right: tex(right),
+    accept: [spelled(right)],
+    match: 'math',
+    wrong: without(wrong.map(spelled), spelled(right)).map(f),
+    more: near.map(tex),
+    why,
+  };
+}
+
+const anyThree = (rng, size) => [rng.int(-size, size), rng.int(-size, size), rng.int(-size, size)];
+const threeNonzero = (rng, size) => [nonzero(rng, -size, size), nonzero(rng, -size, size), nonzero(rng, -size, size)];
+
+/** An arrow with a whole length, in any order and with any signs. */
+function quad(rng) {
+  const [a, b, c, size] = rng.pick(QUADS);
+  const parts = rng.pick([
+    [a, b, c],
+    [b, c, a],
+    [c, a, b],
+    [c, b, a],
+  ]);
+  return [parts.map((v) => (rng.int(0, 1) ? v : -v)), size];
+}
+
+/** The left side of a plane, such as 2x - y + 3z. The first number isn't 0. */
+const flatSum = ([a, b, c]) => `${a < 0 ? '-' : ''}${inFront(Math.abs(a))}x${tailTerm(b, 'y')}${tailTerm(c, 'z')}`;
+
+function spaceWhere(rng) {
+  const [a, b, c, t] = [nonzero(rng, -9, 9), nonzero(rng, -5, 5), nonzero(rng, -9, 9), nonzero(rng, -5, 5)];
+  const [x, y] = [a + b * t, t * t + c];
+  const ask = `A point moves with ${f(`x = ${a}${tailTerm(b, 't')}`)} and ${f(`y = t^2${tailTerm(c, '')}`)}. Where is it at ${f(`t = ${t}`)}?`;
+  const wrong = [
+    [a + b, y],
+    [y, x],
+    [x, 2 * t + c],
+    [x, c - t * t],
+  ].filter(([p, q], i, all) => (p !== x || q !== y) && all.findIndex(([v, w]) => v === p && w === q) === i);
+  return point(ask, [x, y], wrong, `Put ${f(`t = ${t}`)} into both formulas.`);
+}
+
+function spaceClock(rng) {
+  const [h, a, b] = [nonzero(rng, -7, 7), rng.int(2, 9), nonzero(rng, -9, 9)];
+  const lineOf = (m, c) => `y = ${inFront(m)}x${tailTerm(c, '')}`;
+  const right = lineOf(a, b - a * h);
+  const tex = `x = t${tailTerm(h, '')} \\qquad y = ${a}t${tailTerm(b, '')}`;
+  const wrong = [lineOf(a, b), lineOf(a, b + a * h), lineOf(a, b - h), lineOf(a, h + b)];
+  const why = `${f(`t = x${tailTerm(-h, '')}`)}, and that goes into the other formula.`;
+  return math('Get rid of the clock. Answer with an equation for y.', tex, right, right, without(wrong, right), why);
+}
+
+function spaceSpeed(rng) {
+  const [p1, q1, c] = triple(rng, 41);
+  const [a, b] = [rng.int(0, 1) ? p1 : -p1, rng.int(0, 1) ? q1 : -q1];
+  const [p, q] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const tex = `x = ${p}${tailTerm(a, 't')} \\qquad y = ${q}${tailTerm(b, 't')}`;
+  const why = `The speed is the length of the arrow ${f(spelled([a, b]))}: ${f(`${ROOT}{${a * a} + ${b * b}} = ${c}`)}.`;
+  const wrong = without([p1 + q1, Math.abs(p1 - q1), Math.abs(p) + Math.abs(q)], c);
+  return whole('How fast does this point move, in units per unit of time?', tex, c, wrong, why);
+}
+
+function spaceWheel(rng) {
+  const [k, low, half] = [rng.pick([2, 3, 5, 6]), rng.int(1, 5), rng.int(4, 20)];
+  const [angle, twice, cosine] = rng.pick([
+    [60, 1, '\\frac{1}{2}'],
+    [90, 0, '0'],
+    [120, -1, '-\\frac{1}{2}'],
+    [180, -2, '-1'],
+  ]);
+  const r = 2 * half;
+  const [middle, t] = [r + low, Math.floor(angle / k)];
+  const right = middle - half * twice;
+  const ask = `In a Ferris wheel, your height after ${f('t')} seconds is ${f(`y = ${middle} - ${r}\\cos(${k}^\\circ t)`)} meters. How many meters high are you after ${t} seconds?`;
+  const why = `The angle is ${f(`${k}^\\circ ${DOT} ${t} = ${angle}^\\circ`)}, and its cosine is ${f(cosine)}.`;
+  return length(ask, right, without([middle + half * twice, middle, middle + r, low], right), why);
+}
+
+function spaceThrow(rng) {
+  const [m, v, which] = [rng.int(1, 5), rng.int(6, 25), rng.int(0, 2)];
+  const [ask, right, wrong] = [
+    ['After how many seconds does it land?', 2 * m, [m, 10 * m, 5 * m]],
+    ['How many meters away does it land?', 2 * m * v, [m * v, 10 * m, v]],
+    ['How many meters high does it get?', 5 * m * m, [10 * m, 10 * m * m, 2 * m]],
+  ][which];
+  const lands = `${f(`5t(${2 * m} - t) = 0`)}, so it lands after ${2 * m} seconds`;
+  const why = [`${lands}.`, `${lands}, and ${f(`${v} ${DOT} ${2 * m} = ${right}`)}.`, `${lands}. It's highest halfway in time, after ${m}.`][which];
+  return length(`A ball moves with ${f(`x = ${v}t`)} and ${f(`y = ${10 * m}t - 5t^2`)}, in meters and seconds. ${ask}`, right, without(wrong, right), why);
+}
+
+function spaceFar(rng) {
+  const [way, size] = quad(rng);
+  const a = anyThree(rng, 9);
+  const b = a.map((v, i) => v + way[i]);
+  const [x, y, z] = way;
+  const why = `Subtract, square, add, take the root: ${f(`${ROOT}{${x * x} + ${y * y} + ${z * z}} = ${size}`)}.`;
+  const wrong = without([Math.abs(x) + Math.abs(y) + Math.abs(z), size * size, Math.abs(x + y + z)], size);
+  return length(`How far is it from ${f(spelled(a))} to ${f(spelled(b))}?`, size, wrong, why);
+}
+
+/** Center, radius and equation of a sphere, multiplied out. */
+function anySphere(rng) {
+  const [c, r] = [threeNonzero(rng, 7), rng.int(2, 9)];
+  const [x, y, z] = c.map((v, i) => tailTerm(-2 * v, 'xyz'[i]));
+  return [c, r, `x^2 + y^2 + z^2${x}${y}${z} = ${r * r - dotOf(c, c)}`];
+}
+
+function spaceCenter(rng) {
+  const [c, , tex] = anySphere(rng);
+  const why = 'Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center.';
+  return spot(`What is the center of the sphere ${f(tex)}?`, c, [c.map((v) => -v), c.map((v) => 2 * v), [c[0], -c[1], c[2]]], why);
+}
+
+function spaceRadius(rng) {
+  const [c, r, tex] = anySphere(rng);
+  const sum = f(`${r * r - dotOf(c, c)} + ${c.map((v) => v * v).join(' + ')} = ${r * r}`);
+  const why = `Complete the three squares. The right side becomes ${sum}, and that's the square of the radius.`;
+  const wrong = without([r * r, 2 * r, c.reduce((n, v) => n + Math.abs(v), 0)], r);
+  return whole('What is the radius of this sphere?', tex, r, wrong, why);
+}
+
+function spaceDot(rng) {
+  const [a, b] = [anyThree(rng, 7), anyThree(rng, 7)];
+  const parts = a.map((v, i) => v * b[i] + 0);
+  const all = (list) => list.reduce((n, v) => n + v, 0);
+  const right = all(parts);
+  const why = `${f(`${parts[0]} + ${inBrackets(parts[1])} + ${inBrackets(parts[2])} = ${right}`)}.`;
+  const wrong = [0 - right, all(a) * all(b) + 0, parts[0] + parts[1] - parts[2], all(parts.map(Math.abs))];
+  return whole('Work out this dot product.', `${spelled(a)} ${DOT} ${spelled(b)}`, right, without(wrong, right), why);
+}
+
+function spaceRight(rng) {
+  const [p, k, u, v] = [nonzero(rng, -6, 6), nonzero(rng, -9, 9), nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const w = 0 - p * k - u * v; // p*k + u*v + w has to be 0
+  const why = `The dot product has to be 0: ${f(`${p < 0 ? '-' : ''}${inFront(Math.abs(p))}k${tailTerm(u * v + w, '')} = 0`)}.`;
+  const ask = `For which number ${f('k')} are ${f(`(k, ${u}, 1)`)} and ${f(spelled([p, v, w]))} perpendicular?`;
+  return length(ask, k, without([-k, -p * k, p, k * 2], k), why);
+}
+
+function spaceCross(rng) {
+  let [a, b, out] = [[], [], [0, 0, 0]];
+  while (out.filter(Boolean).length < 2) {
+    [a, b] = [anyThree(rng, 5), anyThree(rng, 5)];
+    out = [
+      [1, 2],
+      [2, 0],
+      [0, 1],
+    ].map(([i, j]) => a[i] * b[j] - a[j] * b[i] + 0);
+  }
+  const [x, y, z] = out;
+  const first = `${inBrackets(a[1])} ${DOT} ${inBrackets(b[2])} - ${inBrackets(a[2])} ${DOT} ${inBrackets(b[1])} = ${x}`;
+  const why = `Each part leaves out its own letter: ${f(first)}, and so on. Check it with two dot products that have to be 0.`;
+  const wrong = [out.map((v) => 0 - v), [x, 0 - y, z], a.map((v, i) => v * b[i] + 0)];
+  return spot(`What is ${f(`${spelled(a)} \\times ${spelled(b)}`)}?`, out, wrong, why);
+}
+
+function spacePlane(rng) {
+  const [n, p] = [threeNonzero(rng, 6), anyThree(rng, 6)];
+  const d = dotOf(n, p);
+  const right = `${flatSum(n)} = ${d}`;
+  const wrong = [0 - d, p[0] + p[1] + p[2], d + n[0], 0, d - 1, d + 2].map((v) => `${flatSum(n)} = ${v}`);
+  const [x, y, z] = n.map((v, i) => v * p[i] + 0);
+  const why = `The normal gives the left side. Put the point in for the right side: ${f(`${x} + ${inBrackets(y)} + ${inBrackets(z)} = ${d}`)}.`;
+  const tex = `P = ${spelled(p)} \\qquad \\vec{n} = ${spelled(n)}`;
+  const ask = 'Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.';
+  return math(ask, tex, right, right, without(wrong, right), why);
+}
+
+function spaceGap(rng) {
+  const [n, size] = quad(rng);
+  const [p, far] = [anyThree(rng, 5), rng.int(1, 6)];
+  const inside = dotOf(n, p);
+  const off = rng.int(0, 1) ? far * size : -far * size;
+  const sum = f(`${inside} - ${inBrackets(inside - off)} = ${off}`);
+  const why = `Put the point in and subtract the right side: ${sum}. Then divide by the length of the normal, ${size}.`;
+  const ask = `How far is ${f(spelled(p))} from the plane ${f(`${flatSum(n)} = ${inside - off}`)}?`;
+  return length(ask, far, without([far * size, Math.abs(inside), size, 2 * far], far), why);
+}
+
+function spaceHit(rng) {
+  let [a, v, t, n] = [[], [0, 0, 0], 0, [0, 0, 0]];
+  while (!dotOf(n, v)) {
+    a = anyThree(rng, 6);
+    v = threeNonzero(rng, 4);
+    t = nonzero(rng, -3, 3);
+    n = threeNonzero(rng, 3);
+  }
+  const after = (times) => a.map((p, i) => p + times * v[i]);
+  const formula = (p, q, i) => `${'xyz'[i]} = ${p ? `${p}${tailTerm(q, 't')}` : `${q < 0 ? '-' : ''}${inFront(Math.abs(q))}t`}`;
+  const lineText = a.map((p, i) => f(formula(p, v[i], i))).join(', ');
+  const why = `Put the line into the plane. That gives ${f(`t = ${t}`)}, and the line says where that is.`;
+  const ask = `Where does the line ${lineText} meet the plane ${f(`${flatSum(n)} = ${dotOf(n, after(t))}`)}?`;
+  return spot(ask, after(t), [after(-t), after(1), after(t + 1), after(t + 2)], why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -4107,6 +4326,20 @@ export const KINDS = Object.freeze({
   'conic-slope': kind('conics', 'Hyperbolas', 'entry', conicSlope),
   'conic-kind': kind('conics', 'Which curve?', 'entry', conicKind),
   'conic-meet': kind('conics', 'Where curves meet', 'advanced', conicMeet),
+  'space-where': kind('space', 'Curves with a clock', 'entry', spaceWhere),
+  'space-clock': kind('space', 'Curves with a clock', 'intermediate', spaceClock),
+  'space-speed': kind('space', 'Curves with a clock', 'entry', spaceSpeed),
+  'space-wheel': kind('space', 'Curves with a clock', 'intermediate', spaceWheel),
+  'space-throw': kind('space', 'Curves with a clock', 'intermediate', spaceThrow),
+  'space-far': kind('space', 'Points and spheres', 'entry', spaceFar),
+  'space-center': kind('space', 'Points and spheres', 'intermediate', spaceCenter),
+  'space-radius': kind('space', 'Points and spheres', 'intermediate', spaceRadius),
+  'space-dot': kind('space', 'Arrows in space', 'entry', spaceDot),
+  'space-right': kind('space', 'Arrows in space', 'intermediate', spaceRight),
+  'space-cross': kind('space', 'Arrows in space', 'intermediate', spaceCross),
+  'space-plane': kind('space', 'Planes', 'intermediate', spacePlane),
+  'space-gap': kind('space', 'Planes', 'intermediate', spaceGap),
+  'space-hit': kind('space', 'Planes', 'advanced', spaceHit),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

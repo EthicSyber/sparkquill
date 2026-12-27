@@ -1465,6 +1465,1358 @@
       "answer": "D",
       "category": "PC13: Turned curves",
       "explanation": "$`xy = 1`$ has the degree 2, and $`B^2 - 4AC = 1`$ is positive."
+    },
+    {
+      "id": "pc14-q1",
+      "type": "multiple-choice",
+      "prompt": "Two points draw exactly the same curve. What can still be different about them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The places they pass"
+        },
+        {
+          "id": "B",
+          "text": "When they are where"
+        },
+        {
+          "id": "C",
+          "text": "The shape of their way"
+        },
+        {
+          "id": "D",
+          "text": "The equation in x and y"
+        }
+      ],
+      "answer": "B",
+      "category": "PC14: A point on the move",
+      "explanation": "The curve only shows the way. The two formulas also hold the time and the direction."
+    },
+    {
+      "id": "pc14-q2",
+      "type": "multiple-choice",
+      "prompt": "A parametric curve crosses the same upright line twice. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of the formulas is wrong"
+        },
+        {
+          "id": "B",
+          "text": "It must be a circle"
+        },
+        {
+          "id": "C",
+          "text": "Nothing special, it's allowed"
+        },
+        {
+          "id": "D",
+          "text": "The time ran backward"
+        }
+      ],
+      "answer": "C",
+      "category": "PC14: A point on the move",
+      "explanation": "Only the graph of a function may have one $`y`$ for each $`x`$."
+    },
+    {
+      "id": "pc14-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find out when a moving point is on the x-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set its $`y`$ to 0 and solve for $`t`$"
+        },
+        {
+          "id": "B",
+          "text": "Set its $`x`$ to 0 and solve for $`t`$"
+        },
+        {
+          "id": "C",
+          "text": "Put $`t = 0`$ into both formulas"
+        },
+        {
+          "id": "D",
+          "text": "Set $`x = y`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC14: A point on the move",
+      "explanation": "On the x-axis, the height is 0."
+    },
+    {
+      "id": "pc14-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the point do if you put $`-t`$ in place of $`t`$ in both formulas?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It draws the mirror image"
+        },
+        {
+          "id": "B",
+          "text": "It runs along the same curve backward"
+        },
+        {
+          "id": "C",
+          "text": "It stops"
+        },
+        {
+          "id": "D",
+          "text": "It runs twice as fast"
+        }
+      ],
+      "answer": "B",
+      "category": "PC14: A point on the move",
+      "explanation": "Each place now belongs to the opposite time."
+    },
+    {
+      "id": "pc15-q1",
+      "type": "multiple-choice",
+      "prompt": "$`x = 5 - t`$ and $`y = t^2 - t`$. What's the easiest first step to get rid of $`t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve the second equation for $`t`$"
+        },
+        {
+          "id": "B",
+          "text": "Add the two equations"
+        },
+        {
+          "id": "C",
+          "text": "Solve the first equation for $`t`$"
+        },
+        {
+          "id": "D",
+          "text": "Square the first equation"
+        }
+      ],
+      "answer": "C",
+      "category": "PC15: Stop the clock",
+      "explanation": "It has no square, so $`t = 5 - x`$ takes one line."
+    },
+    {
+      "id": "pc15-q2",
+      "type": "multiple-choice",
+      "prompt": "$`x = t^2`$ and $`y = t^2 + 5`$ give $`y = x + 5`$. What does the point really draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The whole line"
+        },
+        {
+          "id": "B",
+          "text": "Only the part with $`x \\ge 0`$"
+        },
+        {
+          "id": "C",
+          "text": "A parabola"
+        },
+        {
+          "id": "D",
+          "text": "A single point"
+        }
+      ],
+      "answer": "B",
+      "category": "PC15: Stop the clock",
+      "explanation": "A square is never negative, so $`x`$ never gets below 0."
+    },
+    {
+      "id": "pc15-q3",
+      "type": "multiple-choice",
+      "prompt": "Which pair draws the parabola $`y = x^2`$ completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = t^2`$, $`y = t^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = t^3`$, $`y = t^6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = e^t`$, $`y = e^{2t}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\sin t`$, $`y = \\sin^2 t`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC15: Stop the clock",
+      "explanation": "A cube can be any number. Squares, powers of e and sines can't."
+    },
+    {
+      "id": "pc15-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you lose when you get rid of the parameter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The time and the direction"
+        },
+        {
+          "id": "B",
+          "text": "The shape of the curve"
+        },
+        {
+          "id": "C",
+          "text": "The points on the axes"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "A",
+      "category": "PC15: Stop the clock",
+      "explanation": "The equation only knows which places are on the way."
+    },
+    {
+      "id": "pc16-q1",
+      "type": "multiple-choice",
+      "prompt": "$`x = 2 + 5t`$, $`y = 1 - t`$. Which arrow does the point go along in one unit of time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, 5)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC16: Lines with a clock",
+      "explanation": "The numbers in front of $`t`$ are the arrow, and the others are the start."
+    },
+    {
+      "id": "pc16-q2",
+      "type": "multiple-choice",
+      "prompt": "Which times give only the segment from the start to the point at $`t = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`t \\ge 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`t \\le 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0 \\le t \\le 1`$"
+        },
+        {
+          "id": "D",
+          "text": "All numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "PC16: Lines with a clock",
+      "explanation": "Later times go beyond the end, and negative ones come before the start."
+    },
+    {
+      "id": "pc16-q3",
+      "type": "multiple-choice",
+      "prompt": "The ways of two ships cross. When do the ships crash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "If they're at the crossing at the same time"
+        },
+        {
+          "id": "C",
+          "text": "If they have the same speed"
+        },
+        {
+          "id": "D",
+          "text": "Never, if their directions are different"
+        }
+      ],
+      "answer": "B",
+      "category": "PC16: Lines with a clock",
+      "explanation": "That's why you use two letters for the ways, and one letter for the ships."
+    },
+    {
+      "id": "pc16-q4",
+      "type": "multiple-choice",
+      "prompt": "You double both numbers in front of $`t`$. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line that is twice as steep"
+        },
+        {
+          "id": "B",
+          "text": "A parallel line"
+        },
+        {
+          "id": "C",
+          "text": "The start moves"
+        },
+        {
+          "id": "D",
+          "text": "The same line, twice as fast"
+        }
+      ],
+      "answer": "D",
+      "category": "PC16: Lines with a clock",
+      "explanation": "The arrow is twice as long, but its direction is the same."
+    },
+    {
+      "id": "pc17-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rule gets rid of $`t`$ if $`x`$ has a cosine and $`y`$ has a sine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\tan t = \\frac{\\sin t}{\\cos t}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin 2t = 2\\sin t\\cos t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\cos^2 t + \\sin^2 t = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\cos(-t) = \\cos t`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC17: Around and around",
+      "explanation": "Get both on their own, square them and add."
+    },
+    {
+      "id": "pc17-q2",
+      "type": "multiple-choice",
+      "prompt": "$`x = \\sin t`$, $`y = \\cos t`$. Where does the point start, and which way does it go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the right, counterclockwise"
+        },
+        {
+          "id": "B",
+          "text": "At the top, counterclockwise"
+        },
+        {
+          "id": "C",
+          "text": "At the bottom, clockwise"
+        },
+        {
+          "id": "D",
+          "text": "At the top, clockwise"
+        }
+      ],
+      "answer": "D",
+      "category": "PC17: Around and around",
+      "explanation": "At $`t = 0`$, it's at $`(0, 1)`$, and then $`x`$ grows."
+    },
+    {
+      "id": "pc17-q3",
+      "type": "multiple-choice",
+      "prompt": "$`x = 4\\cos t`$, $`y = 4\\sin t`$ becomes $`x = 4\\cos 3t`$, $`y = 4\\sin 3t`$. What changes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The circle gets three times as large"
+        },
+        {
+          "id": "B",
+          "text": "The circle becomes an ellipse"
+        },
+        {
+          "id": "C",
+          "text": "The start moves to 3"
+        },
+        {
+          "id": "D",
+          "text": "The point goes around three times as fast"
+        }
+      ],
+      "answer": "D",
+      "category": "PC17: Around and around",
+      "explanation": "One turn now takes a third of the time."
+    },
+    {
+      "id": "pc17-q4",
+      "type": "multiple-choice",
+      "prompt": "What do $`h`$ and $`k`$ do in $`x = h + r\\cos t`$, $`y = k + r\\sin t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They move the center"
+        },
+        {
+          "id": "B",
+          "text": "They stretch the circle"
+        },
+        {
+          "id": "C",
+          "text": "They change the start"
+        },
+        {
+          "id": "D",
+          "text": "They change the direction"
+        }
+      ],
+      "answer": "A",
+      "category": "PC17: Around and around",
+      "explanation": "The cosine and the sine swing around $`h`$ and $`k`$."
+    },
+    {
+      "id": "pc18-q1",
+      "type": "multiple-choice",
+      "prompt": "Without air, which part of a throw changes its speed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the part to the side"
+        },
+        {
+          "id": "B",
+          "text": "Both parts equally"
+        },
+        {
+          "id": "C",
+          "text": "Only the part up and down"
+        },
+        {
+          "id": "D",
+          "text": "Neither"
+        }
+      ],
+      "answer": "C",
+      "category": "PC18: Throw something",
+      "explanation": "Gravity only pulls down."
+    },
+    {
+      "id": "pc18-q2",
+      "type": "multiple-choice",
+      "prompt": "You drop one stone, and at the same time you throw another one exactly sideways. Which one lands first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The dropped one"
+        },
+        {
+          "id": "B",
+          "text": "The thrown one"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the speed"
+        },
+        {
+          "id": "D",
+          "text": "Both at the same time"
+        }
+      ],
+      "answer": "D",
+      "category": "PC18: Throw something",
+      "explanation": "The way down is the same for both. The way to the side doesn't slow it."
+    },
+    {
+      "id": "pc18-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is every throw without air a parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ball is round"
+        },
+        {
+          "id": "B",
+          "text": "Because of the angle of 45°"
+        },
+        {
+          "id": "C",
+          "text": "$`t`$ is a number times $`x`$, so $`y`$ has $`x`$ and $`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y`$ is a number times $`x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC18: Throw something",
+      "explanation": "Put $`t = \\frac{x}{v_x}`$ into $`y`$, and a quadratic is left."
+    },
+    {
+      "id": "pc18-q4",
+      "type": "multiple-choice",
+      "prompt": "You throw at 50° instead of 40°, at the same speed. What's different, without air?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lands farther away"
+        },
+        {
+          "id": "B",
+          "text": "It flies higher and longer, but lands at the same place"
+        },
+        {
+          "id": "C",
+          "text": "It lands nearer"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "PC18: Throw something",
+      "explanation": "40° and 50° add up to 90°, so they go equally far."
+    },
+    {
+      "id": "pc19-q1",
+      "type": "multiple-choice",
+      "prompt": "A wheel rolls without slipping. How far does its center move in one turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\pi r^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "PC19: Wheels and loops",
+      "explanation": "Exactly as far as the edge that touched the ground."
+    },
+    {
+      "id": "pc19-q2",
+      "type": "multiple-choice",
+      "prompt": "Which point of a rolling wheel stands still for a moment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that touches the road"
+        },
+        {
+          "id": "B",
+          "text": "The center"
+        },
+        {
+          "id": "C",
+          "text": "The highest one"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "A",
+      "category": "PC19: Wheels and loops",
+      "explanation": "The turning backward and the rolling forward cancel out there."
+    },
+    {
+      "id": "pc19-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the cycloid written with a parameter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't a real curve"
+        },
+        {
+          "id": "B",
+          "text": "It has no $`y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`t`$ can't be isolated neatly"
+        },
+        {
+          "id": "D",
+          "text": "It's faster to draw by hand"
+        }
+      ],
+      "answer": "C",
+      "category": "PC19: Wheels and loops",
+      "explanation": "$`x = rt - r\\sin t`$ has $`t`$ both inside and outside of the sine."
+    },
+    {
+      "id": "pc19-q4",
+      "type": "multiple-choice",
+      "prompt": "$`x = \\cos t`$ and $`y = \\cos t`$. What does the point draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A whole line"
+        },
+        {
+          "id": "C",
+          "text": "A segment, back and forth"
+        },
+        {
+          "id": "D",
+          "text": "A figure eight"
+        }
+      ],
+      "answer": "C",
+      "category": "PC19: Wheels and loops",
+      "explanation": "$`y = x`$, but both only go from -1 to 1."
+    },
+    {
+      "id": "pc20-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the equation $`z = 2`$ draw in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A point"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "A sphere"
+        },
+        {
+          "id": "D",
+          "text": "A plane, 2 above the floor"
+        }
+      ],
+      "answer": "D",
+      "category": "PC20: A third direction",
+      "explanation": "$`x`$ and $`y`$ can be anything."
+    },
+    {
+      "id": "pc20-q2",
+      "type": "multiple-choice",
+      "prompt": "Which point is on the z-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 0, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 4, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 4, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 0, -4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC20: A third direction",
+      "explanation": "On the z-axis, both $`x`$ and $`y`$ are 0."
+    },
+    {
+      "id": "pc20-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the formula for the distance change from the plane to space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's one more square under the root"
+        },
+        {
+          "id": "B",
+          "text": "The root becomes a cube root"
+        },
+        {
+          "id": "C",
+          "text": "You divide by 3"
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes"
+        }
+      ],
+      "answer": "A",
+      "category": "PC20: A third direction",
+      "explanation": "Pythagoras is used twice, and that adds the square of the height."
+    },
+    {
+      "id": "pc20-q4",
+      "type": "multiple-choice",
+      "prompt": "You look at a drawing of space, and two segments seem to cross. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They meet in a point"
+        },
+        {
+          "id": "B",
+          "text": "They lie in one plane"
+        },
+        {
+          "id": "C",
+          "text": "Not much, one may pass in front of the other"
+        },
+        {
+          "id": "D",
+          "text": "They're perpendicular"
+        }
+      ],
+      "answer": "C",
+      "category": "PC20: A third direction",
+      "explanation": "A drawing leaves out one direction."
+    },
+    {
+      "id": "pc21-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these equations is a sphere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + y^2 + z^2 = 6x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + y^2 - z^2 = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + y + z = 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 2y^2 + z^2 = 6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC21: Spheres",
+      "explanation": "All three squares need the same number in front."
+    },
+    {
+      "id": "pc21-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`x^2 + y^2 = 9`$ draw in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle and nothing else"
+        },
+        {
+          "id": "B",
+          "text": "A sphere"
+        },
+        {
+          "id": "C",
+          "text": "A plane"
+        },
+        {
+          "id": "D",
+          "text": "An endless upright pipe"
+        }
+      ],
+      "answer": "D",
+      "category": "PC21: Spheres",
+      "explanation": "$`z`$ can be anything, so the circle is there at every height."
+    },
+    {
+      "id": "pc21-q3",
+      "type": "multiple-choice",
+      "prompt": "You put a point into the left side of $`(x - 1)^2 + y^2 + z^2 = 25`$ and get 30. Where is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Inside the sphere"
+        },
+        {
+          "id": "B",
+          "text": "On the sphere"
+        },
+        {
+          "id": "C",
+          "text": "Outside the sphere"
+        },
+        {
+          "id": "D",
+          "text": "At the center"
+        }
+      ],
+      "answer": "C",
+      "category": "PC21: Spheres",
+      "explanation": "It's farther from the center than the radius."
+    },
+    {
+      "id": "pc21-q4",
+      "type": "multiple-choice",
+      "prompt": "Two spheres cut each other. What do they have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two points"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "A circle"
+        },
+        {
+          "id": "D",
+          "text": "Another sphere"
+        }
+      ],
+      "answer": "C",
+      "category": "PC21: Spheres",
+      "explanation": "Subtract the equations. The squares are gone, and a plane is left, which cuts the sphere in a circle."
+    },
+    {
+      "id": "pc22-q1",
+      "type": "multiple-choice",
+      "prompt": "The dot product of two arrows in space is negative. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them points down"
+        },
+        {
+          "id": "B",
+          "text": "They're parallel"
+        },
+        {
+          "id": "C",
+          "text": "The angle between them is more than 90°"
+        },
+        {
+          "id": "D",
+          "text": "Their lengths are negative"
+        }
+      ],
+      "answer": "C",
+      "category": "PC22: Arrows in space",
+      "explanation": "The sign of the dot product is the sign of the cosine."
+    },
+    {
+      "id": "pc22-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\cos\\theta`$ with the dot product still work in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Space is flat"
+        },
+        {
+          "id": "B",
+          "text": "Two arrows from one point always lie in one plane"
+        },
+        {
+          "id": "C",
+          "text": "The third component is always 0"
+        },
+        {
+          "id": "D",
+          "text": "It's only a good estimate"
+        }
+      ],
+      "answer": "B",
+      "category": "PC22: Arrows in space",
+      "explanation": "In this plane, the law of cosines works as before."
+    },
+    {
+      "id": "pc22-q3",
+      "type": "multiple-choice",
+      "prompt": "How many directions are perpendicular to one given arrow in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Four"
+        },
+        {
+          "id": "D",
+          "text": "Endlessly many"
+        }
+      ],
+      "answer": "D",
+      "category": "PC22: Arrows in space",
+      "explanation": "They all lie in a plane, like the spokes of a wheel around its axle."
+    },
+    {
+      "id": "pc22-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the dot product of an arrow with itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "Its length"
+        },
+        {
+          "id": "D",
+          "text": "The square of its length"
+        }
+      ],
+      "answer": "D",
+      "category": "PC22: Arrows in space",
+      "explanation": "$`x^2 + y^2 + z^2`$, and the root of that is the length."
+    },
+    {
+      "id": "pc23-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you get from a cross product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number"
+        },
+        {
+          "id": "B",
+          "text": "An arrow that is perpendicular to both"
+        },
+        {
+          "id": "C",
+          "text": "The angle between them"
+        },
+        {
+          "id": "D",
+          "text": "The sum of both arrows"
+        }
+      ],
+      "answer": "B",
+      "category": "PC23: The cross product",
+      "explanation": "The number is the dot product."
+    },
+    {
+      "id": "pc23-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\vec{a} \\times \\vec{b} = (0, 0, 0)`$, and neither arrow is zero. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're perpendicular"
+        },
+        {
+          "id": "B",
+          "text": "They're parallel"
+        },
+        {
+          "id": "C",
+          "text": "They have the same length"
+        },
+        {
+          "id": "D",
+          "text": "It's a mistake"
+        }
+      ],
+      "answer": "B",
+      "category": "PC23: The cross product",
+      "explanation": "There's no area between them."
+    },
+    {
+      "id": "pc23-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\vec{b} \\times \\vec{a}`$, if $`\\vec{a} \\times \\vec{b} = (1, -2, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, -2, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 2, -5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, -2, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 0, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "PC23: The cross product",
+      "explanation": "Swapping the two turns the arrow around."
+    },
+    {
+      "id": "pc23-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you check a cross product quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its length has to be 1"
+        },
+        {
+          "id": "B",
+          "text": "Its components have to add up to 0"
+        },
+        {
+          "id": "C",
+          "text": "Do it backward"
+        },
+        {
+          "id": "D",
+          "text": "Two dot products have to be 0"
+        }
+      ],
+      "answer": "D",
+      "category": "PC23: The cross product",
+      "explanation": "It has to be perpendicular to each of the two."
+    },
+    {
+      "id": "pc24-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the numbers in front of $`x`$, $`y`$ and $`z`$ in the equation of a plane tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow perpendicular to the plane"
+        },
+        {
+          "id": "B",
+          "text": "A point on the plane"
+        },
+        {
+          "id": "C",
+          "text": "Where it cuts the axes"
+        },
+        {
+          "id": "D",
+          "text": "An arrow in the plane"
+        }
+      ],
+      "answer": "A",
+      "category": "PC24: Planes",
+      "explanation": "That's its normal."
+    },
+    {
+      "id": "pc24-q2",
+      "type": "multiple-choice",
+      "prompt": "When do three points not fix a plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If one of them is the origin"
+        },
+        {
+          "id": "B",
+          "text": "If they're on one line"
+        },
+        {
+          "id": "C",
+          "text": "If they're equally far apart"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "answer": "B",
+      "category": "PC24: Planes",
+      "explanation": "Then endlessly many planes go through them, like the pages of an open book."
+    },
+    {
+      "id": "pc24-q3",
+      "type": "multiple-choice",
+      "prompt": "Which plane is parallel to $`x - 2y + z = 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + 2y + z = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x - 2y + z = 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x - 2y - z = 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x - 6y + 3z = 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "PC24: Planes",
+      "explanation": "Its normal is three times as long, but it has the same direction."
+    },
+    {
+      "id": "pc24-q4",
+      "type": "multiple-choice",
+      "prompt": "The normals of two planes are perpendicular. How do the planes lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Parallel"
+        },
+        {
+          "id": "B",
+          "text": "At 45°"
+        },
+        {
+          "id": "C",
+          "text": "Perpendicular to each other"
+        },
+        {
+          "id": "D",
+          "text": "That depends on the right sides"
+        }
+      ],
+      "answer": "C",
+      "category": "PC24: Planes",
+      "explanation": "Like the floor and a wall."
+    },
+    {
+      "id": "pc25-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a pair of skew lines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They don't meet and aren't parallel"
+        },
+        {
+          "id": "B",
+          "text": "They cross at a right angle"
+        },
+        {
+          "id": "C",
+          "text": "They cross at any other angle"
+        },
+        {
+          "id": "D",
+          "text": "They're parallel, but far apart"
+        }
+      ],
+      "answer": "A",
+      "category": "PC25: Lines in space",
+      "explanation": "Like a road and a bridge over it."
+    },
+    {
+      "id": "pc25-q2",
+      "type": "multiple-choice",
+      "prompt": "You set two lines equal and solve two of the three equations. What's left to do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check the third equation"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "Add the solutions"
+        },
+        {
+          "id": "D",
+          "text": "Take the cross product"
+        }
+      ],
+      "answer": "A",
+      "category": "PC25: Lines in space",
+      "explanation": "Only if it's right, too, do the lines cross."
+    },
+    {
+      "id": "pc25-q3",
+      "type": "multiple-choice",
+      "prompt": "You put a line into the equation of a plane, and $`5 = 5`$ is left. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line never meets the plane"
+        },
+        {
+          "id": "B",
+          "text": "The line lies in the plane"
+        },
+        {
+          "id": "C",
+          "text": "They meet at $`t = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "They meet in 5 points"
+        }
+      ],
+      "answer": "B",
+      "category": "PC25: Lines in space",
+      "explanation": "It's true for every $`t`$, so every point of the line is on the plane."
+    },
+    {
+      "id": "pc25-q4",
+      "type": "multiple-choice",
+      "prompt": "Which arrow belongs to the same line as $`(2, -4, 6)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, 2, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 4, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, -2, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 2, 6)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "PC25: Lines in space",
+      "explanation": "It's $`-\\frac{1}{2}`$ times the arrow. The line runs the other way, but it's the same line."
+    },
+    {
+      "id": "pc26-q1",
+      "type": "multiple-choice",
+      "prompt": "Along which direction is a plane nearest to you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Straight down"
+        },
+        {
+          "id": "B",
+          "text": "Along the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "Along its normal"
+        },
+        {
+          "id": "D",
+          "text": "Along any arrow in the plane"
+        }
+      ],
+      "answer": "C",
+      "category": "PC26: How far is it?",
+      "explanation": "Any other way is the longest side of a right triangle."
+    },
+    {
+      "id": "pc26-q2",
+      "type": "multiple-choice",
+      "prompt": "You put two points into $`ax + by + cz - d`$. One result is positive and one negative. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One is below the floor"
+        },
+        {
+          "id": "B",
+          "text": "They're equally far away"
+        },
+        {
+          "id": "C",
+          "text": "They're on different sides of the plane"
+        },
+        {
+          "id": "D",
+          "text": "The segment between them is perpendicular"
+        }
+      ],
+      "answer": "C",
+      "category": "PC26: How far is it?",
+      "explanation": "The sign changes only where you go through the plane."
+    },
+    {
+      "id": "pc26-q3",
+      "type": "multiple-choice",
+      "prompt": "Which product finds the distance from a point to a line in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cross product"
+        },
+        {
+          "id": "B",
+          "text": "The dot product of two normals"
+        },
+        {
+          "id": "C",
+          "text": "No product, only Pythagoras"
+        },
+        {
+          "id": "D",
+          "text": "The product of the lengths"
+        }
+      ],
+      "answer": "A",
+      "category": "PC26: How far is it?",
+      "explanation": "Its length is the area of a parallelogram, and area divided by side is the height."
+    },
+    {
+      "id": "pc26-q4",
+      "type": "multiple-choice",
+      "prompt": "A plane is farther from the center of a sphere than the radius. What do they have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "A circle"
+        },
+        {
+          "id": "C",
+          "text": "One point"
+        },
+        {
+          "id": "D",
+          "text": "Two points"
+        }
+      ],
+      "answer": "A",
+      "category": "PC26: How far is it?",
+      "explanation": "At exactly the radius, it would be one point."
     }
   ]
 }

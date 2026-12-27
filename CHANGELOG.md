@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.46.0] - 2026-12-27
+
+### Added
+
+- **Precalculus, unit 2: curves that move and points in space**, 13 lessons, PC14 to PC26: a point with a clock, getting rid of the clock, lines, circles and ellipses with a clock, throwing something, wheels and loops, the third coordinate, spheres, arrows in space, the cross product, planes, lines in space, and distances.
+- **Curves and Space**, a deck of 52 questions with typed answers, 52 more questions in the precalculus lesson quiz, and 14 achievements.
+- **Endless curves and space**: fourteen kinds of questions with new numbers on every run, on the site and with `sparkquill generate space`.
+- **Moving curves and space in the math tools**: `eliminate(x = 2t + 1, y = t^2)` gets rid of the clock with all the steps and says which part of the curve is drawn. `plane` finds a plane through three points, or through a point with a normal, and `sphere` finds a center and a radius.
+- `dist` measures from a point to a line or to a plane, `line` and `area` take points in space, and `cross` shows its steps.
+
 ## [2.45.0] - 2026-12-27
 
 ### Added
@@ -2695,7 +2705,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.45.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.46.0...HEAD
+[2.46.0]: https://github.com/EthicSyber/sparkquill/compare/v2.45.0...v2.46.0
 [2.45.0]: https://github.com/EthicSyber/sparkquill/compare/v2.44.0...v2.45.0
 [2.44.0]: https://github.com/EthicSyber/sparkquill/compare/v2.43.0...v2.44.0
 [2.43.0]: https://github.com/EthicSyber/sparkquill/compare/v2.42.0...v2.43.0

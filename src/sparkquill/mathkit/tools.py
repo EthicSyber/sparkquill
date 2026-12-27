@@ -19,6 +19,7 @@ from . import calculus as ca
 from . import matrix as mx
 from . import numbers as nt
 from . import series as se
+from . import space as sp
 from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
@@ -1177,6 +1178,8 @@ def t_table(e, low, high, step=ONE):
 
 
 def t_dist(a, b):
+    if isinstance(b, Rel) and b.op == "=":
+        return Answer(*sp.distance(a, b.left, b.right))
     a, b = _point(a), _point(b)
     mx.same_length(a, b)
     gaps = [sub(y, x) for x, y in zip(a, b)]
@@ -1206,7 +1209,13 @@ def t_slope(a, b):
     return Answer(simplify(div(rise, run)), [("Divide the change in y by the change in x.", ("div", tree_of(rise), tree_of(run)))])
 
 
+def _is_in_space(*points) -> bool:
+    return all(isinstance(p, list) and len(p) == 3 for p in points)
+
+
 def t_line(a, b):
+    if _is_in_space(a, b):
+        return Answer(*sp.line(a, b))
     a, b = _flat(a, b)
     if is_zero(sub(a[0], b[0])):
         if is_zero(sub(a[1], b[1])):
@@ -1218,6 +1227,8 @@ def t_line(a, b):
 
 
 def t_area(*points):
+    if len(points) == 3 and _is_in_space(*points):
+        return Answer(*sp.triangle_area(*points))
     ps = _flat(*(points[0] if len(points) == 1 and isinstance(points[0], list) and points[0] and isinstance(points[0][0], list) else points))
     if len(ps) < 3:
         raise MathShapeError("An area needs at least three corners.")
@@ -1269,6 +1280,29 @@ def t_conic(e, line=None, ratio=None):
     if not isinstance(line, Rel) or line.op != "=":
         raise MathSyntaxError("The directrix is an equation, such as y = -1.", hint="Write the focus, the directrix and the eccentricity, as in conic((0, 1), y = -1, 1).")
     return Answer(*conics.from_focus(_point(e), (line.left, line.right), ONE if ratio is None else _expr(ratio)))
+
+
+def t_eliminate(*parts):
+    given = {p.left.name: p.right for p in parts if isinstance(p, Rel) and p.op == "=" and p.left.kind == "s"}
+    if len(parts) != 2 or {*given} != {"x", "y"}:
+        raise MathSyntaxError("This needs one equation for x and one for y.", hint=sp.HOW_CLOCK)
+    return Answer(*sp.eliminate(given["x"], given["y"]))
+
+
+def t_plane(*parts):
+    if len(parts) > 1:
+        return Answer(*sp.plane(*parts))
+    if not isinstance(parts[0], Rel) or parts[0].op != "=":
+        raise MathSyntaxError("This needs an equation or points.", hint=sp.HOW_PLANE)
+    return Answer(*sp.describe(parts[0].left, parts[0].right))
+
+
+def t_sphere(e, radius=None):
+    if radius is not None:
+        return Answer(*sp.sphere_of(e, _expr(radius)))
+    if not isinstance(e, Rel) or e.op != "=":
+        raise MathSyntaxError("This needs an equation, or a center and a radius.", hint=sp.HOW_SPHERE)
+    return Answer(*sp.sphere(e.left, e.right))
 
 
 def t_circle(a, b=None, c=None):
@@ -1607,7 +1641,7 @@ def t_dot(a, b):
 
 
 def t_cross(a, b):
-    return mx.cross(mx.vector(a), mx.vector(b))
+    return Answer(*sp.cross(a, b))
 
 
 def t_norm(a):
@@ -2072,10 +2106,10 @@ TOOLS = (
     _t(1, "parity(function)", "Whether a function is even, odd or neither.", "parity(x^3 - 4x)", t_parity, 1),
     _t(1, "rate(function, from, to)", "The average rate of change between two places.", "rate(x^2, 1, 4)", t_rate, 3),
     _t(1, "table(expression, from, to, step)", "A table of values.", "table(x^2, -3, 3)", t_table, 3, 4),
-    _t(2, "dist(point, point)", "The distance between two points.", "dist((1, 2), (4, 6))", t_dist, 2),
+    _t(2, "dist(point, point)", "The distance between two points, or from a point to a line or a plane, such as 2x + y = 4.", "dist((1, 2), (4, 6))", t_dist, 2),
     _t(2, "midpoint(point, point)", "The point halfway.", "midpoint((1, 2), (4, 6))", t_midpoint, 2),
     _t(2, "slope(point, point)", "How steep a line is.", "slope((1, 2), (4, 6))", t_slope, 2),
-    _t(2, "line(point, point)", "The equation of the line through two points.", "line((1, 2), (3, 8))", t_line, 2),
+    _t(2, "line(point, point)", "The line through two points, in the plane or in space.", "line((1, 2), (3, 8))", t_line, 2),
     _t(2, "area(point, point, point, ...)", "The area of a shape from its corners, in order.", "area((0, 0), (4, 0), (4, 3))", t_area, 1, 50),
     _t(2, "perimeter(point, point, point, ...)", "The way around a shape.", "perimeter((0, 0), (4, 0), (4, 3))", t_perimeter, 3, 50),
     _t(2, "hypot(a, b)", "The longest side of a right triangle.", "hypot(5, 12)", t_hypot, 2),
@@ -2085,6 +2119,9 @@ TOOLS = (
     _t(2, "inradius(a, b, c)", "The radius of the circle inside a triangle, from its sides.", "inradius(5, 6, 7)", lambda *s: Answer(*tri.inside(_numbers(s))), 3),
     _t(2, "circle(point, point, point)", "The circle through three points, or the center and the radius from an equation.", "circle((1, 0), (0, 1), (-1, 0))", t_circle, 1, 3),
     _t(2, "conic(equation)", "The circle, ellipse, parabola or hyperbola of an equation, or of a focus, a directrix and an eccentricity.", "conic(4x^2 + 9y^2 - 16x + 18y = 11)", t_conic, 1, 3),
+    _t(2, "eliminate(x = ..., y = ...)", "One equation for a curve whose x and y both depend on t.", "eliminate(x = 3cos(t), y = 2sin(t))", t_eliminate, 2),
+    _t(2, "plane(point, point, point)", "The plane through three points, or through a point and perpendicular to a vector, or what an equation says about its plane.", "plane((1, 0, 0), (0, 2, 0), (0, 0, 3))", t_plane, 1, 3),
+    _t(2, "sphere(equation)", "The center and the radius of a sphere, or the equation of a center and a radius.", "sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)", t_sphere, 1, 2),
     _t(2, "polygon(sides)", "The angles of a polygon.", "polygon(6)", t_polygon, 1),
     _t(3, "degrees(radians)", "An angle in degrees.", "degrees(3pi/4)", t_degrees, 1),
     _t(3, "radians(degrees)", "An angle in radians.", "radians(150)", t_radians, 1),

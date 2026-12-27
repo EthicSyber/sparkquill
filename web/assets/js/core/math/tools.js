@@ -14,6 +14,7 @@ import { conic, fromFocus } from './conics.js';
 import * as mx from './matrix.js';
 import * as nt from './numbers.js';
 import * as se from './series.js';
+import * as sp from './space.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
@@ -1120,7 +1121,10 @@ function valueTable(e, low, high, step = ONE) {
 
 // --- geometry ---------------------------------------------------------------
 
+const isInSpace = (...points) => points.every((p) => isList(p) && p.length === 3);
+
 function distance(a, b) {
+  if (b instanceof Rel && b.op === '=') return explained(sp.distance(a, b.left, b.right));
   mx.sameLength(mx.vector(a), mx.vector(b));
   const gaps = a.map((v, i) => sub(b[i], v));
   const squares = gaps.map((g) => ['pow', treeOf(simplify(g)), ['num', '2']]);
@@ -1149,6 +1153,7 @@ function slope(a, b) {
 }
 
 function lineThrough(a, b) {
+  if (isInSpace(a, b)) return explained(sp.line(a, b));
   flat(a, b);
   if (isZero(sub(a[0], b[0]))) {
     if (isZero(sub(a[1], b[1]))) throw new MathDomainError('Two different points are needed for a line.');
@@ -1167,6 +1172,7 @@ function lineThrough(a, b) {
 const around = (ps) => ps.map((p, i) => [p, ps[(i + 1) % ps.length]]);
 
 function polygonArea(...points) {
+  if (points.length === 3 && isInSpace(...points)) return explained(sp.triangleArea(...points));
   const ps = flat(...(points.length === 1 && isGrid(points[0]) ? points[0] : points));
   if (ps.length < 3) throw new MathShapeError('An area needs at least three corners.');
   const twice = add(...around(ps).map(([p, q]) => sub(mul(p[0], q[1]), mul(q[0], p[1]))));
@@ -1196,6 +1202,27 @@ function triangle(...parts) {
     return [name, p.right];
   });
   return explained(tri.fromParts(given));
+}
+
+function eliminate(...given) {
+  const right = (name) => given.find((p) => p instanceof Rel && p.op === '=' && p.left.key === name)?.right;
+  if (given.length !== 2 || !right('x') || !right('y')) {
+    throw new MathSyntaxError('This needs one equation for x and one for y.', { hint: sp.HOW_CLOCK });
+  }
+  return explained(sp.eliminate(right('x'), right('y')));
+}
+
+function planeOf(...given) {
+  if (given.length > 1) return explained(sp.plane(...given));
+  const [e] = given;
+  if (!(e instanceof Rel) || e.op !== '=') throw new MathSyntaxError('This needs an equation or points.', { hint: sp.HOW_PLANE });
+  return explained(sp.describe(e.left, e.right));
+}
+
+function sphereOf(e, radius = null) {
+  if (radius) return explained(sp.sphereOf(e, expression(radius)));
+  if (!(e instanceof Rel) || e.op !== '=') throw new MathSyntaxError('This needs an equation, or a center and a radius.', { hint: sp.HOW_SPHERE });
+  return explained(sp.sphere(e.left, e.right));
 }
 
 function circleOf(...ps) {
@@ -1777,6 +1804,9 @@ const RUN = {
   inradius: (...sides) => explained(tri.inside(numbers(sides))),
   circle: circleOf,
   conic: conicTool,
+  eliminate,
+  plane: planeOf,
+  sphere: sphereOf,
   polygon,
   degrees: (e) => simplify(div(mul(num(180), expression(e)), PI)),
   radians: (e) => simplify(div(mul(PI, expression(e)), num(180))),
@@ -1832,7 +1862,7 @@ const RUN = {
   trace: (m) => simplify(add(...mx.check(m, true).map((r, i) => r[i]))),
   identity: (n) => mx.identity(small(n)),
   dot: (a, b) => explained(vec.dot(a, b)),
-  cross: (a, b) => mx.cross(mx.vector(a), mx.vector(b)),
+  cross: (a, b) => explained(sp.cross(a, b)),
   norm: (a) => explained(vec.length(a)),
   unit: (a) => explained(vec.unit(a)),
   angle: (a, b) => explained(vec.between(a, b)),

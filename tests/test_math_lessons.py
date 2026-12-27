@@ -659,3 +659,10 @@ def test_marks_and_sizes_in_a_drawing_are_right(name, text):
         assert len(sides) > 1, f"{name}: one mark alone says nothing"
         for (x, y), (u, v) in zip(sides, sides[1:]):
             assert (hypot(x, y) == pytest.approx(hypot(u, v), abs=1e-6)) if kind == "equal" else (x * v == pytest.approx(y * u, abs=1e-6)), f"{name}: {kind}"
+
+
+def test_links_have_no_brackets_inside():
+    """The page shows a link such as [`cross([1, 2])`](...) as plain text, so the words of a link need to be others."""
+    for file in sorted((ROOT / "academy" / "tracks").rglob("*.md")):
+        for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            assert not re.search(r"\[`[^`]*\][^`]*`\]\(/", line), f"{file.name}:{number}"

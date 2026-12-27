@@ -226,6 +226,10 @@ An equation with sines, cosines or tangents has either no solution or one again 
 
 `conic(4x^2 + 9y^2 = 36)` names a circle, an ellipse, a parabola or a hyperbola, writes it in standard form with all the steps, and lists its center, vertices, foci and asymptotes. Turned curves such as `x*y = 4` work, too. `conic((0, 1), y = -1, 1)` builds a curve from a focus, a directrix and the ratio of the distances. `solve(x*y = 12, x^2 + y^2 = 25)` finds every point where two of these curves meet.
 
+`eliminate(x = 2t + 1, y = t^2)` gets rid of the clock in a moving point and leaves one equation in x and y. It says so when only a part of that curve is drawn.
+
+Points and arrows can have three coordinates. `dist((1, 2, 3), (3, 5, 9))` and `area` of three points work as in the plane, `line((1, 2, 3), (3, 2, 7))` gives a line in space, and `cross([1, 2, 3], [4, 5, 6])` shows its steps. `plane((1, 0, 0), (0, 2, 0), (0, 0, 3))` finds the plane through three points, and `plane((2, 1, 3), [4, 5, 2])` the one with a normal. `sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)` finds the center and the radius, and `dist((5, 4, 6), 2x + 2y + z = 9)` measures how far a point is from a plane.
+
 `sequence(2, 5, 8, 11)` finds the rule behind a row of numbers, `terms(3n - 1, n, 1, 6)` lists the numbers of a rule, and `iterate(2a + 1, a, 1, 6)` uses a rule again and again on its own result. A sum can end at a number, at a letter or never: `sum(2k + 1, k, 1, 20)`, `sum(k^2, k, 1, n)` and `sum(1/2^k, k, 1, inf)`. `pascal(5)` is a row of Pascal's triangle.
 
 A number can have commas for the thousands, as in `log(1,000)`. In a tool with more than one value and in a list, a comma without a space divides two values: `gcd(12,180)` is 12.

@@ -41,4 +41,5 @@ export const TOPICS = Object.freeze([
   { id: 'triangles', title: 'Endless triangles', about: 'Laws of sines and cosines, two triangles or none, areas, circles and courses.' },
   { id: 'vectors', title: 'Endless vectors', about: 'Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.' },
   { id: 'conics', title: 'Endless conic sections', about: 'Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.' },
+  { id: 'space', title: 'Endless curves and space', about: 'Points with a clock, wheels and throws, spheres, cross products and planes.' },
 ]);

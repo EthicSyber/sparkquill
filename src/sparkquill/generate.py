@@ -59,6 +59,7 @@ TOPICS = (
     Topic("triangles", "Endless triangles", "Laws of sines and cosines, two triangles or none, areas, circles and courses.", "math"),
     Topic("vectors", "Endless vectors", "Arrows and their lengths, the dot product, polar coordinates, and powers and roots of complex numbers.", "math"),
     Topic("conics", "Endless conic sections", "Centers, foci and asymptotes, dishes and orbits, and which curve an equation draws.", "math"),
+    Topic("space", "Endless curves and space", "Points with a clock, wheels and throws, spheres, cross products and planes.", "math"),
 )
 
 
@@ -2547,6 +2548,178 @@ def _conic_meet(rng: Rng) -> Made:
     return _point(f"The line {_f(tex)} meets the circle {_f(f'x^2 + y^2 = {c * c}')} in two points. Which one has a positive {_f('x')}?", (a, b), [(b, a), (a, -b), (-b, -a)], why)
 
 
+#: Whole numbers whose squares add up to a square: three parts of an arrow, and its length.
+QUADS = ((1, 2, 2, 3), (2, 3, 6, 7), (1, 4, 8, 9), (4, 4, 7, 9), (2, 6, 9, 11), (6, 6, 7, 11), (3, 4, 12, 13), (2, 5, 14, 15))
+
+
+def _spot(ask: str, right: tuple[int, int, int], wrong: list[tuple[int, int, int]], why: str) -> Made:
+    """A question whose answer is a point or an arrow in space."""
+    x, y, z = right
+    tex = lambda p: _f(f"({p[0]}, {p[1]}, {p[2]})")  # noqa: E731
+    return {"prompt": f"{ask} Answer as (x, y, z).", "right": tex(right), "accept": [f"({x}, {y}, {z})"], "match": "math",
+            "wrong": [tex(p) for p in _without(wrong, right)], "more": [tex(p) for p in ((x + 1, y, z), (x, y + 1, z), (x, y, z + 1), (x + 1, y + 1, z))], "why": why}
+
+
+def _at_random(rng: Rng, size: int) -> tuple[int, int, int]:
+    return rng.int(-size, size), rng.int(-size, size), rng.int(-size, size)
+
+
+def _quad(rng: Rng) -> tuple[tuple[int, int, int], int]:
+    """An arrow with a whole length, in any order and with any signs."""
+    a, b, c, length = rng.pick(QUADS)
+    a, b, c = rng.pick(((a, b, c), (b, c, a), (c, a, b), (c, b, a)))
+    return (a if rng.int(0, 1) else -a, b if rng.int(0, 1) else -b, c if rng.int(0, 1) else -c), length
+
+
+def _spelled(p) -> str:
+    return f"({', '.join(str(v) for v in p)})"
+
+
+def _flat_sum(n: tuple[int, int, int]) -> str:
+    """The left side of a plane, such as 2x - y + 3z. The first number isn't 0."""
+    return f"{'-' if n[0] < 0 else ''}{_in_front(abs(n[0]))}x{_tail(n[1], 'y')}{_tail(n[2], 'z')}"
+
+
+def _dot_of(a: tuple, b: tuple) -> int:
+    return sum(p * q for p, q in zip(a, b))
+
+
+def _space_where(rng: Rng) -> Made:
+    a, b, c, t = _nonzero(rng, -9, 9), _nonzero(rng, -5, 5), _nonzero(rng, -9, 9), _nonzero(rng, -5, 5)
+    x, y = a + b * t, t * t + c
+    why = f"Put {_f(f't = {t}')} into both formulas."
+    across, up = f"x = {a}{_tail(b, 't')}", f"y = t^2{_tail(c, '')}"
+    return _point(f"A point moves with {_f(across)} and {_f(up)}. Where is it at {_f(f't = {t}')}?", (x, y), _without([(a + b, y), (y, x), (x, 2 * t + c), (x, c - t * t)], (x, y)), why)
+
+
+def _space_clock(rng: Rng) -> Made:
+    h, a, b = _nonzero(rng, -7, 7), rng.int(2, 9), _nonzero(rng, -9, 9)
+    line = lambda m, c: f"y = {_in_front(m)}x{_tail(c, '')}"  # noqa: E731
+    right = line(a, b - a * h)
+    tex = f"x = t{_tail(h, '')} {chr(92)}qquad y = {a}t{_tail(b, '')}"
+    alone = f"t = x{_tail(-h, '')}"
+    why = f"{_f(alone)}, and that goes into the other formula."
+    return _math("Get rid of the clock. Answer with an equation for y.", tex, right, right, _without([line(a, b), line(a, b + a * h), line(a, b - h), line(a, h + b)], right), why)
+
+
+def _space_speed(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 41)
+    a, b = a if rng.int(0, 1) else -a, b if rng.int(0, 1) else -b
+    p, q = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    tex = f"x = {p}{_tail(a, 't')} {chr(92)}qquad y = {q}{_tail(b, 't')}"
+    why = f"The speed is the length of the arrow {_f(_spelled((a, b)))}: {_f(f'{ROOT}{{{a * a} + {b * b}}} = {c}')}."
+    return _whole("How fast does this point move, in units per unit of time?", tex, c, _without([abs(a) + abs(b), abs(abs(a) - abs(b)), abs(p) + abs(q)], c), why)
+
+
+def _space_wheel(rng: Rng) -> Made:
+    k, low = rng.pick((2, 3, 5, 6)), rng.int(1, 5)
+    r = 2 * rng.int(4, 20)
+    angle, twice = rng.pick(((60, 1), (90, 0), (120, -1), (180, -2)))
+    middle, t = r + low, angle // k
+    right = middle - r * twice // 2
+    cosine = {1: f"{FRAC}{{1}}{{2}}", 0: "0", -1: f"-{FRAC}{{1}}{{2}}", -2: "-1"}[twice]
+    ask = f"In a Ferris wheel, your height after {_f('t')} seconds is {_f(f'y = {middle} - {r}{chr(92)}cos({k}^{chr(92)}circ t)')} meters. How many meters high are you after {t} seconds?"
+    why = f"The angle is {_f(f'{k}^{chr(92)}circ {DOT} {t} = {angle}^{chr(92)}circ')}, and its cosine is {_f(cosine)}."
+    return _length(ask, right, _without([middle + r * twice // 2, middle, middle + r, low], right), why)
+
+
+def _space_throw(rng: Rng) -> Made:
+    m, v, which = rng.int(1, 5), rng.int(6, 25), rng.int(0, 2)
+    ask = ("After how many seconds does it land?", "How many meters away does it land?", "How many meters high does it get?")[which]
+    right = (2 * m, 2 * m * v, 5 * m * m)[which]
+    lands = f"{_f(f'5t({2 * m} - t) = 0')}, so it lands after {2 * m} seconds"
+    why = (f"{lands}.", f"{lands}, and {_f(f'{v} {DOT} {2 * m} = {right}')}.", f"{lands}. It's highest halfway in time, after {m}.")[which]
+    wrong = _without([(m, 10 * m, 5 * m), (m * v, 10 * m, v), (10 * m, 10 * m * m, 2 * m)][which], right)
+    return _length(f"A ball moves with {_f(f'x = {v}t')} and {_f(f'y = {10 * m}t - 5t^2')}, in meters and seconds. {ask}", right, wrong, why)
+
+
+def _space_far(rng: Rng) -> Made:
+    way, length = _quad(rng)
+    a = _at_random(rng, 9)
+    b = tuple(p + q for p, q in zip(a, way))
+    x, y, z = way
+    why = f"{_f(f'{ROOT}{{{x * x} + {y * y} + {z * z}}} = {length}')}"
+    return _length(f"How far is it from {_f(_spelled(a))} to {_f(_spelled(b))}?", length, _without([abs(x) + abs(y) + abs(z), length * length, abs(x + y + z)], length), f"Subtract, square, add, take the root: {why}.")
+
+
+def _space_sphere(rng: Rng) -> tuple[tuple[int, int, int], int, str]:
+    """Center, radius and equation of a sphere, multiplied out."""
+    c, r = (_nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)), rng.int(2, 9)
+    return c, r, f"x^2 + y^2 + z^2{_tail(-2 * c[0], 'x')}{_tail(-2 * c[1], 'y')}{_tail(-2 * c[2], 'z')} = {r * r - _dot_of(c, c)}"
+
+
+def _space_center(rng: Rng) -> Made:
+    c, _, tex = _space_sphere(rng)
+    why = "Complete the three squares. Half of the number in front of each letter, with the other sign, is a coordinate of the center."
+    return _spot(f"What is the center of the sphere {_f(tex)}?", c, [tuple(-v for v in c), tuple(2 * v for v in c), (c[0], -c[1], c[2])], why)
+
+
+def _space_radius(rng: Rng) -> Made:
+    c, r, tex = _space_sphere(rng)
+    x, y, z = c
+    right = f"{r * r - _dot_of(c, c)} + {x * x} + {y * y} + {z * z} = {r * r}"
+    return _whole("What is the radius of this sphere?", tex, r, _without([r * r, 2 * r, abs(x) + abs(y) + abs(z)], r), f"Complete the three squares. The right side becomes {_f(right)}, and that's the square of the radius.")
+
+
+def _space_dot(rng: Rng) -> Made:
+    a, b = _at_random(rng, 7), _at_random(rng, 7)
+    parts = [p * q for p, q in zip(a, b)]
+    right = sum(parts)
+    why = f"{_f(f'{parts[0]} + {_signed(parts[1])} + {_signed(parts[2])} = {right}')}."
+    return _whole("Work out this dot product.", f"{_spelled(a)} {DOT} {_spelled(b)}", right, _without([-right, sum(a) * sum(b), parts[0] + parts[1] - parts[2], sum(map(abs, parts))], right), why)
+
+
+def _space_right(rng: Rng) -> Made:
+    p, k, u, v = _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    # p*k + u*v + w has to be 0
+    w = -p * k - u * v
+    zero = f"{'-' if p < 0 else ''}{_in_front(abs(p))}k{_tail(u * v + w, '')} = 0"
+    why = f"The dot product has to be 0: {_f(zero)}."
+    return _length(f"For which number {_f('k')} are {_f(f'(k, {u}, 1)')} and {_f(_spelled((p, v, w)))} perpendicular?", k, _without([-k, -p * k, p, k * 2], k), why)
+
+
+def _space_cross(rng: Rng) -> Made:
+    while True:
+        a, b = _at_random(rng, 5), _at_random(rng, 5)
+        out = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+        if sum(1 for v in out if v) > 1:
+            break
+    x, y, z = out
+    why = f"Each part leaves out its own letter: {_f(f'{_signed(a[1])} {DOT} {_signed(b[2])} - {_signed(a[2])} {DOT} {_signed(b[1])} = {x}')}, and so on. Check it with two dot products that have to be 0."
+    return _spot(f"What is {_f(f'{_spelled(a)} {chr(92)}times {_spelled(b)}')}?", out, [(-x, -y, -z), (x, -y, z), (a[0] * b[0], a[1] * b[1], a[2] * b[2])], why)
+
+
+def _space_plane(rng: Rng) -> Made:
+    n, p = (_nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6)), _at_random(rng, 6)
+    d = _dot_of(n, p)
+    left = _flat_sum(n)
+    right = f"{left} = {d}"
+    wrong = [f"{left} = {-d}", f"{left} = {sum(p)}", f"{left} = {d + n[0]}", f"{left} = 0", f"{left} = {d - 1}", f"{left} = {d + 2}"]
+    why = f"The normal gives the left side. Put the point in for the right side: {_f(f'{n[0] * p[0]} + {_signed(n[1] * p[1])} + {_signed(n[2] * p[2])} = {d}')}."
+    return _math("Which plane goes through this point P and is perpendicular to the arrow n? Answer with an equation.", f"P = {_spelled(p)} {chr(92)}qquad {chr(92)}vec{{n}} = {_spelled(n)}", right, right, _without(wrong, right), why)
+
+
+def _space_gap(rng: Rng) -> Made:
+    n, length = _quad(rng)
+    p, far = _at_random(rng, 5), rng.int(1, 6)
+    inside = _dot_of(n, p)
+    off = far * length if rng.int(0, 1) else -far * length
+    why = f"Put the point in and subtract the right side: {_f(f'{inside} - {_signed(inside - off)} = {off}')}. Then divide by the length of the normal, {length}."
+    return _length(f"How far is {_f(_spelled(p))} from the plane {_f(f'{_flat_sum(n)} = {inside - off}')}?", far, _without([far * length, abs(inside), length, 2 * far], far), why)
+
+
+def _space_hit(rng: Rng) -> Made:
+    while True:
+        a, v, t = _at_random(rng, 6), (_nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)), _nonzero(rng, -3, 3)
+        n = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+        if _dot_of(n, v):
+            break
+    out = tuple(p + t * q for p, q in zip(a, v))
+    line = ", ".join(_f(f"{name} = {p}{_tail(q, 't')}" if p else f"{name} = {'-' if q < 0 else ''}{_in_front(abs(q))}t") for name, p, q in zip("xyz", a, v))
+    why = f"Put the line into the plane. That gives {_f(f't = {t}')}, and the line says where that is."
+    return _spot(f"Where does the line {line} meet the plane {_f(f'{_flat_sum(n)} = {_dot_of(n, out)}')}?", out, [tuple(p - t * q for p, q in zip(a, v)), tuple(p + q for p, q in zip(a, v)), tuple(p + (t + 1) * q for p, q in zip(a, v)), tuple(p + (t + 2) * q for p, q in zip(a, v))], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -2937,6 +3110,20 @@ KINDS: dict[str, Kind] = {
     "conic-slope": Kind("conics", "Hyperbolas", "entry", _conic_slope),
     "conic-kind": Kind("conics", "Which curve?", "entry", _conic_kind),
     "conic-meet": Kind("conics", "Where curves meet", "advanced", _conic_meet),
+    "space-where": Kind("space", "Curves with a clock", "entry", _space_where),
+    "space-clock": Kind("space", "Curves with a clock", "intermediate", _space_clock),
+    "space-speed": Kind("space", "Curves with a clock", "entry", _space_speed),
+    "space-wheel": Kind("space", "Curves with a clock", "intermediate", _space_wheel),
+    "space-throw": Kind("space", "Curves with a clock", "intermediate", _space_throw),
+    "space-far": Kind("space", "Points and spheres", "entry", _space_far),
+    "space-center": Kind("space", "Points and spheres", "intermediate", _space_center),
+    "space-radius": Kind("space", "Points and spheres", "intermediate", _space_radius),
+    "space-dot": Kind("space", "Arrows in space", "entry", _space_dot),
+    "space-right": Kind("space", "Arrows in space", "intermediate", _space_right),
+    "space-cross": Kind("space", "Arrows in space", "intermediate", _space_cross),
+    "space-plane": Kind("space", "Planes", "intermediate", _space_plane),
+    "space-gap": Kind("space", "Planes", "intermediate", _space_gap),
+    "space-hit": Kind("space", "Planes", "advanced", _space_hit),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

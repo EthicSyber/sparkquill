@@ -64,6 +64,9 @@ FACTS = [
     ("roots(8i, 3)", "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i"), ("roots(3 + 4i, 2)", "z = 2 + i or z = -2 - i"), ("solve(z^2 = 3 + 4i)", "z = 2 + i or z = -2 - i"), ("2i*w = 4", "w = -2i"), ("zeros(z^2 - 2i)", "z = 1 + i or z = -1 - i"),
     ("|[3, 4]|", "5"), ("dot([2, 3], [-3, 2])", "0"), ("unit([3, 4])", "[3/5, 4/5]"), ("proj([3, 4], [1, 1])", "[7/2, 7/2]"),
     ("circle(x^2 + y^2 - 6x + 4y = 12)", "(x - 3)^2 + (y + 2)^2 = 25"), ("conic(4x^2 + 9y^2 = 36)", "x^2/9 + y^2/4 = 1"), ("conic((0, 3), y = -3, 1)", "x^2 = 12y"), ("conic((1, 0), x = 4, 1/2)", "x^2/4 + y^2/3 = 1"),
+    ("eliminate(x = 2t + 1, y = t^2)", "y = (x - 1)^2/4"), ("eliminate(x = 2 + 3cos(t), y = 3sin(t) - 1)", "(x - 2)^2 + (y + 1)^2 = 9"), ("eliminate(x = t^2, y = 2t)", "x = y^2/4"), ("eliminate(x = cos(t), y = cos(2t))", "y = 2x^2 - 1"),
+    ("plane((1, 0, 0), (0, 2, 0), (0, 0, 3))", "6x + 3y + 2z = 6"), ("plane((2, 1, 3), [4, 5, 2])", "4x + 5y + 2z = 19"), ("sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)", "(x - 1)^2 + y^2 + (z + 2)^2 = 9"), ("sphere((0, 0, 1), 2)", "x^2 + y^2 + (z - 1)^2 = 4"),
+    ("dist((5, 4, 6), 2x + 2y + z = 9)", "5"), ("dist((3, 5), 3x + 4y = 4)", "5"), ("dist((1, 2), y = 2x)", "0"), ("line((1, 2, 3), (3, 2, 7))", "x = 2t + 1, y = 2, z = 4t + 3"), ("area((1, 0, 0), (0, 2, 0), (0, 0, 2))", "sqrt(6)"),
     ("asymptotes(x^2/9 - y^2/16 = 1)", "y = 4x/3 and y = -4x/3"), ("conic(x^2 + y^2 = -1)", "no points"),
     ("limit((-1/2)^n, n, inf)", "0"), ("gcd(12,180)", "12"), ("mean(100,200,300)", "200"), ("mean(1,000, 2,000)", "1500"), ("log(1,000)", "3"), ("[1,200]", "[1, 200]"), ("isprime(1,009)", "true"),
 ]
@@ -105,6 +108,21 @@ def test_every_point_of_an_ellipse_has_the_same_sum_of_distances(line, where):
     points = {name: [tuple(float(run(f"decimal({part})").text) for part in point[1:-1].split(", ")) for point in rows[name].split(" and ")] for name in ("vertices", "co-vertices", "foci")}
     for point in points["vertices"] + points["co-vertices"]:
         assert math.isclose(sum(math.dist(point, focus) for focus in points["foci"]), 2 * where[0], abs_tol=1e-6)
+
+
+def test_only_a_part_of_the_curve_is_drawn():
+    for line, words in (("x = sqrt(t), y = t - 4", "x is never below 0"), ("x = 3 - t^2, y = t^2", "x is never above 3"), ("x = 2e^t + 1, y = e^(2t)", "x is always above 1"), ("x = 1 + 2cos(t), y = cos(t)", "x from -1 to 3"), ("x = t, y = t^2", "")):
+        note = run(f"eliminate({line})").note
+        assert words in note and bool(note) == bool(words)
+
+
+@pytest.mark.parametrize("line,words", [("eliminate(x = 2t, y = a)", "the same letter"), ("eliminate(x = 2t, x = t)", "one equation for x and one for y"), ("eliminate(x = t - sin(t), y = 1 - cos(t))", "can't get rid of"), ("plane((1, 1, 1), (2, 2, 2), (3, 3, 3))", "on one line"),
+                                        ("plane((1, 2, 3), [0, 0, 0])", "no direction"), ("plane(x*y = z)", "only be multiplied by a number"), ("plane((1, 2), (3, 4), (5, 6))", "three coordinates"), ("sphere(x^2 + y^2 = z)", "no sphere"), ("sphere((1, 2, 3), 0)", "above 0"),
+                                        ("line((1, 2, 3), (1, 2, 3))", "Two different points"), ("dist((1, 2, 3, 4), x = 1)", "two coordinates")])
+def test_what_is_wrong_in_space(line, words):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert words in str(caught.value)
 
 
 def test_two_curves_meet_in_every_point():
@@ -514,6 +532,51 @@ def triangle_answer(kind: str, prompt: str) -> str:
     return found.text.strip("[]").split(", ")["abc".index(re.search(r"How long is ([abc])", prompt)[1])]
 
 
+def space_answer(kind: str, prompt: str) -> str:
+    """The answer to a question about curves with a clock and about space, from the math tools."""
+    from .test_trigonometry_lessons import plain
+    from .texmath import value
+    maths = re.findall(r"`(.+?)`", prompt)
+    lines = [plain(m) for m in maths if "\\" not in m]
+    as_list = lambda text: text.replace("(", "[").replace(")", "]")  # noqa: E731
+    if kind == "space-where":
+        t = value(maths[2].split("=")[1])
+        return f"({', '.join(f'{value(m.split(chr(61))[1], {chr(116): t}):g}' for m in maths[:2])})"
+    if kind == "space-clock":
+        x, y = maths[0].split(r"\qquad")
+        return run(f"eliminate({plain(x)}, {plain(y)})").text
+    if kind == "space-speed":
+        (a, b), (c, d) = ([value(m.split("=")[1], {"t": t}) for m in maths[0].split(r"\qquad")] for t in (0, 1))
+        return f"{math.dist((a, b), (c, d)):g}"
+    if kind == "space-wheel":
+        t = int(re.search(r"after (\d+) seconds", prompt)[1])
+        return f"{round(value(maths[1].split('=')[1], {'t': t}), 6):g}"
+    if kind == "space-throw":
+        lands = float(run(f"solve({lines[1].split('=')[1]} = 0)").text.split(" = ")[-1])
+        if "How high" in prompt or "meters high" in prompt:
+            return f"{value(maths[1].split('=')[1], {'t': lands / 2}):g}"
+        return f"{value(maths[0].split('=')[1], {'t': lands}):g}" if "away" in prompt else f"{lands:g}"
+    if kind == "space-far":
+        return run(f"dist({lines[0]}, {lines[1]})").text
+    if kind in ("space-center", "space-radius"):
+        return dict(run(f"sphere({lines[0]})").table["rows"])[kind[6:]]
+    if kind == "space-dot":
+        return f"{value(maths[0]):g}"
+    if kind == "space-right":
+        # The dot product is a line in k, and k is where that line is 0.
+        low, high = (value(f"{maths[1]} \\cdot {maths[2]}", {"k": k}) for k in (0, 1))
+        return f"{low / (low - high):g}"
+    if kind == "space-cross":
+        return f"({', '.join(f'{v:g}' for v in value(maths[0]))})"
+    if kind == "space-plane":
+        point, normal = (re.search(r"\(.*\)", m)[0] for m in maths[0].split(r"\qquad"))
+        return run(f"plane({point}, {as_list(normal)})").text
+    if kind == "space-gap":
+        return run(f"dist({lines[0]}, {lines[1]})").text
+    found = dict(re.findall(r"(\w) = ([^,]+)", run(f"solve({', '.join(lines)})").text))
+    return f"({found['x']}, {found['y']}, {found['z']})"
+
+
 def conic_answer(kind: str, prompt: str) -> str:
     """The answer to a question about conic sections, from the math tools or from plain distances."""
     from .test_trigonometry_lessons import plain
@@ -647,9 +710,9 @@ def test_generated_math_is_right(kind):
                 assert judge(text, asked["accept"], "any") == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
             assert "form" not in asked or judge(asked["accept"][0], asked["accept"], asked["form"]) == "right", asked
             continue
-        if kind.startswith("conic-"):
+        if kind.startswith(("conic-", "space-")):
             from .test_trigonometry_lessons import plain
-            solved = conic_answer(kind, q["prompt"])
+            solved = (conic_answer if kind.startswith("conic-") else space_answer)(kind, q["prompt"])
             assert len({c["text"] for c in q["choices"]}) == 4, q
             for c in q["choices"]:
                 text = c["text"] if kind == "conic-kind" else plain(c["text"].strip("$`"))

@@ -292,7 +292,7 @@ export const TOOLS = [
     "name": "dist",
     "call": "dist(point, point)",
     "topic": "Geometry",
-    "about": "The distance between two points.",
+    "about": "The distance between two points, or from a point to a line or a plane, such as 2x + y = 4.",
     "example": "dist((1, 2), (4, 6))",
     "least": 2,
     "most": 2
@@ -319,7 +319,7 @@ export const TOOLS = [
     "name": "line",
     "call": "line(point, point)",
     "topic": "Geometry",
-    "about": "The equation of the line through two points.",
+    "about": "The line through two points, in the plane or in space.",
     "example": "line((1, 2), (3, 8))",
     "least": 2,
     "most": 2
@@ -404,6 +404,33 @@ export const TOOLS = [
     "example": "conic(4x^2 + 9y^2 - 16x + 18y = 11)",
     "least": 1,
     "most": 3
+  },
+  {
+    "name": "eliminate",
+    "call": "eliminate(x = ..., y = ...)",
+    "topic": "Geometry",
+    "about": "One equation for a curve whose x and y both depend on t.",
+    "example": "eliminate(x = 3cos(t), y = 2sin(t))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "plane",
+    "call": "plane(point, point, point)",
+    "topic": "Geometry",
+    "about": "The plane through three points, or through a point and perpendicular to a vector, or what an equation says about its plane.",
+    "example": "plane((1, 0, 0), (0, 2, 0), (0, 0, 3))",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "sphere",
+    "call": "sphere(equation)",
+    "topic": "Geometry",
+    "about": "The center and the radius of a sphere, or the equation of a center and a radius.",
+    "example": "sphere(x^2 + y^2 + z^2 - 2x + 4z = 4)",
+    "least": 1,
+    "most": 2
   },
   {
     "name": "polygon",
