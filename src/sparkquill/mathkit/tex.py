@@ -44,6 +44,7 @@ ACCENTS = {"vec": "→", "hat": "^", "bar": "¯", "tilde": "~", "dot": "˙", "dd
 FENCES = {"(": "(", ")": ")", "[": "[", "]": "]", "|": "|", ".": "", "\\{": "{", "\\}": "}", "\\|": "‖", "\\langle": "⟨", "\\rangle": "⟩",
           "\\lfloor": "⌊", "\\rfloor": "⌋", "\\lceil": "⌈", "\\rceil": "⌉", "/": "/", "\\lbrace": "{", "\\rbrace": "}", "\\vert": "|"}
 DOUBLE = {"R": "ℝ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "C": "ℂ", "P": "ℙ", "F": "𝔽", "E": "𝔼", "H": "ℍ"}
+SCRIPT = {"B": "ℬ", "E": "ℰ", "F": "ℱ", "H": "ℋ", "I": "ℐ", "L": "ℒ", "M": "ℳ", "R": "ℛ"}   # the other capitals stand in a row in Unicode
 TABLES = {"matrix": ("", ""), "pmatrix": ("(", ")"), "bmatrix": ("[", "]"), "vmatrix": ("|", "|"), "cases": ("{", ""), "aligned": ("", "")}
 _TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[0-9]+(?:\.[0-9]+)?|[ \t\r\n]+|.", re.DOTALL)
 _OPEN, _SHUT = "([{⟨⌊⌈", ")]}⟩⌋⌉!′°%"
@@ -273,6 +274,18 @@ class _Tex:
             if not re.fullmatch(r"[A-Za-z]+", words):
                 raise self.fail("\\mathbf takes letters only.")
             return ("mi", {}, "".join(chr(0x1D400 + ord(w) - 65 if w < "a" else 0x1D41A + ord(w) - 97) for w in words))
+        if name == "mathcal":
+            words = self.words()
+            if not re.fullmatch(r"[A-Z]", words):
+                raise self.fail("\\mathcal takes one capital letter.")
+            return ("mi", {"mathvariant": "normal"}, SCRIPT.get(words) or chr(0x1D49C + ord(words) - 65))
+        if name in ("mathbin", "mathrel"):   # room on both sides, as around + or =
+            gap = ("mspace", {"width": "0.2222em" if name == "mathbin" else "0.2778em"}, [])
+            return ("mrow", {}, [gap, self.argument(), gap])
+        if name == "bmod":
+            return _mo("mod", lspace="0.2222em", rspace="0.2222em")
+        if name == "pmod":
+            return ("mrow", {}, [("mspace", {"width": "0.5em"}, []), _mo("(", stretchy="false"), ("mi", {"class": "fn"}, "mod"), ("mspace", {"width": "0.25em"}, []), self.argument(), _mo(")", stretchy="false")])
         if name in ACCENTS:
             inner = self.argument()
             wide = name in ("overline", "underline", "overrightarrow", "overleftrightarrow")

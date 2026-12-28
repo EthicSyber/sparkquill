@@ -112,4 +112,10 @@ export const TOPICS = Object.freeze([
     about:
       'Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.',
   },
+  {
+    id: 'sets',
+    title: 'Endless sets and relations',
+    about:
+      'Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.',
+  },
 ]);

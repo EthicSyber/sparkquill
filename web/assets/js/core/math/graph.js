@@ -6,6 +6,7 @@
 import { GraphError, MathError, MathSyntaxError } from '../errors.js';
 import { onlyThese } from './algebra.js';
 import { Expr, HALF, PI, add, div, evalf, fn, fromTree, letters, mul, neg, num, power, sub, sym } from './expr.js';
+import { FALSE, namesIn, truth } from './logic.js';
 import { parse } from './syntax.js';
 
 const MAX_GRAPH = 3000;
@@ -15,6 +16,9 @@ const HELPERS = new Set(['dist', 'angle', 'area']);
 /** What can be measured of a list of numbers. */
 const MEASURES = new Set(['mean', 'median', 'pstdev']);
 const NAMES = new Set([...HELPERS, ...MEASURES]);
+const CIRCLES = ['A', 'B', 'C'];
+/** What a drawing of 2 or 3 sets shows. */
+const frameOf = (count) => (count === 2 ? { x: [-3.4, 3.4], y: [-2.1, 2.1] } : { x: [-3.4, 3.4], y: [-3, 2.8] });
 const LISTS = ['dots', 'boxplot', 'histogram', 'bars'];
 const MAX_VALUES = 200;
 const MAX_BARS = 20;
@@ -408,6 +412,7 @@ function item(r, line) {
     if (points.length !== 2) throw wrong('flag needs the places where (1, 0) and (0, 1) go: flag (2, 1) (-1, 1).');
     return { kind: word, points, label, ...(m ? { at: r.point(m[2]) } : {}) };
   }
+  if (word === 'venn') return venn(strip(rest), label);
   if (Object.hasOwn(CLOUDS, word)) return cloud(r, word, rest, label);
   if (Object.hasOwn(SAMPLES, word)) return samples(r, word, rest, label);
   if (word === 'tries') {
@@ -453,6 +458,21 @@ function setting(r, out, key, value) {
   }
 }
 
+/** Two or three sets as circles, and for each part whether it is filled. Part 5 = 1 + 4 is inside A and C, and part 0 is outside. */
+function venn(rest, label) {
+  const m = /^(.*?) *\bof +([23])$/s.exec(rest);
+  const words = m ? m[1] : rest;
+  if (!words && !m) throw wrong('venn needs what to fill, with the letters A, B and C: venn A and not B.');
+  const t = words ? parse(words) : FALSE;
+  const names = namesIn(t);
+  const count = m ? Number(m[2]) : names.includes('C') ? 3 : 2;
+  if (!names.every((name) => CIRCLES.slice(0, count).includes(name))) {
+    throw wrong(`The sets of this drawing are ${count === 2 ? 'A and B' : 'A, B and C'}.`);
+  }
+  const cells = Array.from({ length: 2 ** count }, (_, k) => truth(t, Object.fromEntries(CIRCLES.map((name, i) => [name, Boolean((k >> i) & 1)]))));
+  return { kind: 'venn', count, cells, label };
+}
+
 /** The graph as data. Throws a GraphError with every line that has a problem. */
 export function parseGraph(text) {
   if (typeof text !== 'string' || len(text) > MAX_GRAPH) throw new GraphError(`A graph is text of at most ${MAX_GRAPH} characters.`);
@@ -480,11 +500,14 @@ export function parseGraph(text) {
       issues.push({ path: `line ${n + 1}`, message: err.message });
     }
   }
+  const counts = new Set(out.items.filter((i) => i.kind === 'venn').map((i) => i.count));
+  if (counts.size === 1) Object.assign(out, { bare: true, equal: true, ...frameOf([...counts][0]) });
   if (!out.line && out.items.some((i) => i.kind === 'mark')) {
     issues.push({ path: 'graph', message: 'needs a line such as number line: -5..5 for its marks' });
   }
   if (!out.alt) issues.push({ path: 'alt', message: 'is missing: say in words what the graph shows' });
   if (!out.items.length) issues.push({ path: 'graph', message: 'has nothing to draw' });
+  if (counts.size > 1) issues.push({ path: 'graph', message: 'has two sets in one venn line and three in another: write of 3 after the shorter one' });
   if (issues.length) throw new GraphError("This graph can't be drawn.", issues);
   return { ...out, sliders: r.sliders, points: r.points };
 }

@@ -94,7 +94,8 @@ function read(t) {
       return relation(t);
     case 'group': {
       const [, open, shut, ...inside] = t;
-      if (open === '{') return made('values', inside.flatMap(valuesOf));
+      if (open === '{' && inside.some((p) => p[0] === 'group' || same(p, EMPTY))) return setOf(t);
+      if (open === '{') return inside.length ? made('values', inside.flatMap(valuesOf)) : made('word', EMPTY[1]);
       if (open === '[' && inside.length && inside.every((r) => r[0] === 'group' && r[1] === '[')) {
         return made(
           'grid',
@@ -107,6 +108,21 @@ function read(t) {
     default:
       return made('values', valuesOf(t));
   }
+}
+
+/** How the empty set is read. */
+const EMPTY = ['word', 'no solution'];
+
+/** A set with pairs or other sets in it. Here, `{1}` and `1` are different. */
+function setOf(t) {
+  if (same(t, EMPTY)) return made('set', []);
+  return t[0] === 'group' && t[1] === '{' ? made('set', t.slice(3).map(setOf)) : read(t);
+}
+
+/** What is in a set, also when somebody leaves out the outer brackets around pairs. */
+function membersOf(r) {
+  if (r.kind === 'points') return r.data.map((p) => made('point', p, '()'));
+  return r.kind === 'set' ? r.data : [r];
 }
 
 /** Parts with commas or `or` between them. */
@@ -289,6 +305,12 @@ function matches(a, b, tolerance) {
     const [word, other] = b.kind === 'word' ? [b.data, a] : [a.data, b];
     const r = asRange(other);
     return word === 'all real numbers' && r !== null && r.length === 1 && r[0][0].key === NEG_INF.key && r[0][1].key === '#inf';
+  }
+  if (kinds.includes('set')) {
+    if (!kinds.every((k) => ['set', 'point', 'points'].includes(k))) return false;
+    const [x, y] = [membersOf(a), membersOf(b)];
+    const inside = (list, p) => list.some((q) => matches(p, q, tolerance));
+    return x.every((p) => inside(y, p)) && y.every((p) => inside(x, p));
   }
   if (a.kind === 'point' && b.kind === 'point' && a.letter === b.letter) return sameRow(a.data, b.data, tolerance);
   if (a.kind === 'points' && b.kind === 'points') return paired(a.data, b.data, (p, q) => sameRow(p, q, tolerance));

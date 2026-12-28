@@ -28,6 +28,7 @@ import * as me from './measures.js';
 import * as nt from './numbers.js';
 import * as hy from './hypotheses.js';
 import * as pp from './perpendicular.js';
+import * as rel from './relations.js';
 import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
@@ -61,10 +62,21 @@ export class SetOf {
   static of(values) {
     const out = new Map();
     for (const v of values) if (!out.has(say(v))) out.set(say(v), v);
-    const place = (v) => (isExpr(v) && !letters(v).length && !has(v, '#i') ? [0, evalf(v), ''] : [1, 0, say(v)]);
     return new SetOf(sortBy([...out.values()], place));
   }
 }
+
+/** Numbers come first, then letters, then pairs by their parts, then sets by their size. */
+function place(v) {
+  if (isExpr(v) && !letters(v).length && !has(v, '#i')) return [0, evalf(v), ''];
+  if (v instanceof SetOf) return [3, v.items.length, v.items.map(place)];
+  if (isList(v)) return [2, v.length, v.map(place)];
+  return [1, 0, say(v)];
+}
+
+/** A member of a set as a tree. A pair has round brackets there, also inside another pair. */
+const member = (v) => (isList(v) && v.length > 1 ? ['group', '(', ')', ...v.map(member)] : tree(v));
+const nameOf = (v) => toText(member(v));
 
 export class Rel {
   constructor(op, left, right) {
@@ -148,7 +160,7 @@ export function tree(v) {
     default:
   }
   if (Array.isArray(v)) return ['group', '[', ']', ...v.map(tree)];
-  if (v instanceof SetOf) return ['group', '{', '}', ...v.items.map(tree)];
+  if (v instanceof SetOf) return ['group', '{', '}', ...v.items.map(member)];
   if (v instanceof Rel) return ['rel', v.op, tree(v.left), tree(v.right)];
   if (v instanceof al.Solutions) return v.tree();
   throw new MathSyntaxError("That value can't be written as math.");
@@ -595,6 +607,7 @@ const invert = (m) => explained(sy.inverse(mx.check(m, true)));
 
 function undoFunction(e) {
   if (Array.isArray(e)) return invert(e);
+  if (e instanceof SetOf) return new Answer(SetOf.of(pairsOf(e).map(([a, b]) => [b, a])), { note: 'Every pair is turned around.' });
   const x = al.pickLetter(expression(e));
   const s = al.solve(e, sym('y'), x);
   if (!s.exact.length) throw new MathUnsolvedError("SparkQuill can't undo this function.");
@@ -1806,26 +1819,117 @@ function withEach(kind, t, by, ...where) {
 
 // --- sets -------------------------------------------------------------------
 
-const keysOf = (s) => new Set(setOf(s).items.map(say));
+/** The members of a set by their names. */
+const members = (s) => new Map(setOf(s).items.map((v) => [nameOf(v), v]));
+const without = (a, b) => [...a].filter(([k]) => !b.has(k));
+const counted = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function intersect(first, ...sets) {
-  const others = sets.map(keysOf);
-  return SetOf.of(setOf(first).items.filter((v) => others.every((s) => s.has(say(v)))));
+  const others = sets.map(members);
+  return SetOf.of([...members(first)].filter(([k]) => others.every((o) => o.has(k))).map(([, v]) => v));
+}
+
+const difference = (a, b) => SetOf.of(without(members(a), members(b)).map(([, v]) => v));
+
+function complement(a, everything) {
+  const [inside, all] = [members(a), members(everything)];
+  const [outside] = without(inside, all);
+  if (outside) throw new MathDomainError(`${outside[0]} is in the first set, but not in the one with everything.`);
+  return SetOf.of(without(all, inside).map(([, v]) => v));
+}
+
+function subset(first, second) {
+  const [a, b] = [members(first), members(second)];
+  const [out] = without(a, b);
+  if (out) return new Answer(false, { note: `${out[0]} is in the first set, but not in the second.` });
+  return new Answer(true, { note: a.size === b.size ? "They're equal." : "It's a proper subset: the second set has more." });
+}
+
+function sameSet(first, second) {
+  const [a, b] = [members(first), members(second)];
+  const [[only] = [], [other] = []] = [without(a, b), without(b, a)];
+  if (only) return new Answer(false, { note: `${only[0]} is only in the first set.` });
+  if (other) return new Answer(false, { note: `${other[0]} is only in the second set.` });
+  return new Answer(true, { note: "They have the same members. The order doesn't count." });
+}
+
+/** Which members are in which of the sets, and the sum that counts each of them once. */
+function regions(...given) {
+  const sets = given.map(members);
+  const all = SetOf.of(sets.flatMap((s) => [...s.values()]));
+  const choices = sets.length === 2 ? [[0], [1], [0, 1]] : [[0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]];
+  const rows = choices.map((c) => {
+    const inside = SetOf.of(all.items.filter((v) => sets.every((s, i) => s.has(nameOf(v)) === c.includes(i))));
+    const names = c.map((i) => 'ABC'[i]);
+    return [names.length === 1 ? `only ${names[0]}` : names.join(' and '), nameOf(inside), String(inside.items.length)];
+  });
+  const sizes = choices.map((c) => `${c.length % 2 ? '+' : '-'} ${intersect(...c.map((i) => given[i])).items.length}`);
+  const words = `Add the sizes, take away what was counted twice${sets.length === 3 ? ", and add what's in all three" : ''}`;
+  const n = all.items.length;
+  return new Answer(all, {
+    steps: [[`${words}: ${sizes.join(' ').slice(2)} = ${n}.`]],
+    note: `It has ${counted(n, 'member')}.`,
+    table: { head: ['where', 'members', 'size'], rows },
+  });
 }
 
 function powerSet(a) {
   const { items } = setOf(a);
   if (items.length > 8) throw new MathLimitError('A power set is listed for at most 8 values.');
-  const all = Array.from({ length: 2 ** items.length }, (_, k) => items.filter((__, i) => (k >> i) & 1));
-  const out = sortBy(all, (s) => s.length);
-  return new Answer(['group', '{', '}', ...out.map((s) => tree(new SetOf(s)))], { note: `It has ${out.length} sets in it.` });
+  const all = Array.from({ length: 2 ** items.length }, (_, k) => new SetOf(items.filter((__, i) => (k >> i) & 1)));
+  return new Answer(SetOf.of(all), { note: `It has ${counted(all.length, 'set')} in it.` });
 }
 
+const MOST_PAIRS = 400;
+const TOO_MANY_PAIRS = `That is more than ${MOST_PAIRS} pairs.`;
+
 function allPairs(a, b) {
-  const others = setOf(b).items;
-  const out = setOf(a).items.flatMap((x) => others.map((y) => ['group', '(', ')', tree(x), tree(y)]));
-  if (out.length > 400) throw new MathLimitError('That is more than 400 pairs.');
-  return ['group', '{', '}', ...out];
+  const [first, second] = [setOf(a).items, setOf(b).items];
+  if (first.length * second.length > MOST_PAIRS) throw new MathLimitError(TOO_MANY_PAIRS);
+  return new SetOf(first.flatMap((x) => second.map((y) => [x, y])));
+}
+
+// --- relations: sets of pairs -----------------------------------------------
+
+function pairsOf(v) {
+  const { items } = setOf(v);
+  if (!items.every((p) => isList(p) && p.length === 2)) throw new MathSyntaxError('This needs a set of pairs, such as {(1, 2), (2, 3)}.');
+  if (items.length > MOST_PAIRS) throw new MathLimitError(TOO_MANY_PAIRS);
+  return items;
+}
+
+/** The pairs and the members by their names, and a way back from the names. */
+function relation(v, everything) {
+  const pairs = pairsOf(v);
+  const items = everything ? setOf(everything).items : SetOf.of(pairs.flat()).items;
+  const back = new Map([...items, ...pairs.flat()].map((x) => [nameOf(x), x]));
+  return [pairs.map((p) => p.map(nameOf)), items.map(nameOf), (name) => back.get(name)];
+}
+
+const asPairs = (pairs, back) => new SetOf(pairs.map((p) => p.map(back)));
+
+/** A tool that works with names: `show` makes its value from them again. */
+const withNames = (work, show) => (pairs, everything) => {
+  const [names, items, back] = relation(pairs, everything);
+  const [found, ...rest] = work(names, items);
+  return explained([show(found, back), ...rest]);
+};
+
+/** What two sets of pairs make after each other. The second one is done first. */
+function chained(second, first) {
+  const out = first.flatMap(([a, b]) => second.filter(([c]) => nameOf(b) === nameOf(c)).map(([, d]) => [a, d]));
+  return new Answer(SetOf.of(out), { note: 'The second one is done first.' });
+}
+
+/** Every pair that makes a statement true. */
+function relate(statement, x, y, first, second) {
+  if (x[0] !== 'sym' || y[0] !== 'sym' || same(x, y)) throw new MathSyntaxError('This needs two letters, such as x and y.');
+  const one = setOf(valueOf(first)).items;
+  const two = second ? setOf(valueOf(second)).items : one;
+  const all = one.length * two.length;
+  if (all > MOST_PAIRS) throw new MathLimitError(TOO_MANY_PAIRS);
+  const out = one.flatMap((a) => two.filter((b) => check(put(put(statement, x, tree(a)), y, tree(b)))).map((b) => [a, b]));
+  return new Answer(new SetOf(out), { note: `${out.length} of ${all} pairs fit.` });
 }
 
 // --- groups -----------------------------------------------------------------
@@ -1859,6 +1963,7 @@ function cycles(v) {
 }
 
 function compose(a, b) {
+  if (a instanceof SetOf || b instanceof SetOf) return chained(pairsOf(a), pairsOf(b));
   const [p, q] = [permutation(a), permutation(b)];
   mx.sameLength(p, q);
   return new Answer(
@@ -2194,16 +2299,23 @@ const RUN = {
   induction: (term, k, start, formula) => explained(lo.induction(expression(term), letter(k), int(start), expression(formula))),
   union: (...sets) => SetOf.of(sets.flatMap((s) => setOf(s).items)),
   intersect,
-  difference: (a, b) => {
-    const drop = keysOf(b);
-    return SetOf.of(setOf(a).items.filter((v) => !drop.has(say(v))));
-  },
-  subset: (a, b) => {
-    const inside = keysOf(b);
-    return [...keysOf(a)].every((k) => inside.has(k));
-  },
+  difference,
+  symdiff: (a, b) => SetOf.of([...difference(a, b).items, ...difference(b, a).items]),
+  complement,
+  regions,
+  size: (a) => BigInt(setOf(a).items.length),
+  subset,
+  sameset: sameSet,
   powerset: powerSet,
   pairs: allPairs,
+  relate,
+  properties: withNames(rel.properties, (word) => word),
+  classes: withNames(rel.classes, (found, back) => new SetOf(found.map((c) => new SetOf(c.map(back))))),
+  closure: withNames(rel.closure, asPairs),
+  hasse: withNames(rel.hasse, asPairs),
+  toposort: withNames(rel.toposort, (found, back) => found.map(back)),
+  mapping: (pairs, start, goal) =>
+    explained(rel.mapping(...[pairsOf(pairs).map((p) => p.map(nameOf)), start, goal].map((v, i) => (i ? [...members(v).keys()] : v)))),
   order: (a, n) => nt.orderMod(int(a), int(n)),
   primroot: (n) => nt.primitiveRoot(int(n)),
   units,
@@ -2219,7 +2331,7 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 /** The tools that read an equation with y' in it. */
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
-const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists'];
+const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
 const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS]);
 
 function call(t) {

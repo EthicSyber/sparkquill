@@ -1,0 +1,812 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sets-functions-relations",
+  "title": "Sets, functions and relations",
+  "description": "Sets and subsets, unions and Venn diagrams, counting without doubles, pairs, functions and their inverses, relations, classes, orders, shortcuts, and sets that never end. You type every answer, and a set is right in any order.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "in-square",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{Z} \\mid x^2 \\le 4\\}`$. Answer with a set such as {1, 2}.",
+      "accept": [
+        "{-2, -1, 0, 1, 2}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "The negative numbers count, too, because it's $`\\mathbb{Z}`$."
+    },
+    {
+      "id": "in-divides",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid x \\text{ divides } 28\\}`$. Answer with a set such as {1, 2}.",
+      "accept": [
+        "{1, 2, 4, 7, 14, 28}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "The divisors come in pairs: $`1 \\cdot 28`$, $`2 \\cdot 14`$ and $`4 \\cdot 7`$."
+    },
+    {
+      "id": "in-primes",
+      "type": "command",
+      "prompt": "Write down all the prime numbers between 20 and 40 as a set. Answer with a set such as {1, 2}.",
+      "accept": [
+        "{23, 29, 31, 37}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "21, 27, 33 and 39 are divisible by 3, and 25 and 35 by 5."
+    },
+    {
+      "id": "in-nothing",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid 3x + 7 = 1\\}`$. For the empty set, type {}.",
+      "accept": [
+        "{}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "$`x`$ would have to be $`-2`$, and that's not a natural number."
+    },
+    {
+      "id": "in-size",
+      "type": "command",
+      "prompt": "What's the size of $`\\{x \\in \\mathbb{Z} \\mid -4 < x \\le 7\\}`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "The numbers from $`-3`$ to 7: 3 negative ones, the 0 and 7 positive ones."
+    },
+    {
+      "id": "in-nested",
+      "type": "command",
+      "prompt": "How many members does $`\\{1, \\{1\\}, \\{1, 1\\}, \\{1, 2\\}, \\varnothing\\}`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "$`\\{1\\}`$ and $`\\{1, 1\\}`$ are the same set."
+    },
+    {
+      "id": "part-count",
+      "type": "command",
+      "prompt": "How many subsets does a set with 10 members have?",
+      "accept": [
+        "1024"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "entry",
+      "explanation": "$`2^{10}`$"
+    },
+    {
+      "id": "part-back",
+      "type": "command",
+      "prompt": "A set has 512 subsets. How many members does it have?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "entry",
+      "explanation": "$`2^9 = 512`$"
+    },
+    {
+      "id": "part-pizza",
+      "type": "command",
+      "prompt": "A pizza place has 8 toppings. How many pizzas with **at least one** topping can you order?",
+      "accept": [
+        "255"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "intermediate",
+      "explanation": "$`2^8 = 256`$, and the one without any topping is out."
+    },
+    {
+      "id": "part-with",
+      "type": "command",
+      "prompt": "How many subsets of $`\\{1, 2, 3, 4, 5, 6\\}`$ have the 1 in them?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "intermediate",
+      "explanation": "The 1 is in. For the other 5 members, you decide: $`2^5 = 32`$."
+    },
+    {
+      "id": "part-power",
+      "type": "command",
+      "prompt": "Write down the power set of $`\\{3, 8\\}`$. Its members are sets, so your answer looks like {{}, {1}}.",
+      "accept": [
+        "{{}, {3}, {8}, {3, 8}}"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "intermediate",
+      "explanation": "There are $`2^2 = 4`$ subsets."
+    },
+    {
+      "id": "part-twice",
+      "type": "command",
+      "prompt": "How many members does $`\\mathcal{P}(\\mathcal{P}(\\{1, 2\\}))`$ have?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Subsets",
+      "difficulty": "advanced",
+      "explanation": "The inner power set has $`2^2 = 4`$ members, so the outer one has $`2^4`$."
+    },
+    {
+      "id": "join-both",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$. What's $`A \\cap B`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{2, 4}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "entry",
+      "explanation": "Only what's in both."
+    },
+    {
+      "id": "join-either",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$. What's $`A \\cup B`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{1, 2, 3, 4, 5, 6, 8}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "entry",
+      "explanation": "Everything that's in at least one of them."
+    },
+    {
+      "id": "join-minus",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$. What's $`B \\setminus A`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{1, 3, 5}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "entry",
+      "explanation": "Take 2 and 4 out of the second set."
+    },
+    {
+      "id": "join-one",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$. What's $`A \\mathbin{\\triangle} B`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{1, 3, 5, 6, 8}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "intermediate",
+      "explanation": "Everything that's in exactly one of them."
+    },
+    {
+      "id": "join-outside",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$, and $`U = \\{1, 2, \\ldots, 10\\}`$. What's $`\\overline{A \\cup B}`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{7, 9, 10}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "intermediate",
+      "explanation": "It's in neither of the two."
+    },
+    {
+      "id": "join-mixed",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 8\\}`$ and $`B = \\{1, 2, 3, 4, 5\\}`$, and $`U = \\{1, 2, \\ldots, 10\\}`$. What's $`\\overline{A} \\cap \\overline{B \\setminus A}`$? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{7, 9, 10}"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "advanced",
+      "explanation": "Not in $`A`$, and not only in $`B`$. So it's in neither of them."
+    },
+    {
+      "id": "join-parts",
+      "type": "command",
+      "prompt": "How many parts does a Venn diagram with **four** sets need, with the part outside?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Joining sets",
+      "difficulty": "intermediate",
+      "explanation": "For each set, you're in or out: $`2^4`$."
+    },
+    {
+      "id": "sum-two",
+      "type": "command",
+      "prompt": "$`|A| = 31`$, $`|B| = 24`$ and $`|A \\cap B| = 9`$. What's $`|A \\cup B|`$?",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`31 + 24 - 9`$"
+    },
+    {
+      "id": "sum-overlap",
+      "type": "command",
+      "prompt": "Of 50 people, 33 like tea and 29 like coffee. Everybody likes at least one of the two. How many like both?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`33 + 29 - 50`$"
+    },
+    {
+      "id": "sum-none",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 200 are divisible neither by 2 nor by 7?",
+      "accept": [
+        "86"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`100 + 28 - 14 = 114`$ are divisible by one of them, and $`200 - 114 = 86`$."
+    },
+    {
+      "id": "sum-three",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 1000 are divisible by 2, 3 or 5?",
+      "accept": [
+        "734"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "advanced",
+      "explanation": "$`500 + 333 + 200 - 166 - 100 - 66 + 33`$"
+    },
+    {
+      "id": "sum-only",
+      "type": "command",
+      "prompt": "40 people speak at least one of Spanish, French and Italian. 22 speak Spanish, 17 French and 15 Italian. 6 speak Spanish and French, 5 Spanish and Italian, 4 French and Italian. How many speak all three?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`54 - 15 + x = 40`$"
+    },
+    {
+      "id": "sum-letters",
+      "type": "command",
+      "prompt": "How many words of three letters can you make from a, b and c so that at least one a is in it? Every row of three letters counts as a word.",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`3^3 = 27`$ words in all, and $`2^3 = 8`$ without an a."
+    },
+    {
+      "id": "pair-list",
+      "type": "command",
+      "prompt": "Write down $`\\{1, 2\\} \\times \\{7, 8\\}`$. Your answer looks like {(1, 2), (3, 4)}.",
+      "accept": [
+        "{(1, 7), (1, 8), (2, 7), (2, 8)}"
+      ],
+      "match": "math",
+      "category": "Pairs",
+      "difficulty": "entry",
+      "explanation": "Each of the 1 and the 2 meets the 7 and the 8."
+    },
+    {
+      "id": "pair-size",
+      "type": "command",
+      "prompt": "$`|A| = 12`$ and $`|B| = 15`$. What's $`|A \\times B|`$?",
+      "accept": [
+        "180"
+      ],
+      "match": "math",
+      "category": "Pairs",
+      "difficulty": "entry",
+      "explanation": "$`12 \\cdot 15`$"
+    },
+    {
+      "id": "pair-three",
+      "type": "command",
+      "prompt": "A café has 3 sizes, 8 drinks and 4 kinds of milk. How many orders are there with one of each?",
+      "accept": [
+        "96"
+      ],
+      "match": "math",
+      "category": "Pairs",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 8 \\cdot 4`$"
+    },
+    {
+      "id": "pair-equal",
+      "type": "command",
+      "prompt": "$`(2x - 1, y + 3) = (9, x)`$. What's $`y`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Pairs",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - 1 = 9`$ gives $`x = 5`$, and $`y + 3 = 5`$."
+    },
+    {
+      "id": "map-count",
+      "type": "command",
+      "prompt": "How many functions are there from a set with 3 members to a set with 10 members?",
+      "accept": [
+        "1000"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Each of the 3 members has 10 choices."
+    },
+    {
+      "id": "map-image",
+      "type": "command",
+      "prompt": "$`f(x) = |x - 2|`$ has the domain $`\\{0, 1, 2, 3, 4\\}`$. What's its image? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{0, 1, 2}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The values are 2, 1, 0, 1 and 2."
+    },
+    {
+      "id": "map-floor",
+      "type": "command",
+      "prompt": "What's $`\\lfloor -7.2 \\rfloor`$?",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Down means to the left on the number line."
+    },
+    {
+      "id": "map-ceiling",
+      "type": "command",
+      "prompt": "What's $`\\lceil 9.1 \\rceil + \\lceil -9.1 \\rceil`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "$`10 + (-9)`$"
+    },
+    {
+      "id": "map-buses",
+      "type": "command",
+      "prompt": "130 people go on a trip in buses with 48 seats. How many buses do they need?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`\\lceil 130 : 48 \\rceil`$, and two buses only have 96 seats."
+    },
+    {
+      "id": "map-injective",
+      "type": "command",
+      "prompt": "How many **injective** functions are there from a set with 3 members to a set with 5 members?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "The first arrow has 5 goals, the second one 4, and the third one 3: $`5 \\cdot 4 \\cdot 3`$."
+    },
+    {
+      "id": "map-surjective",
+      "type": "command",
+      "prompt": "How many **surjective** functions are there from a set with 4 members to a set with 2 members?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "advanced",
+      "explanation": "There are $`2^4 = 16`$ functions. The two that send everything to the same goal miss the other one."
+    },
+    {
+      "id": "map-integers",
+      "type": "command",
+      "prompt": "$`f(x) = 2x + 1`$ goes from $`\\mathbb{Z}`$ to $`\\mathbb{Z}`$. Is it surjective? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "The even numbers are missed."
+    },
+    {
+      "id": "back-chain",
+      "type": "command",
+      "prompt": "$`f(x) = x^2`$ and $`g(x) = x - 6`$. What's $`(g \\circ f)(5)`$?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "entry",
+      "explanation": "$`f`$ is first: 25, and then $`25 - 6`$."
+    },
+    {
+      "id": "back-formula",
+      "type": "command",
+      "prompt": "$`f(x) = 4x - 1`$ and $`g(x) = x + 5`$. Write $`(f \\circ g)(x)`$ without brackets.",
+      "accept": [
+        "4x + 19"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "$`4(x + 5) - 1`$"
+    },
+    {
+      "id": "back-inverse",
+      "type": "command",
+      "prompt": "$`f(x) = 6x + 9`$. What's $`f^{-1}(x)`$?",
+      "accept": [
+        "(x - 9)/6"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "entry",
+      "explanation": "Take away 9 first, then divide by 6. The order turns around."
+    },
+    {
+      "id": "back-pairs",
+      "type": "command",
+      "prompt": "$`f = \\{(1, 4), (2, 6), (3, 5)\\}`$. Write down $`f^{-1}`$ as a set of pairs.",
+      "accept": [
+        "{(4, 1), (6, 2), (5, 3)}"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "Turn each pair around."
+    },
+    {
+      "id": "back-steps",
+      "type": "command",
+      "prompt": "$`f = \\{(1, 2), (2, 3), (3, 1)\\}`$. Write down $`f \\circ f`$ as a set of pairs.",
+      "accept": [
+        "{(1, 3), (2, 1), (3, 2)}"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, and 2 goes to 3. So 1 goes to 3."
+    },
+    {
+      "id": "back-code",
+      "type": "command",
+      "prompt": "A code moves each letter from 0 to 25 by $`f(x) = (x + 19) \\bmod 26`$. What's $`f^{-1}(4)`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "There and back",
+      "difficulty": "intermediate",
+      "explanation": "$`4 - 19 = -15`$, and $`-15 + 26 = 11`$."
+    },
+    {
+      "id": "rel-size",
+      "type": "command",
+      "prompt": "How many pairs does the relation \"$`a`$ divides $`b`$\" have on $`\\{1, 2, 3, 4, 5, 6\\}`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Count the multiples: $`6 + 3 + 2 + 1 + 1 + 1`$."
+    },
+    {
+      "id": "rel-many",
+      "type": "command",
+      "prompt": "How many relations are there on a set with 2 members?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 pairs, and each one is in or out."
+    },
+    {
+      "id": "rel-reflexive",
+      "type": "command",
+      "prompt": "How many of the relations on a set with 3 members are reflexive?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "The 3 loops have to be there. The other 6 pairs are in or out."
+    },
+    {
+      "id": "rel-mirror",
+      "type": "command",
+      "prompt": "Which pair is missing to make $`\\{(1, 1), (2, 3), (3, 2), (1, 3)\\}`$ symmetric? Answer with a pair such as (1, 2).",
+      "accept": [
+        "{(3, 1)}"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "$`(1, 3)`$ has no way back."
+    },
+    {
+      "id": "rel-shares",
+      "type": "command",
+      "prompt": "Is \"has a common divisor larger than 1 with\" transitive on the whole numbers from 2 on? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "2 and 6 share the 2, and 6 and 3 share the 3. But 2 and 3 share nothing."
+    },
+    {
+      "id": "class-rest",
+      "type": "command",
+      "prompt": "Which numbers from 1 to 30 are congruent to 4 modulo 9? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{4, 13, 22}"
+      ],
+      "match": "math",
+      "category": "Classes",
+      "difficulty": "entry",
+      "explanation": "Go on in steps of 9."
+    },
+    {
+      "id": "class-negative",
+      "type": "command",
+      "prompt": "Which number from 0 to 6 is congruent to $`-10`$ modulo 7?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Classes",
+      "difficulty": "intermediate",
+      "explanation": "$`-10 + 14 = 4`$"
+    },
+    {
+      "id": "class-many",
+      "type": "command",
+      "prompt": "How many classes are there modulo 12?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Classes",
+      "difficulty": "entry",
+      "explanation": "One for each rest from 0 to 11."
+    },
+    {
+      "id": "class-clock",
+      "type": "command",
+      "prompt": "It's 7 o'clock. Which hour does a clock with 12 hours show 100 hours later?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Classes",
+      "difficulty": "entry",
+      "explanation": "$`100 = 8 \\cdot 12 + 4`$, and $`7 + 4 = 11`$."
+    },
+    {
+      "id": "class-ways",
+      "type": "command",
+      "prompt": "In how many ways can you cut $`\\{1, 2, 3\\}`$ into classes?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Classes",
+      "difficulty": "advanced",
+      "explanation": "All together, all alone, or two together and one alone, and there are 3 ways for that."
+    },
+    {
+      "id": "order-lines",
+      "type": "command",
+      "prompt": "How many lines does the Hasse diagram of \"divides\" on $`\\{1, 2, 3, 5, 6, 10, 15, 30\\}`$ have?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "It's a cube: from 1 to three primes, from each prime to two products, and from each product to 30."
+    },
+    {
+      "id": "order-ways",
+      "type": "command",
+      "prompt": "$`a`$ comes before $`c`$, and $`b`$ comes before $`c`$. Nothing else is fixed for the four tasks $`a`$, $`b`$, $`c`$ and $`d`$. How many orders are possible?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "For $`a`$, $`b`$ and $`c`$, there are 2 orders. In each of them, $`d`$ has 4 places."
+    },
+    {
+      "id": "order-circle",
+      "type": "command",
+      "prompt": "$`a`$ before $`b`$, $`b`$ before $`c`$, $`d`$ before $`a`$, $`c`$ before $`d`$. Is there an order that fits? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "It goes in a circle: $`a`$, $`b`$, $`c`$, $`d`$ and back to $`a`$."
+    },
+    {
+      "id": "order-top",
+      "type": "command",
+      "prompt": "How many maximal members does \"divides\" have on $`\\{2, 3, 4, 5, 6, 7, 8, 9, 10\\}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "6, 7, 8, 9 and 10 divide nothing else in the set."
+    },
+    {
+      "id": "short-two",
+      "type": "command",
+      "prompt": "$`R = \\{(1, 2), (2, 4), (4, 3)\\}`$. Write down $`R \\circ R`$ as a set of pairs.",
+      "accept": [
+        "{(1, 4), (2, 3)}"
+      ],
+      "match": "math",
+      "category": "Shortcuts",
+      "difficulty": "entry",
+      "explanation": "Go exactly two steps."
+    },
+    {
+      "id": "short-all",
+      "type": "command",
+      "prompt": "What's the transitive closure of $`\\{(1, 2), (2, 3), (1, 4)\\}`$? Write it as a set of pairs.",
+      "accept": [
+        "{(1, 2), (2, 3), (1, 4), (1, 3)}"
+      ],
+      "match": "math",
+      "category": "Shortcuts",
+      "difficulty": "intermediate",
+      "explanation": "Only one shortcut is missing."
+    },
+    {
+      "id": "short-chain",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\\}`$ have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Shortcuts",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + 4 + 3 + 2 + 1`$"
+    },
+    {
+      "id": "short-circle",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(1, 2), (2, 3), (3, 4), (4, 1)\\}`$ have?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Shortcuts",
+      "difficulty": "intermediate",
+      "explanation": "You can get everywhere from everywhere, also back to where you are."
+    },
+    {
+      "id": "end-hotel",
+      "type": "command",
+      "prompt": "In Hilbert's hotel, all the rooms 0, 1, 2 and so on are taken, and 12 new guests arrive. Where does the guest from room $`n`$ go?",
+      "accept": [
+        "n + 12"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "entry",
+      "explanation": "Then the rooms from 0 to 11 are free."
+    },
+    {
+      "id": "end-odd",
+      "type": "command",
+      "prompt": "Give a formula for a bijective function from $`\\mathbb{N}`$ to the odd numbers 1, 3, 5 and so on, in this order. $`\\mathbb{N}`$ starts at 0.",
+      "accept": [
+        "2n + 1"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "0 goes to 1, 1 goes to 3, and so on."
+    },
+    {
+      "id": "end-place",
+      "type": "command",
+      "prompt": "The list 0, 1, $`-1`$, 2, $`-2`$ and so on starts at place 0. At which place is $`-75`$?",
+      "accept": [
+        "150"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The negative numbers have the even places."
+    },
+    {
+      "id": "end-diagonal",
+      "type": "command",
+      "prompt": "A list starts with 0.**4**44, 0.4**7**4 and 0.44**4**. A 4 becomes a 5, and everything else becomes a 4. What are the first three digits of the new number? Type them in a row, such as 123.",
+      "accept": [
+        "545"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The diagonal is 4, 7, 4."
+    },
+    {
+      "id": "end-says-no",
+      "type": "command",
+      "prompt": "$`A = \\{1, 2, 3, 4\\}`$, with $`f(1) = \\{1, 4\\}`$, $`f(2) = \\{3\\}`$, $`f(3) = \\{3, 4\\}`$ and $`f(4) = \\varnothing`$. Which subset does Cantor's proof build? Answer with a set such as {1, 2}.",
+      "accept": [
+        "{2, 4}"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "Collect everybody who isn't in their own subset."
+    },
+    {
+      "id": "end-fractions",
+      "type": "command",
+      "prompt": "Are there more fractions than natural numbers? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Endless sets",
+      "difficulty": "entry",
+      "explanation": "Both fit into a list, so they have the same size."
+    }
+  ]
+}

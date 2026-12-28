@@ -1,5 +1,6 @@
 """The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
 import cmath
+import datetime
 import itertools
 import json
 import math
@@ -2027,6 +2028,163 @@ def test_logic_tools_say_what_went_wrong(line, word):
         run(line)
 
 
+def check_sets(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about sets, functions or relations, checked with Python's own sets, or by going through all the cases."""
+    from . import texsets as ts
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+    right = choices[q["answer"]]
+    given = {p[0]: ts.value(p[4:]) for p in parts if re.match(r"[ABUfg] = \\\{", p)}
+
+    def only(good) -> None:
+        assert [k for k, tex in choices.items() if good(tex)] == [q["answer"]], (q, right)
+
+    def number(answer: int) -> None:
+        only(lambda tex: tex.lstrip("-").isdigit() and int(tex) == answer)
+        assert asked and int(asked["accept"][0]) == answer, (asked, answer)
+
+    def values(answer) -> None:
+        answer = frozenset(answer)
+        only(lambda tex: ts.value(tex) == frozenset(answer))
+        assert asked and ts.typed(asked["accept"][0]) == frozenset(answer), (asked, answer)
+
+    def line(tex: str, letter: str, at: int) -> int:
+        return eval(re.sub(r"(\d)\(", r"\1*(", re.sub(rf"{letter}(\^2)?", lambda m: f"({at}){'**2' if m[1] else ''}", re.sub(rf"(\d)(?={letter})", r"\1*", tex))))
+
+    def pairs_of(tex: str) -> frozenset:
+        return ts.value(tex)
+
+    def closed(pairs) -> frozenset:
+        members = {x for p in pairs for x in p}
+        reach = {x: {b for a, b in pairs if a == x} for x in members}
+        for _ in members:
+            reach = {x: ends | {c for b in ends for c in reach[b]} for x, ends in reach.items()}
+        return frozenset((x, y) for x, ends in reach.items() for y in ends)
+
+    if kind == "set-members":
+        world, rule = re.match(r"\\\{x \\in \\mathbb\{(.)\} \\mid (.+)\\\}$", parts[0]).groups()
+        nums, everything = [int(v) for v in re.findall(r"-?\d+", rule)], range(0 if world == "N" else -99, 99)
+        test = (lambda x: x * x < nums[1]) if "x^2 <" in rule else (lambda x: x * x == nums[1]) if "x^2 =" in rule else (lambda x: x and nums[0] % x == 0) if "divides" in rule else (
+            lambda x: nums[0] < x <= nums[1]) if "\\le" in rule else (lambda x: x < nums[0] and x % nums[1] == 0)
+        values(x for x in everything if test(x))
+    elif kind == "set-size":
+        number(len(set(n)))
+    elif kind == "set-subsets":
+        if "has" in prompt and "How many members" in prompt:
+            number(next(k for k in range(20) if sum(math.comb(k, i) for i in range(k + 1)) == n[0]))
+        else:
+            number(sum(math.comb(n[0], i) for i in range(n[0] + ("proper" not in prompt))))
+    elif kind in ("set-combine", "set-outside"):
+        values(ts.value(parts[-1], given))
+    elif kind == "set-same":
+        only(lambda tex: ts.always(f"{parts[0]} = {tex}"))
+    elif kind == "set-true":
+        only(ts.value)
+    elif kind == "set-union":
+        a, b, c = n
+        both = [k for k in range(min(a, b) + 1) if ("cup B| =" in prompt and a + b - k == c) or ("cap B| =" in prompt and k == c)]
+        assert len(both) == 1
+        number(both[0] if "cup B| =" in prompt else len({*range(a), *range(a - c, a - c + b)}))
+    elif kind == "set-neither":
+        people, a, b, both = n
+        one, two = set(range(a)), set(range(a - both, a - both + b))
+        assert max(one | two) < people
+        number(people - len(one | two) if "neither" in prompt else len(one ^ two) if "exactly one" in prompt else len(one - two))
+    elif kind == "set-divisible":
+        number(sum(k % n[2] == 0 or k % n[3] == 0 for k in range(1, n[1] + 1)))
+    elif kind == "set-three":
+        a, b, c, ab, ac, bc, every = n
+        cells = [a - ab - ac + every, b - ab - bc + every, c - ac - bc + every, ab - every, ac - every, bc - every, every]
+        assert min(cells) >= 0
+        number(sum(cells))
+    elif kind == "set-product":
+        if "a < b" in prompt:
+            number(sum(1 for _ in itertools.combinations(range(n[2]), 2)))
+        else:
+            number(len(list(itertools.product(range(n[0]), range(n[1])))) if "How many pairs" in prompt else n[0] // n[1])
+    elif kind == "set-functions":
+        number(sum(1 for _ in itertools.product(range(n[1]), repeat=n[0])))
+    elif kind in ("set-arrows", "set-kind"):
+        def sort(pairs, start, goal) -> str:
+            ends = [b for _, b in pairs]
+            if sorted(a for a, _ in pairs) != sorted(start) or not set(ends) <= goal:
+                return ""
+            return {(True, True): "injective and surjective", (True, False): "injective, but not surjective", (False, True): "surjective, but not injective",
+                    (False, False): "neither injective nor surjective"}[len(set(ends)) == len(ends), set(ends) == goal]
+        if kind == "set-arrows":
+            only(lambda tex: sort(pairs_of(tex), *map(ts.value, parts)))
+        else:
+            only(lambda tex: tex == sort(*map(ts.value, parts)))
+    elif kind == "set-image":
+        values(line(parts[0].split(" = ")[1], "x", x) for x in ts.value(parts[1]))
+    elif kind == "set-round":
+        if "guests" in prompt:
+            number(next(k for k in range(99) if k * n[1] >= n[0]))
+        else:
+            x = float(re.search(r"-?\d+\.\d", prompt)[0])
+            number(max(k for k in range(-99, 99) if k <= x) if "floor" in prompt else min(k for k in range(-99, 99) if k >= x))
+    elif kind == "set-chain":
+        rules = {p[0]: p.split(" = ")[1] for p in parts[:2]}
+        second, first, x = re.match(r"\((\w) \\circ (\w)\)\((-?\d+)\)$", parts[2]).groups()
+        number(line(rules[second], "x", line(rules[first], "x", int(x))))
+    elif kind == "set-steps":
+        values((a, dict(given["g"])[b]) for a, b in given["f"])
+    elif kind == "set-shift":
+        if "f^" in prompt:
+            k, m, y = int(re.search(r"x \+ (\d+)", prompt)[1]), n[1], int(re.search(r"\((\d+)\)`", prompt)[1])
+            only(lambda tex: 0 <= int(tex) < m and (int(tex) + k) % m == y)
+            number(int(right))
+        else:
+            number((n[0] + n[1]) % n[2])
+    elif kind == "set-property":
+        three = (1, 2, 3)
+        tests = {
+            "reflexive": lambda r: {(x, x) for x in three} <= r, "symmetric": lambda r: r == {(b, a) for a, b in r}, "transitive": lambda r: closed(r) == r,
+            "antisymmetric": lambda r: not any((b, a) in r for a, b in r if a != b),
+        }
+        test = tests[re.search(r"is (\w+)\?", prompt)[1]]
+        only(lambda tex: test(pairs_of(tex)))
+    elif kind == "set-missing":
+        links = pairs_of(parts[0])
+        only(lambda tex: closed(links) == links | {ts.value(tex)})
+        assert asked and ts.typed(asked["accept"][0]) == ts.value(right)
+    elif kind == "set-class":
+        values(k for k in range(1, n[1] + 1) if (k - n[2]) % n[3] == 0)
+    elif kind == "set-congruent":
+        only(lambda tex: (lambda v: (v[0] - v[1]) % v[2] == 0)([int(x) for x in re.findall(r"-?\d+", tex)]))
+    elif kind == "set-weekday":
+        day = datetime.date(2024, 1, 1)
+        while f"{day:%A}" not in prompt:
+            day += datetime.timedelta(1)
+        only(lambda tex: tex == f"{day + datetime.timedelta(n[0]):%A}")
+        assert asked and asked["accept"][0] == right
+    elif kind == "set-classes":
+        numbers = range(-n[0], n[0] + 1) if "square" in prompt else range(n[0] * 3) if "divisible" in prompt else range(1, n[1] + 1)
+        number(len({x * x if "square" in prompt else x % n[0] if "divisible" in prompt else len(str(x)) for x in numbers}))
+    elif kind == "set-closure":
+        number(len(closed(pairs_of(parts[0]))))
+    elif kind == "set-order":
+        rules = re.findall(r"\$`(\w)`\$ before \$`(\w)`\$", prompt)
+        only(lambda tex: all(tex.index(a) < tex.index(b) for a, b in rules) and len(set(tex.split(", "))) == 5)
+    elif kind == "set-hasse":
+        members = ts.value(parts[0])
+        number(sum(a != b and b % a == 0 and all(c in (a, b) or c % a or b % c for c in members) for a in members for b in members))
+    elif kind == "set-list":
+        numbers = [0] + [s * k for k in range(1, 99) for s in (1, -1)]
+        number(numbers.index(int(parts[1])) if "At which place" in prompt else numbers[n[-1]])
+    elif kind == "set-diagonal":
+        rows = [p[2:] for p in parts]
+        number_ = "0." + "".join("5" if rows[i][i] == "4" else "4" for i in range(4))
+        only(lambda tex: tex == number_)
+        assert asked and asked["accept"] == [number_]
+    elif kind == "set-countable":
+        large = ("real", "subsets", "endless", "aren't", "points")
+        only(lambda tex: any(w in tex for w in large) == ("uncountable" in prompt))
+    else:
+        raise AssertionError(kind)
+
+
 def check_logic(kind: str, q: dict, asked: dict | None) -> None:
     """A question about logic, checked with truth tables from ``texlogic``, by trying, or by playing the game that is asked about."""
     from . import texlogic as tl
@@ -2731,6 +2889,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("set-"):
+            check_sets(kind, q, asked)
             continue
         if kind.startswith("log-"):
             check_logic(kind, q, asked)

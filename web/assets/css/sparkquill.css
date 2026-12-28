@@ -1555,6 +1555,22 @@ math .math-cases mtd {
   opacity: 0.18;
 }
 
+.graph__fill--part {
+  opacity: 0.45;
+}
+
+.graph__set,
+.graph__frame {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+}
+
+.graph__frame {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
 .graph__angle {
   fill: none;
   stroke: var(--text);

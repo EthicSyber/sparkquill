@@ -2620,11 +2620,56 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "symdiff",
+    "call": "symdiff(set, set)",
+    "topic": "Logic and sets",
+    "about": "What is in exactly one of them.",
+    "example": "symdiff({1, 2}, {2, 3})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "complement",
+    "call": "complement(set, everything)",
+    "topic": "Logic and sets",
+    "about": "Everything that is not in the set.",
+    "example": "complement({1, 2}, {1, 2, 3, 4})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "regions",
+    "call": "regions(set, set, set)",
+    "topic": "Logic and sets",
+    "about": "Which members are in which sets, and the sum that counts each one once.",
+    "example": "regions({1, 2, 3, 4}, {3, 4, 5})",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "size",
+    "call": "size(set)",
+    "topic": "Logic and sets",
+    "about": "How many members a set has.",
+    "example": "size({2, 3, 5, 7})",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "subset",
     "call": "subset(set, set)",
     "topic": "Logic and sets",
     "about": "Whether all of the first is in the second.",
     "example": "subset({1}, {1, 2})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "sameset",
+    "call": "sameset(set, set)",
+    "topic": "Logic and sets",
+    "about": "Whether two sets have the same members.",
+    "example": "sameset({1, 2}, {2, 1, 1})",
     "least": 2,
     "most": 2
   },
@@ -2645,6 +2690,69 @@ export const TOOLS = [
     "example": "pairs({1, 2}, {a, b})",
     "least": 2,
     "most": 2
+  },
+  {
+    "name": "relate",
+    "call": "relate(statement, x, y, set)",
+    "topic": "Logic and sets",
+    "about": "Every pair that makes a statement true.",
+    "example": "relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})",
+    "least": 4,
+    "most": 5
+  },
+  {
+    "name": "properties",
+    "call": "properties(pairs, set)",
+    "topic": "Logic and sets",
+    "about": "Whether a relation is reflexive, symmetric, antisymmetric and transitive.",
+    "example": "properties({(1, 1), (2, 2), (1, 2)}, {1, 2})",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "classes",
+    "call": "classes(pairs, set)",
+    "topic": "Logic and sets",
+    "about": "The classes of an equivalence relation.",
+    "example": "classes({(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)}, {1, 2, 3})",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "closure",
+    "call": "closure(pairs)",
+    "topic": "Logic and sets",
+    "about": "All links that you get by following several of them.",
+    "example": "closure({(1, 2), (2, 3), (3, 4)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "hasse",
+    "call": "hasse(pairs)",
+    "topic": "Logic and sets",
+    "about": "An order without the links that follow from others.",
+    "example": "hasse({(1, 2), (2, 4), (1, 4)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "toposort",
+    "call": "toposort(pairs, set)",
+    "topic": "Logic and sets",
+    "about": "An order in which nothing comes before what it needs.",
+    "example": "toposort({(1, 3), (2, 3), (3, 4)})",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "mapping",
+    "call": "mapping(pairs, from, to)",
+    "topic": "Logic and sets",
+    "about": "Whether pairs are a function, and if it is injective or surjective.",
+    "example": "mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b})",
+    "least": 3,
+    "most": 3
   },
   {
     "name": "order",
@@ -2686,7 +2794,7 @@ export const TOOLS = [
     "name": "compose",
     "call": "compose(p, q)",
     "topic": "Abstract algebra",
-    "about": "Two permutations after each other.",
+    "about": "Two permutations or sets of pairs after each other.",
     "example": "compose([2, 1, 3], [1, 3, 2])",
     "least": 2,
     "most": 2

@@ -6,6 +6,7 @@ signatures, summaries and examples) is generated from :data:`TOOLS` by ``scripts
 """
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from dataclasses import dataclass, field
@@ -28,6 +29,7 @@ from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
 from . import logic as lo
+from . import relations as links
 from . import machines as mc
 from . import matrix as mx
 from . import measures as me
@@ -63,9 +65,21 @@ class SetOf:
 
 
 def _place(v) -> tuple:
+    """Numbers come first, then letters, then pairs by their parts, then sets by their size."""
     if isinstance(v, Expr) and not letters(v) and not has(v, "#i"):
         return (0, evalf(v), "")
+    if isinstance(v, SetOf):
+        return (3, len(v.items), tuple(_place(x) for x in v.items))
+    if isinstance(v, list):
+        return (2, len(v), tuple(_place(x) for x in v))
     return (1, 0.0, to_text(tree(v)))
+
+
+def _member(v):
+    """A member of a set as a tree. A pair has round brackets there, also inside another pair."""
+    if isinstance(v, list) and len(v) > 1:
+        return ("group", "(", ")", *map(_member, v))
+    return tree(v)
 
 
 @dataclass(frozen=True)
@@ -172,7 +186,7 @@ def tree(v):
     if isinstance(v, list):
         return ("group", "[", "]", *(tree(x) for x in v))
     if isinstance(v, SetOf):
-        return ("group", "{", "}", *(tree(x) for x in v.items))
+        return ("group", "{", "}", *(_member(x) for x in v.items))
     if isinstance(v, Rel):
         return ("rel", v.op, tree(v.left), tree(v.right))
     if isinstance(v, al.Solutions):
@@ -653,6 +667,8 @@ def t_nsolve(eq, low, high):
 def t_inverse(e):
     if isinstance(e, list):
         return t_inv(e)
+    if isinstance(e, SetOf):
+        return Answer(SetOf.of([b, a] for a, b in _pairs_of(e)), note="Every pair is turned around.")
     e = _expr(e)
     x = al.pick_letter(e)
     s = al.solve(e, sym("y"), x)
@@ -2306,6 +2322,14 @@ def _statement(t) -> bool:
 _TRIES = [0]
 
 
+def _check(t) -> bool:
+    """Whether a statement is true. Only so many can be checked for one line."""
+    _TRIES[0] += 1
+    if _TRIES[0] > lo.MAX_TRIES:
+        raise MathLimitError(f"At most {lo.MAX_TRIES} values can be tried.")
+    return _statement(t)
+
+
 def _each(kind: str, t, letter, *where):
     if letter[0] != "sym":
         raise MathSyntaxError("This needs a letter, such as n.")
@@ -2316,19 +2340,22 @@ def _each(kind: str, t, letter, *where):
         if b - a >= lo.MAX_TRIES:
             raise MathLimitError(f"At most {lo.MAX_TRIES} values can be tried.")
         values = [num(k) for k in range(a, b + 1)]
-
-    def check(put_in) -> bool:
-        _TRIES[0] += 1
-        if _TRIES[0] > lo.MAX_TRIES:
-            raise MathLimitError(f"At most {lo.MAX_TRIES} values can be tried.")
-        return _statement(put_in)
     if any(not isinstance(v, Expr) for v in values):
         raise MathSyntaxError("This needs numbers to try.")
-    return Answer(*lo.each(kind, letter[1], values, lambda v: _put(t, letter, tree_of(v)), check))
+    return Answer(*lo.each(kind, letter[1], values, lambda v: _put(t, letter, tree_of(v)), _check))
 
 
 def _key(v) -> str:
-    return to_text(tree(v))
+    return to_text(_member(v))
+
+
+def _members(v) -> dict[str, Any]:
+    """The members of a set by their names."""
+    return {_key(x): x for x in _set(v).items}
+
+
+def t_size(a):
+    return len(_set(a).items)
 
 
 def t_union(*sets):
@@ -2336,37 +2363,155 @@ def t_union(*sets):
 
 
 def t_intersect(first, *sets):
-    out = list(_set(first).items)
-    for s in sets:
-        keep = {_key(v) for v in _set(s).items}
-        out = [v for v in out if _key(v) in keep]
-    return SetOf.of(out)
+    others = [_members(s) for s in sets]
+    return SetOf.of(v for k, v in _members(first).items() if all(k in o for o in others))
 
 
 def t_difference(a, b):
-    drop = {_key(v) for v in _set(b).items}
-    return SetOf.of(v for v in _set(a).items if _key(v) not in drop)
+    drop = _members(b)
+    return SetOf.of(v for k, v in _members(a).items() if k not in drop)
+
+
+def t_symdiff(a, b):
+    a, b = _members(a), _members(b)
+    return SetOf.of([*(v for k, v in a.items() if k not in b), *(v for k, v in b.items() if k not in a)])
+
+
+def t_complement(a, everything):
+    a, everything = _members(a), _members(everything)
+    outside = next((k for k in a if k not in everything), None)
+    if outside is not None:
+        raise MathDomainError(f"{outside} is in the first set, but not in the one with everything.")
+    return SetOf.of(v for k, v in everything.items() if k not in a)
 
 
 def t_subset(a, b):
-    inside = {_key(v) for v in _set(b).items}
-    return all(_key(v) in inside for v in _set(a).items)
+    a, b = _members(a), _members(b)
+    out = next((k for k in a if k not in b), None)
+    if out is not None:
+        return Answer(False, note=f"{out} is in the first set, but not in the second.")
+    return Answer(True, note="They're equal." if len(a) == len(b) else "It's a proper subset: the second set has more.")
+
+
+def t_sameset(a, b):
+    a, b = _members(a), _members(b)
+    for one, other, words in ((a, b, "first"), (b, a, "second")):
+        out = next((k for k in one if k not in other), None)
+        if out is not None:
+            return Answer(False, note=f"{out} is only in the {words} set.")
+    return Answer(True, note="They have the same members. The order doesn't count.")
+
+
+_NAMES_OF_SETS = "ABC"
+
+
+def t_regions(*sets):
+    """Which members are in which of the sets, and the sum that counts each of them once."""
+    sets = [_members(s) for s in sets]
+    names = _NAMES_OF_SETS[:len(sets)]
+    everything = SetOf.of(v for s in sets for v in s.values())
+    choices = [c for size in range(1, len(sets) + 1) for c in itertools.combinations(range(len(sets)), size)]
+    shown = []
+    for chosen in choices:
+        inside = SetOf.of(v for v in everything.items if [i for i, s in enumerate(sets) if _key(v) in s] == list(chosen))
+        where = "only " + names[chosen[0]] if len(chosen) == 1 else " and ".join(names[i] for i in chosen)
+        shown.append([where, _key(inside), str(len(inside.items))])
+    sizes = [(len(c) % 2, len(t_intersect(*(SetOf(tuple(sets[i].values())) for i in c)).items)) for c in choices]
+    total = " ".join(f"{'+' if plus else '-'} {n}" for plus, n in sizes).removeprefix("+ ")
+    step = ("Add the sizes, take away what was counted twice" + (", and add what's in all three" if len(sets) == 3 else "") + f": {total} = {len(everything.items)}.", None)
+    return Answer(everything, [step], f"It has {len(everything.items)} member{'' if len(everything.items) == 1 else 's'}.", {"head": ["where", "members", "size"], "rows": shown})
 
 
 def t_powerset(a):
     items = _set(a).items
     if len(items) > 8:
         raise MathLimitError("A power set is listed for at most 8 values.")
-    out = [[v for i, v in enumerate(items) if k >> i & 1] for k in range(2 ** len(items))]
-    out.sort(key=len)
-    return Answer(("group", "{", "}", *(tree(SetOf(tuple(s))) for s in out)), note=f"It has {len(out)} sets in it.")
+    out = SetOf.of(SetOf(tuple(v for i, v in enumerate(items) if k >> i & 1)) for k in range(2 ** len(items)))
+    return Answer(out, note=f"It has {len(out.items)} set{'' if len(out.items) == 1 else 's'} in it.")
+
+
+_MOST_PAIRS = 400
 
 
 def t_pairs(a, b):
-    out = [("group", "(", ")", tree(x), tree(y)) for x in _set(a).items for y in _set(b).items]
-    if len(out) > 400:
-        raise MathLimitError("That is more than 400 pairs.")
-    return ("group", "{", "}", *out)
+    if len(_set(a).items) * len(_set(b).items) > _MOST_PAIRS:
+        raise MathLimitError(f"That is more than {_MOST_PAIRS} pairs.")
+    return SetOf(tuple([x, y] for x in _set(a).items for y in _set(b).items))
+
+
+# --- relations: sets of pairs ---------------------------------------------------
+
+def _pairs_of(v) -> list[list]:
+    items = _set(v).items
+    if not all(isinstance(p, list) and len(p) == 2 for p in items):
+        raise MathSyntaxError("This needs a set of pairs, such as {(1, 2), (2, 3)}.")
+    if len(items) > _MOST_PAIRS:
+        raise MathLimitError(f"That is more than {_MOST_PAIRS} pairs.")
+    return list(items)
+
+
+def _relation(v, members=None) -> tuple[list, list, Callable]:
+    """The pairs and the members by their names, and a way back from the names."""
+    pairs = _pairs_of(v)
+    items = _set(members).items if members is not None else SetOf.of(x for p in pairs for x in p).items
+    back = {_key(x): x for x in [*items, *(x for p in pairs for x in p)]}
+    return [(_key(a), _key(b)) for a, b in pairs], [_key(x) for x in items], back.__getitem__
+
+
+def _as_pairs(pairs, back) -> SetOf:
+    return SetOf(tuple([back(a), back(b)] for a, b in pairs))
+
+
+def t_properties(pairs, members=None):
+    names, items, _ = _relation(pairs, members)
+    return Answer(*links.properties(names, items))
+
+
+def t_classes(pairs, members=None):
+    names, items, back = _relation(pairs, members)
+    found, steps, note = links.classes(names, items)
+    return Answer(SetOf(tuple(SetOf(tuple(map(back, c))) for c in found)), steps, note)
+
+
+def t_closure(pairs):
+    names, items, back = _relation(pairs)
+    found, steps, note = links.closure(names, items)
+    return Answer(_as_pairs(found, back), steps, note)
+
+
+def t_hasse(pairs):
+    names, items, back = _relation(pairs)
+    found, steps, note = links.hasse(names, items)
+    return Answer(_as_pairs(found, back), steps, note)
+
+
+def t_toposort(pairs, members=None):
+    names, items, back = _relation(pairs, members)
+    found, steps, note = links.toposort(names, items)
+    return Answer([back(m) for m in found], steps, note)
+
+
+def t_mapping(pairs, start, goal):
+    names = [(_key(a), _key(b)) for a, b in _pairs_of(pairs)]
+    return Answer(*links.mapping(names, list(_members(start)), list(_members(goal))))
+
+
+def _chained(second: list, first: list) -> Answer:
+    """What two sets of pairs make after each other. The second one is done first."""
+    out = SetOf.of([a, d] for a, b in first for c, d in second if _key(b) == _key(c))
+    return Answer(out, note="The second one is done first.")
+
+
+def t_relate(statement, x, y, first, second=None):
+    """Every pair that makes a statement true."""
+    if x[0] != "sym" or y[0] != "sym" or x == y:
+        raise MathSyntaxError("This needs two letters, such as x and y.")
+    one = _set(value_of(first)).items
+    two = one if second is None else _set(value_of(second)).items
+    if len(one) * len(two) > _MOST_PAIRS:
+        raise MathLimitError(f"That is more than {_MOST_PAIRS} pairs.")
+    out = [[a, b] for a in one for b in two if _check(_put(_put(statement, x, tree(a)), y, tree(b)))]
+    return Answer(SetOf(tuple(out)), note=f"{len(out)} of {len(one) * len(two)} pairs fit.")
 
 
 def _perm(v) -> list[int]:
@@ -2401,6 +2546,8 @@ def t_cycles(p):
 
 
 def t_compose(p, q):
+    if isinstance(p, SetOf) or isinstance(q, SetOf):
+        return _chained(_pairs_of(p), _pairs_of(q))
     p, q = _perm(p), _perm(q)
     mx.same_length(p, q)
     return Answer([num(p[k - 1]) for k in q], note="The second one is done first.")
@@ -2729,14 +2876,26 @@ TOOLS = (
     _t(8, "union(set, set)", "Everything in any of them.", "union({1, 2}, {2, 3})", t_union, 1, 20),
     _t(8, "intersect(set, set)", "Only what is in all of them.", "intersect({1, 2}, {2, 3})", t_intersect, 1, 20),
     _t(8, "difference(set, set)", "What is in the first and not in the second.", "difference({1, 2}, {2, 3})", t_difference, 2),
+    _t(8, "symdiff(set, set)", "What is in exactly one of them.", "symdiff({1, 2}, {2, 3})", t_symdiff, 2),
+    _t(8, "complement(set, everything)", "Everything that is not in the set.", "complement({1, 2}, {1, 2, 3, 4})", t_complement, 2),
+    _t(8, "regions(set, set, set)", "Which members are in which sets, and the sum that counts each one once.", "regions({1, 2, 3, 4}, {3, 4, 5})", t_regions, 2, 3),
+    _t(8, "size(set)", "How many members a set has.", "size({2, 3, 5, 7})", t_size, 1),
     _t(8, "subset(set, set)", "Whether all of the first is in the second.", "subset({1}, {1, 2})", t_subset, 2),
+    _t(8, "sameset(set, set)", "Whether two sets have the same members.", "sameset({1, 2}, {2, 1, 1})", t_sameset, 2),
     _t(8, "powerset(set)", "Every set you can make from its members.", "powerset({1, 2, 3})", t_powerset, 1),
     _t(8, "pairs(set, set)", "Every pair with one from each.", "pairs({1, 2}, {a, b})", t_pairs, 2),
+    _t(8, "relate(statement, x, y, set)", "Every pair that makes a statement true.", "relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})", t_relate, 4, 5),
+    _t(8, "properties(pairs, set)", "Whether a relation is reflexive, symmetric, antisymmetric and transitive.", "properties({(1, 1), (2, 2), (1, 2)}, {1, 2})", t_properties, 1, 2),
+    _t(8, "classes(pairs, set)", "The classes of an equivalence relation.", "classes({(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)}, {1, 2, 3})", t_classes, 1, 2),
+    _t(8, "closure(pairs)", "All links that you get by following several of them.", "closure({(1, 2), (2, 3), (3, 4)})", t_closure, 1),
+    _t(8, "hasse(pairs)", "An order without the links that follow from others.", "hasse({(1, 2), (2, 4), (1, 4)})", t_hasse, 1),
+    _t(8, "toposort(pairs, set)", "An order in which nothing comes before what it needs.", "toposort({(1, 3), (2, 3), (3, 4)})", t_toposort, 1, 2),
+    _t(8, "mapping(pairs, from, to)", "Whether pairs are a function, and if it is injective or surjective.", "mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b})", t_mapping, 3),
     _t(9, "order(a, n)", "How often a is multiplied by itself until it is 1 modulo n.", "order(2, 7)", t_order, 2),
     _t(9, "primroot(n)", "The smallest number whose powers give every unit modulo n.", "primroot(23)", t_primroot, 1),
     _t(9, "units(n)", "The multiplication group modulo n, with its table.", "units(8)", t_units, 1),
     _t(9, "cycles(permutation)", "A permutation as cycles, with its order.", "cycles([2, 3, 1, 5, 4])", t_cycles, 1),
-    _t(9, "compose(p, q)", "Two permutations after each other.", "compose([2, 1, 3], [1, 3, 2])", t_compose, 2),
+    _t(9, "compose(p, q)", "Two permutations or sets of pairs after each other.", "compose([2, 1, 3], [1, 3, 2])", t_compose, 2),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)
@@ -2748,7 +2907,7 @@ EQUATIONS = ("dsolve", "issolution", "euler", "rests")
 
 
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
-LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists")
+LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate")
 
 
 def _call(t) -> Answer:

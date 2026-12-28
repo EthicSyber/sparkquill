@@ -37,7 +37,8 @@ The notation is LaTeX, the part of it you need for school and university math:
 | `\pi`, `\theta`, `\Delta`, `\infty`, `90^\circ` | $`\pi`$, $`\theta`$, $`\Delta`$, $`\infty`$, $`90^\circ`$ |
 | `\sin x`, `\log_2 8`, `\lim_{x \to 0} f(x)` | $`\sin x`$, $`\log_2 8`$, $`\lim_{x \to 0} f(x)`$ |
 | `\sum_{k=1}^{n} k`, `\int_0^1 x\,dx` | $`\sum_{k=1}^{n} k`$, $`\int_0^1 x\,dx`$ |
-| `\vec{v}`, `\overline{AB}`, `\mathbb{R}` | $`\vec{v}`$, $`\overline{AB}`$, $`\mathbb{R}`$ |
+| `\vec{v}`, `\overline{AB}`, `\mathbb{R}`, `\mathcal{P}` | $`\vec{v}`$, $`\overline{AB}`$, $`\mathbb{R}`$, $`\mathcal{P}`$ |
+| `17 \bmod 5`, `a \equiv b \pmod n`, `a \mathrel{R} b` | $`17 \bmod 5`$, $`a \equiv b \pmod n`$, $`a \mathrel{R} b`$ |
 | `\in`, `\cup`, `\land`, `\to`, `\iff` | $`\in`$, $`\cup`$, $`\land`$, $`\to`$, $`\iff`$ |
 | `x = 1 \text{ or } x = 2` | $`x = 1 \text{ or } x = 2`$ |
 | `\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` | $`\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}`$ |
@@ -90,6 +91,8 @@ When the point of the question is how the answer is written, add `form`:
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
 
 An answer can also be a statement of logic, such as `p and not q -> r`. It's compared by its truth table, so `q or p` counts for `p or q`.
+
+It can be a set, too, such as `{1, 3}`, `{(1, a), (2, b)}` or `{{1}, {2, 3}}`. The order doesn't count, and `{}` is the empty set.
 
 What people can type: `3/4`, `1 1/2`, `0.75`, `x^2` or `x²`, `sqrt(2)` or `√2`, `pi`, `2x`, `4.2x10^-4`, `|x|`, `sin(x)`, `<=`, `or`, `no solution`. The page shows how the text is read while they type. Something that can't be read as math doesn't count as an answer: they get a note and another try.
 
@@ -175,6 +178,7 @@ show "Slope" = m
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `lattice (2, 1) (-1, 1)` | The grid that two arrows from the origin make, with a line for each whole step. Parallel arrows make a single line. The arrows can be points to drag |
 | `flag (2, 1) (-1, 1) "after"` | A small flag on a grid with these two arrows, so you see what a matrix with these columns does with a picture. `flag (1, 0) (0, 1)` is the flag itself, and `dashed` in front draws it dashed. `at (4, 1)` before the label moves it to another place |
+| `venn A and not B` | Two sets as circles in a frame, with the part filled where this is true. With a `C` in it, or with `of 3` at the end, there are three circles. `venn of 2` fills nothing. The size is fixed: A alone is at `(-1.7, 0)` for two sets and at `(-1.6, 1.1)` for three, and `text` puts words there |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
 | `angle A B C` | The mark of the angle at B: an arc, or a small square for a right angle. `angle 2 A B C` has two arcs |
@@ -318,6 +322,10 @@ If a system has no exact answer, `leastsquares([[1, 0], [0, 1], [1, 1]], [10, 20
 `p -> (q or r)` gives a truth table with a column for each part. Letters stand for statements, and `and`, `or`, `not`, `->` and `<->` join them. `equiv(p -> q, not q -> not p)` compares two of them, `negate(p and (q -> r))` moves "not" inside step by step, and `follows([p -> q, not q], not p)` tests an argument: the premises in square brackets, and the conclusion after them. `satisfy(a <-> not b, b <-> a and b)` finds every case that makes all the statements true, `minimize` finds the shortest form with and, or and not, and `dnf` and `cnf` write a statement in its normal forms.
 
 `forall(isprime(n^2 + n + 41), n, 0, 50)` tries a statement with every number from 0 to 50 and names the counterexamples, and `exists(n^2 = 2n + 15, n, 0, 10)` looks for an example. One can stand inside the other, and a set works, too: `forall(x^2 >= x, x, {0, 1/2, 2})`. `induction(2k - 1, k, 1, n^2)` does both steps of a proof by induction for a sum: the terms, their letter, where it starts, and the formula.
+
+`{5, 2, 2, 3}` is a set, and its members can be numbers, letters, pairs such as `(1, a)`, and other sets. `union`, `intersect`, `difference`, `symdiff` and `complement` combine two of them, `size`, `subset` and `sameset` answer questions about them, `powerset({1, 2, 3})` lists all subsets, and `pairs({s, l}, {t, c, w})` lists all pairs. `regions({1, 2, 3, 4}, {3, 4, 5})` fills the parts of a Venn diagram, for three sets, too, and writes down the sum for the size of the union.
+
+A relation is a set of pairs. You can type it, or make it out of a statement: `relate(mod(y, x) = 0, x, y, {1, 2, 3, 4})`. `properties({(1, 2), (2, 1), (2, 3)}, {1, 2, 3})` asks whether it's reflexive, symmetric, antisymmetric and transitive, and shows the pair that breaks each property. `classes` finds the classes of an equivalence relation, `closure` adds all the shortcuts, `hasse` leaves them out, and `toposort({(s, h), (t, h), (r, j)})` finds an order in which each thing comes after what it needs. `mapping({(1, r), (2, b), (3, r)}, {1, 2, 3}, {r, g, b})` says whether the arrows make a function, and whether it's injective or surjective. `compose` and `inverse` take sets of pairs, too.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

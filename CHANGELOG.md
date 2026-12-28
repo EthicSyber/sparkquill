@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.67.0] - 2026-12-28
+
+### Added
+
+- **Discrete math, unit 2: sets, functions and relations.** 16 lessons, DM16 to DM31: in or not in, boxes in boxes, both, either, only one, proofs with sets, don't count twice, in this order, from here to there, no arrow twice, there and back, who's linked to whom, the same in a way, first things first, friends of friends, a hotel with no end, more than endless, and the barber's problem.
+- **Sets, functions and relations**, a deck of 67 questions with typed answers, 64 more questions in the discrete math lesson quiz, and 17 achievements.
+- **Endless sets and relations**: 32 kinds of questions with new content on every run, on the site and with `sparkquill generate sets`.
+- **New math tools for sets and relations**: `complement`, `symdiff`, `size`, `sameset` and `regions` for sets, `relate` makes a set of pairs out of a statement, `properties` asks whether a relation is reflexive, symmetric, antisymmetric and transitive, `classes` finds its classes, `closure` adds every shortcut, `hasse` leaves them all out, `toposort` finds an order for a to-do list, and `mapping` tells you what kind of function some arrows make.
+- **Venn diagrams** in lessons and questions: the line `venn A and not B` in a graph draws two or three circles and fills the right part.
+- **Typed answers can be sets of pairs and sets of sets**, such as `{(1, a), (2, b)}`. The order doesn't count.
+
+### Changed
+
+- Sets can hold pairs and other sets, and their members are always listed in the same order. `compose` and `inverse` work with sets of pairs, too.
+- Formulas can show power sets, `mod` and more signs between two terms.
+
 ## [2.66.0] - 2026-12-28
 
 ### Added
@@ -3012,7 +3028,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...HEAD
+[2.67.0]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...v2.65.0
 [2.64.0]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...v2.64.0

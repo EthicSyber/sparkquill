@@ -30,6 +30,32 @@ const FLAG = [
   [1.5, 1.5],
 ];
 const SERIES = 5;
+/** Two or three sets as circles of the same size: where the middles are, and where the names go. */
+const CIRCLE = 1.6;
+const VENN = {
+  2: {
+    middles: [
+      [-1, 0],
+      [1, 0],
+    ],
+    names: [
+      [-2.4, 1.35],
+      [2.4, 1.35],
+    ],
+  },
+  3: {
+    middles: [
+      [-1, 0.75],
+      [1, 0.75],
+      [0, -0.95],
+    ],
+    names: [
+      [-2.4, 2.1],
+      [2.4, 2.1],
+      [1.55, -2.2],
+    ],
+  },
+};
 
 let made = 0;
 
@@ -590,6 +616,42 @@ class Drawing {
     if (!item.dashed) this.fill(item, `${path(this.scale, [low, top, tip])}Z`);
     this.stroke(item, path(this.scale, [foot, top, tip, low]));
     this.spot(tip, item.label);
+  }
+
+  /** Two or three sets as circles in a frame. The parts to fill are painted row by row. */
+  venn(item) {
+    const { scale } = this;
+    const { middles, names } = VENN[item.count];
+    const [left, right, top, bottom] = [
+      scale.px(this.graph.x[0]) + 1,
+      scale.px(this.graph.x[1]) - 1,
+      scale.py(this.graph.y[1]) + 1,
+      scale.py(this.graph.y[0]) - 1,
+    ];
+    const radius = scale.px(CIRCLE) - scale.px(0);
+    const circles = middles.map((m) => this.pixels(m));
+    const partAt = (x, y) => circles.reduce((sum, [a, b], i) => sum + (Math.hypot(x - a, y - b) < radius ? 2 ** i : 0), 0);
+    let d = '';
+    for (let y = top; y < bottom; y += 1) {
+      const middle = Math.min(y + 0.5, bottom);
+      const cuts = circles.flatMap(([a, b]) => {
+        const half = Math.sqrt(radius ** 2 - (middle - b) ** 2);
+        return Number.isNaN(half) ? [] : [a - half, a + half];
+      });
+      const stops = [left, ...cuts.sort((a, b) => a - b), right];
+      for (let i = 1; i < stops.length; i += 1) {
+        const [from, to] = [stops[i - 1], stops[i]];
+        // a little higher than one row, so that no gap shows between two of them
+        if (to > from && item.cells[partAt((from + to) / 2, middle)]) d += `M${from.toFixed(1)},${y.toFixed(1)}H${to.toFixed(1)}v1.2H${from.toFixed(1)}Z`;
+      }
+    }
+    if (d) this.back.append(s('path', { class: `graph__fill graph__fill--part viz-c${item.series}`, d }));
+    if (this.items.find((i) => i.kind === 'venn') !== item) return;
+    this.back.append(s('rect', { class: 'graph__frame', x: left, y: top, width: right - left, height: bottom - top }));
+    circles.forEach(([cx, cy], i) => {
+      this.back.append(s('circle', { class: 'graph__set', cx, cy, r: radius }));
+      this.front.append(centered('ABC'[i], ...this.pixels(names[i])));
+    });
   }
 
   polygon(item) {

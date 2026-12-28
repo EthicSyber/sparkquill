@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve, and ``chisquare 3`` the chi-squared one. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``scatter (1, 2) (2, 4)`` draws pairs of numbers as dots, ``fit (1, 2) (2, 4) (3, 5)`` the line that fits them best, and ``gaps 2x to (1, 2) (2, 5)`` how far they are above or below a line. ``lattice (2, 1) (-1, 1)`` draws the grid that two arrows make, and ``flag (2, 1) (-1, 1)`` a small flag after a matrix with these columns has moved it. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve, and ``chisquare 3`` the chi-squared one. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``scatter (1, 2) (2, 4)`` draws pairs of numbers as dots, ``fit (1, 2) (2, 4) (3, 5)`` the line that fits them best, and ``gaps 2x to (1, 2) (2, 5)`` how far they are above or below a line. ``lattice (2, 1) (-1, 1)`` draws the grid that two arrows make, and ``flag (2, 1) (-1, 1)`` a small flag after a matrix with these columns has moved it. ``venn A and not B`` draws two sets as circles and fills the part where this is true. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -23,6 +23,7 @@ import re
 from typing import Any
 
 from ..errors import GraphError, MathError, MathSyntaxError
+from . import logic
 from .expr import HALF, PI, Expr, add, div, evalf, fn, from_tree, letters, mul, neg, num, power, sub, sym
 from .syntax import parse
 
@@ -57,6 +58,9 @@ _CLOUDS = {"scatter": 1, "fit": 2, "gaps": 1}   # pairs of numbers as points, an
 MAX_POINTS = 60
 _AT = re.compile(r"^(.+)[ ]+at[ ]+(.+)$")
 _DASHED = ("segment", "line", "ray", "curve", "r", "follow", "flag")   # what `dashed` can stand in front of
+_OF = re.compile(r"^(.*?)[ ]*\bof[ ]+([23])$")
+_CIRCLES = "ABC"
+_FRAMES = {2: ([-3.4, 3.4], [-2.1, 2.1]), 3: ([-3.4, 3.4], [-3.0, 2.8])}   # what a drawing of 2 or 3 sets shows
 _LISTS = ("dots", "boxplot", "histogram", "bars")
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
@@ -373,6 +377,8 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         if len(ps) != 2:
             raise MathSyntaxError("flag needs the places where (1, 0) and (0, 1) go: flag (2, 1) (-1, 1).")
         return {"kind": word, "points": ps, "label": label, **({"at": r.point(m.group(2))} if m else {})}
+    if word == "venn":
+        return _venn(rest.strip(" "), label)
     if word in _CLOUDS:
         return _cloud(r, word, rest, label)
     if word in _SAMPLES:
@@ -430,6 +436,21 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
     raise MathSyntaxError(f'"{word}" does not start any line of a graph.')
 
 
+def _venn(rest: str, label: str) -> dict[str, Any]:
+    """Two or three sets as circles, and for each part whether it is filled. Part 5 = 1 + 4 is inside A and C, and part 0 is outside."""
+    m = _OF.match(rest)
+    words, count = (m.group(1), int(m.group(2))) if m else (rest, 0)
+    if not words and not m:
+        raise MathSyntaxError("venn needs what to fill, with the letters A, B and C: venn A and not B.")
+    t = parse(words) if words else logic.FALSE
+    names = logic.names_in(t)
+    count = count or (3 if "C" in names else 2)
+    if not names <= set(_CIRCLES[:count]):
+        raise MathSyntaxError(f"The sets of this drawing are {'A and B' if count == 2 else 'A, B and C'}.")
+    cells = [logic.truth(t, {name: bool(k >> i & 1) for i, name in enumerate(_CIRCLES)}) for k in range(2 ** count)]
+    return {"kind": "venn", "count": count, "cells": cells, "label": label}
+
+
 def parse_graph(text: str) -> dict[str, Any]:
     """The graph as data. Raises :class:`GraphError` with every line that has a problem."""
     if not isinstance(text, str) or len(text) > MAX_GRAPH:
@@ -483,6 +504,11 @@ def parse_graph(text: str) -> dict[str, Any]:
         issues.append({"path": "alt", "message": "is missing: say in words what the graph shows"})
     if not out["items"]:
         issues.append({"path": "graph", "message": "has nothing to draw"})
+    counts = {i["count"] for i in out["items"] if i["kind"] == "venn"}
+    if len(counts) > 1:
+        issues.append({"path": "graph", "message": "has two sets in one venn line and three in another: write of 3 after the shorter one"})
+    elif counts:
+        (out["x"], out["y"]), out["bare"], out["equal"] = map(list, _FRAMES[counts.pop()]), True, True
     if issues:
         raise GraphError("This graph can't be drawn.", issues)
     out["sliders"] = r.sliders

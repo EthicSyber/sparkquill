@@ -4,7 +4,7 @@ summary: "The math of separate things: true and false, sets, counting, networks 
 project: puzzles, circuits, stamps, and proofs of your own
 school: Mathematics
 order: 108
-decks: [logic-and-proofs]
+decks: [logic-and-proofs, sets-functions-relations]
 quiz: discrete-math-quiz
 tags: [discrete-math]
 ---
@@ -28,7 +28,9 @@ The [math tools](/math) know logic. Type `and`, `or`, `not`, `->` and `<->` betw
 
 `forall` and `exists` try a statement with many numbers, and `induction` does both steps of a proof for a sum. They find counterexamples in a moment. A proof is still up to you.
 
-After each lesson, take its quiz. [Endless logic](/decks/generate:logic) has new questions on every run. In the deck [Logic and proofs](/decks/logic-and-proofs), you type your answers.
+For sets, there are `union`, `intersect`, `difference` and `powerset`, and `regions` fills a Venn diagram. A set of pairs is a relation. `properties` tests it, `closure` and `hasse` add or remove its shortcuts, and `mapping` says what kind of function it is.
+
+After each lesson, take its quiz. [Endless logic](/decks/generate:logic) and [Endless sets and relations](/decks/generate:sets) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs) and [Sets, functions and relations](/decks/sets-functions-relations), you type your answers.
 
 ## The path
 
@@ -52,3 +54,24 @@ After each lesson, take its quiz. [Endless logic](/decks/generate:logic) has new
 | DM13 | One domino falls, and each one knocks over the next |
 | DM14 | Lean on all the smaller cases |
 | DM15 | What no move can change shows what can't be reached |
+
+### Unit 2: Sets, functions and relations
+
+| Lesson | The new idea |
+|---|---|
+| DM16 | A set only knows what's in it |
+| DM17 | n members make 2 to the power of n subsets |
+| DM18 | Every word of logic has a sign for sets |
+| DM19 | Follow one member, and logic proves the rest |
+| DM20 | Take away what you counted twice |
+| DM21 | All pairs of two sets fill a rectangle |
+| DM22 | A function is one arrow from each member |
+| DM23 | Injective never hits twice, surjective never misses |
+| DM24 | Only a bijective function can run backward |
+| DM25 | Four questions describe any set of arrows |
+| DM26 | An equivalence relation sorts everything into drawers |
+| DM27 | A partial order needs only a few lines |
+| DM28 | A closure adds every shortcut that's forced |
+| DM29 | Pairing up compares sets that never end |
+| DM30 | No list can hold all the real numbers |
+| DM31 | Not every rule makes a set |

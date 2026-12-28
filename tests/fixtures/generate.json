@@ -113337,9 +113337,4713 @@
       "explanation": "The sum of all the numbers is 45 at the start. There are 8 moves, and none of them changes the sum."
     },
     {
-      "id": "angle-letter-t-9e3886b7",
+      "id": "set-members-t-9e3886b7",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{Z} \\mid x^2 = 4\\}`$. Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{-2, 2}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Both $`2`$ and $`-2`$ have the square 4."
+    },
+    {
+      "id": "set-members-t-3c700068",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{Z} \\mid x^2 = 36\\}`$. Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{-6, 6}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Both $`6`$ and $`-6`$ have the square 36."
+    },
+    {
+      "id": "set-members-t-daa77a19",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid x < 7 \\text{ and } x \\text{ is a multiple of } 2\\}`$. Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{0, 2, 4, 6}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "0 is a multiple of every number, because $`0 \\cdot 2 = 0`$."
+    },
+    {
+      "id": "set-members-t-78def3ca",
+      "type": "command",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid x^2 < 5\\}`$. Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{0, 1, 2}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`2^2 = 4`$ is still below 5, but $`3^2 = 9`$ isn't. And 0 is a natural number here."
+    },
+    {
+      "id": "set-members-c-9e3886b7",
+      "type": "multiple-choice",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{Z} \\mid x^2 = 4\\}`$. Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{-2, 2\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{-2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{-2, 0, 2\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{2\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Both $`2`$ and $`-2`$ have the square 4."
+    },
+    {
+      "id": "set-members-c-3c700068",
+      "type": "multiple-choice",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{Z} \\mid x^2 = 36\\}`$. Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{-6, 0, 6\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{-6, 6\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{6\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{-6\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Both $`6`$ and $`-6`$ have the square 36."
+    },
+    {
+      "id": "set-members-c-daa77a19",
+      "type": "multiple-choice",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid x < 7 \\text{ and } x \\text{ is a multiple of } 2\\}`$. Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{0, 2, 4, 6\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{2, 4, 6, 8\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2, 4, 6\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{0, 2, 4, 6, 8\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "0 is a multiple of every number, because $`0 \\cdot 2 = 0`$."
+    },
+    {
+      "id": "set-members-c-78def3ca",
+      "type": "multiple-choice",
+      "prompt": "Write down all the members of $`\\{x \\in \\mathbb{N} \\mid x^2 < 5\\}`$. Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{0, 1\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{0, 1, 2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, 2\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{0, 1, 2, 3\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`2^2 = 4`$ is still below 5, but $`3^2 = 9`$ isn't. And 0 is a natural number here."
+    },
+    {
+      "id": "set-size-t-9e388718",
+      "type": "command",
+      "prompt": "How many members does $`\\{2, 5, 4, 1, 4, 7, 6, 8\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-t-3c7000c9",
+      "type": "command",
+      "prompt": "How many members does $`\\{2, 3, 5, 1, 3, 7\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-t-daa77a7a",
+      "type": "command",
+      "prompt": "How many members does $`\\{1, 2, 8, 8, 1, 1, 9\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-t-78def42b",
+      "type": "command",
+      "prompt": "How many members does $`\\{2, 9, 6, 4, 1, 9, 9\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-c-9e388718",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`\\{2, 5, 4, 1, 4, 7, 6, 8\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-c-3c7000c9",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`\\{2, 3, 5, 1, 3, 7\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-c-daa77a7a",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`\\{1, 2, 8, 8, 1, 1, 9\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-size-c-78def42b",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`\\{2, 9, 6, 4, 1, 9, 9\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "A set can't have a member twice. Count each number only once."
+    },
+    {
+      "id": "set-subsets-t-9e388779",
+      "type": "command",
+      "prompt": "A set has 8 members. How many subsets does it have?",
+      "shell": "answer>",
+      "accept": [
+        "256"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Each member is in or out, so it's $`2^8 = 256`$."
+    },
+    {
+      "id": "set-subsets-t-3c70012a",
+      "type": "command",
+      "prompt": "A set has 512 subsets. How many members does it have?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`2^9 = 512`$."
+    },
+    {
+      "id": "set-subsets-t-daa77adb",
+      "type": "command",
+      "prompt": "A set has 6 members. How many proper subsets does it have?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "It has $`2^6 = 64`$ subsets. Only the set itself isn't proper."
+    },
+    {
+      "id": "set-subsets-t-78def48c",
+      "type": "command",
+      "prompt": "A set has 9 members. How many proper subsets does it have?",
+      "shell": "answer>",
+      "accept": [
+        "511"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "It has $`2^9 = 512`$ subsets. Only the set itself isn't proper."
+    },
+    {
+      "id": "set-subsets-c-9e388779",
+      "type": "multiple-choice",
+      "prompt": "A set has 8 members. How many subsets does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`255`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Each member is in or out, so it's $`2^8 = 256`$."
+    },
+    {
+      "id": "set-subsets-c-3c70012a",
+      "type": "multiple-choice",
+      "prompt": "A set has 512 subsets. How many members does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`2^9 = 512`$."
+    },
+    {
+      "id": "set-subsets-c-daa77adb",
+      "type": "multiple-choice",
+      "prompt": "A set has 6 members. How many proper subsets does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`63`$"
+        },
+        {
+          "id": "C",
+          "text": "$`62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "It has $`2^6 = 64`$ subsets. Only the set itself isn't proper."
+    },
+    {
+      "id": "set-subsets-c-78def48c",
+      "type": "multiple-choice",
+      "prompt": "A set has 9 members. How many proper subsets does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`510`$"
+        },
+        {
+          "id": "B",
+          "text": "$`512`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`511`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "It has $`2^9 = 512`$ subsets. Only the set itself isn't proper."
+    },
+    {
+      "id": "set-combine-t-9e3887da",
+      "type": "command",
+      "prompt": "$`A = \\{2, 4, 6, 7, 8\\}`$ and $`B = \\{1, 4, 6, 7\\}`$. What is $`A \\cup B`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{1, 2, 4, 6, 7, 8}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in at least one of them."
+    },
+    {
+      "id": "set-combine-t-3c70018b",
+      "type": "command",
+      "prompt": "$`A = \\{1, 5, 7, 9\\}`$ and $`B = \\{1, 3, 5\\}`$. What is $`A \\cup B`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{1, 3, 5, 7, 9}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in at least one of them."
+    },
+    {
+      "id": "set-combine-t-daa77b3c",
+      "type": "command",
+      "prompt": "$`A = \\{2, 3, 4, 5, 7\\}`$ and $`B = \\{1, 3, 5, 6, 7\\}`$. What is $`A \\setminus B`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{2, 4}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in the first one, but not in the second one."
+    },
+    {
+      "id": "set-combine-t-78def4ed",
+      "type": "command",
+      "prompt": "$`A = \\{1, 3, 5, 8, 9\\}`$ and $`B = \\{1, 4, 5, 7, 8\\}`$. What is $`A \\setminus B`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{3, 9}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in the first one, but not in the second one."
+    },
+    {
+      "id": "set-combine-c-9e3887da",
+      "type": "multiple-choice",
+      "prompt": "$`A = \\{2, 4, 6, 7, 8\\}`$ and $`B = \\{1, 4, 6, 7\\}`$. What is $`A \\cup B`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2, 8\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{2, 8\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, 2, 4, 6, 7, 8\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{1\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in at least one of them."
+    },
+    {
+      "id": "set-combine-c-3c70018b",
+      "type": "multiple-choice",
+      "prompt": "$`A = \\{1, 5, 7, 9\\}`$ and $`B = \\{1, 3, 5\\}`$. What is $`A \\cup B`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 3, 5, 7, 9\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{7, 9\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{3\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{1, 5\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in at least one of them."
+    },
+    {
+      "id": "set-combine-c-daa77b3c",
+      "type": "multiple-choice",
+      "prompt": "$`A = \\{2, 3, 4, 5, 7\\}`$ and $`B = \\{1, 3, 5, 6, 7\\}`$. What is $`A \\setminus B`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2, 4, 6\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{2, 4\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, 2, 3, 4, 5, 6, 7\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{3, 5, 7\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in the first one, but not in the second one."
+    },
+    {
+      "id": "set-combine-c-78def4ed",
+      "type": "multiple-choice",
+      "prompt": "$`A = \\{1, 3, 5, 8, 9\\}`$ and $`B = \\{1, 4, 5, 7, 8\\}`$. What is $`A \\setminus B`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{4, 7\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{1, 5, 8\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, 3, 4, 5, 7, 8, 9\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{3, 9\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "Take everything that's in the first one, but not in the second one."
+    },
+    {
+      "id": "set-outside-t-9e38883b",
+      "type": "command",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7\\}`$. Let $`A = \\{1, 4, 5, 6\\}`$ and $`B = \\{4, 6, 7\\}`$. What is $`\\overline{A} \\cap B`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{7}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take what's in the second set, but not in the first one."
+    },
+    {
+      "id": "set-outside-t-3c7001ec",
+      "type": "command",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8\\}`$. Let $`A = \\{1, 2, 4, 5\\}`$ and $`B = \\{1, 3, 4\\}`$. What is $`\\overline{A \\cap B}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{2, 3, 5, 6, 7, 8}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Leave out only what's in both of them."
+    },
+    {
+      "id": "set-outside-t-daa77b9d",
+      "type": "command",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}`$. Let $`A = \\{1, 2, 3\\}`$ and $`B = \\{1, 5, 6, 8\\}`$. What is $`\\overline{A \\cup B}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{4, 7, 9}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take everything that's in neither of them."
+    },
+    {
+      "id": "set-outside-t-78def54e",
+      "type": "command",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}`$. Let $`A = \\{3, 5, 6, 9\\}`$ and $`B = \\{2, 7, 8, 9\\}`$. What is $`\\overline{A}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{1, 2, 4, 7, 8}"
+      ],
+      "match": "math",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take everything that isn't in the first set."
+    },
+    {
+      "id": "set-outside-c-9e38883b",
+      "type": "multiple-choice",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7\\}`$. Let $`A = \\{1, 4, 5, 6\\}`$ and $`B = \\{4, 6, 7\\}`$. What is $`\\overline{A} \\cap B`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2, 3, 5, 7\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{2, 3, 7\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2, 3\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{7\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take what's in the second set, but not in the first one."
+    },
+    {
+      "id": "set-outside-c-3c7001ec",
+      "type": "multiple-choice",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8\\}`$. Let $`A = \\{1, 2, 4, 5\\}`$ and $`B = \\{1, 3, 4\\}`$. What is $`\\overline{A \\cap B}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2, 4, 5, 6, 7, 8\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{6, 7, 8\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{2, 3, 5, 6, 7, 8\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Leave out only what's in both of them."
+    },
+    {
+      "id": "set-outside-c-daa77b9d",
+      "type": "multiple-choice",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}`$. Let $`A = \\{1, 2, 3\\}`$ and $`B = \\{1, 5, 6, 8\\}`$. What is $`\\overline{A \\cup B}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{4, 5, 6, 7, 8, 9\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{2, 3, 4, 5, 6, 7, 8, 9\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{4, 7, 9\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{5, 6, 8\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take everything that's in neither of them."
+    },
+    {
+      "id": "set-outside-c-78def54e",
+      "type": "multiple-choice",
+      "prompt": "Everything is in $`U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}`$. Let $`A = \\{3, 5, 6, 9\\}`$ and $`B = \\{2, 7, 8, 9\\}`$. What is $`\\overline{A}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2, 4, 7, 8\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3, 5, 6, 9\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2, 7, 8\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{1, 4\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Take everything that isn't in the first set."
+    },
+    {
+      "id": "set-same-c-9e38889c",
+      "type": "multiple-choice",
+      "prompt": "Which set is always the same as $`C \\cup (C \\cap A)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`C \\cap A`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\overline{C} \\cup A`$"
+        },
+        {
+          "id": "C",
+          "text": "$`C`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(C \\cap A) \\cup B`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is a part of the first set already."
+    },
+    {
+      "id": "set-same-c-3c70024d",
+      "type": "multiple-choice",
+      "prompt": "Which set is always the same as $`\\overline{B \\cap C}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`B`$"
+        },
+        {
+          "id": "B",
+          "text": "$`C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\overline{B} \\cup \\overline{C}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`B \\cap (C \\cap A)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Not in both means: missing in at least one of them."
+    },
+    {
+      "id": "set-same-c-daa77bfe",
+      "type": "multiple-choice",
+      "prompt": "Which set is always the same as $`\\overline{A \\cap B}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A \\cap (B \\cap C)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(A \\cap B) \\cup C`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\overline{A} \\cup \\overline{B}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`A \\cap B`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "Not in both means: missing in at least one of them."
+    },
+    {
+      "id": "set-same-c-78def5af",
+      "type": "multiple-choice",
+      "prompt": "Which set is always the same as $`B \\cap (B \\cup A)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\overline{B} \\cup \\overline{A}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`B \\setminus A`$"
+        },
+        {
+          "id": "C",
+          "text": "$`B`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\overline{B} \\cup A`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Sets",
+      "difficulty": "intermediate",
+      "explanation": "The first set is a part of the bracket."
+    },
+    {
+      "id": "set-true-c-9e3888fd",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5 \\in \\{5, 9\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 \\in \\{5, 9\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\varnothing \\in \\{5, 9\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9 \\notin \\{5, 9\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`\\in`$ asks if something lies in the bag. $`\\subseteq`$ asks if everything from the first bag is in the second one."
+    },
+    {
+      "id": "set-true-c-3c7002ae",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\varnothing \\in \\{3, 5\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3, 5\\} = \\{5, 3, 5\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 \\in \\{3, 5\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5 \\in \\{3, \\{5\\}\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`\\in`$ asks if something lies in the bag. $`\\subseteq`$ asks if everything from the first bag is in the second one."
+    },
+    {
+      "id": "set-true-c-daa77c5f",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6 \\notin \\{3, 7\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varnothing \\in \\{3, 7\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{3, 6\\} \\subseteq \\{3, 7\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7 \\notin \\{3, 7\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`\\in`$ asks if something lies in the bag. $`\\subseteq`$ asks if everything from the first bag is in the second one."
+    },
+    {
+      "id": "set-true-c-78def610",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2\\} \\subseteq \\{1, 2\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 \\notin \\{1, 2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, 2\\} = \\{1, \\{2\\}\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7 \\in \\{1, 2\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Sets",
+      "difficulty": "entry",
+      "explanation": "$`\\in`$ asks if something lies in the bag. $`\\subseteq`$ asks if everything from the first bag is in the second one."
+    },
+    {
+      "id": "set-union-t-9e38895e",
+      "type": "command",
+      "prompt": "$`|A| = 34`$, $`|B| = 11`$ and $`|A \\cup B| = 42`$. What is $`|A \\cap B|`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`34 + 11 - 42 = 3`$."
+    },
+    {
+      "id": "set-union-t-3c70030f",
+      "type": "command",
+      "prompt": "$`|A| = 39`$, $`|B| = 15`$ and $`|A \\cup B| = 51`$. What is $`|A \\cap B|`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`39 + 15 - 51 = 3`$."
+    },
+    {
+      "id": "set-union-t-daa77cc0",
+      "type": "command",
+      "prompt": "$`|A| = 16`$, $`|B| = 16`$ and $`|A \\cup B| = 27`$. What is $`|A \\cap B|`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`16 + 16 - 27 = 5`$."
+    },
+    {
+      "id": "set-union-t-78def671",
+      "type": "command",
+      "prompt": "$`|A| = 12`$, $`|B| = 31`$ and $`|A \\cap B| = 5`$. What is $`|A \\cup B|`$?",
+      "shell": "answer>",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "The 5 are counted twice, so take them away once: $`12 + 31 - 5 = 38`$."
+    },
+    {
+      "id": "set-union-c-9e38895e",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 34`$, $`|B| = 11`$ and $`|A \\cup B| = 42`$. What is $`|A \\cap B|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`34 + 11 - 42 = 3`$."
+    },
+    {
+      "id": "set-union-c-3c70030f",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 39`$, $`|B| = 15`$ and $`|A \\cup B| = 51`$. What is $`|A \\cap B|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`39 + 15 - 51 = 3`$."
+    },
+    {
+      "id": "set-union-c-daa77cc0",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 16`$, $`|B| = 16`$ and $`|A \\cup B| = 27`$. What is $`|A \\cap B|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Both sizes together count the overlap twice: $`16 + 16 - 27 = 5`$."
+    },
+    {
+      "id": "set-union-c-78def671",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 12`$, $`|B| = 31`$ and $`|A \\cap B| = 5`$. What is $`|A \\cup B|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`43`$"
+        },
+        {
+          "id": "B",
+          "text": "$`33`$"
+        },
+        {
+          "id": "C",
+          "text": "$`38`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "The 5 are counted twice, so take them away once: $`12 + 31 - 5 = 38`$."
+    },
+    {
+      "id": "set-neither-t-9e3889bf",
+      "type": "command",
+      "prompt": "Of 32 people, 15 have a dog, 13 have a cat, and 5 do both. How many do exactly one of the two?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`15 - 5 = 10`$ and $`13 - 5 = 8`$, together 18."
+    },
+    {
+      "id": "set-neither-t-3c700370",
+      "type": "command",
+      "prompt": "Of 28 people, 16 play an instrument, 11 do a sport, and 5 do both. How many play an instrument, but don't do a sport?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Take away those who do both: $`16 - 5 = 11`$."
+    },
+    {
+      "id": "set-neither-t-daa77d21",
+      "type": "command",
+      "prompt": "Of 25 people, 13 play an instrument, 14 do a sport, and 6 do both. How many do exactly one of the two?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`13 - 6 = 7`$ and $`14 - 6 = 8`$, together 15."
+    },
+    {
+      "id": "set-neither-t-78def6d2",
+      "type": "command",
+      "prompt": "Of 30 people, 16 like tea, 14 like coffee, and 3 do both. How many do exactly one of the two?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`16 - 3 = 13`$ and $`14 - 3 = 11`$, together 24."
+    },
+    {
+      "id": "set-neither-c-9e3889bf",
+      "type": "multiple-choice",
+      "prompt": "Of 32 people, 15 have a dog, 13 have a cat, and 5 do both. How many do exactly one of the two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`15 - 5 = 10`$ and $`13 - 5 = 8`$, together 18."
+    },
+    {
+      "id": "set-neither-c-3c700370",
+      "type": "multiple-choice",
+      "prompt": "Of 28 people, 16 play an instrument, 11 do a sport, and 5 do both. How many play an instrument, but don't do a sport?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "Take away those who do both: $`16 - 5 = 11`$."
+    },
+    {
+      "id": "set-neither-c-daa77d21",
+      "type": "multiple-choice",
+      "prompt": "Of 25 people, 13 play an instrument, 14 do a sport, and 6 do both. How many do exactly one of the two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`13 - 6 = 7`$ and $`14 - 6 = 8`$, together 15."
+    },
+    {
+      "id": "set-neither-c-78def6d2",
+      "type": "multiple-choice",
+      "prompt": "Of 30 people, 16 like tea, 14 like coffee, and 3 do both. How many do exactly one of the two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`16 - 3 = 13`$ and $`14 - 3 = 11`$, together 24."
+    },
+    {
+      "id": "set-divisible-t-9e388a20",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 120 are divisible by 3 or by 7?",
+      "shell": "answer>",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 40 multiples of 3 and 17 multiples of 7. 5 are both, because they're multiples of 21: $`40 + 17 - 5 = 52`$."
+    },
+    {
+      "id": "set-divisible-t-3c7003d1",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 50 are divisible by 4 or by 5?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 12 multiples of 4 and 10 multiples of 5. 2 are both, because they're multiples of 20: $`12 + 10 - 2 = 20`$."
+    },
+    {
+      "id": "set-divisible-t-daa77d82",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 100 are divisible by 4 or by 6?",
+      "shell": "answer>",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 25 multiples of 4 and 16 multiples of 6. 8 are both, because they're multiples of 12: $`25 + 16 - 8 = 33`$."
+    },
+    {
+      "id": "set-divisible-t-78def733",
+      "type": "command",
+      "prompt": "How many whole numbers from 1 to 100 are divisible by 2 or by 7?",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 50 multiples of 2 and 14 multiples of 7. 7 are both, because they're multiples of 14: $`50 + 14 - 7 = 57`$."
+    },
+    {
+      "id": "set-divisible-c-9e388a20",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers from 1 to 120 are divisible by 3 or by 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`68`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 40 multiples of 3 and 17 multiples of 7. 5 are both, because they're multiples of 21: $`40 + 17 - 5 = 52`$."
+    },
+    {
+      "id": "set-divisible-c-3c7003d1",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers from 1 to 50 are divisible by 4 or by 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 12 multiples of 4 and 10 multiples of 5. 2 are both, because they're multiples of 20: $`12 + 10 - 2 = 20`$."
+    },
+    {
+      "id": "set-divisible-c-daa77d82",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers from 1 to 100 are divisible by 4 or by 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`67`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 25 multiples of 4 and 16 multiples of 6. 8 are both, because they're multiples of 12: $`25 + 16 - 8 = 33`$."
+    },
+    {
+      "id": "set-divisible-c-78def733",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers from 1 to 100 are divisible by 2 or by 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "There are 50 multiples of 2 and 14 multiples of 7. 7 are both, because they're multiples of 14: $`50 + 14 - 7 = 57`$."
+    },
+    {
+      "id": "set-three-t-9e388a81",
+      "type": "command",
+      "prompt": "$`|A| = 23, |B| = 22, |C| = 21`$. Two at a time, they share $`|A \\cap B| = 11`$, $`|A \\cap C| = 13`$ and $`|B \\cap C| = 6`$. 4 members are in all three. How many are in at least one of the sets?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`66 - 30 + 4 = 40`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-t-3c700432",
+      "type": "command",
+      "prompt": "$`|A| = 15, |B| = 16, |C| = 16`$. Two at a time, they share $`|A \\cap B| = 8`$, $`|A \\cap C| = 5`$ and $`|B \\cap C| = 7`$. 2 members are in all three. How many are in at least one of the sets?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`47 - 20 + 2 = 29`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-t-daa77de3",
+      "type": "command",
+      "prompt": "$`|A| = 21, |B| = 21, |C| = 14`$. Two at a time, they share $`|A \\cap B| = 9`$, $`|A \\cap C| = 9`$ and $`|B \\cap C| = 8`$. 5 members are in all three. How many are in at least one of the sets?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`56 - 26 + 5 = 35`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-t-78def794",
+      "type": "command",
+      "prompt": "$`|A| = 12, |B| = 20, |C| = 17`$. Two at a time, they share $`|A \\cap B| = 8`$, $`|A \\cap C| = 7`$ and $`|B \\cap C| = 11`$. 5 members are in all three. How many are in at least one of the sets?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`49 - 26 + 5 = 28`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-c-9e388a81",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 23, |B| = 22, |C| = 21`$. Two at a time, they share $`|A \\cap B| = 11`$, $`|A \\cap C| = 13`$ and $`|B \\cap C| = 6`$. 4 members are in all three. How many are in at least one of the sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`66`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`66 - 30 + 4 = 40`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-c-3c700432",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 15, |B| = 16, |C| = 16`$. Two at a time, they share $`|A \\cap B| = 8`$, $`|A \\cap C| = 5`$ and $`|B \\cap C| = 7`$. 2 members are in all three. How many are in at least one of the sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`47 - 20 + 2 = 29`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-c-daa77de3",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 21, |B| = 21, |C| = 14`$. Two at a time, they share $`|A \\cap B| = 9`$, $`|A \\cap C| = 9`$ and $`|B \\cap C| = 8`$. 5 members are in all three. How many are in at least one of the sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`51`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`56 - 26 + 5 = 35`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-three-c-78def794",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 12, |B| = 20, |C| = 17`$. Two at a time, they share $`|A \\cap B| = 8`$, $`|A \\cap C| = 7`$ and $`|B \\cap C| = 11`$. 5 members are in all three. How many are in at least one of the sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "$`49 - 26 + 5 = 28`$. The ones in all three are added three times, taken away three times, and added again."
+    },
+    {
+      "id": "set-product-t-9e388ae2",
+      "type": "command",
+      "prompt": "$`|A| = 12`$ and $`|B| = 5`$. How many pairs are in $`A \\times B`$?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "The pairs fill a rectangle: $`12 \\cdot 5 = 60`$."
+    },
+    {
+      "id": "set-product-t-3c700493",
+      "type": "command",
+      "prompt": "How many pairs $`(a, b)`$ with $`a < b`$ are there in $`\\{1, 2, \\ldots, 6\\} \\times \\{1, 2, \\ldots, 6\\}`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "There are 36 pairs. 6 of them have equal parts, and the other 30 are split in half."
+    },
+    {
+      "id": "set-product-t-daa77e44",
+      "type": "command",
+      "prompt": "How many pairs $`(a, b)`$ with $`a < b`$ are there in $`\\{1, 2, \\ldots, 8\\} \\times \\{1, 2, \\ldots, 8\\}`$?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "There are 64 pairs. 8 of them have equal parts, and the other 56 are split in half."
+    },
+    {
+      "id": "set-product-t-78def7f5",
+      "type": "command",
+      "prompt": "$`A \\times B`$ has 33 pairs, and $`A`$ has 11 members. How many members does $`B`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`11 \\cdot 3 = 33`$."
+    },
+    {
+      "id": "set-product-c-9e388ae2",
+      "type": "multiple-choice",
+      "prompt": "$`|A| = 12`$ and $`|B| = 5`$. How many pairs are in $`A \\times B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "The pairs fill a rectangle: $`12 \\cdot 5 = 60`$."
+    },
+    {
+      "id": "set-product-c-3c700493",
+      "type": "multiple-choice",
+      "prompt": "How many pairs $`(a, b)`$ with $`a < b`$ are there in $`\\{1, 2, \\ldots, 6\\} \\times \\{1, 2, \\ldots, 6\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "There are 36 pairs. 6 of them have equal parts, and the other 30 are split in half."
+    },
+    {
+      "id": "set-product-c-daa77e44",
+      "type": "multiple-choice",
+      "prompt": "How many pairs $`(a, b)`$ with $`a < b`$ are there in $`\\{1, 2, \\ldots, 8\\} \\times \\{1, 2, \\ldots, 8\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "There are 64 pairs. 8 of them have equal parts, and the other 56 are split in half."
+    },
+    {
+      "id": "set-product-c-78def7f5",
+      "type": "multiple-choice",
+      "prompt": "$`A \\times B`$ has 33 pairs, and $`A`$ has 11 members. How many members does $`B`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "entry",
+      "explanation": "$`11 \\cdot 3 = 33`$."
+    },
+    {
+      "id": "set-functions-t-9e388b43",
+      "type": "command",
+      "prompt": "How many functions are there from a set with 6 members to a set with 2 members?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 6 members has 2 choices for its arrow: $`2^6 = 64`$."
+    },
+    {
+      "id": "set-functions-t-3c7004f4",
+      "type": "command",
+      "prompt": "How many functions are there from a set with 2 members to a set with 4 members?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 2 members has 4 choices for its arrow: $`4^2 = 16`$."
+    },
+    {
+      "id": "set-functions-t-daa77ea5",
+      "type": "command",
+      "prompt": "How many functions are there from a set with 6 members to a set with 2 members?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 6 members has 2 choices for its arrow: $`2^6 = 64`$."
+    },
+    {
+      "id": "set-functions-t-78def856",
+      "type": "command",
+      "prompt": "How many functions are there from a set with 2 members to a set with 4 members?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 2 members has 4 choices for its arrow: $`4^2 = 16`$."
+    },
+    {
+      "id": "set-functions-c-9e388b43",
+      "type": "multiple-choice",
+      "prompt": "How many functions are there from a set with 6 members to a set with 2 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4096`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 6 members has 2 choices for its arrow: $`2^6 = 64`$."
+    },
+    {
+      "id": "set-functions-c-3c7004f4",
+      "type": "multiple-choice",
+      "prompt": "How many functions are there from a set with 2 members to a set with 4 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 2 members has 4 choices for its arrow: $`4^2 = 16`$."
+    },
+    {
+      "id": "set-functions-c-daa77ea5",
+      "type": "multiple-choice",
+      "prompt": "How many functions are there from a set with 6 members to a set with 2 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4096`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 6 members has 2 choices for its arrow: $`2^6 = 64`$."
+    },
+    {
+      "id": "set-functions-c-78def856",
+      "type": "multiple-choice",
+      "prompt": "How many functions are there from a set with 2 members to a set with 4 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting with sets",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 2 members has 4 choices for its arrow: $`4^2 = 16`$."
+    },
+    {
+      "id": "set-arrows-c-9e388ba4",
+      "type": "multiple-choice",
+      "prompt": "Which one is a function from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, c), (2, a), (2, b), (3, b)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, c), (2, a)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, c), (2, a), (3, b)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, a), (1, c), (2, b)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two."
+    },
+    {
+      "id": "set-arrows-c-3c700555",
+      "type": "multiple-choice",
+      "prompt": "Which one is a function from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, a), (2, c), (3, a), (3, c)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, a), (2, c), (3, a)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, a), (1, b), (2, a)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, a), (2, c)\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two."
+    },
+    {
+      "id": "set-arrows-c-daa77f06",
+      "type": "multiple-choice",
+      "prompt": "Which one is a function from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(2, a), (2, c), (3, c)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, b), (1, c), (2, a), (3, a)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, c), (2, a), (3, a)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(2, a), (3, a)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two."
+    },
+    {
+      "id": "set-arrows-c-78def8b7",
+      "type": "multiple-choice",
+      "prompt": "Which one is a function from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, a), (1, b), (2, a)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, a), (2, b)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, a), (2, a), (2, b), (3, b)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, a), (2, b), (3, b)\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two."
+    },
+    {
+      "id": "set-kind-c-9e388c05",
+      "type": "multiple-choice",
+      "prompt": "What is the function $`\\{(1, b), (2, a), (3, a)\\}`$ from $`\\{1, 2, 3\\}`$ to $`\\{a, b\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "surjective, but not injective"
+        },
+        {
+          "id": "B",
+          "text": "injective, but not surjective"
+        },
+        {
+          "id": "C",
+          "text": "neither injective nor surjective"
+        },
+        {
+          "id": "D",
+          "text": "injective and surjective"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Each goal is hit, but one of them twice."
+    },
+    {
+      "id": "set-kind-c-3c7005b6",
+      "type": "multiple-choice",
+      "prompt": "What is the function $`\\{(1, a), (2, b), (3, c)\\}`$ from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c, d\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "neither injective nor surjective"
+        },
+        {
+          "id": "B",
+          "text": "injective and surjective"
+        },
+        {
+          "id": "C",
+          "text": "surjective, but not injective"
+        },
+        {
+          "id": "D",
+          "text": "injective, but not surjective"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "No goal is hit twice, but one is missed."
+    },
+    {
+      "id": "set-kind-c-daa77f67",
+      "type": "multiple-choice",
+      "prompt": "What is the function $`\\{(1, a), (2, b), (3, c)\\}`$ from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "injective and surjective"
+        },
+        {
+          "id": "B",
+          "text": "surjective, but not injective"
+        },
+        {
+          "id": "C",
+          "text": "injective, but not surjective"
+        },
+        {
+          "id": "D",
+          "text": "neither injective nor surjective"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Each goal is hit exactly once, so it's bijective."
+    },
+    {
+      "id": "set-kind-c-78def918",
+      "type": "multiple-choice",
+      "prompt": "What is the function $`\\{(1, b), (2, a), (3, c)\\}`$ from $`\\{1, 2, 3\\}`$ to $`\\{a, b, c\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "injective and surjective"
+        },
+        {
+          "id": "B",
+          "text": "surjective, but not injective"
+        },
+        {
+          "id": "C",
+          "text": "neither injective nor surjective"
+        },
+        {
+          "id": "D",
+          "text": "injective, but not surjective"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Each goal is hit exactly once, so it's bijective."
+    },
+    {
+      "id": "set-image-t-9e388c66",
+      "type": "command",
+      "prompt": "What is the image of $`f(x) = x^2 - 2`$ with the domain $`\\{-2, -1, 0, 1, 2, 3\\}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{-2, -1, 2, 7}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-t-3c700617",
+      "type": "command",
+      "prompt": "What is the image of $`f(x) = 2x^2`$ with the domain $`\\{-1, 0, 1, 2\\}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{0, 2, 8}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-t-daa77fc8",
+      "type": "command",
+      "prompt": "What is the image of $`f(x) = x^2`$ with the domain $`\\{-1, 0, 1\\}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{0, 1}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-t-78def979",
+      "type": "command",
+      "prompt": "What is the image of $`f(x) = -x^2 + 4`$ with the domain $`\\{-1, 0, 1\\}`$? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{3, 4}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-c-9e388c66",
+      "type": "multiple-choice",
+      "prompt": "What is the image of $`f(x) = x^2 - 2`$ with the domain $`\\{-2, -1, 0, 1, 2, 3\\}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{-2, -1, 2, 7\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{-1, 2, 7\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{-11, -6, -3, -2\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{-4, -3, -2, -1, 0, 1\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-c-3c700617",
+      "type": "multiple-choice",
+      "prompt": "What is the image of $`f(x) = 2x^2`$ with the domain $`\\{-1, 0, 1, 2\\}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{-8, -2, 0\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{-2, 0, 2, 4\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2, 8\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{0, 2, 8\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-c-daa77fc8",
+      "type": "multiple-choice",
+      "prompt": "What is the image of $`f(x) = x^2`$ with the domain $`\\{-1, 0, 1\\}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{-1, 0, 1\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{1\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{0, 1\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{-1, 0\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-image-c-78def979",
+      "type": "multiple-choice",
+      "prompt": "What is the image of $`f(x) = -x^2 + 4`$ with the domain $`\\{-1, 0, 1\\}`$? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{4, 5\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3, 4\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{3, 4, 5\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{3\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Work out all the values. $`-1`$ and $`1`$ give the same one, and it counts once."
+    },
+    {
+      "id": "set-round-t-9e388cc7",
+      "type": "command",
+      "prompt": "15 guests sit at tables for 4. How many tables do you need?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 4 = 12`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-t-3c700678",
+      "type": "command",
+      "prompt": "26 guests sit at tables for 5. How many tables do you need?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 5 = 25`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-t-daa78029",
+      "type": "command",
+      "prompt": "50 guests sit at tables for 8. How many tables do you need?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 8 = 48`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-t-78def9da",
+      "type": "command",
+      "prompt": "31 guests sit at tables for 8. How many tables do you need?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 8 = 24`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-c-9e388cc7",
+      "type": "multiple-choice",
+      "prompt": "15 guests sit at tables for 4. How many tables do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 4 = 12`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-c-3c700678",
+      "type": "multiple-choice",
+      "prompt": "26 guests sit at tables for 5. How many tables do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 5 = 25`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-c-daa78029",
+      "type": "multiple-choice",
+      "prompt": "50 guests sit at tables for 8. How many tables do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 8 = 48`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-round-c-78def9da",
+      "type": "multiple-choice",
+      "prompt": "31 guests sit at tables for 8. How many tables do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 8 = 24`$ isn't enough for everybody, so round up."
+    },
+    {
+      "id": "set-chain-t-9e388d28",
+      "type": "command",
+      "prompt": "$`f(x) = 5x + 3`$ and $`g(x) = 3x + 4`$. What is $`(f \\circ g)(0)`$?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(0) = 4`$, and then $`f(4) = 23`$."
+    },
+    {
+      "id": "set-chain-t-3c7006d9",
+      "type": "command",
+      "prompt": "$`f(x) = 3x - 3`$ and $`g(x) = 4x + 6`$. What is $`(f \\circ g)(0)`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(0) = 6`$, and then $`f(6) = 15`$."
+    },
+    {
+      "id": "set-chain-t-daa7808a",
+      "type": "command",
+      "prompt": "$`f(x) = 5x + 3`$ and $`g(x) = 2x + 3`$. What is $`(f \\circ g)(4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "58"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(4) = 11`$, and then $`f(11) = 58`$."
+    },
+    {
+      "id": "set-chain-t-78defa3b",
+      "type": "command",
+      "prompt": "$`f(x) = 2x + 5`$ and $`g(x) = 2x - 1`$. What is $`(g \\circ f)(5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`f(5) = 15`$, and then $`g(15) = 29`$."
+    },
+    {
+      "id": "set-chain-c-9e388d28",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = 5x + 3`$ and $`g(x) = 3x + 4`$. What is $`(f \\circ g)(0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(0) = 4`$, and then $`f(4) = 23`$."
+    },
+    {
+      "id": "set-chain-c-3c7006d9",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = 3x - 3`$ and $`g(x) = 4x + 6`$. What is $`(f \\circ g)(0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(0) = 6`$, and then $`f(6) = 15`$."
+    },
+    {
+      "id": "set-chain-c-daa7808a",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = 5x + 3`$ and $`g(x) = 2x + 3`$. What is $`(f \\circ g)(4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`253`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`g(4) = 11`$, and then $`f(11) = 58`$."
+    },
+    {
+      "id": "set-chain-c-78defa3b",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = 2x + 5`$ and $`g(x) = 2x - 1`$. What is $`(g \\circ f)(5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`135`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "The one next to the number is done first: $`f(5) = 15`$, and then $`g(15) = 29`$."
+    },
+    {
+      "id": "set-steps-t-9e388d89",
+      "type": "command",
+      "prompt": "$`f = \\{(1, a), (2, b), (3, c)\\}`$ and $`g = \\{(a, z), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "shell": "answer>",
+      "accept": [
+        "{(1, z), (2, y), (3, x)}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`a`$, and from there to $`z`$."
+    },
+    {
+      "id": "set-steps-t-3c70073a",
+      "type": "command",
+      "prompt": "$`f = \\{(1, b), (2, c), (3, a)\\}`$ and $`g = \\{(a, x), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "shell": "answer>",
+      "accept": [
+        "{(1, y), (2, x), (3, x)}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`b`$, and from there to $`y`$."
+    },
+    {
+      "id": "set-steps-t-daa780eb",
+      "type": "command",
+      "prompt": "$`f = \\{(1, c), (2, a), (3, b)\\}`$ and $`g = \\{(a, y), (b, x), (c, y)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "shell": "answer>",
+      "accept": [
+        "{(1, y), (2, y), (3, x)}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`c`$, and from there to $`y`$."
+    },
+    {
+      "id": "set-steps-t-78defa9c",
+      "type": "command",
+      "prompt": "$`f = \\{(1, a), (2, c), (3, b)\\}`$ and $`g = \\{(a, x), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "shell": "answer>",
+      "accept": [
+        "{(1, x), (2, x), (3, y)}"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`a`$, and from there to $`x`$."
+    },
+    {
+      "id": "set-steps-c-9e388d89",
+      "type": "multiple-choice",
+      "prompt": "$`f = \\{(1, a), (2, b), (3, c)\\}`$ and $`g = \\{(a, z), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, x), (2, y), (3, z)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, x), (2, y), (3, x)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, z), (2, y), (3, x)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, y), (2, x), (3, z)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`a`$, and from there to $`z`$."
+    },
+    {
+      "id": "set-steps-c-3c70073a",
+      "type": "multiple-choice",
+      "prompt": "$`f = \\{(1, b), (2, c), (3, a)\\}`$ and $`g = \\{(a, x), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, x), (2, x), (3, y)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, x), (2, x), (3, x)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, y), (2, x), (3, x)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, x), (2, y), (3, x)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`b`$, and from there to $`y`$."
+    },
+    {
+      "id": "set-steps-c-daa780eb",
+      "type": "multiple-choice",
+      "prompt": "$`f = \\{(1, c), (2, a), (3, b)\\}`$ and $`g = \\{(a, y), (b, x), (c, y)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, x), (2, y), (3, x)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, x), (2, y), (3, y)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, y), (2, y), (3, x)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, y), (2, x), (3, y)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`c`$, and from there to $`y`$."
+    },
+    {
+      "id": "set-steps-c-78defa9c",
+      "type": "multiple-choice",
+      "prompt": "$`f = \\{(1, a), (2, c), (3, b)\\}`$ and $`g = \\{(a, x), (b, y), (c, x)\\}`$. What is $`g \\circ f`$? Write down its pairs.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, x), (2, y), (3, x)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, x), (2, x), (3, y)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, x), (2, y), (3, y)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, y), (2, x), (3, x)\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Walk on from where the first arrow ends. For example, 1 goes to $`a`$, and from there to $`x`$."
+    },
+    {
+      "id": "set-shift-t-9e388dea",
+      "type": "command",
+      "prompt": "$`f(x) = (x + 5) \\bmod 10`$ moves the numbers from 0 to 9 in a circle. What is $`f^{-1}(3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Go back by 5, and start again at the end if you fall below 0. Check it: $`(8 + 5) \\bmod 10 = 3`$."
+    },
+    {
+      "id": "set-shift-t-3c70079b",
+      "type": "command",
+      "prompt": "What is $`(2 + 6) \\bmod 10`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Divide 8 by 10, and take the rest."
+    },
+    {
+      "id": "set-shift-t-daa7814c",
+      "type": "command",
+      "prompt": "$`f(x) = (x + 3) \\bmod 10`$ moves the numbers from 0 to 9 in a circle. What is $`f^{-1}(0)`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Go back by 3, and start again at the end if you fall below 0. Check it: $`(7 + 3) \\bmod 10 = 0`$."
+    },
+    {
+      "id": "set-shift-t-78defafd",
+      "type": "command",
+      "prompt": "What is $`(1 + 21) \\bmod 24`$?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Divide 22 by 24, and take the rest."
+    },
+    {
+      "id": "set-shift-c-9e388dea",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = (x + 5) \\bmod 10`$ moves the numbers from 0 to 9 in a circle. What is $`f^{-1}(3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Go back by 5, and start again at the end if you fall below 0. Check it: $`(8 + 5) \\bmod 10 = 3`$."
+    },
+    {
+      "id": "set-shift-c-3c70079b",
+      "type": "multiple-choice",
+      "prompt": "What is $`(2 + 6) \\bmod 10`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Divide 8 by 10, and take the rest."
+    },
+    {
+      "id": "set-shift-c-daa7814c",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = (x + 3) \\bmod 10`$ moves the numbers from 0 to 9 in a circle. What is $`f^{-1}(0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Go back by 3, and start again at the end if you fall below 0. Check it: $`(7 + 3) \\bmod 10 = 0`$."
+    },
+    {
+      "id": "set-shift-c-78defafd",
+      "type": "multiple-choice",
+      "prompt": "What is $`(1 + 21) \\bmod 24`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Divide 22 by 24, and take the rest."
+    },
+    {
+      "id": "set-property-c-9e388e4b",
+      "type": "multiple-choice",
+      "prompt": "Which relation on $`\\{1, 2, 3\\}`$ is antisymmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, 1), (1, 3), (3, 1)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, 1), (2, 1), (3, 2), (3, 3)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, 1), (1, 3), (2, 2), (3, 1), (3, 3)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(2, 3), (3, 1), (3, 2)\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "No pair of two different numbers may come with its mirror image."
+    },
+    {
+      "id": "set-property-c-3c7007fc",
+      "type": "multiple-choice",
+      "prompt": "Which relation on $`\\{1, 2, 3\\}`$ is symmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, 2), (1, 3)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, 1), (2, 2), (3, 3)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, 2), (3, 2)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, 1), (2, 2), (3, 2), (3, 3)\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Each pair needs its mirror image."
+    },
+    {
+      "id": "set-property-c-daa781ad",
+      "type": "multiple-choice",
+      "prompt": "Which relation on $`\\{1, 2, 3\\}`$ is transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, 1), (2, 2), (2, 3), (3, 1), (3, 3)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, 3), (2, 1), (2, 2), (3, 3)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(1, 1), (1, 2), (2, 2), (3, 1), (3, 3)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(1, 1), (2, 2), (3, 3)\\}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Two pairs in a row always need the shortcut."
+    },
+    {
+      "id": "set-property-c-78defb5e",
+      "type": "multiple-choice",
+      "prompt": "Which relation on $`\\{1, 2, 3\\}`$ is transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{(1, 1), (2, 2), (2, 3), (3, 1), (3, 3)\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{(1, 3), (2, 1), (2, 2), (3, 1)\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{(2, 1), (2, 2), (3, 1)\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(2, 3), (3, 1), (3, 2)\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Two pairs in a row always need the shortcut."
+    },
+    {
+      "id": "set-missing-t-9e388eac",
+      "type": "command",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 4), (3, 2), (4, 2)\\}`$ transitive?",
+      "shell": "answer>",
+      "accept": [
+        "(1, 2)"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 4)`$ and $`(4, 2)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-t-3c70085d",
+      "type": "command",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 3), (4, 1)\\}`$ transitive?",
+      "shell": "answer>",
+      "accept": [
+        "(4, 3)"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(4, 1)`$ and $`(1, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-t-daa7820e",
+      "type": "command",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 3), (4, 2)\\}`$ transitive?",
+      "shell": "answer>",
+      "accept": [
+        "(4, 3)"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(4, 2)`$ and $`(2, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-t-78defbbf",
+      "type": "command",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 4), (4, 3)\\}`$ transitive?",
+      "shell": "answer>",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(2, 4)`$ and $`(4, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-c-9e388eac",
+      "type": "multiple-choice",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 4), (3, 2), (4, 2)\\}`$ transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 4)`$ and $`(4, 2)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-c-3c70085d",
+      "type": "multiple-choice",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 3), (4, 1)\\}`$ transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 4)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(4, 1)`$ and $`(1, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-c-daa7820e",
+      "type": "multiple-choice",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 3), (4, 2)\\}`$ transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(4, 2)`$ and $`(2, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-missing-c-78defbbf",
+      "type": "multiple-choice",
+      "prompt": "Which pair do you have to add to make $`\\{(1, 3), (2, 4), (4, 3)\\}`$ transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "$`(2, 4)`$ and $`(4, 3)`$ are two steps in a row, so you need the shortcut. No other two pairs follow each other."
+    },
+    {
+      "id": "set-class-t-9e388f0d",
+      "type": "command",
+      "prompt": "Which whole numbers from 1 to 26 are congruent to 2 modulo 3? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{2, 5, 8, 11, 14, 17, 20, 23, 26}"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 2 when you divide by 3. So start at 2, and go on in steps of 3."
+    },
+    {
+      "id": "set-class-t-3c7008be",
+      "type": "command",
+      "prompt": "Which whole numbers from 1 to 30 are congruent to 9 modulo 5? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{4, 9, 14, 19, 24, 29}"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 4 when you divide by 5. So start at 4, and go on in steps of 5."
+    },
+    {
+      "id": "set-class-t-daa7826f",
+      "type": "command",
+      "prompt": "Which whole numbers from 1 to 25 are congruent to 9 modulo 6? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{3, 9, 15, 21}"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 3 when you divide by 6. So start at 3, and go on in steps of 6."
+    },
+    {
+      "id": "set-class-t-78defc20",
+      "type": "command",
+      "prompt": "Which whole numbers from 1 to 19 are congruent to 9 modulo 6? Answer with a set such as {1, 2}.",
+      "shell": "answer>",
+      "accept": [
+        "{3, 9, 15}"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 3 when you divide by 6. So start at 3, and go on in steps of 6."
+    },
+    {
+      "id": "set-class-c-9e388f0d",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers from 1 to 26 are congruent to 2 modulo 3? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{2, 5, 8, 11, 14, 17, 20, 23, 26\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{5, 8, 11, 14, 17, 20, 23, 26\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2, 5, 8, 11, 14, 17, 20, 23, 26, 27\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{3, 6, 9, 12, 15, 18, 21, 24\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 2 when you divide by 3. So start at 2, and go on in steps of 3."
+    },
+    {
+      "id": "set-class-c-3c7008be",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers from 1 to 30 are congruent to 9 modulo 5? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{4, 9, 14, 19, 24, 29\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{5, 10, 15, 20, 25, 30\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{9, 14, 19, 24, 29\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{4, 8, 12, 16, 20, 24, 28\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 4 when you divide by 5. So start at 4, and go on in steps of 5."
+    },
+    {
+      "id": "set-class-c-daa7826f",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers from 1 to 25 are congruent to 9 modulo 6? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{3, 9, 15, 21\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{6, 12, 18, 24\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{4, 10, 16, 22\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{3, 6, 9, 12, 15, 18, 21, 24\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 3 when you divide by 6. So start at 3, and go on in steps of 6."
+    },
+    {
+      "id": "set-class-c-78defc20",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers from 1 to 19 are congruent to 9 modulo 6? Answer with a set such as {1, 2}.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{3, 6, 9, 12, 15, 18\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3, 9, 15\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{4, 10, 16\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{6, 12, 18\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "They all leave the rest 3 when you divide by 6. So start at 3, and go on in steps of 6."
+    },
+    {
+      "id": "set-congruent-c-9e388f6e",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21 \\equiv 6 \\pmod{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21 \\equiv 2 \\pmod{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21 \\equiv 11 \\pmod{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21 \\equiv 17 \\pmod{10}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "The difference has to be divisible by 10: $`21 - 11 = 10`$."
+    },
+    {
+      "id": "set-congruent-c-3c70091f",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36 \\equiv 57 \\pmod{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36 \\equiv 49 \\pmod{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36 \\equiv 56 \\pmod{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36 \\equiv 47 \\pmod{10}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "The difference has to be divisible by 10: $`56 - 36 = 20`$."
+    },
+    {
+      "id": "set-congruent-c-daa782d0",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31 \\equiv 49 \\pmod{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31 \\equiv 47 \\pmod{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31 \\equiv 51 \\pmod{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31 \\equiv 46 \\pmod{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "The difference has to be divisible by 8: $`47 - 31 = 16`$."
+    },
+    {
+      "id": "set-congruent-c-78defc81",
+      "type": "multiple-choice",
+      "prompt": "Which one is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21 \\equiv 31 \\pmod{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21 \\equiv 30 \\pmod{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21 \\equiv 33 \\pmod{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21 \\equiv 35 \\pmod{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "The difference has to be divisible by 7: $`35 - 21 = 14`$."
+    },
+    {
+      "id": "set-weekday-t-9e388fcf",
+      "type": "command",
+      "prompt": "Today is Wednesday. Which day of the week is it in 42 days?",
+      "shell": "answer>",
+      "accept": [
+        "Wednesday",
+        "Wed"
+      ],
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`42 = 6 \\cdot 7 + 0`$. So go on by 0 days."
+    },
+    {
+      "id": "set-weekday-t-3c700980",
+      "type": "command",
+      "prompt": "Today is Saturday. Which day of the week is it in 156 days?",
+      "shell": "answer>",
+      "accept": [
+        "Monday",
+        "Mon"
+      ],
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`156 = 22 \\cdot 7 + 2`$. So go on by 2 days."
+    },
+    {
+      "id": "set-weekday-t-daa78331",
+      "type": "command",
+      "prompt": "Today is Wednesday. Which day of the week is it in 73 days?",
+      "shell": "answer>",
+      "accept": [
+        "Saturday",
+        "Sat"
+      ],
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`73 = 10 \\cdot 7 + 3`$. So go on by 3 days."
+    },
+    {
+      "id": "set-weekday-t-78defce2",
+      "type": "command",
+      "prompt": "Today is Saturday. Which day of the week is it in 131 days?",
+      "shell": "answer>",
+      "accept": [
+        "Thursday",
+        "Thu"
+      ],
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`131 = 18 \\cdot 7 + 5`$. So go on by 5 days."
+    },
+    {
+      "id": "set-weekday-c-9e388fcf",
+      "type": "multiple-choice",
+      "prompt": "Today is Wednesday. Which day of the week is it in 42 days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Saturday"
+        },
+        {
+          "id": "B",
+          "text": "Tuesday"
+        },
+        {
+          "id": "C",
+          "text": "Monday"
+        },
+        {
+          "id": "D",
+          "text": "Wednesday"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`42 = 6 \\cdot 7 + 0`$. So go on by 0 days."
+    },
+    {
+      "id": "set-weekday-c-3c700980",
+      "type": "multiple-choice",
+      "prompt": "Today is Saturday. Which day of the week is it in 156 days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Monday"
+        },
+        {
+          "id": "B",
+          "text": "Wednesday"
+        },
+        {
+          "id": "C",
+          "text": "Friday"
+        },
+        {
+          "id": "D",
+          "text": "Sunday"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`156 = 22 \\cdot 7 + 2`$. So go on by 2 days."
+    },
+    {
+      "id": "set-weekday-c-daa78331",
+      "type": "multiple-choice",
+      "prompt": "Today is Wednesday. Which day of the week is it in 73 days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Saturday"
+        },
+        {
+          "id": "B",
+          "text": "Monday"
+        },
+        {
+          "id": "C",
+          "text": "Thursday"
+        },
+        {
+          "id": "D",
+          "text": "Tuesday"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`73 = 10 \\cdot 7 + 3`$. So go on by 3 days."
+    },
+    {
+      "id": "set-weekday-c-78defce2",
+      "type": "multiple-choice",
+      "prompt": "Today is Saturday. Which day of the week is it in 131 days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tuesday"
+        },
+        {
+          "id": "B",
+          "text": "Friday"
+        },
+        {
+          "id": "C",
+          "text": "Thursday"
+        },
+        {
+          "id": "D",
+          "text": "Wednesday"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "entry",
+      "explanation": "Only the rest after dividing by 7 counts: $`131 = 18 \\cdot 7 + 5`$. So go on by 5 days."
+    },
+    {
+      "id": "set-classes-t-9e389030",
+      "type": "command",
+      "prompt": "On the whole numbers from 1 to 999, two numbers count as the same if they have equally many digits. How many classes are there?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each number of digits, from 1 to 3."
+    },
+    {
+      "id": "set-classes-t-3c7009e1",
+      "type": "command",
+      "prompt": "On the whole numbers from $`-10`$ to $`10`$, two numbers count as the same if they have the same square. How many classes are there?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "0 is alone, and each of the numbers from 1 to 10 shares a class with its opposite."
+    },
+    {
+      "id": "set-classes-t-daa78392",
+      "type": "command",
+      "prompt": "On all the whole numbers, two numbers count as the same if their difference is divisible by 8. How many classes are there?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each rest: 0, 1, 2 and so on up to 7."
+    },
+    {
+      "id": "set-classes-t-78defd43",
+      "type": "command",
+      "prompt": "On all the whole numbers, two numbers count as the same if their difference is divisible by 5. How many classes are there?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each rest: 0, 1, 2 and so on up to 4."
+    },
+    {
+      "id": "set-classes-c-9e389030",
+      "type": "multiple-choice",
+      "prompt": "On the whole numbers from 1 to 999, two numbers count as the same if they have equally many digits. How many classes are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each number of digits, from 1 to 3."
+    },
+    {
+      "id": "set-classes-c-3c7009e1",
+      "type": "multiple-choice",
+      "prompt": "On the whole numbers from $`-10`$ to $`10`$, two numbers count as the same if they have the same square. How many classes are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "0 is alone, and each of the numbers from 1 to 10 shares a class with its opposite."
+    },
+    {
+      "id": "set-classes-c-daa78392",
+      "type": "multiple-choice",
+      "prompt": "On all the whole numbers, two numbers count as the same if their difference is divisible by 8. How many classes are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each rest: 0, 1, 2 and so on up to 7."
+    },
+    {
+      "id": "set-classes-c-78defd43",
+      "type": "multiple-choice",
+      "prompt": "On all the whole numbers, two numbers count as the same if their difference is divisible by 5. How many classes are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "There's one class for each rest: 0, 1, 2 and so on up to 4."
+    },
+    {
+      "id": "set-closure-t-9e389091",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, f)\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`4 + 3 + 2 + 1 = 10`$."
+    },
+    {
+      "id": "set-closure-t-3c700a42",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d)\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`3 + 2 + 1 = 6`$."
+    },
+    {
+      "id": "set-closure-t-daa783f3",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, f), (f, g)\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`5 + 4 + 3 + 2 + 1 = 15`$."
+    },
+    {
+      "id": "set-closure-t-78defda4",
+      "type": "command",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, a)\\}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "You can get everywhere from everywhere, also back to the start: $`4 \\cdot 4 = 16`$."
+    },
+    {
+      "id": "set-closure-c-9e389091",
+      "type": "multiple-choice",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, f)\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`4 + 3 + 2 + 1 = 10`$."
+    },
+    {
+      "id": "set-closure-c-3c700a42",
+      "type": "multiple-choice",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d)\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`3 + 2 + 1 = 6`$."
+    },
+    {
+      "id": "set-closure-c-daa783f3",
+      "type": "multiple-choice",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, f), (f, g)\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Each letter leads to all the later ones: $`5 + 4 + 3 + 2 + 1 = 15`$."
+    },
+    {
+      "id": "set-closure-c-78defda4",
+      "type": "multiple-choice",
+      "prompt": "How many pairs does the transitive closure of $`\\{(a, b), (b, c), (c, d), (d, a)\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "You can get everywhere from everywhere, also back to the start: $`4 \\cdot 4 = 16`$."
+    },
+    {
+      "id": "set-order-c-9e3890f2",
+      "type": "multiple-choice",
+      "prompt": "These have to be done in the right order: $`a`$ before $`f`$, $`b`$ before $`f`$, $`f`$ before $`c`$, $`f`$ before $`d`$. Which order works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`b, a, f, d, c`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a, d, b, c, f`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f, a, b, c, d`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f, b, a, d, c`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Check each rule one after the other. A single broken one is enough to throw an order out."
+    },
+    {
+      "id": "set-order-c-3c700aa3",
+      "type": "multiple-choice",
+      "prompt": "These have to be done in the right order: $`a`$ before $`c`$, $`b`$ before $`d`$, $`f`$ before $`a`$, $`f`$ before $`b`$. Which order works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f, a, b, c, d`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a, c, b, d, f`$"
+        },
+        {
+          "id": "C",
+          "text": "$`b, c, d, a, f`$"
+        },
+        {
+          "id": "D",
+          "text": "$`c, b, d, f, a`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Check each rule one after the other. A single broken one is enough to throw an order out."
+    },
+    {
+      "id": "set-order-c-daa78454",
+      "type": "multiple-choice",
+      "prompt": "These have to be done in the right order: $`a`$ before $`b`$, $`c`$ before $`b`$, $`d`$ before $`c`$, $`f`$ before $`c`$. Which order works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`d, b, a, c, f`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f, d, a, c, b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a, c, b, d, f`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b, d, f, a, c`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Check each rule one after the other. A single broken one is enough to throw an order out."
+    },
+    {
+      "id": "set-order-c-78defe05",
+      "type": "multiple-choice",
+      "prompt": "These have to be done in the right order: $`a`$ before $`f`$, $`b`$ before $`d`$, $`c`$ before $`a`$, $`c`$ before $`b`$. Which order works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a, b, f, c, d`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b, f, c, d, a`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a, f, c, b, d`$"
+        },
+        {
+          "id": "D",
+          "text": "$`c, a, b, f, d`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Relations",
+      "difficulty": "intermediate",
+      "explanation": "Check each rule one after the other. A single broken one is enough to throw an order out."
+    },
+    {
+      "id": "set-hasse-t-9e389153",
+      "type": "command",
+      "prompt": "\"Divides\" is an order on $`\\{1, 3, 9, 27\\}`$. How many lines does its Hasse diagram have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-t-3c700b04",
+      "type": "command",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8, 16\\}`$. How many lines does its Hasse diagram have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-t-daa784b5",
+      "type": "command",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8\\}`$. How many lines does its Hasse diagram have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-t-78defe66",
+      "type": "command",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8, 16\\}`$. How many lines does its Hasse diagram have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-c-9e389153",
+      "type": "multiple-choice",
+      "prompt": "\"Divides\" is an order on $`\\{1, 3, 9, 27\\}`$. How many lines does its Hasse diagram have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-c-3c700b04",
+      "type": "multiple-choice",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8, 16\\}`$. How many lines does its Hasse diagram have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-c-daa784b5",
+      "type": "multiple-choice",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8\\}`$. How many lines does its Hasse diagram have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-hasse-c-78defe66",
+      "type": "multiple-choice",
+      "prompt": "\"Divides\" is an order on $`\\{1, 2, 4, 8, 16\\}`$. How many lines does its Hasse diagram have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Relations",
+      "difficulty": "advanced",
+      "explanation": "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one."
+    },
+    {
+      "id": "set-list-t-9e3891b4",
+      "type": "command",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`-50`$?",
+      "shell": "answer>",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The negative numbers have the even places: $`-1`$ is at 2, $`-2`$ is at 4, and $`-50`$ is at $`2 \\cdot 50`$."
+    },
+    {
+      "id": "set-list-t-3c700b65",
+      "type": "command",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. Which number is at place 47?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "47 is odd, so the number is positive."
+    },
+    {
+      "id": "set-list-t-daa78516",
+      "type": "command",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`22`$?",
+      "shell": "answer>",
+      "accept": [
+        "43"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The positive numbers have the odd places: 1 is at 1, 2 is at 3, and 22 is at $`2 \\cdot 22 - 1`$."
+    },
+    {
+      "id": "set-list-t-78defec7",
+      "type": "command",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`-56`$?",
+      "shell": "answer>",
+      "accept": [
+        "112"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The negative numbers have the even places: $`-1`$ is at 2, $`-2`$ is at 4, and $`-56`$ is at $`2 \\cdot 56`$."
+    },
+    {
+      "id": "set-list-c-9e3891b4",
+      "type": "multiple-choice",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`-50`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`101`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The negative numbers have the even places: $`-1`$ is at 2, $`-2`$ is at 4, and $`-50`$ is at $`2 \\cdot 50`$."
+    },
+    {
+      "id": "set-list-c-3c700b65",
+      "type": "multiple-choice",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. Which number is at place 47?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`47`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "47 is odd, so the number is positive."
+    },
+    {
+      "id": "set-list-c-daa78516",
+      "type": "multiple-choice",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`22`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`43`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The positive numbers have the odd places: 1 is at 1, 2 is at 3, and 22 is at $`2 \\cdot 22 - 1`$."
+    },
+    {
+      "id": "set-list-c-78defec7",
+      "type": "multiple-choice",
+      "prompt": "The list $`0, 1, -1, 2, -2, 3, -3, \\ldots`$ has all the whole numbers. The 0 is at place 0. At which place is $`-56`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`113`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`112`$"
+        },
+        {
+          "id": "D",
+          "text": "$`111`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "The negative numbers have the even places: $`-1`$ is at 2, $`-2`$ is at 4, and $`-56`$ is at $`2 \\cdot 56`$."
+    },
+    {
+      "id": "set-diagonal-t-9e389215",
+      "type": "command",
+      "prompt": "A list of numbers starts with $`0.0555`$, $`0.7022`$, $`0.3041`$ and $`0.6351`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "shell": "answer>",
+      "accept": [
+        "0.4454"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 0, 0, 4, 1: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-t-3c700bc6",
+      "type": "command",
+      "prompt": "A list of numbers starts with $`0.0454`$, $`0.8412`$, $`0.1577`$ and $`0.6830`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "shell": "answer>",
+      "accept": [
+        "0.4544"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 0, 4, 7, 0: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-t-daa78577",
+      "type": "command",
+      "prompt": "A list of numbers starts with $`0.2641`$, $`0.1581`$, $`0.3938`$ and $`0.9597`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "shell": "answer>",
+      "accept": [
+        "0.4444"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 2, 5, 3, 7: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-t-78deff28",
+      "type": "command",
+      "prompt": "A list of numbers starts with $`0.3681`$, $`0.2620`$, $`0.2691`$ and $`0.5705`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "shell": "answer>",
+      "accept": [
+        "0.4444"
+      ],
+      "match": "math",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 3, 6, 9, 5: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-c-9e389215",
+      "type": "multiple-choice",
+      "prompt": "A list of numbers starts with $`0.0555`$, $`0.7022`$, $`0.3041`$ and $`0.6351`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.0041`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4444`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.5454`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4454`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 0, 0, 4, 1: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-c-3c700bc6",
+      "type": "multiple-choice",
+      "prompt": "A list of numbers starts with $`0.0454`$, $`0.8412`$, $`0.1577`$ and $`0.6830`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5444`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4544`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.4444`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.0470`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 0, 4, 7, 0: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-c-daa78577",
+      "type": "multiple-choice",
+      "prompt": "A list of numbers starts with $`0.2641`$, $`0.1581`$, $`0.3938`$ and $`0.9597`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5444`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4454`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.2537`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4444`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 2, 5, 3, 7: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-diagonal-c-78deff28",
+      "type": "multiple-choice",
+      "prompt": "A list of numbers starts with $`0.3681`$, $`0.2620`$, $`0.2691`$ and $`0.5705`$. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.3695`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4544`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.5444`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4444`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Endless sets",
+      "difficulty": "advanced",
+      "explanation": "The diagonal is 3, 6, 9, 5: the first digit of the first number, the second digit of the second one, and so on."
+    },
+    {
+      "id": "set-countable-c-9e389276",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets is countable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the points of a plane"
+        },
+        {
+          "id": "B",
+          "text": "the real numbers"
+        },
+        {
+          "id": "C",
+          "text": "all the endless rows of 0 and 1"
+        },
+        {
+          "id": "D",
+          "text": "all pairs of whole numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."
+    },
+    {
+      "id": "set-countable-c-3c700c27",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets is countable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the points of a plane"
+        },
+        {
+          "id": "B",
+          "text": "the fractions"
+        },
+        {
+          "id": "C",
+          "text": "all the endless rows of 0 and 1"
+        },
+        {
+          "id": "D",
+          "text": "the numbers that aren't fractions"
+        }
+      ],
+      "answer": "B",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."
+    },
+    {
+      "id": "set-countable-c-daa785d8",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets is countable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the prime numbers"
+        },
+        {
+          "id": "B",
+          "text": "all the subsets of the natural numbers"
+        },
+        {
+          "id": "C",
+          "text": "the numbers that aren't fractions"
+        },
+        {
+          "id": "D",
+          "text": "all the endless rows of 0 and 1"
+        }
+      ],
+      "answer": "A",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."
+    },
+    {
+      "id": "set-countable-c-78deff89",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets is countable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the numbers that aren't fractions"
+        },
+        {
+          "id": "B",
+          "text": "all the subsets of the natural numbers"
+        },
+        {
+          "id": "C",
+          "text": "all the computer programs"
+        },
+        {
+          "id": "D",
+          "text": "the real numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "Endless sets",
+      "difficulty": "intermediate",
+      "explanation": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."
+    },
+    {
+      "id": "angle-letter-t-9e3892d7",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (3x + 3) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 15"
@@ -113347,154 +118051,154 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-3c700068",
+      "id": "angle-letter-t-3c700c88",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 9`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 5) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "x = 13"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 9`$. Add $`9`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
     },
     {
-      "id": "angle-letter-t-daa77a19",
+      "id": "angle-letter-t-daa78639",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 6x - 95`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 11`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 4x - 95`$. Add $`95`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 11`$. Add $`11`$ to both sides: $`15 = x`$. So $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-78def3ca",
+      "id": "angle-letter-t-78deffea",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 138) + (2x + 6) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (4x + 9) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-9e3886b7",
+      "id": "angle-letter-c-9e3892d7",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (3x + 3) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 15`$"
+          "text": "$`x = 45`$"
         },
         {
           "id": "B",
-          "text": "$`x = 17`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "C",
-          "text": "$`x = -15`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 60`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
-    },
-    {
-      "id": "angle-letter-c-3c700068",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 9`$",
-      "choices": [
-        {
-          "id": "A",
           "text": "$`x = 14`$"
         },
         {
+          "id": "D",
+          "text": "$`x = 15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-3c700c88",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (4x + 5) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -5`$"
+        },
+        {
           "id": "B",
-          "text": "$`x = 33`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "C",
-          "text": "$`x = 16`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "D",
+          "text": "$`x = 13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-daa78639",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 11`$",
+      "choices": [
+        {
+          "id": "A",
           "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{187}{7}`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 9`$. Add $`9`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 11`$. Add $`11`$ to both sides: $`15 = x`$. So $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-daa77a19",
+      "id": "angle-letter-c-78deffea",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 6x - 95`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (4x + 9) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{135}{4}`$"
+          "text": "$`x = 36`$"
         },
         {
           "id": "B",
-          "text": "$`x = 25`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "C",
-          "text": "$`x = -\\frac{45}{2}`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "D",
-          "text": "$`x = 26`$"
+          "text": "$`x = 24`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 4x - 95`$. Add $`95`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-78def3ca",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 138) + (2x + 6) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -18`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 60`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
     }
   ],
   "runs": [

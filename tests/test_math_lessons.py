@@ -570,7 +570,7 @@ def test_formulas_with_numbers_are_true(path):
 def test_a_graph_shows_what_its_title_says(path):
     for block in re.findall(r"^```graph\n(.*?)\n```$", path.read_text(encoding="utf-8"), re.S | re.M):
         title = re.search(r"^title: (.+)$", block, re.M)
-        if title and is_inequality(title[1]) and "=" not in re.sub("[<>]=", "", title[1]):
+        if title and "\nvenn " not in block and is_inequality(title[1]) and "=" not in re.sub("[<>]=", "", title[1]):
             drawn = re.search(r"^(?:mark )?([-xy0-9].*[<>=].*)$", re.sub(r"^\w[\w ]*:.*$", "", block, flags=re.M), re.M)
             assert_same_inequalities([title[1], drawn[1]], f"{path.name}: {title[1]}")
 

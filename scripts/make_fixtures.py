@@ -897,6 +897,16 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+{1,{2},{},(1,2),a} | union(pairs({1},{2}),{(2,3)}) | intersect(powerset({1}),{{1}}) | powerset(powerset({}))
+powerset({1,2,3}) | sameset({1,2,2},{2,1}) | subset({1,5},{1,2}) | subset({1,2},{1,2})
+symdiff({1,2,3},{3,4}) | complement({2,3},{1,2,3,4,5}) | complement({9},{1}) | regions({1,2,3,4},{3,4,5})
+regions({1,2,3,4},{3,4,5},{4,5,6,1}) | relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5}) | relate(x < y, x, y, {1, 2, 3}, {2, 3}) | properties({(1, 1), (2, 2), (1, 2)}, {1, 2})
+properties(relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})) | properties({(1,2),(2,3),(2,1)}) | classes(relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})) | classes({(1,2)})
+closure({(1, 2), (2, 3), (3, 4)}) | closure({(1,2),(2,1)}) | hasse(relate(mod(y, x) = 0, x, y, {1,2,3,4,6,12})) | hasse({(1,2),(2,3),(3,1)})
+toposort({(a,b),(c,b),(b,d)}) | toposort({(1,2),(2,3)}) | mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b}) | mapping({(1, a), (2, b)}, {1, 2}, {a, b})
+mapping({(1, a), (1, b)}, {1, 2}, {a, b}) | mapping({(1, a)}, {1, 2}, {a, b}) | mapping({(1, a),(2,c)}, {1, 2}, {a, b, c, d}) | mapping({(1, a),(2,a)}, {1, 2}, {a, b, c, d})
+compose({(a,x),(b,z)},{(1,a),(2,b)}) | inverse({(1,a),(2,b)}) | size({1,2,2}) | size(pairs({1,2,3},{a,b})) | pairs({(1,2),3},{4}) | {((1,2),(3,4)),[5]}
+hasse({(1,3)}, 3) | properties({1,2}) | relate(x < y, 3, y, {1})
 log2(8) | log10(1000) | log_2(8) | log_3 81 | log_b(x) | log_2(8, 3) | log_ab(3) | log2 x | lg2(8) | log(8)/log(2) | log(6) + log(5) - log(3) | ln(4)/2 | e^(2 - ln(3)) | log_e(e^3)
 splitlogs(ln(x^2/y)) | splitlogs(log_2(8x^3*sqrt(y)/z)) | splitlogs(ln(x + 1)) | splitlogs(x) | joinlogs(2ln(x) - ln(y)) | joinlogs(3log_2(x) + log_2(5) + 4) | joinlogs(log(6) + log(5) - log(3)) | joinlogs(ln(x) + log(x))
 2^(x + 1) = 3^x | 5*2^x = 3^(x + 1) | 4^x - 5*2^x + 4 = 0 | 3^(2x + 1) - 10*3^x + 3 = 0 | e^x + e^(x + 1) = 4 | 2^x + 2^(-x) = 5/2 | x^x = 4 | 0.5^x < 0.1 | 3*e^(x - 2) = 4*e^(x - 1) | 2^x = 3^x
@@ -1298,6 +1308,7 @@ induction(k, k, 1, k^2) | induction(k, k, 3, n(n + 1)/2) | satisfy(a or b, c or 
 
 #: (typed, right, form, tolerance)
 MATH_ANSWERS = [
+    ("{(1,2)}", "{(1,2)}"), ("(1,2)", "{(1,2)}"), ("{(2,1)}", "{(1,2)}"), ("{{1},{}}", "{{},{1}}"), ("{1,{}}", "{{},{1}}"), ("(1,2),(2,3)", "{(2,3),(1,2)}"), ("{{}}", "{}"), ("{}", "{{}}"), ("{ }", "{}"), ("{{ }}", "{{}}"), ("{{1,2},{2}}", "{{2},{2,1}}"), ("{(a,1),(b,1)}", "{(b, 1), (a, 1)}"), ("5", "{(1,2)}"), ("{1,2}", "{(1,2)}"), ("{1,(1,2)}", "{(1,2),1}"), ("{3, 1, 2}", "{1, 2, 3}"), ("no solution", "{}"),
     ("1/(5(1 - x^2/5))", "1/(5 - x^2)"),
     *((a, "not p or not q", f) for f in ("any", "inside") for a in ("not q or not p", "not (p and q)", "p -> not q", "not p and not q", "true", "p", "P and Q -> r", "x = 2", "3", "¬p ∨ ¬q", "not (not (not p or not q))")),
     ("p", "p and p"), ("not p", "p -> false"), ("q or p", "p or q"), ("p or q", "p or q", "inside"), ("not p -> q", "p or q", "inside"), ("true", "p or not p"), ("no solution", "p and q"),
@@ -1357,13 +1368,15 @@ MATH_ANSWERS = [
     ("|x - 40|", "40 - x", "any", 0), ("sqrt(x^2 - 100)", "x - 10", "any", 0), ("|x^2 - 900|", "900 - x^2", "any", 0), ("|a - 12| + b", "b + 12 - a", "any", 0),
 ]
 
-MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
+MATH_TEX = ["\\mathcal{P}(A) = \\mathcal{B}", "\\mathcal{p}", "a \\mathrel{R} b", "A \\mathbin{\\triangle} B", "17 \\bmod 5", "a \\equiv b \\pmod{12}", "a \\equiv b \\pmod n", "\\pmod", "x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\sum_{k=1}^{n} k^2", "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "x \\le 3 \\text{ or } x > 5",
             "\\begin{cases} x + y = 1 \\\\ x - y = 3 \\end{cases}", "\\int_0^1 x\\,dx", "\\frac{1}", "\\href{x}{y}", "{", "x_1 < y", "90^\\circ", "",
             "2|x| - |-5|", "||x| - 1|^2 < 3", "P(A | B)", "x | |x| < 3", "\\text{by } -2", "5\\text{ m} - 2", "|",
             "\\begin{cases} x + 1 & \\text{for } x < 0 \\\\ 2 & \\text{for } x \\ge 0 \\end{cases}", "f^{-1}(x)", "(f \\circ g)(x)",
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Two sets.\nvenn A and not B \"only A\"\ntext (0, 0) \"3\"", "alt: Three sets.\nx: -9..9\nvenn (A or B) and not C\nvenn C of 3", "alt: Outside.\nvenn not (A or B)", "alt: x\nvenn of 3", "alt: x\nvenn", "alt: x\nvenn D", "alt: x\nvenn C of 2",
+    "alt: x\nvenn A and", "alt: x\nvenn 2", "alt: x\nvenn A\nvenn C", "alt: x\nvenn A of 4",
     "alt: A flag.\nx: -6..6\ny: -4..4\nslider a = 1 (-2..2)\ndrag U = (2, 1)\ndashed flag (1, 0) (0, 1)\nflag U (a, 1) \"after\"\nflag (1, 0) (0, 1) at (a, 2) \"moved\"", "alt: x\nflag (1, 2)", "alt: x\nflag (1, 2) (q, 1)", "alt: x\nflag (1, 0) (0, 1) at 3", "alt: x\ndashed lattice (1, 0) (0, 1)",
     "alt: A grid of two arrows.\nx: -6..6\ny: -4..4\nslider a = 2 (-2..2)\ndrag V = (-1, 1)\nlattice (a, 1) V\nvector (0, 0) V", "alt: x\nlattice (1, 2)", "alt: x\nlattice (1, 2) (q, 1)",
     "alt: Pairs.\nx: 0..6\ny: 0..8\nslider m = 1 (0..3)\ndrag P = (4, 3)\nscatter (1, 2) (2, 4) P\nfit (1, 2) (2, 4) P \"r\"\ngaps m*x + 1 to (1, 2) (2, 4) P \"sum of squares\"\ndashed segment (1, 2) P",

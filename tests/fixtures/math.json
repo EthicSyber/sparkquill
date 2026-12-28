@@ -8555,11 +8555,83 @@
       }
     },
     {
+      "line": "symdiff({1, 2}, {2, 3})",
+      "result": {
+        "typed": "\\operatorname{symdiff}\\left(\\left\\{1, 2\\right\\}, \\left\\{2, 3\\right\\}\\right)",
+        "text": "{1, 3}",
+        "tex": "\\left\\{1, 3\\right\\}"
+      }
+    },
+    {
+      "line": "complement({1, 2}, {1, 2, 3, 4})",
+      "result": {
+        "typed": "\\operatorname{complement}\\left(\\left\\{1, 2\\right\\}, \\left\\{1, 2, 3, 4\\right\\}\\right)",
+        "text": "{3, 4}",
+        "tex": "\\left\\{3, 4\\right\\}"
+      }
+    },
+    {
+      "line": "regions({1, 2, 3, 4}, {3, 4, 5})",
+      "result": {
+        "typed": "\\operatorname{regions}\\left(\\left\\{1, 2, 3, 4\\right\\}, \\left\\{3, 4, 5\\right\\}\\right)",
+        "text": "{1, 2, 3, 4, 5}",
+        "tex": "\\left\\{1, 2, 3, 4, 5\\right\\}",
+        "steps": [
+          {
+            "say": "Add the sizes, take away what was counted twice: 4 + 3 - 2 = 5."
+          }
+        ],
+        "note": "It has 5 members.",
+        "table": {
+          "head": [
+            "where",
+            "members",
+            "size"
+          ],
+          "rows": [
+            [
+              "only A",
+              "{1, 2}",
+              "2"
+            ],
+            [
+              "only B",
+              "{5}",
+              "1"
+            ],
+            [
+              "A and B",
+              "{3, 4}",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "size({2, 3, 5, 7})",
+      "result": {
+        "typed": "\\operatorname{size}\\left(\\left\\{2, 3, 5, 7\\right\\}\\right)",
+        "text": "4",
+        "tex": "4"
+      }
+    },
+    {
       "line": "subset({1}, {1, 2})",
       "result": {
         "typed": "\\operatorname{subset}\\left(\\left\\{1\\right\\}, \\left\\{1, 2\\right\\}\\right)",
         "text": "true",
-        "tex": "\\text{true}"
+        "tex": "\\text{true}",
+        "note": "It's a proper subset: the second set has more."
+      }
+    },
+    {
+      "line": "sameset({1, 2}, {2, 1, 1})",
+      "result": {
+        "typed": "\\operatorname{sameset}\\left(\\left\\{1, 2\\right\\}, \\left\\{2, 1, 1\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "They have the same members. The order doesn't count."
       }
     },
     {
@@ -8577,6 +8649,128 @@
         "typed": "\\operatorname{pairs}\\left(\\left\\{1, 2\\right\\}, \\left\\{a, b\\right\\}\\right)",
         "text": "{(1, a), (1, b), (2, a), (2, b)}",
         "tex": "\\left\\{\\left(1, a\\right), \\left(1, b\\right), \\left(2, a\\right), \\left(2, b\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})",
+      "result": {
+        "typed": "\\operatorname{relate}\\left(\\operatorname{mod}\\left(x - y, 3\\right) = 0, x, y, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)",
+        "text": "{(1, 1), (1, 4), (2, 2), (2, 5), (3, 3), (4, 1), (4, 4), (5, 2), (5, 5)}",
+        "tex": "\\left\\{\\left(1, 1\\right), \\left(1, 4\\right), \\left(2, 2\\right), \\left(2, 5\\right), \\left(3, 3\\right), \\left(4, 1\\right), \\left(4, 4\\right), \\left(5, 2\\right), \\left(5, 5\\right)\\right\\}",
+        "note": "9 of 25 pairs fit."
+      }
+    },
+    {
+      "line": "properties({(1, 1), (2, 2), (1, 2)}, {1, 2})",
+      "result": {
+        "typed": "\\operatorname{properties}\\left(\\left\\{\\left(1, 1\\right), \\left(2, 2\\right), \\left(1, 2\\right)\\right\\}, \\left\\{1, 2\\right\\}\\right)",
+        "text": "reflexive, antisymmetric, transitive",
+        "tex": "\\text{reflexive, antisymmetric, transitive}",
+        "steps": [
+          {
+            "say": "Reflexive: everything is linked to itself."
+          },
+          {
+            "say": "Not symmetric: (1, 2) is there, but (2, 1) isn't."
+          },
+          {
+            "say": "Antisymmetric: no link between two different members goes both ways."
+          },
+          {
+            "say": "Transitive: two links in a row always have a shortcut."
+          }
+        ],
+        "note": "So it's a partial order."
+      }
+    },
+    {
+      "line": "classes({(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)}, {1, 2, 3})",
+      "result": {
+        "typed": "\\operatorname{classes}\\left(\\left\\{\\left(1, 1\\right), \\left(2, 2\\right), \\left(3, 3\\right), \\left(1, 3\\right), \\left(3, 1\\right)\\right\\}, \\left\\{1, 2, 3\\right\\}\\right)",
+        "text": "{{1, 3}, {2}}",
+        "tex": "\\left\\{\\left\\{1, 3\\right\\}, \\left\\{2\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "Take 1 and everything that's linked to it: 1 and 3."
+          },
+          {
+            "say": "Take 2 and everything that's linked to it: 2."
+          }
+        ],
+        "note": "2 classes. Every member is in exactly one of them."
+      }
+    },
+    {
+      "line": "closure({(1, 2), (2, 3), (3, 4)})",
+      "result": {
+        "typed": "\\operatorname{closure}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 3\\right), \\left(3, 4\\right)\\right\\}\\right)",
+        "text": "{(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(1, 3\\right), \\left(1, 4\\right), \\left(2, 3\\right), \\left(2, 4\\right), \\left(3, 4\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Add a shortcut for every two links in a row: (1, 3) and (2, 4)."
+          },
+          {
+            "say": "The new links make more shortcuts possible: (1, 4)."
+          }
+        ],
+        "note": "3 pairs had to be added."
+      }
+    },
+    {
+      "line": "hasse({(1, 2), (2, 4), (1, 4)})",
+      "result": {
+        "typed": "\\operatorname{hasse}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 4\\right), \\left(1, 4\\right)\\right\\}\\right)",
+        "text": "{(1, 2), (2, 4)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(2, 4\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Leave out the shortcuts, because there's a way with more steps: (1, 4)."
+          }
+        ],
+        "note": "All the other links follow from these."
+      }
+    },
+    {
+      "line": "toposort({(1, 3), (2, 3), (3, 4)})",
+      "result": {
+        "typed": "\\operatorname{toposort}\\left(\\left\\{\\left(1, 3\\right), \\left(2, 3\\right), \\left(3, 4\\right)\\right\\}\\right)",
+        "text": "[1, 2, 3, 4]",
+        "tex": "\\left[1, 2, 3, 4\\right]",
+        "steps": [
+          {
+            "say": "1 and 2 are free. Take 1."
+          },
+          {
+            "say": "Nothing comes before 2 any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before 3 any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before 4 any more, so it's next."
+          }
+        ],
+        "note": "Other orders are possible, too."
+      }
+    },
+    {
+      "line": "mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(2, b\\right), \\left(3, b\\right)\\right\\}, \\left\\{1, 2, 3\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "surjective",
+        "tex": "\\text{surjective}",
+        "steps": [
+          {
+            "say": "Each member of the first set has exactly one partner, so it's a function."
+          },
+          {
+            "say": "Not injective: 2 and 3 share the partner b."
+          },
+          {
+            "say": "Surjective: every member of the second set is reached."
+          }
+        ]
       }
     },
     {
@@ -8659,6 +8853,585 @@
         "text": "[2, 3, 1]",
         "tex": "\\left[2, 3, 1\\right]",
         "note": "The second one is done first."
+      }
+    },
+    {
+      "line": "{1,{2},{},(1,2),a}",
+      "result": {
+        "typed": "\\left\\{1, \\left\\{2\\right\\}, \\left\\{\\right\\}, \\left(1, 2\\right), a\\right\\}",
+        "text": "{1, a, (1, 2), {}, {2}}",
+        "tex": "\\left\\{1, a, \\left(1, 2\\right), \\left\\{\\right\\}, \\left\\{2\\right\\}\\right\\}"
+      }
+    },
+    {
+      "line": "union(pairs({1},{2}),{(2,3)})",
+      "result": {
+        "typed": "\\operatorname{union}\\left(\\operatorname{pairs}\\left(\\left\\{1\\right\\}, \\left\\{2\\right\\}\\right), \\left\\{\\left(2, 3\\right)\\right\\}\\right)",
+        "text": "{(1, 2), (2, 3)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(2, 3\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "intersect(powerset({1}),{{1}})",
+      "result": {
+        "typed": "\\operatorname{intersect}\\left(\\operatorname{powerset}\\left(\\left\\{1\\right\\}\\right), \\left\\{\\left\\{1\\right\\}\\right\\}\\right)",
+        "text": "{{1}}",
+        "tex": "\\left\\{\\left\\{1\\right\\}\\right\\}"
+      }
+    },
+    {
+      "line": "powerset(powerset({}))",
+      "result": {
+        "typed": "\\operatorname{powerset}\\left(\\operatorname{powerset}\\left(\\left\\{\\right\\}\\right)\\right)",
+        "text": "{{}, {{}}}",
+        "tex": "\\left\\{\\left\\{\\right\\}, \\left\\{\\left\\{\\right\\}\\right\\}\\right\\}",
+        "note": "It has 2 sets in it."
+      }
+    },
+    {
+      "line": "powerset({1,2,3})",
+      "result": {
+        "typed": "\\operatorname{powerset}\\left(\\left\\{1, 2, 3\\right\\}\\right)",
+        "text": "{{}, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}}",
+        "tex": "\\left\\{\\left\\{\\right\\}, \\left\\{1\\right\\}, \\left\\{2\\right\\}, \\left\\{3\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{1, 3\\right\\}, \\left\\{2, 3\\right\\}, \\left\\{1, 2, 3\\right\\}\\right\\}",
+        "note": "It has 8 sets in it."
+      }
+    },
+    {
+      "line": "sameset({1,2,2},{2,1})",
+      "result": {
+        "typed": "\\operatorname{sameset}\\left(\\left\\{1, 2, 2\\right\\}, \\left\\{2, 1\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "They have the same members. The order doesn't count."
+      }
+    },
+    {
+      "line": "subset({1,5},{1,2})",
+      "result": {
+        "typed": "\\operatorname{subset}\\left(\\left\\{1, 5\\right\\}, \\left\\{1, 2\\right\\}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "note": "5 is in the first set, but not in the second."
+      }
+    },
+    {
+      "line": "subset({1,2},{1,2})",
+      "result": {
+        "typed": "\\operatorname{subset}\\left(\\left\\{1, 2\\right\\}, \\left\\{1, 2\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "They're equal."
+      }
+    },
+    {
+      "line": "symdiff({1,2,3},{3,4})",
+      "result": {
+        "typed": "\\operatorname{symdiff}\\left(\\left\\{1, 2, 3\\right\\}, \\left\\{3, 4\\right\\}\\right)",
+        "text": "{1, 2, 4}",
+        "tex": "\\left\\{1, 2, 4\\right\\}"
+      }
+    },
+    {
+      "line": "complement({2,3},{1,2,3,4,5})",
+      "result": {
+        "typed": "\\operatorname{complement}\\left(\\left\\{2, 3\\right\\}, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)",
+        "text": "{1, 4, 5}",
+        "tex": "\\left\\{1, 4, 5\\right\\}"
+      }
+    },
+    {
+      "line": "complement({9},{1})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "9 is in the first set, but not in the one with everything.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "regions({1,2,3,4},{3,4,5})",
+      "result": {
+        "typed": "\\operatorname{regions}\\left(\\left\\{1, 2, 3, 4\\right\\}, \\left\\{3, 4, 5\\right\\}\\right)",
+        "text": "{1, 2, 3, 4, 5}",
+        "tex": "\\left\\{1, 2, 3, 4, 5\\right\\}",
+        "steps": [
+          {
+            "say": "Add the sizes, take away what was counted twice: 4 + 3 - 2 = 5."
+          }
+        ],
+        "note": "It has 5 members.",
+        "table": {
+          "head": [
+            "where",
+            "members",
+            "size"
+          ],
+          "rows": [
+            [
+              "only A",
+              "{1, 2}",
+              "2"
+            ],
+            [
+              "only B",
+              "{5}",
+              "1"
+            ],
+            [
+              "A and B",
+              "{3, 4}",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "regions({1,2,3,4},{3,4,5},{4,5,6,1})",
+      "result": {
+        "typed": "\\operatorname{regions}\\left(\\left\\{1, 2, 3, 4\\right\\}, \\left\\{3, 4, 5\\right\\}, \\left\\{4, 5, 6, 1\\right\\}\\right)",
+        "text": "{1, 2, 3, 4, 5, 6}",
+        "tex": "\\left\\{1, 2, 3, 4, 5, 6\\right\\}",
+        "steps": [
+          {
+            "say": "Add the sizes, take away what was counted twice, and add what's in all three: 4 + 3 + 4 - 2 - 2 - 2 + 1 = 6."
+          }
+        ],
+        "note": "It has 6 members.",
+        "table": {
+          "head": [
+            "where",
+            "members",
+            "size"
+          ],
+          "rows": [
+            [
+              "only A",
+              "{2}",
+              "1"
+            ],
+            [
+              "only B",
+              "{}",
+              "0"
+            ],
+            [
+              "only C",
+              "{6}",
+              "1"
+            ],
+            [
+              "A and B",
+              "{3}",
+              "1"
+            ],
+            [
+              "A and C",
+              "{1}",
+              "1"
+            ],
+            [
+              "B and C",
+              "{5}",
+              "1"
+            ],
+            [
+              "A and B and C",
+              "{4}",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5})",
+      "result": {
+        "typed": "\\operatorname{relate}\\left(\\operatorname{mod}\\left(x - y, 3\\right) = 0, x, y, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)",
+        "text": "{(1, 1), (1, 4), (2, 2), (2, 5), (3, 3), (4, 1), (4, 4), (5, 2), (5, 5)}",
+        "tex": "\\left\\{\\left(1, 1\\right), \\left(1, 4\\right), \\left(2, 2\\right), \\left(2, 5\\right), \\left(3, 3\\right), \\left(4, 1\\right), \\left(4, 4\\right), \\left(5, 2\\right), \\left(5, 5\\right)\\right\\}",
+        "note": "9 of 25 pairs fit."
+      }
+    },
+    {
+      "line": "relate(x < y, x, y, {1, 2, 3}, {2, 3})",
+      "result": {
+        "typed": "\\operatorname{relate}\\left(x < y, x, y, \\left\\{1, 2, 3\\right\\}, \\left\\{2, 3\\right\\}\\right)",
+        "text": "{(1, 2), (1, 3), (2, 3)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(1, 3\\right), \\left(2, 3\\right)\\right\\}",
+        "note": "3 of 6 pairs fit."
+      }
+    },
+    {
+      "line": "properties({(1, 1), (2, 2), (1, 2)}, {1, 2})",
+      "result": {
+        "typed": "\\operatorname{properties}\\left(\\left\\{\\left(1, 1\\right), \\left(2, 2\\right), \\left(1, 2\\right)\\right\\}, \\left\\{1, 2\\right\\}\\right)",
+        "text": "reflexive, antisymmetric, transitive",
+        "tex": "\\text{reflexive, antisymmetric, transitive}",
+        "steps": [
+          {
+            "say": "Reflexive: everything is linked to itself."
+          },
+          {
+            "say": "Not symmetric: (1, 2) is there, but (2, 1) isn't."
+          },
+          {
+            "say": "Antisymmetric: no link between two different members goes both ways."
+          },
+          {
+            "say": "Transitive: two links in a row always have a shortcut."
+          }
+        ],
+        "note": "So it's a partial order."
+      }
+    },
+    {
+      "line": "properties(relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5}))",
+      "result": {
+        "typed": "\\operatorname{properties}\\left(\\operatorname{relate}\\left(\\operatorname{mod}\\left(x - y, 3\\right) = 0, x, y, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)\\right)",
+        "text": "reflexive, symmetric, transitive",
+        "tex": "\\text{reflexive, symmetric, transitive}",
+        "steps": [
+          {
+            "say": "Reflexive: everything is linked to itself."
+          },
+          {
+            "say": "Symmetric: each link goes both ways."
+          },
+          {
+            "say": "Not antisymmetric: (1, 4) and (4, 1) are both there."
+          },
+          {
+            "say": "Transitive: two links in a row always have a shortcut."
+          }
+        ],
+        "note": "So it's an equivalence relation. It puts the members into classes."
+      }
+    },
+    {
+      "line": "properties({(1,2),(2,3),(2,1)})",
+      "result": {
+        "typed": "\\operatorname{properties}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 3\\right), \\left(2, 1\\right)\\right\\}\\right)",
+        "text": "none of them",
+        "tex": "\\text{none of them}",
+        "steps": [
+          {
+            "say": "Not reflexive: (1, 1) is missing."
+          },
+          {
+            "say": "Not symmetric: (2, 3) is there, but (3, 2) isn't."
+          },
+          {
+            "say": "Not antisymmetric: (1, 2) and (2, 1) are both there."
+          },
+          {
+            "say": "Not transitive: (1, 2) and (2, 1) are there, but (1, 1) isn't."
+          }
+        ]
+      }
+    },
+    {
+      "line": "classes(relate(mod(x - y, 3) = 0, x, y, {1, 2, 3, 4, 5}))",
+      "result": {
+        "typed": "\\operatorname{classes}\\left(\\operatorname{relate}\\left(\\operatorname{mod}\\left(x - y, 3\\right) = 0, x, y, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)\\right)",
+        "text": "{{1, 4}, {2, 5}, {3}}",
+        "tex": "\\left\\{\\left\\{1, 4\\right\\}, \\left\\{2, 5\\right\\}, \\left\\{3\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "Take 1 and everything that's linked to it: 1 and 4."
+          },
+          {
+            "say": "Take 2 and everything that's linked to it: 2 and 5."
+          },
+          {
+            "say": "Take 3 and everything that's linked to it: 3."
+          }
+        ],
+        "note": "3 classes. Every member is in exactly one of them."
+      }
+    },
+    {
+      "line": "classes({(1,2)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "That isn't an equivalence relation, because it isn't reflexive. (1, 1) is missing.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "closure({(1, 2), (2, 3), (3, 4)})",
+      "result": {
+        "typed": "\\operatorname{closure}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 3\\right), \\left(3, 4\\right)\\right\\}\\right)",
+        "text": "{(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(1, 3\\right), \\left(1, 4\\right), \\left(2, 3\\right), \\left(2, 4\\right), \\left(3, 4\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Add a shortcut for every two links in a row: (1, 3) and (2, 4)."
+          },
+          {
+            "say": "The new links make more shortcuts possible: (1, 4)."
+          }
+        ],
+        "note": "3 pairs had to be added."
+      }
+    },
+    {
+      "line": "closure({(1,2),(2,1)})",
+      "result": {
+        "typed": "\\operatorname{closure}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 1\\right)\\right\\}\\right)",
+        "text": "{(1, 1), (1, 2), (2, 1), (2, 2)}",
+        "tex": "\\left\\{\\left(1, 1\\right), \\left(1, 2\\right), \\left(2, 1\\right), \\left(2, 2\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Add a shortcut for every two links in a row: (1, 1) and (2, 2)."
+          }
+        ],
+        "note": "2 pairs had to be added."
+      }
+    },
+    {
+      "line": "hasse(relate(mod(y, x) = 0, x, y, {1,2,3,4,6,12}))",
+      "result": {
+        "typed": "\\operatorname{hasse}\\left(\\operatorname{relate}\\left(\\operatorname{mod}\\left(y, x\\right) = 0, x, y, \\left\\{1, 2, 3, 4, 6, 12\\right\\}\\right)\\right)",
+        "text": "{(1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(1, 3\\right), \\left(2, 4\\right), \\left(2, 6\\right), \\left(3, 6\\right), \\left(4, 12\\right), \\left(6, 12\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Leave out the links from a member to itself."
+          },
+          {
+            "say": "Leave out the shortcuts, because there's a way with more steps: (1, 4), (1, 6), (1, 12) and 2 more."
+          }
+        ],
+        "note": "All the other links follow from these."
+      }
+    },
+    {
+      "line": "hasse({(1,2),(2,3),(3,1)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no order, because this goes in a circle: 1, 2, 3, 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "toposort({(a,b),(c,b),(b,d)})",
+      "result": {
+        "typed": "\\operatorname{toposort}\\left(\\left\\{\\left(a, b\\right), \\left(c, b\\right), \\left(b, d\\right)\\right\\}\\right)",
+        "text": "[a, c, b, d]",
+        "tex": "\\left[a, c, b, d\\right]",
+        "steps": [
+          {
+            "say": "a and c are free. Take a."
+          },
+          {
+            "say": "Nothing comes before c any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before b any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before d any more, so it's next."
+          }
+        ],
+        "note": "Other orders are possible, too."
+      }
+    },
+    {
+      "line": "toposort({(1,2),(2,3)})",
+      "result": {
+        "typed": "\\operatorname{toposort}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 3\\right)\\right\\}\\right)",
+        "text": "[1, 2, 3]",
+        "tex": "\\left[1, 2, 3\\right]",
+        "steps": [
+          {
+            "say": "Nothing comes before 1 any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before 2 any more, so it's next."
+          },
+          {
+            "say": "Nothing comes before 3 any more, so it's next."
+          }
+        ],
+        "note": "It's the only possible order."
+      }
+    },
+    {
+      "line": "mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(2, b\\right), \\left(3, b\\right)\\right\\}, \\left\\{1, 2, 3\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "surjective",
+        "tex": "\\text{surjective}",
+        "steps": [
+          {
+            "say": "Each member of the first set has exactly one partner, so it's a function."
+          },
+          {
+            "say": "Not injective: 2 and 3 share the partner b."
+          },
+          {
+            "say": "Surjective: every member of the second set is reached."
+          }
+        ]
+      }
+    },
+    {
+      "line": "mapping({(1, a), (2, b)}, {1, 2}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(2, b\\right)\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "bijective",
+        "tex": "\\text{bijective}",
+        "steps": [
+          {
+            "say": "Each member of the first set has exactly one partner, so it's a function."
+          },
+          {
+            "say": "Injective: no two of them share a partner."
+          },
+          {
+            "say": "Surjective: every member of the second set is reached."
+          }
+        ],
+        "note": "It can be undone."
+      }
+    },
+    {
+      "line": "mapping({(1, a), (1, b)}, {1, 2}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(1, b\\right)\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "not a function",
+        "tex": "\\text{not a function}",
+        "steps": [
+          {
+            "say": "1 has more than one partner: a and b."
+          }
+        ]
+      }
+    },
+    {
+      "line": "mapping({(1, a)}, {1, 2}, {a, b})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right)\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{a, b\\right\\}\\right)",
+        "text": "not a function",
+        "tex": "\\text{not a function}",
+        "steps": [
+          {
+            "say": "2 has no partner."
+          }
+        ]
+      }
+    },
+    {
+      "line": "mapping({(1, a),(2,c)}, {1, 2}, {a, b, c, d})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(2, c\\right)\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{a, b, c, d\\right\\}\\right)",
+        "text": "injective",
+        "tex": "\\text{injective}",
+        "steps": [
+          {
+            "say": "Each member of the first set has exactly one partner, so it's a function."
+          },
+          {
+            "say": "Injective: no two of them share a partner."
+          },
+          {
+            "say": "Not surjective: nothing leads to b and d."
+          }
+        ]
+      }
+    },
+    {
+      "line": "mapping({(1, a),(2,a)}, {1, 2}, {a, b, c, d})",
+      "result": {
+        "typed": "\\operatorname{mapping}\\left(\\left\\{\\left(1, a\\right), \\left(2, a\\right)\\right\\}, \\left\\{1, 2\\right\\}, \\left\\{a, b, c, d\\right\\}\\right)",
+        "text": "neither injective nor surjective",
+        "tex": "\\text{neither injective nor surjective}",
+        "steps": [
+          {
+            "say": "Each member of the first set has exactly one partner, so it's a function."
+          },
+          {
+            "say": "Not injective: 1 and 2 share the partner a."
+          },
+          {
+            "say": "Not surjective: nothing leads to b, c and d."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compose({(a,x),(b,z)},{(1,a),(2,b)})",
+      "result": {
+        "typed": "\\operatorname{compose}\\left(\\left\\{\\left(a, x\\right), \\left(b, z\\right)\\right\\}, \\left\\{\\left(1, a\\right), \\left(2, b\\right)\\right\\}\\right)",
+        "text": "{(1, x), (2, z)}",
+        "tex": "\\left\\{\\left(1, x\\right), \\left(2, z\\right)\\right\\}",
+        "note": "The second one is done first."
+      }
+    },
+    {
+      "line": "inverse({(1,a),(2,b)})",
+      "result": {
+        "typed": "\\operatorname{inverse}\\left(\\left\\{\\left(1, a\\right), \\left(2, b\\right)\\right\\}\\right)",
+        "text": "{(a, 1), (b, 2)}",
+        "tex": "\\left\\{\\left(a, 1\\right), \\left(b, 2\\right)\\right\\}",
+        "note": "Every pair is turned around."
+      }
+    },
+    {
+      "line": "size({1,2,2})",
+      "result": {
+        "typed": "\\operatorname{size}\\left(\\left\\{1, 2, 2\\right\\}\\right)",
+        "text": "2",
+        "tex": "2"
+      }
+    },
+    {
+      "line": "size(pairs({1,2,3},{a,b}))",
+      "result": {
+        "typed": "\\operatorname{size}\\left(\\operatorname{pairs}\\left(\\left\\{1, 2, 3\\right\\}, \\left\\{a, b\\right\\}\\right)\\right)",
+        "text": "6",
+        "tex": "6"
+      }
+    },
+    {
+      "line": "pairs({(1,2),3},{4})",
+      "result": {
+        "typed": "\\operatorname{pairs}\\left(\\left\\{\\left(1, 2\\right), 3\\right\\}, \\left\\{4\\right\\}\\right)",
+        "text": "{(3, 4), ((1, 2), 4)}",
+        "tex": "\\left\\{\\left(3, 4\\right), \\left(\\left(1, 2\\right), 4\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "{((1,2),(3,4)),[5]}",
+      "result": {
+        "typed": "\\left\\{\\left(\\left(1, 2\\right), \\left(3, 4\\right)\\right), \\left[5\\right]\\right\\}",
+        "text": "{[5], ((1, 2), (3, 4))}",
+        "tex": "\\left\\{\\left[5\\right], \\left(\\left(1, 2\\right), \\left(3, 4\\right)\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "hasse({(1,3)}, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "hasse got 2 values.",
+        "hint": "Write hasse(pairs), for example hasse({(1, 2), (2, 4), (1, 4)})."
+      }
+    },
+    {
+      "line": "properties({1,2})",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a set of pairs, such as {(1, 2), (2, 3)}.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "relate(x < y, 3, y, {1})",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs two letters, such as x and y.",
+        "hint": ""
       }
     },
     {
@@ -69508,6 +70281,125 @@
   "answers": [
     {
       "call": [
+        "{(1,2)}",
+        "{(1,2)}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "(1,2)",
+        "{(1,2)}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{(2,1)}",
+        "{(1,2)}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "{{1},{}}",
+        "{{},{1}}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{1,{}}",
+        "{{},{1}}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "(1,2),(2,3)",
+        "{(2,3),(1,2)}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{{}}",
+        "{}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "{}",
+        "{{}}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "{ }",
+        "{}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{{ }}",
+        "{{}}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{{1,2},{2}}",
+        "{{2},{2,1}}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{(a,1),(b,1)}",
+        "{(b, 1), (a, 1)}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "5",
+        "{(1,2)}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "{1,2}",
+        "{(1,2)}"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "{1,(1,2)}",
+        "{(1,2),1}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "{3, 1, 2}",
+        "{1, 2, 3}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "no solution",
+        "{}"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
         "1/(5(1 - x^2/5))",
         "1/(5 - x^2)"
       ],
@@ -71418,6 +72310,64 @@
   ],
   "tex": [
     {
+      "tex": "\\mathcal{P}(A) = \\mathcal{B}",
+      "result": [
+        "<math><mrow><mi mathvariant=\"normal\">𝒫</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">ℬ</mi></mrow></math>",
+        "𝒫(A) = ℬ"
+      ]
+    },
+    {
+      "tex": "\\mathcal{p}",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\\mathcal takes one capital letter.",
+        "hint": ""
+      }
+    },
+    {
+      "tex": "a \\mathrel{R} b",
+      "result": [
+        "<math><mrow><mi>a</mi><mrow><mspace width=\"0.2778em\"></mspace><mi>R</mi><mspace width=\"0.2778em\"></mspace></mrow><mi>b</mi></mrow></math>",
+        "a R b"
+      ]
+    },
+    {
+      "tex": "A \\mathbin{\\triangle} B",
+      "result": [
+        "<math><mrow><mi>A</mi><mrow><mspace width=\"0.2222em\"></mspace><mi mathvariant=\"normal\">△</mi><mspace width=\"0.2222em\"></mspace></mrow><mi>B</mi></mrow></math>",
+        "A △ B"
+      ]
+    },
+    {
+      "tex": "17 \\bmod 5",
+      "result": [
+        "<math><mrow><mn>17</mn><mo lspace=\"0.2222em\" rspace=\"0.2222em\">mod</mo><mn>5</mn></mrow></math>",
+        "17mod5"
+      ]
+    },
+    {
+      "tex": "a \\equiv b \\pmod{12}",
+      "result": [
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mrow><mspace width=\"0.5em\"></mspace><mo stretchy=\"false\">(</mo><mi class=\"fn\">mod</mi><mspace width=\"0.25em\"></mspace><mn>12</mn><mo stretchy=\"false\">)</mo></mrow></mrow></math>",
+        "a ≡ b (mod 12)"
+      ]
+    },
+    {
+      "tex": "a \\equiv b \\pmod n",
+      "result": [
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mrow><mspace width=\"0.5em\"></mspace><mo stretchy=\"false\">(</mo><mi class=\"fn\">mod</mi><mspace width=\"0.25em\"></mspace><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></mrow></math>",
+        "a ≡ b (mod n)"
+      ]
+    },
+    {
+      "tex": "\\pmod",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Something is missing at the end of the formula.",
+        "hint": ""
+      }
+    },
+    {
       "tex": "x^2 + \\frac{1}{2}",
       "result": [
         "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
@@ -71612,6 +72562,248 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Two sets.\nvenn A and not B \"only A\"\ntext (0, 0) \"3\"",
+      "problem": null,
+      "result": {
+        "alt": "Two sets.",
+        "title": "",
+        "x": [
+          -3.4,
+          3.4
+        ],
+        "y": [
+          -2.1,
+          2.1
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "venn",
+            "count": 2,
+            "cells": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "label": "only A"
+          },
+          {
+            "kind": "text",
+            "at": [
+              "0",
+              "0"
+            ],
+            "label": "3"
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: Three sets.\nx: -9..9\nvenn (A or B) and not C\nvenn C of 3",
+      "problem": null,
+      "result": {
+        "alt": "Three sets.",
+        "title": "",
+        "x": [
+          -3.4,
+          3.4
+        ],
+        "y": [
+          -3.0,
+          2.8
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "venn",
+            "count": 3,
+            "cells": [
+              false,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "label": ""
+          },
+          {
+            "kind": "venn",
+            "count": 3,
+            "cells": [
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: Outside.\nvenn not (A or B)",
+      "problem": null,
+      "result": {
+        "alt": "Outside.",
+        "title": "",
+        "x": [
+          -3.4,
+          3.4
+        ],
+        "y": [
+          -2.1,
+          2.1
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "venn",
+            "count": 2,
+            "cells": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nvenn of 3",
+      "problem": null,
+      "result": {
+        "alt": "x",
+        "title": "",
+        "x": [
+          -3.4,
+          3.4
+        ],
+        "y": [
+          -3.0,
+          2.8
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "venn",
+            "count": 3,
+            "cells": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nvenn",
+      "problem": "line 2: venn needs what to fill, with the letters A, B and C: venn A and not B.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn D",
+      "problem": "line 2: The sets of this drawing are A and B.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn C of 2",
+      "problem": "line 2: The sets of this drawing are A and B.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn A and",
+      "problem": "line 2: Something is missing at the end.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn 2",
+      "problem": "line 2: Logic uses letters with and, or, not, -> and <->.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn A\nvenn C",
+      "problem": "graph: has two sets in one venn line and three in another: write of 3 after the shorter one",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nvenn A of 4",
+      "problem": "line 2: \"f4\" can't be read.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: A flag.\nx: -6..6\ny: -4..4\nslider a = 1 (-2..2)\ndrag U = (2, 1)\ndashed flag (1, 0) (0, 1)\nflag U (a, 1) \"after\"\nflag (1, 0) (0, 1) at (a, 2) \"moved\"",
       "problem": null,

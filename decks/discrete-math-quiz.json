@@ -1673,6 +1673,1670 @@
       "answer": "C",
       "category": "DM15: What never changes",
       "explanation": "A row of such numbers can't go down forever."
+    },
+    {
+      "id": "dm16-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same set as $`\\{1, 2, 3\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\{1, 2\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{3, 1, 1, 2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{1, \\{2, 3\\}\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{12, 3\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM16: In or not in",
+      "explanation": "Neither the order nor a double counts."
+    },
+    {
+      "id": "dm16-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the bar in $`\\{x \\in \\mathbb{Z} \\mid x > 5\\}`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divided by"
+        },
+        {
+          "id": "B",
+          "text": "The size of"
+        },
+        {
+          "id": "C",
+          "text": "Together with"
+        },
+        {
+          "id": "D",
+          "text": "Such that"
+        }
+      ],
+      "answer": "D",
+      "category": "DM16: In or not in",
+      "explanation": "In front of it is where you look, and behind it is the test."
+    },
+    {
+      "id": "dm16-q3",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`\\{\\varnothing\\}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "Endlessly many"
+        }
+      ],
+      "answer": "C",
+      "category": "DM16: In or not in",
+      "explanation": "It's a bag with an empty bag in it."
+    },
+    {
+      "id": "dm16-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\{x \\in \\mathbb{N} \\mid x^2 = 4\\}`$ not $`\\{-2, 2\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square of $`-2`$ is $`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "A set can't have negative members"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$ isn't a natural number"
+        },
+        {
+          "id": "D",
+          "text": "The equation has only one solution"
+        }
+      ],
+      "answer": "C",
+      "category": "DM16: In or not in",
+      "explanation": "The set in front of the bar decides where you look."
+    },
+    {
+      "id": "dm17-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`A`$ a subset of $`B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`A`$ has fewer members than $`B`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`A`$ and $`B`$ share a member"
+        },
+        {
+          "id": "C",
+          "text": "If every member of $`A`$ is in $`B`$"
+        },
+        {
+          "id": "D",
+          "text": "If every member of $`B`$ is in $`A`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM17: Boxes in boxes",
+      "explanation": "One missing member is enough to break it."
+    },
+    {
+      "id": "dm17-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the empty set a subset of every set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the smallest number"
+        },
+        {
+          "id": "B",
+          "text": "Every set has a gap in it"
+        },
+        {
+          "id": "C",
+          "text": "It's a member of every set"
+        },
+        {
+          "id": "D",
+          "text": "It has no member that could be missing"
+        }
+      ],
+      "answer": "D",
+      "category": "DM17: Boxes in boxes",
+      "explanation": "To break the rule, you'd have to show a member that isn't in the other set."
+    },
+    {
+      "id": "dm17-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 \\in \\{1, 2\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 \\subseteq \\{1, 2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{2\\} \\in \\{1, 2\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\varnothing \\in \\{1, 2\\}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM17: Boxes in boxes",
+      "explanation": "2 lies in the bag. A bag with the 2 in it doesn't."
+    },
+    {
+      "id": "dm17-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a set with 5 members have $`2^5`$ subsets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each subset has two members"
+        },
+        {
+          "id": "B",
+          "text": "Each member is in or out"
+        },
+        {
+          "id": "C",
+          "text": "There are 5 subsets of each size"
+        },
+        {
+          "id": "D",
+          "text": "You double the set 5 times"
+        }
+      ],
+      "answer": "B",
+      "category": "DM17: Boxes in boxes",
+      "explanation": "Two choices for each of the 5 members, and every way gives a different subset."
+    },
+    {
+      "id": "dm18-q1",
+      "type": "multiple-choice",
+      "prompt": "What's in $`A \\cup B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only what's in both"
+        },
+        {
+          "id": "B",
+          "text": "Only what's in exactly one of the two"
+        },
+        {
+          "id": "C",
+          "text": "Everything in at least one of the two"
+        },
+        {
+          "id": "D",
+          "text": "Everything that's in neither of the two"
+        }
+      ],
+      "answer": "C",
+      "category": "DM18: Both, either, only one",
+      "explanation": "The union belongs to the word \"or\"."
+    },
+    {
+      "id": "dm18-q2",
+      "type": "multiple-choice",
+      "prompt": "Which word of logic belongs to $`A \\cap B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Or"
+        },
+        {
+          "id": "B",
+          "text": "Not"
+        },
+        {
+          "id": "C",
+          "text": "And"
+        },
+        {
+          "id": "D",
+          "text": "If"
+        }
+      ],
+      "answer": "C",
+      "category": "DM18: Both, either, only one",
+      "explanation": "A member has to be in the first set and in the second one."
+    },
+    {
+      "id": "dm18-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you need to know before you can write down $`\\overline{A}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many members $`A`$ has"
+        },
+        {
+          "id": "B",
+          "text": "If $`A`$ has a subset"
+        },
+        {
+          "id": "C",
+          "text": "Which numbers are in the empty set"
+        },
+        {
+          "id": "D",
+          "text": "Which set everything comes from"
+        }
+      ],
+      "answer": "D",
+      "category": "DM18: Both, either, only one",
+      "explanation": "A pear isn't in $`A`$ either. So say what you're talking about."
+    },
+    {
+      "id": "dm18-q4",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ and $`B`$ are disjoint. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have the same size"
+        },
+        {
+          "id": "B",
+          "text": "One of them is empty"
+        },
+        {
+          "id": "C",
+          "text": "They have no member in common"
+        },
+        {
+          "id": "D",
+          "text": "One lies inside the other"
+        }
+      ],
+      "answer": "C",
+      "category": "DM18: Both, either, only one",
+      "explanation": "Their intersection is empty, so the circles don't touch."
+    },
+    {
+      "id": "dm19-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\overline{A \\cup B}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\overline{A} \\cap \\overline{B}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\overline{A} \\cup \\overline{B}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`A \\cap B`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\overline{A} \\cup B`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM19: Proofs with sets",
+      "explanation": "Not in the one or the other means: not in the one and not in the other."
+    },
+    {
+      "id": "dm19-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a proof that two sets are equal usually start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take any $`x`$ in one of them"
+        },
+        {
+          "id": "B",
+          "text": "Count the members of both"
+        },
+        {
+          "id": "C",
+          "text": "Draw both sets with the same size"
+        },
+        {
+          "id": "D",
+          "text": "Take an example with small numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "DM19: Proofs with sets",
+      "explanation": "Then translate the signs into words, and use a rule of logic."
+    },
+    {
+      "id": "dm19-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`A \\setminus B`$ without the minus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\overline{A} \\cap B`$"
+        },
+        {
+          "id": "B",
+          "text": "$`A \\cup \\overline{B}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\overline{A \\cap B}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`A \\cap \\overline{B}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM19: Proofs with sets",
+      "explanation": "In $`A`$ and not in $`B`$."
+    },
+    {
+      "id": "dm19-q4",
+      "type": "multiple-choice",
+      "prompt": "$`A \\cup B = A \\cup C`$. What can you say about $`B`$ and $`C`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're always equal"
+        },
+        {
+          "id": "B",
+          "text": "They're both empty"
+        },
+        {
+          "id": "C",
+          "text": "They're both subsets of $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "They can still be different"
+        }
+      ],
+      "answer": "D",
+      "category": "DM19: Proofs with sets",
+      "explanation": "They may differ in members that $`A`$ has anyway."
+    },
+    {
+      "id": "dm20-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you take away $`|A \\cap B|`$ when you count a union?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're not in the union"
+        },
+        {
+          "id": "B",
+          "text": "Its members were counted twice"
+        },
+        {
+          "id": "C",
+          "text": "They belong to neither set"
+        },
+        {
+          "id": "D",
+          "text": "It makes the number even"
+        }
+      ],
+      "answer": "B",
+      "category": "DM20: Don't count twice",
+      "explanation": "Once with the first set and once with the second one."
+    },
+    {
+      "id": "dm20-q2",
+      "type": "multiple-choice",
+      "prompt": "In the sum for three sets, what happens to a member of all three before the last step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's counted 3 times"
+        },
+        {
+          "id": "B",
+          "text": "It's counted once"
+        },
+        {
+          "id": "C",
+          "text": "It's counted 6 times"
+        },
+        {
+          "id": "D",
+          "text": "It's counted 0 times"
+        }
+      ],
+      "answer": "D",
+      "category": "DM20: Don't count twice",
+      "explanation": "It's added 3 times and taken away 3 times, so you have to add it again."
+    },
+    {
+      "id": "dm20-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do you start when you fill in a Venn diagram with numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Outside of all the circles"
+        },
+        {
+          "id": "B",
+          "text": "In the largest circle"
+        },
+        {
+          "id": "C",
+          "text": "In the middle, where all circles overlap"
+        },
+        {
+          "id": "D",
+          "text": "With the sum of all the sizes"
+        }
+      ],
+      "answer": "C",
+      "category": "DM20: Don't count twice",
+      "explanation": "The numbers further out depend on it."
+    },
+    {
+      "id": "dm20-q4",
+      "type": "multiple-choice",
+      "prompt": "There are 16 multiples of 6 and 12 multiples of 8 up to 100. What do you take away for \"6 or 8\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The multiples of 48"
+        },
+        {
+          "id": "B",
+          "text": "The multiples of 14"
+        },
+        {
+          "id": "C",
+          "text": "The multiples of 2"
+        },
+        {
+          "id": "D",
+          "text": "The multiples of 24"
+        }
+      ],
+      "answer": "D",
+      "category": "DM20: Don't count twice",
+      "explanation": "Both 6 and 8 divide a number exactly if 24 does."
+    },
+    {
+      "id": "dm21-q1",
+      "type": "multiple-choice",
+      "prompt": "What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 5) = (5, 2)`$, but $`\\{2, 5\\} \\ne \\{5, 2\\}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, 5) = (5, 2)`$ and $`\\{2, 5\\} = \\{5, 2\\}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, 5) \\ne (5, 2)`$, but $`\\{2, 5\\} = \\{5, 2\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, 5) \\ne (5, 2)`$ and $`\\{2, 5\\} \\ne \\{5, 2\\}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM21: In this order",
+      "explanation": "A pair remembers the order, and a set doesn't."
+    },
+    {
+      "id": "dm21-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`|A \\times B| = |A| \\cdot |B|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each pair has two parts"
+        },
+        {
+          "id": "B",
+          "text": "The sets have the same size"
+        },
+        {
+          "id": "C",
+          "text": "You add the members of both"
+        },
+        {
+          "id": "D",
+          "text": "The pairs fill a rectangle"
+        }
+      ],
+      "answer": "D",
+      "category": "DM21: In this order",
+      "explanation": "One row for each member of the first set, one column for each member of the second one."
+    },
+    {
+      "id": "dm21-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`A \\times \\varnothing`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varnothing`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\{\\varnothing\\}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\{(A, \\varnothing)\\}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM21: In this order",
+      "explanation": "There's no second part to choose, so there's no pair."
+    },
+    {
+      "id": "dm21-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\mathbb{R} \\times \\mathbb{R}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number line, drawn twice"
+        },
+        {
+          "id": "B",
+          "text": "All the squares of real numbers"
+        },
+        {
+          "id": "C",
+          "text": "All the sets with two real numbers"
+        },
+        {
+          "id": "D",
+          "text": "The plane with all its points"
+        }
+      ],
+      "answer": "D",
+      "category": "DM21: In this order",
+      "explanation": "Each point is a pair of real numbers."
+    },
+    {
+      "id": "dm22-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the one rule for a function from $`A`$ to $`B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each member of $`B`$ is hit by an arrow"
+        },
+        {
+          "id": "B",
+          "text": "No two arrows end at the same place"
+        },
+        {
+          "id": "C",
+          "text": "It can be written as a formula"
+        },
+        {
+          "id": "D",
+          "text": "Each member of $`A`$ has exactly one arrow"
+        }
+      ],
+      "answer": "D",
+      "category": "DM22: From here to there",
+      "explanation": "Where the arrows end doesn't matter for that."
+    },
+    {
+      "id": "dm22-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the image of a function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The set where the arrows start"
+        },
+        {
+          "id": "B",
+          "text": "The goals that are really hit"
+        },
+        {
+          "id": "C",
+          "text": "All the goals that are allowed"
+        },
+        {
+          "id": "D",
+          "text": "The drawing of its graph"
+        }
+      ],
+      "answer": "B",
+      "category": "DM22: From here to there",
+      "explanation": "It can be smaller than the codomain."
+    },
+    {
+      "id": "dm22-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is **not** a function from people to something?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The day of birth of a person"
+        },
+        {
+          "id": "B",
+          "text": "The height of a person in cm"
+        },
+        {
+          "id": "C",
+          "text": "The first letter of a person's name"
+        },
+        {
+          "id": "D",
+          "text": "The sibling of a person"
+        }
+      ],
+      "answer": "D",
+      "category": "DM22: From here to there",
+      "explanation": "Some people have no sibling, and some have several."
+    },
+    {
+      "id": "dm22-q4",
+      "type": "multiple-choice",
+      "prompt": "How many functions are there from 3 members to 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 \\cdot 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM22: From here to there",
+      "explanation": "You choose one of 4 goals, three times."
+    },
+    {
+      "id": "dm23-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"injective\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No goal is hit twice"
+        },
+        {
+          "id": "B",
+          "text": "No goal is missed"
+        },
+        {
+          "id": "C",
+          "text": "Every arrow has a formula"
+        },
+        {
+          "id": "D",
+          "text": "All arrows end at one goal"
+        }
+      ],
+      "answer": "A",
+      "category": "DM23: No arrow twice",
+      "explanation": "At most one arrow ends at each place."
+    },
+    {
+      "id": "dm23-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show that a function isn't surjective?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Name a goal that nothing leads to"
+        },
+        {
+          "id": "B",
+          "text": "Find two arrows to the same goal"
+        },
+        {
+          "id": "C",
+          "text": "Find a start without an arrow"
+        },
+        {
+          "id": "D",
+          "text": "Show that it has no formula"
+        }
+      ],
+      "answer": "A",
+      "category": "DM23: No arrow twice",
+      "explanation": "One missed goal is enough."
+    },
+    {
+      "id": "dm23-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`f(x) = 2x`$ surjective from $`\\mathbb{Z}`$ to $`\\mathbb{Z}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two numbers go to the same goal"
+        },
+        {
+          "id": "B",
+          "text": "The odd numbers are missed"
+        },
+        {
+          "id": "C",
+          "text": "The negative numbers are missed"
+        },
+        {
+          "id": "D",
+          "text": "The 0 goes to itself"
+        }
+      ],
+      "answer": "B",
+      "category": "DM23: No arrow twice",
+      "explanation": "From $`\\mathbb{R}`$ to $`\\mathbb{R}`$, the same rule would hit everything."
+    },
+    {
+      "id": "dm23-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a bijective function between two finite sets tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have the same members"
+        },
+        {
+          "id": "B",
+          "text": "They have the same size"
+        },
+        {
+          "id": "C",
+          "text": "One is a subset of the other"
+        },
+        {
+          "id": "D",
+          "text": "Both have an even number of members"
+        }
+      ],
+      "answer": "B",
+      "category": "DM23: No arrow twice",
+      "explanation": "Everybody has exactly one partner, and nobody is left over."
+    },
+    {
+      "id": "dm24-q1",
+      "type": "multiple-choice",
+      "prompt": "Which function is done first in $`g \\circ f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`g`$"
+        },
+        {
+          "id": "B",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$"
+        },
+        {
+          "id": "D",
+          "text": "The one with the smaller numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM24: There and back",
+      "explanation": "It stands next to the $`x`$ in $`g(f(x))`$."
+    },
+    {
+      "id": "dm24-q2",
+      "type": "multiple-choice",
+      "prompt": "When does a function have an inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "Exactly if it's bijective"
+        },
+        {
+          "id": "C",
+          "text": "Only if it's a formula with one step"
+        },
+        {
+          "id": "D",
+          "text": "Exactly if it's surjective"
+        }
+      ],
+      "answer": "B",
+      "category": "DM24: There and back",
+      "explanation": "Each goal needs exactly one arrow back."
+    },
+    {
+      "id": "dm24-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse of \"first $`f`$, then $`g`$\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First $`g^{-1}`$, then $`f^{-1}`$"
+        },
+        {
+          "id": "B",
+          "text": "First $`f^{-1}`$, then $`g^{-1}`$"
+        },
+        {
+          "id": "C",
+          "text": "First $`f`$, then $`g^{-1}`$"
+        },
+        {
+          "id": "D",
+          "text": "First $`g`$, then $`f`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM24: There and back",
+      "explanation": "Shoes come off before socks."
+    },
+    {
+      "id": "dm24-q4",
+      "type": "multiple-choice",
+      "prompt": "A secret code replaces each letter by another one. Why does this have to be bijective?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Or else nobody could undo it"
+        },
+        {
+          "id": "B",
+          "text": "Or else it would be too easy to guess"
+        },
+        {
+          "id": "C",
+          "text": "Because there are 26 letters"
+        },
+        {
+          "id": "D",
+          "text": "So that no letter stays the same"
+        }
+      ],
+      "answer": "A",
+      "category": "DM24: There and back",
+      "explanation": "If two letters became the same one, the message couldn't be read any more."
+    },
+    {
+      "id": "dm25-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a relation on a set $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A function from $`A`$ to $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "A subset of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "A list of the members of $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "Any set of pairs from $`A \\times A`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM25: Who's linked to whom",
+      "explanation": "There's no rule about how many arrows start or end anywhere."
+    },
+    {
+      "id": "dm25-q2",
+      "type": "multiple-choice",
+      "prompt": "Which relation between numbers is transitive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a \\ne b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a = b + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a < b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a + b = 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM25: Who's linked to whom",
+      "explanation": "If the first is less than the second, and the second less than the third, then you know about the first and the third."
+    },
+    {
+      "id": "dm25-q3",
+      "type": "multiple-choice",
+      "prompt": "Which relation is symmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Is the mother of\""
+        },
+        {
+          "id": "B",
+          "text": "\"Is married to\""
+        },
+        {
+          "id": "C",
+          "text": "\"Is taller than\""
+        },
+        {
+          "id": "D",
+          "text": "\"Is the boss of\""
+        }
+      ],
+      "answer": "B",
+      "category": "DM25: Who's linked to whom",
+      "explanation": "It always works in both directions."
+    },
+    {
+      "id": "dm25-q4",
+      "type": "multiple-choice",
+      "prompt": "Can a relation be symmetric and antisymmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, they're opposites"
+        },
+        {
+          "id": "B",
+          "text": "Only if it's not transitive"
+        },
+        {
+          "id": "C",
+          "text": "Only on an endless set"
+        },
+        {
+          "id": "D",
+          "text": "Yes, for example $`a = b`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM25: Who's linked to whom",
+      "explanation": "If the only links are from a member to itself, both rules are kept."
+    },
+    {
+      "id": "dm26-q1",
+      "type": "multiple-choice",
+      "prompt": "Which three properties does an equivalence relation have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reflexive, antisymmetric and transitive"
+        },
+        {
+          "id": "B",
+          "text": "Injective, surjective and bijective"
+        },
+        {
+          "id": "C",
+          "text": "Reflexive, symmetric and antisymmetric"
+        },
+        {
+          "id": "D",
+          "text": "Reflexive, symmetric and transitive"
+        }
+      ],
+      "answer": "D",
+      "category": "DM26: The same, in a way",
+      "explanation": "That's what \"the same in some way\" needs."
+    },
+    {
+      "id": "dm26-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`a \\equiv b \\pmod 7`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 divides $`a - b`$"
+        },
+        {
+          "id": "B",
+          "text": "7 divides $`a + b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a`$ is 7 times $`b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a`$ and $`b`$ are both less than 7"
+        }
+      ],
+      "answer": "A",
+      "category": "DM26: The same, in a way",
+      "explanation": "Then both leave the same rest."
+    },
+    {
+      "id": "dm26-q3",
+      "type": "multiple-choice",
+      "prompt": "What's special about the classes of an equivalence relation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They all have the same size"
+        },
+        {
+          "id": "B",
+          "text": "Each member is in exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Each member is in at least two"
+        },
+        {
+          "id": "D",
+          "text": "There are always finitely many"
+        }
+      ],
+      "answer": "B",
+      "category": "DM26: The same, in a way",
+      "explanation": "They cut the set into pieces without overlaps and without gaps."
+    },
+    {
+      "id": "dm26-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't \"lives near\" an equivalence relation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't transitive"
+        },
+        {
+          "id": "B",
+          "text": "It isn't symmetric"
+        },
+        {
+          "id": "C",
+          "text": "It isn't about numbers"
+        },
+        {
+          "id": "D",
+          "text": "It isn't a set of pairs"
+        }
+      ],
+      "answer": "A",
+      "category": "DM26: The same, in a way",
+      "explanation": "Many small steps can take you far away."
+    },
+    {
+      "id": "dm27-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes an order **partial**?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some members are missing"
+        },
+        {
+          "id": "B",
+          "text": "It only goes up to a certain number"
+        },
+        {
+          "id": "C",
+          "text": "Some members can't be compared"
+        },
+        {
+          "id": "D",
+          "text": "It isn't transitive"
+        }
+      ],
+      "answer": "C",
+      "category": "DM27: First things first",
+      "explanation": "4 doesn't divide 6, and 6 doesn't divide 4."
+    },
+    {
+      "id": "dm27-q2",
+      "type": "multiple-choice",
+      "prompt": "Which lines does a Hasse diagram leave out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those to the largest member"
+        },
+        {
+          "id": "B",
+          "text": "Those that follow from the others"
+        },
+        {
+          "id": "C",
+          "text": "Those between prime numbers"
+        },
+        {
+          "id": "D",
+          "text": "Those that cross another line"
+        }
+      ],
+      "answer": "B",
+      "category": "DM27: First things first",
+      "explanation": "Loops and shortcuts are clear anyway."
+    },
+    {
+      "id": "dm27-q3",
+      "type": "multiple-choice",
+      "prompt": "When is there no order for a list of tasks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If two tasks have nothing to do with each other"
+        },
+        {
+          "id": "B",
+          "text": "If one task needs two others"
+        },
+        {
+          "id": "C",
+          "text": "If there are more arrows than tasks"
+        },
+        {
+          "id": "D",
+          "text": "If the arrows go in a circle"
+        }
+      ],
+      "answer": "D",
+      "category": "DM27: First things first",
+      "explanation": "Then nobody can start."
+    },
+    {
+      "id": "dm27-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the first step to find a topological order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the task with the most arrows"
+        },
+        {
+          "id": "B",
+          "text": "Take a task that needs no other one"
+        },
+        {
+          "id": "C",
+          "text": "Take the task that all others need"
+        },
+        {
+          "id": "D",
+          "text": "Remove every second arrow"
+        }
+      ],
+      "answer": "B",
+      "category": "DM27: First things first",
+      "explanation": "Cross it out with its arrows, and look for the next one."
+    },
+    {
+      "id": "dm28-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`R \\circ R`$ contain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pairs that are exactly two steps apart"
+        },
+        {
+          "id": "B",
+          "text": "The pairs that are in the relation twice"
+        },
+        {
+          "id": "C",
+          "text": "The pairs with two equal parts"
+        },
+        {
+          "id": "D",
+          "text": "All the pairs that you can reach"
+        }
+      ],
+      "answer": "A",
+      "category": "DM28: Friends of friends",
+      "explanation": "Walk along one arrow, and then along another one."
+    },
+    {
+      "id": "dm28-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the transitive closure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The relation with all the pairs"
+        },
+        {
+          "id": "B",
+          "text": "The smallest transitive relation around the given one"
+        },
+        {
+          "id": "C",
+          "text": "The part of the relation that is transitive"
+        },
+        {
+          "id": "D",
+          "text": "The relation with all its arrows turned around"
+        }
+      ],
+      "answer": "B",
+      "category": "DM28: Friends of friends",
+      "explanation": "You add every shortcut that's forced, and nothing else."
+    },
+    {
+      "id": "dm28-q3",
+      "type": "multiple-choice",
+      "prompt": "Why are 10 steps enough on a set with 10 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every way has an even number of steps"
+        },
+        {
+          "id": "B",
+          "text": "Each member has at most 10 arrows"
+        },
+        {
+          "id": "C",
+          "text": "There are only 10 pairs"
+        },
+        {
+          "id": "D",
+          "text": "A shortest way never visits a place twice"
+        }
+      ],
+      "answer": "D",
+      "category": "DM28: Friends of friends",
+      "explanation": "You could cut out the round trip."
+    },
+    {
+      "id": "dm28-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the transitive closure of \"is a child of\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Is a parent of\""
+        },
+        {
+          "id": "B",
+          "text": "\"Is a descendant of\""
+        },
+        {
+          "id": "C",
+          "text": "\"Is a sibling of\""
+        },
+        {
+          "id": "D",
+          "text": "\"Is a grandchild of\""
+        }
+      ],
+      "answer": "B",
+      "category": "DM28: Friends of friends",
+      "explanation": "Go as many steps as you like."
+    },
+    {
+      "id": "dm29-q1",
+      "type": "multiple-choice",
+      "prompt": "When do two endless sets have the same size?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If a bijective function joins them"
+        },
+        {
+          "id": "B",
+          "text": "Always, because both are endless"
+        },
+        {
+          "id": "C",
+          "text": "If one isn't a part of the other"
+        },
+        {
+          "id": "D",
+          "text": "If both have a first member"
+        }
+      ],
+      "answer": "A",
+      "category": "DM29: A hotel with no end",
+      "explanation": "It's the dance hall: everybody has a partner."
+    },
+    {
+      "id": "dm29-q2",
+      "type": "multiple-choice",
+      "prompt": "What does \"countable\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can count to the end in finite time"
+        },
+        {
+          "id": "B",
+          "text": "The set has fewer than a million members"
+        },
+        {
+          "id": "C",
+          "text": "You can put all the members in a list"
+        },
+        {
+          "id": "D",
+          "text": "All the members are numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM29: A hotel with no end",
+      "explanation": "Each member has a finite place in the list."
+    },
+    {
+      "id": "dm29-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't you list the whole numbers as \"first the positive ones, then the negative ones\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You'd never get to the negative ones"
+        },
+        {
+          "id": "B",
+          "text": "The 0 would come up twice"
+        },
+        {
+          "id": "C",
+          "text": "There are more negative ones"
+        },
+        {
+          "id": "D",
+          "text": "A list can't have negative numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "DM29: A hotel with no end",
+      "explanation": "Jump from side to side, and each one gets a place."
+    },
+    {
+      "id": "dm29-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you list all the pairs of natural numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Along the diagonals"
+        },
+        {
+          "id": "B",
+          "text": "Row by row"
+        },
+        {
+          "id": "C",
+          "text": "Column by column"
+        },
+        {
+          "id": "D",
+          "text": "Only the pairs with equal parts"
+        }
+      ],
+      "answer": "A",
+      "category": "DM29: A hotel with no end",
+      "explanation": "Each diagonal is finite, so every pair gets its turn."
+    },
+    {
+      "id": "dm30-q1",
+      "type": "multiple-choice",
+      "prompt": "How does Cantor's new number differ from the 5th number on the list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every digit"
+        },
+        {
+          "id": "B",
+          "text": "In the first 5 digits"
+        },
+        {
+          "id": "C",
+          "text": "In the 5th digit"
+        },
+        {
+          "id": "D",
+          "text": "It's 5 times as large"
+        }
+      ],
+      "answer": "C",
+      "category": "DM30: More than endless",
+      "explanation": "That's the digit on the diagonal."
+    },
+    {
+      "id": "dm30-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't it help to add the missing number to the list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new list has a diagonal, too"
+        },
+        {
+          "id": "B",
+          "text": "The list is full"
+        },
+        {
+          "id": "C",
+          "text": "The number isn't between 0 and 1"
+        },
+        {
+          "id": "D",
+          "text": "It would be on the list twice"
+        }
+      ],
+      "answer": "A",
+      "category": "DM30: More than endless",
+      "explanation": "For every list, there's a number that it misses."
+    },
+    {
+      "id": "dm30-q3",
+      "type": "multiple-choice",
+      "prompt": "Which set is uncountable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fractions between 0 and 1"
+        },
+        {
+          "id": "B",
+          "text": "The whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "All the computer programs"
+        },
+        {
+          "id": "D",
+          "text": "The real numbers between 0 and 1"
+        }
+      ],
+      "answer": "D",
+      "category": "DM30: More than endless",
+      "explanation": "The other three fit into a list."
+    },
+    {
+      "id": "dm30-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you know about a set and its power set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both are the same size if the set is endless"
+        },
+        {
+          "id": "B",
+          "text": "The power set is twice as large"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the members"
+        },
+        {
+          "id": "D",
+          "text": "The power set is always larger"
+        }
+      ],
+      "answer": "D",
+      "category": "DM30: More than endless",
+      "explanation": "So there's no largest size."
+    },
+    {
+      "id": "dm31-q1",
+      "type": "multiple-choice",
+      "prompt": "Who shaves the barber who shaves exactly those who don't shave themselves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The barber does it alone"
+        },
+        {
+          "id": "B",
+          "text": "Another barber does it"
+        },
+        {
+          "id": "C",
+          "text": "There can't be such a barber"
+        },
+        {
+          "id": "D",
+          "text": "Nobody does it"
+        }
+      ],
+      "answer": "C",
+      "category": "DM31: The barber's problem",
+      "explanation": "Both answers lead to their own opposite."
+    },
+    {
+      "id": "dm31-q2",
+      "type": "multiple-choice",
+      "prompt": "What did Russell's set show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are no endless sets"
+        },
+        {
+          "id": "B",
+          "text": "The empty set doesn't exist"
+        },
+        {
+          "id": "C",
+          "text": "Not every rule makes a set"
+        },
+        {
+          "id": "D",
+          "text": "Every set is a member of itself"
+        }
+      ],
+      "answer": "C",
+      "category": "DM31: The barber's problem",
+      "explanation": "The rules of that time led to a contradiction."
+    },
+    {
+      "id": "dm31-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the repair?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rule may only talk about numbers"
+        },
+        {
+          "id": "B",
+          "text": "A rule may only pick members of a set you have"
+        },
+        {
+          "id": "C",
+          "text": "A set may have at most 1000 members"
+        },
+        {
+          "id": "D",
+          "text": "A rule needs a proof by induction"
+        }
+      ],
+      "answer": "B",
+      "category": "DM31: The barber's problem",
+      "explanation": "That's why there's a set in front of the bar."
+    },
+    {
+      "id": "dm31-q4",
+      "type": "multiple-choice",
+      "prompt": "What did Turing show about programs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None can tell for every program if it stops"
+        },
+        {
+          "id": "B",
+          "text": "Every program stops at some point"
+        },
+        {
+          "id": "C",
+          "text": "No program can ever run forever"
+        },
+        {
+          "id": "D",
+          "text": "A program can't read another one"
+        }
+      ],
+      "answer": "A",
+      "category": "DM31: The barber's problem",
+      "explanation": "A program that asks about itself and does the opposite would prove any answer wrong."
     }
   ]
 }

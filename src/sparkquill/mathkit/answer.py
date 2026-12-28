@@ -54,7 +54,7 @@ class _Read:
     """A tree as something that can be compared.
 
     ``kind``: ``word``, ``values`` (any order), ``letters`` (a value for each letter), ``equation``, ``range``, ``side``
-    (an inequality in several letters), ``point`` (in order) or ``grid``.
+    (an inequality in several letters), ``point`` (in order), ``grid``, or ``set`` (with pairs or sets in it).
     """
 
     def __init__(self, kind: str, data, letter: str | None = None):
@@ -88,6 +88,10 @@ def _read(t) -> _Read:
         return _relation(t)
     if kind == "group":
         inside = t[3:]
+        if t[1] == "{" and any(p[0] == "group" or p == _EMPTY for p in inside):
+            return _set(t)
+        if t[1] == "{" and not inside:
+            return _Read("word", _EMPTY[1])
         if t[1] == "{":
             return _Read("values", [e for p in inside for e in _values(p)])
         if t[1] == "[" and inside and all(r[0] == "group" and r[1] == "[" for r in inside):
@@ -97,6 +101,23 @@ def _read(t) -> _Read:
             return _Read("point", ends, t[1] + t[2])
         return _Read("point", ends, "()" if t[1] + t[2] in ("()", "[]") else t[1] + t[2])
     return _Read("values", _values(t))
+
+
+_EMPTY = ("word", "no solution")   # how the empty set is read
+
+
+def _set(t) -> _Read:
+    """A set with pairs or other sets in it. Here, ``{1}`` and ``1`` are different."""
+    if t == _EMPTY:
+        return _Read("set", [])
+    return _Read("set", [_set(p) for p in t[3:]]) if t[0] == "group" and t[1] == "{" else _read(t)
+
+
+def _members(r: _Read) -> list[_Read]:
+    """What is in a set, also when somebody leaves out the outer brackets around pairs."""
+    if r.kind == "points":
+        return [_Read("point", p, "()") for p in r.data]
+    return r.data if r.kind == "set" else [r]
 
 
 def _values(t) -> list[Expr]:
@@ -256,6 +277,11 @@ def _same(typed: _Read, wanted: _Read, tolerance: float) -> bool:
         r = _as_range(a if b.kind == "word" else b)
         word = b.data if b.kind == "word" else a.data
         return word == "all real numbers" and bool(r) and len(r) == 1 and r[0][0].key == NEG_INF.key and r[0][1].key == "#inf"
+    if "set" in (a.kind, b.kind):
+        if any(r.kind not in ("set", "point", "points") for r in (a, b)):
+            return False
+        x, y = _members(a), _members(b)
+        return all(any(_same(p, q, tolerance) for q in y) for p in x) and all(any(_same(p, q, tolerance) for p in x) for q in y)
     if a.kind == "point" and b.kind == "point" and a.letter == b.letter:
         return _same_row(a.data, b.data, tolerance)
     if a.kind == "points" and b.kind == "points":

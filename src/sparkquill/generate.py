@@ -80,6 +80,7 @@ TOPICS = (
     Topic("lengths-and-right-angles", "Endless lengths and right angles", "Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.", "math"),
     Topic("eigenvalues", "Endless eigenvalues", "Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.", "math"),
     Topic("logic", "Endless logic", "Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.", "math"),
+    Topic("sets", "Endless sets and relations", "Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.", "math"),
 )
 
 
@@ -7767,6 +7768,484 @@ def _log_wipe(rng: Rng) -> Made:
     return _length(f"The numbers from 1 to {n} are on a board. In each move, you wipe out two of them and write down {how}. Which number is left at the end?", right, _without((whole, right + 1, right - 1, whole - d * (n - 1), n * n), right), why)
 
 
+#: The signs that join two sets, for the words of logic in ``_logic_text``.
+SET_SIGNS = {"and": "\\cap", "or": "\\cup", "minus": "\\setminus"}
+
+
+def _set_text(t) -> str:
+    """Sets joined by signs, such as ``("and", "A", ("not", "B"))``, as TeX."""
+    if isinstance(t, str):
+        return t
+    if t[0] == "not":
+        return f"\\overline{{{_set_text(t[1])}}}"
+    return f" {SET_SIGNS[t[0]]} ".join(_set_text(x) if isinstance(x, str) or x[0] == "not" else f"({_set_text(x)})" for x in t[1:])
+
+
+def _set_cells(t) -> list[bool]:
+    """Which of the eight parts of a drawing with A, B and C are in the set."""
+    def inside(x, row: dict) -> bool:
+        if isinstance(x, str):
+            return row[x]
+        if x[0] == "not":
+            return not inside(x[1], row)
+        a, b = inside(x[1], row), inside(x[2], row)
+        return {"and": a and b, "or": a or b, "minus": a and not b}[x[0]]
+    return [inside(t, {name: bool(k >> i & 1) for i, name in enumerate("ABC")}) for k in range(8)]
+
+
+def _set_tex(values: Iterable) -> str:
+    inside = ", ".join(str(v) for v in values)
+    return f"\\{{{inside}\\}}" if inside else "\\varnothing"
+
+
+def _set_of(ask: str, right: Iterable, wrong: list, why: str) -> Made:
+    """A question whose answer is a set of numbers."""
+    right = sorted(set(right))
+    others = [w for w in dict.fromkeys(tuple(sorted(set(w))) for w in wrong) if list(w) != right]
+    top = max([*right, 0])
+    more = [(*right, top + 1), (*right, top + 2), tuple(right[1:]), tuple(right[:-1])]
+    return {"prompt": f"{ask} Answer with a set such as {{1, 2}}.", "right": _f(_set_tex(right)), "accept": [f"{{{', '.join(map(str, right))}}}"], "match": "math",
+            "wrong": [_f(_set_tex(w)) for w in others], "more": [_f(_set_tex(w)) for w in dict.fromkeys(more) if w not in others and list(w) != right], "why": why}
+
+
+def _some_of(rng: Rng, values: Iterable, count: int) -> list:
+    """A few of these values, in their old order."""
+    values = list(values)
+    chosen = rng.shuffled(values)[:count]
+    return [v for v in values if v in chosen]
+
+
+def _set_members(rng: Rng) -> Made:
+    kind, k = rng.int(0, 4), rng.int(2, 6)
+    if kind == 0:
+        most = k * k + rng.int(1, 2 * k)
+        rule, right = f"x \\in \\mathbb{{N}} \\mid x^2 < {most}", range(k + 1)
+        wrong, why = [range(1, k + 1), range(k), range(k + 2)], f"{_f(f'{k}^2 = {k * k}')} is still below {most}, but {_f(f'{k + 1}^2 = {(k + 1) ** 2}')} isn't. And 0 is a natural number here."
+    elif kind == 1:
+        rule, right = f"x \\in \\mathbb{{Z}} \\mid x^2 = {k * k}", (-k, k)
+        wrong, why = [(k,), (-k,), (-k, 0, k)], f"Both {_f(k)} and {_f(-k)} have the square {k * k}."
+    elif kind == 2:
+        n = rng.pick((6, 8, 10, 12, 14, 15, 16, 18, 20, 21))
+        divisors = [d for d in range(1, n + 1) if n % d == 0]
+        rule, right = f"x \\in \\mathbb{{N}} \\mid x \\text{{ divides }} {n}", divisors
+        wrong, why = [divisors[1:-1], divisors[:-1], divisors[1:]], f"1 and {n} divide {n}, too."
+    elif kind == 3:
+        low = rng.int(-4, 1)
+        rule, right = f"x \\in \\mathbb{{Z}} \\mid {low} < x \\le {low + k}", range(low + 1, low + k + 1)
+        wrong, why = [range(low, low + k + 1), range(low + 1, low + k), range(low, low + k)], f"{_f(low + k)} counts, because of the sign {_f(chr(92) + 'le')}. {_f(low)} doesn't."
+    else:
+        most = k * rng.int(3, 4) + rng.int(1, k - 1)
+        rule, right = f"x \\in \\mathbb{{N}} \\mid x < {most} \\text{{ and }} x \\text{{ is a multiple of }} {k}", range(0, most, k)
+        wrong, why = [range(k, most, k), range(0, most + k, k), range(k, most + k, k)], f"0 is a multiple of every number, because {_f(f'0 {DOT} {k} = 0')}."
+    return _set_of(f"Write down all the members of {_f(f'{chr(92)}{{{rule}{chr(92)}}}')}.", right, wrong, why)
+
+
+def _set_size(rng: Rng) -> Made:
+    values = [rng.int(1, 9) for _ in range(rng.int(5, 8))]
+    if len(set(values)) == len(values):
+        values.append(values[0])
+    right = len(set(values))
+    return _length(f"How many members does {_f(_set_tex(values))} have?", right, _without((len(values), right + 1, right - 1, sum(values)), right), "A set can't have a member twice. Count each number only once.")
+
+
+def _set_subsets(rng: Rng) -> Made:
+    n, kind = rng.int(3, 9), rng.int(0, 2)
+    if kind == 0:
+        return _length(f"A set has {n} members. How many subsets does it have?", 2 ** n, _without((2 * n, n * n, 2 ** n - 1, 2 ** (n - 1)), 2 ** n), f"Each member is in or out, so it's {_f(f'2^{n} = {2 ** n}')}.")
+    if kind == 1:
+        return _length(f"A set has {n} members. How many proper subsets does it have?", 2 ** n - 1, _without((2 ** n, 2 ** n - 2, 2 * n, n), 2 ** n - 1), f"It has {_f(f'2^{n} = {2 ** n}')} subsets. Only the set itself isn't proper.")
+    return _length(f"A set has {2 ** n} subsets. How many members does it have?", n, _without((n + 1, n - 1, 2 ** (n - 1), 2 * n), n), f"{_f(f'2^{n} = {2 ** n}')}.")
+
+
+SET_JOINS = (("A \\cap B", "in both"), ("A \\cup B", "in at least one of them"), ("A \\setminus B", "in the first one, but not in the second one"),
+             ("B \\setminus A", "in the second one, but not in the first one"), ("A \\mathbin{\\triangle} B", "in exactly one of them"))
+
+
+def _set_ways(a: set, b: set) -> list[set]:
+    return [a & b, a | b, a - b, b - a, a ^ b]
+
+
+def _set_combine(rng: Rng) -> Made:
+    both = _some_of(rng, range(1, 10), rng.int(5, 7))
+    cut = rng.int(1, 2)
+    first = rng.shuffled(both)
+    a, b = set(first[cut:]), set(first[:-2])
+    which = rng.int(0, 4)
+    sign, words = SET_JOINS[which]
+    results = _set_ways(a, b)
+    return _set_of(f"{_f(f'A = {_set_tex(sorted(a))}')} and {_f(f'B = {_set_tex(sorted(b))}')}. What is {_f(sign)}?", results[which], [r for i, r in enumerate(results) if i != which], f"Take everything that's {words}.")
+
+
+def _set_outside(rng: Rng) -> Made:
+    n = rng.int(7, 9)
+    a, b = set(_some_of(rng, range(1, n + 1), rng.int(3, 4))), set(_some_of(rng, range(1, n + 1), rng.int(3, 4)))
+    whole = set(range(1, n + 1))
+    sign, right, why = rng.pick((
+        ("\\overline{A}", whole - a, "Take everything that isn't in the first set."),
+        ("\\overline{A \\cup B}", whole - a - b, "Take everything that's in neither of them."),
+        ("\\overline{A \\cap B}", whole - (a & b), "Leave out only what's in both of them."),
+        ("\\overline{A} \\cap B", b - a, "Take what's in the second set, but not in the first one."),
+        ("A \\cup \\overline{B}", whole - (b - a), "Leave out only what's in the second set and not in the first one."),
+    ))
+    wrong = [whole - a, whole - a - b, whole - (a & b), b - a, whole - (b - a), a, a | b]
+    ask = f"Everything is in {_f(f'U = {_set_tex(sorted(whole))}')}. Let {_f(f'A = {_set_tex(sorted(a))}')} and {_f(f'B = {_set_tex(sorted(b))}')}. What is {_f(sign)}?"
+    return _set_of(ask, right, wrong, why)
+
+
+def _set_same(rng: Rng) -> Made:
+    a, b, c = rng.pick(("ABC", "BCA", "CAB", "BAC"))
+    na, nb, nc = ("not", a), ("not", b), ("not", c)
+    t, right, why = rng.pick((
+        (("not", ("or", a, b)), ("and", na, nb), "Not in the union means: not in the one and not in the other."),
+        (("not", ("and", a, b)), ("or", na, nb), "Not in both means: missing in at least one of them."),
+        (("minus", a, b), ("and", a, nb), "Minus is the same as \"and not\"."),
+        (("and", a, ("or", b, c)), ("or", ("and", a, b), ("and", a, c)), "The cut is shared out, like a factor in front of a bracket."),
+        (("or", a, ("and", b, c)), ("and", ("or", a, b), ("or", a, c)), "The union is shared out over both sets in the bracket."),
+        (("or", a, ("and", a, b)), a, "The bracket is a part of the first set already."),
+        (("and", a, ("or", a, b)), a, "The first set is a part of the bracket."),
+        (("minus", a, ("minus", a, b)), ("and", a, b), "Take away what isn't in the second set, and what's in both is left."),
+        (("minus", ("or", a, b), b), ("minus", a, b), "The second set is gone completely, also the part that it shares."),
+        (("minus", a, ("or", b, c)), ("minus", ("minus", a, b), c), "It must be in neither of the two, so you can take them away one after the other."),
+        (("not", ("minus", a, b)), ("or", na, b), "Not (in the first and not in the second) means: not in the first, or in the second."),
+        (("not", ("and", na, nb)), ("or", a, b), "\"Not\" turns each part around and swaps the signs."),
+        (("minus", a, nc), ("and", a, c), "What's left is what isn't outside of the third set, so it's in it."),
+    ))
+    pool = (("and", a, b), ("or", a, b), ("and", na, nb), ("or", na, nb), ("minus", a, b), ("minus", b, a), ("or", na, b), ("and", a, c), ("and", a, ("and", b, c)), ("or", ("and", a, b), c), a, b)
+    wrong = [w for w in pool if _set_cells(w) != _set_cells(right)]
+    return {"prompt": f"Which set is always the same as {_f(_set_text(t))}?", "right": _f(_set_text(right)), "wrong": [_f(_set_text(w)) for w in rng.shuffled(wrong)[:3]], "why": why}
+
+
+def _set_true(rng: Rng) -> Made:
+    a, b = _some_of(rng, range(1, 10), 2)
+    c = rng.pick([v for v in range(1, 10) if v not in (a, b)])
+    s = _set_tex((a, b))
+    true = (f"{a} \\in {s}", f"\\{{{a}\\}} \\subseteq {s}", f"{c} \\notin {s}", f"\\varnothing \\subseteq {s}", f"{s} \\subseteq {s}", f"\\{{{b}\\}} \\in \\{{{a}, \\{{{b}\\}}\\}}", f"{s} = \\{{{b}, {a}, {b}\\}}")
+    false = (f"\\{{{a}\\}} \\in {s}", f"\\varnothing \\in {s}", f"{c} \\in {s}", f"\\{{{a}, {c}\\}} \\subseteq {s}", f"{b} \\in \\{{{a}, \\{{{b}\\}}\\}}", f"{s} = \\{{{a}, \\{{{b}\\}}\\}}", f"{b} \\notin {s}")
+    return {"prompt": "Which one is true?", "right": _f(rng.pick(true)), "wrong": [_f(w) for w in rng.shuffled(false)[:3]],
+            "why": f"{_f(chr(92) + 'in')} asks if something lies in the bag. {_f(chr(92) + 'subseteq')} asks if everything from the first bag is in the second one."}
+
+
+def _set_union(rng: Rng) -> Made:
+    a, b = rng.int(8, 40), rng.int(8, 40)
+    both = rng.int(2, min(a, b) - 2)
+    whole = a + b - both
+    if rng.int(0, 1):
+        ask = f"{_f(f'|A| = {a}')}, {_f(f'|B| = {b}')} and {_f(f'|A {chr(92)}cap B| = {both}')}. What is {_f('|A ' + chr(92) + 'cup B|')}?"
+        return _length(ask, whole, _without((a + b, whole - both, a + b + both, whole + 1), whole), f"The {both} are counted twice, so take them away once: {_f(f'{a} + {b} - {both} = {whole}')}.")
+    ask = f"{_f(f'|A| = {a}')}, {_f(f'|B| = {b}')} and {_f(f'|A {chr(92)}cup B| = {whole}')}. What is {_f('|A ' + chr(92) + 'cap B|')}?"
+    return _length(ask, both, _without((whole - a, whole - b, abs(a - b), both + 1, a + b), both), f"Both sizes together count the overlap twice: {_f(f'{a} + {b} - {whole} = {both}')}.")
+
+
+SET_CLUBS = (("play an instrument", "do a sport"), ("have a dog", "have a cat"), ("speak Spanish", "speak French"), ("like tea", "like coffee"), ("read comics", "read novels"))
+
+
+def _set_neither(rng: Rng) -> Made:
+    one, two = rng.pick(SET_CLUBS)
+    only, other, both, none = rng.int(4, 15), rng.int(4, 15), rng.int(2, 9), rng.int(2, 9)
+    a, b, n = only + both, other + both, only + other + both + none
+    ask = f"Of {n} people, {a} {one}, {b} {two}, and {both} do both."
+    kind = rng.int(0, 2)
+    if kind == 0:
+        return _length(f"{ask} How many do neither?", none, _without((abs(n - a - b), n - a, n - b, none + both, only), none), f"At least one: {_f(f'{a} + {b} - {both} = {n - none}')}. The rest is {_f(f'{n} - {n - none} = {none}')}.")
+    if kind == 1:
+        return _length(f"{ask} How many do exactly one of the two?", only + other, _without((n - none, a + b, n - both, only, other), only + other), f"{_f(f'{a} - {both} = {only}')} and {_f(f'{b} - {both} = {other}')}, together {only + other}.")
+    return _length(f"{ask} How many {one}, but don't {two}?", only, _without((a, other, n - b, a - none, none), only), f"Take away those who do both: {_f(f'{a} - {both} = {only}')}.")
+
+
+def _set_divisible(rng: Rng) -> Made:
+    a, b = rng.pick(((2, 3), (2, 5), (3, 4), (3, 5), (2, 7), (4, 6), (3, 7), (4, 5), (6, 9), (4, 10), (5, 6)))
+    n = 10 * rng.int(5, 20)
+    c = math.lcm(a, b)
+    x, y, z = n // a, n // b, n // c
+    right = x + y - z
+    ask = f"How many whole numbers from 1 to {n} are divisible by {a} or by {b}?"
+    return _length(ask, right, _without((x + y, right - z, n - right, z, n // (a * b)), right), f"There are {x} multiples of {a} and {y} multiples of {b}. {z} are both, because they're multiples of {c}: {_f(f'{x} + {y} - {z} = {right}')}.")
+
+
+def _set_three(rng: Rng) -> Made:
+    a, b, c, ab, ac, bc = (rng.int(2, 9) for _ in range(6))
+    every = rng.int(1, 5)
+    one, two, three = a + ab + ac + every, b + ab + bc + every, c + ac + bc + every
+    right = a + b + c + ab + ac + bc + every
+    ask = (f"{_f(f'|A| = {one}, |B| = {two}, |C| = {three}')}. Two at a time, they share {_f(f'|A {chr(92)}cap B| = {ab + every}')}, {_f(f'|A {chr(92)}cap C| = {ac + every}')} and "
+           f"{_f(f'|B {chr(92)}cap C| = {bc + every}')}. {every} {'member is' if every == 1 else 'members are'} in all three. How many are in at least one of the sets?")
+    return _length(ask, right, _without((right - every, one + two + three, right - 2 * every, one + two + three - every, right + every), right),
+                   f"{_f(f'{one + two + three} - {ab + ac + bc + 3 * every} + {every} = {right}')}. The ones in all three are added three times, taken away three times, and added again.")
+
+
+def _set_product(rng: Rng) -> Made:
+    a, b, kind = rng.int(3, 12), rng.int(3, 12), rng.int(0, 2)
+    if kind == 0:
+        ask = f"{_f(f'|A| = {a}')} and {_f(f'|B| = {b}')}. How many pairs are in {_f('A ' + chr(92) + 'times B')}?"
+        return _length(ask, a * b, _without((a + b, 2 * a * b, a ** 2, 2 ** min(a, b)), a * b), f"The pairs fill a rectangle: {_f(f'{a} {DOT} {b} = {a * b}')}.")
+    if kind == 1:
+        ask = f"{_f('A ' + chr(92) + f'times B')} has {a * b} pairs, and {_f('A')} has {a} members. How many members does {_f('B')} have?"
+        return _length(ask, b, _without((a * b - a, a + b, a, b + 1), b), f"{_f(f'{a} {DOT} {b} = {a * b}')}.")
+    n = rng.int(3, 9)
+    right = n * (n - 1) // 2
+    ask = f"How many pairs {_f('(a, b)')} with {_f('a < b')} are there in {_f(f'{chr(92)}{{1, 2, {chr(92)}ldots, {n}{chr(92)}}} {chr(92)}times {chr(92)}{{1, 2, {chr(92)}ldots, {n}{chr(92)}}}')}?"
+    return _length(ask, right, _without((n * n, n * (n - 1), n * (n + 1) // 2, 2 * n), right), f"There are {n * n} pairs. {n} of them have equal parts, and the other {n * n - n} are split in half.")
+
+
+def _set_functions(rng: Rng) -> Made:
+    a, b = rng.pick(((2, 3), (3, 2), (2, 4), (4, 2), (3, 4), (4, 3), (2, 5), (5, 2), (3, 5), (5, 3), (2, 6), (6, 2), (3, 3), (2, 7)))
+    right = b ** a
+    ask = f"How many functions are there from a set with {a} members to a set with {b} members?"
+    return _length(ask, right, _without((a ** b, a * b, a + b, 2 ** (a * b), right - 1), right), f"Each of the {a} members has {b} choices for its arrow: {_f(f'{b}^{a} = {right}')}.")
+
+
+def _pairs_tex(pairs: Iterable) -> str:
+    return _set_tex(f"({a}, {b})" for a, b in pairs)
+
+
+def _set_arrows(rng: Rng) -> Made:
+    goals = "abc"
+    good = [(k, rng.pick(goals)) for k in (1, 2, 3)]
+    gone = rng.int(0, 2)
+    twice = lambda pairs, at: sorted([*pairs, (at, rng.pick([g for g in goals if (at, g) not in pairs]))])  # noqa: E731
+    wrong = [good[:gone] + good[gone + 1:], twice(good, rng.int(1, 3))]
+    other = [(k, rng.pick(goals)) for k in (1, 2, 3)]
+    wrong.append(twice([p for p in other if p[0] != 1 + gone], 1 + (gone + 1) % 3))
+    return {"prompt": f"Which one is a function from {_f(_set_tex((1, 2, 3)))} to {_f(_set_tex(goals))}?", "right": _f(_pairs_tex(good)), "wrong": [_f(_pairs_tex(w)) for w in wrong], "why": "Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two."}
+
+
+def _set_kind(rng: Rng) -> Made:
+    kind = rng.int(0, 3)
+    if kind == 0:
+        goals, ends = "abc", rng.shuffled("abc")
+    elif kind == 1:
+        goals = "abcd"
+        ends = rng.shuffled("abcd")[:3]
+    elif kind == 2:
+        goals = "ab"
+        ends = rng.pick(("aab", "aba", "baa", "abb", "bab", "bba"))
+    else:
+        goals = "abc"
+        ends = rng.pick(("aab", "aca", "baa", "abb", "ccb", "bcc"))
+    words = ("injective and surjective", "injective, but not surjective", "surjective, but not injective", "neither injective nor surjective")
+    why = ("Each goal is hit exactly once, so it's bijective.", "No goal is hit twice, but one is missed.", "Each goal is hit, but one of them twice.", "One goal is hit twice, and another one is missed.")[kind]
+    ask = f"What is the function {_f(_pairs_tex(zip((1, 2, 3), ends)))} from {_f(_set_tex((1, 2, 3)))} to {_f(_set_tex(goals))}?"
+    return {"prompt": ask, "right": words[kind], "wrong": [w for w in words if w != words[kind]], "why": why}
+
+
+def _set_image(rng: Rng) -> Made:
+    low = -rng.int(1, 3)
+    start = list(range(low, rng.int(1, 3) + 1))
+    a, b = rng.pick((1, 1, 2, -1)), rng.int(-3, 5)
+    rule = lambda x: a * x * x + b  # noqa: E731
+    ask = f"What is the image of {_f(f'f(x) = {_poly(a, 0, b)}')} with the domain {_f(_set_tex(start))}?"
+    wrong = [[a * x + b for x in start], [rule(x) for x in start if x > 0], [rule(x) for x in start if x], [-a * x * x + b for x in start]]
+    return _set_of(ask, [rule(x) for x in start], wrong, f"Work out all the values. {_f(-1)} and {_f(1)} give the same one, and it counts once.")
+
+
+def _set_round(rng: Rng) -> Made:
+    kind = rng.int(0, 2)
+    if kind == 2:
+        size, full = rng.int(4, 12), rng.int(3, 9)
+        n = size * full + rng.int(1, size - 1)
+        return _length(f"{n} guests sit at tables for {size}. How many tables do you need?", full + 1, _without((full, full + 2, size, n - size * full), full + 1), f"{_f(f'{full} {DOT} {size} = {size * full}')} isn't enough for everybody, so round up.")
+    whole, tenth = rng.int(-6, 6), rng.int(1, 9)
+    shown = f"{'-' if 10 * whole + tenth < 0 else ''}{abs(10 * whole + tenth) // 10}.{abs(10 * whole + tenth) % 10}"
+    right = whole + kind
+    line = f"\\{'lceil' if kind else 'lfloor'} {shown} \\{'rceil' if kind else 'rfloor'}"
+    return _length(f"What is {_f(line)}?", right, _without((whole + 1 - kind, -right, right - 1, right + 1), right), f"{'Up means to the right' if kind else 'Down means to the left'} on the number line, also for negative numbers.")
+
+
+def _set_chain(rng: Rng) -> Made:
+    a, b, c, d, x = rng.int(2, 5), _nonzero(rng, -6, 6), rng.int(2, 5), _nonzero(rng, -6, 6), rng.int(-3, 5)
+    f, g = (lambda v: a * v + b), (lambda v: c * v + d)
+    swap = rng.int(0, 1)
+    right, other = (f(g(x)), g(f(x))) if swap else (g(f(x)), f(g(x)))
+    first, second = ("g", "f") if swap else ("f", "g")
+    middle = g(x) if swap else f(x)
+    ask = f"{_f(f'f(x) = {_poly(a, b)}')} and {_f(f'g(x) = {_poly(c, d)}')}. What is {_f(f'({second} {chr(92)}circ {first})({x})')}?"
+    return _length(ask, right, _without((other, f(x) + g(x), f(x) * g(x), middle, right + 1), right), f"The one next to the number is done first: {_f(f'{first}({x}) = {middle}')}, and then {_f(f'{second}({middle}) = {right}')}.")
+
+
+def _set_steps(rng: Rng) -> Made:
+    ends = rng.shuffled("abc")
+    goals = [rng.pick("xyz") for _ in range(3)]
+    f, g = list(zip((1, 2, 3), ends)), list(zip("abc", goals))
+    if len(set(goals)) == 1:
+        g[0] = ("a", "x" if goals[0] != "x" else "y")
+    after = dict(g)
+    right = [(k, after[v]) for k, v in f]
+    straight = [(k, v) for k, (_, v) in zip((1, 2, 3), g)]
+    turned = [*right[1:], right[0]]
+    moved = [(k, v) for k, (_, v) in zip((1, 2, 3), turned)]
+    back = [(k, right[3 - k][1]) for k in (1, 2, 3)]
+    wrong = [w for i, w in enumerate((straight, moved, back)) if w != right and w not in (straight, moved, back)[:i]]
+    other = [[(k, y if k == at else v) for k, v in right] for at, y in ((1, "x"), (2, "y"), (3, "z"), (1, "y"), (2, "z"), (3, "x"))]
+    typed = f"{{{', '.join(f'({a}, {b})' for a, b in right)}}}"
+    more = [_f(_pairs_tex(w)) for i, w in enumerate(other) if w != right and w not in wrong and w not in other[:i]]
+    return {"prompt": f"{_f(f'f = {_pairs_tex(f)}')} and {_f(f'g = {_pairs_tex(g)}')}. What is {_f('g ' + chr(92) + 'circ f')}? Write down its pairs.", "right": _f(_pairs_tex(right)), "accept": [typed], "match": "math",
+            "wrong": [_f(_pairs_tex(w)) for w in wrong], "more": more, "why": f"Walk on from where the first arrow ends. For example, 1 goes to {_f(f[0][1])}, and from there to {_f(right[0][1])}."}
+
+
+def _set_shift(rng: Rng) -> Made:
+    n = rng.pick((7, 10, 12, 24, 26))
+    k, x = rng.int(2, n - 1), rng.int(0, n - 1)
+    y = (x + k) % n
+    if rng.int(0, 1):
+        ask = f"What is {_f(f'({x} + {k}) {chr(92)}bmod {n}')}?"
+        return _length(ask, y, _without((x + k, (y + 1) % n, abs(x - k), (y - 1) % n), y), f"Divide {x + k} by {n}, and take the rest.")
+    ask = f"{_f(f'f(x) = (x + {k}) {chr(92)}bmod {n}')} moves the numbers from 0 to {n - 1} in a circle. What is {_f(f'f^{{-1}}({y})')}?"
+    return _length(ask, x, _without(((y + k) % n, abs(y - k), y, (x + 1) % n, (x - 1) % n), x), f"Go back by {k}, and start again at the end if you fall below 0. Check it: {_f(f'({x} + {k}) {chr(92)}bmod {n} = {y}')}.")
+
+
+def _transitive(pairs: Iterable) -> set:
+    now = set(pairs)
+    while new := {(a, d) for a, b in now for c, d in now if b == c} - now:
+        now |= new
+    return now
+
+
+RELATION_TESTS = (
+    ("reflexive", lambda r: all((x, x) in r for x in (1, 2, 3)), "Each of 1, 2 and 3 needs a pair with itself."),
+    ("symmetric", lambda r: all((b, a) in r for a, b in r), "Each pair needs its mirror image."),
+    ("transitive", lambda r: _transitive(r) == r, "Two pairs in a row always need the shortcut."),
+    ("antisymmetric", lambda r: all(a == b or (b, a) not in r for a, b in r), "No pair of two different numbers may come with its mirror image."),
+)
+NINE = tuple((a, b) for a in (1, 2, 3) for b in (1, 2, 3))
+
+
+def _set_property(rng: Rng) -> Made:
+    name, test, why = rng.pick(RELATION_TESTS)
+    good, bad = [], []
+    while not good or len(bad) < 3:
+        loops = [(x, x) for x in (1, 2, 3)] if rng.int(0, 1) else []
+        links = [p for p in NINE if p in loops or rng.int(0, 2) == 0 and (p[0] != p[1] or not loops)]
+        where = good if test(set(links)) else bad
+        if 2 <= len(links) <= 5 and links not in where:
+            where.append(links)
+    return {"prompt": f"Which relation on {_f(_set_tex((1, 2, 3)))} is {name}?", "right": _f(_pairs_tex(good[0])), "wrong": [_f(_pairs_tex(w)) for w in bad[:3]], "why": why}
+
+
+def _set_missing(rng: Rng) -> Made:
+    a, b, c, d = rng.shuffled((1, 2, 3, 4))
+    links = sorted(((a, b), (b, c), (d, c)))
+    right = (a, c)
+    wrong = [(c, a), (a, d), (b, d), (b, a)]
+    ask = f"Which pair do you have to add to make {_f(_pairs_tex(links))} transitive?"
+    typed = f"({a}, {c})"
+    return {"prompt": ask, "right": _f(typed), "accept": [typed], "match": "math", "wrong": [_f(f"({x}, {y})") for x, y in wrong if (x, y) != right],
+            "why": f"{_f(f'({a}, {b})')} and {_f(f'({b}, {c})')} are two steps in a row, so you need the shortcut. No other two pairs follow each other."}
+
+
+def _set_class(rng: Rng) -> Made:
+    m, n = rng.int(3, 7), rng.int(18, 30)
+    a = rng.int(1, m - 1) + m * rng.int(0, 1)
+    rest = a % m
+    right = range(rest, n + 1, m)
+    wrong = [range(m, n + 1, m), range(rest, n + 1, rest) if rest > 2 else range(rest + 1, n + 1, m), range(rest + m, n + 1, m), range((rest + 1) % m or m, n + 1, m)]
+    return _set_of(f"Which whole numbers from 1 to {n} are congruent to {a} modulo {m}?", right, wrong, f"They all leave the rest {rest} when you divide by {m}. So start at {rest}, and go on in steps of {m}.")
+
+
+def _set_congruent(rng: Rng) -> Made:
+    m, a = rng.int(3, 12), rng.int(10, 40)
+    good = a + m * rng.pick((-2, -1, 1, 2, 3))
+    wrong = [good + d for d in rng.shuffled([d for d in range(-m + 1, m) if d % m])[:3]]
+    line = lambda b: _f(f"{a} \\equiv {b} \\pmod{{{m}}}")  # noqa: E731
+    return {"prompt": "Which one is true?", "right": line(good), "wrong": [line(w) for w in wrong], "why": f"The difference has to be divisible by {m}: {_f(f'{max(a, good)} - {_signed(min(a, good))} = {abs(a - good)}')}."}
+
+
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def _set_weekday(rng: Rng) -> Made:
+    start, n = rng.int(0, 6), rng.int(20, 200)
+    right = (start + n) % 7
+    others = rng.shuffled([d for d in range(7) if d != right])[:3]
+    return {"prompt": f"Today is {WEEKDAYS[start]}. Which day of the week is it in {n} days?", "right": WEEKDAYS[right], "accept": [WEEKDAYS[right], WEEKDAYS[right][:3]], "wrong": [WEEKDAYS[d] for d in others],
+            "why": f"Only the rest after dividing by 7 counts: {_f(f'{n} = {n // 7} {DOT} 7 + {n % 7}')}. So go on by {n % 7} day{'' if n % 7 == 1 else 's'}."}
+
+
+def _set_classes(rng: Rng) -> Made:
+    kind, n = rng.int(0, 2), rng.int(4, 12)
+    if kind == 0:
+        ask = f"On the whole numbers from {_f(-n)} to {_f(n)}, two numbers count as the same if they have the same square. How many classes are there?"
+        return _length(ask, n + 1, _without((n, 2 * n + 1, 2 * n, n + 2), n + 1), f"0 is alone, and each of the numbers from 1 to {n} shares a class with its opposite.")
+    if kind == 1:
+        ask = f"On all the whole numbers, two numbers count as the same if their difference is divisible by {n}. How many classes are there?"
+        return _length(ask, n, _without((n - 1, n + 1, 2 * n, 2), n), f"There's one class for each rest: 0, 1, 2 and so on up to {n - 1}.")
+    most = 10 ** rng.int(2, 5) - 1
+    digits = len(str(most))
+    ask = f"On the whole numbers from 1 to {most}, two numbers count as the same if they have equally many digits. How many classes are there?"
+    return _length(ask, digits, _without((digits + 1, digits - 1, 9, 10), digits), f"There's one class for each number of digits, from 1 to {digits}.")
+
+
+def _set_closure(rng: Rng) -> Made:
+    kind, n = rng.int(0, 1), rng.int(3, 7)
+    names = "abcdfgh"[:n]
+    links = list(zip(names, names[1:]))
+    if kind:
+        n = rng.int(3, 5)
+        names = "abcdf"[:n]
+        links = list(zip(names, names[1:] + names[:1]))
+    right = len(_transitive(links))
+    why = f"You can get everywhere from everywhere, also back to the start: {_f(f'{n} {DOT} {n} = {n * n}')}." if kind else f"Each letter leads to all the later ones: {_f(' + '.join(str(k) for k in range(n - 1, 0, -1)) + f' = {right}')}."
+    return _length(f"How many pairs does the transitive closure of {_f(_pairs_tex(links))} have?", right, _without((len(links), n * n - n, n * (n - 1) // 2, n * n, right + 1), right), why)
+
+
+def _set_order(rng: Rng) -> Made:
+    names = rng.shuffled("abcdf")
+    links = [(names[i], names[j]) for i, j in rng.pick((((0, 1), (1, 3), (2, 3), (3, 4)), ((0, 2), (1, 2), (2, 3), (2, 4)), ((0, 1), (0, 2), (1, 3), (2, 4)), ((0, 3), (1, 3), (2, 4), (3, 4))))]
+    fits = lambda order: all(order.index(a) < order.index(b) for a, b in links)  # noqa: E731
+    wrong = []
+    while len(wrong) < 3:
+        order = rng.shuffled(names)
+        if not fits(order) and order not in wrong:
+            wrong.append(order)
+    said = ", ".join(f"{_f(a)} before {_f(b)}" for a, b in sorted(links))
+    row = lambda order: _f(", ".join(order))  # noqa: E731
+    return {"prompt": f"These have to be done in the right order: {said}. Which order works?", "right": row(names), "wrong": [row(w) for w in wrong], "why": "Check each rule one after the other. A single broken one is enough to throw an order out."}
+
+
+def _set_hasse(rng: Rng) -> Made:
+    n = rng.pick((6, 8, 10, 12, 15, 16, 18, 20, 24, 27, 28, 30, 32, 42))
+    divisors = [d for d in range(1, n + 1) if n % d == 0]
+    below = [(a, b) for a in divisors for b in divisors if a < b and b % a == 0]
+    lines = [(a, b) for a, b in below if not any((a, c) in below and (c, b) in below for c in divisors)]
+    right = len(lines)
+    ask = f"\"Divides\" is an order on {_f(_set_tex(divisors))}. How many lines does its Hasse diagram have?"
+    return _length(ask, right, _without((len(below), len(divisors), right + 1, right - 1, len(below) + len(divisors)), right), "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one.")
+
+
+def _set_list(rng: Rng) -> Made:
+    kind, k = rng.int(0, 2), rng.int(6, 60)
+    start = f"The list {_f('0, 1, -1, 2, -2, 3, -3, ' + chr(92) + 'ldots')} has all the whole numbers. The 0 is at place 0."
+    if kind == 0:
+        return _length(f"{start} At which place is {_f(k)}?", 2 * k - 1, _without((2 * k, 2 * k + 1, k, 2 * k - 2), 2 * k - 1), f"The positive numbers have the odd places: 1 is at 1, 2 is at 3, and {k} is at {_f(f'2 {DOT} {k} - 1')}.")
+    if kind == 1:
+        return _length(f"{start} At which place is {_f(-k)}?", 2 * k, _without((2 * k - 1, 2 * k + 1, k, -2 * k), 2 * k), f"The negative numbers have the even places: {_f(-1)} is at 2, {_f(-2)} is at 4, and {_f(-k)} is at {_f(f'2 {DOT} {k}')}.")
+    right = -(k // 2) if k % 2 == 0 else (k + 1) // 2
+    return _length(f"{start} Which number is at place {k}?", right, _without((-right, k, right + 1, right - 1), right), f"{k} is {'even, so the number is negative' if k % 2 == 0 else 'odd, so the number is positive'}.")
+
+
+def _set_diagonal(rng: Rng) -> Made:
+    rows = [[rng.pick((0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9)) for _ in range(4)] for _ in range(4)]
+    digits = lambda ds: "0." + "".join(map(str, ds))  # noqa: E731
+    flip = lambda ds: [5 if d == 4 else 4 for d in ds]  # noqa: E731
+    diagonal = [rows[i][i] for i in range(4)]
+    right = flip(diagonal)
+    wrong = [diagonal, flip(rows[0]), flip([r[0] for r in rows]), flip([rows[i][3 - i] for i in range(4)])]
+    others = [w for w in dict.fromkeys(digits(w) for w in wrong) if w != digits(right)]
+    ask = f"A list of numbers starts with {', '.join(_f(digits(r)) for r in rows[:3])} and {_f(digits(rows[3]))}. Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?"
+    more = [digits(right[:i] + [9 - right[i]] + right[i + 1:]) for i in range(4)]
+    return {"prompt": ask, "right": _f(digits(right)), "accept": [digits(right)], "match": "math", "wrong": [_f(w) for w in others], "more": [_f(w) for w in more if w not in others],
+            "why": f"The diagonal is {', '.join(map(str, diagonal))}: the first digit of the first number, the second digit of the second one, and so on."}
+
+
+COUNTABLE = ("the whole numbers", "the fractions", "the even numbers", "all the texts that can be written with 26 letters", "all pairs of whole numbers", "the prime numbers", "all the computer programs", "the multiples of 1000")
+UNCOUNTABLE = ("the real numbers", "the real numbers between 0 and 1", "all the subsets of the natural numbers", "all the endless rows of 0 and 1", "the numbers that aren't fractions", "the points of a plane")
+
+
+def _set_countable(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        return {"prompt": "Which of these sets is uncountable?", "right": rng.pick(UNCOUNTABLE), "wrong": rng.shuffled(COUNTABLE)[:3], "why": "No list can hold all of them, not even an endless one. The other three fit into a list."}
+    return {"prompt": "Which of these sets is countable?", "right": rng.pick(COUNTABLE), "wrong": rng.shuffled(UNCOUNTABLE)[:3], "why": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -8646,6 +9125,38 @@ KINDS: dict[str, Kind] = {
     "log-subtract": Kind("logic", "Induction and invariants", "entry", _log_subtract),
     "log-reach": Kind("logic", "Induction and invariants", "intermediate", _log_reach, typed=False),
     "log-wipe": Kind("logic", "Induction and invariants", "advanced", _log_wipe),
+    "set-members": Kind("sets", "Sets", "entry", _set_members),
+    "set-size": Kind("sets", "Sets", "entry", _set_size),
+    "set-subsets": Kind("sets", "Sets", "entry", _set_subsets),
+    "set-combine": Kind("sets", "Sets", "entry", _set_combine),
+    "set-outside": Kind("sets", "Sets", "intermediate", _set_outside),
+    "set-same": Kind("sets", "Sets", "intermediate", _set_same, typed=False),
+    "set-true": Kind("sets", "Sets", "entry", _set_true, typed=False),
+    "set-union": Kind("sets", "Counting with sets", "entry", _set_union),
+    "set-neither": Kind("sets", "Counting with sets", "entry", _set_neither),
+    "set-divisible": Kind("sets", "Counting with sets", "intermediate", _set_divisible),
+    "set-three": Kind("sets", "Counting with sets", "intermediate", _set_three),
+    "set-product": Kind("sets", "Counting with sets", "entry", _set_product),
+    "set-functions": Kind("sets", "Counting with sets", "intermediate", _set_functions),
+    "set-arrows": Kind("sets", "Functions", "entry", _set_arrows, typed=False),
+    "set-kind": Kind("sets", "Functions", "intermediate", _set_kind, typed=False),
+    "set-image": Kind("sets", "Functions", "entry", _set_image),
+    "set-round": Kind("sets", "Functions", "entry", _set_round),
+    "set-chain": Kind("sets", "Functions", "entry", _set_chain),
+    "set-steps": Kind("sets", "Functions", "intermediate", _set_steps),
+    "set-shift": Kind("sets", "Functions", "intermediate", _set_shift),
+    "set-property": Kind("sets", "Relations", "intermediate", _set_property, typed=False),
+    "set-missing": Kind("sets", "Relations", "intermediate", _set_missing),
+    "set-class": Kind("sets", "Relations", "entry", _set_class),
+    "set-congruent": Kind("sets", "Relations", "entry", _set_congruent, typed=False),
+    "set-weekday": Kind("sets", "Relations", "entry", _set_weekday),
+    "set-classes": Kind("sets", "Relations", "intermediate", _set_classes),
+    "set-closure": Kind("sets", "Relations", "advanced", _set_closure),
+    "set-order": Kind("sets", "Relations", "intermediate", _set_order, typed=False),
+    "set-hasse": Kind("sets", "Relations", "advanced", _set_hasse),
+    "set-list": Kind("sets", "Endless sets", "intermediate", _set_list),
+    "set-diagonal": Kind("sets", "Endless sets", "advanced", _set_diagonal),
+    "set-countable": Kind("sets", "Endless sets", "intermediate", _set_countable, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

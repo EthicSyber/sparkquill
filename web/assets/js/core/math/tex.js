@@ -24,6 +24,8 @@ const SIGNS = pairs(`
   checkmark ✓`);
 const BIG = { sum: '∑', prod: '∏', bigcup: '⋃', bigcap: '⋂', int: '∫', iint: '∬', iiint: '∭', oint: '∮' };
 const SPACES = { ',': '0.1667em', ':': '0.2222em', ';': '0.2778em', '!': '-0.1667em', ' ': '0.25em', quad: '1em', qquad: '2em' };
+/** The other script capitals stand in a row in Unicode. */
+const SCRIPT = { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ' };
 const ACCENTS = { vec: '→', hat: '^', bar: '¯', tilde: '~', dot: '˙', ddot: '¨', overline: '¯', underline: '_', overrightarrow: '→', overleftrightarrow: '↔' };
 const FENCES = {
   '(': '(',
@@ -247,6 +249,23 @@ class Tex {
         const sign1 = own(DOUBLE, words);
         if (!sign1) throw fail(`\\mathbb{${words}} is not known.`, `Use one of ${Object.keys(DOUBLE).sort().join(', ')}.`);
         return ['mi', { mathvariant: 'normal' }, sign1];
+      }
+      case 'mathcal': {
+        const words = this.words();
+        if (!/^[A-Z]$/.test(words)) throw fail('\\mathcal takes one capital letter.');
+        return ['mi', { mathvariant: 'normal' }, own(SCRIPT, words) || String.fromCodePoint(0x1d49c + words.charCodeAt(0) - 65)];
+      }
+      case 'mathbin':
+      case 'mathrel': {
+        const gap = () => ['mspace', { width: name === 'mathbin' ? '0.2222em' : '0.2778em' }, []]; // room on both sides, as around + or =
+        return ['mrow', {}, [gap(), this.argument(), gap()]];
+      }
+      case 'bmod':
+        return mo('mod', { lspace: '0.2222em', rspace: '0.2222em' });
+      case 'pmod': {
+        const [open, shut] = ['(', ')'].map((t) => mo(t, { stretchy: 'false' }));
+        const gaps = ['0.5em', '0.25em'].map((width) => ['mspace', { width }, []]);
+        return ['mrow', {}, [gaps[0], open, ['mi', { class: 'fn' }, 'mod'], gaps[1], this.argument(), shut]];
       }
       case 'mathbf': {
         const words = this.words();

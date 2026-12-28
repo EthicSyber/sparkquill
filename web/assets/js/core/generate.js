@@ -10406,6 +10406,628 @@ function logWipe(rng) {
   return length(`${start} Which number is left at the end?`, right, without([whole, right + 1, right - 1, whole - d * moves, n * n], right), why);
 }
 
+/** The signs that join two sets, for the words of logic in `setText`. */
+const SET_SIGNS = { and: '\\cap', or: '\\cup', minus: '\\setminus' };
+
+/** Sets joined by signs, such as `['and', 'A', ['not', 'B']]`, as TeX. */
+function setText(t) {
+  if (isLetter(t)) return t;
+  if (t[0] === 'not') return `\\overline{${setText(t[1])}}`;
+  const part = (x) => (isLetter(x) || x[0] === 'not' ? setText(x) : `(${setText(x)})`);
+  return `${part(t[1])} ${SET_SIGNS[t[0]]} ${part(t[2])}`;
+}
+
+/** Which of the eight parts of a drawing with A, B and C are in the set, as text. */
+function setCells(t) {
+  const inside = (x, row) => {
+    if (isLetter(x)) return row[x];
+    const [a, b] = x.slice(1).map((y) => inside(y, row));
+    return { not: !a, and: a && b, or: a || b, minus: a && !b }[x[0]];
+  };
+  return upTo(8, (k) => (inside(t, { A: Boolean(k & 1), B: Boolean(k & 2), C: Boolean(k & 4) }) ? '1' : '0')).join('');
+}
+
+const setTex = (values) => (values.length ? `\\{${values.join(', ')}\\}` : '\\varnothing');
+/** Whole numbers without doubles, from small to large. */
+const tidy = (values) => [...new Set(values)].sort((a, b) => a - b);
+const uniqueBy = (list, name) => list.filter((v, i) => list.findIndex((w) => name(w) === name(v)) === i);
+const pairsTex = (pairs) => setTex(pairs.map(([a, b]) => `(${a}, ${b})`));
+
+/** A question whose answer is a set of numbers. */
+function setOf(ask, answer, near, why) {
+  const right = tidy(answer);
+  const others = uniqueBy(near.map(tidy), setTex).filter((w) => setTex(w) !== setTex(right));
+  const top = Math.max(...right, 0);
+  const more = uniqueBy([[...right, top + 1], [...right, top + 2], right.slice(1), right.slice(0, -1)], setTex);
+  return {
+    prompt: `${ask} Answer with a set such as {1, 2}.`,
+    right: f(setTex(right)),
+    accept: [`{${right.join(', ')}}`],
+    match: 'math',
+    wrong: others.map((w) => f(setTex(w))),
+    more: more.filter((m) => ![...others, right].some((w) => setTex(w) === setTex(m))).map((w) => f(setTex(w))),
+    why,
+  };
+}
+
+/** A few of these values, in their old order. */
+function someOf(rng, values, count) {
+  const chosen = rng.shuffled(values).slice(0, count);
+  return values.filter((v) => chosen.includes(v));
+}
+
+const inSteps = (low, high, by) => range(0, Math.floor((high - low) / by)).map((k) => low + k * by);
+const divisorsOf = (n) => range(1, n).filter((d) => n % d === 0);
+
+function setMembers(rng) {
+  const [kind, k] = [rng.int(0, 4), rng.int(2, 6)];
+  const made = (rule, right, wrong, why) => setOf(`Write down all the members of ${f(`\\{${rule}\\}`)}.`, right, wrong, why);
+  if (kind === 0) {
+    const most = k * k + rng.int(1, 2 * k);
+    const why = `${f(`${k}^2 = ${k * k}`)} is still below ${most}, but ${f(`${k + 1}^2 = ${(k + 1) ** 2}`)} isn't. And 0 is a natural number here.`;
+    return made(`x \\in \\mathbb{N} \\mid x^2 < ${most}`, range(0, k), [range(1, k), range(0, k - 1), range(0, k + 1)], why);
+  }
+  if (kind === 1)
+    return made(`x \\in \\mathbb{Z} \\mid x^2 = ${k * k}`, [-k, k], [[k], [-k], [-k, 0, k]], `Both ${f(k)} and ${f(-k)} have the square ${k * k}.`);
+  if (kind === 2) {
+    const n = rng.pick([6, 8, 10, 12, 14, 15, 16, 18, 20, 21]);
+    const all = divisorsOf(n);
+    return made(`x \\in \\mathbb{N} \\mid x \\text{ divides } ${n}`, all, [all.slice(1, -1), all.slice(0, -1), all.slice(1)], `1 and ${n} divide ${n}, too.`);
+  }
+  if (kind === 3) {
+    const low = rng.int(-4, 1);
+    const high = low + k;
+    const why = `${f(high)} counts, because of the sign ${f('\\le')}. ${f(low)} doesn't.`;
+    return made(
+      `x \\in \\mathbb{Z} \\mid ${low} < x \\le ${high}`,
+      range(low + 1, high),
+      [range(low, high), range(low + 1, high - 1), range(low, high - 1)],
+      why,
+    );
+  }
+  const most = k * rng.int(3, 4) + rng.int(1, k - 1);
+  const rule = `x \\in \\mathbb{N} \\mid x < ${most} \\text{ and } x \\text{ is a multiple of } ${k}`;
+  const wrong = [inSteps(k, most - 1, k), inSteps(0, most + k - 1, k), inSteps(k, most + k - 1, k)];
+  return made(rule, inSteps(0, most - 1, k), wrong, `0 is a multiple of every number, because ${f(`0 ${DOT} ${k} = 0`)}.`);
+}
+
+function setSize(rng) {
+  const values = upTo(rng.int(5, 8), () => rng.int(1, 9));
+  if (new Set(values).size === values.length) values.push(values[0]);
+  const right = new Set(values).size;
+  const near = without([values.length, right + 1, right - 1, total(values)], right);
+  return length(`How many members does ${f(setTex(values))} have?`, right, near, "A set can't have a member twice. Count each number only once.");
+}
+
+function setSubsets(rng) {
+  const [n, kind] = [rng.int(3, 9), rng.int(0, 2)];
+  const all = 2 ** n;
+  const line = f(`2^${n} = ${all}`);
+  if (kind === 0) {
+    const near = without([2 * n, n * n, all - 1, all / 2], all);
+    return length(`A set has ${n} members. How many subsets does it have?`, all, near, `Each member is in or out, so it's ${line}.`);
+  }
+  if (kind === 1) {
+    const near = without([all, all - 2, 2 * n, n], all - 1);
+    const why = `It has ${line} subsets. Only the set itself isn't proper.`;
+    return length(`A set has ${n} members. How many proper subsets does it have?`, all - 1, near, why);
+  }
+  return length(`A set has ${all} subsets. How many members does it have?`, n, without([n + 1, n - 1, all / 2, 2 * n], n), `${line}.`);
+}
+
+const SET_JOINS = [
+  ['A \\cap B', 'in both', (a, b) => a && b],
+  ['A \\cup B', 'in at least one of them', (a, b) => a || b],
+  ['A \\setminus B', 'in the first one, but not in the second one', (a, b) => a && !b],
+  ['B \\setminus A', 'in the second one, but not in the first one', (a, b) => b && !a],
+  ['A \\mathbin{\\triangle} B', 'in exactly one of them', (a, b) => a !== b],
+];
+/** The numbers from 1 to n that a test on "in A" and "in B" lets through. */
+const picked = (n, a, b, test) => range(1, n).filter((v) => test(a.includes(v), b.includes(v)));
+
+function setCombine(rng) {
+  const both = someOf(rng, range(1, 9), rng.int(5, 7));
+  const cut = rng.int(1, 2);
+  const first = rng.shuffled(both);
+  const [a, b] = [tidy(first.slice(cut)), tidy(first.slice(0, -2))];
+  const which = rng.int(0, 4);
+  const results = SET_JOINS.map(([, , test]) => picked(9, a, b, test));
+  const ask = `${f(`A = ${setTex(a)}`)} and ${f(`B = ${setTex(b)}`)}. What is ${f(SET_JOINS[which][0])}?`;
+  const wrong = results.filter((_, i) => i !== which);
+  return setOf(ask, results[which], wrong, `Take everything that's ${SET_JOINS[which][1]}.`);
+}
+
+function setOutside(rng) {
+  const n = rng.int(7, 9);
+  const a = someOf(rng, range(1, n), rng.int(3, 4));
+  const b = someOf(rng, range(1, n), rng.int(3, 4));
+  const tests = [(x) => !x, (x, y) => !x && !y, (x, y) => !(x && y), (x, y) => !x && y, (x, y) => x || !y, (x) => x, (x, y) => x || y];
+  const results = tests.map((test) => picked(n, a, b, test));
+  const [sign, right, why] = rng.pick([
+    ['\\overline{A}', results[0], "Take everything that isn't in the first set."],
+    ['\\overline{A \\cup B}', results[1], "Take everything that's in neither of them."],
+    ['\\overline{A \\cap B}', results[2], "Leave out only what's in both of them."],
+    ['\\overline{A} \\cap B', results[3], "Take what's in the second set, but not in the first one."],
+    ['A \\cup \\overline{B}', results[4], "Leave out only what's in the second set and not in the first one."],
+  ]);
+  const start = `Everything is in ${f(`U = ${setTex(range(1, n))}`)}.`;
+  return setOf(`${start} Let ${f(`A = ${setTex(a)}`)} and ${f(`B = ${setTex(b)}`)}. What is ${f(sign)}?`, right, results, why);
+}
+
+function setSame(rng) {
+  const [a, b, c] = rng.pick(['ABC', 'BCA', 'CAB', 'BAC']);
+  const [na, nb, nc] = [a, b, c].map(notThis);
+  const [and, or, minus] = ['and', 'or', 'minus'].map((op) => (x, y) => [op, x, y]);
+  const [t, right, why] = rng.pick([
+    [notThis(or(a, b)), and(na, nb), 'Not in the union means: not in the one and not in the other.'],
+    [notThis(and(a, b)), or(na, nb), 'Not in both means: missing in at least one of them.'],
+    [minus(a, b), and(a, nb), 'Minus is the same as "and not".'],
+    [and(a, or(b, c)), or(and(a, b), and(a, c)), 'The cut is shared out, like a factor in front of a bracket.'],
+    [or(a, and(b, c)), and(or(a, b), or(a, c)), 'The union is shared out over both sets in the bracket.'],
+    [or(a, and(a, b)), a, 'The bracket is a part of the first set already.'],
+    [and(a, or(a, b)), a, 'The first set is a part of the bracket.'],
+    [minus(a, minus(a, b)), and(a, b), "Take away what isn't in the second set, and what's in both is left."],
+    [minus(or(a, b), b), minus(a, b), 'The second set is gone completely, also the part that it shares.'],
+    [minus(a, or(b, c)), minus(minus(a, b), c), 'It must be in neither of the two, so you can take them away one after the other.'],
+    [notThis(minus(a, b)), or(na, b), 'Not (in the first and not in the second) means: not in the first, or in the second.'],
+    [notThis(and(na, nb)), or(a, b), '"Not" turns each part around and swaps the signs.'],
+    [minus(a, nc), and(a, c), "What's left is what isn't outside of the third set, so it's in it."],
+  ]);
+  // prettier-ignore
+  const pool = [and(a, b), or(a, b), and(na, nb), or(na, nb), minus(a, b), minus(b, a), or(na, b), and(a, c), and(a, and(b, c)), or(and(a, b), c), a, b];
+  const wrong = pool.filter((w) => setCells(w) !== setCells(right));
+  const inSets = (x) => f(setText(x));
+  return { prompt: `Which set is always the same as ${inSets(t)}?`, right: inSets(right), wrong: rng.shuffled(wrong).slice(0, 3).map(inSets), why };
+}
+
+function setTrue(rng) {
+  const [a, b] = someOf(rng, range(1, 9), 2);
+  const c = rng.pick(range(1, 9).filter((v) => v !== a && v !== b));
+  const s = setTex([a, b]);
+  const nested = `\\{${a}, \\{${b}\\}\\}`;
+  // prettier-ignore
+  const yes = [`${a} \\in ${s}`, `\\{${a}\\} \\subseteq ${s}`, `${c} \\notin ${s}`, `\\varnothing \\subseteq ${s}`, `${s} \\subseteq ${s}`, `\\{${b}\\} \\in ${nested}`, `${s} = \\{${b}, ${a}, ${b}\\}`];
+  // prettier-ignore
+  const no = [`\\{${a}\\} \\in ${s}`, `\\varnothing \\in ${s}`, `${c} \\in ${s}`, `\\{${a}, ${c}\\} \\subseteq ${s}`, `${b} \\in ${nested}`, `${s} = ${nested}`, `${b} \\notin ${s}`];
+  return {
+    prompt: 'Which one is true?',
+    right: f(rng.pick(yes)),
+    wrong: rng.shuffled(no).slice(0, 3).map(f),
+    why: `${f('\\in')} asks if something lies in the bag. ${f('\\subseteq')} asks if everything from the first bag is in the second one.`,
+  };
+}
+
+function setUnion(rng) {
+  const [a, b] = [rng.int(8, 40), rng.int(8, 40)];
+  const both = rng.int(2, Math.min(a, b) - 2);
+  const whole = a + b - both;
+  const sizes = `${f(`|A| = ${a}`)}, ${f(`|B| = ${b}`)}`;
+  if (rng.int(0, 1)) {
+    const why = `The ${both} are counted twice, so take them away once: ${f(`${a} + ${b} - ${both} = ${whole}`)}.`;
+    const near = without([a + b, whole - both, a + b + both, whole + 1], whole);
+    return length(`${sizes} and ${f(`|A \\cap B| = ${both}`)}. What is ${f('|A \\cup B|')}?`, whole, near, why);
+  }
+  const why = `Both sizes together count the overlap twice: ${f(`${a} + ${b} - ${whole} = ${both}`)}.`;
+  const near = without([whole - a, whole - b, abs(a - b), both + 1, a + b], both);
+  return length(`${sizes} and ${f(`|A \\cup B| = ${whole}`)}. What is ${f('|A \\cap B|')}?`, both, near, why);
+}
+
+const SET_CLUBS = [
+  ['play an instrument', 'do a sport'],
+  ['have a dog', 'have a cat'],
+  ['speak Spanish', 'speak French'],
+  ['like tea', 'like coffee'],
+  ['read comics', 'read novels'],
+];
+
+function setNeither(rng) {
+  const [one, two] = rng.pick(SET_CLUBS);
+  const [only, other, both, none] = [rng.int(4, 15), rng.int(4, 15), rng.int(2, 9), rng.int(2, 9)];
+  const [a, b, n] = [only + both, other + both, only + other + both + none];
+  const ask = `Of ${n} people, ${a} ${one}, ${b} ${two}, and ${both} do both.`;
+  const kind = rng.int(0, 2);
+  if (kind === 0) {
+    const why = `At least one: ${f(`${a} + ${b} - ${both} = ${n - none}`)}. The rest is ${f(`${n} - ${n - none} = ${none}`)}.`;
+    return length(`${ask} How many do neither?`, none, without([abs(n - a - b), n - a, n - b, none + both, only], none), why);
+  }
+  if (kind === 1) {
+    const right = only + other;
+    const why = `${f(`${a} - ${both} = ${only}`)} and ${f(`${b} - ${both} = ${other}`)}, together ${right}.`;
+    return length(`${ask} How many do exactly one of the two?`, right, without([n - none, a + b, n - both, only, other], right), why);
+  }
+  const why = `Take away those who do both: ${f(`${a} - ${both} = ${only}`)}.`;
+  return length(`${ask} How many ${one}, but don't ${two}?`, only, without([a, other, n - b, a - none, none], only), why);
+}
+
+function setDivisible(rng) {
+  // prettier-ignore
+  const [a, b] = rng.pick([[2, 3], [2, 5], [3, 4], [3, 5], [2, 7], [4, 6], [3, 7], [4, 5], [6, 9], [4, 10], [5, 6]]);
+  const n = 10 * rng.int(5, 20);
+  const c = (a * b) / gcd(a, b);
+  const [x, y, z, every] = [a, b, c, a * b].map((d) => Math.floor(n / d));
+  const right = x + y - z;
+  const start = `There are ${x} multiples of ${a} and ${y} multiples of ${b}.`;
+  const why = `${start} ${z} are both, because they're multiples of ${c}: ${f(`${x} + ${y} - ${z} = ${right}`)}.`;
+  const near = without([x + y, right - z, n - right, z, every], right);
+  return length(`How many whole numbers from 1 to ${n} are divisible by ${a} or by ${b}?`, right, near, why);
+}
+
+function setThree(rng) {
+  const [a, b, c, ab, ac, bc] = upTo(6, () => rng.int(2, 9));
+  const every = rng.int(1, 5);
+  const [one, two, three] = [a + ab + ac + every, b + ab + bc + every, c + ac + bc + every];
+  const [right, sum] = [a + b + c + ab + ac + bc + every, one + two + three];
+  const shared = [
+    ['A', 'B', ab],
+    ['A', 'C', ac],
+    ['B', 'C', bc],
+  ].map(([p, q, n]) => f(`|${p} \\cap ${q}| = ${n + every}`));
+  const start = `${f(`|A| = ${one}, |B| = ${two}, |C| = ${three}`)}. Two at a time, they share ${shared[0]}, ${shared[1]} and ${shared[2]}.`;
+  const ask = `${start} ${every} ${every === 1 ? 'member is' : 'members are'} in all three. How many are in at least one of the sets?`;
+  const line = f(`${sum} - ${ab + ac + bc + 3 * every} + ${every} = ${right}`);
+  const why = `${line}. The ones in all three are added three times, taken away three times, and added again.`;
+  return length(ask, right, without([right - every, sum, right - 2 * every, sum - every, right + every], right), why);
+}
+
+function setProduct(rng) {
+  const [a, b, kind] = [rng.int(3, 12), rng.int(3, 12), rng.int(0, 2)];
+  const all = a * b;
+  if (kind === 0) {
+    const ask = `${f(`|A| = ${a}`)} and ${f(`|B| = ${b}`)}. How many pairs are in ${f('A \\times B')}?`;
+    return length(ask, all, without([a + b, 2 * all, a ** 2, 2 ** Math.min(a, b)], all), `The pairs fill a rectangle: ${f(`${a} ${DOT} ${b} = ${all}`)}.`);
+  }
+  if (kind === 1) {
+    const ask = `${f('A \\times B')} has ${all} pairs, and ${f('A')} has ${a} members. How many members does ${f('B')} have?`;
+    return length(ask, b, without([all - a, a + b, a, b + 1], b), `${f(`${a} ${DOT} ${b} = ${all}`)}.`);
+  }
+  const n = rng.int(3, 9);
+  const [right, row] = [(n * (n - 1)) / 2, `\\{1, 2, \\ldots, ${n}\\}`];
+  const ask = `How many pairs ${f('(a, b)')} with ${f('a < b')} are there in ${f(`${row} \\times ${row}`)}?`;
+  const why = `There are ${n * n} pairs. ${n} of them have equal parts, and the other ${n * n - n} are split in half.`;
+  return length(ask, right, without([n * n, n * (n - 1), (n * (n + 1)) / 2, 2 * n], right), why);
+}
+
+function setFunctions(rng) {
+  // prettier-ignore
+  const [a, b] = rng.pick([[2, 3], [3, 2], [2, 4], [4, 2], [3, 4], [4, 3], [2, 5], [5, 2], [3, 5], [5, 3], [2, 6], [6, 2], [3, 3], [2, 7]]);
+  const right = b ** a;
+  const ask = `How many functions are there from a set with ${a} members to a set with ${b} members?`;
+  const why = `Each of the ${a} members has ${b} choices for its arrow: ${f(`${b}^${a} = ${right}`)}.`;
+  return length(ask, right, without([a ** b, a * b, a + b, 2 ** (a * b), right - 1], right), why);
+}
+
+const ONE_TO_THREE = [1, 2, 3];
+const byText = (pairs) => [...pairs].sort((p, q) => (String(p) < String(q) ? -1 : 1));
+const hasPair = (pairs, [a, b]) => pairs.some(([x, y]) => x === a && y === b);
+
+function setArrows(rng) {
+  const goals = ['a', 'b', 'c'];
+  const some = () => ONE_TO_THREE.map((k) => [k, rng.pick(goals)]);
+  const good = some();
+  const gone = rng.int(0, 2);
+  const twice = (pairs, at) => byText([...pairs, [at, rng.pick(goals.filter((g) => !hasPair(pairs, [at, g])))]]);
+  const wrong = [good.filter((_, i) => i !== gone), twice(good, rng.int(1, 3))];
+  const other = some();
+  const left = other.filter(([k]) => k !== 1 + gone);
+  wrong.push(twice(left, 1 + ((gone + 1) % 3)));
+  return {
+    prompt: `Which one is a function from ${f(setTex(ONE_TO_THREE))} to ${f(setTex(goals))}?`,
+    right: f(pairsTex(good)),
+    wrong: wrong.map((w) => f(pairsTex(w))),
+    why: 'Each of 1, 2 and 3 needs exactly one pair. Not zero, and not two.',
+  };
+}
+
+const KINDS_OF_ARROWS = [
+  ['injective and surjective', "Each goal is hit exactly once, so it's bijective."],
+  ['injective, but not surjective', 'No goal is hit twice, but one is missed.'],
+  ['surjective, but not injective', 'Each goal is hit, but one of them twice.'],
+  ['neither injective nor surjective', 'One goal is hit twice, and another one is missed.'],
+];
+
+function setKind(rng) {
+  const kind = rng.int(0, 3);
+  const goals = [...['abc', 'abcd', 'ab', 'abc'][kind]];
+  let ends;
+  if (kind < 2) ends = rng.shuffled(goals).slice(0, 3);
+  else ends = [...rng.pick(kind === 2 ? ['aab', 'aba', 'baa', 'abb', 'bab', 'bba'] : ['aab', 'aca', 'baa', 'abb', 'ccb', 'bcc'])];
+  const [right, why] = KINDS_OF_ARROWS[kind];
+  const pairs = ONE_TO_THREE.map((k, i) => [k, ends[i]]);
+  const prompt = `What is the function ${f(pairsTex(pairs))} from ${f(setTex(ONE_TO_THREE))} to ${f(setTex(goals))}?`;
+  return { prompt, right, wrong: KINDS_OF_ARROWS.map(([words]) => words).filter((w) => w !== right), why };
+}
+
+function setImage(rng) {
+  const low = -rng.int(1, 3);
+  const start = range(low, rng.int(1, 3));
+  const [a, b] = [rng.pick([1, 1, 2, -1]), rng.int(-3, 5)];
+  const rule = (x) => a * x * x + b;
+  const ask = `What is the image of ${f(`f(x) = ${poly([a, 0, b])}`)} with the domain ${f(setTex(start))}?`;
+  const wrong = [start.map((x) => a * x + b), start.filter((x) => x > 0).map(rule), start.filter((x) => x).map(rule), start.map((x) => b - a * x * x)];
+  return setOf(ask, start.map(rule), wrong, `Work out all the values. ${f(-1)} and ${f(1)} give the same one, and it counts once.`);
+}
+
+function setRound(rng) {
+  const kind = rng.int(0, 2);
+  if (kind === 2) {
+    const [size, full] = [rng.int(4, 12), rng.int(3, 9)];
+    const n = size * full + rng.int(1, size - 1);
+    const near = without([full, full + 2, size, n - size * full], full + 1);
+    const why = `${f(`${full} ${DOT} ${size} = ${size * full}`)} isn't enough for everybody, so round up.`;
+    return length(`${n} guests sit at tables for ${size}. How many tables do you need?`, full + 1, near, why);
+  }
+  const [whole, tenth] = [rng.int(-6, 6), rng.int(1, 9)];
+  const tenths = 10 * whole + tenth;
+  const shown = `${tenths < 0 ? '-' : ''}${Math.floor(abs(tenths) / 10)}.${abs(tenths) % 10}`;
+  const right = whole + kind;
+  const line = kind ? `\\lceil ${shown} \\rceil` : `\\lfloor ${shown} \\rfloor`;
+  const why = `${kind ? 'Up means to the right' : 'Down means to the left'} on the number line, also for negative numbers.`;
+  return length(`What is ${f(line)}?`, right, without([whole + 1 - kind, -right || 0, right - 1, right + 1], right), why);
+}
+
+function setChain(rng) {
+  const [a, b, c, d, x] = [rng.int(2, 5), nonzero(rng, -6, 6), rng.int(2, 5), nonzero(rng, -6, 6), rng.int(-3, 5)];
+  const [first, second] = [(v) => a * v + b, (v) => c * v + d];
+  const isSwapped = rng.int(0, 1);
+  const [one, two, names] = isSwapped ? [second, first, 'gf'] : [first, second, 'fg'];
+  const [middle, right, other] = [one(x), two(one(x)), one(two(x))];
+  const ask = `${f(`f(x) = ${poly([a, b])}`)} and ${f(`g(x) = ${poly([c, d])}`)}. What is ${f(`(${names[1]} \\circ ${names[0]})(${x})`)}?`;
+  const near = without([other, first(x) + second(x), first(x) * second(x) || 0, middle, right + 1], right);
+  const why = `The one next to the number is done first: ${f(`${names[0]}(${x}) = ${middle}`)}, and then ${f(`${names[1]}(${middle}) = ${right}`)}.`;
+  return length(ask, right, near, why);
+}
+
+function setSteps(rng) {
+  const letters = ['a', 'b', 'c'];
+  const ends = rng.shuffled(letters);
+  const goals = letters.map(() => rng.pick(['x', 'y', 'z']));
+  if (new Set(goals).size === 1) goals[0] = goals[0] === 'x' ? 'y' : 'x';
+  const numbered = (values) => ONE_TO_THREE.map((k, i) => [k, values[i]]);
+  const values = ends.map((v) => goals[letters.indexOf(v)]);
+  const [first, second, right] = [numbered(ends), letters.map((v, i) => [v, goals[i]]), numbered(values)];
+  const isNew = (list) => uniqueBy(list, pairsTex).filter((w) => pairsTex(w) !== pairsTex(right));
+  const wrong = isNew([numbered(goals), numbered([values[1], values[2], values[0]]), numbered([...values].reverse())]);
+  // prettier-ignore
+  const other = [[1, 'x'], [2, 'y'], [3, 'z'], [1, 'y'], [2, 'z'], [3, 'x']].map(([at, y]) => right.map(([k, v]) => [k, k === at ? y : v]));
+  return {
+    prompt: `${f(`f = ${pairsTex(first)}`)} and ${f(`g = ${pairsTex(second)}`)}. What is ${f('g \\circ f')}? Write down its pairs.`,
+    right: f(pairsTex(right)),
+    accept: [`{${right.map(([a, b]) => `(${a}, ${b})`).join(', ')}}`],
+    match: 'math',
+    wrong: wrong.map((w) => f(pairsTex(w))),
+    more: isNew(other)
+      .filter((w) => !wrong.some((x) => pairsTex(x) === pairsTex(w)))
+      .map((w) => f(pairsTex(w))),
+    why: `Walk on from where the first arrow ends. For example, 1 goes to ${f(ends[0])}, and from there to ${f(values[0])}.`,
+  };
+}
+
+function setShift(rng) {
+  const n = rng.pick([7, 10, 12, 24, 26]);
+  const [k, x] = [rng.int(2, n - 1), rng.int(0, n - 1)];
+  const y = (x + k) % n;
+  if (rng.int(0, 1)) {
+    const near = without([x + k, (y + 1) % n, abs(x - k), mod(y - 1, n)], y);
+    return length(`What is ${f(`(${x} + ${k}) \\bmod ${n}`)}?`, y, near, `Divide ${x + k} by ${n}, and take the rest.`);
+  }
+  const start = `${f(`f(x) = (x + ${k}) \\bmod ${n}`)} moves the numbers from 0 to ${n - 1} in a circle.`;
+  const near = without([(y + k) % n, abs(y - k), y, (x + 1) % n, mod(x - 1, n)], x);
+  const why = `Go back by ${k}, and start again at the end if you fall below 0. Check it: ${f(`(${x} + ${k}) \\bmod ${n} = ${y}`)}.`;
+  return length(`${start} What is ${f(`f^{-1}(${y})`)}?`, x, near, why);
+}
+
+/** All the pairs that you get by walking on, too. */
+function reachable(pairs) {
+  let now = pairs;
+  for (;;) {
+    const all = now;
+    const found = all.flatMap(([a, b]) => all.filter(([c]) => c === b).map(([, d]) => [a, d]));
+    now = uniqueBy([...all, ...found], String);
+    if (now.length === all.length) return now;
+  }
+}
+
+const RELATION_TESTS = [
+  ['reflexive', (r) => ONE_TO_THREE.every((x) => hasPair(r, [x, x])), 'Each of 1, 2 and 3 needs a pair with itself.'],
+  ['symmetric', (r) => r.every(([a, b]) => hasPair(r, [b, a])), 'Each pair needs its mirror image.'],
+  ['transitive', (r) => reachable(r).length === r.length, 'Two pairs in a row always need the shortcut.'],
+  ['antisymmetric', (r) => r.every(([a, b]) => a === b || !hasPair(r, [b, a])), 'No pair of two different numbers may come with its mirror image.'],
+];
+
+function setProperty(rng) {
+  const [name, test, why] = rng.pick(RELATION_TESTS);
+  const [good, bad] = [[], []];
+  while (!good.length || bad.length < 3) {
+    const hasLoops = rng.int(0, 1) === 1;
+    const isTaken = ([a, b]) => (hasLoops && a === b) || (rng.int(0, 2) === 0 && (a !== b || !hasLoops));
+    const links = ONE_TO_THREE.flatMap((a) => ONE_TO_THREE.map((b) => [a, b])).filter(isTaken);
+    const where = test(links) ? good : bad;
+    if (links.length >= 2 && links.length <= 5 && !where.includes(pairsTex(links))) where.push(pairsTex(links));
+  }
+  return { prompt: `Which relation on ${f(setTex(ONE_TO_THREE))} is ${name}?`, right: f(good[0]), wrong: bad.slice(0, 3).map(f), why };
+}
+
+function setMissing(rng) {
+  const [a, b, c, d] = rng.shuffled([1, 2, 3, 4]);
+  const links = byText([
+    [a, b],
+    [b, c],
+    [d, c],
+  ]);
+  const [ask, right] = [`Which pair do you have to add to make ${f(pairsTex(links))} transitive?`, `(${a}, ${c})`];
+  const wrong = [`(${c}, ${a})`, `(${a}, ${d})`, `(${b}, ${d})`, `(${b}, ${a})`].map(f);
+  const why = `${f(`(${a}, ${b})`)} and ${f(`(${b}, ${c})`)} are two steps in a row, so you need the shortcut. No other two pairs follow each other.`;
+  return { prompt: ask, right: f(right), accept: [right], match: 'math', wrong, why };
+}
+
+function setClass(rng) {
+  const [m, n] = [rng.int(3, 7), rng.int(18, 30)];
+  const a = rng.int(1, m - 1) + m * rng.int(0, 1);
+  const rest = a % m;
+  const second = rest > 2 ? inSteps(rest, n, rest) : inSteps(rest + 1, n, m);
+  const wrong = [inSteps(m, n, m), second, inSteps(rest + m, n, m), inSteps((rest + 1) % m || m, n, m)];
+  const why = `They all leave the rest ${rest} when you divide by ${m}. So start at ${rest}, and go on in steps of ${m}.`;
+  return setOf(`Which whole numbers from 1 to ${n} are congruent to ${a} modulo ${m}?`, inSteps(rest, n, m), wrong, why);
+}
+
+function setCongruent(rng) {
+  const [m, a] = [rng.int(3, 12), rng.int(10, 40)];
+  const good = a + m * rng.pick([-2, -1, 1, 2, 3]);
+  const gaps = rng.shuffled(range(1 - m, m - 1).filter((d) => d)).slice(0, 3);
+  const line = (b) => f(`${a} \\equiv ${b} \\pmod{${m}}`);
+  const [low, high] = [Math.min(a, good), Math.max(a, good)];
+  return {
+    prompt: 'Which one is true?',
+    right: line(good),
+    wrong: gaps.map((d) => line(good + d)),
+    why: `The difference has to be divisible by ${m}: ${f(`${high} - ${inBrackets(low)} = ${high - low}`)}.`,
+  };
+}
+
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+function setWeekday(rng) {
+  const [start, n] = [rng.int(0, 6), rng.int(20, 200)];
+  const right = WEEKDAYS[(start + n) % 7];
+  const wrong = rng.shuffled(WEEKDAYS.filter((d) => d !== right)).slice(0, 3);
+  const rest = `${n % 7} day${n % 7 === 1 ? '' : 's'}`;
+  return {
+    prompt: `Today is ${WEEKDAYS[start]}. Which day of the week is it in ${n} days?`,
+    right,
+    accept: [right, right.slice(0, 3)],
+    wrong,
+    why: `Only the rest after dividing by 7 counts: ${f(`${n} = ${Math.floor(n / 7)} ${DOT} 7 + ${n % 7}`)}. So go on by ${rest}.`,
+  };
+}
+
+function setClasses(rng) {
+  const [kind, n] = [rng.int(0, 2), rng.int(4, 12)];
+  if (kind === 0) {
+    const ask = `On the whole numbers from ${f(-n)} to ${f(n)}, two numbers count as the same if they have the same square. How many classes are there?`;
+    const why = `0 is alone, and each of the numbers from 1 to ${n} shares a class with its opposite.`;
+    return length(ask, n + 1, without([n, 2 * n + 1, 2 * n, n + 2], n + 1), why);
+  }
+  if (kind === 1) {
+    const ask = `On all the whole numbers, two numbers count as the same if their difference is divisible by ${n}. How many classes are there?`;
+    return length(ask, n, without([n - 1, n + 1, 2 * n, 2], n), `There's one class for each rest: 0, 1, 2 and so on up to ${n - 1}.`);
+  }
+  const digits = rng.int(2, 5);
+  const start = `On the whole numbers from 1 to ${10 ** digits - 1}, two numbers count as the same if they have equally many digits.`;
+  const why = `There's one class for each number of digits, from 1 to ${digits}.`;
+  return length(`${start} How many classes are there?`, digits, without([digits + 1, digits - 1, 9, 10], digits), why);
+}
+
+function setClosure(rng) {
+  const isCircle = rng.int(0, 1) === 1;
+  let n = rng.int(3, 7);
+  if (isCircle) n = rng.int(3, 5);
+  const names = [...'abcdfgh'].slice(0, n);
+  const links = names.slice(1).map((b, i) => [names[i], b]);
+  if (isCircle) links.push([names.at(-1), names[0]]);
+  const right = isCircle ? n * n : (n * (n - 1)) / 2;
+  const why = isCircle
+    ? `You can get everywhere from everywhere, also back to the start: ${f(`${n} ${DOT} ${n} = ${right}`)}.`
+    : `Each letter leads to all the later ones: ${f(
+        `${range(1, n - 1)
+          .reverse()
+          .join(' + ')} = ${right}`,
+      )}.`;
+  const near = without([links.length, n * n - n, (n * (n - 1)) / 2, n * n, right + 1], right);
+  return length(`How many pairs does the transitive closure of ${f(pairsTex(links))} have?`, right, near, why);
+}
+
+function setOrder(rng) {
+  const names = rng.shuffled(['a', 'b', 'c', 'd', 'f']);
+  // prettier-ignore
+  const links = rng.pick([['01', '13', '23', '34'], ['02', '12', '23', '24'], ['01', '02', '13', '24'], ['03', '13', '24', '34']]).map((p) => [...p].map((i) => names[i]));
+  const fits = (order) => links.every(([a, b]) => order.indexOf(a) < order.indexOf(b));
+  const row = (order) => f(order.join(', '));
+  const wrong = [];
+  while (wrong.length < 3) {
+    const order = rng.shuffled(names);
+    if (!fits(order) && !wrong.includes(row(order))) wrong.push(row(order));
+  }
+  const said = byText(links).map(([a, b]) => `${f(a)} before ${f(b)}`);
+  const why = 'Check each rule one after the other. A single broken one is enough to throw an order out.';
+  return { prompt: `These have to be done in the right order: ${said.join(', ')}. Which order works?`, right: row(names), wrong, why };
+}
+
+function setHasse(rng) {
+  const divisors = divisorsOf(rng.pick([6, 8, 10, 12, 15, 16, 18, 20, 24, 27, 28, 30, 32, 42]));
+  const isBelow = (a, b) => a < b && b % a === 0;
+  const below = divisors.flatMap((a) => divisors.filter((b) => isBelow(a, b)).map((b) => [a, b]));
+  const right = below.filter(([a, b]) => !divisors.some((c) => isBelow(a, c) && isBelow(c, b))).length;
+  const ask = `"Divides" is an order on ${f(setTex(divisors))}. How many lines does its Hasse diagram have?`;
+  const near = without([below.length, divisors.length, right + 1, right - 1, below.length + divisors.length], right);
+  const why = "Draw a line only if nothing lies between the two numbers. That's when the larger one is a prime number times the smaller one.";
+  return length(ask, right, near, why);
+}
+
+function setList(rng) {
+  const [kind, k] = [rng.int(0, 2), rng.int(6, 60)];
+  const start = `The list ${f('0, 1, -1, 2, -2, 3, -3, \\ldots')} has all the whole numbers. The 0 is at place 0.`;
+  if (kind === 0) {
+    const why = `The positive numbers have the odd places: 1 is at 1, 2 is at 3, and ${k} is at ${f(`2 ${DOT} ${k} - 1`)}.`;
+    return length(`${start} At which place is ${f(k)}?`, 2 * k - 1, without([2 * k, 2 * k + 1, k, 2 * k - 2], 2 * k - 1), why);
+  }
+  if (kind === 1) {
+    const why = `The negative numbers have the even places: ${f(-1)} is at 2, ${f(-2)} is at 4, and ${f(-k)} is at ${f(`2 ${DOT} ${k}`)}.`;
+    return length(`${start} At which place is ${f(-k)}?`, 2 * k, without([2 * k - 1, 2 * k + 1, k, -2 * k], 2 * k), why);
+  }
+  const right = k % 2 ? (k + 1) / 2 : -k / 2;
+  const why = `${k} is ${k % 2 ? 'odd, so the number is positive' : 'even, so the number is negative'}.`;
+  return length(`${start} Which number is at place ${k}?`, right, without([-right, k, right + 1, right - 1], right), why);
+}
+
+function setDiagonal(rng) {
+  const rows = upTo(4, () => upTo(4, () => rng.pick([0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9])));
+  const digits = (ds) => `0.${ds.join('')}`;
+  const flip = (ds) => ds.map((d) => (d === 4 ? 5 : 4));
+  const diagonal = rows.map((r, i) => r[i]);
+  const right = flip(diagonal);
+  const wrong = [diagonal, flip(rows[0]), flip(rows.map((r) => r[0])), flip(rows.map((r, i) => r[3 - i]))];
+  const others = without(wrong.map(digits), digits(right));
+  const shown = rows.map((r) => f(digits(r)));
+  const start = `A list of numbers starts with ${shown.slice(0, 3).join(', ')} and ${shown[3]}.`;
+  const ask = `${start} Build a new number from the diagonal: a 4 becomes a 5, and everything else becomes a 4. How does it start?`;
+  const more = right.map((_, i) => digits(right.map((d, j) => (i === j ? 9 - d : d)))).filter((w) => !others.includes(w));
+  return {
+    prompt: ask,
+    right: f(digits(right)),
+    accept: [digits(right)],
+    match: 'math',
+    wrong: others.map(f),
+    more: more.map(f),
+    why: `The diagonal is ${diagonal.join(', ')}: the first digit of the first number, the second digit of the second one, and so on.`,
+  };
+}
+
+const COUNTABLE = [
+  'the whole numbers',
+  'the fractions',
+  'the even numbers',
+  'all the texts that can be written with 26 letters',
+  'all pairs of whole numbers',
+  'the prime numbers',
+  'all the computer programs',
+  'the multiples of 1000',
+];
+const UNCOUNTABLE = [
+  'the real numbers',
+  'the real numbers between 0 and 1',
+  'all the subsets of the natural numbers',
+  'all the endless rows of 0 and 1',
+  "the numbers that aren't fractions",
+  'the points of a plane',
+];
+
+function setCountable(rng) {
+  const [word, one, three, why] = rng.int(0, 1)
+    ? ['uncountable', UNCOUNTABLE, COUNTABLE, 'No list can hold all of them, not even an endless one. The other three fit into a list.']
+    : ['countable', COUNTABLE, UNCOUNTABLE, 'You can put them in a list so that each one comes up at some point. For the other three, no list is enough.'];
+  return { prompt: `Which of these sets is ${word}?`, right: rng.pick(one), wrong: rng.shuffled(three).slice(0, 3), why };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -11369,6 +11991,38 @@ export const KINDS = Object.freeze({
   'log-subtract': kind('logic', 'Induction and invariants', 'entry', logSubtract),
   'log-reach': kind('logic', 'Induction and invariants', 'intermediate', logReach, false),
   'log-wipe': kind('logic', 'Induction and invariants', 'advanced', logWipe),
+  'set-members': kind('sets', 'Sets', 'entry', setMembers),
+  'set-size': kind('sets', 'Sets', 'entry', setSize),
+  'set-subsets': kind('sets', 'Sets', 'entry', setSubsets),
+  'set-combine': kind('sets', 'Sets', 'entry', setCombine),
+  'set-outside': kind('sets', 'Sets', 'intermediate', setOutside),
+  'set-same': kind('sets', 'Sets', 'intermediate', setSame, false),
+  'set-true': kind('sets', 'Sets', 'entry', setTrue, false),
+  'set-union': kind('sets', 'Counting with sets', 'entry', setUnion),
+  'set-neither': kind('sets', 'Counting with sets', 'entry', setNeither),
+  'set-divisible': kind('sets', 'Counting with sets', 'intermediate', setDivisible),
+  'set-three': kind('sets', 'Counting with sets', 'intermediate', setThree),
+  'set-product': kind('sets', 'Counting with sets', 'entry', setProduct),
+  'set-functions': kind('sets', 'Counting with sets', 'intermediate', setFunctions),
+  'set-arrows': kind('sets', 'Functions', 'entry', setArrows, false),
+  'set-kind': kind('sets', 'Functions', 'intermediate', setKind, false),
+  'set-image': kind('sets', 'Functions', 'entry', setImage),
+  'set-round': kind('sets', 'Functions', 'entry', setRound),
+  'set-chain': kind('sets', 'Functions', 'entry', setChain),
+  'set-steps': kind('sets', 'Functions', 'intermediate', setSteps),
+  'set-shift': kind('sets', 'Functions', 'intermediate', setShift),
+  'set-property': kind('sets', 'Relations', 'intermediate', setProperty, false),
+  'set-missing': kind('sets', 'Relations', 'intermediate', setMissing),
+  'set-class': kind('sets', 'Relations', 'entry', setClass),
+  'set-congruent': kind('sets', 'Relations', 'entry', setCongruent, false),
+  'set-weekday': kind('sets', 'Relations', 'entry', setWeekday),
+  'set-classes': kind('sets', 'Relations', 'intermediate', setClasses),
+  'set-closure': kind('sets', 'Relations', 'advanced', setClosure),
+  'set-order': kind('sets', 'Relations', 'intermediate', setOrder, false),
+  'set-hasse': kind('sets', 'Relations', 'advanced', setHasse),
+  'set-list': kind('sets', 'Endless sets', 'intermediate', setList),
+  'set-diagonal': kind('sets', 'Endless sets', 'advanced', setDiagonal),
+  'set-countable': kind('sets', 'Endless sets', 'intermediate', setCountable, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
