@@ -8,6 +8,7 @@
 import { MathError } from '../core/errors.js';
 import { compileReal, evalf, mul, num } from '../core/math/expr.js';
 import { parseGraph } from '../core/math/graph.js';
+import { heights, shareOf } from '../core/math/spread.js';
 import { onlyThese } from '../core/math/algebra.js';
 import { createRng } from '../core/random.js';
 import { h, mount } from './dom.js';
@@ -81,7 +82,7 @@ function prepare(graph) {
   let series = 0;
   return graph.items.map((item) => {
     const out = { ...item };
-    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width', 'chance', 'luck']) if (item[key]) out[key] = go(item[key]);
+    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width', 'chance', 'luck', 'of', 'part']) if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
     const isPlain = ['slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
@@ -679,6 +680,32 @@ class Drawing {
     });
   }
 
+  /** A distribution: a bar for each number that can come up, one wide, or a bell curve. Only the part from `from` to `to` is filled. */
+  spread(item) {
+    const { scale } = this;
+    const numbers = this.of(item.of);
+    const [low, high] = item.part ? this.of(item.part) : [-Infinity, Infinity];
+    if (!allFinite(numbers) || Number.isNaN(low) || Number.isNaN(high)) return;
+    const height = heights(item.name, numbers);
+    if (item.name === 'bell') {
+      const [from, to] = [Math.max(low, scale.x[0]), Math.min(high, scale.x[1])];
+      if (item.part && from < to) {
+        const top = sample(scale, height, from, to).flat();
+        this.fill(item, `${path(scale, [[from, 0], ...top, [to, 0]])}Z`);
+      }
+      this.stroke(item, sample(scale, height, ...scale.x).map((run) => path(scale, run)).join('')); // prettier-ignore
+      return;
+    }
+    const last = Math.min(Math.ceil(scale.x[1]), 1000);
+    for (let k = Math.max(0, Math.floor(scale.x[0])); k <= last; k += 1) {
+      const y = height(k);
+      if (!(y > 0)) continue;
+      const bar = path(scale, [[k - 0.5, 0], [k - 0.5, y], [k + 0.5, y], [k + 0.5, 0]]); // prettier-ignore
+      if (k >= low - 1e-9 && k <= high + 1e-9) this.fill(item, `${bar}Z`);
+      this.stroke(item, bar);
+    }
+  }
+
   /** The share of hits after 1, 2, 3 and more tries. The same number for the luck always gives the same line. */
   tries(item) {
     const chance = item.chance(this.env);
@@ -768,7 +795,9 @@ export function graphView(text) {
   const items = prepare(graph);
   const id = `graph-${(made += 1)}`;
   const drags = items.filter((i) => i.kind === 'drag');
-  const shows = items.filter((i) => i.kind === 'show');
+  const shows = items
+    .filter((i) => i.kind === 'show' || (i.kind === 'spread' && i.part && i.label))
+    .map((i) => (i.kind === 'show' ? i : { label: i.label, value: (env) => shareOf(i.name, ...[i.of, i.part].map((fs) => fs.map((f) => f(env)))) }));
   const start = () => ({
     sliders: Object.fromEntries(graph.sliders.map((v) => [v.name, v.value])),
     places: Object.fromEntries(drags.map((d) => [d.name, d.at.map((f) => f({}))])),

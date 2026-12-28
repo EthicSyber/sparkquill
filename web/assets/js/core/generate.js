@@ -6666,6 +6666,292 @@ function chaAverage(rng) {
   return whole(ask, `\\sigma = ${one}`, m, without([one, root, one * root, 2 * m], m), why);
 }
 
+/** Tries and the chance p in tenths, where the standard deviation of the hits is whole. */
+// prettier-ignore
+const STEADY = [[16, 5], [36, 5], [64, 5], [100, 5], [144, 5], [196, 5], [400, 5], [25, 2], [100, 2], [225, 2], [400, 2], [25, 8], [100, 8], [225, 8], [400, 8], [100, 1], [400, 1], [900, 1], [100, 9], [400, 9], [900, 9]];
+/** How much of a bell lies to the left of z, in parts of 10000. The z counts tenths. */
+// prettier-ignore
+const LEFT_OF = [[5, 6915], [8, 7881], [10, 8413], [12, 8849], [15, 9332], [18, 9641], [20, 9772], [25, 9938]];
+/** z in hundredths, and how many percent are to the left of it. */
+// prettier-ignore
+const BORDERS = [[52, 70], [84, 80], [128, 90], [164, 95]];
+// prettier-ignore
+const HITS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5]];
+const tenths = (n) => parts(n, 10);
+
+function disRest(rng) {
+  const [a, b, c, hidden] = [rng.int(1, 3), rng.int(1, 3), rng.int(1, 2), rng.int(0, 3)];
+  const rest = 10 - a - b - c;
+  const values = [0, 1, 2, 3].filter((v) => v !== hidden);
+  const each = [a, b, c].map((p, i) => `P(${values[i]}) = ${tenths(p)}`);
+  const why = `All four chances add up to 1: ${f(`1 - ${[a, b, c].map(tenths).join(' - ')} = ${tenths(rest)}`)}.`;
+  const near = [10 - rest, a, b + c, a + b];
+  return inParts(`X can be 0, 1, 2 or 3. What's the chance that X is ${hidden}?`, said(...each), rest, 10, near, why);
+}
+
+function disMost(rng) {
+  const [a, b, c, k] = [rng.int(1, 3), rng.int(1, 3), rng.int(1, 3), rng.int(1, 2)];
+  const isLeast = rng.int(0, 1) === 1;
+  const chances = [a, b, c, 10 - a - b - c];
+  const counted = [0, 1, 2, 3].filter((v) => (isLeast ? v >= k : v <= k));
+  const good = counted.map((v) => chances[v]);
+  const right = sum(good);
+  const each = chances.map((p, v) => `P(${v}) = ${tenths(p)}`);
+  const added = `${good.map(tenths).join(' + ')} = ${tenths(right)}`;
+  const why = `The values ${counted.slice(0, -1).join(', ')} and ${counted.at(-1)} count: ${f(added)}.`;
+  const ask = `X can be 0, 1, 2 or 3. What's the chance that X is at ${isLeast ? 'least' : 'most'} ${k}?`;
+  const near = [10 - right, chances[k], right - chances[k], 10 - right + chances[k]];
+  return inParts(ask, said(...each), right, 10, near, why);
+}
+
+/** 0.05, 0.3 or 1.25, from 5, 30 or 125. */
+function hundredths(n) {
+  const digits = String(abs(n) % 100)
+    .padStart(2, '0')
+    .replace(/0+$/, '');
+  return `${n < 0 ? '-' : ''}${div(abs(n), 100)}${digits ? `.${digits}` : ''}`;
+}
+
+function disBetween(rng) {
+  const [a, more, low, wide] = [rng.int(5, 50), rng.int(10, 45), rng.int(2, 9), rng.int(2, 5)];
+  const [b, high] = [a + more, low + wide];
+  const [upper, lower, right] = [b, a, more].map(hundredths);
+  const why = `Take everything up to ${high}, and remove everything up to ${low}: ${f(`${upper} - ${lower} = ${right}`)}.`;
+  const ask = `X is a whole number. What's the chance that X is from ${low + 1} to ${high}?`;
+  const near = [a + b, 100 - more, 100 - b, 100 - a, more + 10, more - 5].filter((w) => w > 0 && w < 100);
+  const tex = said(`P(X \\le ${low}) = ${lower}`, `P(X \\le ${high}) = ${upper}`);
+  return math(ask, tex, right, right, without(near, more).map(hundredths), why);
+}
+
+function disExact(rng) {
+  const [a, b] = rng.pick(HITS);
+  const n = rng.int(3, 4);
+  const k = rng.int(1, n - 1);
+  const [miss, ways, below] = [b - a, choose(n, k), b ** n];
+  const one = a ** k * miss ** (n - k);
+  const good = ways * one;
+  const steps = `${binom(n, k)} ${DOT} (${over(a, b)})^${k} ${DOT} (${over(miss, b)})^${n - k} = ${ways} ${DOT} ${over(one, below)} = ${over(good, below)}`;
+  // prettier-ignore
+  const near = [[one, below], [a ** k, b ** k], [ways * a ** (n - k) * miss ** k, below], [k, n], [k * a, n * b]];
+  const ask = `You try ${n} times, and each try is a hit with this chance. What's the chance of exactly ${k} ${k === 1 ? 'hit' : 'hits'}?`;
+  const why = `The number of ways, times the hits, times the misses: ${f(steps)}.${reduced(good, below)}`;
+  return chanceIs(ask, `p = ${over(a, b)}`, good, below, near, why);
+}
+
+function disFew(rng) {
+  const [a, b] = rng.pick(HITS);
+  const n = rng.int(3, 4);
+  const [miss, below] = [b - a, b ** n];
+  const [none, one] = [miss ** n, n * a * miss ** (n - 1)];
+  const good = none + one;
+  const sum = `${over(none, below)} + ${over(one, below)} = ${over(good, below)}`;
+  const why = `No hit, or exactly one: ${f(sum)}.${reduced(good, below)}`;
+  const ask = `You try ${n} times, and each try is a hit with this chance. What's the chance of at most 1 hit?`;
+  // prettier-ignore
+  const near = [[one, below], [none, below], [below - good, below], [none + one / n, below]];
+  return chanceIs(ask, `p = ${over(a, b)}`, good, below, near, why);
+}
+
+function disSd(rng) {
+  const [n, p] = rng.pick(STEADY);
+  const square = (n * p * (10 - p)) / 100;
+  const right = Math.sqrt(square);
+  const root = `\\sqrt{${n} ${DOT} ${tenths(p)} ${DOT} ${tenths(10 - p)}} = \\sqrt{${square}} = ${right}`;
+  const why = `It's the root of the tries times the chance of a hit times the chance of a miss: ${f(root)}.`;
+  const near = without([square, div(n * p, 10), right * 2, Math.sqrt(n)], right);
+  return whole("You count the hits. What's the standard deviation of their number?", said(`n = ${n}`, `p = ${tenths(p)}`), right, near, why);
+}
+
+function disFind(rng) {
+  const [a, b] = rng.pick(HITS);
+  const k = rng.int(2, 12);
+  const [n, hits] = [b * k, a * k];
+  const why = `The expected number of hits is the number of tries times ${f('p')}, so divide: ${f(over(hits, n))}.${reduced(hits, n)}`;
+  // prettier-ignore
+  const near = [[n - hits, n], [1, hits], [1, n], [hits, n + hits]];
+  const ask = "You expect this many hits in this many tries. What's the chance of a hit in one try?";
+  return chanceIs(ask, said(countOf(hits, 'hits'), countOf(n, 'tries')), hits, n, near, why);
+}
+
+function disTry(rng) {
+  const [a, b] = rng.pick(HITS);
+  const k = rng.int(2, 4);
+  const miss = b - a;
+  const [good, below] = [miss ** (k - 1) * a, b ** k];
+  const misses = k > 2 ? `(${over(miss, b)})^${k - 1}` : over(miss, b);
+  const before = k === 2 ? 'One miss' : `${k - 1} misses`;
+  const why = `${before}, and then a hit: ${f(`${misses} ${DOT} ${over(a, b)} = ${over(good, below)}`)}.${reduced(good, below)}`;
+  const ask = `You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try ${k}?`;
+  // prettier-ignore
+  const near = [[k * good, below], [a ** (k - 1) * miss, below], [below - miss ** k, below], [miss ** k, below], [a, b]];
+  return chanceIs(ask, `p = ${over(a, b)}`, good, below, near, why);
+}
+
+function disBy(rng) {
+  const [a, b] = rng.pick(HITS);
+  const k = rng.int(2, 3);
+  const [miss, below] = [(b - a) ** k, b ** k];
+  const never = over(miss, below);
+  const why = `${k === 2 ? 'Both' : 'All 3'} tries miss with the chance ${f(never)}. The rest is ${f(`1 - ${never} = ${over(below - miss, below)}`)}.`;
+  const ask = `You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most ${k} tries?`;
+  // prettier-ignore
+  const near = [[miss, below], [a ** k, below], [k * a, k * b], [(b - a) ** (k - 1) * a, below]];
+  return chanceIs(ask, `p = ${over(a, b)}`, below - miss, below, near, why);
+}
+
+function disWait(rng) {
+  // prettier-ignore
+  const [p, right] = rng.pick([[1, 100], [2, 50], [4, 25], [5, 20], [10, 10], [20, 5], [25, 4], [50, 2]]);
+  const done = rng.pick([0, 0, 3, 5, 8, 12]);
+  const ask = done
+    ? `You've had ${done} misses in a row. How many more tries do you need on average until the first hit?`
+    : 'How many tries do you need on average until the first hit?';
+  const start = done ? "The misses so far don't change anything. " : '';
+  const why = `${start}On average it takes 1 divided by the chance: ${f(`1 : ${hundredths(p)} = ${right}`)}.`;
+  const near = without([p, right - done, right + done, right * 2, Math.max(1, div(right, 2))], right);
+  return whole(ask, `p = ${hundredths(p)}`, right, near, why);
+}
+
+function disRate(rng) {
+  const [unit, each, k] = [rng.pick([10, 15, 20, 30]), rng.int(2, 9), rng.int(2, 6)];
+  const right = each * k;
+  const why = `That's ${k} times as long, so expect ${k} times as many: ${f(`${k} ${DOT} ${each} = ${right}`)}.`;
+  const ask = `A web page gets ${each} visits in ${unit} minutes on average. How many do you expect in this time?`;
+  const near = without([each + k, each, div(unit * k, each), each * unit], right);
+  return whole(ask, countOf(unit * k, 'minutes'), right, near, why);
+}
+
+function disEvents(rng) {
+  const root = rng.int(2, 12);
+  const mean = root * root;
+  const why = `For a Poisson distribution, the variance is the same as the mean, so take the root: ${f(`\\sqrt{${mean}} = ${root}`)}.`;
+  const ask = "The number of events follows a Poisson distribution with this mean. What's its standard deviation?";
+  return whole(ask, `\\mu = ${mean}`, root, without([mean, div(mean, 2), 2 * root, root * mean], root), why);
+}
+
+function disFlat(rng) {
+  const [a, wide] = [rng.int(0, 10), rng.int(4, 12)];
+  const low = rng.int(0, wide - 2);
+  const size = rng.int(1, wide - low - 1);
+  const [b, c, d] = [a + wide, a + low, a + low + size];
+  const why = `The part is ${size} wide, and everything together is ${wide} wide: ${f(over(size, wide))}.${reduced(size, wide)}`;
+  // prettier-ignore
+  const near = [[size + 1, wide + 1], [wide - size, wide], [size, b], [1, wide], [c, d]];
+  const ask = `X can be any number between ${a} and ${b}, and all places are alike. What's this chance?`;
+  return chanceIs(ask, `P(${c} < X < ${d})`, size, wide, near, why);
+}
+
+function disHeight(rng) {
+  const [a, wide] = [rng.int(0, 12), rng.int(3, 15)];
+  const why = `The area is 1, and it's ${wide} wide: ${f(`1 : ${wide} = ${over(1, wide)}`)}.`;
+  // prettier-ignore
+  const near = [[1, a + wide], [1, 2 * a + wide], [2, wide], [1, wide + 1], [1, wide - 1]];
+  const ask = 'X can be any number between these two, and all places are alike. How high is the density?';
+  return chanceIs(ask, `${a} < X < ${a + wide}`, 1, wide, near, why);
+}
+
+function disFalling(rng) {
+  const wide = rng.pick([4, 5, 6, 8, 10]);
+  const c = rng.int(1, wide - 1);
+  const part = wide - c;
+  const [good, below] = [part * part, wide * wide];
+  const small = f(`(${over(part, wide)})^2 = ${over(good, below)}`);
+  const why = `It's a small triangle, ${part} wide out of ${wide} and lower by the same factor: ${small}.${reduced(good, below)}`;
+  // prettier-ignore
+  const near = [[part, wide], [c, wide], [below - good, below], [c * c, below]];
+  const ask = `A density falls in a straight line from 0 to ${wide}, where it reaches 0. What's this chance?`;
+  return chanceIs(ask, `P(X > ${c})`, good, below, near, why);
+}
+
+function disRule(rng) {
+  const [m, sd, k, side] = [rng.int(8, 40) * 5, rng.int(2, 9), rng.int(1, 2), rng.int(0, 2)];
+  const inside = k === 1 ? 680 : 950;
+  const half = (1000 - inside) / 2;
+  const [low, high] = [m - k * sd, m + k * sd];
+  const tex = [`P(${low} < X < ${high})`, `P(X > ${high})`, `P(X < ${high})`][side];
+  const right = [inside, half, 1000 - half][side];
+  const start = `${tenths(inside)}% lie within ${k === 1 ? 'one standard deviation' : 'two standard deviations'} of the mean.`;
+  const why = [
+    start,
+    `${start} The rest is split between both sides, so ${tenths(half)}% are above.`,
+    `${start} Above that are ${tenths(half)}%, and everything else is below.`,
+  ][side];
+  const ask = `X follows a bell curve with the mean ${m} and the standard deviation ${sd}. How many percent is this chance? Use the rule 68, 95, 99.7.`;
+  return inParts(ask, tex, right, 10, [680, 950, 160, 25, 840, 975, 320], why);
+}
+
+function disBorder(rng) {
+  const [z, percent] = rng.pick(BORDERS);
+  const [m, quarters, isLow] = [rng.int(2, 9) * 100, rng.int(1, 4), rng.int(0, 1) === 1];
+  const [sd, step] = [25 * quarters, (z * quarters) / 4];
+  const right = isLow ? m - step : m + step;
+  const share = isLow ? 100 - percent : percent;
+  const size = hundredths(z);
+  const start = isLow ? `By symmetry, ${f(`z = -${size}`)} has ${share}% to its left. ` : '';
+  const why = `${start}Go from the mean by ${size} standard deviations: ${f(`${m} ${isLow ? '-' : '+'} ${size} ${DOT} ${sd} = ${right}`)}.`;
+  const ask = `To the left of ${f(`z = ${size}`)} is ${percent}% of a bell curve. Which value of X has ${share}% below it?`;
+  const near = without([2 * m - right, m + sd, m - sd, m + percent, m], right);
+  return whole(ask, said(`\\mu = ${m}`, `\\sigma = ${sd}`), right, near, why);
+}
+
+const tenThousandths = (n) => `0.${String(n).padStart(4, '0')}`;
+
+function disAreas(rng) {
+  const [z, left] = rng.pick(LEFT_OF);
+  const side = rng.int(0, 2);
+  const [size, rest] = [tenths(z), 10000 - left];
+  const right = [rest, rest, left - rest][side];
+  const tex = [`P(Z > ${size})`, `P(Z < -${size})`, `P(-${size} < Z < ${size})`][side];
+  const one = f(`1 - ${tenThousandths(left)} = ${tenThousandths(rest)}`);
+  const both = f(`${tenThousandths(left)} - ${tenThousandths(rest)} = ${tenThousandths(right)}`);
+  const why = [
+    `Everything that isn't to the left: ${one}.`,
+    `By symmetry, it's as much as to the right of ${size}: ${one}.`,
+    `To the left of ${f(`-${size}`)} is ${one}, so between them is ${both}.`,
+  ][side];
+  const near = without([left, rest, left - rest, 5000 - rest, 2 * rest, div(rest, 2), div(left, 2)], right);
+  const ask = "Z follows the standard bell curve. You know the first chance. What's the second one?";
+  const answer = tenThousandths(right);
+  return math(ask, said(`P(Z < ${size}) = ${tenThousandths(left)}`, `${tex} = {?}`), answer, answer, near.map(tenThousandths), why);
+}
+
+function disTotal(rng) {
+  const [root, sd, m] = [rng.int(2, 7), rng.int(2, 9), rng.int(4, 20) * 5];
+  const [n, right] = [root * root, root * sd];
+  const why = `Variances add, so the standard deviation grows with the root of ${n}: ${f(`${root} ${DOT} ${sd} = ${right}`)}.`;
+  const ask = `A box holds ${n} parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all ${n} together?`;
+  const near = without([n * sd, sd, right * sd, n * m, root * m], right);
+  return whole(ask, said(`\\mu = ${m}`, `\\sigma = ${sd}`), right, near, why);
+}
+
+function disLoad(rng) {
+  const [root, sd, m] = [rng.int(2, 6), rng.int(2, 9), rng.int(6, 20) * 5];
+  const z = rng.pick([-3, -2, -1, 1, 2, 3]);
+  const n = root * root;
+  const [middle, wide] = [n * m, root * sd];
+  const load = middle + z * wide;
+  const [mean, spread] = [f(`${n} ${DOT} ${m} = ${middle}`), f(`${root} ${DOT} ${sd} = ${wide}`)];
+  const score = f(`${tall(`${load} - ${middle}`, wide)} = ${z}`);
+  const why = `All together weigh ${mean} on average, with the standard deviation ${spread}: ${score}.`;
+  const ask = `One part has these numbers. ${n} independent parts weigh ${load} together. What's the z-score of that?`;
+  return whole(ask, said(`\\mu = ${m}`, `\\sigma = ${sd}`), z, without([-z, z * root, 0, z + 1, z - 1], z), why);
+}
+
+function disHalf(rng) {
+  const [k, which] = [rng.int(20, 90), rng.int(0, 3)];
+  const words = ['at least', 'more than', 'at most', 'fewer than'][which];
+  const first = [k, k + 1, k, k - 1][which];
+  const isUp = which < 2;
+  const right = isUp ? 2 * first - 1 : 2 * first + 1;
+  const place = f(parts(right, 2));
+  const why = isUp
+    ? `The first bar that counts is ${first}. It begins half a step below that, at ${place}.`
+    : `The last bar that counts is ${first}. It ends half a step above that, at ${place}.`;
+  const ask = `You use a bell curve for the number of hits, with half steps. Where does the area ${isUp ? 'begin' : 'end'}?`;
+  const near = [2 * k, 2 * k + 1, 2 * k - 1, 2 * k + 3, 2 * k - 3];
+  return inParts(ask, `\\text{${words} ${k} hits}`, right, 2, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -7348,6 +7634,27 @@ export const KINDS = Object.freeze({
   'cha-var': kind('chance', 'What to expect', 'intermediate', chaVar),
   'cha-spread': kind('chance', 'What to expect', 'intermediate', chaSpread),
   'cha-average': kind('chance', 'What to expect', 'intermediate', chaAverage),
+  'dis-rest': kind('distributions', 'Lists of chances', 'entry', disRest),
+  'dis-most': kind('distributions', 'Lists of chances', 'entry', disMost),
+  'dis-between': kind('distributions', 'Lists of chances', 'intermediate', disBetween),
+  'dis-exact': kind('distributions', 'Hits and misses', 'intermediate', disExact),
+  'dis-few': kind('distributions', 'Hits and misses', 'intermediate', disFew),
+  'dis-sd': kind('distributions', 'Hits and misses', 'intermediate', disSd),
+  'dis-find': kind('distributions', 'Hits and misses', 'entry', disFind),
+  'dis-try': kind('distributions', 'Waiting and rare events', 'entry', disTry),
+  'dis-by': kind('distributions', 'Waiting and rare events', 'intermediate', disBy),
+  'dis-wait': kind('distributions', 'Waiting and rare events', 'entry', disWait),
+  'dis-rate': kind('distributions', 'Waiting and rare events', 'entry', disRate),
+  'dis-events': kind('distributions', 'Waiting and rare events', 'entry', disEvents),
+  'dis-flat': kind('distributions', 'Chances as areas', 'entry', disFlat),
+  'dis-height': kind('distributions', 'Chances as areas', 'entry', disHeight),
+  'dis-falling': kind('distributions', 'Chances as areas', 'intermediate', disFalling),
+  'dis-rule': kind('distributions', 'Bell curves', 'entry', disRule),
+  'dis-areas': kind('distributions', 'Bell curves', 'intermediate', disAreas),
+  'dis-border': kind('distributions', 'Bell curves', 'intermediate', disBorder),
+  'dis-total': kind('distributions', 'Bell curves', 'intermediate', disTotal),
+  'dis-load': kind('distributions', 'Bell curves', 'intermediate', disLoad),
+  'dis-half': kind('distributions', 'Bell curves', 'intermediate', disHalf),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

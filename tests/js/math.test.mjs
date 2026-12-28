@@ -12,7 +12,7 @@ import { TOOLS } from '../../web/assets/js/core/math/catalog.js';
 import { graphData, graphProblem, parseGraph } from '../../web/assets/js/core/math/graph.js';
 import '../../web/assets/js/core/math/kit.js';
 import { graphOf } from '../../web/assets/js/core/math/plot.js';
-import { toMathml, toPlain } from '../../web/assets/js/core/math/tex.js';
+import { mathProblem, toMathml, toPlain } from '../../web/assets/js/core/math/tex.js';
 import { NAMES, run } from '../../web/assets/js/core/math/tools.js';
 
 const fixture = JSON.parse(await readFile(new URL('../fixtures/math.json', import.meta.url), 'utf8'));
@@ -35,6 +35,14 @@ test('every line gives the Python answer, with the same steps', () => {
       result,
       line,
     );
+});
+
+test('every answer and every step can be shown as a formula', () => {
+  for (const { line, result } of fixture.run) {
+    for (const { tex } of result ? [{ tex: result.typed }, result, ...(result.steps ?? [])] : []) {
+      if (tex) assert.equal(mathProblem(tex), null, `${line}: ${tex}`);
+    }
+  }
 });
 
 test('typed answers are marked the same', () => {

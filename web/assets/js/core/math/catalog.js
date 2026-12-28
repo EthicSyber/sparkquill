@@ -1594,10 +1594,19 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "binomial",
+    "call": "binomial(n, p)",
+    "topic": "Statistics and probability",
+    "about": "Every number of hits in n tries, and how likely it is.",
+    "example": "binomial(10, 1/2)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "binompdf",
     "call": "binompdf(n, p, k)",
     "topic": "Statistics and probability",
-    "about": "The chance of exactly k successes in n tries.",
+    "about": "The chance of exactly k hits in n tries.",
     "example": "binompdf(10, 1/2, 3)",
     "least": 3,
     "most": 3
@@ -1606,10 +1615,37 @@ export const TOOLS = [
     "name": "binomcdf",
     "call": "binomcdf(n, p, k)",
     "topic": "Statistics and probability",
-    "about": "The chance of at most k successes in n tries.",
+    "about": "The chance of at most k hits in n tries.",
     "example": "binomcdf(10, 1/2, 3)",
     "least": 3,
     "most": 3
+  },
+  {
+    "name": "binombetween",
+    "call": "binombetween(n, p, low, high)",
+    "topic": "Statistics and probability",
+    "about": "The chance of a number of hits from low to high.",
+    "example": "binombetween(10, 1/2, 4, 6)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "geompdf",
+    "call": "geompdf(p, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance that the first hit comes exactly on try k.",
+    "example": "geompdf(1/6, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "geomcdf",
+    "call": "geomcdf(p, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance that the first hit comes on try k or earlier.",
+    "example": "geomcdf(1/6, 4)",
+    "least": 2,
+    "most": 2
   },
   {
     "name": "poissonpdf",
@@ -1621,6 +1657,24 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "poissoncdf",
+    "call": "poissoncdf(mean, k)",
+    "topic": "Statistics and probability",
+    "about": "The chance of at most k events.",
+    "example": "poissoncdf(3, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "expcdf",
+    "call": "expcdf(mean, x)",
+    "topic": "Statistics and probability",
+    "about": "The chance that the next event comes within x.",
+    "example": "expcdf(10, 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "normcdf",
     "call": "normcdf(x, mean, sd)",
     "topic": "Statistics and probability",
@@ -1628,6 +1682,15 @@ export const TOOLS = [
     "example": "normcdf(1.96)",
     "least": 1,
     "most": 3
+  },
+  {
+    "name": "normbetween",
+    "call": "normbetween(low, high, mean, sd)",
+    "topic": "Statistics and probability",
+    "about": "The chance of a value from low to high in a normal distribution.",
+    "example": "normbetween(85, 115, 100, 15)",
+    "least": 2,
+    "most": 4
   },
   {
     "name": "norminv",

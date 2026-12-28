@@ -570,7 +570,7 @@ def to_text(t) -> str:
     raise MathSyntaxError(f'A "{kind}" can\'t be written as math.')
 
 
-_TEX_REL = {"=": "=", "<": "<", ">": ">", "<=": r"\le", ">=": r"\ge", "!=": r"\ne"}
+_TEX_REL = {"=": "=", "<": "<", ">": ">", "<=": r"\le", ">=": r"\ge", "!=": r"\ne", "≈": r"\approx"}
 _TEX_FN = ("sin", "cos", "tan", "sec", "csc", "cot", "ln", "log", "exp", "sinh", "cosh", "tanh")
 
 

@@ -602,7 +602,7 @@ export function toText(t) {
   }
 }
 
-const TEX_REL = { '=': '=', '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge', '!=': '\\ne' };
+const TEX_REL = { '=': '=', '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge', '!=': '\\ne', '≈': '\\approx' };
 const TEX_FN = ['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'ln', 'log', 'exp', 'sinh', 'cosh', 'tanh'];
 
 function texWrap(t, least) {

@@ -3337,6 +3337,1670 @@
       "answer": "D",
       "category": "ST31: Surprises",
       "explanation": "It turns $`P(\\text{sign} | \\text{cause})`$ into $`P(\\text{cause} | \\text{sign})`$."
+    },
+    {
+      "id": "st32-q1",
+      "type": "multiple-choice",
+      "prompt": "What do all the chances of a distribution add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "It depends on how many values there are"
+        },
+        {
+          "id": "D",
+          "text": "The expected value"
+        }
+      ],
+      "answer": "B",
+      "category": "ST32: All the chances at once",
+      "explanation": "Something has to happen, and the whole chance is 1."
+    },
+    {
+      "id": "st32-q2",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. Which is the same as \"at least 4\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 minus \"at most 4\""
+        },
+        {
+          "id": "B",
+          "text": "1 minus \"more than 4\""
+        },
+        {
+          "id": "C",
+          "text": "\"At most 4\""
+        },
+        {
+          "id": "D",
+          "text": "1 minus \"at most 3\""
+        }
+      ],
+      "answer": "D",
+      "category": "ST32: All the chances at once",
+      "explanation": "Everything but 0, 1, 2 and 3 counts, and 4 belongs to it."
+    },
+    {
+      "id": "st32-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the cumulative distribution tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chance of exactly a value"
+        },
+        {
+          "id": "B",
+          "text": "The most likely value so far"
+        },
+        {
+          "id": "C",
+          "text": "The sum of all values so far"
+        },
+        {
+          "id": "D",
+          "text": "The chance of at most a value"
+        }
+      ],
+      "answer": "D",
+      "category": "ST32: All the chances at once",
+      "explanation": "It's a running total of the chances."
+    },
+    {
+      "id": "st32-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these is uniform?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of two dice"
+        },
+        {
+          "id": "B",
+          "text": "The number on a fair die"
+        },
+        {
+          "id": "C",
+          "text": "The number of heads in 10 tosses"
+        },
+        {
+          "id": "D",
+          "text": "The heights of the students in a school"
+        }
+      ],
+      "answer": "B",
+      "category": "ST32: All the chances at once",
+      "explanation": "All six faces are alike. A sum of 7 is more likely than a sum of 2."
+    },
+    {
+      "id": "st33-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\binom{n}{k}`$ count in the formula for exactly k hits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of tries that you still need"
+        },
+        {
+          "id": "B",
+          "text": "The number of hits you expect"
+        },
+        {
+          "id": "C",
+          "text": "The ways in which a single try can go"
+        },
+        {
+          "id": "D",
+          "text": "The orders in which the k hits can come"
+        }
+      ],
+      "answer": "D",
+      "category": "ST33: Hits in n tries",
+      "explanation": "Each order has the same chance, so you multiply."
+    },
+    {
+      "id": "st33-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these is binomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rolls until the first six"
+        },
+        {
+          "id": "B",
+          "text": "Hearts among 5 cards that are dealt to you"
+        },
+        {
+          "id": "C",
+          "text": "The time until the next bus"
+        },
+        {
+          "id": "D",
+          "text": "Sixes in 20 rolls of a die"
+        }
+      ],
+      "answer": "D",
+      "category": "ST33: Hits in n tries",
+      "explanation": "20 tries, always the same chance, and no try changes another one."
+    },
+    {
+      "id": "st33-q3",
+      "type": "multiple-choice",
+      "prompt": "You try 5 times with $`p = 0.3`$. What's the chance of hits in the first two tries and misses after that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\binom{5}{2} \\cdot 0.3^2 \\cdot 0.7^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.3^2 \\cdot 0.7^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 \\cdot 0.3 + 3 \\cdot 0.7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "ST33: Hits in n tries",
+      "explanation": "The order is given, so there's only one way."
+    },
+    {
+      "id": "st33-q4",
+      "type": "multiple-choice",
+      "prompt": "With $`p = 0.9`$, how do the bars for the hits in 10 tries look?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Piled up on the left"
+        },
+        {
+          "id": "B",
+          "text": "Piled up on the right"
+        },
+        {
+          "id": "C",
+          "text": "Symmetric around 5"
+        },
+        {
+          "id": "D",
+          "text": "All of the same height"
+        }
+      ],
+      "answer": "B",
+      "category": "ST33: Hits in n tries",
+      "explanation": "Most of the tries are hits, so 9 and 10 are the most likely numbers."
+    },
+    {
+      "id": "st34-q1",
+      "type": "multiple-choice",
+      "prompt": "You want the chance of 3 to 6 hits. What do you take away from \"at most 6\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"At most 3\""
+        },
+        {
+          "id": "B",
+          "text": "\"At least 3\""
+        },
+        {
+          "id": "C",
+          "text": "\"At most 2\""
+        },
+        {
+          "id": "D",
+          "text": "\"At most 4\""
+        }
+      ],
+      "answer": "C",
+      "category": "ST34: At most, at least",
+      "explanation": "3 hits belong to what you want, so they have to stay."
+    },
+    {
+      "id": "st34-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the fastest way to \"at least one hit\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the bars from 1 to n"
+        },
+        {
+          "id": "B",
+          "text": "Multiply the chance by n"
+        },
+        {
+          "id": "C",
+          "text": "1 minus the chance of one hit"
+        },
+        {
+          "id": "D",
+          "text": "1 minus the chance of no hit"
+        }
+      ],
+      "answer": "D",
+      "category": "ST34: At most, at least",
+      "explanation": "One bar in place of many."
+    },
+    {
+      "id": "st34-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do airlines sell more tickets than they have seats?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some seats are always broken"
+        },
+        {
+          "id": "B",
+          "text": "Some people don't show up"
+        },
+        {
+          "id": "C",
+          "text": "The number of seats is only an average"
+        },
+        {
+          "id": "D",
+          "text": "Tickets are cheaper in large numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "ST34: At most, at least",
+      "explanation": "They work out how likely it gets too full, and weigh it against empty seats."
+    },
+    {
+      "id": "st34-q4",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. Which is the same as \"fewer than 5\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"At most 5\""
+        },
+        {
+          "id": "B",
+          "text": "\"At least 5\""
+        },
+        {
+          "id": "C",
+          "text": "\"At most 4\""
+        },
+        {
+          "id": "D",
+          "text": "\"More than 4\""
+        }
+      ],
+      "answer": "C",
+      "category": "ST34: At most, at least",
+      "explanation": "0, 1, 2, 3 and 4 count, and 5 doesn't."
+    },
+    {
+      "id": "st35-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the standard deviation of the hits in n tries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n \\cdot p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n \\cdot p \\cdot (1 - p)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{n \\cdot p}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{n \\cdot p \\cdot (1 - p)}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "ST35: The usual number of hits",
+      "explanation": "The variances of the n tries add, and then you take the root."
+    },
+    {
+      "id": "st35-q2",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 100 times and get 70 heads. What do you think?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That happens about once in ten times"
+        },
+        {
+          "id": "B",
+          "text": "The next tosses will bring more tails"
+        },
+        {
+          "id": "C",
+          "text": "70 is exactly what you'd expect"
+        },
+        {
+          "id": "D",
+          "text": "The coin is hardly fair"
+        }
+      ],
+      "answer": "D",
+      "category": "ST35: The usual number of hits",
+      "explanation": "The standard deviation is 5, so 70 is four of them away from 50."
+    },
+    {
+      "id": "st35-q3",
+      "type": "multiple-choice",
+      "prompt": "For which chance is the number of hits hardest to predict?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.01"
+        },
+        {
+          "id": "B",
+          "text": "0.9"
+        },
+        {
+          "id": "C",
+          "text": "0.5"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "C",
+      "category": "ST35: The usual number of hits",
+      "explanation": "$`p \\cdot (1 - p)`$ is largest in the middle."
+    },
+    {
+      "id": "st35-q4",
+      "type": "multiple-choice",
+      "prompt": "You try 100 times as often. What happens to the standard deviation of the number of hits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 100 times as large"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It's only a tenth"
+        },
+        {
+          "id": "D",
+          "text": "It's 10 times as large"
+        }
+      ],
+      "answer": "D",
+      "category": "ST35: The usual number of hits",
+      "explanation": "It grows with $`\\sqrt{n}`$. The share of hits gets 10 times steadier, because you divide by n."
+    },
+    {
+      "id": "st36-q1",
+      "type": "multiple-choice",
+      "prompt": "On which try is the first six most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the sixth"
+        },
+        {
+          "id": "B",
+          "text": "On the first"
+        },
+        {
+          "id": "C",
+          "text": "On the third"
+        },
+        {
+          "id": "D",
+          "text": "All are equally likely"
+        }
+      ],
+      "answer": "B",
+      "category": "ST36: Waiting for the first",
+      "explanation": "Each bar is lower than the one before it. The **average** is 6."
+    },
+    {
+      "id": "st36-q2",
+      "type": "multiple-choice",
+      "prompt": "Something works with the chance $`\\frac{1}{5}`$. How long do you wait on average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 tries"
+        },
+        {
+          "id": "B",
+          "text": "4 tries"
+        },
+        {
+          "id": "C",
+          "text": "2.5 tries"
+        },
+        {
+          "id": "D",
+          "text": "25 tries"
+        }
+      ],
+      "answer": "A",
+      "category": "ST36: Waiting for the first",
+      "explanation": "1 divided by the chance."
+    },
+    {
+      "id": "st36-q3",
+      "type": "multiple-choice",
+      "prompt": "You've lost 20 times in a row. How long will you wait for the first win from now on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As long as at the start"
+        },
+        {
+          "id": "B",
+          "text": "Not as long, because a win is due"
+        },
+        {
+          "id": "C",
+          "text": "Longer, because you're on a bad run"
+        },
+        {
+          "id": "D",
+          "text": "Exactly 20 more tries"
+        }
+      ],
+      "answer": "A",
+      "category": "ST36: Waiting for the first",
+      "explanation": "The distribution has no memory."
+    },
+    {
+      "id": "st36-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is there no $`\\binom{n}{k}`$ in the formula for the first hit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of tries is too large"
+        },
+        {
+          "id": "B",
+          "text": "The tries depend on each other"
+        },
+        {
+          "id": "C",
+          "text": "The first hit is always certain"
+        },
+        {
+          "id": "D",
+          "text": "There's only one order"
+        }
+      ],
+      "answer": "D",
+      "category": "ST36: Waiting for the first",
+      "explanation": "All misses come first, and the hit comes last."
+    },
+    {
+      "id": "st37-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you need to know for a Poisson distribution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the average number of events"
+        },
+        {
+          "id": "B",
+          "text": "The number of tries and the chance"
+        },
+        {
+          "id": "C",
+          "text": "The first and the last event"
+        },
+        {
+          "id": "D",
+          "text": "The average and the largest number"
+        }
+      ],
+      "answer": "A",
+      "category": "ST37: Rare and random",
+      "explanation": "That's its beauty: $`n \\cdot p`$ is enough, if n is large and p is tiny."
+    },
+    {
+      "id": "st37-q2",
+      "type": "multiple-choice",
+      "prompt": "A road has 4 accidents a year on average. What do you use for three months?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "0.75"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "ST37: Rare and random",
+      "explanation": "A quarter of the time has a quarter of the events."
+    },
+    {
+      "id": "st37-q3",
+      "type": "multiple-choice",
+      "prompt": "Three shark attacks happen in one week, and there are usually few. What should you ask first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which shark did it?"
+        },
+        {
+          "id": "B",
+          "text": "Why are sharks getting more dangerous?"
+        },
+        {
+          "id": "C",
+          "text": "How often would chance do this?"
+        },
+        {
+          "id": "D",
+          "text": "How long until there are none?"
+        }
+      ],
+      "answer": "C",
+      "category": "ST37: Rare and random",
+      "explanation": "Random events come in clusters. Work out how surprising it is before you look for a cause."
+    },
+    {
+      "id": "st37-q4",
+      "type": "multiple-choice",
+      "prompt": "A shop has 25 customers an hour on average, at random. What's a normal hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between 15 and 35 customers"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 25 customers"
+        },
+        {
+          "id": "C",
+          "text": "Between 24 and 26 customers"
+        },
+        {
+          "id": "D",
+          "text": "Between 0 and 50 customers"
+        }
+      ],
+      "answer": "A",
+      "category": "ST37: Rare and random",
+      "explanation": "The standard deviation is $`\\sqrt{25} = 5`$, and two of them are 10."
+    },
+    {
+      "id": "st38-q1",
+      "type": "multiple-choice",
+      "prompt": "How likely is a waiting time of exactly 3 minutes, with no rounding?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "It's the height of the density at 3"
+        },
+        {
+          "id": "C",
+          "text": "Very small, but above 0"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "ST38: Chances as areas",
+      "explanation": "A single value has no width. Ask for a range."
+    },
+    {
+      "id": "st38-q2",
+      "type": "multiple-choice",
+      "prompt": "What must be true for every density?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's never higher than 1"
+        },
+        {
+          "id": "B",
+          "text": "It's symmetric"
+        },
+        {
+          "id": "C",
+          "text": "The area under it is 1"
+        },
+        {
+          "id": "D",
+          "text": "It ends somewhere on both sides"
+        }
+      ],
+      "answer": "C",
+      "category": "ST38: Chances as areas",
+      "explanation": "It may be higher than 1 on a small range, and a bell curve never ends."
+    },
+    {
+      "id": "st38-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is \"at most 7 minutes\" the same as \"less than 7 minutes\" here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 is a whole number"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 7 minutes has the chance 0"
+        },
+        {
+          "id": "C",
+          "text": "It isn't the same"
+        },
+        {
+          "id": "D",
+          "text": "Clocks aren't that exact"
+        }
+      ],
+      "answer": "B",
+      "category": "ST38: Chances as areas",
+      "explanation": "For things you measure, a single value adds nothing."
+    },
+    {
+      "id": "st38-q4",
+      "type": "multiple-choice",
+      "prompt": "X can be anything between 0 and 20, and all places are alike. What's the chance of a value between 5 and 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "ST38: Chances as areas",
+      "explanation": "4 of the 20: $`\\frac{4}{20} = \\frac{1}{5}`$"
+    },
+    {
+      "id": "st39-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"I wait longer than 5 minutes\" mean in terms of events?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One thing happens in 5 minutes"
+        },
+        {
+          "id": "B",
+          "text": "Something happens after exactly 5 minutes"
+        },
+        {
+          "id": "C",
+          "text": "5 things happen in a minute"
+        },
+        {
+          "id": "D",
+          "text": "Nothing happens in 5 minutes"
+        }
+      ],
+      "answer": "D",
+      "category": "ST39: How long until the next?",
+      "explanation": "That's how you get from the Poisson distribution to the waiting time."
+    },
+    {
+      "id": "st39-q2",
+      "type": "multiple-choice",
+      "prompt": "For which of these does \"no memory\" fit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The life of a car"
+        },
+        {
+          "id": "B",
+          "text": "The decay of an atom"
+        },
+        {
+          "id": "C",
+          "text": "The life of a person"
+        },
+        {
+          "id": "D",
+          "text": "The time until a candle has burned down"
+        }
+      ],
+      "answer": "B",
+      "category": "ST39: How long until the next?",
+      "explanation": "An atom doesn't get old. Cars, people and candles do."
+    },
+    {
+      "id": "st39-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is the mean wait longer than the median wait?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most waits are very long"
+        },
+        {
+          "id": "B",
+          "text": "The mean is always larger than the median"
+        },
+        {
+          "id": "C",
+          "text": "A few waits are very long"
+        },
+        {
+          "id": "D",
+          "text": "Short waits are counted twice"
+        }
+      ],
+      "answer": "C",
+      "category": "ST39: How long until the next?",
+      "explanation": "It's skewed to the right, and long waits pull the mean up."
+    },
+    {
+      "id": "st39-q4",
+      "type": "multiple-choice",
+      "prompt": "Which waiting times are the most common, if the next event comes at random?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those near the average"
+        },
+        {
+          "id": "B",
+          "text": "The short ones"
+        },
+        {
+          "id": "C",
+          "text": "The long ones"
+        },
+        {
+          "id": "D",
+          "text": "All are equally common"
+        }
+      ],
+      "answer": "B",
+      "category": "ST39: How long until the next?",
+      "explanation": "The curve is highest at 0 and falls from there."
+    },
+    {
+      "id": "st40-q1",
+      "type": "multiple-choice",
+      "prompt": "About how much of a bell curve lies within two standard deviations of the mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "68%"
+        },
+        {
+          "id": "B",
+          "text": "99.7%"
+        },
+        {
+          "id": "C",
+          "text": "50%"
+        },
+        {
+          "id": "D",
+          "text": "95%"
+        }
+      ],
+      "answer": "D",
+      "category": "ST40: The bell curve",
+      "explanation": "68, 95, 99.7 for one, two and three."
+    },
+    {
+      "id": "st40-q2",
+      "type": "multiple-choice",
+      "prompt": "The standard deviation gets larger. What happens to the bell curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets wider and lower"
+        },
+        {
+          "id": "B",
+          "text": "It gets wider and higher"
+        },
+        {
+          "id": "C",
+          "text": "It moves to the right"
+        },
+        {
+          "id": "D",
+          "text": "It gets narrower and higher"
+        }
+      ],
+      "answer": "A",
+      "category": "ST40: The bell curve",
+      "explanation": "The area has to stay 1."
+    },
+    {
+      "id": "st40-q3",
+      "type": "multiple-choice",
+      "prompt": "About how much lies **above** the mean plus one standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "32%"
+        },
+        {
+          "id": "B",
+          "text": "16%"
+        },
+        {
+          "id": "C",
+          "text": "34%"
+        },
+        {
+          "id": "D",
+          "text": "68%"
+        }
+      ],
+      "answer": "B",
+      "category": "ST40: The bell curve",
+      "explanation": "32% are outside, and half of them are on this side."
+    },
+    {
+      "id": "st40-q4",
+      "type": "multiple-choice",
+      "prompt": "Which two numbers say everything about a bell curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest and the largest value"
+        },
+        {
+          "id": "B",
+          "text": "The mean and the median"
+        },
+        {
+          "id": "C",
+          "text": "The height and the area"
+        },
+        {
+          "id": "D",
+          "text": "The mean and the standard deviation"
+        }
+      ],
+      "answer": "D",
+      "category": "ST40: The bell curve",
+      "explanation": "The mean and the median are the same here, and the area is always 1."
+    },
+    {
+      "id": "st41-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the z-score count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The percent below the value"
+        },
+        {
+          "id": "B",
+          "text": "The distance from 0"
+        },
+        {
+          "id": "C",
+          "text": "Standard deviations from the mean"
+        },
+        {
+          "id": "D",
+          "text": "The number of values above it"
+        }
+      ],
+      "answer": "C",
+      "category": "ST41: One bell for all",
+      "explanation": "That's why one table is enough for all bell curves."
+    },
+    {
+      "id": "st41-q2",
+      "type": "multiple-choice",
+      "prompt": "The table says 0.9 is to the left of a value. How much is to its right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.9"
+        },
+        {
+          "id": "B",
+          "text": "0.05"
+        },
+        {
+          "id": "C",
+          "text": "0.1"
+        },
+        {
+          "id": "D",
+          "text": "0.4"
+        }
+      ],
+      "answer": "C",
+      "category": "ST41: One bell for all",
+      "explanation": "Both sides together are 1."
+    },
+    {
+      "id": "st41-q3",
+      "type": "multiple-choice",
+      "prompt": "0.8413 is to the left of $`z = 1`$. What's to the left of $`z = -1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-0.8413"
+        },
+        {
+          "id": "B",
+          "text": "0.8413"
+        },
+        {
+          "id": "C",
+          "text": "0.1587"
+        },
+        {
+          "id": "D",
+          "text": "0.3413"
+        }
+      ],
+      "answer": "C",
+      "category": "ST41: One bell for all",
+      "explanation": "By symmetry, it's as much as to the right of 1. An area is never negative."
+    },
+    {
+      "id": "st41-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get the area between two values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the two areas to the left"
+        },
+        {
+          "id": "B",
+          "text": "Subtract the two z-scores"
+        },
+        {
+          "id": "C",
+          "text": "Subtract the two areas to the left"
+        },
+        {
+          "id": "D",
+          "text": "Multiply the two areas"
+        }
+      ],
+      "answer": "C",
+      "category": "ST41: One bell for all",
+      "explanation": "Everything up to the upper end, without everything up to the lower end."
+    },
+    {
+      "id": "st42-q1",
+      "type": "multiple-choice",
+      "prompt": "You know that 95% are below a value. How do you find it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the z for 0.95, then go back"
+        },
+        {
+          "id": "B",
+          "text": "Take 95% of the mean"
+        },
+        {
+          "id": "C",
+          "text": "Take the mean plus 0.95"
+        },
+        {
+          "id": "D",
+          "text": "Take two standard deviations above the mean"
+        }
+      ],
+      "answer": "A",
+      "category": "ST42: From the chance to the value",
+      "explanation": "$`x = \\mu + z \\cdot \\sigma`$, and z is about 1.645 here."
+    },
+    {
+      "id": "st42-q2",
+      "type": "multiple-choice",
+      "prompt": "Between which z-scores do the middle 95% lie?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1.645 and 1.645"
+        },
+        {
+          "id": "B",
+          "text": "-1.96 and 1.96"
+        },
+        {
+          "id": "C",
+          "text": "-0.95 and 0.95"
+        },
+        {
+          "id": "D",
+          "text": "0 and 1.96"
+        }
+      ],
+      "answer": "B",
+      "category": "ST42: From the chance to the value",
+      "explanation": "2.5% are left on each side, so look for 0.975."
+    },
+    {
+      "id": "st42-q3",
+      "type": "multiple-choice",
+      "prompt": "You look for the value with 20% below it. What do you know about its z-score?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's larger than 1"
+        },
+        {
+          "id": "B",
+          "text": "It's 0.2"
+        },
+        {
+          "id": "C",
+          "text": "It's negative"
+        },
+        {
+          "id": "D",
+          "text": "It's exactly 0"
+        }
+      ],
+      "answer": "C",
+      "category": "ST42: From the chance to the value",
+      "explanation": "It's in the lower half, so it's below the mean."
+    },
+    {
+      "id": "st42-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do factories want machines with a small standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They can fill more packs in an hour"
+        },
+        {
+          "id": "B",
+          "text": "The mean gets larger by itself"
+        },
+        {
+          "id": "C",
+          "text": "They can aim closer to the limit"
+        },
+        {
+          "id": "D",
+          "text": "Every pack gets exactly the same weight"
+        }
+      ],
+      "answer": "C",
+      "category": "ST42: From the chance to the value",
+      "explanation": "With less spread, they need less extra in each pack to be safe."
+    },
+    {
+      "id": "st43-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you get if you add two independent normal values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A uniform value"
+        },
+        {
+          "id": "B",
+          "text": "A curve with two peaks"
+        },
+        {
+          "id": "C",
+          "text": "A value that isn't random"
+        },
+        {
+          "id": "D",
+          "text": "A normal value again"
+        }
+      ],
+      "answer": "D",
+      "category": "ST43: Adding bells",
+      "explanation": "Means add, variances add, and the shape stays."
+    },
+    {
+      "id": "st43-q2",
+      "type": "multiple-choice",
+      "prompt": "12 people get into an elevator. Why isn't the standard deviation of their weight 12 times as large?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People in a group weigh less"
+        },
+        {
+          "id": "B",
+          "text": "An elevator can only carry 10 people"
+        },
+        {
+          "id": "C",
+          "text": "Heavy and light people partly cancel"
+        },
+        {
+          "id": "D",
+          "text": "The mean of a group is always the same"
+        }
+      ],
+      "answer": "C",
+      "category": "ST43: Adding bells",
+      "explanation": "It's only $`\\sqrt{12} \\approx 3.5`$ times as large."
+    },
+    {
+      "id": "st43-q3",
+      "type": "multiple-choice",
+      "prompt": "X and Y are independent. X has the variance 5, and Y has the variance 3. What's the variance of $`X - Y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "C",
+      "category": "ST43: Adding bells",
+      "explanation": "The variances add, for a difference as well."
+    },
+    {
+      "id": "st43-q4",
+      "type": "multiple-choice",
+      "prompt": "When does a bolt **not** fit into a hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When hole minus bolt is below 0"
+        },
+        {
+          "id": "B",
+          "text": "When hole plus bolt is above 1"
+        },
+        {
+          "id": "C",
+          "text": "When both have the same variance"
+        },
+        {
+          "id": "D",
+          "text": "When the bolt is below its mean"
+        }
+      ],
+      "answer": "A",
+      "category": "ST43: Adding bells",
+      "explanation": "So one bell curve for the difference answers the question."
+    },
+    {
+      "id": "st44-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a bell curve good enough for the number of hits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least 10 hits and 10 misses are expected"
+        },
+        {
+          "id": "B",
+          "text": "The chance of a hit is exactly 0.5"
+        },
+        {
+          "id": "C",
+          "text": "There are at least 10 tries"
+        },
+        {
+          "id": "D",
+          "text": "The number of hits is even"
+        }
+      ],
+      "answer": "A",
+      "category": "ST44: Bells from coins",
+      "explanation": "With fewer, the bars lean against the wall."
+    },
+    {
+      "id": "st44-q2",
+      "type": "multiple-choice",
+      "prompt": "You want \"at least 30 hits\" on the bell curve. Where does the area begin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 30"
+        },
+        {
+          "id": "B",
+          "text": "At 29.5"
+        },
+        {
+          "id": "C",
+          "text": "At 30.5"
+        },
+        {
+          "id": "D",
+          "text": "At 29"
+        }
+      ],
+      "answer": "B",
+      "category": "ST44: Bells from coins",
+      "explanation": "The bar for 30 begins there, and all of it should count."
+    },
+    {
+      "id": "st44-q3",
+      "type": "multiple-choice",
+      "prompt": "5000 tries with the chance 0.0004. Which distribution do you use in place of the binomial one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bell curve"
+        },
+        {
+          "id": "B",
+          "text": "The uniform distribution"
+        },
+        {
+          "id": "C",
+          "text": "The Poisson distribution"
+        },
+        {
+          "id": "D",
+          "text": "The geometric distribution"
+        }
+      ],
+      "answer": "C",
+      "category": "ST44: Bells from coins",
+      "explanation": "Only 2 hits are expected, so a bell doesn't fit."
+    },
+    {
+      "id": "st44-q4",
+      "type": "multiple-choice",
+      "prompt": "Which bell curve fits the number of heads in 400 tosses?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mean 200, standard deviation 100"
+        },
+        {
+          "id": "B",
+          "text": "Mean 200, standard deviation 10"
+        },
+        {
+          "id": "C",
+          "text": "Mean 0, standard deviation 1"
+        },
+        {
+          "id": "D",
+          "text": "Mean 200, standard deviation 20"
+        }
+      ],
+      "answer": "B",
+      "category": "ST44: Bells from coins",
+      "explanation": "$`\\sqrt{400 \\cdot 0.5 \\cdot 0.5} = 10`$"
+    },
+    {
+      "id": "st45-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the central limit theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sums of many values look like a bell"
+        },
+        {
+          "id": "B",
+          "text": "Every large list of data looks like a bell"
+        },
+        {
+          "id": "C",
+          "text": "The mean is always the most likely value"
+        },
+        {
+          "id": "D",
+          "text": "Values get closer to the mean over time"
+        }
+      ],
+      "answer": "A",
+      "category": "ST45: Why bells are everywhere",
+      "explanation": "The single values can have any shape. It's the adding that makes the bell."
+    },
+    {
+      "id": "st45-q2",
+      "type": "multiple-choice",
+      "prompt": "You collect a million incomes. What does the picture look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a bell curve"
+        },
+        {
+          "id": "B",
+          "text": "It's a flat line"
+        },
+        {
+          "id": "C",
+          "text": "It's a triangle"
+        },
+        {
+          "id": "D",
+          "text": "It's as skewed as before"
+        }
+      ],
+      "answer": "D",
+      "category": "ST45: Why bells are everywhere",
+      "explanation": "More data doesn't change the shape. The means of many samples would make a bell."
+    },
+    {
+      "id": "st45-q3",
+      "type": "multiple-choice",
+      "prompt": "Why are extreme sums of many dice so rare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Extreme numbers are rare on a single die"
+        },
+        {
+          "id": "B",
+          "text": "The dice influence each other"
+        },
+        {
+          "id": "C",
+          "text": "High numbers wear off over time"
+        },
+        {
+          "id": "D",
+          "text": "All dice have to be extreme together"
+        }
+      ],
+      "answer": "D",
+      "category": "ST45: Why bells are everywhere",
+      "explanation": "High and low ones usually cancel."
+    },
+    {
+      "id": "st45-q4",
+      "type": "multiple-choice",
+      "prompt": "You take the mean of 100 values in place of one. What happens to the standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a hundredth"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It's a tenth"
+        },
+        {
+          "id": "D",
+          "text": "It's ten times as large"
+        }
+      ],
+      "answer": "C",
+      "category": "ST45: Why bells are everywhere",
+      "explanation": "$`\\frac{\\sigma}{\\sqrt{100}}`$"
+    },
+    {
+      "id": "st46-q1",
+      "type": "multiple-choice",
+      "prompt": "Waiting times have the mean 10 minutes and the standard deviation 12 minutes. Can they follow a bell curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, waiting times always do"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if there are enough of them"
+        },
+        {
+          "id": "C",
+          "text": "No, the mean has to be 0"
+        },
+        {
+          "id": "D",
+          "text": "No, a fifth would be below 0"
+        }
+      ],
+      "answer": "D",
+      "category": "ST46: Is it really a bell?",
+      "explanation": "The z-score of 0 is about -0.83."
+    },
+    {
+      "id": "st46-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a distribution with heavy tails do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has two peaks of the same height"
+        },
+        {
+          "id": "B",
+          "text": "It ends at a fixed value on both sides"
+        },
+        {
+          "id": "C",
+          "text": "It's lower in the middle than at the ends"
+        },
+        {
+          "id": "D",
+          "text": "It has more extreme values than a bell"
+        }
+      ],
+      "answer": "D",
+      "category": "ST46: Is it really a bell?",
+      "explanation": "Share prices do that, and it has ruined banks."
+    },
+    {
+      "id": "st46-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the heights of children and adults together have two peaks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There aren't enough people in the list"
+        },
+        {
+          "id": "B",
+          "text": "Heights can't be negative"
+        },
+        {
+          "id": "C",
+          "text": "They are two groups in one list"
+        },
+        {
+          "id": "D",
+          "text": "People stop growing at some point"
+        }
+      ],
+      "answer": "C",
+      "category": "ST46: Is it really a bell?",
+      "explanation": "Look at each group on its own."
+    },
+    {
+      "id": "st46-q4",
+      "type": "multiple-choice",
+      "prompt": "Incomes grow by multiplying. What often looks like a bell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square of the incomes"
+        },
+        {
+          "id": "B",
+          "text": "The largest incomes"
+        },
+        {
+          "id": "C",
+          "text": "The incomes themselves"
+        },
+        {
+          "id": "D",
+          "text": "The logarithm of the incomes"
+        }
+      ],
+      "answer": "D",
+      "category": "ST46: Is it really a bell?",
+      "explanation": "Logarithms turn products into sums, and sums make bells."
+    },
+    {
+      "id": "st47-q1",
+      "type": "multiple-choice",
+      "prompt": "You count the emails that arrive in an hour. Which distribution fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Binomial"
+        },
+        {
+          "id": "B",
+          "text": "Poisson"
+        },
+        {
+          "id": "C",
+          "text": "Geometric"
+        },
+        {
+          "id": "D",
+          "text": "Uniform"
+        }
+      ],
+      "answer": "B",
+      "category": "ST47: Which distribution?",
+      "explanation": "Events in a time, with no number of tries."
+    },
+    {
+      "id": "st47-q2",
+      "type": "multiple-choice",
+      "prompt": "You count the free throws until the first one goes in. Which distribution fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Geometric"
+        },
+        {
+          "id": "B",
+          "text": "Poisson"
+        },
+        {
+          "id": "C",
+          "text": "Binomial"
+        },
+        {
+          "id": "D",
+          "text": "Exponential"
+        }
+      ],
+      "answer": "A",
+      "category": "ST47: Which distribution?",
+      "explanation": "The number of tries isn't fixed. You stop at the first hit."
+    },
+    {
+      "id": "st47-q3",
+      "type": "multiple-choice",
+      "prompt": "Emails arrive at random. Which distribution does the time between two of them have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exponential"
+        },
+        {
+          "id": "B",
+          "text": "Normal"
+        },
+        {
+          "id": "C",
+          "text": "Poisson"
+        },
+        {
+          "id": "D",
+          "text": "Uniform"
+        }
+      ],
+      "answer": "A",
+      "category": "ST47: Which distribution?",
+      "explanation": "Time is measured and not counted, so it has a curve."
+    },
+    {
+      "id": "st47-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the first question when you choose a distribution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Do I count or do I measure?"
+        },
+        {
+          "id": "B",
+          "text": "Is the mean larger than 10?"
+        },
+        {
+          "id": "C",
+          "text": "Which formula is the shortest?"
+        },
+        {
+          "id": "D",
+          "text": "How many decimals do I need?"
+        }
+      ],
+      "answer": "A",
+      "category": "ST47: Which distribution?",
+      "explanation": "Bars for what you count, and a curve for what you measure."
     }
   ]
 }

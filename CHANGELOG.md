@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.57.0] - 2026-12-28
+
+### Added
+
+- **Statistics and probability, unit 3: distributions**, with 16 lessons, ST32 to ST47: all the chances at once, hits in n tries, at most and at least, the usual number of hits, waiting for the first one, rare events, chances as areas, how long until the next one, the bell curve, z-scores, from the chance back to the value, adding bells, bells from coins, why bells are everywhere, how to check for one, and how to choose a distribution.
+- **Distributions**, a deck of 67 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless distributions**: twenty-one kinds of questions with new numbers on every run, on the site and with `sparkquill generate distributions`.
+- **New math tools for distributions**: `binomial` lists the chance of each number of hits, `binombetween` adds a part of them, `geompdf` and `geomcdf` wait for the first hit, `poissoncdf` is for rare events, `expcdf` for the time until the next one, and `normbetween` for a part of a bell curve.
+- `binompdf`, `binomcdf`, `poissonpdf`, `normcdf` and `norminv` show their steps.
+- **Distributions in graphs**: `binomial 10, 1/2`, `geometric 1/6` and `poisson 3` draw bars, `bell 170, 8` draws a bell curve, and `from 160 to 180` fills a part and shows its chance. Sliders and points you can drag work in all of them. The math page draws them for the new tools.
+
+### Changed
+
+- `bars` in graphs takes up to 20 numbers.
+
 ## [2.56.0] - 2026-12-28
 
 ### Added
@@ -2867,7 +2882,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.56.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...HEAD
+[2.57.0]: https://github.com/EthicSyber/sparkquill/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/EthicSyber/sparkquill/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/EthicSyber/sparkquill/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/EthicSyber/sparkquill/compare/v2.53.0...v2.54.0

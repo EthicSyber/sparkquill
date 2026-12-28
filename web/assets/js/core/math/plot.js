@@ -4,6 +4,9 @@ import { hasMarks, pictured } from './diffeq.js';
 import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
 import { sumsOf } from './chance.js';
+import { graphProblem } from './graph.js';
+import { normalInverse } from './numbers.js';
+import { heights as heightsOf } from './spread.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
 
@@ -17,6 +20,20 @@ const DRAWN = new Set(
 const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr outliers percentile var stdev pvar pstdev'.split(' '));
 /** Tools about chance with a picture of their own. */
 const OF_CHANCE = new Set(['dice', 'expected', 'expvar', 'expsd', 'tries']);
+/** Tools about a distribution: which one, and which part of it gets filled. */
+const OF_SPREADS = {
+  binomial: ([n, p]) => ['binomial', [n, p], null],
+  binompdf: ([n, p, k]) => ['binomial', [n, p], [k, k]],
+  binomcdf: ([n, p, k]) => ['binomial', [n, p], [0, k]],
+  binombetween: ([n, p, low, high]) => ['binomial', [n, p], [low, high]],
+  geompdf: ([p, k]) => ['geometric', [p], [k, k]],
+  geomcdf: ([p, k]) => ['geometric', [p], [1, k]],
+  poissonpdf: ([m, k]) => ['poisson', [m], [k, k]],
+  poissoncdf: ([m, k]) => ['poisson', [m], [0, k]],
+  normcdf: ([x, m = 0, sd = 1]) => ['bell', [m, sd], [Math.min(x, m - 4 * sd), x]],
+  normbetween: ([low, high, m = 0, sd = 1]) => ['bell', [m, sd], [low, high]],
+  norminv: ([p, m = 0, sd = 1]) => ['bell', [m, sd], [m - 4 * sd, m + sd * normalInverse(p)]],
+};
 const REACH = 10;
 
 /** The heights to show: where most of the graph is, and always 0. */
@@ -153,6 +170,43 @@ function chanceOf(t) {
   return barsOf('The chance of each value, as bars.', values.map(String), chances);
 }
 
+/** Numbers that the tool itself refuses give no graph, too. */
+const drawable = (text) => (text && !graphProblem(text) ? text : null);
+
+/** A distribution, with the part that somebody asked about filled. */
+function spreadOf(t) {
+  const [, name, ...rest] = t;
+  const numbers = rest.map((v) => Number(evalf(fromTree(v)).toPrecision(8)));
+  if (name === 'expcdf') {
+    const [m, x] = numbers;
+    if (!(m > 0 && x > 0)) return null;
+    const curve = `e^(-x/${m})/${m}`;
+    return [
+      `alt: A curve that starts high and falls. The area under it up to ${x} is the chance of a wait of at most ${x}.`,
+      `x: 0..${Math.max(5 * m, 1.3 * x)}`,
+      `y: ${-0.09 / m}..${1.1 / m}`,
+      `y = ${curve}`,
+      `area ${curve} for 0..${x}`,
+    ].join('\n');
+  }
+  const [word, of, part] = OF_SPREADS[name](numbers);
+  const height = heightsOf(word, of);
+  const about = part ? ' The part that counts is filled.' : '';
+  const tail = part ? ` from ${part[0]} to ${part[1]}` : '';
+  const line = `${word} ${of.join(', ')}${tail}`;
+  if (word === 'bell') {
+    const [m, sd] = of;
+    return [`alt: A bell curve with its middle at ${m}.${about}`, `x: ${m - 4 * sd}..${m + 4 * sd}`, `y: ${-0.09 * height(m)}..${1.12 * height(m)}`, line].join(
+      '\n',
+    );
+  }
+  const shown = Array.from({ length: 201 }, (_, k) => k).filter((k) => height(k) > 0.0005);
+  if (!shown.length) return null;
+  const top = Math.max(...shown.map(height));
+  const alt = `alt: Bars for the chances of ${word === 'geometric' ? 'each number of tries' : word === 'poisson' ? 'each number of events' : 'each number of hits'}.${about}`;
+  return [alt, `x: ${shown[0] - 1}..${shown.at(-1) + 1}`, `y: ${-0.09 * top}..${1.15 * top}`, line].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
@@ -160,6 +214,7 @@ export function graphOf(text) {
     if (hasMarks(t)) return slopesOf(t);
     if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
     if (t[0] === 'call' && OF_CHANCE.has(t[1])) return chanceOf(t);
+    if (t[0] === 'call' && (t[1] === 'expcdf' || Object.hasOwn(OF_SPREADS, t[1]))) return drawable(spreadOf(t));
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
     if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];

@@ -1,7 +1,7 @@
 /**
  * Chance: joining probabilities, turning them around, counting, what to expect,
  * and trying things out. Mirrors src/sparkquill/mathkit/chance.py. Every
- * function that is exported gives back [value, steps, note, table].
+ * function that is exported and not a small helper gives back [value, steps, note, table].
  */
 import { MathDomainError, MathLimitError, MathShapeError } from '../errors.js';
 import { createRng } from '../random.js';
@@ -25,13 +25,13 @@ function ends(v) {
 }
 
 /** Chances given as decimals stay decimals, and the ones given as fractions stay fractions. */
-const writer = (...vs) => (vs.some(ends) ? treeFor : treeOf);
+export const writer = (...vs) => (vs.some(ends) ? treeFor : treeOf);
 /** How a table shows a chance: as people typed it where that is short, and rounded where it isn't. */
-const cell = (w) => (v) => (isNum(v) && toText(w(v)).length <= 7 ? toText(w(v)) : short(v));
-const less = (a, b) => ['add', a, ['neg', b]];
+export const cell = (w) => (v) => (isNum(v) && toText(w(v)).length <= 7 ? toText(w(v)) : short(v));
+export const less = (a, b) => ['add', a, ['neg', b]];
 const above = (a, b) => !sameValue(a, b) && evalf(a) > evalf(b);
 
-function chances(vs) {
+export function chances(vs) {
   for (const v of vs) if (letters(v).length || !(evalf(v) >= 0 && evalf(v) <= 1)) throw new MathDomainError('A probability must be from 0 to 1.');
 }
 

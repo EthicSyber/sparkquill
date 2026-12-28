@@ -70,6 +70,7 @@ TOPICS = (
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
+    Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
 )
 
 
@@ -4868,6 +4869,228 @@ def _cha_average(rng: Rng) -> Made:
     return _whole(f"One value has this standard deviation. What's the standard deviation of the mean of {n} such values?", f"\\sigma = {root * m}", m, _without([root * m, root, root * m * root, 2 * m], m), why)
 
 
+#: Tries and the chance p in tenths, where the standard deviation of the hits is whole.
+_STEADY = ((16, 5), (36, 5), (64, 5), (100, 5), (144, 5), (196, 5), (400, 5), (25, 2), (100, 2), (225, 2), (400, 2), (25, 8), (100, 8), (225, 8), (400, 8), (100, 1), (400, 1), (900, 1), (100, 9), (400, 9), (900, 9))
+#: How much of a bell lies to the left of z, in parts of 10000. The z counts tenths.
+_LEFT_OF = ((5, 6915), (8, 7881), (10, 8413), (12, 8849), (15, 9332), (18, 9641), (20, 9772), (25, 9938))
+#: z in hundredths, and how many percent are to the left of it.
+_BORDERS = ((52, 70), (84, 80), (128, 90), (164, 95))
+
+
+def _dis_rest(rng: Rng) -> Made:
+    a, b, c, hidden = rng.int(1, 3), rng.int(1, 3), rng.int(1, 2), rng.int(0, 3)
+    all_ = [a, b, c]
+    rest = 10 - a - b - c
+    values = [v for v in range(4) if v != hidden]
+    each = [f"P({v}) = {_parts(p, 10)}" for v, p in zip(values, all_)]
+    said = " - ".join(_parts(p, 10) for p in all_)
+    return _in_parts(f"X can be 0, 1, 2 or 3. What's the chance that X is {hidden}?", _said(*each), rest, 10, [10 - rest, a, b + c, a + b], f"All four chances add up to 1: {_f(f'1 - {said} = {_parts(rest, 10)}')}.")
+
+
+def _dis_most(rng: Rng) -> Made:
+    a, b, c, k, least = rng.int(1, 3), rng.int(1, 3), rng.int(1, 3), rng.int(1, 2), rng.int(0, 1) == 1
+    chances = [a, b, c, 10 - a - b - c]
+    good = chances[k:] if least else chances[:k + 1]
+    right = sum(good)
+    each = [f"P({v}) = {_parts(p, 10)}" for v, p in enumerate(chances)]
+    said = " + ".join(_parts(p, 10) for p in good)
+    counted = [str(v) for v in (range(k, 4) if least else range(k + 1))]
+    why = f"The values {', '.join(counted[:-1])} and {counted[-1]} count: {_f(f'{said} = {_parts(right, 10)}')}."
+    return _in_parts(f"X can be 0, 1, 2 or 3. What's the chance that X is at {'least' if least else 'most'} {k}?", _said(*each), right, 10, [10 - right, chances[k], right - chances[k], 10 - right + chances[k]], why)
+
+
+def _hundredths(n: int) -> str:
+    """0.05, 0.3 or 1.25, from 5, 30 or 125."""
+    whole, rest = divmod(abs(n), 100)
+    digits = f"{rest:02}".rstrip("0")
+    return f"{'-' if n < 0 else ''}{whole}{f'.{digits}' if digits else ''}"
+
+
+def _exactly(ask: str, tex: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question whose answer is a chance, counted in hundredths."""
+    near = _without([w for w in wrong if 0 < w < 100], right)
+    return _math(ask, tex, _hundredths(right), _hundredths(right), [_hundredths(w) for w in near], why)
+
+
+def _dis_between(rng: Rng) -> Made:
+    a, more, low, wide = rng.int(5, 50), rng.int(10, 45), rng.int(2, 9), rng.int(2, 5)
+    b, high = a + more, low + wide
+    said = [_hundredths(b), _hundredths(a), _hundredths(more)]
+    why = f"Take everything up to {high}, and remove everything up to {low}: {_f(f'{said[0]} - {said[1]} = {said[2]}')}."
+    return _exactly(f"X is a whole number. What's the chance that X is from {low + 1} to {high}?", _said(f"P(X \\le {low}) = {said[1]}", f"P(X \\le {high}) = {said[0]}"), more, [a + b, 100 - more, 100 - b, 100 - a, more + 10, more - 5], why)
+
+
+def _hit(rng: Rng) -> tuple[int, int]:
+    """The chance of a hit."""
+    return rng.pick([(1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5)])
+
+
+def _dis_exact(rng: Rng) -> Made:
+    (a, b), n = _hit(rng), rng.int(3, 4)
+    k = rng.int(1, n - 1)
+    miss, ways, one, below = b - a, math.comb(n, k), a ** k * (b - a) ** (n - k), b ** n
+    good = ways * one
+    said = f"{_binom(n, k)} {DOT} ({_over(a, b)})^{k} {DOT} ({_over(miss, b)})^{n - k} = {ways} {DOT} {_over(one, below)} = {_over(good, below)}"
+    near = [(one, below), (a ** k, b ** k), (math.comb(n, k) * a ** (n - k) * miss ** k, below), (k, n), (k * a, n * b)]
+    return _chance_is(f"You try {n} times, and each try is a hit with this chance. What's the chance of exactly {k} {'hit' if k == 1 else 'hits'}?", f"p = {_over(a, b)}", good, below, near, f"The number of ways, times the hits, times the misses: {_f(said)}.{_reduced(good, below)}")
+
+
+def _dis_few(rng: Rng) -> Made:
+    (a, b), n = _hit(rng), rng.int(3, 4)
+    miss, below = b - a, b ** n
+    none, one = miss ** n, n * a * miss ** (n - 1)
+    good = none + one
+    why = f"No hit, or exactly one: {_f(f'{_over(none, below)} + {_over(one, below)} = {_over(good, below)}')}.{_reduced(good, below)}"
+    return _chance_is(f"You try {n} times, and each try is a hit with this chance. What's the chance of at most 1 hit?", f"p = {_over(a, b)}", good, below, [(one, below), (none, below), (below - good, below), (none + one // n, below)], why)
+
+
+def _dis_sd(rng: Rng) -> Made:
+    n, p = rng.pick(_STEADY)
+    square = n * p * (10 - p) // 100
+    right, said = math.isqrt(square), f"{n} {DOT} {_parts(p, 10)} {DOT} {_parts(10 - p, 10)}"
+    root = f"\\sqrt{{{said}}} = \\sqrt{{{square}}} = {right}"
+    return _whole("You count the hits. What's the standard deviation of their number?", _said(f"n = {n}", f"p = {_parts(p, 10)}"), right, _without([square, n * p // 10, right * 2, math.isqrt(n)], right), f"It's the root of the tries times the chance of a hit times the chance of a miss: {_f(root)}.")
+
+
+def _dis_find(rng: Rng) -> Made:
+    (a, b), k = _hit(rng), rng.int(2, 12)
+    n, hits = b * k, a * k
+    why = f"The expected number of hits is the number of tries times {_f('p')}, so divide: {_f(_over(hits, n))}.{_reduced(hits, n)}"
+    return _chance_is("You expect this many hits in this many tries. What's the chance of a hit in one try?", _said(_of(hits, "hits"), _of(n, "tries")), hits, n, [(n - hits, n), (1, hits), (1, n), (hits, n + hits)], why)
+
+
+def _dis_try(rng: Rng) -> Made:
+    (a, b), k = _hit(rng), rng.int(2, 4)
+    miss = b - a
+    good, below = miss ** (k - 1) * a, b ** k
+    before = "One miss" if k == 2 else f"{k - 1} misses"
+    said = f"({_over(miss, b)})^{k - 1} {DOT} {_over(a, b)} = {_over(good, below)}" if k > 2 else f"{_over(miss, b)} {DOT} {_over(a, b)} = {_over(good, below)}"
+    return _chance_is(f"You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try {k}?", f"p = {_over(a, b)}", good, below,
+                      [(k * good, below), (a ** (k - 1) * miss, below), (below - miss ** k, below), (miss ** k, below), (a, b)], f"{before}, and then a hit: {_f(said)}.{_reduced(good, below)}")
+
+
+def _dis_by(rng: Rng) -> Made:
+    (a, b), k = _hit(rng), rng.int(2, 3)
+    miss, below = (b - a) ** k, b ** k
+    why = f"{'Both' if k == 2 else 'All 3'} tries miss with the chance {_f(_over(miss, below))}. The rest is {_f(f'1 - {_over(miss, below)} = {_over(below - miss, below)}')}."
+    return _chance_is(f"You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most {k} tries?", f"p = {_over(a, b)}", below - miss, below, [(miss, below), (a ** k, below), (k * a, k * b), ((b - a) ** (k - 1) * a, below)], why)
+
+
+def _dis_wait(rng: Rng) -> Made:
+    p, right = rng.pick([(1, 100), (2, 50), (4, 25), (5, 20), (10, 10), (20, 5), (25, 4), (50, 2)])
+    done = rng.pick([0, 0, 3, 5, 8, 12])
+    ask = f"You've had {done} misses in a row. How many more tries do you need on average until the first hit?" if done else "How many tries do you need on average until the first hit?"
+    start = "The misses so far don't change anything. " if done else ""
+    return _whole(ask, f"p = {_hundredths(p)}", right, _without([p, right - done, right + done, right * 2, max(1, right // 2)], right), f"{start}On average it takes 1 divided by the chance: {_f(f'1 : {_hundredths(p)} = {right}')}.")
+
+
+def _dis_rate(rng: Rng) -> Made:
+    unit, each, k = rng.pick([10, 15, 20, 30]), rng.int(2, 9), rng.int(2, 6)
+    right = each * k
+    return _whole(f"A web page gets {each} visits in {unit} minutes on average. How many do you expect in this time?", _of(unit * k, "minutes"), right, _without([each + k, each, unit * k // each, each * unit], right), f"That's {k} times as long, so expect {k} times as many: {_f(f'{k} {DOT} {each} = {right}')}.")
+
+
+def _dis_events(rng: Rng) -> Made:
+    root = rng.int(2, 12)
+    mean = root * root
+    said = f"\\sqrt{{{mean}}} = {root}"
+    why = f"For a Poisson distribution, the variance is the same as the mean, so take the root: {_f(said)}."
+    return _whole("The number of events follows a Poisson distribution with this mean. What's its standard deviation?", f"\\mu = {mean}", root, _without([mean, mean // 2, 2 * root, root * mean], root), why)
+
+
+def _dis_flat(rng: Rng) -> Made:
+    a, wide = rng.int(0, 10), rng.int(4, 12)
+    low = rng.int(0, wide - 2)
+    size = rng.int(1, wide - low - 1)
+    b, c, d = a + wide, a + low, a + low + size
+    why = f"The part is {size} wide, and everything together is {wide} wide: {_f(_over(size, wide))}.{_reduced(size, wide)}"
+    return _chance_is(f"X can be any number between {a} and {b}, and all places are alike. What's this chance?", f"P({c} < X < {d})", size, wide, [(size + 1, wide + 1), (wide - size, wide), (size, b), (1, wide), (c, d)], why)
+
+
+def _dis_height(rng: Rng) -> Made:
+    a, wide = rng.int(0, 12), rng.int(3, 15)
+    why = f"The area is 1, and it's {wide} wide: {_f(f'1 : {wide} = {_over(1, wide)}')}."
+    return _chance_is("X can be any number between these two, and all places are alike. How high is the density?", f"{a} < X < {a + wide}", 1, wide, [(1, a + wide), (1, 2 * a + wide), (2, wide), (1, wide + 1), (1, wide - 1)], why)
+
+
+def _dis_falling(rng: Rng) -> Made:
+    wide = rng.pick([4, 5, 6, 8, 10])
+    c = rng.int(1, wide - 1)
+    part = wide - c
+    good, below = part * part, wide * wide
+    why = f"It's a small triangle, {part} wide out of {wide} and lower by the same factor: {_f(f'({_over(part, wide)})^2 = {_over(good, below)}')}.{_reduced(good, below)}"
+    return _chance_is(f"A density falls in a straight line from 0 to {wide}, where it reaches 0. What's this chance?", f"P(X > {c})", good, below, [(part, wide), (c, wide), (below - good, below), (c * c, below)], why)
+
+
+def _dis_rule(rng: Rng) -> Made:
+    m, sd, k, side = rng.int(8, 40) * 5, rng.int(2, 9), rng.int(1, 2), rng.int(0, 2)
+    inside = 680 if k == 1 else 950
+    half = (1000 - inside) // 2
+    tex = [f"P({m - k * sd} < X < {m + k * sd})", f"P(X > {m + k * sd})", f"P(X < {m + k * sd})"][side]
+    right = [inside, half, 1000 - half][side]
+    steps = "one standard deviation" if k == 1 else "two standard deviations"
+    start = f"{_parts(inside, 10)}% lie within {steps} of the mean"
+    why = [f"{start}.", f"{start}. The rest is split between both sides, so {_parts(half, 10)}% are above.", f"{start}. Above that are {_parts(half, 10)}%, and everything else is below."][side]
+    ask = f"X follows a bell curve with the mean {m} and the standard deviation {sd}. How many percent is this chance? Use the rule 68, 95, 99.7."
+    return _in_parts(ask, tex, right, 10, [680, 950, 160, 25, 840, 975, 320], why)
+
+
+def _dis_border(rng: Rng) -> Made:
+    (z, percent), m, quarters, low = rng.pick(_BORDERS), rng.int(2, 9) * 100, rng.int(1, 4), rng.int(0, 1) == 1
+    sd = 25 * quarters
+    step = z * quarters // 4
+    right = m - step if low else m + step
+    share = 100 - percent if low else percent
+    start = f"By symmetry, {_f(f'z = -{_hundredths(z)}')} has {share}% to its left. " if low else ""
+    sign = "-" if low else "+"
+    why = f"{start}Go from the mean by {_hundredths(z)} standard deviations: {_f(f'{m} {sign} {_hundredths(z)} {DOT} {sd} = {right}')}."
+    ask = f"To the left of {_f(f'z = {_hundredths(z)}')} is {percent}% of a bell curve. Which value of X has {share}% below it?"
+    return _whole(ask, _said(f"\\mu = {m}", f"\\sigma = {sd}"), right, _without([2 * m - right, m + sd, m - sd, m + percent, m], right), why)
+
+
+def _tenthousandths(n: int) -> str:
+    return f"0.{n:04}"
+
+
+def _dis_areas(rng: Rng) -> Made:
+    (z, left), side = rng.pick(_LEFT_OF), rng.int(0, 2)
+    size, rest = _parts(z, 10), 10000 - left
+    right = [rest, rest, left - rest][side]
+    tex = [f"P(Z > {size})", f"P(Z < -{size})", f"P(-{size} < Z < {size})"][side]
+    one = _f(f"1 - {_tenthousandths(left)} = {_tenthousandths(rest)}")
+    both = _f(f"{_tenthousandths(left)} - {_tenthousandths(rest)} = {_tenthousandths(right)}")
+    why = [f"Everything that isn't to the left: {one}.", f"By symmetry, it's as much as to the right of {size}: {one}.", f"To the left of {_f(f'-{size}')} is {one}, so between them is {both}."][side]
+    near = _without([left, rest, left - rest, 5000 - rest, 2 * rest, rest // 2, left // 2], right)
+    return _math("Z follows the standard bell curve. You know the first chance. What's the second one?", _said(f"P(Z < {size}) = {_tenthousandths(left)}", f"{tex} = {{?}}"), _tenthousandths(right), _tenthousandths(right), [_tenthousandths(v) for v in near], why)
+
+
+def _dis_total(rng: Rng) -> Made:
+    root, sd, m = rng.int(2, 7), rng.int(2, 9), rng.int(4, 20) * 5
+    n, right = root * root, root * sd
+    why = f"Variances add, so the standard deviation grows with the root of {n}: {_f(f'{root} {DOT} {sd} = {right}')}."
+    return _whole(f"A box holds {n} parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all {n} together?", _said(f"\\mu = {m}", f"\\sigma = {sd}"), right, _without([n * sd, sd, right * sd, n * m, root * m], right), why)
+
+
+def _dis_load(rng: Rng) -> Made:
+    root, sd, m, z = rng.int(2, 6), rng.int(2, 9), rng.int(6, 20) * 5, rng.pick([-3, -2, -1, 1, 2, 3])
+    n = root * root
+    middle, wide = n * m, root * sd
+    load = middle + z * wide
+    score = f"{_tall(f'{load} - {middle}', str(wide))} = {z}"
+    why = f"All together weigh {_f(f'{n} {DOT} {m} = {middle}')} on average, with the standard deviation {_f(f'{root} {DOT} {sd} = {wide}')}: {_f(score)}."
+    return _whole(f"One part has these numbers. {n} independent parts weigh {load} together. What's the z-score of that?", _said(f"\\mu = {m}", f"\\sigma = {sd}"), z, _without([-z, z * root, 0, z + 1, z - 1], z), why)
+
+
+def _dis_half(rng: Rng) -> Made:
+    k, which = rng.int(20, 90), rng.int(0, 3)
+    ask = ["at least", "more than", "at most", "fewer than"][which]
+    first = [k, k + 1, k, k - 1][which]
+    up = which < 2
+    right = 2 * first - 1 if up else 2 * first + 1
+    why = f"The {'first' if up else 'last'} bar that counts is {first}. It {'begins' if up else 'ends'} half a step {'below' if up else 'above'} that, at {_f(_parts(right, 2))}."
+    return _in_parts(f"You use a bell curve for the number of hits, with half steps. Where does the area {'begin' if up else 'end'}?", f"\\text{{{ask} {k} hits}}", right, 2, [2 * k, 2 * k + 1, 2 * k - 1, 2 * k + 3, 2 * k - 3], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -5466,6 +5689,27 @@ KINDS: dict[str, Kind] = {
     "cha-var": Kind("chance", "What to expect", "intermediate", _cha_var),
     "cha-spread": Kind("chance", "What to expect", "intermediate", _cha_spread),
     "cha-average": Kind("chance", "What to expect", "intermediate", _cha_average),
+    "dis-rest": Kind("distributions", "Lists of chances", "entry", _dis_rest),
+    "dis-most": Kind("distributions", "Lists of chances", "entry", _dis_most),
+    "dis-between": Kind("distributions", "Lists of chances", "intermediate", _dis_between),
+    "dis-exact": Kind("distributions", "Hits and misses", "intermediate", _dis_exact),
+    "dis-few": Kind("distributions", "Hits and misses", "intermediate", _dis_few),
+    "dis-sd": Kind("distributions", "Hits and misses", "intermediate", _dis_sd),
+    "dis-find": Kind("distributions", "Hits and misses", "entry", _dis_find),
+    "dis-try": Kind("distributions", "Waiting and rare events", "entry", _dis_try),
+    "dis-by": Kind("distributions", "Waiting and rare events", "intermediate", _dis_by),
+    "dis-wait": Kind("distributions", "Waiting and rare events", "entry", _dis_wait),
+    "dis-rate": Kind("distributions", "Waiting and rare events", "entry", _dis_rate),
+    "dis-events": Kind("distributions", "Waiting and rare events", "entry", _dis_events),
+    "dis-flat": Kind("distributions", "Chances as areas", "entry", _dis_flat),
+    "dis-height": Kind("distributions", "Chances as areas", "entry", _dis_height),
+    "dis-falling": Kind("distributions", "Chances as areas", "intermediate", _dis_falling),
+    "dis-rule": Kind("distributions", "Bell curves", "entry", _dis_rule),
+    "dis-areas": Kind("distributions", "Bell curves", "intermediate", _dis_areas),
+    "dis-border": Kind("distributions", "Bell curves", "intermediate", _dis_border),
+    "dis-total": Kind("distributions", "Bell curves", "intermediate", _dis_total),
+    "dis-load": Kind("distributions", "Bell curves", "intermediate", _dis_load),
+    "dis-half": Kind("distributions", "Bell curves", "intermediate", _dis_half),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

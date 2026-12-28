@@ -68673,48 +68673,3401 @@
       "explanation": "The mean of 49 values is $`\\sqrt{49} = 7`$ times steadier: $`63 : 7 = 9`$."
     },
     {
-      "id": "angle-letter-t-9e381c3e",
+      "id": "dis-rest-t-9e381c3e",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 2?\n\n$`P(0) = 0.2, \\quad P(1) = 0.1, \\quad P(3) = 0.1`$",
       "shell": "answer>",
       "accept": [
-        "x = 15"
+        "0.6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.2 - 0.1 - 0.1 = 0.6`$."
     },
     {
-      "id": "angle-letter-t-3c6f95ef",
+      "id": "dis-rest-t-3c6f95ef",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (2x + 19) = 180`$",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 2?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(3) = 0.2`$",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "0.4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.1 - 0.2 = 0.4`$."
     },
     {
-      "id": "angle-letter-t-daa70fa0",
+      "id": "dis-rest-t-daa70fa0",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 41`$",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 0?\n\n$`P(1) = 0.3, \\quad P(2) = 0.1, \\quad P(3) = 0.1`$",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "0.5"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 41`$. Add $`41`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.1 - 0.1 = 0.5`$."
     },
     {
-      "id": "angle-letter-t-78de8951",
+      "id": "dis-rest-t-78de8951",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 73) + (3x + 19) = 180`$",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 3?\n\n$`P(0) = 0.3, \\quad P(1) = 0.2, \\quad P(2) = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.3"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.2 - 0.2 = 0.3`$."
+    },
+    {
+      "id": "dis-rest-c-9e381c3e",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 2?\n\n$`P(0) = 0.2, \\quad P(1) = 0.1, \\quad P(3) = 0.1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.2 - 0.1 - 0.1 = 0.6`$."
+    },
+    {
+      "id": "dis-rest-c-3c6f95ef",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 2?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(3) = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.1 - 0.2 = 0.4`$."
+    },
+    {
+      "id": "dis-rest-c-daa70fa0",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 0?\n\n$`P(1) = 0.3, \\quad P(2) = 0.1, \\quad P(3) = 0.1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.1 - 0.1 = 0.5`$."
+    },
+    {
+      "id": "dis-rest-c-78de8951",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is 3?\n\n$`P(0) = 0.3, \\quad P(1) = 0.2, \\quad P(2) = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "All four chances add up to 1: $`1 - 0.3 - 0.2 - 0.2 = 0.3`$."
+    },
+    {
+      "id": "dis-most-t-9e381c9f",
+      "type": "command",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(2) = 0.2, \\quad P(3) = 0.4`$",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.2 + 0.4 = 0.7`$."
+    },
+    {
+      "id": "dis-most-t-3c6f9650",
+      "type": "command",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(2) = 0.1, \\quad P(3) = 0.5`$",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.1 + 0.5 = 0.7`$."
+    },
+    {
+      "id": "dis-most-t-daa71001",
+      "type": "command",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.3, \\quad P(2) = 0.2, \\quad P(3) = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.3 + 0.2 + 0.2 = 0.7`$."
+    },
+    {
+      "id": "dis-most-t-78de89b2",
+      "type": "command",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.2, \\quad P(1) = 0.1, \\quad P(2) = 0.2, \\quad P(3) = 0.5`$",
+      "shell": "answer>",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.2 + 0.5 = 0.8`$."
+    },
+    {
+      "id": "dis-most-c-9e381c9f",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(2) = 0.2, \\quad P(3) = 0.4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.2 + 0.4 = 0.7`$."
+    },
+    {
+      "id": "dis-most-c-3c6f9650",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.1, \\quad P(2) = 0.1, \\quad P(3) = 0.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.1 + 0.5 = 0.7`$."
+    },
+    {
+      "id": "dis-most-c-daa71001",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.3, \\quad P(1) = 0.3, \\quad P(2) = 0.2, \\quad P(3) = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.3 + 0.2 + 0.2 = 0.7`$."
+    },
+    {
+      "id": "dis-most-c-78de89b2",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1, 2 or 3. What's the chance that X is at least 1?\n\n$`P(0) = 0.2, \\quad P(1) = 0.1, \\quad P(2) = 0.2, \\quad P(3) = 0.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "The values 1, 2 and 3 count: $`0.1 + 0.2 + 0.5 = 0.8`$."
+    },
+    {
+      "id": "dis-between-t-9e381d00",
+      "type": "command",
+      "prompt": "X is a whole number. What's the chance that X is from 3 to 6?\n\n$`P(X \\le 2) = 0.42, \\quad P(X \\le 6) = 0.64`$",
+      "shell": "answer>",
+      "accept": [
+        "0.22"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 6, and remove everything up to 2: $`0.64 - 0.42 = 0.22`$."
+    },
+    {
+      "id": "dis-between-t-3c6f96b1",
+      "type": "command",
+      "prompt": "X is a whole number. What's the chance that X is from 4 to 7?\n\n$`P(X \\le 3) = 0.05, \\quad P(X \\le 7) = 0.42`$",
+      "shell": "answer>",
+      "accept": [
+        "0.37"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 7, and remove everything up to 3: $`0.42 - 0.05 = 0.37`$."
+    },
+    {
+      "id": "dis-between-t-daa71062",
+      "type": "command",
+      "prompt": "X is a whole number. What's the chance that X is from 3 to 5?\n\n$`P(X \\le 2) = 0.21, \\quad P(X \\le 5) = 0.33`$",
+      "shell": "answer>",
+      "accept": [
+        "0.12"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 5, and remove everything up to 2: $`0.33 - 0.21 = 0.12`$."
+    },
+    {
+      "id": "dis-between-t-78de8a13",
+      "type": "command",
+      "prompt": "X is a whole number. What's the chance that X is from 10 to 12?\n\n$`P(X \\le 9) = 0.08, \\quad P(X \\le 12) = 0.18`$",
+      "shell": "answer>",
+      "accept": [
+        "0.1"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 12, and remove everything up to 9: $`0.18 - 0.08 = 0.1`$."
+    },
+    {
+      "id": "dis-between-c-9e381d00",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. What's the chance that X is from 3 to 6?\n\n$`P(X \\le 2) = 0.42, \\quad P(X \\le 6) = 0.64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.58`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 6, and remove everything up to 2: $`0.64 - 0.42 = 0.22`$."
+    },
+    {
+      "id": "dis-between-c-3c6f96b1",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. What's the chance that X is from 4 to 7?\n\n$`P(X \\le 3) = 0.05, \\quad P(X \\le 7) = 0.42`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.47`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.63`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 7, and remove everything up to 3: $`0.42 - 0.05 = 0.37`$."
+    },
+    {
+      "id": "dis-between-c-daa71062",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. What's the chance that X is from 3 to 5?\n\n$`P(X \\le 2) = 0.21, \\quad P(X \\le 5) = 0.33`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.79`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.07`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 5, and remove everything up to 2: $`0.33 - 0.21 = 0.12`$."
+    },
+    {
+      "id": "dis-between-c-78de8a13",
+      "type": "multiple-choice",
+      "prompt": "X is a whole number. What's the chance that X is from 10 to 12?\n\n$`P(X \\le 9) = 0.08, \\quad P(X \\le 12) = 0.18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.92`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "Take everything up to 12, and remove everything up to 9: $`0.18 - 0.08 = 0.1`$."
+    },
+    {
+      "id": "dis-exact-t-9e381d61",
+      "type": "command",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of exactly 2 hits?\n\n$`p = \\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "96/625"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{4}{2} \\cdot (\\frac{1}{5})^2 \\cdot (\\frac{4}{5})^2 = 6 \\cdot \\frac{16}{625} = \\frac{96}{625}`$."
+    },
+    {
+      "id": "dis-exact-t-3c6f9712",
+      "type": "command",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of exactly 1 hit?\n\n$`p = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "27/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{3}{1} \\cdot (\\frac{1}{4})^1 \\cdot (\\frac{3}{4})^2 = 3 \\cdot \\frac{9}{64} = \\frac{27}{64}`$."
+    },
+    {
+      "id": "dis-exact-t-daa710c3",
+      "type": "command",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of exactly 2 hits?\n\n$`p = \\frac{2}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "36/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{3}{2} \\cdot (\\frac{2}{5})^2 \\cdot (\\frac{3}{5})^1 = 3 \\cdot \\frac{12}{125} = \\frac{36}{125}`$."
+    },
+    {
+      "id": "dis-exact-t-78de8a74",
+      "type": "command",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of exactly 3 hits?\n\n$`p = \\frac{4}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "256/625"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{4}{3} \\cdot (\\frac{4}{5})^3 \\cdot (\\frac{1}{5})^1 = 4 \\cdot \\frac{64}{625} = \\frac{256}{625}`$."
+    },
+    {
+      "id": "dis-exact-c-9e381d61",
+      "type": "multiple-choice",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of exactly 2 hits?\n\n$`p = \\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{96}{625}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{16}{625}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{25}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{4}{2} \\cdot (\\frac{1}{5})^2 \\cdot (\\frac{4}{5})^2 = 6 \\cdot \\frac{16}{625} = \\frac{96}{625}`$."
+    },
+    {
+      "id": "dis-exact-c-3c6f9712",
+      "type": "multiple-choice",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of exactly 1 hit?\n\n$`p = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{27}{64}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{29}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{32}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{3}{1} \\cdot (\\frac{1}{4})^1 \\cdot (\\frac{3}{4})^2 = 3 \\cdot \\frac{9}{64} = \\frac{27}{64}`$."
+    },
+    {
+      "id": "dis-exact-c-daa710c3",
+      "type": "multiple-choice",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of exactly 2 hits?\n\n$`p = \\frac{2}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{36}{125}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{3}{2} \\cdot (\\frac{2}{5})^2 \\cdot (\\frac{3}{5})^1 = 3 \\cdot \\frac{12}{125} = \\frac{36}{125}`$."
+    },
+    {
+      "id": "dis-exact-c-78de8a74",
+      "type": "multiple-choice",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of exactly 3 hits?\n\n$`p = \\frac{4}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{257}{625}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{16}{625}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{256}{625}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{64}{625}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "The number of ways, times the hits, times the misses: $`\\binom{4}{3} \\cdot (\\frac{4}{5})^3 \\cdot (\\frac{1}{5})^1 = 4 \\cdot \\frac{64}{625} = \\frac{256}{625}`$."
+    },
+    {
+      "id": "dis-few-t-9e381dc2",
+      "type": "command",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{2}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "81/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{27}{125} + \\frac{54}{125} = \\frac{81}{125}`$."
+    },
+    {
+      "id": "dis-few-t-3c6f9773",
+      "type": "command",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "20/27"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{8}{27} + \\frac{12}{27} = \\frac{20}{27}`$."
+    },
+    {
+      "id": "dis-few-t-daa71124",
+      "type": "command",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{3}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "112/625"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{16}{625} + \\frac{96}{625} = \\frac{112}{625}`$."
+    },
+    {
+      "id": "dis-few-t-78de8ad5",
+      "type": "command",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{2}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "297/625"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{81}{625} + \\frac{216}{625} = \\frac{297}{625}`$."
+    },
+    {
+      "id": "dis-few-c-9e381dc2",
+      "type": "multiple-choice",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{2}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{54}{125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{81}{125}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{27}{125}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{25}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{27}{125} + \\frac{54}{125} = \\frac{81}{125}`$."
+    },
+    {
+      "id": "dis-few-c-3c6f9773",
+      "type": "multiple-choice",
+      "prompt": "You try 3 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{20}{27}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{22}{27}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{9}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{8}{27} + \\frac{12}{27} = \\frac{20}{27}`$."
+    },
+    {
+      "id": "dis-few-c-daa71124",
+      "type": "multiple-choice",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{3}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{114}{625}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{113}{625}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{112}{625}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{16}{625} + \\frac{96}{625} = \\frac{112}{625}`$."
+    },
+    {
+      "id": "dis-few-c-78de8ad5",
+      "type": "multiple-choice",
+      "prompt": "You try 4 times, and each try is a hit with this chance. What's the chance of at most 1 hit?\n\n$`p = \\frac{2}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{299}{625}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{297}{625}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{328}{625}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{298}{625}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "No hit, or exactly one: $`\\frac{81}{625} + \\frac{216}{625} = \\frac{297}{625}`$."
+    },
+    {
+      "id": "dis-sd-t-9e381e23",
+      "type": "command",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 400, \\quad p = 0.5`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{400 \\cdot 0.5 \\cdot 0.5} = \\sqrt{100} = 10`$."
+    },
+    {
+      "id": "dis-sd-t-3c6f97d4",
+      "type": "command",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 225, \\quad p = 0.8`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{225 \\cdot 0.8 \\cdot 0.2} = \\sqrt{36} = 6`$."
+    },
+    {
+      "id": "dis-sd-t-daa71185",
+      "type": "command",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 225, \\quad p = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{225 \\cdot 0.2 \\cdot 0.8} = \\sqrt{36} = 6`$."
+    },
+    {
+      "id": "dis-sd-t-78de8b36",
+      "type": "command",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 25, \\quad p = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{25 \\cdot 0.2 \\cdot 0.8} = \\sqrt{4} = 2`$."
+    },
+    {
+      "id": "dis-sd-c-9e381e23",
+      "type": "multiple-choice",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 400, \\quad p = 0.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{400 \\cdot 0.5 \\cdot 0.5} = \\sqrt{100} = 10`$."
+    },
+    {
+      "id": "dis-sd-c-3c6f97d4",
+      "type": "multiple-choice",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 225, \\quad p = 0.8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`180`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{225 \\cdot 0.8 \\cdot 0.2} = \\sqrt{36} = 6`$."
+    },
+    {
+      "id": "dis-sd-c-daa71185",
+      "type": "multiple-choice",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 225, \\quad p = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{225 \\cdot 0.2 \\cdot 0.8} = \\sqrt{36} = 6`$."
+    },
+    {
+      "id": "dis-sd-c-78de8b36",
+      "type": "multiple-choice",
+      "prompt": "You count the hits. What's the standard deviation of their number?\n\n$`n = 25, \\quad p = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hits and misses",
+      "difficulty": "intermediate",
+      "explanation": "It's the root of the tries times the chance of a hit times the chance of a miss: $`\\sqrt{25 \\cdot 0.2 \\cdot 0.8} = \\sqrt{4} = 2`$."
+    },
+    {
+      "id": "dis-find-t-9e381e84",
+      "type": "command",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`6 \\text{ hits}, \\quad 24 \\text{ tries}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{6}{24}`$. In simplest form that is $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "dis-find-t-3c6f9835",
+      "type": "command",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`12 \\text{ hits}, \\quad 18 \\text{ tries}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{12}{18}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-find-t-daa711e6",
+      "type": "command",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`3 \\text{ hits}, \\quad 12 \\text{ tries}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{3}{12}`$. In simplest form that is $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "dis-find-t-78de8b97",
+      "type": "command",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`24 \\text{ hits}, \\quad 36 \\text{ tries}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{24}{36}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-find-c-9e381e84",
+      "type": "multiple-choice",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`6 \\text{ hits}, \\quad 24 \\text{ tries}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{6}{24}`$. In simplest form that is $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "dis-find-c-3c6f9835",
+      "type": "multiple-choice",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`12 \\text{ hits}, \\quad 18 \\text{ tries}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{18}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{12}{18}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-find-c-daa711e6",
+      "type": "multiple-choice",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`3 \\text{ hits}, \\quad 12 \\text{ tries}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{3}{12}`$. In simplest form that is $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "dis-find-c-78de8b97",
+      "type": "multiple-choice",
+      "prompt": "You expect this many hits in this many tries. What's the chance of a hit in one try?\n\n$`24 \\text{ hits}, \\quad 36 \\text{ tries}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Hits and misses",
+      "difficulty": "entry",
+      "explanation": "The expected number of hits is the number of tries times $`p`$, so divide: $`\\frac{24}{36}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-try-t-9e381ee5",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 2?\n\n$`p = \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "One miss, and then a hit: $`\\frac{2}{3} \\cdot \\frac{1}{3} = \\frac{2}{9}`$."
+    },
+    {
+      "id": "dis-try-t-3c6f9896",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{1}{2})^2 \\cdot \\frac{1}{2} = \\frac{1}{8}`$."
+    },
+    {
+      "id": "dis-try-t-daa71247",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/27"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{2}{3})^2 \\cdot \\frac{1}{3} = \\frac{4}{27}`$."
+    },
+    {
+      "id": "dis-try-t-78de8bf8",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "16/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{4}{5})^2 \\cdot \\frac{1}{5} = \\frac{16}{125}`$."
+    },
+    {
+      "id": "dis-try-c-9e381ee5",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 2?\n\n$`p = \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "One miss, and then a hit: $`\\frac{2}{3} \\cdot \\frac{1}{3} = \\frac{2}{9}`$."
+    },
+    {
+      "id": "dis-try-c-3c6f9896",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{1}{2})^2 \\cdot \\frac{1}{2} = \\frac{1}{8}`$."
+    },
+    {
+      "id": "dis-try-c-daa71247",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{27}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{2}{3})^2 \\cdot \\frac{1}{3} = \\frac{4}{27}`$."
+    },
+    {
+      "id": "dis-try-c-78de8bf8",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that it comes exactly on try 3?\n\n$`p = \\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{16}{125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{125}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{48}{125}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "2 misses, and then a hit: $`(\\frac{4}{5})^2 \\cdot \\frac{1}{5} = \\frac{16}{125}`$."
+    },
+    {
+      "id": "dis-by-t-9e381f46",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "61/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{64}{125}`$. The rest is $`1 - \\frac{64}{125} = \\frac{61}{125}`$."
+    },
+    {
+      "id": "dis-by-t-3c6f98f7",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{2}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "98/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{27}{125}`$. The rest is $`1 - \\frac{27}{125} = \\frac{98}{125}`$."
+    },
+    {
+      "id": "dis-by-t-daa712a8",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "19/27"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{8}{27}`$. The rest is $`1 - \\frac{8}{27} = \\frac{19}{27}`$."
+    },
+    {
+      "id": "dis-by-t-78de8c59",
+      "type": "command",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "37/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{27}{64}`$. The rest is $`1 - \\frac{27}{64} = \\frac{37}{64}`$."
+    },
+    {
+      "id": "dis-by-c-9e381f46",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{61}{125}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{62}{125}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{64}{125}`$. The rest is $`1 - \\frac{64}{125} = \\frac{61}{125}`$."
+    },
+    {
+      "id": "dis-by-c-3c6f98f7",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{2}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{98}{125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{18}{125}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{27}{125}`$. The rest is $`1 - \\frac{27}{125} = \\frac{98}{125}`$."
+    },
+    {
+      "id": "dis-by-c-daa712a8",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{17}{27}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{27}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{19}{27}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{8}{27}`$. The rest is $`1 - \\frac{8}{27} = \\frac{19}{27}`$."
+    },
+    {
+      "id": "dis-by-c-78de8c59",
+      "type": "multiple-choice",
+      "prompt": "You try until the first hit, and each try is a hit with this chance. What's the chance that you need at most 3 tries?\n\n$`p = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{37}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{19}{32}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{16}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Waiting and rare events",
+      "difficulty": "intermediate",
+      "explanation": "All 3 tries miss with the chance $`\\frac{27}{64}`$. The rest is $`1 - \\frac{27}{64} = \\frac{37}{64}`$."
+    },
+    {
+      "id": "dis-wait-t-9e381fa7",
+      "type": "command",
+      "prompt": "You've had 5 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-wait-t-3c6f9958",
+      "type": "command",
+      "prompt": "You've had 8 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-wait-t-daa71309",
+      "type": "command",
+      "prompt": "You've had 3 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.5`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.5 = 2`$."
+    },
+    {
+      "id": "dis-wait-t-78de8cba",
+      "type": "command",
+      "prompt": "You've had 3 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-wait-c-9e381fa7",
+      "type": "multiple-choice",
+      "prompt": "You've had 5 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-wait-c-3c6f9958",
+      "type": "multiple-choice",
+      "prompt": "You've had 8 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-wait-c-daa71309",
+      "type": "multiple-choice",
+      "prompt": "You've had 3 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.5 = 2`$."
+    },
+    {
+      "id": "dis-wait-c-78de8cba",
+      "type": "multiple-choice",
+      "prompt": "You've had 3 misses in a row. How many more tries do you need on average until the first hit?\n\n$`p = 0.04`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "The misses so far don't change anything. On average it takes 1 divided by the chance: $`1 : 0.04 = 25`$."
+    },
+    {
+      "id": "dis-rate-t-9e382008",
+      "type": "command",
+      "prompt": "A web page gets 8 visits in 20 minutes on average. How many do you expect in this time?\n\n$`100 \\text{ minutes}`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 5 times as long, so expect 5 times as many: $`5 \\cdot 8 = 40`$."
+    },
+    {
+      "id": "dis-rate-t-3c6f99b9",
+      "type": "command",
+      "prompt": "A web page gets 9 visits in 20 minutes on average. How many do you expect in this time?\n\n$`120 \\text{ minutes}`$",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 6 times as long, so expect 6 times as many: $`6 \\cdot 9 = 54`$."
+    },
+    {
+      "id": "dis-rate-t-daa7136a",
+      "type": "command",
+      "prompt": "A web page gets 8 visits in 30 minutes on average. How many do you expect in this time?\n\n$`150 \\text{ minutes}`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 5 times as long, so expect 5 times as many: $`5 \\cdot 8 = 40`$."
+    },
+    {
+      "id": "dis-rate-t-78de8d1b",
+      "type": "command",
+      "prompt": "A web page gets 6 visits in 30 minutes on average. How many do you expect in this time?\n\n$`180 \\text{ minutes}`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 6 times as long, so expect 6 times as many: $`6 \\cdot 6 = 36`$."
+    },
+    {
+      "id": "dis-rate-c-9e382008",
+      "type": "multiple-choice",
+      "prompt": "A web page gets 8 visits in 20 minutes on average. How many do you expect in this time?\n\n$`100 \\text{ minutes}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 5 times as long, so expect 5 times as many: $`5 \\cdot 8 = 40`$."
+    },
+    {
+      "id": "dis-rate-c-3c6f99b9",
+      "type": "multiple-choice",
+      "prompt": "A web page gets 9 visits in 20 minutes on average. How many do you expect in this time?\n\n$`120 \\text{ minutes}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`53`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 6 times as long, so expect 6 times as many: $`6 \\cdot 9 = 54`$."
+    },
+    {
+      "id": "dis-rate-c-daa7136a",
+      "type": "multiple-choice",
+      "prompt": "A web page gets 8 visits in 30 minutes on average. How many do you expect in this time?\n\n$`150 \\text{ minutes}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 5 times as long, so expect 5 times as many: $`5 \\cdot 8 = 40`$."
+    },
+    {
+      "id": "dis-rate-c-78de8d1b",
+      "type": "multiple-choice",
+      "prompt": "A web page gets 6 visits in 30 minutes on average. How many do you expect in this time?\n\n$`180 \\text{ minutes}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "That's 6 times as long, so expect 6 times as many: $`6 \\cdot 6 = 36`$."
+    },
+    {
+      "id": "dis-events-t-9e382069",
+      "type": "command",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{4} = 2`$."
+    },
+    {
+      "id": "dis-events-t-3c6f9a1a",
+      "type": "command",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 144`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{144} = 12`$."
+    },
+    {
+      "id": "dis-events-t-daa713cb",
+      "type": "command",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 16`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{16} = 4`$."
+    },
+    {
+      "id": "dis-events-t-78de8d7c",
+      "type": "command",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 81`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{81} = 9`$."
+    },
+    {
+      "id": "dis-events-c-9e382069",
+      "type": "multiple-choice",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{4} = 2`$."
+    },
+    {
+      "id": "dis-events-c-3c6f9a1a",
+      "type": "multiple-choice",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 144`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{144} = 12`$."
+    },
+    {
+      "id": "dis-events-c-daa713cb",
+      "type": "multiple-choice",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{16} = 4`$."
+    },
+    {
+      "id": "dis-events-c-78de8d7c",
+      "type": "multiple-choice",
+      "prompt": "The number of events follows a Poisson distribution with this mean. What's its standard deviation?\n\n$`\\mu = 81`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Waiting and rare events",
+      "difficulty": "entry",
+      "explanation": "For a Poisson distribution, the variance is the same as the mean, so take the root: $`\\sqrt{81} = 9`$."
+    },
+    {
+      "id": "dis-flat-t-9e3820ca",
+      "type": "command",
+      "prompt": "X can be any number between 7 and 18, and all places are alike. What's this chance?\n\n$`P(16 < X < 17)`$",
+      "shell": "answer>",
+      "accept": [
+        "1/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 1 wide, and everything together is 11 wide: $`\\frac{1}{11}`$."
+    },
+    {
+      "id": "dis-flat-t-3c6f9a7b",
+      "type": "command",
+      "prompt": "X can be any number between 8 and 20, and all places are alike. What's this chance?\n\n$`P(15 < X < 17)`$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 2 wide, and everything together is 12 wide: $`\\frac{2}{12}`$. In simplest form that is $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-flat-t-daa7142c",
+      "type": "command",
+      "prompt": "X can be any number between 5 and 11, and all places are alike. What's this chance?\n\n$`P(6 < X < 10)`$",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 4 wide, and everything together is 6 wide: $`\\frac{4}{6}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-flat-t-78de8ddd",
+      "type": "command",
+      "prompt": "X can be any number between 9 and 18, and all places are alike. What's this chance?\n\n$`P(9 < X < 13)`$",
+      "shell": "answer>",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 4 wide, and everything together is 9 wide: $`\\frac{4}{9}`$."
+    },
+    {
+      "id": "dis-flat-c-9e3820ca",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between 7 and 18, and all places are alike. What's this chance?\n\n$`P(16 < X < 17)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{18}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 1 wide, and everything together is 11 wide: $`\\frac{1}{11}`$."
+    },
+    {
+      "id": "dis-flat-c-3c6f9a7b",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between 8 and 20, and all places are alike. What's this chance?\n\n$`P(15 < X < 17)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 2 wide, and everything together is 12 wide: $`\\frac{2}{12}`$. In simplest form that is $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-flat-c-daa7142c",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between 5 and 11, and all places are alike. What's this chance?\n\n$`P(6 < X < 10)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 4 wide, and everything together is 6 wide: $`\\frac{4}{6}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "dis-flat-c-78de8ddd",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between 9 and 18, and all places are alike. What's this chance?\n\n$`P(9 < X < 13)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The part is 4 wide, and everything together is 9 wide: $`\\frac{4}{9}`$."
+    },
+    {
+      "id": "dis-height-t-9e38212b",
+      "type": "command",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`0 < X < 6`$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 6 wide: $`1 : 6 = \\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-height-t-3c6f9adc",
+      "type": "command",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`6 < X < 12`$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 6 wide: $`1 : 6 = \\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-height-t-daa7148d",
+      "type": "command",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`1 < X < 15`$",
+      "shell": "answer>",
+      "accept": [
+        "1/14"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 14 wide: $`1 : 14 = \\frac{1}{14}`$."
+    },
+    {
+      "id": "dis-height-t-78de8e3e",
+      "type": "command",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`2 < X < 9`$",
+      "shell": "answer>",
+      "accept": [
+        "1/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 7 wide: $`1 : 7 = \\frac{1}{7}`$."
+    },
+    {
+      "id": "dis-height-c-9e38212b",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`0 < X < 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 6 wide: $`1 : 6 = \\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-height-c-3c6f9adc",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`6 < X < 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 6 wide: $`1 : 6 = \\frac{1}{6}`$."
+    },
+    {
+      "id": "dis-height-c-daa7148d",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`1 < X < 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{14}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 14 wide: $`1 : 14 = \\frac{1}{14}`$."
+    },
+    {
+      "id": "dis-height-c-78de8e3e",
+      "type": "multiple-choice",
+      "prompt": "X can be any number between these two, and all places are alike. How high is the density?\n\n$`2 < X < 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "The area is 1, and it's 7 wide: $`1 : 7 = \\frac{1}{7}`$."
+    },
+    {
+      "id": "dis-falling-t-9e38218c",
+      "type": "command",
+      "prompt": "A density falls in a straight line from 0 to 10, where it reaches 0. What's this chance?\n\n$`P(X > 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "4/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 4 wide out of 10 and lower by the same factor: $`(\\frac{4}{10})^2 = \\frac{16}{100}`$. In simplest form that is $`\\frac{4}{25}`$."
+    },
+    {
+      "id": "dis-falling-t-3c6f9b3d",
+      "type": "command",
+      "prompt": "A density falls in a straight line from 0 to 6, where it reaches 0. What's this chance?\n\n$`P(X > 1)`$",
+      "shell": "answer>",
+      "accept": [
+        "25/36"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 5 wide out of 6 and lower by the same factor: $`(\\frac{5}{6})^2 = \\frac{25}{36}`$."
+    },
+    {
+      "id": "dis-falling-t-daa714ee",
+      "type": "command",
+      "prompt": "A density falls in a straight line from 0 to 10, where it reaches 0. What's this chance?\n\n$`P(X > 6)`$",
+      "shell": "answer>",
+      "accept": [
+        "4/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 4 wide out of 10 and lower by the same factor: $`(\\frac{4}{10})^2 = \\frac{16}{100}`$. In simplest form that is $`\\frac{4}{25}`$."
+    },
+    {
+      "id": "dis-falling-t-78de8e9f",
+      "type": "command",
+      "prompt": "A density falls in a straight line from 0 to 5, where it reaches 0. What's this chance?\n\n$`P(X > 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "9/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 3 wide out of 5 and lower by the same factor: $`(\\frac{3}{5})^2 = \\frac{9}{25}`$."
+    },
+    {
+      "id": "dis-falling-c-9e38218c",
+      "type": "multiple-choice",
+      "prompt": "A density falls in a straight line from 0 to 10, where it reaches 0. What's this chance?\n\n$`P(X > 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{25}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 4 wide out of 10 and lower by the same factor: $`(\\frac{4}{10})^2 = \\frac{16}{100}`$. In simplest form that is $`\\frac{4}{25}`$."
+    },
+    {
+      "id": "dis-falling-c-3c6f9b3d",
+      "type": "multiple-choice",
+      "prompt": "A density falls in a straight line from 0 to 6, where it reaches 0. What's this chance?\n\n$`P(X > 1)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{25}{36}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 5 wide out of 6 and lower by the same factor: $`(\\frac{5}{6})^2 = \\frac{25}{36}`$."
+    },
+    {
+      "id": "dis-falling-c-daa714ee",
+      "type": "multiple-choice",
+      "prompt": "A density falls in a straight line from 0 to 10, where it reaches 0. What's this chance?\n\n$`P(X > 6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{21}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{25}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 4 wide out of 10 and lower by the same factor: $`(\\frac{4}{10})^2 = \\frac{16}{100}`$. In simplest form that is $`\\frac{4}{25}`$."
+    },
+    {
+      "id": "dis-falling-c-78de8e9f",
+      "type": "multiple-choice",
+      "prompt": "A density falls in a straight line from 0 to 5, where it reaches 0. What's this chance?\n\n$`P(X > 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "It's a small triangle, 3 wide out of 5 and lower by the same factor: $`(\\frac{3}{5})^2 = \\frac{9}{25}`$."
+    },
+    {
+      "id": "dis-rule-t-9e3821ed",
+      "type": "command",
+      "prompt": "X follows a bell curve with the mean 180 and the standard deviation 4. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(172 < X < 188)`$",
+      "shell": "answer>",
+      "accept": [
+        "95"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-t-3c6f9b9e",
+      "type": "command",
+      "prompt": "X follows a bell curve with the mean 190 and the standard deviation 6. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(178 < X < 202)`$",
+      "shell": "answer>",
+      "accept": [
+        "95"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-t-daa7154f",
+      "type": "command",
+      "prompt": "X follows a bell curve with the mean 40 and the standard deviation 9. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(22 < X < 58)`$",
+      "shell": "answer>",
+      "accept": [
+        "95"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-t-78de8f00",
+      "type": "command",
+      "prompt": "X follows a bell curve with the mean 95 and the standard deviation 7. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(X > 102)`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "68% lie within one standard deviation of the mean. The rest is split between both sides, so 16% are above."
+    },
+    {
+      "id": "dis-rule-c-9e3821ed",
+      "type": "multiple-choice",
+      "prompt": "X follows a bell curve with the mean 180 and the standard deviation 4. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(172 < X < 188)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`95.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`95`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-c-3c6f9b9e",
+      "type": "multiple-choice",
+      "prompt": "X follows a bell curve with the mean 190 and the standard deviation 6. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(178 < X < 202)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`95`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-c-daa7154f",
+      "type": "multiple-choice",
+      "prompt": "X follows a bell curve with the mean 40 and the standard deviation 9. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(22 < X < 58)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`95`$"
+        },
+        {
+          "id": "B",
+          "text": "$`94.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`97.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "95% lie within two standard deviations of the mean."
+    },
+    {
+      "id": "dis-rule-c-78de8f00",
+      "type": "multiple-choice",
+      "prompt": "X follows a bell curve with the mean 95 and the standard deviation 7. How many percent is this chance? Use the rule 68, 95, 99.7.\n\n$`P(X > 102)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`97.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "entry",
+      "explanation": "68% lie within one standard deviation of the mean. The rest is split between both sides, so 16% are above."
+    },
+    {
+      "id": "dis-areas-t-9e38224e",
+      "type": "command",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 1) = 0.8413, \\quad P(-1 < Z < 1) = {?}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.6826"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "To the left of $`-1`$ is $`1 - 0.8413 = 0.1587`$, so between them is $`0.8413 - 0.1587 = 0.6826`$."
+    },
+    {
+      "id": "dis-areas-t-3c6f9bff",
+      "type": "command",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 2) = 0.9772, \\quad P(Z < -2) = {?}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.0228"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, it's as much as to the right of 2: $`1 - 0.9772 = 0.0228`$."
+    },
+    {
+      "id": "dis-areas-t-daa715b0",
+      "type": "command",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 2.5) = 0.9938, \\quad P(-2.5 < Z < 2.5) = {?}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.9876"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "To the left of $`-2.5`$ is $`1 - 0.9938 = 0.0062`$, so between them is $`0.9938 - 0.0062 = 0.9876`$."
+    },
+    {
+      "id": "dis-areas-t-78de8f61",
+      "type": "command",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 0.5) = 0.6915, \\quad P(Z < -0.5) = {?}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.3085"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, it's as much as to the right of 0.5: $`1 - 0.6915 = 0.3085`$."
+    },
+    {
+      "id": "dis-areas-c-9e38224e",
+      "type": "multiple-choice",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 1) = 0.8413, \\quad P(-1 < Z < 1) = {?}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.0793`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6826`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.1587`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.3174`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "To the left of $`-1`$ is $`1 - 0.8413 = 0.1587`$, so between them is $`0.8413 - 0.1587 = 0.6826`$."
+    },
+    {
+      "id": "dis-areas-c-3c6f9bff",
+      "type": "multiple-choice",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 2) = 0.9772, \\quad P(Z < -2) = {?}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.0114`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0228`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.4772`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.9772`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, it's as much as to the right of 2: $`1 - 0.9772 = 0.0228`$."
+    },
+    {
+      "id": "dis-areas-c-daa715b0",
+      "type": "multiple-choice",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 2.5) = 0.9938, \\quad P(-2.5 < Z < 2.5) = {?}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.9876`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0124`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.9938`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4969`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "To the left of $`-2.5`$ is $`1 - 0.9938 = 0.0062`$, so between them is $`0.9938 - 0.0062 = 0.9876`$."
+    },
+    {
+      "id": "dis-areas-c-78de8f61",
+      "type": "multiple-choice",
+      "prompt": "Z follows the standard bell curve. You know the first chance. What's the second one?\n\n$`P(Z < 0.5) = 0.6915, \\quad P(Z < -0.5) = {?}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.1542`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6915`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3085`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.3457`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, it's as much as to the right of 0.5: $`1 - 0.6915 = 0.3085`$."
+    },
+    {
+      "id": "dis-border-t-9e3822af",
+      "type": "command",
+      "prompt": "To the left of $`z = 1.64`$ is 95% of a bell curve. Which value of X has 5% below it?\n\n$`\\mu = 600, \\quad \\sigma = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "518"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.64`$ has 5% to its left. Go from the mean by 1.64 standard deviations: $`600 - 1.64 \\cdot 50 = 518`$."
+    },
+    {
+      "id": "dis-border-t-3c6f9c60",
+      "type": "command",
+      "prompt": "To the left of $`z = 1.28`$ is 90% of a bell curve. Which value of X has 10% below it?\n\n$`\\mu = 900, \\quad \\sigma = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "836"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.28`$ has 10% to its left. Go from the mean by 1.28 standard deviations: $`900 - 1.28 \\cdot 50 = 836`$."
+    },
+    {
+      "id": "dis-border-t-daa71611",
+      "type": "command",
+      "prompt": "To the left of $`z = 0.84`$ is 80% of a bell curve. Which value of X has 20% below it?\n\n$`\\mu = 500, \\quad \\sigma = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "458"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -0.84`$ has 20% to its left. Go from the mean by 0.84 standard deviations: $`500 - 0.84 \\cdot 50 = 458`$."
+    },
+    {
+      "id": "dis-border-t-78de8fc2",
+      "type": "command",
+      "prompt": "To the left of $`z = 1.28`$ is 90% of a bell curve. Which value of X has 10% below it?\n\n$`\\mu = 500, \\quad \\sigma = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "436"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.28`$ has 10% to its left. Go from the mean by 1.28 standard deviations: $`500 - 1.28 \\cdot 50 = 436`$."
+    },
+    {
+      "id": "dis-border-c-9e3822af",
+      "type": "multiple-choice",
+      "prompt": "To the left of $`z = 1.64`$ is 95% of a bell curve. Which value of X has 5% below it?\n\n$`\\mu = 600, \\quad \\sigma = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`695`$"
+        },
+        {
+          "id": "B",
+          "text": "$`517`$"
+        },
+        {
+          "id": "C",
+          "text": "$`519`$"
+        },
+        {
+          "id": "D",
+          "text": "$`518`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.64`$ has 5% to its left. Go from the mean by 1.64 standard deviations: $`600 - 1.64 \\cdot 50 = 518`$."
+    },
+    {
+      "id": "dis-border-c-3c6f9c60",
+      "type": "multiple-choice",
+      "prompt": "To the left of $`z = 1.28`$ is 90% of a bell curve. Which value of X has 10% below it?\n\n$`\\mu = 900, \\quad \\sigma = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`835`$"
+        },
+        {
+          "id": "B",
+          "text": "$`950`$"
+        },
+        {
+          "id": "C",
+          "text": "$`850`$"
+        },
+        {
+          "id": "D",
+          "text": "$`836`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.28`$ has 10% to its left. Go from the mean by 1.28 standard deviations: $`900 - 1.28 \\cdot 50 = 836`$."
+    },
+    {
+      "id": "dis-border-c-daa71611",
+      "type": "multiple-choice",
+      "prompt": "To the left of $`z = 0.84`$ is 80% of a bell curve. Which value of X has 20% below it?\n\n$`\\mu = 500, \\quad \\sigma = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`459`$"
+        },
+        {
+          "id": "B",
+          "text": "$`458`$"
+        },
+        {
+          "id": "C",
+          "text": "$`450`$"
+        },
+        {
+          "id": "D",
+          "text": "$`468`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -0.84`$ has 20% to its left. Go from the mean by 0.84 standard deviations: $`500 - 0.84 \\cdot 50 = 458`$."
+    },
+    {
+      "id": "dis-border-c-78de8fc2",
+      "type": "multiple-choice",
+      "prompt": "To the left of $`z = 1.28`$ is 90% of a bell curve. Which value of X has 10% below it?\n\n$`\\mu = 500, \\quad \\sigma = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`590`$"
+        },
+        {
+          "id": "B",
+          "text": "$`436`$"
+        },
+        {
+          "id": "C",
+          "text": "$`446`$"
+        },
+        {
+          "id": "D",
+          "text": "$`450`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "By symmetry, $`z = -1.28`$ has 10% to its left. Go from the mean by 1.28 standard deviations: $`500 - 1.28 \\cdot 50 = 436`$."
+    },
+    {
+      "id": "dis-total-t-9e382310",
+      "type": "command",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 65, \\quad \\sigma = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 8 = 16`$."
+    },
+    {
+      "id": "dis-total-t-3c6f9cc1",
+      "type": "command",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 30, \\quad \\sigma = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 3 = 6`$."
+    },
+    {
+      "id": "dis-total-t-daa71672",
+      "type": "command",
+      "prompt": "A box holds 49 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 49 together?\n\n$`\\mu = 20, \\quad \\sigma = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 49: $`7 \\cdot 5 = 35`$."
+    },
+    {
+      "id": "dis-total-t-78de9023",
+      "type": "command",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 45, \\quad \\sigma = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 8 = 16`$."
+    },
+    {
+      "id": "dis-total-c-9e382310",
+      "type": "multiple-choice",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 65, \\quad \\sigma = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 8 = 16`$."
+    },
+    {
+      "id": "dis-total-c-3c6f9cc1",
+      "type": "multiple-choice",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 30, \\quad \\sigma = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 3 = 6`$."
+    },
+    {
+      "id": "dis-total-c-daa71672",
+      "type": "multiple-choice",
+      "prompt": "A box holds 49 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 49 together?\n\n$`\\mu = 20, \\quad \\sigma = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`175`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`140`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 49: $`7 \\cdot 5 = 35`$."
+    },
+    {
+      "id": "dis-total-c-78de9023",
+      "type": "multiple-choice",
+      "prompt": "A box holds 4 parts. The weight of one part follows a bell curve with these numbers. What's the standard deviation of the weight of all 4 together?\n\n$`\\mu = 45, \\quad \\sigma = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, so the standard deviation grows with the root of 4: $`2 \\cdot 8 = 16`$."
+    },
+    {
+      "id": "dis-load-t-9e382371",
+      "type": "command",
+      "prompt": "One part has these numbers. 36 independent parts weigh 1236 together. What's the z-score of that?\n\n$`\\mu = 35, \\quad \\sigma = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`36 \\cdot 35 = 1260`$ on average, with the standard deviation $`6 \\cdot 2 = 12`$: $`\\frac{1236 - 1260}{12} = -2`$."
+    },
+    {
+      "id": "dis-load-t-3c6f9d22",
+      "type": "command",
+      "prompt": "One part has these numbers. 9 independent parts weigh 426 together. What's the z-score of that?\n\n$`\\mu = 50, \\quad \\sigma = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`9 \\cdot 50 = 450`$ on average, with the standard deviation $`3 \\cdot 4 = 12`$: $`\\frac{426 - 450}{12} = -2`$."
+    },
+    {
+      "id": "dis-load-t-daa716d3",
+      "type": "command",
+      "prompt": "One part has these numbers. 16 independent parts weigh 940 together. What's the z-score of that?\n\n$`\\mu = 60, \\quad \\sigma = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`16 \\cdot 60 = 960`$ on average, with the standard deviation $`4 \\cdot 5 = 20`$: $`\\frac{940 - 960}{20} = -1`$."
+    },
+    {
+      "id": "dis-load-t-78de9084",
+      "type": "command",
+      "prompt": "One part has these numbers. 36 independent parts weigh 1050 together. What's the z-score of that?\n\n$`\\mu = 30, \\quad \\sigma = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`36 \\cdot 30 = 1080`$ on average, with the standard deviation $`6 \\cdot 5 = 30`$: $`\\frac{1050 - 1080}{30} = -1`$."
+    },
+    {
+      "id": "dis-load-c-9e382371",
+      "type": "multiple-choice",
+      "prompt": "One part has these numbers. 36 independent parts weigh 1236 together. What's the z-score of that?\n\n$`\\mu = 35, \\quad \\sigma = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`36 \\cdot 35 = 1260`$ on average, with the standard deviation $`6 \\cdot 2 = 12`$: $`\\frac{1236 - 1260}{12} = -2`$."
+    },
+    {
+      "id": "dis-load-c-3c6f9d22",
+      "type": "multiple-choice",
+      "prompt": "One part has these numbers. 9 independent parts weigh 426 together. What's the z-score of that?\n\n$`\\mu = 50, \\quad \\sigma = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`9 \\cdot 50 = 450`$ on average, with the standard deviation $`3 \\cdot 4 = 12`$: $`\\frac{426 - 450}{12} = -2`$."
+    },
+    {
+      "id": "dis-load-c-daa716d3",
+      "type": "multiple-choice",
+      "prompt": "One part has these numbers. 16 independent parts weigh 940 together. What's the z-score of that?\n\n$`\\mu = 60, \\quad \\sigma = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`16 \\cdot 60 = 960`$ on average, with the standard deviation $`4 \\cdot 5 = 20`$: $`\\frac{940 - 960}{20} = -1`$."
+    },
+    {
+      "id": "dis-load-c-78de9084",
+      "type": "multiple-choice",
+      "prompt": "One part has these numbers. 36 independent parts weigh 1050 together. What's the z-score of that?\n\n$`\\mu = 30, \\quad \\sigma = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "All together weigh $`36 \\cdot 30 = 1080`$ on average, with the standard deviation $`6 \\cdot 5 = 30`$: $`\\frac{1050 - 1080}{30} = -1`$."
+    },
+    {
+      "id": "dis-half-t-9e3823d2",
+      "type": "command",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{at least 27 hits}`$",
+      "shell": "answer>",
+      "accept": [
+        "26.5"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 27. It begins half a step below that, at $`26.5`$."
+    },
+    {
+      "id": "dis-half-t-3c6f9d83",
+      "type": "command",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{more than 32 hits}`$",
+      "shell": "answer>",
+      "accept": [
+        "32.5"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 33. It begins half a step below that, at $`32.5`$."
+    },
+    {
+      "id": "dis-half-t-daa71734",
+      "type": "command",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area end?\n\n$`\\text{fewer than 42 hits}`$",
+      "shell": "answer>",
+      "accept": [
+        "41.5"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The last bar that counts is 41. It ends half a step above that, at $`41.5`$."
+    },
+    {
+      "id": "dis-half-t-78de90e5",
+      "type": "command",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{more than 22 hits}`$",
+      "shell": "answer>",
+      "accept": [
+        "22.5"
+      ],
+      "match": "math",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 23. It begins half a step below that, at $`22.5`$."
+    },
+    {
+      "id": "dis-half-c-9e3823d2",
+      "type": "multiple-choice",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{at least 27 hits}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 27. It begins half a step below that, at $`26.5`$."
+    },
+    {
+      "id": "dis-half-c-3c6f9d83",
+      "type": "multiple-choice",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{more than 32 hits}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32.5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 33. It begins half a step below that, at $`32.5`$."
+    },
+    {
+      "id": "dis-half-c-daa71734",
+      "type": "multiple-choice",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area end?\n\n$`\\text{fewer than 42 hits}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`41.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The last bar that counts is 41. It ends half a step above that, at $`41.5`$."
+    },
+    {
+      "id": "dis-half-c-78de90e5",
+      "type": "multiple-choice",
+      "prompt": "You use a bell curve for the number of hits, with half steps. Where does the area begin?\n\n$`\\text{more than 22 hits}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bell curves",
+      "difficulty": "intermediate",
+      "explanation": "The first bar that counts is 23. It begins half a step below that, at $`22.5`$."
+    },
+    {
+      "id": "angle-letter-t-9e382433",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 15) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -68725,40 +72078,52 @@
       "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-9e381c3e",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -15`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 60`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 26`$"
-        }
+      "id": "angle-letter-t-3c6f9de4",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 8x - 74`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
       ],
-      "answer": "A",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = 4x - 74`$. Add $`74`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-3c6f95ef",
+      "id": "angle-letter-t-daa71795",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (3x + 12) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 18"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-t-78de9146",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 7x - 79`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 4x - 79`$. Add $`79`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-c-9e382433",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (2x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 15) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 60`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "B",
@@ -68766,22 +72131,76 @@
         },
         {
           "id": "C",
-          "text": "$`x = 42`$"
+          "text": "$`x = -\\frac{1}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`x = 37`$"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-daa70fa0",
+      "id": "angle-letter-c-3c6f9de4",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 41`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 8x - 74`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = 4x - 74`$. Add $`74`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-daa71795",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (3x + 12) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 108 = 180`$. Subtract $`108`$ from both sides: $`4x = 72`$. Then divide by $`4`$: $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-c-78de9146",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 7x - 79`$",
       "choices": [
         {
           "id": "A",
@@ -68789,48 +72208,21 @@
         },
         {
           "id": "B",
-          "text": "$`x = 36`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "C",
-          "text": "$`x = 22`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 23`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 41`$. Add $`41`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
-    },
-    {
-      "id": "angle-letter-c-78de8951",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 73) + (3x + 19) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 22`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "D",
           "text": "$`x = 24`$"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = 4x - 79`$. Add $`79`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     }
   ],
   "runs": [

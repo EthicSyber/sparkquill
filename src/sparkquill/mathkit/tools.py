@@ -20,6 +20,7 @@ from . import calculus as ca
 from . import chance as pr
 from . import derivatives as de
 from . import diffeq as dq
+from . import distributions as di
 from . import endless as en
 from . import shape as sh
 from . import integrals as it
@@ -1966,55 +1967,41 @@ def t_corr(xs, ys):
     return simplify(div(sxy, power(mul(sxx, syy), HALF)))
 
 
-def _sd(v) -> float:
-    s = _float(v)
-    if s <= 0:
-        raise MathDomainError("A standard deviation must be above 0.")
-    return s
-
-
 def t_normcdf(x, mean=ZERO, sd=ONE):
-    return nt.normal_cdf((_float(x) - _float(mean)) / _sd(sd))
+    return Answer(*di.below(*map(_expr, (x, mean, sd))))
+
+
+def t_normbetween(low, high, mean=ZERO, sd=ONE):
+    return Answer(*di.between(*map(_expr, (low, high, mean, sd))))
 
 
 def t_norminv(p, mean=ZERO, sd=ONE):
-    return _float(mean) + _sd(sd) * nt.normal_inverse(_float(p))
-
-
-def _chance(p) -> Expr:
-    p = _expr(p)
-    if not letters(p) and not 0 <= evalf(p) <= 1:
-        raise MathDomainError("A probability must be from 0 to 1.")
-    return p
+    return Answer(*di.value_at(*map(_expr, (p, mean, sd))))
 
 
 def t_binompdf(n, p, k):
-    n, k, p = _int(n), _int(k), _chance(p)
-    if n > 1000:
-        raise MathLimitError("That number is too large.")
-    if not 0 <= k <= n:
-        return ZERO
-    parts = [num(nt.combinations(n, k))]
-    if k:
-        parts.append(power(p, num(k)))
-    if n - k:
-        parts.append(power(sub(ONE, p), num(n - k)))
-    return simplify(mul(*parts))
+    return Answer(*di.exactly(_int(n), _expr(p), _int(k)))
 
 
 def t_binomcdf(n, p, k):
-    if _int(n) > 300:
-        raise MathLimitError("That number is too large.")
-    return simplify(add(*(t_binompdf(n, p, num(j)) for j in range(0, min(_int(k), _int(n)) + 1)), ZERO))
+    return Answer(*di.from_to(_int(n), _expr(p), min(0, _int(k)), _int(k)))
 
 
-def t_poissonpdf(mean, k):
-    m, n = _expr(mean), _int(k)
-    if n < 0 or evalf(m) <= 0:
-        raise MathDomainError("The mean must be above 0 and the count 0 or more.")
-    if n > 1000:
-        raise MathLimitError("That number is too large.")
-    return mul(power(m, num(n)) if n else ONE, power(fn("exp", m), MINUS), num(1, math.factorial(n)))
+def t_binombetween(n, p, low, high):
+    return Answer(*di.from_to(_int(n), _expr(p), _int(low), _int(high)))
+
+
+def t_binomial(n, p):
+    return Answer(*di.hits(_int(n), _expr(p)))
+
+
+def _first(tool):
+    """A tool for the wait for a first hit."""
+    return lambda p, k: Answer(*tool(_expr(p), _int(k)))
+
+
+def t_expcdf(mean, x):
+    return Answer(*di.waiting(_expr(mean), _expr(x)))
 
 
 def t_tcdf(t, df):
@@ -2501,10 +2488,17 @@ TOOLS = (
     _t(6, "dice(number, sides)", "Every sum of some dice, and how likely it is.", "dice(2)", t_dice, 1, 2),
     _t(6, "birthday(people, days)", "The chance that two people share a birthday.", "birthday(23)", t_birthday, 1, 2),
     _t(6, "tries(p, n, luck)", "Try something n times, and see how often it happens.", "tries(1/6, 1000)", t_tries, 2, 3),
-    _t(6, "binompdf(n, p, k)", "The chance of exactly k successes in n tries.", "binompdf(10, 1/2, 3)", t_binompdf, 3),
-    _t(6, "binomcdf(n, p, k)", "The chance of at most k successes in n tries.", "binomcdf(10, 1/2, 3)", t_binomcdf, 3),
-    _t(6, "poissonpdf(mean, k)", "The chance of exactly k events.", "poissonpdf(3, 2)", t_poissonpdf, 2),
+    _t(6, "binomial(n, p)", "Every number of hits in n tries, and how likely it is.", "binomial(10, 1/2)", t_binomial, 2),
+    _t(6, "binompdf(n, p, k)", "The chance of exactly k hits in n tries.", "binompdf(10, 1/2, 3)", t_binompdf, 3),
+    _t(6, "binomcdf(n, p, k)", "The chance of at most k hits in n tries.", "binomcdf(10, 1/2, 3)", t_binomcdf, 3),
+    _t(6, "binombetween(n, p, low, high)", "The chance of a number of hits from low to high.", "binombetween(10, 1/2, 4, 6)", t_binombetween, 4),
+    _t(6, "geompdf(p, k)", "The chance that the first hit comes exactly on try k.", "geompdf(1/6, 3)", _first(di.first_at), 2),
+    _t(6, "geomcdf(p, k)", "The chance that the first hit comes on try k or earlier.", "geomcdf(1/6, 4)", _first(di.first_by), 2),
+    _t(6, "poissonpdf(mean, k)", "The chance of exactly k events.", "poissonpdf(3, 2)", _first(di.events), 2),
+    _t(6, "poissoncdf(mean, k)", "The chance of at most k events.", "poissoncdf(3, 2)", _first(di.events_up_to), 2),
+    _t(6, "expcdf(mean, x)", "The chance that the next event comes within x.", "expcdf(10, 5)", t_expcdf, 2),
     _t(6, "normcdf(x, mean, sd)", "The chance of at most x in a normal distribution.", "normcdf(1.96)", t_normcdf, 1, 3),
+    _t(6, "normbetween(low, high, mean, sd)", "The chance of a value from low to high in a normal distribution.", "normbetween(85, 115, 100, 15)", t_normbetween, 2, 4),
     _t(6, "norminv(p, mean, sd)", "The value with chance p below it.", "norminv(0.975)", t_norminv, 1, 3),
     _t(6, "tcdf(t, df)", "The chance of at most t in Student's t distribution.", "tcdf(2, 10)", t_tcdf, 2),
     _t(6, "chisqcdf(x, df)", "The chance of at most x in a chi-squared distribution.", "chisqcdf(3.84, 1)", t_chi2cdf, 2),

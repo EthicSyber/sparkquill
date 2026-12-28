@@ -1,0 +1,828 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "distributions",
+  "title": "Distributions",
+  "description": "Hits in n tries, waiting for the first one, rare events, chances as areas, the bell curve, and sums of many parts. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "list-rest",
+      "type": "command",
+      "prompt": "X can be 1, 2, 3 or 4. $`P(1) = 0.15`$, $`P(2) = 0.4`$ and $`P(3) = 0.25`$. What's $`P(4)`$?",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.15 - 0.4 - 0.25`$"
+    },
+    {
+      "id": "list-most",
+      "type": "command",
+      "prompt": "$`P(0) = 0.3`$, $`P(1) = 0.25`$, $`P(2) = 0.2`$ and $`P(3) = 0.25`$. What's the chance that X is at most 2?",
+      "accept": [
+        "0.75"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.25`$, or add the first three."
+    },
+    {
+      "id": "list-more",
+      "type": "command",
+      "prompt": "X is the number of a fair die. What's the chance that X is more than 4?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "5 and 6 are more than 4: $`\\frac{2}{6}`$"
+    },
+    {
+      "id": "list-between",
+      "type": "command",
+      "prompt": "$`P(X \\le 8) = 0.92`$ and $`P(X \\le 5) = 0.61`$, and X is a whole number. What's the chance of 6, 7 or 8?",
+      "accept": [
+        "0.31"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "$`0.92 - 0.61`$"
+    },
+    {
+      "id": "list-one-value",
+      "type": "command",
+      "prompt": "$`P(X \\le 4) = 0.7`$ and $`P(X \\le 3) = 0.55`$, and X is a whole number. What's $`P(X = 4)`$?",
+      "accept": [
+        "0.15"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "$`0.7 - 0.55`$"
+    },
+    {
+      "id": "list-uniform",
+      "type": "command",
+      "prompt": "All whole numbers from 1 to 25 are equally likely. What's the chance of a number from 10 to 14?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "entry",
+      "explanation": "10, 11, 12, 13 and 14 are five numbers: $`\\frac{5}{25}`$"
+    },
+    {
+      "id": "list-parts",
+      "type": "command",
+      "prompt": "X can be 1, 2 or 3. 2 is twice as likely as 1, and 3 is three times as likely as 1. What's $`P(3)`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Lists of chances",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1 + 2 + 3 = 6`$ equal parts, and 3 of them belong to the value 3."
+    },
+    {
+      "id": "bin-coin",
+      "type": "command",
+      "prompt": "You toss a fair coin 6 times. What's the chance of exactly 2 heads?",
+      "accept": [
+        "15/64"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\binom{6}{2}}{2^6}`$"
+    },
+    {
+      "id": "bin-exact",
+      "type": "command",
+      "prompt": "You try 3 times, and each try is a hit with the chance 0.7. What's the chance of exactly 2 hits?",
+      "accept": [
+        "0.441"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 0.7^2 \\cdot 0.3`$"
+    },
+    {
+      "id": "bin-all",
+      "type": "command",
+      "prompt": "Each of 4 lamps works with the chance 0.9. What's the chance that all of them work?",
+      "accept": [
+        "0.6561"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "entry",
+      "explanation": "$`0.9^4`$"
+    },
+    {
+      "id": "bin-die",
+      "type": "command",
+      "prompt": "You roll a die 3 times. What's the chance of exactly two sixes?",
+      "accept": [
+        "5/72"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot \\frac{1}{36} \\cdot \\frac{5}{6} = \\frac{15}{216}`$"
+    },
+    {
+      "id": "bin-guess",
+      "type": "command",
+      "prompt": "A test has 5 questions with 4 answers each, and you guess. What's the chance of exactly 1 right answer?",
+      "accept": [
+        "405/1024"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\cdot \\frac{1}{4} \\cdot \\left(\\frac{3}{4}\\right)^4 = \\frac{5 \\cdot 81}{1024}`$"
+    },
+    {
+      "id": "bin-ways",
+      "type": "command",
+      "prompt": "You try 8 times. In how many different orders can you get exactly 3 hits?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{8}{3} = \\frac{8 \\cdot 7 \\cdot 6}{6}`$"
+    },
+    {
+      "id": "bin-most",
+      "type": "command",
+      "prompt": "Something works with the chance $`\\frac{1}{3}`$. What's the chance of at most 1 hit in 4 tries?",
+      "accept": [
+        "16/27"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{16}{81} + 4 \\cdot \\frac{8}{81} = \\frac{48}{81}`$"
+    },
+    {
+      "id": "bin-least",
+      "type": "command",
+      "prompt": "You toss a fair coin 5 times. What's the chance of at least 4 heads?",
+      "accept": [
+        "3/16"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5 + 1}{32}`$"
+    },
+    {
+      "id": "bin-large",
+      "type": "command",
+      "prompt": "A machine makes 20 parts, and each one is bad with the chance 0.05. What's the chance that at most 1 is bad? Round to three decimals.",
+      "accept": [
+        "0.736"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "$`0.95^{20} + 20 \\cdot 0.05 \\cdot 0.95^{19}`$"
+    },
+    {
+      "id": "bin-turn",
+      "type": "command",
+      "prompt": "A calculator only knows \"at most\". You need the chance of at least 13 hits. You type 1 minus the chance of at most how many?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "intermediate",
+      "explanation": "13 belongs to what you want, so take away everything up to 12."
+    },
+    {
+      "id": "bin-find",
+      "type": "command",
+      "prompt": "In 3 tries, all three are hits with the chance 0.216. What's the chance of a hit in one try?",
+      "accept": [
+        "0.6"
+      ],
+      "match": "math",
+      "category": "Hits in n tries",
+      "difficulty": "advanced",
+      "explanation": "$`0.6^3 = 0.216`$"
+    },
+    {
+      "id": "mid-mean",
+      "type": "command",
+      "prompt": "A page has a typing mistake with the chance 0.15. How many of 240 pages do you expect to have one?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "entry",
+      "explanation": "$`240 \\cdot 0.15`$"
+    },
+    {
+      "id": "mid-sd",
+      "type": "command",
+      "prompt": "You toss a fair coin 256 times. What's the standard deviation of the number of heads?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{256 \\cdot 0.5 \\cdot 0.5} = \\sqrt{64}`$"
+    },
+    {
+      "id": "mid-variance",
+      "type": "command",
+      "prompt": "You try 50 times with the chance 0.4. What's the variance of the number of hits?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "entry",
+      "explanation": "$`50 \\cdot 0.4 \\cdot 0.6`$"
+    },
+    {
+      "id": "mid-find-p",
+      "type": "command",
+      "prompt": "In 80 tries, you expect 28 hits. What's the chance of a hit?",
+      "accept": [
+        "0.35"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{28}{80}`$"
+    },
+    {
+      "id": "mid-find-both",
+      "type": "command",
+      "prompt": "The number of hits has the mean 12 and the variance 9. How many tries are there?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "advanced",
+      "explanation": "$`1 - p = \\frac{9}{12}`$, so $`p = \\frac{1}{4}`$, and $`12 : \\frac{1}{4} = 48`$."
+    },
+    {
+      "id": "mid-steps",
+      "type": "command",
+      "prompt": "You expect 50 heads in 100 tosses, with the standard deviation 5. How many standard deviations above that are 65 heads?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{65 - 50}{5}`$"
+    },
+    {
+      "id": "mid-tries",
+      "type": "command",
+      "prompt": "With 100 tries, the standard deviation of the hits is 4. What is it with 900 tries and the same chance?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Center and spread",
+      "difficulty": "intermediate",
+      "explanation": "9 times as many tries make the spread $`\\sqrt{9} = 3`$ times as large."
+    },
+    {
+      "id": "wait-third",
+      "type": "command",
+      "prompt": "A call gets through with the chance 0.4. What's the chance that it works for the first time on the third call?",
+      "accept": [
+        "0.144"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "entry",
+      "explanation": "$`0.6^2 \\cdot 0.4`$"
+    },
+    {
+      "id": "wait-by",
+      "type": "command",
+      "prompt": "You roll a die until you get a six. What's the chance that you need at most 2 rolls?",
+      "accept": [
+        "11/36"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "entry",
+      "explanation": "$`1 - \\left(\\frac{5}{6}\\right)^2 = 1 - \\frac{25}{36}`$"
+    },
+    {
+      "id": "wait-more",
+      "type": "command",
+      "prompt": "You toss a fair coin until you get heads. What's the chance that you need more than 5 tosses?",
+      "accept": [
+        "1/32"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "entry",
+      "explanation": "The first five are tails: $`\\left(\\frac{1}{2}\\right)^5`$"
+    },
+    {
+      "id": "wait-mean",
+      "type": "command",
+      "prompt": "One in 40 oysters has a pearl. How many oysters do you open on average until you find the first pearl?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "entry",
+      "explanation": "1 divided by $`\\frac{1}{40}`$"
+    },
+    {
+      "id": "wait-mean-chance",
+      "type": "command",
+      "prompt": "Something works with the chance 0.08. How many tries does it take on average until the first hit?",
+      "accept": [
+        "12.5"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{0.08}`$"
+    },
+    {
+      "id": "wait-memory",
+      "type": "command",
+      "prompt": "You draw a card from a full deck, put it back, and mix, again and again, until you get a heart. 7 draws had no heart. How many more do you need on average?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "intermediate",
+      "explanation": "The deck has no memory. The average is $`1 : \\frac{1}{4} = 4`$, as at the start."
+    },
+    {
+      "id": "wait-find",
+      "type": "command",
+      "prompt": "The chance that the first hit comes on the first try is three times the chance that it comes on the second. What's the chance of a hit?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Waiting for the first hit",
+      "difficulty": "advanced",
+      "explanation": "Each bar is the one before it times $`1 - p`$. So $`1 - p = \\frac{1}{3}`$."
+    },
+    {
+      "id": "rare-none",
+      "type": "command",
+      "prompt": "A server gets 1.5 errors a day on average, at random. What's the chance of a day without any error? Round to three decimals.",
+      "accept": [
+        "0.223"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Rare events",
+      "difficulty": "entry",
+      "explanation": "$`e^{-1.5}`$"
+    },
+    {
+      "id": "rare-two",
+      "type": "command",
+      "prompt": "3 cars pass in a minute on average, at random. What's the chance of exactly 2 cars in a minute? Round to three decimals.",
+      "accept": [
+        "0.224"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Rare events",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{-3} \\cdot \\frac{3^2}{2!}`$"
+    },
+    {
+      "id": "rare-least",
+      "type": "command",
+      "prompt": "A shop gets 2 returns a day on average, at random. What's the chance of at least one return today? Round to three decimals.",
+      "accept": [
+        "0.865"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Rare events",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - e^{-2}`$"
+    },
+    {
+      "id": "rare-rate",
+      "type": "command",
+      "prompt": "A cable has 0.4 faults per kilometer on average. How many faults do you expect on 15 kilometers?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Rare events",
+      "difficulty": "entry",
+      "explanation": "$`15 \\cdot 0.4`$"
+    },
+    {
+      "id": "rare-stretch",
+      "type": "command",
+      "prompt": "A help desk gets 6 calls an hour on average, at random. What's the chance that it's quiet for 20 minutes? Round to three decimals.",
+      "accept": [
+        "0.135"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Rare events",
+      "difficulty": "intermediate",
+      "explanation": "In 20 minutes, 2 calls are expected: $`e^{-2}`$"
+    },
+    {
+      "id": "rare-sd",
+      "type": "command",
+      "prompt": "A town has 81 births a month on average, and the number follows a Poisson distribution. What's its standard deviation?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Rare events",
+      "difficulty": "entry",
+      "explanation": "The variance is the mean, so $`\\sqrt{81} = 9`$."
+    },
+    {
+      "id": "rare-approx",
+      "type": "command",
+      "prompt": "One in 2000 letters gets lost. You send 5000 letters. Which mean do you use for the Poisson distribution?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Rare events",
+      "difficulty": "intermediate",
+      "explanation": "$`5000 \\cdot \\frac{1}{2000}`$"
+    },
+    {
+      "id": "rare-equal",
+      "type": "command",
+      "prompt": "In a Poisson distribution, 3 events are as likely as 4 events. What's the mean?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Rare events",
+      "difficulty": "advanced",
+      "explanation": "Each chance is the one before it times $`\\frac{\\mu}{k}`$. From 3 to 4 that's $`\\frac{\\mu}{4}`$, and it has to be 1."
+    },
+    {
+      "id": "area-uniform",
+      "type": "command",
+      "prompt": "A bus comes every 15 minutes, and you go to the stop at any time. What's the chance that you wait less than 6 minutes?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{15}`$"
+    },
+    {
+      "id": "area-exact",
+      "type": "command",
+      "prompt": "The weight of an apple can be any number in a range. What's the chance that it's exactly 150 grams, with no rounding at all?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "A single value has no width, so there's no area above it."
+    },
+    {
+      "id": "area-height",
+      "type": "command",
+      "prompt": "X can be any number between 2 and 2.5, and all places are alike. How high is the density?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "$`1 : 0.5`$. A density can be higher than 1."
+    },
+    {
+      "id": "area-uniform-part",
+      "type": "command",
+      "prompt": "X can be any number between -4 and 6, and all places are alike. What's the chance that X is positive?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6}{10}`$"
+    },
+    {
+      "id": "area-triangle",
+      "type": "command",
+      "prompt": "A density goes up in a straight line from 0 at 0 to its highest point at 6, and stops there. What's its height at 6?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "The area $`\\frac{1}{2} \\cdot 6 \\cdot h`$ has to be 1."
+    },
+    {
+      "id": "area-triangle-part",
+      "type": "command",
+      "prompt": "A density goes up in a straight line from 0 at 0 to its highest point at 6, and stops there. What's the chance of a value below 3?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "A triangle half as wide and half as high has $`\\frac{1}{4}`$ of the area."
+    },
+    {
+      "id": "area-exp",
+      "type": "command",
+      "prompt": "The next customer comes after 8 minutes on average, at a random time. What's the chance that you wait more than 12 minutes? Round to three decimals.",
+      "accept": [
+        "0.223"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Chances as areas",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{-\\frac{12}{8}}`$"
+    },
+    {
+      "id": "area-exp-within",
+      "type": "command",
+      "prompt": "A light flickers once every 5 minutes on average, at random. What's the chance that it flickers within the next 5 minutes? Round to three decimals.",
+      "accept": [
+        "0.632"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Chances as areas",
+      "difficulty": "entry",
+      "explanation": "$`1 - e^{-1}`$"
+    },
+    {
+      "id": "area-exp-median",
+      "type": "command",
+      "prompt": "The time until the next call follows an exponential distribution with the mean 20 minutes. What's the median, in minutes? Round to two decimals.",
+      "accept": [
+        "13.86"
+      ],
+      "match": "math",
+      "tolerance": 0.0101,
+      "category": "Chances as areas",
+      "difficulty": "advanced",
+      "explanation": "$`20 \\cdot \\ln 2`$"
+    },
+    {
+      "id": "bell-one",
+      "type": "command",
+      "prompt": "Test results follow a bell curve with the mean 60 and the standard deviation 10. About how many percent are between 50 and 70? Use the rule 68, 95, 99.7.",
+      "accept": [
+        "68"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "entry",
+      "explanation": "That's one standard deviation to each side."
+    },
+    {
+      "id": "bell-tail",
+      "type": "command",
+      "prompt": "Loaves of bread weigh 500 grams on average, with the standard deviation 10 grams, and follow a bell curve. About how many percent are below 480 grams? Use the rule 68, 95, 99.7.",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "entry",
+      "explanation": "5% are more than two standard deviations away, and half of them are below."
+    },
+    {
+      "id": "bell-between",
+      "type": "command",
+      "prompt": "X follows a bell curve with the mean 0 and the standard deviation 1. About how many percent are between -1 and 2? Use the rule 68, 95, 99.7.",
+      "accept": [
+        "81.5"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "intermediate",
+      "explanation": "Half of 68 on the left, and half of 95 on the right: $`34 + 47.5`$"
+    },
+    {
+      "id": "bell-sd",
+      "type": "command",
+      "prompt": "The middle 68% of a bell curve go from 42 to 58. What's the standard deviation?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "intermediate",
+      "explanation": "From the middle, 50, it's one standard deviation to each side."
+    },
+    {
+      "id": "bell-z",
+      "type": "command",
+      "prompt": "A bell curve has the mean 250 and the standard deviation 16. What's the z-score of 230?",
+      "accept": [
+        "-1.25"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{230 - 250}{16}`$"
+    },
+    {
+      "id": "bell-left",
+      "type": "command",
+      "prompt": "Light bulbs last 1200 hours on average, with the standard deviation 100 hours, and follow a bell curve. What's the chance that one lasts less than 1350 hours? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "0.933"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "The bell curve",
+      "difficulty": "intermediate",
+      "explanation": "It's the area to the left of $`z = 1.5`$."
+    },
+    {
+      "id": "bell-right",
+      "type": "command",
+      "prompt": "Light bulbs last 1200 hours on average, with the standard deviation 100 hours, and follow a bell curve. What's the chance that one lasts more than 1300 hours? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "0.159"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "The bell curve",
+      "difficulty": "intermediate",
+      "explanation": "It's 1 minus the area to the left of $`z = 1`$."
+    },
+    {
+      "id": "bell-value",
+      "type": "command",
+      "prompt": "A bell curve has the mean 40 and the standard deviation 5. Which value has 90% of the curve below it? A table or the math tools help. Round to two decimals.",
+      "accept": [
+        "46.41"
+      ],
+      "match": "math",
+      "tolerance": 0.0101,
+      "category": "The bell curve",
+      "difficulty": "intermediate",
+      "explanation": "$`40 + 1.2816 \\cdot 5`$"
+    },
+    {
+      "id": "bell-middle",
+      "type": "command",
+      "prompt": "The middle 90% of the standard bell curve go from -z to z. What's z? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "1.645"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "The bell curve",
+      "difficulty": "advanced",
+      "explanation": "5% are left on each side, so 95% are to the left of z."
+    },
+    {
+      "id": "bell-machine",
+      "type": "command",
+      "prompt": "A machine fills bags with a standard deviation of 2 grams, and the weights follow a bell curve. At most 2.5% of the bags may be lighter than 100 grams. Which mean do you set, in grams? Use the rule 68, 95, 99.7.",
+      "accept": [
+        "104"
+      ],
+      "match": "math",
+      "category": "The bell curve",
+      "difficulty": "advanced",
+      "explanation": "100 has to be two standard deviations below the mean."
+    },
+    {
+      "id": "sum-mean",
+      "type": "command",
+      "prompt": "A brick weighs 3.5 kg on average. What do 200 bricks weigh on average, in kg?",
+      "accept": [
+        "700"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "entry",
+      "explanation": "$`200 \\cdot 3.5`$"
+    },
+    {
+      "id": "sum-sd",
+      "type": "command",
+      "prompt": "One bag of rice has the standard deviation 6 grams. What's the standard deviation of the weight of 16 bags together, in grams?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{16} \\cdot 6`$"
+    },
+    {
+      "id": "sum-difference",
+      "type": "command",
+      "prompt": "Two runners have independent times with the standard deviations 8 and 15 seconds. What's the standard deviation of the difference, in seconds?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{8^2 + 15^2} = \\sqrt{289}`$"
+    },
+    {
+      "id": "sum-load",
+      "type": "command",
+      "prompt": "25 people get into a boat. One person weighs 70 kg on average, with the standard deviation 12 kg. What's the z-score of 1870 kg for all of them together?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1870 - 1750}{60}`$, because $`\\sqrt{25} \\cdot 12 = 60`$."
+    },
+    {
+      "id": "sum-mean-sd",
+      "type": "command",
+      "prompt": "One value has the standard deviation 28. What's the standard deviation of the mean of 49 such values?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{28}{\\sqrt{49}}`$"
+    },
+    {
+      "id": "sum-half",
+      "type": "command",
+      "prompt": "You use a bell curve for the number of hits, and you want at most 32 hits. With the half step, where does the area end?",
+      "accept": [
+        "32.5"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "intermediate",
+      "explanation": "The bar for 32 goes from 31.5 to 32.5, and it counts."
+    },
+    {
+      "id": "sum-approx",
+      "type": "command",
+      "prompt": "You toss a fair coin 144 times, and use a bell curve with half steps for \"at least 82 heads\". What's the z-score of the point where the area begins? Give a fraction.",
+      "accept": [
+        "19/12"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "advanced",
+      "explanation": "The mean is 72, the standard deviation is 6, and the area begins at 81.5: $`\\frac{81.5 - 72}{6}`$"
+    },
+    {
+      "id": "sum-dice",
+      "type": "command",
+      "prompt": "In how many ways can three dice show the sum 9?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Sums and many tries",
+      "difficulty": "intermediate",
+      "explanation": "6 orders each for 1, 2, 6 and 1, 3, 5 and 2, 3, 4, then 3 orders each for 1, 4, 4 and 2, 2, 5, and one for 3, 3, 3."
+    }
+  ]
+}

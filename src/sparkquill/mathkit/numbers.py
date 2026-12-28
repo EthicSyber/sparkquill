@@ -313,6 +313,8 @@ def beta_lower(a: float, b: float, x: float) -> float:
 
 
 def normal_cdf(z: float) -> float:
+    if abs(z) == math.inf:
+        return 1.0 if z > 0 else 0.0
     half = gamma_lower(0.5, z * z / 2) / 2
     return 0.5 + half if z >= 0 else 0.5 - half
 
@@ -320,6 +322,8 @@ def normal_cdf(z: float) -> float:
 def normal_inverse(p: float) -> float:
     if not 0 < p < 1:
         raise MathDomainError("A probability here must be between 0 and 1.")
+    if p == 0.5:
+        return 0.0
     low, high = -40.0, 40.0
     for _ in range(200):
         mid = (low + high) / 2

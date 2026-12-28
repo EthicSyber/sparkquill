@@ -87,6 +87,8 @@ FACTS = [
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
     ("either(1/4, 1/13, 1/52)", "4/13"), ("given(0.36, 0.45)", "4/5"), ("bayes(0.01, 0.9, 0.05)", "2/13"), ("atleastone(1/6, 4)", "671/1296"), ("perm(8, 3)", "336"), ("rearrange(4, 4, 2, 1)", "34650"),
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
+    ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
+    ("norminv(1/2, 170, 8)", "170"),
     ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
     ("wmean([90, 80, 70], [20, 30, 50])", "77"), ("geomean(2, 8)", "4"), ("harmean(60, 40)", "48"), ("percentile([11, 14, 15, 19, 22, 26, 31, 38], 70)", "26"), ("zscore(82, 70, 8)", "3/2"),
     ("pvar(3, 7, 8, 14)", "31/2"), ("pstdev(2, 4, 4, 4, 5, 5, 7, 9)", "2"), ("var(5, 9, 10, 12)", "26/3"), ("stdev(4, 8, 12)", "4"),
@@ -213,6 +215,20 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["binomial(3, 2)", "binomial(101, 1/2)", "binomial(5/2, 1/2)", "binombetween(10, 1/2, 6, 3)", "geompdf(1/6, 0)", "geomcdf(3/2, 4)", "poissoncdf(-1, 2)", "expcdf(0, 5)", "normcdf(1, 0, 0)", "normbetween(2, 1)", "norminv(1)"])
+def test_what_distributions_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_distributions_show_their_steps():
+    for line in ("binomial(5, 0.8)", "binompdf(5, 0.8, 3)", "binomcdf(10, 0.25, 4)", "binombetween(10, 0.25, 5, 10)", "geompdf(1/6, 3)", "geomcdf(1/6, 4)", "poissonpdf(3, 8)", "poissoncdf(3, 2)", "expcdf(10, 5)",
+                 "normcdf(180, 170, 8)", "normbetween(162, 178, 170, 8)", "norminv(0.95, 170, 8)"):
+        assert run(line).steps, line
+    assert len(run("binomial(5, 0.8)").table["rows"]) == 6
 
 
 @pytest.mark.parametrize("line", ["given(1/2, 0)", "given(1/2, 1/3)", "bayes(0, 1, 0)", "either(2, 0, 0)", "expected([1, 2], [1/2])", "expected([1, 2], [1/2, 1/3])", "dice(0)", "rearrange(-1)",
@@ -970,12 +986,86 @@ def chance_answer(kind: str, prompt: str) -> Fraction | float:
     return n[0] / math.sqrt(words[0])
 
 
-def check_chance(kind: str, q: dict) -> None:
+def check_chance(kind: str, q: dict, find=None) -> None:
     from .texmath import value
-    right = float(chance_answer(kind, q["prompt"]))
+    right = float((find or chance_answer)(kind, q["prompt"]))
     sizes = {c["id"]: value(c["text"].strip("$`")) for c in q["choices"]}
     assert len({round(v, 9) for v in sizes.values()}) == 4, q
     assert [k for k, v in sizes.items() if abs(v - right) < 1e-9] == [q["answer"]], (q, right)
+
+
+def distribution_answer(kind: str, prompt: str) -> Fraction | float:
+    """The answer to a question about a distribution: all results are listed, areas are counted in thin strips, and Python's own bell curve helps with bells."""
+    said, given = re.sub(r"\$`.+?`\$", "", prompt), re.findall(r"\$`(.+?)`\$", prompt)[-1]
+    n, words = ([Fraction(v) for v in re.findall(r"-?\d+(?:\.\d+)?", text)] for text in (re.sub(r"\\frac\{\d+\}\{\d+\}", "", given), said))
+    hit = re.search(r"\\frac\{(\d+)\}\{(\d+)\}", given)
+    a, b = map(int, hit.groups()) if hit else (0, 1)
+    bell = statistics.NormalDist()
+
+    def share(tries: int, good) -> Fraction:
+        """Each try is one of b fields, and the first a of them are hits."""
+        results = [[field < a for field in r] for r in itertools.product(range(b), repeat=tries)]
+        return Fraction(sum(map(good, results)), len(results))
+
+    if kind == "dis-rest":
+        return 1 - sum(n[1::2])
+    if kind == "dis-most":
+        k = words[-1]
+        return sum(p for v, p in zip(n[::2], n[1::2], strict=True) if (v >= k if "least" in said else v <= k))
+    if kind == "dis-between":
+        assert words == [n[0] + 1, n[2]]
+        return n[3] - n[1]
+    if kind == "dis-exact":
+        return share(int(words[0]), lambda r: sum(r) == words[1])
+    if kind == "dis-few":
+        return share(int(words[0]), lambda r: sum(r) <= 1)
+    if kind == "dis-sd":
+        return math.sqrt(n[0] * (n[1] - n[1] ** 2))
+    if kind == "dis-find":
+        return n[0] / n[1]
+    if kind == "dis-try":
+        return share(int(words[0]), lambda r: r == [False] * (len(r) - 1) + [True])
+    if kind == "dis-by":
+        return share(int(words[0]), any)
+    if kind == "dis-wait":  # long enough that nobody waits any more
+        return round(math.fsum(k * float(n[0]) * float(1 - n[0]) ** (k - 1) for k in range(1, 5000)), 6)
+    if kind == "dis-rate":
+        return n[0] * words[0] / words[1]
+    if kind == "dis-events":
+        chances = [math.exp(-float(n[0]) + k * math.log(n[0]) - math.lgamma(k + 1)) for k in range(600)]
+        return round(math.sqrt(math.fsum((k - float(n[0])) ** 2 * p for k, p in enumerate(chances))), 9)
+    if kind == "dis-flat":
+        low, high = (int(v) for v in words[:2])
+        return Fraction(sum(n[0] <= v < n[1] for v in range(low, high)), high - low)
+    if kind == "dis-height":
+        return 1 / (n[1] - n[0])
+    if kind == "dis-falling":  # strips of the width 1, whose middle height counts
+        low, wide = int(n[0]), int(words[1])
+        heights = [wide - v - Fraction(1, 2) for v in range(wide)]
+        return sum(heights[low:]) / sum(heights)
+    if kind == "dis-rule":
+        bell = statistics.NormalDist(*map(float, words[:2]))
+        ends = [bell.cdf(float(v)) for v in n]
+        exact = 100 * (ends[1] - ends[0] if len(n) == 2 else 1 - ends[0] if ">" in given else ends[0])
+        return min((68, 95, 16, 2.5, 84, 97.5), key=lambda v: abs(v - exact))
+    if kind == "dis-areas":
+        z, left = float(n[0]), n[1]
+        assert abs(bell.cdf(z) - left) < 0.00006
+        return 2 * left - 1 if "< Z <" in given else 1 - left
+    if kind == "dis-border":
+        exact = bell.inv_cdf(float(words[-1]) / 100) * float(n[1]) + float(n[0])
+        z = Fraction(re.search(r"z = ([\d.]+)", prompt)[1])
+        found = n[0] + (z if words[-1] > 50 else -z) * n[1]
+        assert abs(exact - found) < n[1] / 100
+        return found
+    if kind == "dis-total":
+        return math.sqrt(sum(n[1] ** 2 for _ in range(int(words[0]))))
+    if kind == "dis-load":
+        parts = int(words[0])
+        return float(words[1] - parts * n[0]) / math.sqrt(parts * n[1] ** 2)
+    assert kind == "dis-half", kind
+    good = [k for k in range(200) if {"at least": k >= n[0], "more than": k > n[0], "at most": k <= n[0], "fewer than": k < n[0]}[re.search("at least|more than|at most|fewer than", given)[0]]]
+    return min(good) - 0.5 if "begin" in said else max(good) + 0.5
 
 
 def quarters(values: list[int]) -> tuple[float, float]:
@@ -1437,6 +1527,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("dis-"):
+            check_chance(kind, q, distribution_answer)
             continue
         if kind.startswith("cha-"):
             check_chance(kind, q)

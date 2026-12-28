@@ -14,6 +14,7 @@ import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
+import * as di from './distributions.js';
 import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as it from './integrals.js';
@@ -1667,17 +1668,6 @@ function correlation(xs, ys) {
   return simplify(div(sxy, power(mul(sxx, syy), HALF)));
 }
 
-function deviation(v) {
-  const s = float(v);
-  if (s <= 0) throw new MathDomainError('A standard deviation must be above 0.');
-  return s;
-}
-
-function chance(p) {
-  if (!letters(expression(p)).length && !(evalf(p) >= 0 && evalf(p) <= 1)) throw new MathDomainError('A probability must be from 0 to 1.');
-  return p;
-}
-
 /** A tool for a few probabilities. */
 const chanceTool =
   (tool) =>
@@ -1696,35 +1686,8 @@ const expectedTool =
 /** A whole number that is only used for counting. A very large one stays large. */
 const whole = (v) => Number(int(v));
 
-const tooLarge = () => new MathLimitError('That number is too large.');
-
-function binomial(tries, p, hits) {
-  const [n, k] = [int(tries), int(hits)];
-  chance(p);
-  if (n > 1000n) throw tooLarge();
-  if (k < 0n || k > n) return ZERO;
-  const out = [num(nt.combinations(n, k))];
-  if (k) out.push(power(p, num(k)));
-  if (n - k) out.push(power(sub(ONE, p), num(n - k)));
-  return simplify(mul(...out));
-}
-
-function binomialUpTo(tries, p, hits) {
-  const n = int(tries);
-  if (n > 300n) throw tooLarge();
-  const k = int(hits);
-  const terms = [];
-  for (let j = 0n; j <= (k < n ? k : n); j += 1n) terms.push(binomial(tries, p, num(j)));
-  return simplify(add(...terms, ZERO));
-}
-
-function poisson(m, hits) {
-  expression(m);
-  const n = int(hits);
-  if (n < 0n || evalf(m) <= 0) throw new MathDomainError('The mean must be above 0 and the count 0 or more.');
-  if (n > 1000n) throw tooLarge();
-  return mul(n ? power(m, num(n)) : ONE, power(fn('exp', m), MINUS), power(fn('factorial', num(n)), MINUS));
-}
+/** A tool for a chance or a mean, and a number to count to. */
+const firstTool = (tool) => (p, k) => explained(tool(expression(p), whole(k)));
 
 // --- whole numbers ----------------------------------------------------------
 
@@ -2099,11 +2062,18 @@ const RUN = {
   dice: (count, sides) => explained(ch.dice(whole(count), sides ? whole(sides) : 6)),
   birthday: (people, days) => explained(ch.birthday(whole(people), days ? whole(days) : 365)),
   tries: (p, n, seed) => explained(ch.tries(expression(p), whole(n), seed ? int(seed) : 1n)),
-  binompdf: binomial,
-  binomcdf: binomialUpTo,
-  poissonpdf: poisson,
-  normcdf: (x, m = ZERO, sd = ONE) => nt.normalCdf((float(x) - float(m)) / deviation(sd)),
-  norminv: (p, m = ZERO, sd = ONE) => float(m) + deviation(sd) * nt.normalInverse(float(p)),
+  binomial: (n, p) => explained(di.hits(whole(n), expression(p))),
+  binompdf: (n, p, k) => explained(di.exactly(whole(n), expression(p), whole(k))),
+  binomcdf: (n, p, k) => explained(di.fromTo(whole(n), expression(p), Math.min(0, whole(k)), whole(k))),
+  binombetween: (n, p, low, high) => explained(di.fromTo(whole(n), expression(p), whole(low), whole(high))),
+  geompdf: firstTool(di.firstAt),
+  geomcdf: firstTool(di.firstBy),
+  poissonpdf: firstTool(di.events),
+  poissoncdf: firstTool(di.eventsUpTo),
+  expcdf: (m, x) => explained(di.waiting(expression(m), expression(x))),
+  normcdf: (x, m = ZERO, sd = ONE) => explained(di.below(...[x, m, sd].map((v) => expression(v)))),
+  normbetween: (low, high, m = ZERO, sd = ONE) => explained(di.between(...[low, high, m, sd].map((v) => expression(v)))),
+  norminv: (p, m = ZERO, sd = ONE) => explained(di.valueAt(...[p, m, sd].map((v) => expression(v)))),
   tcdf: (t, df) => nt.tCdf(float(t), float(df)),
   chisqcdf: (x, df) => nt.chi2Cdf(float(x), float(df)),
   isprime: (n) => nt.isPrime(int(n)),

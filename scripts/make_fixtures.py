@@ -1244,6 +1244,9 @@ either(1/4, 1/13, 1/52) | either(0.6, 0.3, 0.2) | either(1/2, 3/4, 0) | given(0.
 comb(10, 4) | comb(5, 2) | comb(20, 18) | comb(-1, 2) | perm(8, 3) | perm(5, 5) | rearrange(4, 4, 2, 1) | rearrange(5, 3) | rearrange(-1) | draws(3, 10, 4, 1) | draws(5, 4, 1, 1)
 expected([300, 20, 0], [1/500, 10/500, 489/500]) | expected([2, 3, 7], [1/3, 1/3, 1/3]) | expected([1, 2], [1/2]) | expected([1, 2], [1/2, 1/3]) | expvar([0, 1], [0.7, 0.3]) | expsd([0, 1, 2, 3], [0.2, 0.3, 0.3, 0.2])
 dice(2) | dice(1, 20) | dice(3) | dice(0) | birthday(23) | birthday(1200, 1000000) | birthday(400) | birthday(0) | tries(1/6, 1000) | tries(1/6, 1000, 7) | tries(1/2, 0)
+binomial(5, 0.8) | binomial(3, 1/2) | binomial(101, 1/2) | binomial(3, 2) | binompdf(5, 0.8, 3) | binompdf(4, 1/3, 5) | binomcdf(10, 0.25, 4) | binomcdf(10, 1/2, 9) | binombetween(10, 0.25, 5, 10) | binombetween(100, 0.5, 40, 60) | binombetween(10, 1/2, 6, 3)
+geompdf(1/6, 3) | geompdf(1/6, 0) | geomcdf(1/6, 4) | geomcdf(0, 4) | poissonpdf(3, 8) | poissonpdf(-1, 2) | poissoncdf(3, 2) | poissoncdf(1.8, 0) | expcdf(10, 5) | expcdf(0, 5) | expcdf(10, -1)
+normcdf(1.25) | normcdf(180, 170, 8) | normcdf(180, 170, 0) | normbetween(-1, 1) | normbetween(162, 178, 170, 8) | normbetween(2, 1) | norminv(0.95) | norminv(0.95, 170, 8) | norminv(1/2, 170, 8) | norminv(1, 0, 1)
 """
 
 #: (typed, right, form, tolerance)
@@ -1312,6 +1315,8 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Hits.\nx: -1..11\ny: 0..0.5\nslider p = 1/2 (0..1)\nbinomial 10, p from 2 to 5 \"part\"\nbell 10p, sqrt(10p*(1 - p))", "alt: Waits.\nx: 0..20\ny: 0..0.5\ndrag A = (3, 0) step 1\ngeometric 1/6 from 1 to A_x \"by then\"", "alt: Events.\nx: 0..9\ny: 0..1\npoisson 3",
+    "alt: x\nbinomial 10", "alt: x\nbell 0, 1 from 2", "alt: x\npoisson 3, 4", "alt: x\ngeometric 1/6 from a to b",
     "alt: A long run.\nx: 0..500\ny: 0..0.5\nslider k = 1 (1..20 step 1)\ntries 1/6 for 500 from k \"share\"", "alt: x\ntries 2 for 500 from 1", "alt: x\ntries 1/2 for 3 from 1", "alt: x\ntries 1/2",
     "alt: A list.\nnumber line: 0..12\ny: -0.8..2.6\ndrag A = (9, 0) step 1\nslider s = 1 (0..2)\ndots 2, 3 + s, 3, 6, A_x\nboxplot 2, 3, 3, 6, A_x at 1.4 \"name\"\nshow \"mean\" = mean(2, 3, 5, A_x)\nshow \"median\" = median(2, 3, 5, A_x)\nshow \"spread\" = pstdev(2, 3, 5, A_x)",
     "alt: Groups.\nx: 0..20\ny: -1..5\nslider w = 5 (1..10 step 1)\nhistogram 1, 2, 6, 7, 12 by w",

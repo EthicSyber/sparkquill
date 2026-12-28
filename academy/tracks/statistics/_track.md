@@ -4,7 +4,7 @@ summary: "What do many different answers say together, and what can you know abo
 project: late buses, fair dice, and how sure you can be
 school: Mathematics
 order: 106
-decks: [describing-data, chance]
+decks: [describing-data, chance, distributions]
 quiz: statistics-quiz
 tags: [statistics]
 ---
@@ -25,9 +25,9 @@ All people, classes and companies in the examples are invented, unless a lesson 
 
 Do the practice problems on paper, or with a calculator. The lists are short on purpose. Once you've found a standard deviation by hand three times, let a machine do it.
 
-The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. Press "Draw the graph" for a dot plot with its box plot, a histogram, or the bars of two dice.
+The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
 
-After each lesson, take its quiz. [Endless data](/decks/generate:data) and [Endless chance](/decks/generate:chance) have new numbers on every run. In the [Describing data](/decks/describing-data) and [Chance](/decks/chance) decks you type your answers.
+After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance) and [Endless distributions](/decks/generate:distributions) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance) and [Distributions](/decks/distributions) decks you type your answers.
 
 ## The path
 
@@ -73,6 +73,27 @@ After each lesson, take its quiz. [Endless data](/decks/generate:data) and [Endl
 | ST30 | Variances add, and the spread grows with the root |
 | ST31 | If you're stuck, imagine 1000 tries |
 
+### Unit 3: Distributions
+
+| Lesson | The new idea |
+|---|---|
+| ST32 | A distribution spreads the whole chance over all values |
+| ST33 | The number of ways, times the hits, times the misses |
+| ST34 | At least k is 1 minus at most k - 1 |
+| ST35 | Expect np hits, and be off by about the root of np(1 - p) |
+| ST36 | On average, the first hit takes 1/p tries |
+| ST37 | For rare events, the average is all you need |
+| ST38 | For things you measure, chances are areas |
+| ST39 | The wait has no memory |
+| ST40 | 68, 95, 99.7 |
+| ST41 | Count in standard deviations, and one table is enough |
+| ST42 | From the area to z, and from z to the value |
+| ST43 | A sum of bells is a bell |
+| ST44 | Many tries look like a bell, with half a step at the border |
+| ST45 | Adding makes bells out of any shape |
+| ST46 | Look at the data before you trust the bell |
+| ST47 | Do you count, or do you measure? |
+
 ### What comes next
 
-Unit 3 is about distributions: the shapes that chance likes to make, and the bell curve above all. After that come samples and what they tell you about everybody, tests, and how two things are connected.
+Unit 4 is about samples: what a small group tells you about everybody, and how sure you can be. After that come tests, and how two things are connected.

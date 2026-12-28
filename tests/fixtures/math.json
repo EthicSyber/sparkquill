@@ -4926,12 +4926,118 @@
       }
     },
     {
+      "line": "binomial(10, 1/2)",
+      "result": {
+        "typed": "\\operatorname{binomial}\\left(10, \\frac{1}{2}\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "How many hits do you expect? The number of tries times the chance.",
+            "text": "10(1/2) = 5",
+            "tex": "10 \\cdot \\frac{1}{2} = 5"
+          },
+          {
+            "say": "The variance is that times the chance of a miss.",
+            "text": "5(1/2) = 5/2",
+            "tex": "5 \\cdot \\frac{1}{2} = \\frac{5}{2}"
+          },
+          {
+            "say": "The standard deviation is its square root.",
+            "text": "sqrt(5/2) ≈ 1.5811",
+            "tex": "\\sqrt{\\frac{5}{2}} \\approx 1.5811"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.09766%",
+              "0.09766%"
+            ],
+            [
+              "1",
+              "0.9766%",
+              "1.074%"
+            ],
+            [
+              "2",
+              "4.395%",
+              "5.469%"
+            ],
+            [
+              "3",
+              "11.72%",
+              "17.19%"
+            ],
+            [
+              "4",
+              "20.51%",
+              "37.7%"
+            ],
+            [
+              "5",
+              "24.61%",
+              "62.3%"
+            ],
+            [
+              "6",
+              "20.51%",
+              "82.81%"
+            ],
+            [
+              "7",
+              "11.72%",
+              "94.53%"
+            ],
+            [
+              "8",
+              "4.395%",
+              "98.93%"
+            ],
+            [
+              "9",
+              "0.9766%",
+              "99.9%"
+            ],
+            [
+              "10",
+              "0.09766%",
+              "100%"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "binompdf(10, 1/2, 3)",
       "result": {
         "typed": "\\operatorname{binompdf}\\left(10, \\frac{1}{2}, 3\\right)",
         "text": "15/128",
         "tex": "\\frac{15}{128}",
-        "decimal": "0.1171875"
+        "decimal": "0.1171875",
+        "steps": [
+          {
+            "say": "In how many ways can the hits be spread over the tries?",
+            "text": "comb(10, 3) = 120",
+            "tex": "\\operatorname{comb}\\left(10, 3\\right) = 120"
+          },
+          {
+            "say": "Each of these ways has the same chance. Hits: 3. Misses: 7.",
+            "text": "(1/2)^3*(1/2)^7 = 1/1024",
+            "tex": "\\left(\\frac{1}{2}\\right)^{3} \\left(\\frac{1}{2}\\right)^{7} = \\frac{1}{1024}"
+          },
+          {
+            "say": "Multiply.",
+            "text": "120(1/2)^3*(1/2)^7 = 15/128",
+            "tex": "120 \\left(\\frac{1}{2}\\right)^{3} \\left(\\frac{1}{2}\\right)^{7} = \\frac{15}{128}"
+          }
+        ]
       }
     },
     {
@@ -4940,7 +5046,117 @@
         "typed": "\\operatorname{binomcdf}\\left(10, \\frac{1}{2}, 3\\right)",
         "text": "11/64",
         "tex": "\\frac{11}{64}",
-        "decimal": "0.171875"
+        "decimal": "0.171875",
+        "steps": [
+          {
+            "say": "Add the chances from 0 to 3 hits.",
+            "text": "1/1024 + 5/512 + 45/1024 + 15/128 = 11/64",
+            "tex": "\\frac{1}{1024} + \\frac{5}{512} + \\frac{45}{1024} + \\frac{15}{128} = \\frac{11}{64}"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/1024"
+            ],
+            [
+              "1",
+              "5/512"
+            ],
+            [
+              "2",
+              "45/1024"
+            ],
+            [
+              "3",
+              "15/128"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binombetween(10, 1/2, 4, 6)",
+      "result": {
+        "typed": "\\operatorname{binombetween}\\left(10, \\frac{1}{2}, 4, 6\\right)",
+        "text": "21/32",
+        "tex": "\\frac{21}{32}",
+        "decimal": "0.65625",
+        "steps": [
+          {
+            "say": "Add the chances from 4 to 6 hits.",
+            "text": "105/512 + 63/256 + 105/512 = 21/32",
+            "tex": "\\frac{105}{512} + \\frac{63}{256} + \\frac{105}{512} = \\frac{21}{32}"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "4",
+              "105/512"
+            ],
+            [
+              "5",
+              "63/256"
+            ],
+            [
+              "6",
+              "105/512"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "geompdf(1/6, 3)",
+      "result": {
+        "typed": "\\operatorname{geompdf}\\left(\\frac{1}{6}, 3\\right)",
+        "text": "25/216",
+        "tex": "\\frac{25}{216}",
+        "decimal": "0.1157407407",
+        "steps": [
+          {
+            "say": "First you miss 2 times in a row.",
+            "text": "(5/6)^2 = 25/36",
+            "tex": "\\left(\\frac{5}{6}\\right)^{2} = \\frac{25}{36}"
+          },
+          {
+            "say": "And then you hit.",
+            "text": "(5/6)^2*(1/6) = 25/216",
+            "tex": "\\left(\\frac{5}{6}\\right)^{2} \\cdot \\frac{1}{6} = \\frac{25}{216}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "geomcdf(1/6, 4)",
+      "result": {
+        "typed": "\\operatorname{geomcdf}\\left(\\frac{1}{6}, 4\\right)",
+        "text": "671/1296",
+        "tex": "\\frac{671}{1296}",
+        "decimal": "0.5177469136",
+        "steps": [
+          {
+            "say": "It takes longer only if you miss 4 times in a row.",
+            "text": "(5/6)^4 = 625/1296",
+            "tex": "\\left(\\frac{5}{6}\\right)^{4} = \\frac{625}{1296}"
+          },
+          {
+            "say": "Everything else is a hit by then.",
+            "text": "1 - (5/6)^4 = 671/1296",
+            "tex": "1 - \\left(\\frac{5}{6}\\right)^{4} = \\frac{671}{1296}"
+          }
+        ],
+        "note": "On average, the first hit comes on try number 6."
       }
     },
     {
@@ -4949,7 +5165,90 @@
         "typed": "\\operatorname{poissonpdf}\\left(3, 2\\right)",
         "text": "9/(2e^3)",
         "tex": "\\frac{9}{2e^{3}}",
-        "decimal": "0.2240418077"
+        "decimal": "0.2240418077",
+        "steps": [
+          {
+            "say": "The chance that nothing happens at all.",
+            "text": "e^(-3) ≈ 0.049787",
+            "tex": "e^{-3} \\approx 0.049787"
+          },
+          {
+            "say": "For 2 events, multiply by the mean 2 times, and divide by 2!.",
+            "text": "(3^2/2!)*e^(-3) ≈ 0.22404",
+            "tex": "\\frac{3^{2}}{2!}e^{-3} \\approx 0.22404"
+          }
+        ]
+      }
+    },
+    {
+      "line": "poissoncdf(3, 2)",
+      "result": {
+        "typed": "\\operatorname{poissoncdf}\\left(3, 2\\right)",
+        "text": "17/(2e^3)",
+        "tex": "\\frac{17}{2e^{3}}",
+        "decimal": "0.4231900811",
+        "steps": [
+          {
+            "say": "The chance that nothing happens at all.",
+            "text": "e^(-3) ≈ 0.049787",
+            "tex": "e^{-3} \\approx 0.049787"
+          },
+          {
+            "say": "Add up the chances for each number of events.",
+            "text": "0.42319",
+            "tex": "0.42319"
+          }
+        ],
+        "table": {
+          "head": [
+            "events",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "4.979%",
+              "4.979%"
+            ],
+            [
+              "1",
+              "14.94%",
+              "19.91%"
+            ],
+            [
+              "2",
+              "22.4%",
+              "42.32%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expcdf(10, 5)",
+      "result": {
+        "typed": "\\operatorname{expcdf}\\left(10, 5\\right)",
+        "text": "1 - 1/sqrt(e)",
+        "tex": "1 - \\frac{1}{\\sqrt{e}}",
+        "decimal": "0.3934693403",
+        "steps": [
+          {
+            "say": "How many average waits is that?",
+            "text": "5/10 = 0.5",
+            "tex": "\\frac{5}{10} = 0.5"
+          },
+          {
+            "say": "The chance that it takes longer.",
+            "text": "e^(-0.5) ≈ 0.60653",
+            "tex": "e^{-0.5} \\approx 0.60653"
+          },
+          {
+            "say": "Everything else is sooner.",
+            "text": "1 - e^(-0.5) ≈ 0.39347",
+            "tex": "1 - e^{-0.5} \\approx 0.39347"
+          }
+        ]
       }
     },
     {
@@ -4957,7 +5256,44 @@
       "result": {
         "typed": "\\operatorname{normcdf}\\left(1.96\\right)",
         "text": "0.9750021049",
-        "tex": "0.9750021049"
+        "tex": "0.9750021049",
+        "steps": [
+          {
+            "say": "The area under the standard bell curve to the left of that.",
+            "text": "0.975",
+            "tex": "0.975"
+          }
+        ]
+      }
+    },
+    {
+      "line": "normbetween(85, 115, 100, 15)",
+      "result": {
+        "typed": "\\operatorname{normbetween}\\left(85, 115, 100, 15\\right)",
+        "text": "0.6826894921",
+        "tex": "0.6826894921",
+        "steps": [
+          {
+            "say": "The lower end, in standard deviations from the mean.",
+            "text": "(85 - 100)/15 = -1",
+            "tex": "\\frac{\\left(85 - 100\\right)}{15} = -1"
+          },
+          {
+            "say": "The upper end.",
+            "text": "(115 - 100)/15 = 1",
+            "tex": "\\frac{\\left(115 - 100\\right)}{15} = 1"
+          },
+          {
+            "say": "The areas under the standard bell curve to the left of both ends.",
+            "text": "0.15866, 0.84134",
+            "tex": "0.15866,\\; 0.84134"
+          },
+          {
+            "say": "Take the smaller area away from the larger one.",
+            "text": "0.84134 - 0.15866 ≈ 0.68269",
+            "tex": "0.84134 - 0.15866 \\approx 0.68269"
+          }
+        ]
       }
     },
     {
@@ -4965,7 +5301,14 @@
       "result": {
         "typed": "\\operatorname{norminv}\\left(0.975\\right)",
         "text": "1.959963985",
-        "tex": "1.959963985"
+        "tex": "1.959963985",
+        "steps": [
+          {
+            "say": "On the standard bell curve, this value has that area to its left.",
+            "text": "1.96",
+            "tex": "1.96"
+          }
+        ]
       }
     },
     {
@@ -55751,6 +56094,845 @@
         "message": "There must be at least one try.",
         "hint": ""
       }
+    },
+    {
+      "line": "binomial(5, 0.8)",
+      "result": {
+        "typed": "\\operatorname{binomial}\\left(5, 0.8\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "How many hits do you expect? The number of tries times the chance.",
+            "text": "5(4/5) = 4",
+            "tex": "5 \\cdot \\frac{4}{5} = 4"
+          },
+          {
+            "say": "The variance is that times the chance of a miss.",
+            "text": "4(1/5) = 4/5",
+            "tex": "4 \\cdot \\frac{1}{5} = \\frac{4}{5}"
+          },
+          {
+            "say": "The standard deviation is its square root.",
+            "text": "sqrt(4/5) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{4}{5}} \\approx 0.89443"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.032%",
+              "0.032%"
+            ],
+            [
+              "1",
+              "0.64%",
+              "0.672%"
+            ],
+            [
+              "2",
+              "5.12%",
+              "5.792%"
+            ],
+            [
+              "3",
+              "20.48%",
+              "26.27%"
+            ],
+            [
+              "4",
+              "40.96%",
+              "67.23%"
+            ],
+            [
+              "5",
+              "32.77%",
+              "100%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binomial(3, 1/2)",
+      "result": {
+        "typed": "\\operatorname{binomial}\\left(3, \\frac{1}{2}\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "How many hits do you expect? The number of tries times the chance.",
+            "text": "3(1/2) = 3/2",
+            "tex": "3 \\cdot \\frac{1}{2} = \\frac{3}{2}"
+          },
+          {
+            "say": "The variance is that times the chance of a miss.",
+            "text": "(3/2)(1/2) = 3/4",
+            "tex": "\\frac{3}{2} \\cdot \\frac{1}{2} = \\frac{3}{4}"
+          },
+          {
+            "say": "The standard deviation is its square root.",
+            "text": "sqrt(3/4) = sqrt(3)/2",
+            "tex": "\\sqrt{\\frac{3}{4}} = \\frac{\\sqrt{3}}{2}"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "12.5%",
+              "12.5%"
+            ],
+            [
+              "1",
+              "37.5%",
+              "50%"
+            ],
+            [
+              "2",
+              "37.5%",
+              "87.5%"
+            ],
+            [
+              "3",
+              "12.5%",
+              "100%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binomial(101, 1/2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 100 tries fit in one table.",
+        "hint": "For a single number of hits, there is binompdf(1000, 1/2, 500)."
+      }
+    },
+    {
+      "line": "binomial(3, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A probability must be from 0 to 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "binompdf(5, 0.8, 3)",
+      "result": {
+        "typed": "\\operatorname{binompdf}\\left(5, 0.8, 3\\right)",
+        "text": "128/625",
+        "tex": "\\frac{128}{625}",
+        "decimal": "0.2048",
+        "steps": [
+          {
+            "say": "In how many ways can the hits be spread over the tries?",
+            "text": "comb(5, 3) = 10",
+            "tex": "\\operatorname{comb}\\left(5, 3\\right) = 10"
+          },
+          {
+            "say": "Each of these ways has the same chance. Hits: 3. Misses: 2.",
+            "text": "(4/5)^3*(1/5)^2 = 64/3125",
+            "tex": "\\left(\\frac{4}{5}\\right)^{3} \\left(\\frac{1}{5}\\right)^{2} = \\frac{64}{3125}"
+          },
+          {
+            "say": "Multiply.",
+            "text": "10(4/5)^3*(1/5)^2 = 128/625",
+            "tex": "10 \\left(\\frac{4}{5}\\right)^{3} \\left(\\frac{1}{5}\\right)^{2} = \\frac{128}{625}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "binompdf(4, 1/3, 5)",
+      "result": {
+        "typed": "\\operatorname{binompdf}\\left(4, \\frac{1}{3}, 5\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "That can't happen."
+      }
+    },
+    {
+      "line": "binomcdf(10, 0.25, 4)",
+      "result": {
+        "typed": "\\operatorname{binomcdf}\\left(10, 0.25, 4\\right)",
+        "text": "483327/524288",
+        "tex": "\\frac{483327}{524288}",
+        "decimal": "0.9218730927",
+        "steps": [
+          {
+            "say": "Add the chances from 0 to 4 hits.",
+            "text": "0.056314 + 0.18771 + 0.28157 + 0.25028 + 0.146 ≈ 0.92187",
+            "tex": "0.056314 + 0.18771 + 0.28157 + 0.25028 + 0.146 \\approx 0.92187"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "≈ 0.056314"
+            ],
+            [
+              "1",
+              "≈ 0.18771"
+            ],
+            [
+              "2",
+              "≈ 0.28157"
+            ],
+            [
+              "3",
+              "≈ 0.25028"
+            ],
+            [
+              "4",
+              "≈ 0.146"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binomcdf(10, 1/2, 9)",
+      "result": {
+        "typed": "\\operatorname{binomcdf}\\left(10, \\frac{1}{2}, 9\\right)",
+        "text": "1023/1024",
+        "tex": "\\frac{1023}{1024}",
+        "decimal": "0.9990234375",
+        "steps": [
+          {
+            "say": "Only one other number of hits is left. It's shorter to start with its chance.",
+            "text": "1/1024",
+            "tex": "\\frac{1}{1024}"
+          },
+          {
+            "say": "Everything together makes 1, so take that away.",
+            "text": "1 - 1/1024 = 1023/1024",
+            "tex": "1 - \\frac{1}{1024} = \\frac{1023}{1024}"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/1024"
+            ],
+            [
+              "1",
+              "5/512"
+            ],
+            [
+              "2",
+              "45/1024"
+            ],
+            [
+              "3",
+              "15/128"
+            ],
+            [
+              "4",
+              "105/512"
+            ],
+            [
+              "5",
+              "63/256"
+            ],
+            [
+              "6",
+              "105/512"
+            ],
+            [
+              "7",
+              "15/128"
+            ],
+            [
+              "8",
+              "45/1024"
+            ],
+            [
+              "9",
+              "5/512"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binombetween(10, 0.25, 5, 10)",
+      "result": {
+        "typed": "\\operatorname{binombetween}\\left(10, 0.25, 5, 10\\right)",
+        "text": "40961/524288",
+        "tex": "\\frac{40961}{524288}",
+        "decimal": "0.07812690735",
+        "steps": [
+          {
+            "say": "It's shorter to add the other chances. There are 5 of them.",
+            "text": "0.056314 + 0.18771 + 0.28157 + 0.25028 + 0.146 ≈ 0.92187",
+            "tex": "0.056314 + 0.18771 + 0.28157 + 0.25028 + 0.146 \\approx 0.92187"
+          },
+          {
+            "say": "Everything together makes 1, so take that away.",
+            "text": "1 - 0.92187 ≈ 0.078127",
+            "tex": "1 - 0.92187 \\approx 0.078127"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "5",
+              "≈ 0.058399"
+            ],
+            [
+              "6",
+              "≈ 0.016222"
+            ],
+            [
+              "7",
+              "≈ 0.0030899"
+            ],
+            [
+              "8",
+              "≈ 0.00038624"
+            ],
+            [
+              "9",
+              "≈ 0.00002861"
+            ],
+            [
+              "10",
+              "≈ 9.5367e-7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binombetween(100, 0.5, 40, 60)",
+      "result": {
+        "typed": "\\operatorname{binombetween}\\left(100, 0.5, 40, 60\\right)",
+        "text": "38219657665440688759455013113/39614081257132168796771975168",
+        "tex": "\\frac{38219657665440688759455013113}{39614081257132168796771975168}",
+        "decimal": "0.9647997998",
+        "steps": [
+          {
+            "say": "Add the chances from 40 to 60 hits.",
+            "text": "0.9648",
+            "tex": "0.9648"
+          }
+        ],
+        "table": {
+          "head": [
+            "hits",
+            "chance"
+          ],
+          "rows": [
+            [
+              "40",
+              "≈ 0.010844"
+            ],
+            [
+              "41",
+              "≈ 0.015869"
+            ],
+            [
+              "42",
+              "≈ 0.022292"
+            ],
+            [
+              "43",
+              "≈ 0.030069"
+            ],
+            [
+              "44",
+              "≈ 0.038953"
+            ],
+            [
+              "45",
+              "≈ 0.048474"
+            ],
+            [
+              "46",
+              "≈ 0.057958"
+            ],
+            [
+              "47",
+              "≈ 0.06659"
+            ],
+            [
+              "48",
+              "≈ 0.073527"
+            ],
+            [
+              "49",
+              "≈ 0.078029"
+            ],
+            [
+              "50",
+              "≈ 0.079589"
+            ],
+            [
+              "51",
+              "≈ 0.078029"
+            ],
+            [
+              "52",
+              "≈ 0.073527"
+            ],
+            [
+              "53",
+              "≈ 0.06659"
+            ],
+            [
+              "54",
+              "≈ 0.057958"
+            ],
+            [
+              "55",
+              "≈ 0.048474"
+            ],
+            [
+              "56",
+              "≈ 0.038953"
+            ],
+            [
+              "57",
+              "≈ 0.030069"
+            ],
+            [
+              "58",
+              "≈ 0.022292"
+            ],
+            [
+              "59",
+              "≈ 0.015869"
+            ],
+            [
+              "60",
+              "≈ 0.010844"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binombetween(10, 1/2, 6, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first number of hits must be the smaller one.",
+        "hint": "From 3 to 5 hits in 10 tries: binombetween(10, 1/2, 3, 5)."
+      }
+    },
+    {
+      "line": "geompdf(1/6, 3)",
+      "result": {
+        "typed": "\\operatorname{geompdf}\\left(\\frac{1}{6}, 3\\right)",
+        "text": "25/216",
+        "tex": "\\frac{25}{216}",
+        "decimal": "0.1157407407",
+        "steps": [
+          {
+            "say": "First you miss 2 times in a row.",
+            "text": "(5/6)^2 = 25/36",
+            "tex": "\\left(\\frac{5}{6}\\right)^{2} = \\frac{25}{36}"
+          },
+          {
+            "say": "And then you hit.",
+            "text": "(5/6)^2*(1/6) = 25/216",
+            "tex": "\\left(\\frac{5}{6}\\right)^{2} \\cdot \\frac{1}{6} = \\frac{25}{216}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "geompdf(1/6, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first try has the number 1.",
+        "hint": "The first six on the third roll: geompdf(1/6, 3)."
+      }
+    },
+    {
+      "line": "geomcdf(1/6, 4)",
+      "result": {
+        "typed": "\\operatorname{geomcdf}\\left(\\frac{1}{6}, 4\\right)",
+        "text": "671/1296",
+        "tex": "\\frac{671}{1296}",
+        "decimal": "0.5177469136",
+        "steps": [
+          {
+            "say": "It takes longer only if you miss 4 times in a row.",
+            "text": "(5/6)^4 = 625/1296",
+            "tex": "\\left(\\frac{5}{6}\\right)^{4} = \\frac{625}{1296}"
+          },
+          {
+            "say": "Everything else is a hit by then.",
+            "text": "1 - (5/6)^4 = 671/1296",
+            "tex": "1 - \\left(\\frac{5}{6}\\right)^{4} = \\frac{671}{1296}"
+          }
+        ],
+        "note": "On average, the first hit comes on try number 6."
+      }
+    },
+    {
+      "line": "geomcdf(0, 4)",
+      "result": {
+        "typed": "\\operatorname{geomcdf}\\left(0, 4\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "It takes longer only if you miss 4 times in a row.",
+            "text": "1^4 = 1",
+            "tex": "1^{4} = 1"
+          },
+          {
+            "say": "Everything else is a hit by then.",
+            "text": "1 - 1^4 = 0",
+            "tex": "1 - 1^{4} = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "poissonpdf(3, 8)",
+      "result": {
+        "typed": "\\operatorname{poissonpdf}\\left(3, 8\\right)",
+        "text": "729/(4480e^3)",
+        "tex": "\\frac{729}{4480e^{3}}",
+        "decimal": "0.008101511795",
+        "steps": [
+          {
+            "say": "The chance that nothing happens at all.",
+            "text": "e^(-3) ≈ 0.049787",
+            "tex": "e^{-3} \\approx 0.049787"
+          },
+          {
+            "say": "For 8 events, multiply by the mean 8 times, and divide by 8!.",
+            "text": "(3^8/8!)*e^(-3) ≈ 0.0081015",
+            "tex": "\\frac{3^{8}}{8!}e^{-3} \\approx 0.0081015"
+          }
+        ]
+      }
+    },
+    {
+      "line": "poissonpdf(-1, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The mean must be above 0 and the count 0 or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "poissoncdf(3, 2)",
+      "result": {
+        "typed": "\\operatorname{poissoncdf}\\left(3, 2\\right)",
+        "text": "17/(2e^3)",
+        "tex": "\\frac{17}{2e^{3}}",
+        "decimal": "0.4231900811",
+        "steps": [
+          {
+            "say": "The chance that nothing happens at all.",
+            "text": "e^(-3) ≈ 0.049787",
+            "tex": "e^{-3} \\approx 0.049787"
+          },
+          {
+            "say": "Add up the chances for each number of events.",
+            "text": "0.42319",
+            "tex": "0.42319"
+          }
+        ],
+        "table": {
+          "head": [
+            "events",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "4.979%",
+              "4.979%"
+            ],
+            [
+              "1",
+              "14.94%",
+              "19.91%"
+            ],
+            [
+              "2",
+              "22.4%",
+              "42.32%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "poissoncdf(1.8, 0)",
+      "result": {
+        "typed": "\\operatorname{poissoncdf}\\left(1.8, 0\\right)",
+        "text": "1/e^(9/5)",
+        "tex": "\\frac{1}{e^{\\frac{9}{5}}}",
+        "decimal": "0.1652988882",
+        "steps": [
+          {
+            "say": "The chance that nothing happens at all.",
+            "text": "e^(-1.8) ≈ 0.1653",
+            "tex": "e^{-1.8} \\approx 0.1653"
+          },
+          {
+            "say": "That's the only number that counts.",
+            "text": "0.1653",
+            "tex": "0.1653"
+          }
+        ],
+        "table": {
+          "head": [
+            "events",
+            "exactly",
+            "at most"
+          ],
+          "rows": [
+            [
+              "0",
+              "16.53%",
+              "16.53%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expcdf(10, 5)",
+      "result": {
+        "typed": "\\operatorname{expcdf}\\left(10, 5\\right)",
+        "text": "1 - 1/sqrt(e)",
+        "tex": "1 - \\frac{1}{\\sqrt{e}}",
+        "decimal": "0.3934693403",
+        "steps": [
+          {
+            "say": "How many average waits is that?",
+            "text": "5/10 = 0.5",
+            "tex": "\\frac{5}{10} = 0.5"
+          },
+          {
+            "say": "The chance that it takes longer.",
+            "text": "e^(-0.5) ≈ 0.60653",
+            "tex": "e^{-0.5} \\approx 0.60653"
+          },
+          {
+            "say": "Everything else is sooner.",
+            "text": "1 - e^(-0.5) ≈ 0.39347",
+            "tex": "1 - e^{-0.5} \\approx 0.39347"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expcdf(0, 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The mean must be above 0.",
+        "hint": "A bus every 10 minutes on average, and the chance that it comes within 5: expcdf(10, 5)."
+      }
+    },
+    {
+      "line": "expcdf(10, -1)",
+      "result": {
+        "typed": "\\operatorname{expcdf}\\left(10, -1\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "The wait can't be shorter than that."
+      }
+    },
+    {
+      "line": "normcdf(1.25)",
+      "result": {
+        "typed": "\\operatorname{normcdf}\\left(1.25\\right)",
+        "text": "0.8943502263",
+        "tex": "0.8943502263",
+        "steps": [
+          {
+            "say": "The area under the standard bell curve to the left of that.",
+            "text": "0.89435",
+            "tex": "0.89435"
+          }
+        ]
+      }
+    },
+    {
+      "line": "normcdf(180, 170, 8)",
+      "result": {
+        "typed": "\\operatorname{normcdf}\\left(180, 170, 8\\right)",
+        "text": "0.8943502263",
+        "tex": "0.8943502263",
+        "steps": [
+          {
+            "say": "How many standard deviations is it from the mean?",
+            "text": "(180 - 170)/8 = 1.25",
+            "tex": "\\frac{\\left(180 - 170\\right)}{8} = 1.25"
+          },
+          {
+            "say": "The area under the standard bell curve to the left of that.",
+            "text": "0.89435",
+            "tex": "0.89435"
+          }
+        ]
+      }
+    },
+    {
+      "line": "normcdf(180, 170, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A standard deviation must be above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "normbetween(-1, 1)",
+      "result": {
+        "typed": "\\operatorname{normbetween}\\left(-1, 1\\right)",
+        "text": "0.6826894921",
+        "tex": "0.6826894921",
+        "steps": [
+          {
+            "say": "The areas under the standard bell curve to the left of both ends.",
+            "text": "0.15866, 0.84134",
+            "tex": "0.15866,\\; 0.84134"
+          },
+          {
+            "say": "Take the smaller area away from the larger one.",
+            "text": "0.84134 - 0.15866 ≈ 0.68269",
+            "tex": "0.84134 - 0.15866 \\approx 0.68269"
+          }
+        ]
+      }
+    },
+    {
+      "line": "normbetween(162, 178, 170, 8)",
+      "result": {
+        "typed": "\\operatorname{normbetween}\\left(162, 178, 170, 8\\right)",
+        "text": "0.6826894921",
+        "tex": "0.6826894921",
+        "steps": [
+          {
+            "say": "The lower end, in standard deviations from the mean.",
+            "text": "(162 - 170)/8 = -1",
+            "tex": "\\frac{\\left(162 - 170\\right)}{8} = -1"
+          },
+          {
+            "say": "The upper end.",
+            "text": "(178 - 170)/8 = 1",
+            "tex": "\\frac{\\left(178 - 170\\right)}{8} = 1"
+          },
+          {
+            "say": "The areas under the standard bell curve to the left of both ends.",
+            "text": "0.15866, 0.84134",
+            "tex": "0.15866,\\; 0.84134"
+          },
+          {
+            "say": "Take the smaller area away from the larger one.",
+            "text": "0.84134 - 0.15866 ≈ 0.68269",
+            "tex": "0.84134 - 0.15866 \\approx 0.68269"
+          }
+        ]
+      }
+    },
+    {
+      "line": "normbetween(2, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first value must be the smaller one.",
+        "hint": "From 85 to 115 with the mean 100 and the standard deviation 15: normbetween(85, 115, 100, 15)."
+      }
+    },
+    {
+      "line": "norminv(0.95)",
+      "result": {
+        "typed": "\\operatorname{norminv}\\left(0.95\\right)",
+        "text": "1.644853627",
+        "tex": "1.644853627",
+        "steps": [
+          {
+            "say": "On the standard bell curve, this value has that area to its left.",
+            "text": "1.6449",
+            "tex": "1.6449"
+          }
+        ]
+      }
+    },
+    {
+      "line": "norminv(0.95, 170, 8)",
+      "result": {
+        "typed": "\\operatorname{norminv}\\left(0.95, 170, 8\\right)",
+        "text": "183.158829",
+        "tex": "183.158829",
+        "steps": [
+          {
+            "say": "On the standard bell curve, this value has that area to its left.",
+            "text": "1.6449",
+            "tex": "1.6449"
+          },
+          {
+            "say": "Go that many standard deviations from the mean.",
+            "text": "170 + 1.6449*8 ≈ 183.16",
+            "tex": "170 + 1.6449 \\cdot 8 \\approx 183.16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "norminv(1/2, 170, 8)",
+      "result": {
+        "typed": "\\operatorname{norminv}\\left(\\frac{1}{2}, 170, 8\\right)",
+        "text": "170",
+        "tex": "170",
+        "steps": [
+          {
+            "say": "On the standard bell curve, this value has that area to its left.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Go that many standard deviations from the mean.",
+            "text": "170 + 0*8 ≈ 170",
+            "tex": "170 + 0 \\cdot 8 \\approx 170"
+          }
+        ]
+      }
+    },
+    {
+      "line": "norminv(1, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A probability here must be between 0 and 1.",
+        "hint": ""
+      }
     }
   ],
   "answers": [
@@ -57617,6 +58799,184 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Hits.\nx: -1..11\ny: 0..0.5\nslider p = 1/2 (0..1)\nbinomial 10, p from 2 to 5 \"part\"\nbell 10p, sqrt(10p*(1 - p))",
+      "problem": null,
+      "result": {
+        "alt": "Hits.",
+        "title": "",
+        "x": [
+          -1.0,
+          11.0
+        ],
+        "y": [
+          0.0,
+          0.5
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "spread",
+            "name": "binomial",
+            "of": [
+              "10",
+              "p"
+            ],
+            "part": [
+              "2",
+              "5"
+            ],
+            "label": "part"
+          },
+          {
+            "kind": "spread",
+            "name": "bell",
+            "of": [
+              "10p",
+              "sqrt(10)*sqrt(p*(1 - p))"
+            ],
+            "part": null,
+            "label": ""
+          }
+        ],
+        "sliders": [
+          {
+            "name": "p",
+            "value": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: Waits.\nx: 0..20\ny: 0..0.5\ndrag A = (3, 0) step 1\ngeometric 1/6 from 1 to A_x \"by then\"",
+      "problem": null,
+      "result": {
+        "alt": "Waits.",
+        "title": "",
+        "x": [
+          0.0,
+          20.0
+        ],
+        "y": [
+          0.0,
+          0.5
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "A",
+            "at": [
+              "3",
+              "0"
+            ],
+            "label": "",
+            "step": 1.0
+          },
+          {
+            "kind": "spread",
+            "name": "geometric",
+            "of": [
+              "1/6"
+            ],
+            "part": [
+              "1",
+              "A_x"
+            ],
+            "label": "by then"
+          }
+        ],
+        "sliders": [],
+        "points": [
+          "A"
+        ]
+      }
+    },
+    {
+      "lines": "alt: Events.\nx: 0..9\ny: 0..1\npoisson 3",
+      "problem": null,
+      "result": {
+        "alt": "Events.",
+        "title": "",
+        "x": [
+          0.0,
+          9.0
+        ],
+        "y": [
+          0.0,
+          1.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "spread",
+            "name": "poisson",
+            "of": [
+              "3"
+            ],
+            "part": null,
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nbinomial 10",
+      "problem": "line 2: binomial needs the number of tries and the chance: binomial 10, 1/2.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nbell 0, 1 from 2",
+      "problem": "line 2: \"m2\" can't be read.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\npoisson 3, 4",
+      "problem": "line 2: poisson needs the mean: poisson 3.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ngeometric 1/6 from a to b",
+      "problem": "line 2: \"a\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: A long run.\nx: 0..500\ny: 0..0.5\nslider k = 1 (1..20 step 1)\ntries 1/6 for 500 from k \"share\"",
       "problem": null,

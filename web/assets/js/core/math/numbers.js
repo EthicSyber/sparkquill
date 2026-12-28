@@ -217,7 +217,7 @@ const LANCZOS = [
 const unsettled = () => new MathConvergenceError('The probability does not settle on a value.');
 
 /** The logarithm of the gamma function (Lanczos), the same in both languages. */
-function lgamma(x) {
+export function lgamma(x) {
   if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
   x -= 1;
   const s = LANCZOS.reduce((sum, c, i) => (i ? sum + c / (x + i) : c), 0);
@@ -277,12 +277,14 @@ export function betaLower(a, b, x) {
 }
 
 export function normalCdf(z) {
+  if (Math.abs(z) === Infinity) return z > 0 ? 1 : 0;
   const half = gammaLower(0.5, (z * z) / 2) / 2;
   return z >= 0 ? 0.5 + half : 0.5 - half;
 }
 
 export function normalInverse(p) {
   if (!(p > 0 && p < 1)) throw new MathDomainError('A probability here must be between 0 and 1.');
+  if (p === 0.5) return 0;
   let [low, high] = [-40, 40];
   for (let k = 0; k < 200; k += 1) {
     const mid = (low + high) / 2;

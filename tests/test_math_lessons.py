@@ -652,7 +652,7 @@ def test_marks_and_sizes_in_a_drawing_are_right(name, text):
     places = {s["name"]: num(Fraction(str(s["value"]))) for s in graph["sliders"]}
     groups: dict[tuple, list] = {}
     for item in graph["items"]:
-        if item.get("name"):
+        if item.get("name") and "at" in item:
             places |= {f"{item['name']}_{axis}": subs(c, places) for axis, c in zip("xy", item["at"])}
         if item["kind"] == "angle" and (size := re.fullmatch(r"([\d.]+)°", item["label"])):
             assert degrees(*measured(item, places)) == pytest.approx(float(size[1]), abs=0.01), f"{name}: {item['label']}"

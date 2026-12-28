@@ -17,7 +17,7 @@ const MEASURES = new Set(['mean', 'median', 'pstdev']);
 const NAMES = new Set([...HELPERS, ...MEASURES]);
 const LISTS = ['dots', 'boxplot', 'histogram', 'bars'];
 const MAX_VALUES = 200;
-const MAX_BARS = 12;
+const MAX_BARS = 20;
 const NAME = /^[A-Z][0-9]?$/;
 const SLIDER = /^([a-z]) *= *(.+?) *\((.+?)\.\.(.+?)(?: +step +(.+?))?\)$/s;
 const NAMED = /^([A-Z][0-9]?) *= *(\(.*\))$/s;
@@ -33,6 +33,15 @@ const MARKS = new Set(['angle', 'equal', 'parallel']);
 /** What `dashed` can stand in front of. */
 const TRIES = /^(.+?) +for +(.+?) +from +(.+)$/s;
 const MAX_TRIES = 5000;
+const PART = /^(.+?) +from +(.+?) +to +(.+)$/s;
+const MAX_HITS = 200;
+/** Distributions: how many numbers they need, and what to say without them. */
+const SPREADS = {
+  binomial: [2, 'binomial needs the number of tries and the chance: binomial 10, 1/2.'],
+  geometric: [1, 'geometric needs the chance of a hit: geometric 1/6.'],
+  poisson: [1, 'poisson needs the mean: poisson 3.'],
+  bell: [2, 'bell needs the mean and the standard deviation: bell 100, 15.'],
+};
 const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
 
 const len = (s) => [...s].length;
@@ -287,6 +296,23 @@ function listItem(r, word, rest, label) {
   return { kind: 'bars', values, names, label: '' };
 }
 
+/** A distribution. With `from` and `to`, only that part is filled, and with a label, its chance stands below the graph. */
+function spread(r, word, rest, label) {
+  const m = PART.exec(rest);
+  const of = splitTop(m ? m[1] : rest).map((p) => r.expr(p));
+  const [count, words] = SPREADS[word];
+  if (of.length !== count) throw wrong(words);
+  const [first, last] = [of[0], of.at(-1)].map((v) => (letters(v).length ? null : evalf(v)));
+  const isIn = (v, low, high) => v === null || (v >= low && v <= high);
+  if (word === 'binomial' && !(isIn(first, 1, MAX_HITS) && (first === null || Number.isInteger(first)))) {
+    throw wrong(`The number of tries goes from 1 to ${MAX_HITS}.`);
+  }
+  if ((word === 'binomial' || word === 'geometric') && !isIn(last, 0, 1)) throw wrong('A probability must be from 0 to 1.');
+  if (word === 'poisson' && (last === 0 || !isIn(last, 0, MAX_HITS))) throw wrong(`The mean must be above 0, and at most ${MAX_HITS}.`);
+  if (word === 'bell' && last !== null && !(last > 0)) throw wrong('A standard deviation must be above 0.');
+  return { kind: 'spread', name: word, of, part: m ? [r.expr(m[2]), r.expr(m[3])] : null, label };
+}
+
 function item(r, line) {
   let label = '';
   const named = LABEL.exec(line);
@@ -324,6 +350,7 @@ function item(r, line) {
     return { kind: 'circle', at: r.point(parts[0]), radius: r.expr(parts.slice(1).join(' ')), label };
   }
   if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
+  if (Object.hasOwn(SPREADS, word)) return spread(r, word, rest, label);
   if (word === 'tries') {
     const m = TRIES.exec(rest);
     if (!m) throw wrong('tries needs a chance, how many tries, and a number for the luck: tries 1/6 for 500 from 1.');
