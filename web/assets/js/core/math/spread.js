@@ -44,6 +44,15 @@ export function shareOf(name, numbers, [low, high]) {
   return sum;
 }
 
+/** The line that fits these points best, and their correlation. */
+export function lineThrough(points) {
+  const [a, b] = [0, 1].map((i) => points.reduce((sum, p) => sum + p[i], 0) / points.length);
+  const sum = (f) => points.reduce((all, p) => all + f(p[0] - a, p[1] - b), 0);
+  const [xx, xy, yy] = [sum((u) => u * u), sum((u, v) => u * v), sum((_, v) => v * v)];
+  const slope = xx > 1e-12 ? xy / xx : NaN;
+  return { slope, start: b - slope * a, strength: xx > 1e-12 && yy > 1e-12 ? xy / Math.sqrt(xx * yy) : NaN };
+}
+
 /** The means of `count` samples, if they spread around `mean` with this standard error. The same luck always gives the same ones. */
 export function sampleMeans(mean, error, count, luck) {
   const rng = createRng(Math.round(luck));

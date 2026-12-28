@@ -73,6 +73,7 @@ TOPICS = (
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
     Topic("samples", "Endless samples", "Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.", "math"),
     Topic("tests", "Endless tests", "Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.", "math"),
+    Topic("connections", "Endless connections", "Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.", "math"),
 )
 
 
@@ -5499,6 +5500,241 @@ def _tst_size(rng: Rng) -> Made:
     return _whole(ask, _said(f"\\text{{effect: }} {effect}", f"\\sigma = {sd}"), right, _without([root, half * half, 3 * half * half, 3 * sd * effect, 2 * right], right), f"Three times the standard deviation, divided by the effect, and then the square: {_f(said)}.")
 
 
+def _hat(m: int, b: int) -> str:
+    """The equation of a line that predicts, such as ``ŷ = 3x - 2``."""
+    return f"\\hat{{y}} = {'' if m == 1 else '-' if m == -1 else m}x {'-' if b < 0 else '+'} {abs(b)}"
+
+
+def _put_in(m: int, x: int, b: int) -> str:
+    """The same line with a number in place of x."""
+    return f"{m} {DOT} {_signed(x)} {'-' if b < 0 else '+'} {abs(b)} = {m * x + b}"
+
+
+def _two_rows(xs: list[int], ys: list[int]) -> str:
+    return _said(*(f"{name}\\text{{: }} {', '.join(map(str, vs))}" for name, vs in (("x", xs), ("y", ys))))
+
+
+def _cor_predict(rng: Rng) -> Made:
+    m, b, x = _nonzero(rng, -9, 9), _nonzero(rng, -30, 30), rng.int(2, 15)
+    right = m * x + b
+    why = f"Put the number in for x: {_f(_put_in(m, x, b))}."
+    return _whole("This is the line that fits best. What does it predict?", _said(_hat(m, b), f"x = {x}"), right, _without([m * x - b, m + b, m + x + b, -m * x + b, m * (x + b)], right), why)
+
+
+def _cor_points(rng: Rng) -> Made:
+    m, b, x, wide, more = _nonzero(rng, -6, 6), rng.int(20, 60), rng.int(1, 6), rng.int(2, 5), rng.int(2, 6)
+    far = x + wide + more
+    low, high, right = m * x + b, m * (x + wide) + b, m * far + b
+    slope = f"{_tall(f'{high} - {_signed(low)}', f'{x + wide} - {x}')} = {m}"
+    why = f"The slope is {_f(slope)}. From the second point, go {more} further: {_f(f'{high} + {_signed(m)} {DOT} {more} = {right}')}."
+    ask = f"You lay a line through a cloud, and it goes through these two points. What does it predict for {_f(f'x = {far}')}?"
+    return _whole(ask, _said(f"({x}, {low})", f"({x + wide}, {high})"), right, _without([m * far, high + m, high + more, low + m * more, high - m * more], right), why)
+
+
+def _cor_more(rng: Rng) -> Made:
+    m, b, k = _nonzero(rng, -9, 9), _nonzero(rng, -30, 30), rng.int(2, 12)
+    why = f"The slope says how much it changes for each 1: {_f(f'{k} {DOT} {_signed(m)} = {k * m}')}. The height at 0 doesn't matter."
+    return _whole(f"By how much does the prediction change if x is {k} larger? If it gets smaller, the answer is negative.", _hat(m, b), k * m, _without([k * m + b, m, -k * m, k + m, b], k * m), why)
+
+
+def _cor_gap(rng: Rng) -> Made:
+    m, b, x, gap = _nonzero(rng, -6, 6), _nonzero(rng, -20, 20), rng.int(1, 9), _nonzero(rng, -9, 9)
+    on = m * x + b
+    why = f"The line says {_f(_put_in(m, x, b))}. The residual is what happened, less what the line says: {_f(f'{on + gap} - {_signed(on)} = {gap}')}."
+    return _whole("What's the residual of this point?", _said(_hat(m, b), f"({x}, {on + gap})"), gap, _without([-gap, on, on + gap, on + gap - x, 2 * gap], gap), why)
+
+
+def _cor_products(rng: Rng) -> Made:
+    a, b, u = rng.int(3, 12), rng.int(5, 20), [rng.int(-3, 3) for _ in range(3)]
+    v = [rng.int(-4, 4) for _ in range(3)]
+    dx, dy = [*u, -sum(u)], [*v, -sum(v)]
+    if a - max(map(abs, dx)) < 0:
+        a += 9
+    parts = [p * q for p, q in zip(dx, dy)]
+    right = sum(parts)
+    steps = " + ".join(map(_signed, parts))
+    first, second = f"\\bar{{x}} = {a}", f"\\bar{{y}} = {b}"
+    ask = f"The means are {_f(first)} and {_f(second)}. Multiply how far x and y are from their means, for each pair. What do these products add up to?"
+    return _whole(ask, _two_rows([a + p for p in dx], [b + q for q in dy]), right, _without([-right, sum(map(abs, parts)), right + a, 2 * right, right - b, sum(p * p for p in dx)], right), f"The products are {_f(', '.join(map(str, parts)))}: {_f(f'{steps} = {right}')}.")
+
+
+def _cor_cov(rng: Rng) -> Made:
+    n, right = rng.int(4, 21), _nonzero(rng, -12, 12)
+    total = right * (n - 1)
+    said = f"{_tall(str(total), f'{n} - 1')} = {right}"
+    why = f"Divide by one less than the number of pairs: {_f(said)}."
+    ask = f"You multiplied the distances from the means for each of {n} pairs. This is the sum of all products. What's the covariance of the sample?"
+    return _whole(ask, str(total), right, _without([total, -right, total * n, right * 2, right + n], right), why)
+
+
+def _cor_r(rng: Rng) -> Made:
+    r, a, b = _nonzero(rng, -19, 19) * 5, rng.pick((2, 4, 5, 10)), rng.pick((2, 3, 5, 6, 10))
+    cov = r * a * b
+    said = f"{_tall(_hundredths(cov), f'{a} {DOT} {b}')} = {_hundredths(r)}"
+    why = f"Divide the covariance by both standard deviations: {_f(said)}."
+    return _in_hundredths("What's the correlation?", _said(f"s_{{xy}} = {_hundredths(cov)}", f"s_x = {a}", f"s_y = {b}"), r, [-r, cov // a, r // 2, 100 - abs(r), r + 10, r - 10], why)
+
+
+def _cor_sums(rng: Rng) -> Made:
+    p, q, k, r = rng.int(1, 5), rng.int(1, 5), rng.pick((5, 10, 20)), _nonzero(rng, -9, 9) * 10
+    if p == q:
+        q += 1
+    size = 100 if r * k * p * q % 100 else k
+    xx, yy, xy = size * p * p, size * q * q, r * size * p * q // 100
+    root = f"\\sqrt{{{xx} {DOT} {yy}}}"
+    why = f"Divide the sum of the products by the root of both sums of squares, multiplied: {_f(f'{_tall(str(xy), root)} = {_over(xy, size * p * q)} = {_hundredths(r)}')}."
+    return _in_hundredths("These are the sums of the products and of the squares around the means. What's the correlation?", _said(f"S_{{xy}} = {xy}", f"S_{{xx}} = {xx}", f"S_{{yy}} = {yy}"), r, [-r, 100 * xy // xx, r // 2, 100 - abs(r), r + 10, r - 10], why)
+
+
+def _cor_units(rng: Rng) -> Made:
+    cov, k, n = _nonzero(rng, -9, 9), rng.pick((10, 60, 100, 1000)), rng.int(5, 90)
+    if rng.int(0, 1):
+        why = f"Every distance from the mean is {k} times as large, and so is every product: {_f(f'{k} {DOT} {_signed(cov)} = {k * cov}')}."
+        return _whole(f"You change the unit of x, so every x gets {k} times as large. What's the covariance now?", f"s_{{xy}} = {cov}", k * cov, _without([cov, k * k * cov, cov + k, -k * cov], k * cov), why)
+    why = f"The distances from the mean stay the same, so the covariance does, too: {_f(str(cov))}."
+    return _whole(f"You add {n} to every x. What's the covariance now?", f"s_{{xy}} = {cov}", cov, _without([cov + n, cov * n, -cov, cov - n], cov), why)
+
+
+def _cor_ranks(rng: Rng) -> Made:
+    places = rng.shuffled([1, 2, 3, 4, 5])
+    gaps = [i - p for i, p in enumerate(places, 1)]
+    squares = sum(d * d for d in gaps)
+    right = 100 - 5 * squares
+    said = f"1 - {_tall(f'6 {DOT} {squares}', f'5 {DOT} 24')} = {_hundredths(right)}"
+    why = f"The differences are {_f(', '.join(map(str, gaps)))}, and their squares add up to {squares}: {_f(said)}."
+    return _in_hundredths("Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?", _said("1, 2, 3, 4, 5", ", ".join(map(str, places))), right, [-right, 100 - right, right + 20, right - 20, 5 * squares - 50, right // 2], why)
+
+
+def _cor_slope(rng: Rng) -> Made:
+    m, xx = _nonzero(rng, -12, 12), rng.int(4, 40)
+    xy = m * xx
+    why = f"Divide the products by the squares in x: {_f(f'{_over(xy, xx)} = {m}')}."
+    return _whole("These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?", _said(f"S_{{xy}} = {xy}", f"S_{{xx}} = {xx}"), m, _without([-m, xy - xx, 2 * m, xy, m + 3], m), why)
+
+
+def _cor_start(rng: Rng) -> Made:
+    m, a, b = _nonzero(rng, -9, 9), rng.int(2, 12), rng.int(10, 90)
+    right = b - m * a
+    why = f"The line goes through the point of both means, so go back from there: {_f(f'{b} - {_signed(m)} {DOT} {a} = {right}')}."
+    return _whole("The best line has this slope, and these are the means. What's its height at 0?", _said(f"m = {m}", f"\\bar{{x}} = {a}", f"\\bar{{y}} = {b}"), right, _without([b + m * a, b - m, b - a, m * a, a - m * b], right), why)
+
+
+def _cor_from_r(rng: Rng) -> Made:
+    r, sx, k = _nonzero(rng, -9, 9) * 10, rng.pick((2, 4, 5, 10)), rng.int(2, 9)
+    sy = sx * k
+    right = r * k
+    why = f"The slope is the correlation times the standard deviation of y, divided by the one of x: {_f(f'{_hundredths(r)} {DOT} {_over(sy, sx)} = {_hundredths(right)}')}."
+    return _in_hundredths("What's the slope of the line that fits best?", _said(f"r = {_hundredths(r)}", f"s_x = {sx}", f"s_y = {sy}"), right, [r, -right, r * sy, r + 100 * k, right * 2, right // 2], why)
+
+
+def _cor_dots(rng: Rng) -> Made:
+    a, half, bump = rng.int(5, 30), _nonzero(rng, -6, 6), _nonzero(rng, -4, 4)
+    ys = [a, a + half + 3 * bump, a + 2 * half]
+    middle, right = a + half + bump, half
+    why = f"The means are 2 and {middle}. The products add up to {_f(f'-1 {DOT} {_signed(ys[0] - middle)} + 1 {DOT} {_signed(ys[2] - middle)} = {2 * half}')}, and the squares in x to 2: {_f(f'{_over(2 * half, 2)} = {half}')}."
+    return _whole("What's the slope of the line that fits these three points best?", ", ".join(f"({x}, {y})" for x, y in enumerate(ys, 1)), right, _without([2 * half, half + 3 * bump, half + bump, -half, middle], right), why)
+
+
+def _cor_squares(rng: Rng) -> Made:
+    m, b, gaps = rng.int(1, 5), rng.int(1, 9), [rng.int(-4, 4) for _ in range(4)]
+    if not any(gaps):
+        gaps[0] = 2
+    right = sum(g * g for g in gaps)
+    ys = [m * x + b + g for x, g in enumerate(gaps, 1)]
+    steps = " + ".join(f"{_signed(g)}^2" for g in gaps)
+    why = f"The gaps are {_f(', '.join(map(str, gaps)))}. Square them and add them up: {_f(f'{steps} = {right}')}."
+    return _whole(f"How large is the sum of the squared gaps between these points and the line {_f(_hat(m, b))}?", ", ".join(f"({x}, {y})" for x, y in enumerate(ys, 1)), right, _without([abs(sum(gaps)), sum(map(abs, gaps)), 2 * right, right * right, right + 4], right), why)
+
+
+def _cor_explained(rng: Rng) -> Made:
+    r = _nonzero(rng, -9, 9) * 10
+    right = r * r // 100
+    if rng.int(0, 1):
+        why = f"The line explains {_f(f'{_in_brackets_of(r)}^2 = {_hundredths(right)}')} of it. The rest is {_f(f'1 - {_hundredths(right)} = {_hundredths(100 - right)}')}."
+        return _in_hundredths("What share of the spread in y does the best line **not** explain?", f"r = {_hundredths(r)}", 100 - right, [right, 100 - abs(r), abs(r), 100 + right, right // 2 + 3], why)
+    why = f"It's the square of the correlation: {_f(f'{_in_brackets_of(r)}^2 = {_hundredths(right)}')}."
+    return _in_hundredths("What share of the spread in y does the best line explain?", f"r = {_hundredths(r)}", right, [abs(r), 100 - right, 100 - abs(r), -right, 2 * right], why)
+
+
+def _in_brackets_of(r: int) -> str:
+    """Hundredths, with brackets around a negative number."""
+    return f"({_hundredths(r)})" if r < 0 else _hundredths(r)
+
+
+def _cor_share(rng: Rng) -> Made:
+    all_of_it, left = rng.pick((20, 25, 50, 100, 200)), rng.int(1, 19) * 5
+    if all_of_it * left % 100:
+        all_of_it *= 4
+    rest = all_of_it * left // 100
+    why = f"The share that is left is {_f(f'{_over(rest, all_of_it)} = {_hundredths(left)}')}, so {_f(f'1 - {_hundredths(left)} = {_hundredths(100 - left)}')} is explained."
+    ask = f"The squares of the distances add up to {all_of_it} around the mean, and to {rest} around the best line. How large is this?"
+    return _in_hundredths(ask, "r^2", 100 - left, [left, 100 + left, (100 - left) // 2, 100 * rest, 110 - left], why)
+
+
+def _cor_usual(rng: Rng) -> Made:
+    s, n = rng.int(1, 12), rng.int(4, 40)
+    total = s * s * (n - 2)
+    root = f"\\sqrt{{{_over(total, n - 2)}}} = {s}"
+    why = f"The line takes two numbers from the data, so divide by {n - 2}, and take the root: {_f(root)}."
+    ask = f"The squares of all the gaps to the best line add up to {total}. How far off is the line usually?"
+    return _whole(ask, _of(n, "pairs"), s, _without([s * s, total // n, 2 * s, s + 2, n - 2], s), why)
+
+
+def _cor_middle(rng: Rng) -> Made:
+    mean, sd, r, z = rng.int(5, 15) * 10, rng.pick((10, 20)), rng.int(1, 9), _nonzero(rng, -3, 3)
+    far, moved, share = z * sd, z * sd * r // 10, _hundredths(10 * r)
+    score, right, sign = mean + far, mean + moved, "+" if z > 0 else "-"
+    why = f"{score} is {abs(far)} {'above' if z > 0 else 'below'} the mean. Only {share} of that is left: {_f(f'{mean} {sign} {share} {DOT} {abs(far)} = {right}')}."
+    ask = f"Two tests have the same mean and the same spread. Somebody has {score} points in the first one. How many do you expect in the second one?"
+    return _whole(ask, _said(f"\\text{{mean }} {mean}", f"r = {share}"), right, _without([score, mean, mean - moved, score + moved, score - moved], right), why)
+
+
+def _cor_both(rng: Rng) -> Made:
+    a, b, k = rng.int(1, 9), rng.int(1, 9), rng.pick((1, 2, 4, 5))
+    first, second, right = _hundredths(10 * a * k), _thousandths(100 * b // k), a * b
+    why = f"Multiply both slopes: {_f(f'{first} {DOT} {second} = {_hundredths(right)}')}."
+    ask = "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?"
+    return _in_hundredths(ask, _said(f"m_1 = {first}", f"m_2 = {second}"), right, [10 * a * k, 100 - right, 2 * right, right + 10, 10 * a, 10 * b], why)
+
+
+def _cor_t(rng: Rng) -> Made:
+    error, t = rng.int(1, 40) * 5, _nonzero(rng, -8, 8)
+    slope = error * t
+    why = f"Divide the slope by its standard error: {_f(f'{_tall(_hundredths(slope), _hundredths(error))} = {t}')}."
+    return _whole("How many standard errors is this slope away from 0? If it falls, the answer is negative.", _said(f"m = {_hundredths(slope)}", f"\\text{{SE}} = {_hundredths(error)}"), t, _without([-t, 2 * t, t * t, t + 3], t), why)
+
+
+def _cor_free(rng: Rng) -> Made:
+    n = rng.int(4, 60)
+    why = f"The line takes two numbers from the data, its slope and its height: {_f(f'{n} - 2 = {n - 2}')}."
+    return _whole("You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?", _of(n, "pairs"), n - 2, _without([n - 1, n, 2 * n - 2, n - 3], n - 2), why)
+
+
+def _cor_error(rng: Rng) -> Made:
+    root, right = rng.int(2, 12), rng.int(1, 9)
+    s = root * right
+    below = f"\\sqrt{{{root * root}}}"
+    why = f"Divide by the root of the squares in x: {_f(f'{_tall(str(s), below)} = {_over(s, root)} = {right}')}."
+    return _whole("The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?", _said(f"s = {s}", f"S_{{xx}} = {root * root}"), right, _without([root, s * root, s, right * right, s - root], right), why)
+
+
+def _cor_net(rng: Rng) -> Made:
+    m, b, x, margin, low = rng.int(1, 9), rng.int(1, 40), rng.int(2, 12), rng.int(2, 19), rng.int(0, 1) == 1
+    middle = m * x + b
+    right = middle - margin if low else middle + margin
+    sign, end = ("-", "begin") if low else ("+", "end")
+    why = f"The middle is {_f(_put_in(m, x, b))}. From there, go the margin: {_f(f'{middle} {sign} {margin} = {right}')}."
+    ask = f"The net for one new value has a margin of {margin} here. Where does it {end}?"
+    return _whole(ask, _said(_hat(m, b), f"x = {x}"), right, _without([middle, 2 * middle - right, right + b, margin, middle - 2 * margin if low else middle + 2 * margin], right), why)
+
+
+def _cor_growth(rng: Rng) -> Made:
+    a, b, x = rng.int(2, 20), rng.pick((2, 3)), rng.int(2, 5)
+    power = b ** x
+    why = f"First the power, and then the factor in front: {_f(f'{a} {DOT} {power} = {a * power}')}."
+    return _whole("You fitted growth by a factor. What does the curve predict?", _said(f"\\hat{{y}} = {a} {DOT} {b}^x", f"x = {x}"), a * power, _without([a * b * x, (a * b) ** x if x < 4 else a * b, power, a + power, a * b ** (x - 1)], a * power), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -6162,6 +6398,31 @@ KINDS: dict[str, Kind] = {
     "tst-part": Kind("tests", "Counts and tables", "entry", _tst_part),
     "tst-effect": Kind("tests", "Effects and sizes", "entry", _tst_effect),
     "tst-size": Kind("tests", "Effects and sizes", "intermediate", _tst_size),
+    "cor-predict": Kind("connections", "Lines and predictions", "entry", _cor_predict),
+    "cor-points": Kind("connections", "Lines and predictions", "intermediate", _cor_points),
+    "cor-more": Kind("connections", "Lines and predictions", "entry", _cor_more),
+    "cor-gap": Kind("connections", "Lines and predictions", "entry", _cor_gap),
+    "cor-growth": Kind("connections", "Lines and predictions", "intermediate", _cor_growth),
+    "cor-products": Kind("connections", "Covariance and correlation", "intermediate", _cor_products),
+    "cor-cov": Kind("connections", "Covariance and correlation", "entry", _cor_cov),
+    "cor-r": Kind("connections", "Covariance and correlation", "entry", _cor_r),
+    "cor-sums": Kind("connections", "Covariance and correlation", "intermediate", _cor_sums),
+    "cor-units": Kind("connections", "Covariance and correlation", "intermediate", _cor_units),
+    "cor-ranks": Kind("connections", "Covariance and correlation", "intermediate", _cor_ranks),
+    "cor-slope": Kind("connections", "The best line", "entry", _cor_slope),
+    "cor-start": Kind("connections", "The best line", "entry", _cor_start),
+    "cor-from-r": Kind("connections", "The best line", "intermediate", _cor_from_r),
+    "cor-dots": Kind("connections", "The best line", "intermediate", _cor_dots),
+    "cor-squares": Kind("connections", "The best line", "intermediate", _cor_squares),
+    "cor-explained": Kind("connections", "How well does it fit?", "entry", _cor_explained),
+    "cor-share": Kind("connections", "How well does it fit?", "entry", _cor_share),
+    "cor-usual": Kind("connections", "How well does it fit?", "intermediate", _cor_usual),
+    "cor-middle": Kind("connections", "How well does it fit?", "intermediate", _cor_middle),
+    "cor-both": Kind("connections", "How well does it fit?", "intermediate", _cor_both),
+    "cor-t": Kind("connections", "Luck and forecasts", "entry", _cor_t),
+    "cor-free": Kind("connections", "Luck and forecasts", "entry", _cor_free),
+    "cor-error": Kind("connections", "Luck and forecasts", "intermediate", _cor_error),
+    "cor-net": Kind("connections", "Luck and forecasts", "entry", _cor_net),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

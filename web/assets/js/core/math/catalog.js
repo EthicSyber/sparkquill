@@ -1453,7 +1453,7 @@ export const TOOLS = [
     "name": "linreg",
     "call": "linreg(xs, ys)",
     "topic": "Statistics and probability",
-    "about": "The line that fits best.",
+    "about": "The line that fits best: the one with the smallest squares of the gaps.",
     "example": "linreg([1, 2, 3], [2, 4, 5])",
     "least": 2,
     "most": 2
@@ -1464,6 +1464,96 @@ export const TOOLS = [
     "topic": "Statistics and probability",
     "about": "How closely two lists follow a line, from -1 to 1.",
     "example": "corr([1, 2, 3], [2, 4, 5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cov",
+    "call": "cov(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The covariance: do two lists grow together?",
+    "example": "cov([1, 2, 3], [2, 4, 5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "rsquared",
+    "call": "rsquared(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The share of the spread in y that the best line explains.",
+    "example": "rsquared([1, 2, 3], [2, 4, 5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "residuals",
+    "call": "residuals(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The gaps between each y and the best line.",
+    "example": "residuals([1, 2, 3], [2, 4, 6.5])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "predict",
+    "call": "predict(xs, ys, x)",
+    "topic": "Statistics and probability",
+    "about": "The height of the best line at x.",
+    "example": "predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "spearman",
+    "call": "spearman(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The correlation of the places. It only asks if y goes up when x does.",
+    "example": "spearman([1, 2, 3, 4], [1, 10, 100, 1000])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "slopetest",
+    "call": "slopetest(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "Could this slope be just luck?",
+    "example": "slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "slopeinterval",
+    "call": "slopeinterval(xs, ys, level)",
+    "topic": "Statistics and probability",
+    "about": "Where the true slope is, with 95% or another level.",
+    "example": "slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "forecast",
+    "call": "forecast(xs, ys, x, level)",
+    "topic": "Statistics and probability",
+    "about": "Where the next y will be at this x, with 95% or another level.",
+    "example": "forecast([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "expreg",
+    "call": "expreg(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The curve y = a*b^x that fits, for things that grow by a percentage.",
+    "example": "expreg([0, 1, 2, 3], [5, 8, 11, 17])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "powreg",
+    "call": "powreg(xs, ys)",
+    "topic": "Statistics and probability",
+    "about": "The curve y = a*x^b that fits.",
+    "example": "powreg([1, 2, 4, 8], [3, 8, 25, 70])",
     "least": 2,
     "most": 2
   },

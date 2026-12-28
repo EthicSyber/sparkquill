@@ -54,6 +54,9 @@ const SAMPLES = {
     'nets needs the true mean, the standard error, how many errors to go to each side, how many samples, and a number for the luck: nets 170, 2, 1.96 for 20 from 1.',
   ],
 };
+/** Pairs of numbers as points, and how many they need. */
+const CLOUDS = { scatter: 1, fit: 2, gaps: 1 };
+const MAX_POINTS = 60;
 const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
 
 const len = (s) => [...s].length;
@@ -340,6 +343,22 @@ function samples(r, word, rest, label) {
   return { kind: 'samples', name: word, of, count, luck: r.expr(m[3]), label };
 }
 
+/** Pairs of numbers: as dots, with the line that fits them best, or with their gaps to a line. */
+function cloud(r, word, rest, label) {
+  let more = {};
+  if (word === 'gaps') {
+    const [text, to, after] = partition(rest, ' to ');
+    if (!to) throw wrong('gaps needs a line and points: gaps 2x + 1 to (1, 2) (2, 6).');
+    more = { value: r.expr(text, ['x']) };
+    rest = after;
+  }
+  const points = operands(strip(rest)).map((p) => r.point(p));
+  if (points.length < CLOUDS[word] || points.length > MAX_POINTS) {
+    throw wrong(`${word} needs ${CLOUDS[word]} to ${MAX_POINTS} points, with spaces between them.`);
+  }
+  return { kind: word, points, label, ...more };
+}
+
 function item(r, line) {
   let label = '';
   const named = LABEL.exec(line);
@@ -378,6 +397,7 @@ function item(r, line) {
   }
   if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
   if (Object.hasOwn(SPREADS, word)) return spread(r, word, rest, label);
+  if (Object.hasOwn(CLOUDS, word)) return cloud(r, word, rest, label);
   if (Object.hasOwn(SAMPLES, word)) return samples(r, word, rest, label);
   if (word === 'tries') {
     const m = TRIES.exec(rest);

@@ -8,7 +8,7 @@
 import { MathError } from '../core/errors.js';
 import { compileReal, evalf, mul, num } from '../core/math/expr.js';
 import { parseGraph } from '../core/math/graph.js';
-import { CURVES, caught, heights, sampleMeans, shareOf } from '../core/math/spread.js';
+import { CURVES, caught, heights, lineThrough, sampleMeans, shareOf } from '../core/math/spread.js';
 import { onlyThese } from '../core/math/algebra.js';
 import { createRng } from '../core/random.js';
 import { h, mount } from './dom.js';
@@ -739,6 +739,35 @@ class Drawing {
     }
   }
 
+  /** Pairs of numbers as dots. */
+  scatter(item) {
+    for (const at of item.points.map((p) => this.of(p))) {
+      if (!allFinite(at)) continue;
+      this.front.append(
+        s('circle', { class: `graph__end viz-c${item.series}`, cx: this.scale.px(at[0]).toFixed(2), cy: this.scale.py(at[1]).toFixed(2), r: 3.5 }),
+      );
+    }
+  }
+
+  /** The line that misses these points the least. */
+  fit(item) {
+    const { slope, start } = lineThrough(item.points.map((p) => this.of(p)));
+    if (!Number.isFinite(slope)) return;
+    this.stroke(item, path(this.scale, this.scale.x.map((x) => [x, slope * x + start]))); // prettier-ignore
+  }
+
+  /** From each point straight up or down to the line. */
+  gaps(item) {
+    const strokes = item.points
+      .map((p) => this.of(p))
+      .map(([x, y]) => [
+        [x, y],
+        [x, item.value({ ...this.env, x })],
+      ]) // prettier-ignore
+      .filter((ends) => allFinite(...ends));
+    this.stroke(item, strokes.map((ends) => path(this.scale, ends)).join(''));
+  }
+
   /** The share of hits after 1, 2, 3 and more tries. The same number for the luck always gives the same line. */
   tries(item) {
     const chance = item.chance(this.env);
@@ -829,11 +858,18 @@ export function graphView(text) {
   const id = `graph-${(made += 1)}`;
   const drags = items.filter((i) => i.kind === 'drag');
   const shows = items
-    .filter((i) => i.kind === 'show' || (i.kind === 'spread' && i.part && i.label) || (i.name === 'nets' && i.label))
+    .filter(
+      (i) => i.kind === 'show' || (i.kind === 'spread' && i.part && i.label) || (i.name === 'nets' && i.label) || (['fit', 'gaps'].includes(i.kind) && i.label),
+    )
     .map((i) => {
       const numbers = (env, fs) => fs.map((f) => f(env));
       if (i.kind === 'spread') return { label: i.label, value: (env) => shareOf(i.name, numbers(env, i.of), numbers(env, i.part)) };
       if (i.kind === 'samples') return { label: i.label, value: (env) => caught(numbers(env, i.of), i.count, i.luck(env)) };
+      if (i.kind === 'fit') return { label: i.label, value: (env) => lineThrough(i.points.map((p) => numbers(env, p))).strength };
+      if (i.kind === 'gaps') {
+        const square = (env, [x, y]) => (y - i.value({ ...env, x })) ** 2;
+        return { label: i.label, value: (env) => i.points.reduce((sum, p) => sum + square(env, numbers(env, p)), 0) };
+      }
       return i;
     });
   const start = () => ({

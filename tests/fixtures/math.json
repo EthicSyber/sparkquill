@@ -4434,7 +4434,63 @@
       "result": {
         "typed": "\\operatorname{linreg}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
         "text": "y = 3x/2 + 2/3",
-        "tex": "y = \\frac{3x}{2} + \\frac{2}{3}"
+        "tex": "y = \\frac{3x}{2} + \\frac{2}{3}",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "2, 11/3",
+            "tex": "2,\\; \\frac{11}{3}"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Square how far each x is from its mean. Add all of these.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the first sum by the second one. That's the slope.",
+            "text": "3/2 = 1.5",
+            "tex": "\\frac{3}{2} = 1.5"
+          },
+          {
+            "say": "The line goes through the point of both means. Go back from there to x = 0.",
+            "text": "11/3 - 1.5*2 = 2/3",
+            "tex": "\\frac{11}{3} - 1.5 \\cdot 2 = \\frac{2}{3}"
+          }
+        ],
+        "note": "As decimals, that's about y = 1.5x + 0.66667.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "on the line",
+            "gap"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "≈ 2.1667",
+              "≈ -0.16667"
+            ],
+            [
+              "2",
+              "4",
+              "≈ 3.6667",
+              "≈ 0.33333"
+            ],
+            [
+              "3",
+              "5",
+              "≈ 5.1667",
+              "≈ -0.16667"
+            ]
+          ]
+        }
       }
     },
     {
@@ -4443,7 +4499,514 @@
         "typed": "\\operatorname{corr}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
         "text": "3sqrt(21)/14",
         "tex": "\\frac{3 \\sqrt{21}}{14}",
-        "decimal": "0.9819805061"
+        "decimal": "0.9819805061",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "2, 11/3",
+            "tex": "2,\\; \\frac{11}{3}"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Square how far each x is from its mean. Add all of these.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Square how far each y is from its mean. Add all of these.",
+            "text": "14/3",
+            "tex": "\\frac{14}{3}"
+          },
+          {
+            "say": "Divide by the root of both sums of squares, multiplied.",
+            "text": "3/sqrt(2(14/3)) ≈ 0.98198",
+            "tex": "\\frac{3}{\\sqrt{2 \\cdot \\frac{14}{3}}} \\approx 0.98198"
+          }
+        ],
+        "note": "Above 0: where x is large, y tends to be large, too.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "x - mean",
+            "y - mean",
+            "product"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "-1",
+              "≈ -1.6667",
+              "≈ 1.6667"
+            ],
+            [
+              "2",
+              "4",
+              "0",
+              "≈ 0.33333",
+              "0"
+            ],
+            [
+              "3",
+              "5",
+              "1",
+              "≈ 1.3333",
+              "≈ 1.3333"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cov([1, 2, 3], [2, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{cov}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "2, 11/3",
+            "tex": "2,\\; \\frac{11}{3}"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Divide by one less than the 3 pairs.",
+            "text": "3/2 = 1.5",
+            "tex": "\\frac{3}{2} = 1.5"
+          }
+        ],
+        "note": "Above 0: where x is large, y tends to be large, too.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "x - mean",
+            "y - mean",
+            "product"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "-1",
+              "≈ -1.6667",
+              "≈ 1.6667"
+            ],
+            [
+              "2",
+              "4",
+              "0",
+              "≈ 0.33333",
+              "0"
+            ],
+            [
+              "3",
+              "5",
+              "1",
+              "≈ 1.3333",
+              "≈ 1.3333"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rsquared([1, 2, 3], [2, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{rsquared}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
+        "text": "27/28",
+        "tex": "\\frac{27}{28}",
+        "decimal": "0.9642857143",
+        "steps": [
+          {
+            "say": "Square how far each y is from its mean. Add all of these.",
+            "text": "14/3",
+            "tex": "\\frac{14}{3}"
+          },
+          {
+            "say": "Do the same with the gaps between each y and the line.",
+            "text": "1/6",
+            "tex": "\\frac{1}{6}"
+          },
+          {
+            "say": "What's the share that is gone?",
+            "text": "1 - 1/6/(14/3) = 27/28",
+            "tex": "1 - \\frac{\\frac{1}{6}}{\\frac{14}{3}} = \\frac{27}{28}"
+          }
+        ],
+        "note": "This is also the square of the correlation."
+      }
+    },
+    {
+      "line": "residuals([1, 2, 3], [2, 4, 6.5])",
+      "result": {
+        "typed": "\\operatorname{residuals}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 6.5\\right]\\right)",
+        "text": "[1/12, -1/6, 1/12]",
+        "tex": "\\left[\\frac{1}{12}, -\\frac{1}{6}, \\frac{1}{12}\\right]",
+        "decimal": "0.08333333333, -0.1666666667, 0.08333333333",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y ≈ 2.25x - 0.33333",
+            "tex": "y \\approx 2.25x - 0.33333"
+          },
+          {
+            "say": "For each pair, take y, less the height of the line there.",
+            "text": "[1/12, -1/6, 1/12]",
+            "tex": "\\left[\\frac{1}{12}, -\\frac{1}{6}, \\frac{1}{12}\\right]"
+          }
+        ],
+        "note": "They always add up to 0. Look for a pattern in them: if there is one, a line isn't the right shape.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "on the line",
+            "gap"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "≈ 1.9167",
+              "≈ 0.083333"
+            ],
+            [
+              "2",
+              "4",
+              "≈ 4.1667",
+              "≈ -0.16667"
+            ],
+            [
+              "3",
+              "6.5",
+              "≈ 6.4167",
+              "≈ 0.083333"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)",
+      "result": {
+        "typed": "\\operatorname{predict}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 6\\right], 6\\right)",
+        "text": "33/5",
+        "tex": "\\frac{33}{5}",
+        "decimal": "6.6",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.8x + 1.8",
+            "tex": "y = 0.8x + 1.8"
+          },
+          {
+            "say": "Put in the value for x.",
+            "text": "0.8*6 + 1.8 = 6.6",
+            "tex": "0.8 \\cdot 6 + 1.8 = 6.6"
+          }
+        ],
+        "note": "That's outside your data, so nobody knows if the line still holds there."
+      }
+    },
+    {
+      "line": "spearman([1, 2, 3, 4], [1, 10, 100, 1000])",
+      "result": {
+        "typed": "\\operatorname{spearman}\\left(\\left[1, 2, 3, 4\\right], \\left[1, 10, 100, 1000\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Give each x its place, from the smallest to the largest. Equal ones share their places.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "Do the same for y.",
+            "text": "[1, 2, 3, 4]",
+            "tex": "\\left[1, 2, 3, 4\\right]"
+          },
+          {
+            "say": "For each pair, multiply how far the places of x and y are from their means. Add all of these.",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Square how far each place of x is from its mean. Add all of these.",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Square how far each place of y is from its mean. Add all of these.",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Divide by the root of both sums of squares, multiplied.",
+            "text": "5/sqrt(5*5) = 1",
+            "tex": "\\frac{5}{\\sqrt{5 \\cdot 5}} = 1"
+          }
+        ],
+        "note": "Above 0: where x is large, y tends to be large, too.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "place of x",
+            "place of y"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "10",
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "100",
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "1000",
+              "4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])",
+      "result": {
+        "typed": "\\operatorname{slopetest}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 6\\right]\\right)",
+        "text": "0.066276",
+        "tex": "0.066276",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.8x + 1.8",
+            "tex": "y = 0.8x + 1.8"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(2.4/3) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{2.4}{3}} \\approx 0.89443"
+          },
+          {
+            "say": "The standard error of the slope: divide by the root of the squares in x.",
+            "text": "0.89443/sqrt(10) ≈ 0.28284",
+            "tex": "\\frac{0.89443}{\\sqrt{10}} \\approx 0.28284"
+          },
+          {
+            "say": "How many standard errors is the slope away from 0?",
+            "text": "0.8/0.28284 ≈ 2.8284",
+            "tex": "\\frac{0.8}{0.28284} \\approx 2.8284"
+          },
+          {
+            "say": "How much of the t curve with 3 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.033138 ≈ 0.066276",
+            "tex": "2 \\cdot 0.033138 \\approx 0.066276"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.033138"
+            ],
+            [
+              "less",
+              "0.966862"
+            ],
+            [
+              "different",
+              "0.066276"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])",
+      "result": {
+        "typed": "\\operatorname{slopeinterval}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 6\\right]\\right)",
+        "text": "[-0.100132, 1.70013]",
+        "tex": "\\left[-0.100132, 1.70013\\right]",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.8x + 1.8",
+            "tex": "y = 0.8x + 1.8"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(2.4/3) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{2.4}{3}} \\approx 0.89443"
+          },
+          {
+            "say": "The standard error of the slope: divide by the root of the squares in x.",
+            "text": "0.89443/sqrt(10) ≈ 0.28284",
+            "tex": "\\frac{0.89443}{\\sqrt{10}} \\approx 0.28284"
+          },
+          {
+            "say": "The middle 95% of the t curve with 3 degrees of freedom go this many standard errors to each side.",
+            "text": "3.1824",
+            "tex": "3.1824"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "3.1824*0.28284 ≈ 0.90013",
+            "tex": "3.1824 \\cdot 0.28284 \\approx 0.90013"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.8 - 0.90013 ≈ -0.10013, 0.8 + 0.90013 ≈ 1.7001",
+            "tex": "0.8 - 0.90013 \\approx -0.10013,\\; 0.8 + 0.90013 \\approx 1.7001"
+          }
+        ],
+        "note": "0 is inside, so there may be no connection at all."
+      }
+    },
+    {
+      "line": "forecast([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)",
+      "result": {
+        "typed": "\\operatorname{forecast}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 6\\right], 6\\right)",
+        "text": "[2.47508, 10.7249]",
+        "tex": "\\left[2.47508, 10.7249\\right]",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.8x + 1.8",
+            "tex": "y = 0.8x + 1.8"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(2.4/3) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{2.4}{3}} \\approx 0.89443"
+          },
+          {
+            "say": "The height of the line there.",
+            "text": "0.8*6 + 1.8 = 6.6",
+            "tex": "0.8 \\cdot 6 + 1.8 = 6.6"
+          },
+          {
+            "say": "A new value has a gap of its own, and the line isn't sure either. It's less sure the further you go from the mean of x.",
+            "text": "0.89443sqrt(1 + 1/5 + 3^2/10) ≈ 1.2961",
+            "tex": "0.89443 \\sqrt{1 + \\frac{1}{5} + \\frac{3^{2}}{10}} \\approx 1.2961"
+          },
+          {
+            "say": "The middle 95% of the t curve with 3 degrees of freedom go this many standard errors to each side.",
+            "text": "3.1824",
+            "tex": "3.1824"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "3.1824*1.2961 ≈ 4.1249",
+            "tex": "3.1824 \\cdot 1.2961 \\approx 4.1249"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "6.6 - 4.1249 ≈ 2.4751, 6.6 + 4.1249 ≈ 10.725",
+            "tex": "6.6 - 4.1249 \\approx 2.4751,\\; 6.6 + 4.1249 \\approx 10.725"
+          }
+        ],
+        "note": "That's outside your data, so nobody knows if the line still holds there.",
+        "table": {
+          "head": [
+            "Interval for",
+            "from",
+            "to"
+          ],
+          "rows": [
+            [
+              "one new value",
+              "2.4751",
+              "10.725"
+            ],
+            [
+              "the mean there",
+              "3.6146",
+              "9.5854"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expreg([0, 1, 2, 3], [5, 8, 11, 17])",
+      "result": {
+        "typed": "\\operatorname{expreg}\\left(\\left[0, 1, 2, 3\\right], \\left[5, 8, 11, 17\\right]\\right)",
+        "text": "y = 5.1117*1.4903^x",
+        "tex": "y = 5.1117 \\cdot 1.4903^{x}",
+        "steps": [
+          {
+            "say": "Take the logarithm of each y.",
+            "text": "[1.6094, 2.0794, 2.3979, 2.8332]",
+            "tex": "\\left[1.6094, 2.0794, 2.3979, 2.8332\\right]"
+          },
+          {
+            "say": "The line that fits best for these logarithms.",
+            "text": "ln(y) ≈ 0.39898x + 1.6315",
+            "tex": "\\ln\\left(y\\right) \\approx 0.39898x + 1.6315"
+          },
+          {
+            "say": "Undo the logarithm.",
+            "text": "e^1.6315 ≈ 5.1117, e^0.39898 ≈ 1.4903",
+            "tex": "e^{1.6315} \\approx 5.1117,\\; e^{0.39898} \\approx 1.4903"
+          }
+        ],
+        "note": "With each step of 1 in x, y grows by about 49.03%."
+      }
+    },
+    {
+      "line": "powreg([1, 2, 4, 8], [3, 8, 25, 70])",
+      "result": {
+        "typed": "\\operatorname{powreg}\\left(\\left[1, 2, 4, 8\\right], \\left[3, 8, 25, 70\\right]\\right)",
+        "text": "y = 2.9241x^1.5277",
+        "tex": "y = 2.9241x^{1.5277}",
+        "steps": [
+          {
+            "say": "Take the logarithm of each x, and of each y.",
+            "text": "[0, 0.69315, 1.3863, 2.0794], [1.0986, 2.0794, 3.2189, 4.2485]",
+            "tex": "\\left[0, 0.69315, 1.3863, 2.0794\\right],\\; \\left[1.0986, 2.0794, 3.2189, 4.2485\\right]"
+          },
+          {
+            "say": "The line that fits best for these logarithms.",
+            "text": "ln(y) ≈ 1.5277ln(x) + 1.073",
+            "tex": "\\ln\\left(y\\right) \\approx 1.5277 \\ln\\left(x\\right) + 1.073"
+          },
+          {
+            "say": "Undo the logarithm. The slope becomes the exponent.",
+            "text": "e^1.073 ≈ 2.9241",
+            "tex": "e^{1.073} \\approx 2.9241"
+          }
+        ],
+        "note": "Twice the x gives about 2.883 times the y."
       }
     },
     {
@@ -59477,6 +60040,792 @@
         "message": "This needs a whole number.",
         "hint": "Only whole numbers work here."
       }
+    },
+    {
+      "line": "linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{linreg}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right]\\right)",
+        "text": "y = 3x/5 + 11/5",
+        "tex": "y = \\frac{3x}{5} + \\frac{11}{5}",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "3, 4",
+            "tex": "3,\\; 4"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Square how far each x is from its mean. Add all of these.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "Divide the first sum by the second one. That's the slope.",
+            "text": "6/10 = 0.6",
+            "tex": "\\frac{6}{10} = 0.6"
+          },
+          {
+            "say": "The line goes through the point of both means. Go back from there to x = 0.",
+            "text": "4 - 0.6*3 = 2.2",
+            "tex": "4 - 0.6 \\cdot 3 = 2.2"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "on the line",
+            "gap"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2.8",
+              "-0.8"
+            ],
+            [
+              "2",
+              "4",
+              "3.4",
+              "0.6"
+            ],
+            [
+              "3",
+              "5",
+              "4",
+              "1"
+            ],
+            [
+              "4",
+              "4",
+              "4.6",
+              "-0.6"
+            ],
+            [
+              "5",
+              "5",
+              "5.2",
+              "-0.2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "linreg([1, 1], [2, 3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "All the x values are the same, so no line fits.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "linreg([1, 2, 3], [3, 2, 1])",
+      "result": {
+        "typed": "\\operatorname{linreg}\\left(\\left[1, 2, 3\\right], \\left[3, 2, 1\\right]\\right)",
+        "text": "y = 4 - x",
+        "tex": "y = 4 - x",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "2, 2",
+            "tex": "2,\\; 2"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "-2",
+            "tex": "-2"
+          },
+          {
+            "say": "Square how far each x is from its mean. Add all of these.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Divide the first sum by the second one. That's the slope.",
+            "text": "(-2)/2 = -1",
+            "tex": "\\frac{-2}{2} = -1"
+          },
+          {
+            "say": "The line goes through the point of both means. Go back from there to x = 0.",
+            "text": "2 - (-1)*2 = 4",
+            "tex": "2 - \\left(-1\\right) \\cdot 2 = 4"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "on the line",
+            "gap"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "3",
+              "0"
+            ],
+            [
+              "2",
+              "2",
+              "2",
+              "0"
+            ],
+            [
+              "3",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cov([1, 2, 3], [3, 2, 1.5])",
+      "result": {
+        "typed": "\\operatorname{cov}\\left(\\left[1, 2, 3\\right], \\left[3, 2, 1.5\\right]\\right)",
+        "text": "-3/4",
+        "tex": "-\\frac{3}{4}",
+        "decimal": "-0.75",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "2, 13/6",
+            "tex": "2,\\; \\frac{13}{6}"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "-1.5",
+            "tex": "-1.5"
+          },
+          {
+            "say": "Divide by one less than the 3 pairs.",
+            "text": "(-1.5)/2 = -0.75",
+            "tex": "\\frac{-1.5}{2} = -0.75"
+          }
+        ],
+        "note": "Below 0: where x is large, y tends to be small.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "x - mean",
+            "y - mean",
+            "product"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "-1",
+              "≈ 0.83333",
+              "≈ -0.83333"
+            ],
+            [
+              "2",
+              "2",
+              "0",
+              "≈ -0.16667",
+              "0"
+            ],
+            [
+              "3",
+              "1.5",
+              "1",
+              "≈ -0.66667",
+              "≈ -0.66667"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "corr([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{corr}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right]\\right)",
+        "text": "sqrt(15)/5",
+        "tex": "\\frac{\\sqrt{15}}{5}",
+        "decimal": "0.7745966692",
+        "steps": [
+          {
+            "say": "The means of both lists.",
+            "text": "3, 4",
+            "tex": "3,\\; 4"
+          },
+          {
+            "say": "For each pair, multiply how far x and y are from their means. Add all of these.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Square how far each x is from its mean. Add all of these.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "Square how far each y is from its mean. Add all of these.",
+            "text": "6",
+            "tex": "6"
+          },
+          {
+            "say": "Divide by the root of both sums of squares, multiplied.",
+            "text": "6/sqrt(10*6) ≈ 0.7746",
+            "tex": "\\frac{6}{\\sqrt{10 \\cdot 6}} \\approx 0.7746"
+          }
+        ],
+        "note": "Above 0: where x is large, y tends to be large, too.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "x - mean",
+            "y - mean",
+            "product"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "-2",
+              "-2",
+              "4"
+            ],
+            [
+              "2",
+              "4",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "5",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "4",
+              "4",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "5",
+              "2",
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "corr([1, 2], [3, 3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "One list never changes, so there is no correlation.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rsquared([1, 2, 3], [2, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{rsquared}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 5\\right]\\right)",
+        "text": "27/28",
+        "tex": "\\frac{27}{28}",
+        "decimal": "0.9642857143",
+        "steps": [
+          {
+            "say": "Square how far each y is from its mean. Add all of these.",
+            "text": "14/3",
+            "tex": "\\frac{14}{3}"
+          },
+          {
+            "say": "Do the same with the gaps between each y and the line.",
+            "text": "1/6",
+            "tex": "\\frac{1}{6}"
+          },
+          {
+            "say": "What's the share that is gone?",
+            "text": "1 - 1/6/(14/3) = 27/28",
+            "tex": "1 - \\frac{\\frac{1}{6}}{\\frac{14}{3}} = \\frac{27}{28}"
+          }
+        ],
+        "note": "This is also the square of the correlation."
+      }
+    },
+    {
+      "line": "residuals([1, 2, 3], [2, 4, 6.5])",
+      "result": {
+        "typed": "\\operatorname{residuals}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 6.5\\right]\\right)",
+        "text": "[1/12, -1/6, 1/12]",
+        "tex": "\\left[\\frac{1}{12}, -\\frac{1}{6}, \\frac{1}{12}\\right]",
+        "decimal": "0.08333333333, -0.1666666667, 0.08333333333",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y ≈ 2.25x - 0.33333",
+            "tex": "y \\approx 2.25x - 0.33333"
+          },
+          {
+            "say": "For each pair, take y, less the height of the line there.",
+            "text": "[1/12, -1/6, 1/12]",
+            "tex": "\\left[\\frac{1}{12}, -\\frac{1}{6}, \\frac{1}{12}\\right]"
+          }
+        ],
+        "note": "They always add up to 0. Look for a pattern in them: if there is one, a line isn't the right shape.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "on the line",
+            "gap"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "≈ 1.9167",
+              "≈ 0.083333"
+            ],
+            [
+              "2",
+              "4",
+              "≈ 4.1667",
+              "≈ -0.16667"
+            ],
+            [
+              "3",
+              "6.5",
+              "≈ 6.4167",
+              "≈ 0.083333"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 5], 3.5)",
+      "result": {
+        "typed": "\\operatorname{predict}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right], 3.5\\right)",
+        "text": "43/10",
+        "tex": "\\frac{43}{10}",
+        "decimal": "4.3",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.6x + 2.2",
+            "tex": "y = 0.6x + 2.2"
+          },
+          {
+            "say": "Put in the value for x.",
+            "text": "0.6*3.5 + 2.2 = 4.3",
+            "tex": "0.6 \\cdot 3.5 + 2.2 = 4.3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "predict([1, 2], [3, 4], x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "spearman([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{spearman}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right]\\right)",
+        "text": "7sqrt(10)/30",
+        "tex": "\\frac{7 \\sqrt{10}}{30}",
+        "decimal": "0.7378647874",
+        "steps": [
+          {
+            "say": "Give each x its place, from the smallest to the largest. Equal ones share their places.",
+            "text": "[1, 2, 3, 4, 5]",
+            "tex": "\\left[1, 2, 3, 4, 5\\right]"
+          },
+          {
+            "say": "Do the same for y.",
+            "text": "[1, 2.5, 4.5, 2.5, 4.5]",
+            "tex": "\\left[1, 2.5, 4.5, 2.5, 4.5\\right]"
+          },
+          {
+            "say": "For each pair, multiply how far the places of x and y are from their means. Add all of these.",
+            "text": "7",
+            "tex": "7"
+          },
+          {
+            "say": "Square how far each place of x is from its mean. Add all of these.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "Square how far each place of y is from its mean. Add all of these.",
+            "text": "9",
+            "tex": "9"
+          },
+          {
+            "say": "Divide by the root of both sums of squares, multiplied.",
+            "text": "7/sqrt(10*9) ≈ 0.73786",
+            "tex": "\\frac{7}{\\sqrt{10 \\cdot 9}} \\approx 0.73786"
+          }
+        ],
+        "note": "Above 0: where x is large, y tends to be large, too.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "place of x",
+            "place of y"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "4",
+              "2",
+              "2.5"
+            ],
+            [
+              "3",
+              "5",
+              "3",
+              "4.5"
+            ],
+            [
+              "4",
+              "4",
+              "4",
+              "2.5"
+            ],
+            [
+              "5",
+              "5",
+              "5",
+              "4.5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{slopetest}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right]\\right)",
+        "text": "0.124027",
+        "tex": "0.124027",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.6x + 2.2",
+            "tex": "y = 0.6x + 2.2"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(2.4/3) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{2.4}{3}} \\approx 0.89443"
+          },
+          {
+            "say": "The standard error of the slope: divide by the root of the squares in x.",
+            "text": "0.89443/sqrt(10) ≈ 0.28284",
+            "tex": "\\frac{0.89443}{\\sqrt{10}} \\approx 0.28284"
+          },
+          {
+            "say": "How many standard errors is the slope away from 0?",
+            "text": "0.6/0.28284 ≈ 2.1213",
+            "tex": "\\frac{0.6}{0.28284} \\approx 2.1213"
+          },
+          {
+            "say": "How much of the t curve with 3 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.062014 ≈ 0.12403",
+            "tex": "2 \\cdot 0.062014 \\approx 0.12403"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.062014"
+            ],
+            [
+              "less",
+              "0.937986"
+            ],
+            [
+              "different",
+              "0.124027"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopetest([1, 2, 3], [2, 3, 4])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "All the points are exactly on a line, so there are no gaps to go by.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopetest([1, 2], [2, 3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs at least three pairs.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])",
+      "result": {
+        "typed": "\\operatorname{slopeinterval}\\left(\\left[1, 2, 3, 4, 5\\right], \\left[2, 4, 5, 4, 5\\right]\\right)",
+        "text": "[-0.300132, 1.50013]",
+        "tex": "\\left[-0.300132, 1.50013\\right]",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 0.6x + 2.2",
+            "tex": "y = 0.6x + 2.2"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(2.4/3) ≈ 0.89443",
+            "tex": "\\sqrt{\\frac{2.4}{3}} \\approx 0.89443"
+          },
+          {
+            "say": "The standard error of the slope: divide by the root of the squares in x.",
+            "text": "0.89443/sqrt(10) ≈ 0.28284",
+            "tex": "\\frac{0.89443}{\\sqrt{10}} \\approx 0.28284"
+          },
+          {
+            "say": "The middle 95% of the t curve with 3 degrees of freedom go this many standard errors to each side.",
+            "text": "3.1824",
+            "tex": "3.1824"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "3.1824*0.28284 ≈ 0.90013",
+            "tex": "3.1824 \\cdot 0.28284 \\approx 0.90013"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.6 - 0.90013 ≈ -0.30013, 0.6 + 0.90013 ≈ 1.5001",
+            "tex": "0.6 - 0.90013 \\approx -0.30013,\\; 0.6 + 0.90013 \\approx 1.5001"
+          }
+        ],
+        "note": "0 is inside, so there may be no connection at all."
+      }
+    },
+    {
+      "line": "slopeinterval([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 0.9)",
+      "result": {
+        "typed": "\\operatorname{slopeinterval}\\left(\\left[16, 18, 20, 22, 24, 26, 28, 30\\right], \\left[34, 38, 50, 49, 61, 65, 77, 82\\right], 0.9\\right)",
+        "text": "[3.06722, 3.93278]",
+        "tex": "\\left[3.06722, 3.93278\\right]",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 3.5x - 23.5",
+            "tex": "y = 3.5x - 23.5"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(50/6) ≈ 2.8868",
+            "tex": "\\sqrt{\\frac{50}{6}} \\approx 2.8868"
+          },
+          {
+            "say": "The standard error of the slope: divide by the root of the squares in x.",
+            "text": "2.8868/sqrt(168) ≈ 0.22272",
+            "tex": "\\frac{2.8868}{\\sqrt{168}} \\approx 0.22272"
+          },
+          {
+            "say": "The middle 90% of the t curve with 6 degrees of freedom go this many standard errors to each side.",
+            "text": "1.9432",
+            "tex": "1.9432"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.9432*0.22272 ≈ 0.43278",
+            "tex": "1.9432 \\cdot 0.22272 \\approx 0.43278"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "3.5 - 0.43278 ≈ 3.0672, 3.5 + 0.43278 ≈ 3.9328",
+            "tex": "3.5 - 0.43278 \\approx 3.0672,\\; 3.5 + 0.43278 \\approx 3.9328"
+          }
+        ],
+        "note": "0 is outside, so luck alone hardly explains the slope."
+      }
+    },
+    {
+      "line": "forecast([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 25)",
+      "result": {
+        "typed": "\\operatorname{forecast}\\left(\\left[16, 18, 20, 22, 24, 26, 28, 30\\right], \\left[34, 38, 50, 49, 61, 65, 77, 82\\right], 25\\right)",
+        "text": "[56.429, 71.571]",
+        "tex": "\\left[56.429, 71.571\\right]",
+        "steps": [
+          {
+            "say": "The line that fits best.",
+            "text": "y = 3.5x - 23.5",
+            "tex": "y = 3.5x - 23.5"
+          },
+          {
+            "say": "The usual size of a gap: add the squares of all the gaps, divide by two less than the number of pairs, and take the root.",
+            "text": "sqrt(50/6) ≈ 2.8868",
+            "tex": "\\sqrt{\\frac{50}{6}} \\approx 2.8868"
+          },
+          {
+            "say": "The height of the line there.",
+            "text": "3.5*25 - 23.5 = 64",
+            "tex": "3.5 \\cdot 25 - 23.5 = 64"
+          },
+          {
+            "say": "A new value has a gap of its own, and the line isn't sure either. It's less sure the further you go from the mean of x.",
+            "text": "2.8868sqrt(1 + 1/8 + 2^2/168) ≈ 3.0941",
+            "tex": "2.8868 \\sqrt{1 + \\frac{1}{8} + \\frac{2^{2}}{168}} \\approx 3.0941"
+          },
+          {
+            "say": "The middle 95% of the t curve with 6 degrees of freedom go this many standard errors to each side.",
+            "text": "2.4469",
+            "tex": "2.4469"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "2.4469*3.0941 ≈ 7.571",
+            "tex": "2.4469 \\cdot 3.0941 \\approx 7.571"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "64 - 7.571 ≈ 56.429, 64 + 7.571 ≈ 71.571",
+            "tex": "64 - 7.571 \\approx 56.429,\\; 64 + 7.571 \\approx 71.571"
+          }
+        ],
+        "table": {
+          "head": [
+            "Interval for",
+            "from",
+            "to"
+          ],
+          "rows": [
+            [
+              "one new value",
+              "56.429",
+              "71.571"
+            ],
+            [
+              "the mean there",
+              "61.275",
+              "66.725"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "forecast([1, 2, 3], [2, 3, 5], 1, 95)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "How sure you want to be is a number between 0 and 1.",
+        "hint": "For 95%, type 0.95."
+      }
+    },
+    {
+      "line": "expreg([0, 1, 2, 3], [5, 8, 11, 17])",
+      "result": {
+        "typed": "\\operatorname{expreg}\\left(\\left[0, 1, 2, 3\\right], \\left[5, 8, 11, 17\\right]\\right)",
+        "text": "y = 5.1117*1.4903^x",
+        "tex": "y = 5.1117 \\cdot 1.4903^{x}",
+        "steps": [
+          {
+            "say": "Take the logarithm of each y.",
+            "text": "[1.6094, 2.0794, 2.3979, 2.8332]",
+            "tex": "\\left[1.6094, 2.0794, 2.3979, 2.8332\\right]"
+          },
+          {
+            "say": "The line that fits best for these logarithms.",
+            "text": "ln(y) ≈ 0.39898x + 1.6315",
+            "tex": "\\ln\\left(y\\right) \\approx 0.39898x + 1.6315"
+          },
+          {
+            "say": "Undo the logarithm.",
+            "text": "e^1.6315 ≈ 5.1117, e^0.39898 ≈ 1.4903",
+            "tex": "e^{1.6315} \\approx 5.1117,\\; e^{0.39898} \\approx 1.4903"
+          }
+        ],
+        "note": "With each step of 1 in x, y grows by about 49.03%."
+      }
+    },
+    {
+      "line": "expreg([1, 2], [0, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Every y must be above 0, because this takes its logarithm.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "powreg([1, 2, 4, 8], [3, 8, 25, 70])",
+      "result": {
+        "typed": "\\operatorname{powreg}\\left(\\left[1, 2, 4, 8\\right], \\left[3, 8, 25, 70\\right]\\right)",
+        "text": "y = 2.9241x^1.5277",
+        "tex": "y = 2.9241x^{1.5277}",
+        "steps": [
+          {
+            "say": "Take the logarithm of each x, and of each y.",
+            "text": "[0, 0.69315, 1.3863, 2.0794], [1.0986, 2.0794, 3.2189, 4.2485]",
+            "tex": "\\left[0, 0.69315, 1.3863, 2.0794\\right],\\; \\left[1.0986, 2.0794, 3.2189, 4.2485\\right]"
+          },
+          {
+            "say": "The line that fits best for these logarithms.",
+            "text": "ln(y) ≈ 1.5277ln(x) + 1.073",
+            "tex": "\\ln\\left(y\\right) \\approx 1.5277 \\ln\\left(x\\right) + 1.073"
+          },
+          {
+            "say": "Undo the logarithm. The slope becomes the exponent.",
+            "text": "e^1.073 ≈ 2.9241",
+            "tex": "e^{1.073} \\approx 2.9241"
+          }
+        ],
+        "note": "Twice the x gives about 2.883 times the y."
+      }
+    },
+    {
+      "line": "powreg([-1, 2], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Every x must be above 0, because this takes its logarithm.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "corr([1, 2], [1, 2, 3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Both need the same number of values, and yours have 2 and 3.",
+        "hint": ""
+      }
     }
   ],
   "answers": [
@@ -61343,6 +62692,175 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Pairs.\nx: 0..6\ny: 0..8\nslider m = 1 (0..3)\ndrag P = (4, 3)\nscatter (1, 2) (2, 4) P\nfit (1, 2) (2, 4) P \"r\"\ngaps m*x + 1 to (1, 2) (2, 4) P \"sum of squares\"\ndashed segment (1, 2) P",
+      "problem": null,
+      "result": {
+        "alt": "Pairs.",
+        "title": "",
+        "x": [
+          0.0,
+          6.0
+        ],
+        "y": [
+          0.0,
+          8.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "P",
+            "at": [
+              "4",
+              "3"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "scatter",
+            "points": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "P_x",
+                "P_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "fit",
+            "points": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "P_x",
+                "P_y"
+              ]
+            ],
+            "label": "r"
+          },
+          {
+            "kind": "gaps",
+            "points": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "P_x",
+                "P_y"
+              ]
+            ],
+            "label": "sum of squares",
+            "value": "m*x + 1"
+          },
+          {
+            "kind": "segment",
+            "points": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "P_x",
+                "P_y"
+              ]
+            ],
+            "label": "",
+            "dashed": true
+          }
+        ],
+        "sliders": [
+          {
+            "name": "m",
+            "value": 1.0,
+            "min": 0.0,
+            "max": 3.0,
+            "step": 0.03
+          }
+        ],
+        "points": [
+          "P"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\nscatter",
+      "problem": "line 2: scatter needs 1 to 60 points, with spaces between them.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nfit (1, 2)",
+      "problem": "line 2: fit needs 2 to 60 points, with spaces between them.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ngaps 2x + 1",
+      "problem": "line 2: gaps needs a line and points: gaps 2x + 1 to (1, 2) (2, 6).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ngaps q*x to (1, 2)",
+      "problem": "line 2: \"q\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ngaps 2x to ",
+      "problem": "line 2: gaps needs a line and points: gaps 2x + 1 to (1, 2) (2, 6).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nscatter (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) (1, 2) ",
+      "problem": "line 2: scatter needs 1 to 60 points, with spaces between them.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: Chi-squared.\nx: -1..20\ny: 0..0.5\nslider n = 3 (1..10)\nchisquare n from 7.81 to 60 \"right\"",
       "problem": null,

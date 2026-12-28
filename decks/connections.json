@@ -1,0 +1,760 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "connections",
+  "title": "Connections",
+  "description": "How does one thing follow another? Scatter plots, covariance, correlation, places, the line that fits best, residuals, the share that's explained, curves, luck, forecasts and causes. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "dots-day",
+      "type": "command",
+      "prompt": "The dots show how many cups of tea a café sells at each temperature. How many cups does it sell at 10 degrees?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "graph": "alt: Five dots that fall to the right: 0 and 90, 5 and 70, 10 and 60, 15 and 45, 20 and 30.\nx: -2..23\ny: -10..105\nscatter (0, 90) (5, 70) (10, 60) (15, 45) (20, 30)",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Go up from 10 to the dot. It's at the height 60."
+    },
+    {
+      "id": "dots-points",
+      "type": "command",
+      "prompt": "You lay a line through a cloud. It goes through (4, 50) and (10, 80). What's its slope?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{80 - 50}{10 - 4}`$"
+    },
+    {
+      "id": "dots-start",
+      "type": "command",
+      "prompt": "A line through a cloud goes through (4, 50) and (10, 80). What's its height at 0?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 5, so go back 4 steps: $`50 - 4 \\cdot 5`$"
+    },
+    {
+      "id": "dots-predict",
+      "type": "command",
+      "prompt": "The price of a used bike is about $`\\hat{y} = 400 - 35x`$ dollars after x years. What does the line say after 6 years?",
+      "accept": [
+        "190"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "$`400 - 35 \\cdot 6`$"
+    },
+    {
+      "id": "dots-when",
+      "type": "command",
+      "prompt": "The price of a used bike is about $`\\hat{y} = 400 - 35x`$ dollars after x years. After how many years does the line say 225?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{400 - 225}{35}`$"
+    },
+    {
+      "id": "dots-more",
+      "type": "command",
+      "prompt": "A line predicts the electric bill: $`\\hat{y} = 0.4x + 12`$, with x in kilowatt hours. By how much does the bill grow with 50 more?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "$`0.4 \\cdot 50`$. The 12 doesn't change."
+    },
+    {
+      "id": "cov-one",
+      "type": "command",
+      "prompt": "The means are 10 and 7. What does the pair (13, 5) add to the sum of the products?",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot (-2)`$"
+    },
+    {
+      "id": "cov-sum",
+      "type": "command",
+      "prompt": "The pairs are (1, 2), (2, 3) and (6, 10). What's the sum of the products of the distances from the means?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "intermediate",
+      "explanation": "The means are 3 and 5: $`(-2) \\cdot (-3) + (-1) \\cdot (-2) + 3 \\cdot 5`$"
+    },
+    {
+      "id": "cov-list",
+      "type": "command",
+      "prompt": "The pairs are (1, 2), (2, 3) and (6, 10). What's the covariance?",
+      "accept": [
+        "23/2"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "intermediate",
+      "explanation": "The products add up to 23. Divide by one less than the number of pairs: $`\\frac{23}{2}`$"
+    },
+    {
+      "id": "cov-self",
+      "type": "command",
+      "prompt": "What's the covariance of the list 2, 4 and 9 with itself?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "intermediate",
+      "explanation": "That's the variance: $`\\frac{9 + 1 + 16}{2}`$"
+    },
+    {
+      "id": "cov-units",
+      "type": "command",
+      "prompt": "The covariance of height in meters and weight in kilograms is 0.8. What is it with the height in centimeters?",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "entry",
+      "explanation": "Every distance in x is 100 times as large, so every product is, too."
+    },
+    {
+      "id": "cov-flip",
+      "type": "command",
+      "prompt": "The covariance of x and y is 7. What's the covariance of x and -y?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Covariance",
+      "difficulty": "entry",
+      "explanation": "Every product changes its sign."
+    },
+    {
+      "id": "r-cov",
+      "type": "command",
+      "prompt": "The covariance is 9, and the standard deviations are 3 and 5. What's the correlation?",
+      "accept": [
+        "0.6"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{9}{3 \\cdot 5}`$"
+    },
+    {
+      "id": "r-sums",
+      "type": "command",
+      "prompt": "The sum of the products is -24, and the sums of squares are 16 and 49. What's the correlation?",
+      "accept": [
+        "-6/7"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{-24}{\\sqrt{16 \\cdot 49}} = \\frac{-24}{28}`$"
+    },
+    {
+      "id": "r-three",
+      "type": "command",
+      "prompt": "The pairs are (1, 1), (2, 3) and (3, 2). What's the correlation?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products add up to 1, and both sums of squares are 2: $`\\frac{1}{\\sqrt{2 \\cdot 2}}`$"
+    },
+    {
+      "id": "r-line",
+      "type": "command",
+      "prompt": "All points lie on $`y = 12 - 0.1x`$. What's the correlation?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "entry",
+      "explanation": "They're all on one line, and it falls. How steep it is doesn't matter."
+    },
+    {
+      "id": "r-fahrenheit",
+      "type": "command",
+      "prompt": "The correlation of the temperature in degrees Celsius and the sales is 0.85. What is it if you write the temperature in Fahrenheit?",
+      "accept": [
+        "0.85"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "intermediate",
+      "explanation": "$`F = 1.8C + 32`$ only moves and stretches the list, so nothing changes."
+    },
+    {
+      "id": "r-parabola",
+      "type": "command",
+      "prompt": "The points are (-2, 4), (-1, 1), (0, 0), (1, 1) and (2, 4). What's the correlation?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "intermediate",
+      "explanation": "The left side falls, and the right side climbs. The products cancel out, although $`y = x^2`$."
+    },
+    {
+      "id": "r-back",
+      "type": "command",
+      "prompt": "The correlation is 0.4, and the standard deviations are 5 and 15. What's the covariance?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Correlation",
+      "difficulty": "advanced",
+      "explanation": "$`0.4 \\cdot 5 \\cdot 15`$"
+    },
+    {
+      "id": "r-list",
+      "type": "command",
+      "prompt": "The pairs are (1, 5), (2, 7), (3, 6), (4, 10) and (5, 9). What's the correlation? The math tools help. Round to three decimals.",
+      "accept": [
+        "0.839"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Correlation",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{11}{\\sqrt{10 \\cdot 17.2}}`$"
+    },
+    {
+      "id": "rank-tie",
+      "type": "command",
+      "prompt": "The list is 8, 5, 5, 5 and 9. Which place does each 5 get, if equal values share their places?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Places",
+      "difficulty": "entry",
+      "explanation": "They'd be first, second and third: $`\\frac{1 + 2 + 3}{3}`$"
+    },
+    {
+      "id": "rank-five",
+      "type": "command",
+      "prompt": "Two judges order the same four dogs: 1, 2, 3, 4 and 1, 3, 2, 4. What's the rank correlation?",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "Places",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - \\frac{6 \\cdot 2}{4 \\cdot 15}`$"
+    },
+    {
+      "id": "rank-back",
+      "type": "command",
+      "prompt": "Two judges order ten dogs, and one has exactly the opposite order of the other one. What's the rank correlation?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Places",
+      "difficulty": "entry",
+      "explanation": "The first of one judge is the last of the other one, and so on."
+    },
+    {
+      "id": "rank-curve",
+      "type": "command",
+      "prompt": "x is 1, 2, 3, 4 and 5, and y is x to the third power. What's the rank correlation?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Places",
+      "difficulty": "entry",
+      "explanation": "The curve always climbs, so the places are the same."
+    },
+    {
+      "id": "rank-six",
+      "type": "command",
+      "prompt": "Six runners finish as 1, 2, 3, 4, 5, 6 in one race. In the next one, the same runners are 3, 1, 2, 6, 4, 5. What's the rank correlation?",
+      "accept": [
+        "23/35"
+      ],
+      "match": "math",
+      "category": "Places",
+      "difficulty": "advanced",
+      "explanation": "The squares of the differences add up to 12: $`1 - \\frac{6 \\cdot 12}{6 \\cdot 35}`$"
+    },
+    {
+      "id": "fit-squares",
+      "type": "command",
+      "prompt": "The points are (1, 3), (2, 6) and (3, 6), and the line is $`\\hat{y} = 2x + 1`$. What's the sum of the squared gaps?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The gaps are 0, 1 and -1."
+    },
+    {
+      "id": "fit-flat",
+      "type": "command",
+      "prompt": "Which height does the best flat line have for the y values 4, 9 and 11?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The mean has the smallest sum of squares: $`\\frac{24}{3}`$"
+    },
+    {
+      "id": "fit-slope",
+      "type": "command",
+      "prompt": "The products add up to 54, and the squares in x to 12. What's the slope of the best line?",
+      "accept": [
+        "4.5"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{54}{12}`$"
+    },
+    {
+      "id": "fit-start",
+      "type": "command",
+      "prompt": "The slope of the best line is 4.5, and the means are 6 and 40. What's its height at 0?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "$`40 - 4.5 \\cdot 6`$"
+    },
+    {
+      "id": "fit-line",
+      "type": "command",
+      "prompt": "Find the line that fits (1, 4), (2, 5) and (3, 9) best.",
+      "accept": [
+        "y = 5x/2 + 1"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The products add up to 5 and the squares in x to 2, so the slope is 2.5. The means are 2 and 6: $`6 - 2.5 \\cdot 2 = 1`$"
+    },
+    {
+      "id": "fit-four",
+      "type": "command",
+      "prompt": "Find the line that fits (0, 1), (2, 6), (4, 7) and (6, 14) best.",
+      "accept": [
+        "y = 2x + 1"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "advanced",
+      "explanation": "The means are 3 and 7. The products add up to 40, and the squares in x to 20."
+    },
+    {
+      "id": "fit-r",
+      "type": "command",
+      "prompt": "The correlation is -0.6, the standard deviation of x is 4, and the one of y is 10. What's the slope of the best line?",
+      "accept": [
+        "-1.5"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "$`-0.6 \\cdot \\frac{10}{4}`$"
+    },
+    {
+      "id": "fit-mean",
+      "type": "command",
+      "prompt": "The mean of x is 5, and the best line is $`\\hat{y} = 3x + 2`$. What's the mean of y?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The line goes through the point of both means: $`3 \\cdot 5 + 2`$"
+    },
+    {
+      "id": "fit-lowest",
+      "type": "command",
+      "prompt": "The sum of the squared gaps for the slope m is $`4m^2 - 24m + 50`$. For which slope is it the smallest?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "advanced",
+      "explanation": "The lowest point of a parabola: $`\\frac{24}{2 \\cdot 4}`$"
+    },
+    {
+      "id": "left-one",
+      "type": "command",
+      "prompt": "The line is $`\\hat{y} = 5x - 2`$. What's the residual of the point (4, 15)?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Residuals",
+      "difficulty": "entry",
+      "explanation": "The line says 18, and $`15 - 18 = -3`$."
+    },
+    {
+      "id": "left-sum",
+      "type": "command",
+      "prompt": "The best line for five points leaves the residuals 2, -3, 1.5 and 0.5 for the first four. What's the fifth one?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Residuals",
+      "difficulty": "entry",
+      "explanation": "They always add up to 0."
+    },
+    {
+      "id": "left-usual",
+      "type": "command",
+      "prompt": "The residuals are 1, -2, 2, -2, 1 and 0 for six points. What's the usual size of a gap, squared?",
+      "accept": [
+        "3.5"
+      ],
+      "match": "math",
+      "category": "Residuals",
+      "difficulty": "intermediate",
+      "explanation": "The squares add up to 14. Divide by $`6 - 2 = 4`$."
+    },
+    {
+      "id": "left-value",
+      "type": "command",
+      "prompt": "The line says 48 for a day, and the residual is -5. What really happened?",
+      "accept": [
+        "43"
+      ],
+      "match": "math",
+      "category": "Residuals",
+      "difficulty": "entry",
+      "explanation": "$`48 - 5`$"
+    },
+    {
+      "id": "r2-r",
+      "type": "command",
+      "prompt": "The correlation is -0.7. What share of the spread in y does the best line explain?",
+      "accept": [
+        "0.49"
+      ],
+      "match": "math",
+      "category": "How much is explained?",
+      "difficulty": "entry",
+      "explanation": "$`(-0.7)^2`$"
+    },
+    {
+      "id": "r2-squares",
+      "type": "command",
+      "prompt": "The squares add up to 150 around the mean, and to 30 around the best line. What's $`r^2`$?",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "How much is explained?",
+      "difficulty": "entry",
+      "explanation": "$`1 - \\frac{30}{150}`$"
+    },
+    {
+      "id": "r2-back",
+      "type": "command",
+      "prompt": "A falling line explains 36% of the spread. What's the correlation?",
+      "accept": [
+        "-0.6"
+      ],
+      "match": "math",
+      "category": "How much is explained?",
+      "difficulty": "intermediate",
+      "explanation": "The root of 0.36 is 0.6, and the line falls."
+    },
+    {
+      "id": "r2-times",
+      "type": "command",
+      "prompt": "One correlation is 0.6, and another one is 0.2. How many times as much does the first one explain?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "How much is explained?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.36}{0.04}`$"
+    },
+    {
+      "id": "r2-list",
+      "type": "command",
+      "prompt": "The pairs are (1, 1), (2, 3) and (3, 2). What share of the spread does the best line explain?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "How much is explained?",
+      "difficulty": "advanced",
+      "explanation": "The correlation is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "mid-test",
+      "type": "command",
+      "prompt": "Two tests have the mean 60 and the same spread, with a correlation of 0.7. Somebody has 80 points in the first one. How many do you expect in the second one?",
+      "accept": [
+        "74"
+      ],
+      "match": "math",
+      "category": "Back to the middle",
+      "difficulty": "intermediate",
+      "explanation": "$`60 + 0.7 \\cdot 20`$"
+    },
+    {
+      "id": "mid-low",
+      "type": "command",
+      "prompt": "Two tests have the mean 60 and the same spread, with a correlation of 0.7. Somebody has 30 points in the first one. How many do you expect in the second one?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Back to the middle",
+      "difficulty": "intermediate",
+      "explanation": "$`60 - 0.7 \\cdot 30`$"
+    },
+    {
+      "id": "mid-sd",
+      "type": "command",
+      "prompt": "A mother is 2 standard deviations above the mean, and the correlation is 0.5. How many standard deviations above the mean do you expect her daughter to be?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Back to the middle",
+      "difficulty": "entry",
+      "explanation": "$`0.5 \\cdot 2`$"
+    },
+    {
+      "id": "mid-two",
+      "type": "command",
+      "prompt": "The slope for y from x is 1.6, and the slope for x from y is 0.4. What's the correlation?",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "Back to the middle",
+      "difficulty": "advanced",
+      "explanation": "$`r^2 = 1.6 \\cdot 0.4 = 0.64`$, and both lines climb."
+    },
+    {
+      "id": "curve-growth",
+      "type": "command",
+      "prompt": "A curve fits a savings account: $`\\hat{y} = 500 \\cdot 1.1^x`$. What does it say for x = 2?",
+      "accept": [
+        "605"
+      ],
+      "match": "math",
+      "category": "Curves",
+      "difficulty": "entry",
+      "explanation": "$`500 \\cdot 1.21`$"
+    },
+    {
+      "id": "curve-log",
+      "type": "command",
+      "prompt": "The best line for the logarithms is $`\\ln y = 3 \\ln x`$. What's y for x = 2?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Curves",
+      "difficulty": "intermediate",
+      "explanation": "So $`y = x^3`$."
+    },
+    {
+      "id": "curve-planet",
+      "type": "command",
+      "prompt": "The time of a planet is its distance to the power 1.5. A planet is 9 times as far from the sun as the earth. How many years does it need for one trip?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Curves",
+      "difficulty": "advanced",
+      "explanation": "$`9^{1.5} = 3^3`$"
+    },
+    {
+      "id": "curve-base",
+      "type": "command",
+      "prompt": "The best line for the logarithms is $`\\ln y = 0.2x + 3`$. By which factor does y grow with each step in x? Round to two decimals.",
+      "accept": [
+        "1.22"
+      ],
+      "match": "math",
+      "tolerance": 0.0101,
+      "category": "Curves",
+      "difficulty": "advanced",
+      "explanation": "$`e^{0.2}`$"
+    },
+    {
+      "id": "luck-t",
+      "type": "command",
+      "prompt": "A slope is 0.9, and its standard error is 0.3. How many standard errors is it away from 0?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{0.9}{0.3}`$"
+    },
+    {
+      "id": "luck-df",
+      "type": "command",
+      "prompt": "You test a slope with 27 pairs. How many degrees of freedom are there?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "$`27 - 2`$"
+    },
+    {
+      "id": "luck-error",
+      "type": "command",
+      "prompt": "The usual gap is 6, and the squares in x add up to 144. What's the standard error of the slope?",
+      "accept": [
+        "0.5"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6}{\\sqrt{144}}`$"
+    },
+    {
+      "id": "luck-orders",
+      "type": "command",
+      "prompt": "You shuffle the y values of 4 pairs, and all four are different. In how many orders can they stand?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "$`4! = 24`$"
+    },
+    {
+      "id": "luck-shuffle",
+      "type": "command",
+      "prompt": "The pairs are (1, 1), (2, 2), (3, 3) and (4, 4). In what share of all orders of y is the correlation as far from 0 as here?",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "advanced",
+      "explanation": "Only the same order and the opposite one: $`\\frac{2}{24}`$"
+    },
+    {
+      "id": "luck-net",
+      "type": "command",
+      "prompt": "A slope is 4, its standard error is 0.5, and the net goes 2.2 standard errors to each side. Where does it end?",
+      "accept": [
+        "5.1"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "$`4 + 2.2 \\cdot 0.5`$"
+    },
+    {
+      "id": "luck-p",
+      "type": "command",
+      "prompt": "The pairs are (1, 5), (2, 7), (3, 6), (4, 10) and (5, 9). What's the two-sided p-value for the slope? The math tools help. Round to three decimals.",
+      "accept": [
+        "0.076"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Luck and forecasts",
+      "difficulty": "advanced",
+      "explanation": "slopetest([1, 2, 3, 4, 5], [5, 7, 6, 10, 9]). Five points are few, so even a clear slope can be luck."
+    },
+    {
+      "id": "luck-day",
+      "type": "command",
+      "prompt": "The line predicts 30, and the margin for one new day is 9. Where does the net begin?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "$`30 - 9`$"
+    },
+    {
+      "id": "luck-root",
+      "type": "command",
+      "prompt": "You predict right at the mean of x, with 25 pairs and a usual gap of 10. What's the standard error for one new value, squared?",
+      "accept": [
+        "104"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "advanced",
+      "explanation": "$`10^2 \\cdot \\left(1 + \\frac{1}{25}\\right)`$"
+    },
+    {
+      "id": "cause-a",
+      "type": "command",
+      "prompt": "School A: 18 of 20 easy exams and 40 of 80 hard ones are passed. What share of all its exams is passed?",
+      "accept": [
+        "0.58"
+      ],
+      "match": "math",
+      "category": "Causes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{18 + 40}{20 + 80}`$"
+    },
+    {
+      "id": "cause-b",
+      "type": "command",
+      "prompt": "School B: 64 of 80 easy exams and 8 of 20 hard ones are passed. What share of all its exams is passed?",
+      "accept": [
+        "0.72"
+      ],
+      "match": "math",
+      "category": "Causes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{64 + 8}{80 + 20}`$. That's more than school A with 0.58, although A is better with easy exams (0.9 and 0.8) and with hard ones (0.5 and 0.4)."
+    }
+  ]
+}

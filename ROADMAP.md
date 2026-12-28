@@ -329,7 +329,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Statistics and probability, unit 3: distributions** (v2.57.0): 16 lessons, from hits in n tries to the bell curve and why it's everywhere, a deck with typed answers, endless practice, distributions in graphs with a part you can fill and move, and seven new math tools
 - ✅ **Statistics and probability, unit 4: samples and estimates** (v2.58.0): 16 lessons, from bias to confidence intervals and how to read a poll, a deck with typed answers, endless practice, pictures with many random samples side by side, and fourteen new math tools
 - ✅ **Statistics and probability, unit 5: tests** (v2.59.0): 16 lessons, from a lady tasting tea to choosing the right test, a deck with typed answers, endless practice, the chi-squared curve in graphs, and eleven new math tools
-- ⬜ **Statistics and probability, unit 6**: how two things are connected
+- ✅ **Statistics and probability, unit 6: connections** (v2.60.0): 16 lessons, from the first scatter plot to forecasts and causes, a deck with typed answers, endless practice, clouds of points with their best line in graphs, and ten new math tools. The track is complete
 - ⬜ **Calculus with several variables**
 - ⬜ **Linear algebra, discrete math and number theory**
 - ⬜ **Beyond**: real analysis, abstract algebra, topology and numerical methods

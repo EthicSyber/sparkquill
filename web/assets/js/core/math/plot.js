@@ -7,6 +7,8 @@ import { sumsOf } from './chance.js';
 import { graphProblem } from './graph.js';
 import { chi2Inverse, normalInverse, tInverse } from './numbers.js';
 import { heights as heightsOf } from './spread.js';
+import { bestLine, growth, powerLaw } from './connections.js';
+import { toText } from './syntax.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
 
@@ -18,6 +20,8 @@ const DRAWN = new Set(
 );
 /** Tools for one list of numbers. The picture shows the numbers. */
 const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr outliers percentile var stdev pvar pstdev'.split(' '));
+/** Tools for two lists that belong together. */
+const OF_PAIRS = new Set('linreg corr cov rsquared residuals predict spearman slopetest slopeinterval forecast expreg powreg'.split(' '));
 /** Tools about chance with a picture of their own. */
 const OF_CHANCE = new Set(['dice', 'expected', 'expvar', 'expsd', 'tries']);
 /** Tools about a distribution: which one, and which part of it gets filled. */
@@ -228,12 +232,40 @@ function spreadOf(t) {
   return [alt, `x: ${shown[0] - 1}..${shown.at(-1) + 1}`, `y: ${-0.09 * top}..${1.15 * top}`, line].join('\n');
 }
 
+/** Both lists as dots, with the line or the curve that fits best. */
+function pairsOf(t) {
+  const [, name, ...lists] = t;
+  const [xs, ys] = lists.slice(0, 2).map((g) => g.slice(3).map((v) => fromTree(v)));
+  if (xs.length < 2 || xs.length !== ys.length || xs.length > 60) return null;
+  const [us, vs] = [xs, ys].map((list) => list.map((v) => Number(evalf(v).toPrecision(8))));
+  const far = name === 'predict' || name === 'forecast' ? [evalf(fromTree(lists[2]))] : [];
+  const span = (list) => {
+    const [low, high] = [Math.min(...list), Math.max(...list)];
+    const room = (high - low || 1) * 0.12;
+    return [low - room, high + room].map((v) => Number(v.toPrecision(5))).join('..');
+  };
+  const points = us.map((u, i) => `(${u}, ${vs[i]})`).join(' ');
+  const [[slope, start]] = bestLine(xs, ys);
+  const [m, b] = [slope, start].map(evalf);
+  const line = `${m.toPrecision(10)}*x + (${b.toPrecision(10)})`;
+  const curve = { expreg: growth, powreg: powerLaw }[name];
+  const drawn = curve ? [toText(curve(xs, ys)[0])] : name === 'residuals' ? [`y = ${line}`, `gaps ${line} to ${points}`] : [`fit ${points}`];
+  return [
+    `alt: ${us.length} dots, one for each pair, and the ${curve ? 'curve' : 'line'} that fits them best.`,
+    `x: ${span([...us, ...far])}`,
+    `y: ${span([...vs, ...far.map((x) => m * x + b)])}`,
+    ...drawn,
+    `scatter ${points}`,
+  ].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
     let t = withFunctions(text)?.t ?? parse(text, NAMES, { lists: LISTS });
     if (hasMarks(t)) return slopesOf(t);
     if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
+    if (t[0] === 'call' && OF_PAIRS.has(t[1])) return drawable(pairsOf(t));
     if (t[0] === 'call' && OF_CHANCE.has(t[1])) return chanceOf(t);
     if (t[0] === 'call' && (t[1] === 'expcdf' || Object.hasOwn(OF_SPREADS, t[1]))) return drawable(spreadOf(t));
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;

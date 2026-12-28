@@ -21,12 +21,12 @@ const { hypot, max, min, sqrt } = Math;
 export const figure = (v) => numberTree(decimal(v, 5));
 /** `left ≈ 2.1909`, or `left = 2` where nothing had to be cut off. */
 export const rounded = (left, v) => ['rel', decimal(v, 5) === decimal(v, 10) ? '=' : '≈', left, figure(v)];
-const share = (level) => `${decimal(100 * level, 6)}%`;
+export const share = (level) => `${decimal(100 * level, 6)}%`;
 export const root = (tree) => ['call', 'sqrt', tree];
 export const inside = (tree) => ['group', '(', ')', tree];
 export const sideBySide = (...trees) => ['seq', ...trees];
 export const squared = (tree) => ['pow', tree, ['num', '2']];
-const ends = (low, high) => [low, high].map((v) => Number(decimal(v, 6)));
+export const ends = (low, high) => [low, high].map((v) => Number(decimal(v, 6)));
 
 export function checkSize(n, least = 1) {
   if (n < least) throw new MathDomainError(least === 1 ? 'A sample needs at least one value.' : `This needs at least ${least} values.`);
@@ -34,7 +34,7 @@ export function checkSize(n, least = 1) {
 }
 
 /** How sure an interval should be, such as 0.95. */
-function sureness(v) {
+export function sureness(v) {
   needNumbers(v);
   const size = evalf(v);
   if (!(size > 0 && size < 1)) {
@@ -56,9 +56,9 @@ function critical(level) {
   return [z, [`The middle ${share(level)} of a bell curve go this many standard errors to each side.`, figure(z)]];
 }
 
-const reach = (times, error) => ["Multiply them. That's the margin of error.", rounded(['mul', figure(times), figure(error)], times * error)];
+export const reach = (times, error) => ["Multiply them. That's the margin of error.", rounded(['mul', figure(times), figure(error)], times * error)];
 
-function bothWays(middle, center, margin) {
+export function bothWays(middle, center, margin) {
   const [low, high] = [center - margin, center + margin].map((v) => (Math.abs(v) < 1e-12 ? 0 : v));
   return ['Go that far to both sides.', sideBySide(rounded(less(middle, figure(margin)), low), rounded(['add', middle, figure(margin)], high))];
 }

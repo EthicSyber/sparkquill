@@ -4,7 +4,7 @@ summary: "What do many different answers say together, and what can you know abo
 project: late buses, fair dice, and how sure you can be
 school: Mathematics
 order: 106
-decks: [describing-data, chance, distributions, samples-and-estimates, tests]
+decks: [describing-data, chance, distributions, samples-and-estimates, tests, connections]
 quiz: statistics-quiz
 tags: [statistics]
 ---
@@ -25,9 +25,9 @@ All people, classes and companies in the examples are invented, unless a lesson 
 
 Do the practice problems on paper, or with a calculator. The lists are short on purpose. Once you've found a standard deviation by hand three times, let a machine do it.
 
-The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. For samples, there are `zinterval`, `tinterval`, `propinterval`, `propsize` and more. For tests, there are `binomtest`, `proptest`, `ttest`, `chisqtable` and others. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
+The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. For samples, there are `zinterval`, `tinterval`, `propinterval`, `propsize` and more. For tests, there are `binomtest`, `proptest`, `ttest`, `chisqtable` and others. For two lists, there are `linreg`, `corr`, `residuals`, `forecast` and more. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, a bell curve, or a cloud of points with its best line.
 
-After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance), [Endless distributions](/decks/generate:distributions), [Endless samples](/decks/generate:samples) and [Endless tests](/decks/generate:tests) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance), [Distributions](/decks/distributions), [Samples and estimates](/decks/samples-and-estimates) and [Tests](/decks/tests) decks you type your answers.
+After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance), [Endless distributions](/decks/generate:distributions), [Endless samples](/decks/generate:samples), [Endless tests](/decks/generate:tests) and [Endless connections](/decks/generate:connections) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance), [Distributions](/decks/distributions), [Samples and estimates](/decks/samples-and-estimates), [Tests](/decks/tests) and [Connections](/decks/connections) decks you type your answers.
 
 ## The path
 
@@ -136,6 +136,27 @@ After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless
 | ST78 | The p-value doesn't say how large it is |
 | ST79 | Every test asks if luck goes that far |
 
-### What comes next
+### Unit 6: Connections
 
-Unit 6 is about two things that you measure at the same time: how does one of them follow the other?
+| Lesson | The new idea |
+|---|---|
+| ST80 | One dot for each pair of numbers |
+| ST81 | The slope says how much y changes for each 1 in x |
+| ST82 | Multiply the distances, and the sign tells you if both grow |
+| ST83 | Count in standard deviations, and the units are gone |
+| ST84 | Look at the dots before you trust the number |
+| ST85 | Places can't be pulled away by one wild value |
+| ST86 | The best line has the smallest sum of squared gaps |
+| ST87 | Products divided by squares, through the point of both means |
+| ST88 | A pattern in the gaps means that the line has missed something |
+| ST89 | The square of r is the share that the line explains |
+| ST90 | What's far out is followed by something nearer to the middle |
+| ST91 | A line only knows where it has seen data |
+| ST92 | Logarithms turn curves into lines |
+| ST93 | Shuffle y, and see if the slope could be luck |
+| ST94 | One day is harder to predict than the mean of all such days |
+| ST95 | A connection has four possible reasons |
+
+### Where to go from here
+
+That's the whole track. With a bit of calculus, you can go deeper into why bells are everywhere: [Calculus](/tracks/calculus) starts from the slope. And if you work with data on a computer, the [Python projects](/tracks/python-projects) are a good place to go on.

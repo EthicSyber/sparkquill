@@ -12,6 +12,7 @@ import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
+import * as cn from './connections.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
 import * as di from './distributions.js';
@@ -281,7 +282,6 @@ function setOf(v) {
   throw new MathSyntaxError('This needs a set, such as {1, 2, 3}.');
 }
 
-const mean = (vs) => simplify(div(add(...vs), num(vs.length)));
 const poly = (e) => {
   const x = al.pickLetter(expression(e));
   return [x, al.polyOf(e, x)];
@@ -1647,27 +1647,18 @@ function weightedMean(vs, ws) {
   return explained(da.weighted(vs, ws));
 }
 
-/** Both means, and the sums of squares and products around them. */
 function pairs(xs, ys) {
-  [xs, ys] = [numbers([xs]), numbers([ys])];
-  mx.sameLength(xs, ys);
-  if (xs.length < 2) throw new MathShapeError('This needs at least two pairs.');
-  const [a, b] = [mean(xs), mean(ys)];
-  const around1 = (u, v, m, k) => simplify(add(...u.map((p, i) => mul(sub(p, m), sub(v[i], k)))));
-  return [a, b, around1(xs, xs, a, a), around1(xs, ys, a, b), around1(ys, ys, b, b)];
+  const both = [numbers([xs]), numbers([ys])];
+  mx.sameLength(...both);
+  return both;
 }
+
+/** A tool for two lists that belong together. */
+const paired = (tool) => (xs, ys) => explained(tool(...pairs(xs, ys)));
 
 function regression(xs, ys) {
-  const [a, b, sxx, sxy] = pairs(xs, ys);
-  if (isZero(sxx)) throw new MathDomainError('All the x values are the same, so no line fits.');
-  const m = simplify(div(sxy, sxx));
-  return new Rel('=', sym('y'), add(mul(m, sym('x')), simplify(sub(b, mul(m, a)))));
-}
-
-function correlation(xs, ys) {
-  const [, , sxx, sxy, syy] = pairs(xs, ys);
-  if (isZero(sxx) || isZero(syy)) throw new MathDomainError('One list never changes, so there is no correlation.');
-  return simplify(div(sxy, power(mul(sxx, syy), HALF)));
+  const [[slope, start], steps, note, table] = cn.bestLine(...pairs(xs, ys));
+  return new Answer(new Rel('=', sym('y'), add(mul(slope, sym('x')), start)), { steps, note, table });
 }
 
 /** A tool for a few probabilities. */
@@ -2099,7 +2090,17 @@ const RUN = {
   pstdev: spread(false, true),
   zscore: (x, m, sd) => explained(da.score(expression(x), expression(m), expression(sd))),
   linreg: regression,
-  corr: correlation,
+  corr: paired(cn.correlation),
+  cov: paired(cn.together),
+  rsquared: paired(cn.explained),
+  residuals: paired(cn.residuals),
+  predict: (xs, ys, x) => explained(cn.predict(...pairs(xs, ys), expression(x))),
+  spearman: paired(cn.byRank),
+  slopetest: paired(cn.slopeTest),
+  slopeinterval: (xs, ys, level = SURE) => explained(cn.slopeInterval(...pairs(xs, ys), expression(level))),
+  forecast: (xs, ys, x, level = SURE) => explained(cn.forecast(...pairs(xs, ys), expression(x), expression(level))),
+  expreg: paired(cn.growth),
+  powreg: paired(cn.powerLaw),
   either: chanceTool(ch.either),
   given: chanceTool(ch.given),
   bayes: chanceTool(ch.bayes),

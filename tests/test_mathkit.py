@@ -89,6 +89,7 @@ FACTS = [
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
     ("norminv(1/2, 170, 8)", "170"),
+    ("linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "y = 3x/5 + 11/5"), ("cov([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/2"), ("rsquared([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/5"), ("spearman([1, 2, 3], [5, 9, 100])", "1"), ("slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "0.124027"),
     ("binomtest(16, 20, 1/2)", "0.011818"), ("ztest(496, 500, 12, 36)", "0.0455"), ("fisher(4, 0, 0, 4)", "1/35"), ("shuffle([5, 9, 8], [4, 6, 2])", "1/5"), ("chisqtable([[30, 20], [15, 35]])", "0.002569"), ("testsize(2, 6, 0.8)", "71"),
     ("meanerror(8, 16)", "2"), ("properror(1/2, 100)", "1/20"), ("meansize(1, 4)", "62"), ("propsize(3/100)", "1068"), ("recapture(100, 80, 16)", "500"), ("tanks(60, 4)", "74"), ("zinterval(498, 4, 25)", "[496.432, 499.568]"),
     ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
@@ -217,6 +218,23 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["linreg([1, 1], [2, 3])", "linreg([1], [2])", "corr([1, 2], [3, 3])", "cov([1, 2], [1])", "predict([1, 2], [3, 4], x)", "spearman([1, 1], [2, 3])", "slopetest([1, 2], [2, 3])", "slopetest([1, 2, 3], [2, 3, 4])", "slopeinterval([1, 2, 3], [2, 3, 5], 2)",
+                                  "forecast([1, 2, 3], [2, 3, 5], 1, 95)", "expreg([1, 2], [0, 2])", "expreg([1, 1], [2, 3])", "powreg([-1, 2], [1, 2])", "residuals([a, 2], [1, 2])"])
+def test_what_two_lists_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_tools_for_two_lists_show_their_steps():
+    lists = "[1, 2, 3, 4, 5], [2, 4, 5, 4, 5]"
+    for name in ("linreg", "corr", "cov", "rsquared", "residuals", "spearman", "slopetest", "slopeinterval", "expreg", "powreg"):
+        assert len(run(f"{name}({lists})").steps) >= 2, name
+    for name in ("predict", "forecast"):
+        assert "outside your data" in run(f"{name}({lists}, 9)").note and "outside your data" not in run(f"{name}({lists}, 3)").note
+    assert run(f"predict({lists}, 0)").text == "11/5" and run(f"linreg({lists})").table["rows"][0] == ["1", "2", "2.8", "-0.8"]
 
 
 @pytest.mark.parametrize("line", ["binomtest(3, 2, 1/2)", "binomtest(3, 5, 1)", "proptest(5, 4, 1/2)", "proptest(1, 2, 3, 2)", "ztest(1, 2, 0, 4)", "ttest([1])", "ttest([1, 1, 1], 2)", "ttest([1, 1], [2, 2])", "fisher(-1, 2, 3, 4)", "fisher(0, 0, 3, 4)", "shuffle([1, 2], [3, 4], 5)",
@@ -1240,6 +1258,96 @@ def hypothesis_answer(kind: str, prompt: str) -> Fraction | float:
     return next(k for k in range(1, 100_000) if n[0] * n[0] * k >= 9 * n[1] * n[1])
 
 
+def connection_answer(kind: str, prompt: str) -> Fraction | float:
+    """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
+    ask, tex = prompt.split("\n\n")
+    words, n = ([Fraction(v) for v in re.findall(r"-?\d+(?:\.\d+)?", re.sub(r"[xym]_\d|- (?=\d)", lambda m: "-" if m[0][0] == "-" else "", text))] for text in (ask, tex))
+
+    def line() -> tuple[Fraction, Fraction]:
+        """The slope and the height of the line that is written there."""
+        m = re.search(r"= (-?\d*)x ([+-]) (\d+)", prompt)
+        return Fraction({"": 1, "-": -1}.get(m[1], m[1])), Fraction(f"{m[2]}{m[3]}")
+
+    def fitting(r: Fraction, sx: Fraction, sy: Fraction) -> tuple[list[float], list[float]]:
+        """Four pairs with exactly this correlation and these standard deviations."""
+        u, v, rest = [1, 1, -1, -1], [1, -1, 1, -1], math.sqrt(1 - r * r)
+        k = math.sqrt(3 / 4)
+        return [k * float(sx) * a for a in u], [k * float(sy) * (float(r) * a + rest * b) for a, b in zip(u, v)]
+
+    points = [(Fraction(a), Fraction(b)) for a, b in re.findall(r"\((-?\d+), (-?\d+)\)", tex)]
+    if kind == "cor-predict":
+        (m, b), x = line(), int(n[-1])
+        return b + sum(m for _ in range(x))
+    if kind == "cor-points":
+        (x, y), (u, v) = points
+        return y + (v - y) * (words[-1] - x) / (u - x)
+    if kind == "cor-more":
+        m, b = line()
+        return m * (100 + words[0]) + b - (m * 100 + b)
+    if kind == "cor-gap":
+        m, b = line()
+        return next(d for d in range(-50, 51) if m * points[0][0] + b + d == points[0][1])
+    if kind == "cor-growth":
+        value = n[0]
+        for _ in range(int(n[2])):
+            value *= n[1]
+        return value
+    if kind == "cor-products":  # multiplied out: the sum of the products, less what the means make
+        half = len(n) // 2
+        xs, ys = n[:half], n[half:]
+        assert [Fraction(sum(vs), half) for vs in (xs, ys)] == words
+        return sum(x * y for x, y in zip(xs, ys)) - Fraction(sum(xs) * sum(ys), half)
+    if kind == "cor-cov":
+        return next(k for k in range(-20, 21) if sum(k for _ in range(int(words[0]) - 1)) == n[0])
+    if kind == "cor-r":
+        r = n[0] / (n[1] * n[2])
+        assert math.isclose(statistics.covariance(*fitting(r, n[1], n[2])), n[0])
+        return r
+    if kind == "cor-sums":
+        r = next(r for k in range(-99, 100) if k * k * n[1] * n[2] == n[0] * n[0] * 10000 and (r := Fraction(k, 100)) * n[0] > 0)
+        return r
+    if kind == "cor-units":
+        xs, ys = [1, 2, 3], [0, 0, 0]
+        ys[0], ys[2] = int(-n[0]), int(n[0])
+        changed = [x * words[0] if "times" in ask else x + words[0] for x in xs]
+        return Fraction(statistics.covariance(changed, [Fraction(y) for y in ys])).limit_denominator(100)
+    if kind == "cor-ranks":
+        return statistics.correlation(n[:5], n[5:])
+    if kind in ("cor-slope", "cor-start"):
+        if kind == "cor-slope":
+            return next(m for m in range(-20, 21) if m * n[1] == n[0])
+        return next(b for b in range(-300, 300) if n[0] * n[1] + b == n[2])
+    if kind == "cor-from-r":
+        return round(statistics.linear_regression(*fitting(*n)).slope, 9)
+    if kind == "cor-dots":
+        return round(statistics.linear_regression(*zip(*points)).slope, 9)
+    if kind == "cor-squares":
+        m, b = line()
+        return sum((y - m * x - b) ** 2 for x, y in points)
+    if kind == "cor-explained":
+        xs, ys = fitting(n[0], Fraction(1), Fraction(1))
+        slope, start = statistics.linear_regression(xs, ys)
+        left = sum((y - slope * x - start) ** 2 for x, y in zip(xs, ys)) / sum(y * y for y in ys)
+        return round(left if "**not**" in ask else 1 - left, 9)
+    if kind == "cor-share":
+        return (words[0] - words[1]) / words[0]
+    if kind == "cor-usual":
+        return next(s for s in range(1, 100) if s * s * len(range(2, int(n[0]))) == words[0])
+    if kind == "cor-middle":
+        return n[0] + (words[0] - n[0]) * n[1]
+    if kind == "cor-both":
+        return n[0] * n[1]
+    if kind == "cor-t":
+        return next(t for t in range(-20, 21) if t * n[1] == n[0])
+    if kind == "cor-free":
+        return len(range(2, int(n[0])))
+    if kind == "cor-error":
+        return math.sqrt(n[0] ** 2 / n[1])
+    assert kind == "cor-net", kind
+    m, b = line()
+    return m * n[-1] + b + (-words[0] if "begin" in ask else words[0])
+
+
 def quarters(values: list[int]) -> tuple[float, float]:
     """The first and the third quartile, without the median of an odd list."""
     values, half = sorted(values), len(values) // 2
@@ -1699,6 +1807,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("cor-"):
+            check_chance(kind, q, connection_answer)
             continue
         if kind.startswith("tst-"):
             check_chance(kind, q, hypothesis_answer)

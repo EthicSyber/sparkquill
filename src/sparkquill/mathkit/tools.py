@@ -18,6 +18,7 @@ from . import conics
 from . import data as da
 from . import calculus as ca
 from . import chance as pr
+from . import connections as cn
 from . import derivatives as de
 from . import diffeq as dq
 from . import distributions as di
@@ -1945,28 +1946,35 @@ def t_percentile(vs, p):
     return Answer(*da.percentile(_numbers([vs]), _expr(p)))
 
 
-def _pairs(xs, ys) -> tuple[list[Expr], list[Expr], Expr, Expr, Expr]:
+SURE = num(19, 20)   # the level of an interval, if you don't say another one
+
+
+def _pairs(xs, ys) -> tuple[list[Expr], list[Expr]]:
     xs, ys = _numbers([xs]), _numbers([ys])
     mx.same_length(xs, ys)
-    if len(xs) < 2:
-        raise MathShapeError("This needs at least two pairs.")
-    a, b = _mean(xs), _mean(ys)
-    return (a, b, *(simplify(add(*(mul(sub(p, m), sub(q, k)) for p, q in zip(u, v)))) for u, v, m, k in ((xs, xs, a, a), (xs, ys, a, b), (ys, ys, b, b))))
+    return xs, ys
+
+
+def _paired(tool):
+    """A tool for two lists that belong together."""
+    return lambda xs, ys: Answer(*tool(*_pairs(xs, ys)))
 
 
 def t_linreg(xs, ys):
-    a, b, sxx, sxy, _ = _pairs(xs, ys)
-    if is_zero(sxx):
-        raise MathDomainError("All the x values are the same, so no line fits.")
-    m = simplify(div(sxy, sxx))
-    return Rel("=", sym("y"), add(mul(m, sym("x")), simplify(sub(b, mul(m, a)))))
+    (slope, start), steps, note, table = cn.best_line(*_pairs(xs, ys))
+    return Answer(Rel("=", sym("y"), add(mul(slope, sym("x")), start)), steps, note, table)
 
 
-def t_corr(xs, ys):
-    _, _, sxx, sxy, syy = _pairs(xs, ys)
-    if is_zero(sxx) or is_zero(syy):
-        raise MathDomainError("One list never changes, so there is no correlation.")
-    return simplify(div(sxy, power(mul(sxx, syy), HALF)))
+def t_predict(xs, ys, x):
+    return Answer(*cn.predict(*_pairs(xs, ys), _expr(x)))
+
+
+def t_slopeinterval(xs, ys, level=SURE):
+    return Answer(*cn.slope_interval(*_pairs(xs, ys), _expr(level)))
+
+
+def t_forecast(xs, ys, x, level=SURE):
+    return Answer(*cn.forecast(*_pairs(xs, ys), _expr(x), _expr(level)))
 
 
 def t_normcdf(x, mean=ZERO, sd=ONE):
@@ -2050,9 +2058,6 @@ def _expected(tool, *more):
         mx.same_length(vs, ps)
         return Answer(*tool(vs, ps, *more))
     return go
-
-
-SURE = num(19, 20)
 
 
 def t_tinterval(first, second=None, n=None, level=None):
@@ -2564,8 +2569,18 @@ TOOLS = (
     _t(6, "pvar(values)", "The variance of everyone (divided by n).", "pvar(2, 4, 4, 4, 5, 5, 7, 9)", _spread(False, False), 1, 200),
     _t(6, "pstdev(values)", "The standard deviation of everyone.", "pstdev(2, 4, 4, 4, 5, 5, 7, 9)", _spread(False, True), 1, 200),
     _t(6, "zscore(value, mean, sd)", "How many standard deviations a value is from the mean.", "zscore(82, 70, 8)", t_zscore, 3),
-    _t(6, "linreg(xs, ys)", "The line that fits best.", "linreg([1, 2, 3], [2, 4, 5])", t_linreg, 2),
-    _t(6, "corr(xs, ys)", "How closely two lists follow a line, from -1 to 1.", "corr([1, 2, 3], [2, 4, 5])", t_corr, 2),
+    _t(6, "linreg(xs, ys)", "The line that fits best: the one with the smallest squares of the gaps.", "linreg([1, 2, 3], [2, 4, 5])", t_linreg, 2),
+    _t(6, "corr(xs, ys)", "How closely two lists follow a line, from -1 to 1.", "corr([1, 2, 3], [2, 4, 5])", _paired(cn.correlation), 2),
+    _t(6, "cov(xs, ys)", "The covariance: do two lists grow together?", "cov([1, 2, 3], [2, 4, 5])", _paired(cn.together), 2),
+    _t(6, "rsquared(xs, ys)", "The share of the spread in y that the best line explains.", "rsquared([1, 2, 3], [2, 4, 5])", _paired(cn.explained), 2),
+    _t(6, "residuals(xs, ys)", "The gaps between each y and the best line.", "residuals([1, 2, 3], [2, 4, 6.5])", _paired(cn.residuals), 2),
+    _t(6, "predict(xs, ys, x)", "The height of the best line at x.", "predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)", t_predict, 3),
+    _t(6, "spearman(xs, ys)", "The correlation of the places. It only asks if y goes up when x does.", "spearman([1, 2, 3, 4], [1, 10, 100, 1000])", _paired(cn.by_rank), 2),
+    _t(6, "slopetest(xs, ys)", "Could this slope be just luck?", "slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])", _paired(cn.slope_test), 2),
+    _t(6, "slopeinterval(xs, ys, level)", "Where the true slope is, with 95% or another level.", "slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 6])", t_slopeinterval, 2, 3),
+    _t(6, "forecast(xs, ys, x, level)", "Where the next y will be at this x, with 95% or another level.", "forecast([1, 2, 3, 4, 5], [2, 4, 5, 4, 6], 6)", t_forecast, 3, 4),
+    _t(6, "expreg(xs, ys)", "The curve y = a*b^x that fits, for things that grow by a percentage.", "expreg([0, 1, 2, 3], [5, 8, 11, 17])", _paired(cn.growth), 2),
+    _t(6, "powreg(xs, ys)", "The curve y = a*x^b that fits.", "powreg([1, 2, 4, 8], [3, 8, 25, 70])", _paired(cn.power_law), 2),
     _t(6, "either(a, b, both)", "The chance of one thing or another, if you know the chance of both.", "either(1/2, 1/3, 1/6)", _chances(pr.either), 3),
     _t(6, "given(both, known)", "The chance of something, once you know that something else happened.", "given(1/6, 1/2)", _chances(pr.given), 2),
     _t(6, "bayes(before, sign if true, sign if not)", "How likely something is after you've seen a sign for it.", "bayes(0.01, 0.9, 0.05)", _chances(pr.bayes), 3),

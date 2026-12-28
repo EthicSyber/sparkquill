@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.60.0] - 2026-12-28
+
+### Added
+
+- **Statistics and probability, unit 6: connections**, with 16 lessons, ST80 to ST95: two numbers for everybody, a line through the cloud, covariance, correlation and what it can't see, places instead of values, the line that misses least and a formula for it, what's left over, how much is explained, back to the middle, too far out, curves and logarithms, could the line be luck, how sure a forecast is, and why connected isn't caused. **With this unit, the statistics track is complete**: 96 lessons.
+- **Connections**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless connections**: twenty-five kinds of questions with new numbers on every run, on the site and with `sparkquill generate connections`.
+- **New math tools for two lists**, all with steps: `cov`, `rsquared`, `residuals`, `predict`, `spearman`, `slopetest`, `slopeinterval` and `forecast`, and for curves `expreg` and `powreg`.
+- **Clouds of points in graphs**: `scatter` for the dots, `fit` for the line that fits best, with the correlation below, and `gaps` for how far the dots are from a line, with the sum of the squares below. Points that you drag can be part of all three. The math page draws them for every tool with two lists.
+
+### Changed
+
+- `linreg` and `corr` show their steps now, and a table with every pair.
+
 ## [2.59.0] - 2026-12-28
 
 ### Added
@@ -2906,7 +2920,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.59.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.60.0...HEAD
+[2.60.0]: https://github.com/EthicSyber/sparkquill/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...v2.58.0
 [2.57.0]: https://github.com/EthicSyber/sparkquill/compare/v2.56.0...v2.57.0

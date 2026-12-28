@@ -43,7 +43,7 @@ const sum = (list) => list.reduce((total, v) => total + v, 0);
 const ONE = ['num', '1'];
 /** Six decimals are more than enough for a p-value, and they're the same everywhere. */
 const chance = (v) => floor(min(1, max(0, v)) * 1e6 + 0.5) / 1e6;
-const degrees = (df, text = df) => `${text} ${df === 1 ? 'degree' : 'degrees'} of freedom`;
+export const degrees = (df, text = df) => `${text} ${df === 1 ? 'degree' : 'degrees'} of freedom`;
 
 function says(p) {
   if (p === 0) return "That's less than one in a million, so it's written as 0. Luck alone hardly explains this.";
@@ -136,7 +136,7 @@ export function knownSpread(mean, claimed, sd, n) {
   return bell(z, [first, farOut(less(treeFor(mean), treeFor(claimed)), z, error)]);
 }
 
-function tEnd(t, df, steps, note) {
+export function tEnd(t, df, steps, note) {
   const tail = nt.tCdf(-abs(t), df);
   const [more, fewer] = t > 0 ? [tail, 1 - tail] : [1 - tail, tail];
   const words = `How much of the t curve with ${degrees(df, decimal(df, 5))} is at least that far out, on both sides together?`;

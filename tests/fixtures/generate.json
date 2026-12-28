@@ -79133,22 +79133,4009 @@
       "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 18}{6})^2 = 9^2 = 81`$."
     },
     {
-      "id": "angle-letter-t-9e3834df",
+      "id": "cor-predict-t-9e3834df",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 12`$",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = -4x + 24, \\quad x = 2`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "16"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 12`$. Add $`12`$ to both sides: $`14 = x`$. So $`x = 14`$."
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`-4 \\cdot 2 + 24 = 16`$."
     },
     {
-      "id": "angle-letter-t-3c6fae90",
+      "id": "cor-predict-t-3c6fae90",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 13) = 180`$",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 4x + 20, \\quad x = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`4 \\cdot 10 + 20 = 60`$."
+    },
+    {
+      "id": "cor-predict-t-daa72841",
+      "type": "command",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 3x + 10, \\quad x = 12`$",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`3 \\cdot 12 + 10 = 46`$."
+    },
+    {
+      "id": "cor-predict-t-78dea1f2",
+      "type": "command",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 6x - 30, \\quad x = 14`$",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`6 \\cdot 14 - 30 = 54`$."
+    },
+    {
+      "id": "cor-predict-c-9e3834df",
+      "type": "multiple-choice",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = -4x + 24, \\quad x = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`-4 \\cdot 2 + 24 = 16`$."
+    },
+    {
+      "id": "cor-predict-c-3c6fae90",
+      "type": "multiple-choice",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 4x + 20, \\quad x = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`4 \\cdot 10 + 20 = 60`$."
+    },
+    {
+      "id": "cor-predict-c-daa72841",
+      "type": "multiple-choice",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 3x + 10, \\quad x = 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`46`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`3 \\cdot 12 + 10 = 46`$."
+    },
+    {
+      "id": "cor-predict-c-78dea1f2",
+      "type": "multiple-choice",
+      "prompt": "This is the line that fits best. What does it predict?\n\n$`\\hat{y} = 6x - 30, \\quad x = 14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-114`$"
+        },
+        {
+          "id": "B",
+          "text": "$`53`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "Put the number in for x: $`6 \\cdot 14 - 30 = 54`$."
+    },
+    {
+      "id": "cor-points-t-9e383540",
+      "type": "command",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 12`$?\n\n$`(6, -8), \\quad (9, -23)`$",
+      "shell": "answer>",
+      "accept": [
+        "-38"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{-23 - (-8)}{9 - 6} = -5`$. From the second point, go 3 further: $`-23 + (-5) \\cdot 3 = -38`$."
+    },
+    {
+      "id": "cor-points-t-3c6faef1",
+      "type": "command",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 13`$?\n\n$`(4, 57), \\quad (8, 69)`$",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{69 - 57}{8 - 4} = 3`$. From the second point, go 5 further: $`69 + 3 \\cdot 5 = 84`$."
+    },
+    {
+      "id": "cor-points-t-daa728a2",
+      "type": "command",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 12`$?\n\n$`(5, 26), \\quad (7, 14)`$",
+      "shell": "answer>",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{14 - 26}{7 - 5} = -6`$. From the second point, go 5 further: $`14 + (-6) \\cdot 5 = -16`$."
+    },
+    {
+      "id": "cor-points-t-78dea253",
+      "type": "command",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 13`$?\n\n$`(5, 67), \\quad (8, 85)`$",
+      "shell": "answer>",
+      "accept": [
+        "115"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{85 - 67}{8 - 5} = 6`$. From the second point, go 5 further: $`85 + 6 \\cdot 5 = 115`$."
+    },
+    {
+      "id": "cor-points-c-9e383540",
+      "type": "multiple-choice",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 12`$?\n\n$`(6, -8), \\quad (9, -23)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-28`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{-23 - (-8)}{9 - 6} = -5`$. From the second point, go 3 further: $`-23 + (-5) \\cdot 3 = -38`$."
+    },
+    {
+      "id": "cor-points-c-3c6faef1",
+      "type": "multiple-choice",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 13`$?\n\n$`(4, 57), \\quad (8, 69)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`94`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`83`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{69 - 57}{8 - 4} = 3`$. From the second point, go 5 further: $`69 + 3 \\cdot 5 = 84`$."
+    },
+    {
+      "id": "cor-points-c-daa728a2",
+      "type": "multiple-choice",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 12`$?\n\n$`(5, 26), \\quad (7, 14)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{14 - 26}{7 - 5} = -6`$. From the second point, go 5 further: $`14 + (-6) \\cdot 5 = -16`$."
+    },
+    {
+      "id": "cor-points-c-78dea253",
+      "type": "multiple-choice",
+      "prompt": "You lay a line through a cloud, and it goes through these two points. What does it predict for $`x = 13`$?\n\n$`(5, 67), \\quad (8, 85)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`114`$"
+        },
+        {
+          "id": "B",
+          "text": "$`115`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`\\frac{85 - 67}{8 - 5} = 6`$. From the second point, go 5 further: $`85 + 6 \\cdot 5 = 115`$."
+    },
+    {
+      "id": "cor-more-t-9e3835a1",
+      "type": "command",
+      "prompt": "By how much does the prediction change if x is 4 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = x + 25`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`4 \\cdot 1 = 4`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-t-3c6faf52",
+      "type": "command",
+      "prompt": "By how much does the prediction change if x is 6 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = -9x - 22`$",
+      "shell": "answer>",
+      "accept": [
+        "-54"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`6 \\cdot (-9) = -54`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-t-daa72903",
+      "type": "command",
+      "prompt": "By how much does the prediction change if x is 11 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = 8x + 24`$",
+      "shell": "answer>",
+      "accept": [
+        "88"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`11 \\cdot 8 = 88`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-t-78dea2b4",
+      "type": "command",
+      "prompt": "By how much does the prediction change if x is 9 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = -5x - 22`$",
+      "shell": "answer>",
+      "accept": [
+        "-45"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`9 \\cdot (-5) = -45`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-c-9e3835a1",
+      "type": "multiple-choice",
+      "prompt": "By how much does the prediction change if x is 4 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = x + 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`4 \\cdot 1 = 4`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-c-3c6faf52",
+      "type": "multiple-choice",
+      "prompt": "By how much does the prediction change if x is 6 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = -9x - 22`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`6 \\cdot (-9) = -54`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-c-daa72903",
+      "type": "multiple-choice",
+      "prompt": "By how much does the prediction change if x is 11 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = 8x + 24`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`88`$"
+        },
+        {
+          "id": "B",
+          "text": "$`89`$"
+        },
+        {
+          "id": "C",
+          "text": "$`112`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`11 \\cdot 8 = 88`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-more-c-78dea2b4",
+      "type": "multiple-choice",
+      "prompt": "By how much does the prediction change if x is 9 larger? If it gets smaller, the answer is negative.\n\n$`\\hat{y} = -5x - 22`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The slope says how much it changes for each 1: $`9 \\cdot (-5) = -45`$. The height at 0 doesn't matter."
+    },
+    {
+      "id": "cor-gap-t-9e383602",
+      "type": "command",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = 4x - 7, \\quad (4, 13)`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`4 \\cdot 4 - 7 = 9`$. The residual is what happened, less what the line says: $`13 - 9 = 4`$."
+    },
+    {
+      "id": "cor-gap-t-3c6fafb3",
+      "type": "command",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = x + 20, \\quad (8, 34)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`1 \\cdot 8 + 20 = 28`$. The residual is what happened, less what the line says: $`34 - 28 = 6`$."
+    },
+    {
+      "id": "cor-gap-t-daa72964",
+      "type": "command",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = -2x + 12, \\quad (3, -1)`$",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`-2 \\cdot 3 + 12 = 6`$. The residual is what happened, less what the line says: $`-1 - 6 = -7`$."
+    },
+    {
+      "id": "cor-gap-t-78dea315",
+      "type": "command",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = -5x - 15, \\quad (1, -13)`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`-5 \\cdot 1 - 15 = -20`$. The residual is what happened, less what the line says: $`-13 - (-20) = 7`$."
+    },
+    {
+      "id": "cor-gap-c-9e383602",
+      "type": "multiple-choice",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = 4x - 7, \\quad (4, 13)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`4 \\cdot 4 - 7 = 9`$. The residual is what happened, less what the line says: $`13 - 9 = 4`$."
+    },
+    {
+      "id": "cor-gap-c-3c6fafb3",
+      "type": "multiple-choice",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = x + 20, \\quad (8, 34)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`1 \\cdot 8 + 20 = 28`$. The residual is what happened, less what the line says: $`34 - 28 = 6`$."
+    },
+    {
+      "id": "cor-gap-c-daa72964",
+      "type": "multiple-choice",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = -2x + 12, \\quad (3, -1)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`-2 \\cdot 3 + 12 = 6`$. The residual is what happened, less what the line says: $`-1 - 6 = -7`$."
+    },
+    {
+      "id": "cor-gap-c-78dea315",
+      "type": "multiple-choice",
+      "prompt": "What's the residual of this point?\n\n$`\\hat{y} = -5x - 15, \\quad (1, -13)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and predictions",
+      "difficulty": "entry",
+      "explanation": "The line says $`-5 \\cdot 1 - 15 = -20`$. The residual is what happened, less what the line says: $`-13 - (-20) = 7`$."
+    },
+    {
+      "id": "cor-growth-t-9e383663",
+      "type": "command",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 4 \\cdot 3^x, \\quad x = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "324"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`4 \\cdot 81 = 324`$."
+    },
+    {
+      "id": "cor-growth-t-3c6fb014",
+      "type": "command",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 13 \\cdot 2^x, \\quad x = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "208"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`13 \\cdot 16 = 208`$."
+    },
+    {
+      "id": "cor-growth-t-daa729c5",
+      "type": "command",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 15 \\cdot 3^x, \\quad x = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "3645"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`15 \\cdot 243 = 3645`$."
+    },
+    {
+      "id": "cor-growth-t-78dea376",
+      "type": "command",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 4 \\cdot 2^x, \\quad x = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`4 \\cdot 16 = 64`$."
+    },
+    {
+      "id": "cor-growth-c-9e383663",
+      "type": "multiple-choice",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 4 \\cdot 3^x, \\quad x = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108`$"
+        },
+        {
+          "id": "B",
+          "text": "$`334`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`4 \\cdot 81 = 324`$."
+    },
+    {
+      "id": "cor-growth-c-3c6fb014",
+      "type": "multiple-choice",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 13 \\cdot 2^x, \\quad x = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`207`$"
+        },
+        {
+          "id": "B",
+          "text": "$`218`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`208`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`13 \\cdot 16 = 208`$."
+    },
+    {
+      "id": "cor-growth-c-daa729c5",
+      "type": "multiple-choice",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 15 \\cdot 3^x, \\quad x = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3646`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1215`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3645`$"
+        },
+        {
+          "id": "D",
+          "text": "$`243`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`15 \\cdot 243 = 3645`$."
+    },
+    {
+      "id": "cor-growth-c-78dea376",
+      "type": "multiple-choice",
+      "prompt": "You fitted growth by a factor. What does the curve predict?\n\n$`\\hat{y} = 4 \\cdot 2^x, \\quad x = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`74`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and predictions",
+      "difficulty": "intermediate",
+      "explanation": "First the power, and then the factor in front: $`4 \\cdot 16 = 64`$."
+    },
+    {
+      "id": "cor-products-t-9e3836c4",
+      "type": "command",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 13`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 10, 8, 11, 15, \\quad y\\text{: } 10, 12, 11, 19`$",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`3, 3, 0, 24`$: $`3 + 3 + 0 + 24 = 30`$."
+    },
+    {
+      "id": "cor-products-t-3c6fb075",
+      "type": "command",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 18`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 10, 11, 11, 12, \\quad y\\text{: } 21, 14, 18, 19`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`-3, 0, 0, 1`$: $`(-3) + 0 + 0 + 1 = -2`$."
+    },
+    {
+      "id": "cor-products-t-daa72a26",
+      "type": "command",
+      "prompt": "The means are $`\\bar{x} = 9`$ and $`\\bar{y} = 19`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 9, 10, 7, 10, \\quad y\\text{: } 17, 16, 15, 28`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`0, -3, 8, 9`$: $`0 + (-3) + 8 + 9 = 14`$."
+    },
+    {
+      "id": "cor-products-t-78dea3d7",
+      "type": "command",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 20`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 12, 8, 11, 13, \\quad y\\text{: } 19, 19, 24, 18`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`-1, 3, 0, -4`$: $`(-1) + 3 + 0 + (-4) = -2`$."
+    },
+    {
+      "id": "cor-products-c-9e3836c4",
+      "type": "multiple-choice",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 13`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 10, 8, 11, 15, \\quad y\\text{: } 10, 12, 11, 19`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`3, 3, 0, 24`$: $`3 + 3 + 0 + 24 = 30`$."
+    },
+    {
+      "id": "cor-products-c-3c6fb075",
+      "type": "multiple-choice",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 18`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 10, 11, 11, 12, \\quad y\\text{: } 21, 14, 18, 19`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`-3, 0, 0, 1`$: $`(-3) + 0 + 0 + 1 = -2`$."
+    },
+    {
+      "id": "cor-products-c-daa72a26",
+      "type": "multiple-choice",
+      "prompt": "The means are $`\\bar{x} = 9`$ and $`\\bar{y} = 19`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 9, 10, 7, 10, \\quad y\\text{: } 17, 16, 15, 28`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`0, -3, 8, 9`$: $`0 + (-3) + 8 + 9 = 14`$."
+    },
+    {
+      "id": "cor-products-c-78dea3d7",
+      "type": "multiple-choice",
+      "prompt": "The means are $`\\bar{x} = 11`$ and $`\\bar{y} = 20`$. Multiply how far x and y are from their means, for each pair. What do these products add up to?\n\n$`x\\text{: } 12, 8, 11, 13, \\quad y\\text{: } 19, 19, 24, 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The products are $`-1, 3, 0, -4`$: $`(-1) + 3 + 0 + (-4) = -2`$."
+    },
+    {
+      "id": "cor-cov-t-9e383725",
+      "type": "command",
+      "prompt": "You multiplied the distances from the means for each of 15 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`140`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{140}{15 - 1} = 10`$."
+    },
+    {
+      "id": "cor-cov-t-3c6fb0d6",
+      "type": "command",
+      "prompt": "You multiplied the distances from the means for each of 12 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-55`$",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-55}{12 - 1} = -5`$."
+    },
+    {
+      "id": "cor-cov-t-daa72a87",
+      "type": "command",
+      "prompt": "You multiplied the distances from the means for each of 5 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-4`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-4}{5 - 1} = -1`$."
+    },
+    {
+      "id": "cor-cov-t-78dea438",
+      "type": "command",
+      "prompt": "You multiplied the distances from the means for each of 11 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-70`$",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-70}{11 - 1} = -7`$."
+    },
+    {
+      "id": "cor-cov-c-9e383725",
+      "type": "multiple-choice",
+      "prompt": "You multiplied the distances from the means for each of 15 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`140`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`140`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{140}{15 - 1} = 10`$."
+    },
+    {
+      "id": "cor-cov-c-3c6fb0d6",
+      "type": "multiple-choice",
+      "prompt": "You multiplied the distances from the means for each of 12 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-55`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-55}{12 - 1} = -5`$."
+    },
+    {
+      "id": "cor-cov-c-daa72a87",
+      "type": "multiple-choice",
+      "prompt": "You multiplied the distances from the means for each of 5 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-4}{5 - 1} = -1`$."
+    },
+    {
+      "id": "cor-cov-c-78dea438",
+      "type": "multiple-choice",
+      "prompt": "You multiplied the distances from the means for each of 11 pairs. This is the sum of all products. What's the covariance of the sample?\n\n$`-70`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-770`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide by one less than the number of pairs: $`\\frac{-70}{11 - 1} = -7`$."
+    },
+    {
+      "id": "cor-r-t-9e383786",
+      "type": "command",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = -10, \\quad s_x = 4, \\quad s_y = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.25"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{-10}{4 \\cdot 10} = -0.25`$."
+    },
+    {
+      "id": "cor-r-t-3c6fb137",
+      "type": "command",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 65, \\quad s_x = 10, \\quad s_y = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "0.65"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{65}{10 \\cdot 10} = 0.65`$."
+    },
+    {
+      "id": "cor-r-t-daa72ae8",
+      "type": "command",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 10, \\quad s_x = 10, \\quad s_y = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{10}{10 \\cdot 5} = 0.2`$."
+    },
+    {
+      "id": "cor-r-t-78dea499",
+      "type": "command",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 32.5, \\quad s_x = 5, \\quad s_y = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "0.65"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{32.5}{5 \\cdot 10} = 0.65`$."
+    },
+    {
+      "id": "cor-r-c-9e383786",
+      "type": "multiple-choice",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = -10, \\quad s_x = 4, \\quad s_y = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.75`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{-10}{4 \\cdot 10} = -0.25`$."
+    },
+    {
+      "id": "cor-r-c-3c6fb137",
+      "type": "multiple-choice",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 65, \\quad s_x = 10, \\quad s_y = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.65`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{65}{10 \\cdot 10} = 0.65`$."
+    },
+    {
+      "id": "cor-r-c-daa72ae8",
+      "type": "multiple-choice",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 10, \\quad s_x = 10, \\quad s_y = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{10}{10 \\cdot 5} = 0.2`$."
+    },
+    {
+      "id": "cor-r-c-78dea499",
+      "type": "multiple-choice",
+      "prompt": "What's the correlation?\n\n$`s_{xy} = 32.5, \\quad s_x = 5, \\quad s_y = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.65`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.65`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "entry",
+      "explanation": "Divide the covariance by both standard deviations: $`\\frac{32.5}{5 \\cdot 10} = 0.65`$."
+    },
+    {
+      "id": "cor-sums-t-9e3837e7",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -35, \\quad S_{xx} = 250, \\quad S_{yy} = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.7"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-35}{\\sqrt{250 \\cdot 10}} = -\\frac{35}{50} = -0.7`$."
+    },
+    {
+      "id": "cor-sums-t-3c6fb198",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = 12, \\quad S_{xx} = 20, \\quad S_{yy} = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{12}{\\sqrt{20 \\cdot 180}} = \\frac{12}{60} = 0.2`$."
+    },
+    {
+      "id": "cor-sums-t-daa72b49",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -30, \\quad S_{xx} = 125, \\quad S_{yy} = 45`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.4"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-30}{\\sqrt{125 \\cdot 45}} = -\\frac{30}{75} = -0.4`$."
+    },
+    {
+      "id": "cor-sums-t-78dea4fa",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -12, \\quad S_{xx} = 10, \\quad S_{yy} = 160`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.3"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-12}{\\sqrt{10 \\cdot 160}} = -\\frac{12}{40} = -0.3`$."
+    },
+    {
+      "id": "cor-sums-c-9e3837e7",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -35, \\quad S_{xx} = 250, \\quad S_{yy} = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-35}{\\sqrt{250 \\cdot 10}} = -\\frac{35}{50} = -0.7`$."
+    },
+    {
+      "id": "cor-sums-c-3c6fb198",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = 12, \\quad S_{xx} = 20, \\quad S_{yy} = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{12}{\\sqrt{20 \\cdot 180}} = \\frac{12}{60} = 0.2`$."
+    },
+    {
+      "id": "cor-sums-c-daa72b49",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -30, \\quad S_{xx} = 125, \\quad S_{yy} = 45`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-30}{\\sqrt{125 \\cdot 45}} = -\\frac{30}{75} = -0.4`$."
+    },
+    {
+      "id": "cor-sums-c-78dea4fa",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares around the means. What's the correlation?\n\n$`S_{xy} = -12, \\quad S_{xx} = 10, \\quad S_{yy} = 160`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Divide the sum of the products by the root of both sums of squares, multiplied: $`\\frac{-12}{\\sqrt{10 \\cdot 160}} = -\\frac{12}{40} = -0.3`$."
+    },
+    {
+      "id": "cor-units-t-9e383848",
+      "type": "command",
+      "prompt": "You add 31 to every x. What's the covariance now?\n\n$`s_{xy} = 9`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The distances from the mean stay the same, so the covariance does, too: $`9`$."
+    },
+    {
+      "id": "cor-units-t-3c6fb1f9",
+      "type": "command",
+      "prompt": "You change the unit of x, so every x gets 60 times as large. What's the covariance now?\n\n$`s_{xy} = 3`$",
+      "shell": "answer>",
+      "accept": [
+        "180"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Every distance from the mean is 60 times as large, and so is every product: $`60 \\cdot 3 = 180`$."
+    },
+    {
+      "id": "cor-units-t-daa72baa",
+      "type": "command",
+      "prompt": "You change the unit of x, so every x gets 100 times as large. What's the covariance now?\n\n$`s_{xy} = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "400"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Every distance from the mean is 100 times as large, and so is every product: $`100 \\cdot 4 = 400`$."
+    },
+    {
+      "id": "cor-units-t-78dea55b",
+      "type": "command",
+      "prompt": "You add 48 to every x. What's the covariance now?\n\n$`s_{xy} = -1`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The distances from the mean stay the same, so the covariance does, too: $`-1`$."
+    },
+    {
+      "id": "cor-units-c-9e383848",
+      "type": "multiple-choice",
+      "prompt": "You add 31 to every x. What's the covariance now?\n\n$`s_{xy} = 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The distances from the mean stay the same, so the covariance does, too: $`9`$."
+    },
+    {
+      "id": "cor-units-c-3c6fb1f9",
+      "type": "multiple-choice",
+      "prompt": "You change the unit of x, so every x gets 60 times as large. What's the covariance now?\n\n$`s_{xy} = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`180`$"
+        },
+        {
+          "id": "B",
+          "text": "$`63`$"
+        },
+        {
+          "id": "C",
+          "text": "$`179`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Every distance from the mean is 60 times as large, and so is every product: $`60 \\cdot 3 = 180`$."
+    },
+    {
+      "id": "cor-units-c-daa72baa",
+      "type": "multiple-choice",
+      "prompt": "You change the unit of x, so every x gets 100 times as large. What's the covariance now?\n\n$`s_{xy} = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`400`$"
+        },
+        {
+          "id": "B",
+          "text": "$`410`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-400`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "Every distance from the mean is 100 times as large, and so is every product: $`100 \\cdot 4 = 400`$."
+    },
+    {
+      "id": "cor-units-c-78dea55b",
+      "type": "multiple-choice",
+      "prompt": "You add 48 to every x. What's the covariance now?\n\n$`s_{xy} = -1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-48`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The distances from the mean stay the same, so the covariance does, too: $`-1`$."
+    },
+    {
+      "id": "cor-ranks-t-9e3838a9",
+      "type": "command",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 4, 2, 3, 1`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.9"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, -2, 1, 1, 4`$, and their squares add up to 38: $`1 - \\frac{6 \\cdot 38}{5 \\cdot 24} = -0.9`$."
+    },
+    {
+      "id": "cor-ranks-t-3c6fb25a",
+      "type": "command",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 1, 2, 4, 3`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.1"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, 1, 1, 0, 2`$, and their squares add up to 22: $`1 - \\frac{6 \\cdot 22}{5 \\cdot 24} = -0.1`$."
+    },
+    {
+      "id": "cor-ranks-t-daa72c0b",
+      "type": "command",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 1, 2, 5, 4, 3`$",
+      "shell": "answer>",
+      "accept": [
+        "0.6"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`0, 0, -2, 0, 2`$, and their squares add up to 8: $`1 - \\frac{6 \\cdot 8}{5 \\cdot 24} = 0.6`$."
+    },
+    {
+      "id": "cor-ranks-t-78dea5bc",
+      "type": "command",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 1, 3, 4, 2`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.3"
+      ],
+      "match": "math",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, 1, 0, 0, 3`$, and their squares add up to 26: $`1 - \\frac{6 \\cdot 26}{5 \\cdot 24} = -0.3`$."
+    },
+    {
+      "id": "cor-ranks-c-9e3838a9",
+      "type": "multiple-choice",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 4, 2, 3, 1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, -2, 1, 1, 4`$, and their squares add up to 38: $`1 - \\frac{6 \\cdot 38}{5 \\cdot 24} = -0.9`$."
+    },
+    {
+      "id": "cor-ranks-c-3c6fb25a",
+      "type": "multiple-choice",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 1, 2, 4, 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.05`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, 1, 1, 0, 2`$, and their squares add up to 22: $`1 - \\frac{6 \\cdot 22}{5 \\cdot 24} = -0.1`$."
+    },
+    {
+      "id": "cor-ranks-c-daa72c0b",
+      "type": "multiple-choice",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 1, 2, 5, 4, 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`0, 0, -2, 0, 2`$, and their squares add up to 8: $`1 - \\frac{6 \\cdot 8}{5 \\cdot 24} = 0.6`$."
+    },
+    {
+      "id": "cor-ranks-c-78dea5bc",
+      "type": "multiple-choice",
+      "prompt": "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?\n\n$`1, 2, 3, 4, 5, \\quad 5, 1, 3, 4, 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-0.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Covariance and correlation",
+      "difficulty": "intermediate",
+      "explanation": "The differences are $`-4, 1, 0, 0, 3`$, and their squares add up to 26: $`1 - \\frac{6 \\cdot 26}{5 \\cdot 24} = -0.3`$."
+    },
+    {
+      "id": "cor-slope-t-9e38390a",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -105, \\quad S_{xx} = 35`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{105}{35} = -3`$."
+    },
+    {
+      "id": "cor-slope-t-3c6fb2bb",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = 148, \\quad S_{xx} = 37`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`\\frac{148}{37} = 4`$."
+    },
+    {
+      "id": "cor-slope-t-daa72c6c",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -126, \\quad S_{xx} = 21`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{126}{21} = -6`$."
+    },
+    {
+      "id": "cor-slope-t-78dea61d",
+      "type": "command",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -108, \\quad S_{xx} = 27`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{108}{27} = -4`$."
+    },
+    {
+      "id": "cor-slope-c-9e38390a",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -105, \\quad S_{xx} = 35`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-105`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{105}{35} = -3`$."
+    },
+    {
+      "id": "cor-slope-c-3c6fb2bb",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = 148, \\quad S_{xx} = 37`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`\\frac{148}{37} = 4`$."
+    },
+    {
+      "id": "cor-slope-c-daa72c6c",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -126, \\quad S_{xx} = 21`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{126}{21} = -6`$."
+    },
+    {
+      "id": "cor-slope-c-78dea61d",
+      "type": "multiple-choice",
+      "prompt": "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?\n\n$`S_{xy} = -108, \\quad S_{xx} = 27`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "Divide the products by the squares in x: $`-\\frac{108}{27} = -4`$."
+    },
+    {
+      "id": "cor-start-t-9e38396b",
+      "type": "command",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -3, \\quad \\bar{x} = 10, \\quad \\bar{y} = 28`$",
+      "shell": "answer>",
+      "accept": [
+        "58"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`28 - (-3) \\cdot 10 = 58`$."
+    },
+    {
+      "id": "cor-start-t-3c6fb31c",
+      "type": "command",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -6, \\quad \\bar{x} = 10, \\quad \\bar{y} = 84`$",
+      "shell": "answer>",
+      "accept": [
+        "144"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`84 - (-6) \\cdot 10 = 144`$."
+    },
+    {
+      "id": "cor-start-t-daa72ccd",
+      "type": "command",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -6, \\quad \\bar{x} = 3, \\quad \\bar{y} = 66`$",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`66 - (-6) \\cdot 3 = 84`$."
+    },
+    {
+      "id": "cor-start-t-78dea67e",
+      "type": "command",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = 9, \\quad \\bar{x} = 5, \\quad \\bar{y} = 11`$",
+      "shell": "answer>",
+      "accept": [
+        "-34"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`11 - 9 \\cdot 5 = -34`$."
+    },
+    {
+      "id": "cor-start-c-9e38396b",
+      "type": "multiple-choice",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -3, \\quad \\bar{x} = 10, \\quad \\bar{y} = 28`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`58`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`68`$"
+        },
+        {
+          "id": "D",
+          "text": "$`57`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`28 - (-3) \\cdot 10 = 58`$."
+    },
+    {
+      "id": "cor-start-c-3c6fb31c",
+      "type": "multiple-choice",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -6, \\quad \\bar{x} = 10, \\quad \\bar{y} = 84`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`145`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144`$"
+        },
+        {
+          "id": "C",
+          "text": "$`74`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-60`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`84 - (-6) \\cdot 10 = 144`$."
+    },
+    {
+      "id": "cor-start-c-daa72ccd",
+      "type": "multiple-choice",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = -6, \\quad \\bar{x} = 3, \\quad \\bar{y} = 66`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`83`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`66 - (-6) \\cdot 3 = 84`$."
+    },
+    {
+      "id": "cor-start-c-78dea67e",
+      "type": "multiple-choice",
+      "prompt": "The best line has this slope, and these are the means. What's its height at 0?\n\n$`m = 9, \\quad \\bar{x} = 5, \\quad \\bar{y} = 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-94`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The line goes through the point of both means, so go back from there: $`11 - 9 \\cdot 5 = -34`$."
+    },
+    {
+      "id": "cor-from-r-t-9e3839cc",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = 0.4, \\quad s_x = 2, \\quad s_y = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`0.4 \\cdot \\frac{10}{2} = 2`$."
+    },
+    {
+      "id": "cor-from-r-t-3c6fb37d",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = 0.6, \\quad s_x = 5, \\quad s_y = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`0.6 \\cdot \\frac{25}{5} = 3`$."
+    },
+    {
+      "id": "cor-from-r-t-daa72d2e",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = -0.4, \\quad s_x = 4, \\quad s_y = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "-0.8"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`-0.4 \\cdot \\frac{8}{4} = -0.8`$."
+    },
+    {
+      "id": "cor-from-r-t-78dea6df",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = -0.4, \\quad s_x = 10, \\quad s_y = 80`$",
+      "shell": "answer>",
+      "accept": [
+        "-3.2"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`-0.4 \\cdot \\frac{80}{10} = -3.2`$."
+    },
+    {
+      "id": "cor-from-r-c-9e3839cc",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = 0.4, \\quad s_x = 2, \\quad s_y = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`0.4 \\cdot \\frac{10}{2} = 2`$."
+    },
+    {
+      "id": "cor-from-r-c-3c6fb37d",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = 0.6, \\quad s_x = 5, \\quad s_y = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`0.6 \\cdot \\frac{25}{5} = 3`$."
+    },
+    {
+      "id": "cor-from-r-c-daa72d2e",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = -0.4, \\quad s_x = 4, \\quad s_y = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`-0.4 \\cdot \\frac{8}{4} = -0.8`$."
+    },
+    {
+      "id": "cor-from-r-c-78dea6df",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits best?\n\n$`r = -0.4, \\quad s_x = 10, \\quad s_y = 80`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3.2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The slope is the correlation times the standard deviation of y, divided by the one of x: $`-0.4 \\cdot \\frac{80}{10} = -3.2`$."
+    },
+    {
+      "id": "cor-dots-t-9e383a2d",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 6), (2, 3), (3, 18)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 9. The products add up to $`-1 \\cdot (-3) + 1 \\cdot 9 = 12`$, and the squares in x to 2: $`\\frac{12}{2} = 6`$."
+    },
+    {
+      "id": "cor-dots-t-3c6fb3de",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 22), (2, 25), (3, 10)`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 19. The products add up to $`-1 \\cdot 3 + 1 \\cdot (-9) = -12`$, and the squares in x to 2: $`-\\frac{12}{2} = -6`$."
+    },
+    {
+      "id": "cor-dots-t-daa72d8f",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 17), (2, 11), (3, 11)`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 13. The products add up to $`-1 \\cdot 4 + 1 \\cdot (-2) = -6`$, and the squares in x to 2: $`-\\frac{6}{2} = -3`$."
+    },
+    {
+      "id": "cor-dots-t-78dea740",
+      "type": "command",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 26), (2, 26), (3, 14)`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 22. The products add up to $`-1 \\cdot 4 + 1 \\cdot (-8) = -12`$, and the squares in x to 2: $`-\\frac{12}{2} = -6`$."
+    },
+    {
+      "id": "cor-dots-c-9e383a2d",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 6), (2, 3), (3, 18)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 9. The products add up to $`-1 \\cdot (-3) + 1 \\cdot 9 = 12`$, and the squares in x to 2: $`\\frac{12}{2} = 6`$."
+    },
+    {
+      "id": "cor-dots-c-3c6fb3de",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 22), (2, 25), (3, 10)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 19. The products add up to $`-1 \\cdot 3 + 1 \\cdot (-9) = -12`$, and the squares in x to 2: $`-\\frac{12}{2} = -6`$."
+    },
+    {
+      "id": "cor-dots-c-daa72d8f",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 17), (2, 11), (3, 11)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 13. The products add up to $`-1 \\cdot 4 + 1 \\cdot (-2) = -6`$, and the squares in x to 2: $`-\\frac{6}{2} = -3`$."
+    },
+    {
+      "id": "cor-dots-c-78dea740",
+      "type": "multiple-choice",
+      "prompt": "What's the slope of the line that fits these three points best?\n\n$`(1, 26), (2, 26), (3, 14)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The means are 2 and 22. The products add up to $`-1 \\cdot 4 + 1 \\cdot (-8) = -12`$, and the squares in x to 2: $`-\\frac{12}{2} = -6`$."
+    },
+    {
+      "id": "cor-squares-t-9e383a8e",
+      "type": "command",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 2x + 2`$?\n\n$`(1, 7), (2, 6), (3, 11), (4, 13)`$",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`3, 0, 3, 3`$. Square them and add them up: $`3^2 + 0^2 + 3^2 + 3^2 = 27`$."
+    },
+    {
+      "id": "cor-squares-t-3c6fb43f",
+      "type": "command",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 1`$?\n\n$`(1, 8), (2, 10), (3, 8), (4, 17)`$",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`4, 3, -2, 4`$. Square them and add them up: $`4^2 + 3^2 + (-2)^2 + 4^2 = 45`$."
+    },
+    {
+      "id": "cor-squares-t-daa72df0",
+      "type": "command",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 2`$?\n\n$`(1, 4), (2, 8), (3, 9), (4, 15)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`-1, 0, -2, 1`$. Square them and add them up: $`(-1)^2 + 0^2 + (-2)^2 + 1^2 = 6`$."
+    },
+    {
+      "id": "cor-squares-t-78dea7a1",
+      "type": "command",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 8`$?\n\n$`(1, 10), (2, 15), (3, 14), (4, 18)`$",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`-1, 1, -3, -2`$. Square them and add them up: $`(-1)^2 + 1^2 + (-3)^2 + (-2)^2 = 15`$."
+    },
+    {
+      "id": "cor-squares-c-9e383a8e",
+      "type": "multiple-choice",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 2x + 2`$?\n\n$`(1, 7), (2, 6), (3, 11), (4, 13)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`3, 0, 3, 3`$. Square them and add them up: $`3^2 + 0^2 + 3^2 + 3^2 = 27`$."
+    },
+    {
+      "id": "cor-squares-c-3c6fb43f",
+      "type": "multiple-choice",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 1`$?\n\n$`(1, 8), (2, 10), (3, 8), (4, 17)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2025`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`4, 3, -2, 4`$. Square them and add them up: $`4^2 + 3^2 + (-2)^2 + 4^2 = 45`$."
+    },
+    {
+      "id": "cor-squares-c-daa72df0",
+      "type": "multiple-choice",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 2`$?\n\n$`(1, 4), (2, 8), (3, 9), (4, 15)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`-1, 0, -2, 1`$. Square them and add them up: $`(-1)^2 + 0^2 + (-2)^2 + 1^2 = 6`$."
+    },
+    {
+      "id": "cor-squares-c-78dea7a1",
+      "type": "multiple-choice",
+      "prompt": "How large is the sum of the squared gaps between these points and the line $`\\hat{y} = 3x + 8`$?\n\n$`(1, 10), (2, 15), (3, 14), (4, 18)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are $`-1, 1, -3, -2`$. Square them and add them up: $`(-1)^2 + 1^2 + (-3)^2 + (-2)^2 = 15`$."
+    },
+    {
+      "id": "cor-explained-t-9e383aef",
+      "type": "command",
+      "prompt": "What share of the spread in y does the best line **not** explain?\n\n$`r = -0.8`$",
+      "shell": "answer>",
+      "accept": [
+        "0.36"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The line explains $`(-0.8)^2 = 0.64`$ of it. The rest is $`1 - 0.64 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-t-3c6fb4a0",
+      "type": "command",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "0.36"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`0.6^2 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-t-daa72e51",
+      "type": "command",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = -0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "0.36"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`(-0.6)^2 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-t-78dea802",
+      "type": "command",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = -0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "0.36"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`(-0.6)^2 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-c-9e383aef",
+      "type": "multiple-choice",
+      "prompt": "What share of the spread in y does the best line **not** explain?\n\n$`r = -0.8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.64`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The line explains $`(-0.8)^2 = 0.64`$ of it. The rest is $`1 - 0.64 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-c-3c6fb4a0",
+      "type": "multiple-choice",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.72`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`0.6^2 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-c-daa72e51",
+      "type": "multiple-choice",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = -0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-0.36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`(-0.6)^2 = 0.36`$."
+    },
+    {
+      "id": "cor-explained-c-78dea802",
+      "type": "multiple-choice",
+      "prompt": "What share of the spread in y does the best line explain?\n\n$`r = -0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.72`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "It's the square of the correlation: $`(-0.6)^2 = 0.36`$."
+    },
+    {
+      "id": "cor-share-t-9e383b50",
+      "type": "command",
+      "prompt": "The squares of the distances add up to 50 around the mean, and to 10 around the best line. How large is this?\n\n$`r^2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{10}{50} = 0.2`$, so $`1 - 0.2 = 0.8`$ is explained."
+    },
+    {
+      "id": "cor-share-t-3c6fb501",
+      "type": "command",
+      "prompt": "The squares of the distances add up to 200 around the mean, and to 20 around the best line. How large is this?\n\n$`r^2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.9"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{20}{200} = 0.1`$, so $`1 - 0.1 = 0.9`$ is explained."
+    },
+    {
+      "id": "cor-share-t-daa72eb2",
+      "type": "command",
+      "prompt": "The squares of the distances add up to 25 around the mean, and to 5 around the best line. How large is this?\n\n$`r^2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{5}{25} = 0.2`$, so $`1 - 0.2 = 0.8`$ is explained."
+    },
+    {
+      "id": "cor-share-t-78dea863",
+      "type": "command",
+      "prompt": "The squares of the distances add up to 100 around the mean, and to 85 around the best line. How large is this?\n\n$`r^2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.15"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{85}{100} = 0.85`$, so $`1 - 0.85 = 0.15`$ is explained."
+    },
+    {
+      "id": "cor-share-c-9e383b50",
+      "type": "multiple-choice",
+      "prompt": "The squares of the distances add up to 50 around the mean, and to 10 around the best line. How large is this?\n\n$`r^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{10}{50} = 0.2`$, so $`1 - 0.2 = 0.8`$ is explained."
+    },
+    {
+      "id": "cor-share-c-3c6fb501",
+      "type": "multiple-choice",
+      "prompt": "The squares of the distances add up to 200 around the mean, and to 20 around the best line. How large is this?\n\n$`r^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{20}{200} = 0.1`$, so $`1 - 0.1 = 0.9`$ is explained."
+    },
+    {
+      "id": "cor-share-c-daa72eb2",
+      "type": "multiple-choice",
+      "prompt": "The squares of the distances add up to 25 around the mean, and to 5 around the best line. How large is this?\n\n$`r^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{5}{25} = 0.2`$, so $`1 - 0.2 = 0.8`$ is explained."
+    },
+    {
+      "id": "cor-share-c-78dea863",
+      "type": "multiple-choice",
+      "prompt": "The squares of the distances add up to 100 around the mean, and to 85 around the best line. How large is this?\n\n$`r^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.85`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.85`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.07`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "entry",
+      "explanation": "The share that is left is $`\\frac{85}{100} = 0.85`$, so $`1 - 0.85 = 0.15`$ is explained."
+    },
+    {
+      "id": "cor-usual-t-9e383bb1",
+      "type": "command",
+      "prompt": "The squares of all the gaps to the best line add up to 40. How far off is the line usually?\n\n$`12 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 10, and take the root: $`\\sqrt{\\frac{40}{10}} = 2`$."
+    },
+    {
+      "id": "cor-usual-t-3c6fb562",
+      "type": "command",
+      "prompt": "The squares of all the gaps to the best line add up to 234. How far off is the line usually?\n\n$`28 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 26, and take the root: $`\\sqrt{\\frac{234}{26}} = 3`$."
+    },
+    {
+      "id": "cor-usual-t-daa72f13",
+      "type": "command",
+      "prompt": "The squares of all the gaps to the best line add up to 2880. How far off is the line usually?\n\n$`22 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 20, and take the root: $`\\sqrt{\\frac{2880}{20}} = 12`$."
+    },
+    {
+      "id": "cor-usual-t-78dea8c4",
+      "type": "command",
+      "prompt": "The squares of all the gaps to the best line add up to 64. How far off is the line usually?\n\n$`6 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 4, and take the root: $`\\sqrt{\\frac{64}{4}} = 4`$."
+    },
+    {
+      "id": "cor-usual-c-9e383bb1",
+      "type": "multiple-choice",
+      "prompt": "The squares of all the gaps to the best line add up to 40. How far off is the line usually?\n\n$`12 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 10, and take the root: $`\\sqrt{\\frac{40}{10}} = 2`$."
+    },
+    {
+      "id": "cor-usual-c-3c6fb562",
+      "type": "multiple-choice",
+      "prompt": "The squares of all the gaps to the best line add up to 234. How far off is the line usually?\n\n$`28 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 26, and take the root: $`\\sqrt{\\frac{234}{26}} = 3`$."
+    },
+    {
+      "id": "cor-usual-c-daa72f13",
+      "type": "multiple-choice",
+      "prompt": "The squares of all the gaps to the best line add up to 2880. How far off is the line usually?\n\n$`22 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 20, and take the root: $`\\sqrt{\\frac{2880}{20}} = 12`$."
+    },
+    {
+      "id": "cor-usual-c-78dea8c4",
+      "type": "multiple-choice",
+      "prompt": "The squares of all the gaps to the best line add up to 64. How far off is the line usually?\n\n$`6 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "The line takes two numbers from the data, so divide by 4, and take the root: $`\\sqrt{\\frac{64}{4}} = 4`$."
+    },
+    {
+      "id": "cor-middle-t-9e383c12",
+      "type": "command",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 90 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 70, \\quad r = 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "82"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "90 is 20 above the mean. Only 0.6 of that is left: $`70 + 0.6 \\cdot 20 = 82`$."
+    },
+    {
+      "id": "cor-middle-t-3c6fb5c3",
+      "type": "command",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 120 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 90, \\quad r = 0.3`$",
+      "shell": "answer>",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "120 is 30 above the mean. Only 0.3 of that is left: $`90 + 0.3 \\cdot 30 = 99`$."
+    },
+    {
+      "id": "cor-middle-t-daa72f74",
+      "type": "command",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 140 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 120, \\quad r = 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "132"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "140 is 20 above the mean. Only 0.6 of that is left: $`120 + 0.6 \\cdot 20 = 132`$."
+    },
+    {
+      "id": "cor-middle-t-78dea925",
+      "type": "command",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 60 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 120, \\quad r = 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "60 is 60 below the mean. Only 0.6 of that is left: $`120 - 0.6 \\cdot 60 = 84`$."
+    },
+    {
+      "id": "cor-middle-c-9e383c12",
+      "type": "multiple-choice",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 90 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 70, \\quad r = 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70`$"
+        },
+        {
+          "id": "B",
+          "text": "$`102`$"
+        },
+        {
+          "id": "C",
+          "text": "$`78`$"
+        },
+        {
+          "id": "D",
+          "text": "$`82`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "90 is 20 above the mean. Only 0.6 of that is left: $`70 + 0.6 \\cdot 20 = 82`$."
+    },
+    {
+      "id": "cor-middle-c-3c6fb5c3",
+      "type": "multiple-choice",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 120 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 90, \\quad r = 0.3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`109`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`99`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "120 is 30 above the mean. Only 0.3 of that is left: $`90 + 0.3 \\cdot 30 = 99`$."
+    },
+    {
+      "id": "cor-middle-c-daa72f74",
+      "type": "multiple-choice",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 140 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 120, \\quad r = 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`131`$"
+        },
+        {
+          "id": "B",
+          "text": "$`133`$"
+        },
+        {
+          "id": "C",
+          "text": "$`132`$"
+        },
+        {
+          "id": "D",
+          "text": "$`152`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "140 is 20 above the mean. Only 0.6 of that is left: $`120 + 0.6 \\cdot 20 = 132`$."
+    },
+    {
+      "id": "cor-middle-c-78dea925",
+      "type": "multiple-choice",
+      "prompt": "Two tests have the same mean and the same spread. Somebody has 60 points in the first one. How many do you expect in the second one?\n\n$`\\text{mean } 120, \\quad r = 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`83`$"
+        },
+        {
+          "id": "B",
+          "text": "$`85`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "60 is 60 below the mean. Only 0.6 of that is left: $`120 - 0.6 \\cdot 60 = 84`$."
+    },
+    {
+      "id": "cor-both-t-9e383c73",
+      "type": "command",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 1.2, \\quad m_2 = 0.45`$",
+      "shell": "answer>",
+      "accept": [
+        "0.54"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`1.2 \\cdot 0.45 = 0.54`$."
+    },
+    {
+      "id": "cor-both-t-3c6fb624",
+      "type": "command",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 0.8, \\quad m_2 = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.16"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`0.8 \\cdot 0.2 = 0.16`$."
+    },
+    {
+      "id": "cor-both-t-daa72fd5",
+      "type": "command",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 1.8, \\quad m_2 = 0.4`$",
+      "shell": "answer>",
+      "accept": [
+        "0.72"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`1.8 \\cdot 0.4 = 0.72`$."
+    },
+    {
+      "id": "cor-both-t-78dea986",
+      "type": "command",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 0.5, \\quad m_2 = 0.12`$",
+      "shell": "answer>",
+      "accept": [
+        "0.06"
+      ],
+      "match": "math",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`0.5 \\cdot 0.12 = 0.06`$."
+    },
+    {
+      "id": "cor-both-c-9e383c73",
+      "type": "multiple-choice",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 1.2, \\quad m_2 = 0.45`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.08`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`1.2 \\cdot 0.45 = 0.54`$."
+    },
+    {
+      "id": "cor-both-c-3c6fb624",
+      "type": "multiple-choice",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 0.8, \\quad m_2 = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`0.8 \\cdot 0.2 = 0.16`$."
+    },
+    {
+      "id": "cor-both-c-daa72fd5",
+      "type": "multiple-choice",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 1.8, \\quad m_2 = 0.4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`1.8 \\cdot 0.4 = 0.72`$."
+    },
+    {
+      "id": "cor-both-c-78dea986",
+      "type": "multiple-choice",
+      "prompt": "One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?\n\n$`m_1 = 0.5, \\quad m_2 = 0.12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.06`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How well does it fit?",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both slopes: $`0.5 \\cdot 0.12 = 0.06`$."
+    },
+    {
+      "id": "cor-t-t-9e383cd4",
+      "type": "command",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -3.75, \\quad \\text{SE} = 1.25`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-3.75}{1.25} = -3`$."
+    },
+    {
+      "id": "cor-t-t-3c6fb685",
+      "type": "command",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = 11.2, \\quad \\text{SE} = 1.6`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{11.2}{1.6} = 7`$."
+    },
+    {
+      "id": "cor-t-t-daa73036",
+      "type": "command",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -6.65, \\quad \\text{SE} = 0.95`$",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-6.65}{0.95} = -7`$."
+    },
+    {
+      "id": "cor-t-t-78dea9e7",
+      "type": "command",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -3, \\quad \\text{SE} = 0.75`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-3}{0.75} = -4`$."
+    },
+    {
+      "id": "cor-t-c-9e383cd4",
+      "type": "multiple-choice",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -3.75, \\quad \\text{SE} = 1.25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-3.75}{1.25} = -3`$."
+    },
+    {
+      "id": "cor-t-c-3c6fb685",
+      "type": "multiple-choice",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = 11.2, \\quad \\text{SE} = 1.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{11.2}{1.6} = 7`$."
+    },
+    {
+      "id": "cor-t-c-daa73036",
+      "type": "multiple-choice",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -6.65, \\quad \\text{SE} = 0.95`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-6.65}{0.95} = -7`$."
+    },
+    {
+      "id": "cor-t-c-78dea9e7",
+      "type": "multiple-choice",
+      "prompt": "How many standard errors is this slope away from 0? If it falls, the answer is negative.\n\n$`m = -3, \\quad \\text{SE} = 0.75`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "Divide the slope by its standard error: $`\\frac{-3}{0.75} = -4`$."
+    },
+    {
+      "id": "cor-free-t-9e383d35",
+      "type": "command",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`32 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`32 - 2 = 30`$."
+    },
+    {
+      "id": "cor-free-t-3c6fb6e6",
+      "type": "command",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`22 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`22 - 2 = 20`$."
+    },
+    {
+      "id": "cor-free-t-daa73097",
+      "type": "command",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`55 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`55 - 2 = 53`$."
+    },
+    {
+      "id": "cor-free-t-78deaa48",
+      "type": "command",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`26 \\text{ pairs}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`26 - 2 = 24`$."
+    },
+    {
+      "id": "cor-free-c-9e383d35",
+      "type": "multiple-choice",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`32 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`32 - 2 = 30`$."
+    },
+    {
+      "id": "cor-free-c-3c6fb6e6",
+      "type": "multiple-choice",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`22 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`22 - 2 = 20`$."
+    },
+    {
+      "id": "cor-free-c-daa73097",
+      "type": "multiple-choice",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`55 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`52`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63`$"
+        },
+        {
+          "id": "D",
+          "text": "$`53`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`55 - 2 = 53`$."
+    },
+    {
+      "id": "cor-free-c-78deaa48",
+      "type": "multiple-choice",
+      "prompt": "You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?\n\n$`26 \\text{ pairs}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The line takes two numbers from the data, its slope and its height: $`26 - 2 = 24`$."
+    },
+    {
+      "id": "cor-error-t-9e383d96",
+      "type": "command",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 10, \\quad S_{xx} = 100`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{10}{\\sqrt{100}} = \\frac{10}{10} = 1`$."
+    },
+    {
+      "id": "cor-error-t-3c6fb747",
+      "type": "command",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 63, \\quad S_{xx} = 49`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{63}{\\sqrt{49}} = \\frac{63}{7} = 9`$."
+    },
+    {
+      "id": "cor-error-t-daa730f8",
+      "type": "command",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 6, \\quad S_{xx} = 36`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{6}{\\sqrt{36}} = \\frac{6}{6} = 1`$."
+    },
+    {
+      "id": "cor-error-t-78deaaa9",
+      "type": "command",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 30, \\quad S_{xx} = 100`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{30}{\\sqrt{100}} = \\frac{30}{10} = 3`$."
+    },
+    {
+      "id": "cor-error-c-9e383d96",
+      "type": "multiple-choice",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 10, \\quad S_{xx} = 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{10}{\\sqrt{100}} = \\frac{10}{10} = 1`$."
+    },
+    {
+      "id": "cor-error-c-3c6fb747",
+      "type": "multiple-choice",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 63, \\quad S_{xx} = 49`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{63}{\\sqrt{49}} = \\frac{63}{7} = 9`$."
+    },
+    {
+      "id": "cor-error-c-daa730f8",
+      "type": "multiple-choice",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 6, \\quad S_{xx} = 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{6}{\\sqrt{36}} = \\frac{6}{6} = 1`$."
+    },
+    {
+      "id": "cor-error-c-78deaaa9",
+      "type": "multiple-choice",
+      "prompt": "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?\n\n$`s = 30, \\quad S_{xx} = 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the root of the squares in x: $`\\frac{30}{\\sqrt{100}} = \\frac{30}{10} = 3`$."
+    },
+    {
+      "id": "cor-net-t-9e383df7",
+      "type": "command",
+      "prompt": "The net for one new value has a margin of 8 here. Where does it begin?\n\n$`\\hat{y} = 3x + 33, \\quad x = 12`$",
+      "shell": "answer>",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 12 + 33 = 69`$. From there, go the margin: $`69 - 8 = 61`$."
+    },
+    {
+      "id": "cor-net-t-3c6fb7a8",
+      "type": "command",
+      "prompt": "The net for one new value has a margin of 14 here. Where does it begin?\n\n$`\\hat{y} = 3x + 40, \\quad x = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 6 + 40 = 58`$. From there, go the margin: $`58 - 14 = 44`$."
+    },
+    {
+      "id": "cor-net-t-daa73159",
+      "type": "command",
+      "prompt": "The net for one new value has a margin of 12 here. Where does it end?\n\n$`\\hat{y} = 3x + 13, \\quad x = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 5 + 13 = 28`$. From there, go the margin: $`28 + 12 = 40`$."
+    },
+    {
+      "id": "cor-net-t-78deab0a",
+      "type": "command",
+      "prompt": "The net for one new value has a margin of 12 here. Where does it end?\n\n$`\\hat{y} = 2x + 7, \\quad x = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`2 \\cdot 7 + 7 = 21`$. From there, go the margin: $`21 + 12 = 33`$."
+    },
+    {
+      "id": "cor-net-c-9e383df7",
+      "type": "multiple-choice",
+      "prompt": "The net for one new value has a margin of 8 here. Where does it begin?\n\n$`\\hat{y} = 3x + 33, \\quad x = 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`71`$"
+        },
+        {
+          "id": "B",
+          "text": "$`77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`61`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 12 + 33 = 69`$. From there, go the margin: $`69 - 8 = 61`$."
+    },
+    {
+      "id": "cor-net-c-3c6fb7a8",
+      "type": "multiple-choice",
+      "prompt": "The net for one new value has a margin of 14 here. Where does it begin?\n\n$`\\hat{y} = 3x + 40, \\quad x = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 6 + 40 = 58`$. From there, go the margin: $`58 - 14 = 44`$."
+    },
+    {
+      "id": "cor-net-c-daa73159",
+      "type": "multiple-choice",
+      "prompt": "The net for one new value has a margin of 12 here. Where does it end?\n\n$`\\hat{y} = 3x + 13, \\quad x = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`53`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`3 \\cdot 5 + 13 = 28`$. From there, go the margin: $`28 + 12 = 40`$."
+    },
+    {
+      "id": "cor-net-c-78deab0a",
+      "type": "multiple-choice",
+      "prompt": "The net for one new value has a margin of 12 here. Where does it end?\n\n$`\\hat{y} = 2x + 7, \\quad x = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Luck and forecasts",
+      "difficulty": "entry",
+      "explanation": "The middle is $`2 \\cdot 7 + 7 = 21`$. From there, go the margin: $`21 + 12 = 33`$."
+    },
+    {
+      "id": "angle-letter-t-9e383e58",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 7x - 72`$",
       "shell": "answer>",
       "accept": [
         "x = 21"
@@ -79156,12 +83143,38 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = 4x - 72`$. Add $`72`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-t-daa72841",
+      "id": "angle-letter-t-3c6fb809",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (3x + 16) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 140) + (2x + 4) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-t-daa731ba",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (4x + 3) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-t-78deab6b",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 20"
@@ -79169,128 +83182,115 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-78dea1f2",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 18) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 22"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
-    },
-    {
-      "id": "angle-letter-c-9e3834df",
+      "id": "angle-letter-c-9e383e58",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 12`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 12 = 7x - 72`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "B",
-          "text": "$`x = -10`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "C",
-          "text": "$`x = 14`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "D",
-          "text": "$`x = 15`$"
+          "text": "$`x = -15`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 12`$. Add $`12`$ to both sides: $`14 = x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`12 = 4x - 72`$. Add $`72`$ to both sides: $`84 = 4x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-c-3c6fae90",
+      "id": "angle-letter-c-3c6fb809",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 13) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 140) + (2x + 4) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 36`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "C",
-          "text": "$`x = 3`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "D",
-          "text": "$`x = 23`$"
+          "text": "$`x = 14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-daa731ba",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (4x + 3) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 14`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
     },
     {
-      "id": "angle-letter-c-daa72841",
+      "id": "angle-letter-c-78deab6b",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (3x + 16) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 117) + (2x + 3) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 45`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 20`$"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "$`x = 19`$"
         },
         {
-          "id": "D",
-          "text": "$`x = 22`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
-    },
-    {
-      "id": "angle-letter-c-78dea1f2",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 18) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -8`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 22`$"
-        },
-        {
           "id": "C",
-          "text": "$`x = 21`$"
+          "text": "$`x = -10`$"
         },
         {
           "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`x = 60`$"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     }
   ],
   "runs": [

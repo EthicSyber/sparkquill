@@ -1253,6 +1253,9 @@ tinv(0.975, 4) | tinv(1, 4) | recapture(100, 80, 16) | recapture(100, 80, 0) | t
 binomtest(16, 20, 1/2) | binomtest(7, 20, 1/6) | binomtest(3, 2, 1/2) | proptest(170, 200, 0.9) | proptest(120, 200, 90, 180) | proptest(5, 4, 1/2) | ztest(496, 500, 12, 36) | ztest(54, 8, 100, 50, 8, 100) | ztest(1, 2, 0, 4)
 ttest([12, 15, 11, 14, 13], 11) | ttest([3, 1, 4, 2, 5]) | ttest([12, 15, 14, 17], [9, 11, 12, 10]) | ttest(52, 50, 5, 16) | ttest([1, 1, 1], 2) | fisher(7, 3, 2, 8) | fisher(0, 0, 3, 4) | shuffle([5, 9, 8], [4, 6, 2]) | shuffle([1, 5, 9, 8, 7, 3, 2, 6], [4, 6, 2, 1, 1, 3, 5, 2], 300, 7)
 chisqfit([8, 12, 9, 11, 6, 14]) | chisqfit([315, 108, 101, 32], [9, 3, 3, 1]) | chisqfit([3]) | chisqtable([[30, 20], [15, 35]]) | chisqtable([[1, 2]]) | testpower(2, 6, 36) | testpower(2, 6, 36, 0.01) | testsize(2, 6, 0.8) | testsize(2, 6, 2) | chisqinv(0.95, 3) | chisqinv(1, 3) | binomtest(k, 5, 1/2)
+linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | linreg([1, 1], [2, 3]) | linreg([1, 2, 3], [3, 2, 1]) | cov([1, 2, 3], [3, 2, 1.5]) | corr([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | corr([1, 2], [3, 3]) | rsquared([1, 2, 3], [2, 4, 5]) | residuals([1, 2, 3], [2, 4, 6.5]) | predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 5], 3.5) | predict([1, 2], [3, 4], x)
+spearman([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopetest([1, 2, 3], [2, 3, 4]) | slopetest([1, 2], [2, 3]) | slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopeinterval([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 0.9) | forecast([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 25) | forecast([1, 2, 3], [2, 3, 5], 1, 95)
+expreg([0, 1, 2, 3], [5, 8, 11, 17]) | expreg([1, 2], [0, 2]) | powreg([1, 2, 4, 8], [3, 8, 25, 70]) | powreg([-1, 2], [1, 2]) | corr([1, 2], [1, 2, 3])
 """
 
 #: (typed, right, form, tolerance)
@@ -1321,6 +1324,8 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Pairs.\nx: 0..6\ny: 0..8\nslider m = 1 (0..3)\ndrag P = (4, 3)\nscatter (1, 2) (2, 4) P\nfit (1, 2) (2, 4) P \"r\"\ngaps m*x + 1 to (1, 2) (2, 4) P \"sum of squares\"\ndashed segment (1, 2) P",
+    "alt: x\nscatter", "alt: x\nfit (1, 2)", "alt: x\ngaps 2x + 1", "alt: x\ngaps q*x to (1, 2)", "alt: x\ngaps 2x to ", "alt: x\nscatter " + "(1, 2) " * 61,
     "alt: Chi-squared.\nx: -1..20\ny: 0..0.5\nslider n = 3 (1..10)\nchisquare n from 7.81 to 60 \"right\"", "alt: x\nchisquare 0", "alt: x\nchisquare 3, 4",
     "alt: Nets.\nx: 160..180\ny: 0..21\nslider k = 1 (1..50)\nnets 170, 2, 1.96 for 20 from k \"caught\"\nx = 170", "alt: Means.\nx: 160..180\ny: 0..1\nslider n = 16 (4..64)\nmeans 170, 8/sqrt(n) for 1000 from 3", "alt: A t curve.\nx: -5..5\ny: 0..0.5\nslider d = 2 (1..40)\nstudent d from -2 to 2 \"middle\"",
     "alt: x\nstudent 0", "alt: x\nstudent 3, 4", "alt: x\nmeans 170, 2 for 3 from 1", "alt: x\nmeans 170 for 100 from 1", "alt: x\nnets 170, 2 for 20 from 1", "alt: x\nnets 170, 0, 2 for 20 from 1", "alt: x\nnets 170, 2, 1.96",

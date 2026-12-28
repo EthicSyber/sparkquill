@@ -37,7 +37,7 @@ export function short(v) {
 
 const sameTree = (a, b) => (Array.isArray(a) ? a.length === b?.length && a.every((x, i) => sameTree(x, b[i])) : a === b);
 export const digits = (n) => ['num', String(n)];
-const listOf = (vs) => ['group', '[', ']', ...vs.map(treeFor)];
+export const listOf = (vs) => ['group', '[', ']', ...vs.map(treeFor)];
 export const is = (left, right) => (sameTree(left, right) ? left : ['rel', '=', left, right]);
 export const plus = (trees) => (trees.length === 1 ? trees[0] : ['add', ...trees]);
 const minus = (a, b, out) => is(['add', treeFor(a), treeFor(neg(b))], treeFor(out));
@@ -55,7 +55,7 @@ const th = (n) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ({ 1: 'st', 2: 
 
 // --- averages ---------------------------------------------------------------
 
-const average = (vs) => simplify(div(add(...vs), num(vs.length)));
+export const average = (vs) => simplify(div(add(...vs), num(vs.length)));
 
 export function mean(vs) {
   const total = simplify(add(...vs));

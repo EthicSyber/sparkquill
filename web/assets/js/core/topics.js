@@ -75,4 +75,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless tests',
     about: 'Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.',
   },
+  {
+    id: 'connections',
+    title: 'Endless connections',
+    about: 'Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.',
+  },
 ]);

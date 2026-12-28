@@ -7458,6 +7458,270 @@ function tstSize(rng) {
   return whole(ask, said(`\\text{effect: } ${effect}`, `\\sigma = ${sd}`), right, near, why);
 }
 
+/** The equation of a line that predicts, such as ŷ = 3x - 2. */
+const hat = (m, b) => `\\hat{y} = ${m === 1 ? '' : m === -1 ? '-' : m}x ${b < 0 ? '-' : '+'} ${abs(b)}`;
+/** The same line with a number in place of x. */
+const putIn = (m, x, b) => `${m} ${DOT} ${inBrackets(x)} ${b < 0 ? '-' : '+'} ${abs(b)} = ${m * x + b}`;
+const sumUp = (list) => list.reduce((a, b) => a + b, 0);
+/** Points above 1, 2, 3 and so on. */
+const dotsAt = (ys) => ys.map((y, i) => `(${i + 1}, ${y})`).join(', ');
+
+function corPredict(rng) {
+  const [m, b, x] = [nonzero(rng, -9, 9), nonzero(rng, -30, 30), rng.int(2, 15)];
+  const right = m * x + b;
+  const why = `Put the number in for x: ${f(putIn(m, x, b))}.`;
+  const near = without([m * x - b, m + b, m + x + b, -m * x + b, m * (x + b)], right);
+  return whole('This is the line that fits best. What does it predict?', said(hat(m, b), `x = ${x}`), right, near, why);
+}
+
+function corPoints(rng) {
+  const [m, b, x, wide, more] = [nonzero(rng, -6, 6), rng.int(20, 60), rng.int(1, 6), rng.int(2, 5), rng.int(2, 6)];
+  const next = x + wide;
+  const far = next + more;
+  const [low, high, right] = [x, next, far].map((v) => m * v + b);
+  const slope = f(`${tall(`${high} - ${inBrackets(low)}`, `${next} - ${x}`)} = ${m}`);
+  const why = `The slope is ${slope}. From the second point, go ${more} further: ${f(`${high} + ${inBrackets(m)} ${DOT} ${more} = ${right}`)}.`;
+  const ask = `You lay a line through a cloud, and it goes through these two points. What does it predict for ${f(`x = ${far}`)}?`;
+  const near = without([m * far, high + m, high + more, low + m * more, high - m * more], right);
+  return whole(ask, said(`(${x}, ${low})`, `(${next}, ${high})`), right, near, why);
+}
+
+function corMore(rng) {
+  const [m, b, k] = [nonzero(rng, -9, 9), nonzero(rng, -30, 30), rng.int(2, 12)];
+  const right = k * m;
+  const why = `The slope says how much it changes for each 1: ${f(`${k} ${DOT} ${inBrackets(m)} = ${right}`)}. The height at 0 doesn't matter.`;
+  const ask = `By how much does the prediction change if x is ${k} larger? If it gets smaller, the answer is negative.`;
+  return whole(ask, hat(m, b), right, without([right + b, m, -right, k + m, b], right), why);
+}
+
+function corGap(rng) {
+  const [m, b, x, gap] = [nonzero(rng, -6, 6), nonzero(rng, -20, 20), rng.int(1, 9), nonzero(rng, -9, 9)];
+  const on = m * x + b;
+  const y = on + gap;
+  const steps = f(`${y} - ${inBrackets(on)} = ${gap}`);
+  const why = `The line says ${f(putIn(m, x, b))}. The residual is what happened, less what the line says: ${steps}.`;
+  return whole("What's the residual of this point?", said(hat(m, b), `(${x}, ${y})`), gap, without([-gap, on, y, y - x, 2 * gap], gap), why);
+}
+
+function corProducts(rng) {
+  let a = rng.int(3, 12);
+  const b = rng.int(5, 20);
+  const withRest = (list) => [...list, -sumUp(list)];
+  const dx = withRest(Array.from({ length: 3 }, () => rng.int(-3, 3)));
+  const dy = withRest(Array.from({ length: 3 }, () => rng.int(-4, 4)));
+  if (a - Math.max(...dx.map(abs)) < 0) a += 9;
+  const parts = dx.map((p, i) => p * dy[i] + 0);
+  const right = sumUp(parts);
+  const why = `The products are ${f(parts.join(', '))}: ${f(`${parts.map(inBrackets).join(' + ')} = ${right}`)}.`;
+  const means = `${f(`\\bar{x} = ${a}`)} and ${f(`\\bar{y} = ${b}`)}`;
+  const ask = `The means are ${means}. Multiply how far x and y are from their means, for each pair. What do these products add up to?`;
+  const tex = said(`x\\text{: } ${dx.map((p) => a + p).join(', ')}`, `y\\text{: } ${dy.map((q) => b + q).join(', ')}`);
+  const near = without([-right + 0, sumUp(parts.map(abs)), right + a, 2 * right, right - b, sumUp(dx.map((p) => p * p))], right);
+  return whole(ask, tex, right, near, why);
+}
+
+function corCov(rng) {
+  const [n, right] = [rng.int(4, 21), nonzero(rng, -12, 12)];
+  const total = right * (n - 1);
+  const why = `Divide by one less than the number of pairs: ${f(`${tall(total, `${n} - 1`)} = ${right}`)}.`;
+  const ask = `You multiplied the distances from the means for each of ${n} pairs. This is the sum of all products. What's the covariance of the sample?`;
+  return whole(ask, String(total), right, without([total, -right, total * n, right * 2, right + n], right), why);
+}
+
+function corR(rng) {
+  const [r, a, b] = [nonzero(rng, -19, 19) * 5, rng.pick([2, 4, 5, 10]), rng.pick([2, 3, 5, 6, 10])];
+  const cov = r * a * b;
+  const why = `Divide the covariance by both standard deviations: ${f(`${tall(hundredths(cov), `${a} ${DOT} ${b}`)} = ${hundredths(r)}`)}.`;
+  const tex = said(`s_{xy} = ${hundredths(cov)}`, `s_x = ${a}`, `s_y = ${b}`);
+  return inHundredths("What's the correlation?", tex, r, [-r, cov / a, div(r, 2), 100 - abs(r), r + 10, r - 10], why);
+}
+
+function corSums(rng) {
+  const [p, other, k, r] = [rng.int(1, 5), rng.int(1, 5), rng.pick([5, 10, 20]), nonzero(rng, -9, 9) * 10];
+  const q = p === other ? other + 1 : other;
+  const size = (r * k * p * q) % 100 ? 100 : k;
+  const [xx, yy, xy] = [size * p * p, size * q * q, (r * size * p * q) / 100];
+  const steps = f(`${tall(xy, `\\sqrt{${xx} ${DOT} ${yy}}`)} = ${over(xy, size * p * q)} = ${hundredths(r)}`);
+  const why = `Divide the sum of the products by the root of both sums of squares, multiplied: ${steps}.`;
+  const ask = "These are the sums of the products and of the squares around the means. What's the correlation?";
+  const near = [-r, div(100 * xy, xx), div(r, 2), 100 - abs(r), r + 10, r - 10];
+  return inHundredths(ask, said(`S_{xy} = ${xy}`, `S_{xx} = ${xx}`, `S_{yy} = ${yy}`), r, near, why);
+}
+
+function corUnits(rng) {
+  const [cov, k, n] = [nonzero(rng, -9, 9), rng.pick([10, 60, 100, 1000]), rng.int(5, 90)];
+  const tex = `s_{xy} = ${cov}`;
+  if (rng.int(0, 1)) {
+    const right = k * cov;
+    const why = `Every distance from the mean is ${k} times as large, and so is every product: ${f(`${k} ${DOT} ${inBrackets(cov)} = ${right}`)}.`;
+    const ask = `You change the unit of x, so every x gets ${k} times as large. What's the covariance now?`;
+    return whole(ask, tex, right, without([cov, k * right, cov + k, -right], right), why);
+  }
+  const why = `The distances from the mean stay the same, so the covariance does, too: ${f(cov)}.`;
+  return whole(`You add ${n} to every x. What's the covariance now?`, tex, cov, without([cov + n, cov * n, -cov, cov - n], cov), why);
+}
+
+function corRanks(rng) {
+  const places = rng.shuffled([1, 2, 3, 4, 5]);
+  const gaps = places.map((p, i) => i + 1 - p);
+  const squares = sumUp(gaps.map((d) => d * d));
+  const right = 100 - 5 * squares;
+  const steps = f(`1 - ${tall(`6 ${DOT} ${squares}`, `5 ${DOT} 24`)} = ${hundredths(right)}`);
+  const why = `The differences are ${f(gaps.join(', '))}, and their squares add up to ${squares}: ${steps}.`;
+  const ask = "Two judges put five cakes in order. These are the places that they give to the same cakes. What's the rank correlation?";
+  const near = [-right + 0, 100 - right, right + 20, right - 20, 5 * squares - 50, div(right, 2)];
+  return inHundredths(ask, said('1, 2, 3, 4, 5', places.join(', ')), right, near, why);
+}
+
+function corSlope(rng) {
+  const [m, xx] = [nonzero(rng, -12, 12), rng.int(4, 40)];
+  const xy = m * xx;
+  const why = `Divide the products by the squares in x: ${f(`${over(xy, xx)} = ${m}`)}.`;
+  const ask = "These are the sums of the products and of the squares in x around the means. What's the slope of the line that fits best?";
+  return whole(ask, said(`S_{xy} = ${xy}`, `S_{xx} = ${xx}`), m, without([-m, xy - xx, 2 * m, xy, m + 3], m), why);
+}
+
+function corStart(rng) {
+  const [m, a, b] = [nonzero(rng, -9, 9), rng.int(2, 12), rng.int(10, 90)];
+  const right = b - m * a;
+  const why = `The line goes through the point of both means, so go back from there: ${f(`${b} - ${inBrackets(m)} ${DOT} ${a} = ${right}`)}.`;
+  const ask = "The best line has this slope, and these are the means. What's its height at 0?";
+  const near = without([b + m * a, b - m, b - a, m * a, a - m * b], right);
+  return whole(ask, said(`m = ${m}`, `\\bar{x} = ${a}`, `\\bar{y} = ${b}`), right, near, why);
+}
+
+function corFromR(rng) {
+  const [r, sx, k] = [nonzero(rng, -9, 9) * 10, rng.pick([2, 4, 5, 10]), rng.int(2, 9)];
+  const [sy, right] = [sx * k, r * k];
+  const steps = f(`${hundredths(r)} ${DOT} ${over(sy, sx)} = ${hundredths(right)}`);
+  const why = `The slope is the correlation times the standard deviation of y, divided by the one of x: ${steps}.`;
+  const near = [r, -right, r * sy, r + 100 * k, right * 2, div(right, 2)];
+  return inHundredths("What's the slope of the line that fits best?", said(`r = ${hundredths(r)}`, `s_x = ${sx}`, `s_y = ${sy}`), right, near, why);
+}
+
+function corDots(rng) {
+  const [a, half, bump] = [rng.int(5, 30), nonzero(rng, -6, 6), nonzero(rng, -4, 4)];
+  const ys = [a, a + half + 3 * bump, a + 2 * half];
+  const middle = a + half + bump;
+  const products = f(`-1 ${DOT} ${inBrackets(ys[0] - middle)} + 1 ${DOT} ${inBrackets(ys[2] - middle)} = ${2 * half}`);
+  const why = `The means are 2 and ${middle}. The products add up to ${products}, and the squares in x to 2: ${f(`${over(2 * half, 2)} = ${half}`)}.`;
+  const near = without([2 * half, half + 3 * bump, half + bump, -half, middle], half);
+  return whole("What's the slope of the line that fits these three points best?", dotsAt(ys), half, near, why);
+}
+
+function corSquares(rng) {
+  const [m, b] = [rng.int(1, 5), rng.int(1, 9)];
+  const gaps = Array.from({ length: 4 }, () => rng.int(-4, 4));
+  if (!gaps.some(Boolean)) gaps[0] = 2;
+  const right = sumUp(gaps.map((g) => g * g));
+  const steps = f(`${gaps.map((g) => `${inBrackets(g)}^2`).join(' + ')} = ${right}`);
+  const why = `The gaps are ${f(gaps.join(', '))}. Square them and add them up: ${steps}.`;
+  const ask = `How large is the sum of the squared gaps between these points and the line ${f(hat(m, b))}?`;
+  const near = without([abs(sumUp(gaps)), sumUp(gaps.map(abs)), 2 * right, right * right, right + 4], right);
+  return whole(ask, dotsAt(gaps.map((g, i) => m * (i + 1) + b + g)), right, near, why);
+}
+
+/** Hundredths, with brackets around a negative number. */
+const inBracketsOf = (r) => (r < 0 ? `(${hundredths(r)})` : hundredths(r));
+
+function corExplained(rng) {
+  const r = nonzero(rng, -9, 9) * 10;
+  const right = (r * r) / 100;
+  const rest = 100 - right;
+  const [square, tex] = [f(`${inBracketsOf(r)}^2 = ${hundredths(right)}`), `r = ${hundredths(r)}`];
+  if (rng.int(0, 1)) {
+    const why = `The line explains ${square} of it. The rest is ${f(`1 - ${hundredths(right)} = ${hundredths(rest)}`)}.`;
+    const near = [right, 100 - abs(r), abs(r), 100 + right, div(right, 2) + 3];
+    return inHundredths('What share of the spread in y does the best line **not** explain?', tex, rest, near, why);
+  }
+  const why = `It's the square of the correlation: ${square}.`;
+  return inHundredths('What share of the spread in y does the best line explain?', tex, right, [abs(r), rest, 100 - abs(r), -right, 2 * right], why);
+}
+
+function corShare(rng) {
+  let all = rng.pick([20, 25, 50, 100, 200]);
+  const left = rng.int(1, 19) * 5;
+  if ((all * left) % 100) all *= 4;
+  const [rest, right] = [(all * left) / 100, 100 - left];
+  const share = f(`${over(rest, all)} = ${hundredths(left)}`);
+  const why = `The share that is left is ${share}, so ${f(`1 - ${hundredths(left)} = ${hundredths(right)}`)} is explained.`;
+  const ask = `The squares of the distances add up to ${all} around the mean, and to ${rest} around the best line. How large is this?`;
+  return inHundredths(ask, 'r^2', right, [left, 100 + left, div(right, 2), 100 * rest, 110 - left], why);
+}
+
+function corUsual(rng) {
+  const [s, n] = [rng.int(1, 12), rng.int(4, 40)];
+  const total = s * s * (n - 2);
+  const steps = f(`\\sqrt{${over(total, n - 2)}} = ${s}`);
+  const why = `The line takes two numbers from the data, so divide by ${n - 2}, and take the root: ${steps}.`;
+  const ask = `The squares of all the gaps to the best line add up to ${total}. How far off is the line usually?`;
+  return whole(ask, countOf(n, 'pairs'), s, without([s * s, div(total, n), 2 * s, s + 2, n - 2], s), why);
+}
+
+function corMiddle(rng) {
+  const [mean, sd, r, z] = [rng.int(5, 15) * 10, rng.pick([10, 20]), rng.int(1, 9), nonzero(rng, -3, 3)];
+  const [far, moved, share] = [z * sd, (z * sd * r) / 10, hundredths(10 * r)];
+  const [score, right] = [mean + far, mean + moved];
+  const steps = f(`${mean} ${z > 0 ? '+' : '-'} ${share} ${DOT} ${abs(far)} = ${right}`);
+  const why = `${score} is ${abs(far)} ${z > 0 ? 'above' : 'below'} the mean. Only ${share} of that is left: ${steps}.`;
+  const ask = `Two tests have the same mean and the same spread. Somebody has ${score} points in the first one. How many do you expect in the second one?`;
+  const near = without([score, mean, mean - moved, score + moved, score - moved], right);
+  return whole(ask, said(`\\text{mean } ${mean}`, `r = ${share}`), right, near, why);
+}
+
+function corBoth(rng) {
+  const [a, b, k] = [rng.int(1, 9), rng.int(1, 9), rng.pick([1, 2, 4, 5])];
+  const [first, second, right] = [hundredths(10 * a * k), thousandths((100 * b) / k), a * b];
+  const why = `Multiply both slopes: ${f(`${first} ${DOT} ${second} = ${hundredths(right)}`)}.`;
+  const ask = 'One line predicts y from x, and the other one x from y. These are their slopes. How large is the share that they explain?';
+  const near = [10 * a * k, 100 - right, 2 * right, right + 10, 10 * a, 10 * b];
+  return inHundredths(ask, said(`m_1 = ${first}`, `m_2 = ${second}`), right, near, why);
+}
+
+function corT(rng) {
+  const [error, t] = [rng.int(1, 40) * 5, nonzero(rng, -8, 8)];
+  const [slope, se] = [error * t, error].map(hundredths);
+  const why = `Divide the slope by its standard error: ${f(`${tall(slope, se)} = ${t}`)}.`;
+  const ask = 'How many standard errors is this slope away from 0? If it falls, the answer is negative.';
+  return whole(ask, said(`m = ${slope}`, `\\text{SE} = ${se}`), t, without([-t, 2 * t, t * t, t + 3], t), why);
+}
+
+function corFree(rng) {
+  const n = rng.int(4, 60);
+  const right = n - 2;
+  const why = `The line takes two numbers from the data, its slope and its height: ${f(`${n} - 2 = ${right}`)}.`;
+  const ask = 'You test if the slope of the best line could be luck. How many degrees of freedom does the t curve have?';
+  return whole(ask, countOf(n, 'pairs'), right, without([n - 1, n, 2 * n - 2, n - 3], right), why);
+}
+
+function corError(rng) {
+  const [root, right] = [rng.int(2, 12), rng.int(1, 9)];
+  const [s, xx] = [root * right, root * root];
+  const why = `Divide by the root of the squares in x: ${f(`${tall(s, `\\sqrt{${xx}}`)} = ${over(s, root)} = ${right}`)}.`;
+  const ask = "The usual gap is s, and the squares in x around the mean add up to this. What's the standard error of the slope?";
+  return whole(ask, said(`s = ${s}`, `S_{xx} = ${xx}`), right, without([root, s * root, s, right * right, s - root], right), why);
+}
+
+function corNet(rng) {
+  const [m, b, x, margin] = [rng.int(1, 9), rng.int(1, 40), rng.int(2, 12), rng.int(2, 19)];
+  const [sign, end, side] = rng.int(0, 1) === 1 ? ['-', 'begin', -1] : ['+', 'end', 1];
+  const middle = m * x + b;
+  const right = middle + side * margin;
+  const why = `The middle is ${f(putIn(m, x, b))}. From there, go the margin: ${f(`${middle} ${sign} ${margin} = ${right}`)}.`;
+  const ask = `The net for one new value has a margin of ${margin} here. Where does it ${end}?`;
+  const near = without([middle, middle - side * margin, right + b, margin, middle + side * 2 * margin], right);
+  return whole(ask, said(hat(m, b), `x = ${x}`), right, near, why);
+}
+
+function corGrowth(rng) {
+  const [a, b, x] = [rng.int(2, 20), rng.pick([2, 3]), rng.int(2, 5)];
+  const power = b ** x;
+  const right = a * power;
+  const why = `First the power, and then the factor in front: ${f(`${a} ${DOT} ${power} = ${right}`)}.`;
+  const near = without([a * b * x, x < 4 ? (a * b) ** x : a * b, power, a + power, right / b], right);
+  return whole('You fitted growth by a factor. What does the curve predict?', said(`\\hat{y} = ${a} ${DOT} ${b}^x`, `x = ${x}`), right, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -8205,6 +8469,31 @@ export const KINDS = Object.freeze({
   'tst-part': kind('tests', 'Counts and tables', 'entry', tstPart),
   'tst-effect': kind('tests', 'Effects and sizes', 'entry', tstEffect),
   'tst-size': kind('tests', 'Effects and sizes', 'intermediate', tstSize),
+  'cor-predict': kind('connections', 'Lines and predictions', 'entry', corPredict),
+  'cor-points': kind('connections', 'Lines and predictions', 'intermediate', corPoints),
+  'cor-more': kind('connections', 'Lines and predictions', 'entry', corMore),
+  'cor-gap': kind('connections', 'Lines and predictions', 'entry', corGap),
+  'cor-growth': kind('connections', 'Lines and predictions', 'intermediate', corGrowth),
+  'cor-products': kind('connections', 'Covariance and correlation', 'intermediate', corProducts),
+  'cor-cov': kind('connections', 'Covariance and correlation', 'entry', corCov),
+  'cor-r': kind('connections', 'Covariance and correlation', 'entry', corR),
+  'cor-sums': kind('connections', 'Covariance and correlation', 'intermediate', corSums),
+  'cor-units': kind('connections', 'Covariance and correlation', 'intermediate', corUnits),
+  'cor-ranks': kind('connections', 'Covariance and correlation', 'intermediate', corRanks),
+  'cor-slope': kind('connections', 'The best line', 'entry', corSlope),
+  'cor-start': kind('connections', 'The best line', 'entry', corStart),
+  'cor-from-r': kind('connections', 'The best line', 'intermediate', corFromR),
+  'cor-dots': kind('connections', 'The best line', 'intermediate', corDots),
+  'cor-squares': kind('connections', 'The best line', 'intermediate', corSquares),
+  'cor-explained': kind('connections', 'How well does it fit?', 'entry', corExplained),
+  'cor-share': kind('connections', 'How well does it fit?', 'entry', corShare),
+  'cor-usual': kind('connections', 'How well does it fit?', 'intermediate', corUsual),
+  'cor-middle': kind('connections', 'How well does it fit?', 'intermediate', corMiddle),
+  'cor-both': kind('connections', 'How well does it fit?', 'intermediate', corBoth),
+  'cor-t': kind('connections', 'Luck and forecasts', 'entry', corT),
+  'cor-free': kind('connections', 'Luck and forecasts', 'entry', corFree),
+  'cor-error': kind('connections', 'Luck and forecasts', 'intermediate', corError),
+  'cor-net': kind('connections', 'Luck and forecasts', 'entry', corNet),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
