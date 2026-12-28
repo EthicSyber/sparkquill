@@ -50,6 +50,7 @@ TOPICS = (
     Topic("numbers", "Endless binary and hex", "Binary, decimal and hexadecimal, both ways, and powers of two."),
     Topic("routing", "Endless route selection", "Administrative distance, longest match, OSPF cost and the EIGRP metric."),
     Topic("four-operations", "Endless four operations", "Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.", "math"),
+    Topic("fractions", "Endless fractions", "Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.", "math"),
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
@@ -9889,6 +9890,365 @@ def _ops_two(rng: Rng) -> Made:
                     f"Take the {more} away, and two equal parts are left: {_f(f'{s - more} {OVER} 2 = {small}')}." + (f" The larger one has the {more} on top." if asked else ""))
 
 
+SHORT = "Work it out, and shorten the result if you can:"
+BOX = "\\square"
+CAKES = ("cake", "pizza", "chocolate bar", "melon")
+
+
+def _box_over(low: int) -> str:
+    return f"\\frac{{{BOX}}}{{{low}}}"
+
+
+def _part(ask: str, top: int, low: int, wrong: Iterable[tuple[int, int]], why: str) -> Made:
+    """A question with a fraction, as short as possible, as its answer."""
+    near = [*(w for w in wrong if w[0] > 0 and w[1] > 0), *((top + k, low) for k in range(1, 5))]
+    right = _frac_text(top, low)
+    return {"prompt": ask, "right": right, "accept": [_slash(top, low)], "match": "math", "form": "simplest", "wrong": _without((_frac_text(*w) for w in near[:-4]), right),
+            "more": [_frac_text(*w) for w in near[-4:]], "why": why}
+
+
+def _mixed_tex(top: int, low: int) -> str:
+    """7/4 as 1 3/4, as short as possible."""
+    top, low = _lowest(top, low)
+    whole, more = divmod(top, low)
+    return f"{whole or ''}{_over(more, low)}" if more else str(whole)
+
+
+def _mixed_part(ask: str, top: int, low: int, wrong: Iterable[tuple[int, int]], why: str) -> Made:
+    """A question with a mixed number as its answer. Typed as a fraction, it counts as well."""
+    right = _f(_mixed_tex(top, low))
+    return {"prompt": ask, "right": right, "accept": [_slash(top, low)], "match": "math", "wrong": _without((_f(_mixed_tex(*w)) for w in wrong if w[0] > 0 and w[1] > 0), right),
+            "more": [_f(_mixed_tex(top + k * low, low)) for k in range(1, 5)], "why": why}
+
+
+def _shorter(top: int, low: int) -> str:
+    """The last step, if there is one."""
+    return "" if _lowest(top, low)[1] == low else f" Shortened, that's {_frac_text(top, low)}."
+
+
+def _two_parts(rng: Rng, most: int = 9) -> tuple[int, int, int, int]:
+    """Two fractions below 1 that can't be shortened, with different bottoms."""
+    a, b = rng.int(1, most - 1), rng.int(2, most)
+    c, d = rng.int(1, most - 1), rng.int(2, most)
+    fine = a < b and c < d and b != d and math.gcd(a, b) == 1 and math.gcd(c, d) == 1
+    return (a, b, c, d) if fine else _two_parts(rng, most)
+
+
+def _fra_left(rng: Rng) -> Made:
+    n, cake = rng.int(5, 12), rng.pick(CAKES)
+    k = rng.int(2, n - 1)
+    return _part(f"A {cake} is cut into {n} equal pieces, and you eat {k} of them. Which part of the {cake} is left?", n - k, n, [(k, n), (n - k, k), (1, n - k), (k, n + k)],
+                 f"{n - k} of the {n} pieces {'is' if n - k == 1 else 'are'} left: {_f(_over(n - k, n))}.{_shorter(n - k, n)}")
+
+
+def _fra_unit(rng: Rng) -> Made:
+    lows = rng.shuffled(range(2, 13))[:4]
+    low = min(lows)
+    return {"prompt": "Which of these fractions is the largest?", "right": _f(_over(1, low)), "wrong": [_f(_over(1, d)) for d in lows if d != low],
+            "why": f"It's one piece each time, and pieces are largest if the whole is cut into only {low}."}
+
+
+def _fra_share(rng: Rng) -> Made:
+    k, n = rng.int(2, 9), rng.int(3, 12)
+    if k >= n:
+        return _fra_share(rng)
+    thing = rng.pick(("liters of juice", "pizzas", "kg of rice", "meters of ribbon"))
+    unit = {"pizzas": "How many pizzas", "liters of juice": "How many liters", "kg of rice": "How many kg", "meters of ribbon": "How many meters"}[thing]
+    return _part(f"{n} friends share {k} {thing} equally. {unit} does each one get?", k, n, [(n, k), (1, n), (1, k), (k, n + k)], f"{_f(f'{k} {OVER} {n} = {_over(k, n)}')}, because the bar means divided by.{_shorter(k, n)}")
+
+
+def _fra_wholes(rng: Rng) -> Made:
+    low, whole = rng.int(3, 9), rng.int(2, 9)
+    more = rng.int(1, low - 1)
+    top = whole * low + more
+    return _rest_is(f"How many whole ones are in {_f(_over(top, low))}?", whole, [whole + 1, more, top - low, low], f"{_f(f'{whole} {TIMES} {low} = {whole * low}')}, and {more} {'is' if more == 1 else 'are'} left. So it's {_f(f'{whole}{_over(more, low)}')}.")
+
+
+def _fra_mixed(rng: Rng) -> Made:
+    low, whole = rng.int(3, 9), rng.int(1, 9)
+    more = rng.int(1, low - 1)
+    if whole == more or math.gcd(more, low) > 1:
+        return _fra_mixed(rng)
+    top = whole * low + more
+    return _mixed_part(f"Which mixed number is {_f(_over(top, low))}?", top, low, [(more * low + whole, low), (whole * low + low - more, low), ((whole + 1) * low + more, low)], f"{low} goes into {top} {whole} time{'' if whole == 1 else 's'}, and the rest is {more}. The bottom stays.")
+
+
+def _fra_top(rng: Rng) -> Made:
+    low, whole = rng.int(3, 9), rng.int(2, 9)
+    more = rng.int(1, low - 1)
+    top = whole * low + more
+    return _rest_is(f"Which number is missing? {_f(f'{whole}{_over(more, low)} = {_box_over(low)}')}", top, [whole + more, whole * more, whole * more + low, whole * low], f"The whole ones are {_f(f'{whole} {TIMES} {low} = {whole * low}')} pieces, and there {'is' if more == 1 else 'are'} {more} more.")
+
+
+def _fra_same(rng: Rng) -> Made:
+    low, k = rng.int(2, 9), rng.int(2, 9)
+    top = rng.int(1, low - 1)
+    return _rest_is(f"Which number is missing? {_f(f'{_over(top, low)} = {_box_over(low * k)}')}", top * k, [top, top + low * k - low, low * k - low + top + 1, top * k + k, k], f"From {low} to {low * k}, it's times {k}. So the top needs times {k}, too: {_f(f'{top} {TIMES} {k}')}.")
+
+
+def _fra_below(rng: Rng) -> Made:
+    low, k = rng.int(3, 9), rng.int(2, 9)
+    top = rng.int(2, low)
+    if top == low:
+        return _fra_below(rng)
+    return _rest_is(f"Which number is missing? {_f(f'{_over(top, low)} = {_over(top * k, BOX)}')}", low * k, [low, low + top * k - top, low * k + k, top * k * low], f"From {top} to {top * k}, it's times {k}. So the bottom needs times {k}, too: {_f(f'{low} {TIMES} {k}')}.")
+
+
+def _fra_shorten(rng: Rng) -> Made:
+    low, k = rng.int(3, 12), rng.pick((2, 3, 4, 5, 6, 8, 9, 10, 12))
+    top = rng.int(1, low - 1)
+    if math.gcd(top, low) > 1:
+        return _fra_shorten(rng)
+    return _part(f"Shorten {_f(_over(top * k, low * k))} as much as possible.", top, low, [(top + 1, low + 1), (top, low + 1), (low - top, low), (top + 1, low)], f"The largest number that divides both is {k}: {_f(f'{top * k} {OVER} {k} = {top}')} and {_f(f'{low * k} {OVER} {k} = {low}')}.")
+
+
+def _fra_divisor(rng: Rng) -> Made:
+    g, a, b = rng.int(3, 15), rng.int(2, 8), rng.int(2, 8)
+    if a >= b or math.gcd(a, b) > 1:
+        return _fra_divisor(rng)
+    small = next(p for p in (2, 3, 5, 7, 11, 13) if g % p == 0)
+    return _rest_is(f"What's the largest number that divides both {g * a} and {g * b}?", g, [small if small < g else 1, (b - a) * g if b - a > 1 else g * a, g * 2, g + 1, a], f"{_f(f'{g * a} = {a} {TIMES} {g}')} and {_f(f'{g * b} = {b} {TIMES} {g}')}, and {a} and {b} have nothing in common.")
+
+
+def _fra_digits(rng: Rng) -> Made:
+    by = rng.pick((3, 9))
+    row = [rng.int(12, 109) * by] + [rng.int(12, 109) * by + rng.int(1, by - 1) for _ in range(3)]
+    if len(set(row)) < 4:
+        return _fra_digits(rng)
+    digits = [int(c) for c in str(row[0])]
+    return {"prompt": f"Which of these numbers can be divided by {by}?", "right": _f(str(row[0])), "wrong": [_f(str(n)) for n in row[1:]],
+            "why": f"Add the digits: {_f(f'''{' + '.join(map(str, digits))} = {sum(digits)}''')}, and {by} goes into that."}
+
+
+def _fra_minutes(rng: Rng) -> Made:
+    low = rng.pick((2, 3, 4, 5, 6, 10, 12, 15, 20))
+    top = rng.int(1, low - 1)
+    if math.gcd(top, low) > 1:
+        return _fra_minutes(rng)
+    one = 60 // low
+    return _rest_is(f"How many minutes are {_f(_over(top, low))} of an hour?", top * one, [60 - top * one, one, low, top * one + 5, top * 10 + low], f"An hour has 60 minutes, so one part is {_f(f'60 {OVER} {low} = {one}')}.")
+
+
+def _fra_larger(rng: Rng) -> Made:
+    row = []
+    while len(row) < 4:
+        low = rng.int(3, 12)
+        top = rng.int(1, low - 1)
+        if math.gcd(top, low) == 1 and all(top * d != n * low for n, d in row):
+            row.append((top, low))
+    best, common = max(row, key=lambda v: v[0] / v[1]), math.lcm(*(d for _, d in row))
+    if common > 120:
+        return _fra_larger(rng)
+    return {"prompt": f"Which of these fractions is the largest? They all have the common bottom {common}.", "right": _f(_over(*best)), "wrong": [_f(_over(*v)) for v in row if v != best],
+            "why": f"With the bottom {common}, the tops are {', '.join(str(n * common // d) for n, d in sorted(row, key=lambda v: v[0] / v[1]))}, from the smallest to the largest."}
+
+
+def _fra_half(rng: Rng) -> Made:
+    more, row = rng.int(0, 1), []
+    while len(row) < 4:
+        low = rng.int(5, 25)
+        off = rng.int(1, 2)
+        up = bool(more) != bool(row)
+        top = (low + off) // 2 + (low % 2 == 0 and off == 1) if up else (low - off) // 2
+        if 2 * top != low and (2 * top > low) == up and all(d != low and n * low != top * d for n, d in row):
+            row.append((top, low))
+    n, d = row[0]
+    return {"prompt": f"Which of these fractions is {'more' if more else 'less'} than a half?", "right": _f(_over(n, d)), "wrong": [_f(_over(*v)) for v in row[1:]],
+            "why": f"Twice the top is {2 * n}, and that's {'more' if more else 'less'} than {d}. For the others, it's the other way around."}
+
+
+def _fra_common(rng: Rng) -> Made:
+    a, b = rng.int(2, 15), rng.int(2, 15)
+    if a >= b or a * b == math.lcm(a, b) and a * b > 60:
+        return _fra_common(rng)
+    m = math.lcm(a, b)
+    return _rest_is(f"What's the smallest common bottom of {_f(_over(1, a))} and {_f(_over(1, b))}?", m, [a * b, a + b, 2 * m, b, m + b], f"Go through the table of {b}, until {a} fits: {_f(f'{m} = {m // b} {TIMES} {b} = {m // a} {TIMES} {a}')}.")
+
+
+def _fra_together(rng: Rng) -> Made:
+    a, b, shape = rng.int(4, 20), rng.int(4, 24), rng.int(0, 1)
+    m = math.lcm(a, b)
+    if a >= b or m == b or m > 180:
+        return _fra_together(rng)
+    ask = (f"One light blinks every {a} seconds, another one every {b} seconds. Now they blink together. After how many seconds does that happen again?",
+           f"One bus leaves every {a} minutes, another one every {b} minutes. Now they leave together. After how many minutes does that happen again?")[shape]
+    return _rest_is(ask, m, [a * b, a + b, 2 * m, b, m + b], f"It's the smallest number in both tables: {_f(f'{m} = {m // a} {TIMES} {a} = {m // b} {TIMES} {b}')}.")
+
+
+def _fra_count(rng: Rng) -> Made:
+    n, minus = rng.int(5, 15), rng.int(0, 1)
+    a, b = rng.int(2, n - 1), rng.int(1, n - 1)
+    if minus and a <= b:
+        return _fra_count(rng)
+    top, sign = (a - b, "-") if minus else (a + b, "+")
+    return _part(f"{SHORT} {_f(f'{_over(a, n)} {sign} {_over(b, n)}')}", top, n, [(top, 2 * n), (a * b, n), (top + 1, n), (a + b, n) if minus else (top, n - 1)], f"The pieces are the same, so only count: {_f(_over(top, n))}. The bottom stays.{_shorter(top, n)}")
+
+
+def _fra_one(rng: Rng) -> Made:
+    whole, low = rng.int(1, 6), rng.int(3, 12)
+    a = rng.int(1, low - 1)
+    if math.gcd(a, low) > 1:
+        return _fra_one(rng)
+    top = whole * low - a
+    before = _over(low, low) if whole == 1 else f"{whole - 1}{_over(low, low)}"
+    return _mixed_part(f"Work it out: {_f(f'{whole} - {_over(a, low)}')}", top, low, [(whole * low + low - a, low), ((whole - 1) * low + a, low), (whole * low + a, low), (whole * low - 1, low)], f"Cut a whole one into {low} pieces: {_f(f'{before} - {_over(a, low)}')}.")
+
+
+def _fra_add(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng)
+    m = math.lcm(b, d)
+    p, q = a * m // b, c * m // d
+    return _part(f"{SHORT} {_f(f'{_over(a, b)} + {_over(c, d)}')}", p + q, m, [(a + c, b + d), (a + c, m), (a + c, b * d), (a * c, b * d)], f"Equal pieces first: {_f(f'{_over(p, m)} + {_over(q, m)} = {_over(p + q, m)}')}.{_shorter(p + q, m)}")
+
+
+def _fra_subtract(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng)
+    m = math.lcm(b, d)
+    p, q = a * m // b, c * m // d
+    if p <= q:
+        return _fra_subtract(rng)
+    return _part(f"{SHORT} {_f(f'{_over(a, b)} - {_over(c, d)}')}", p - q, m, [(abs(a - c), abs(b - d)), (abs(a - c), m), (p + q, m), (p - q, b + d)], f"Equal pieces first: {_f(f'{_over(p, m)} - {_over(q, m)} = {_over(p - q, m)}')}.{_shorter(p - q, m)}")
+
+
+def _fra_mixadd(rng: Rng) -> Made:
+    (a, b, c, d), w, v = _two_parts(rng, 6), rng.int(1, 6), rng.int(1, 6)
+    m = math.lcm(b, d)
+    p, q = a * m // b, c * m // d
+    top = (w + v) * m + p + q
+    more = f" The parts are more than a whole, so 1 goes to the {w + v}." if p + q > m else " That's one more whole." if p + q == m else ""
+    return _mixed_part(f"Work it out: {_f(f'{w}{_over(a, b)} + {v}{_over(c, d)}')}", top, m, [((w + v) * (b + d) + a + c, b + d), (top - m, m), (top + 1, m), (w * v * m + p + q, m), (top - 1, m)],
+                       f"The whole ones are {w + v}, and the parts are {_f(f'{_over(p, m)} + {_over(q, m)} = {_over(p + q, m)}')}.{more}")
+
+
+def _fra_mixsub(rng: Rng) -> Made:
+    n, w, v = rng.int(3, 9), rng.int(3, 9), rng.int(1, 7)
+    a, b = rng.int(1, n - 2), rng.int(2, n - 1)
+    if a >= b or w - v < 2 or math.gcd(a, n) > 1 or math.gcd(b, n) > 1:
+        return _fra_mixsub(rng)
+    top = (w - v) * n + a - b
+    return _mixed_part(f"Work it out: {_f(f'{w}{_over(a, n)} - {v}{_over(b, n)}')}", top, n, [((w - v) * n + b - a, n), (top + n, n), ((w - v - 1) * n + b - a, n), (top - n, n), (top + 1, n)],
+                       f"There aren't enough pieces, only {a}, so break up a whole one: {_f(f'{w - 1}{_over(a + n, n)} - {v}{_over(b, n)}')}.{_shorter(a + n - b, n) and ' Shorten at the end.'}")
+
+
+def _fra_of(rng: Rng) -> Made:
+    low, one = rng.int(3, 10), rng.int(3, 15)
+    top = rng.int(2, low - 1)
+    n = low * one
+    if math.gcd(top, low) > 1:
+        return _fra_of(rng)
+    return _rest_is(f"What's {_f(_over(top, low))} of {n}?", top * one, [one, n - top * one, n - top, n // top if n % top == 0 else top * one + top, (top + 1) * one], f"One part is {_f(f'{n} {OVER} {low} = {one}')}, and you need {top} of them.")
+
+
+def _fra_times(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng)
+    return _part(f"{SHORT} {_f(f'{_over(a, b)} {TIMES} {_over(c, d)}')}", a * c, b * d, [(a * d, b * c), (a + c, b + d), (a * c, b + d), (a * c, math.lcm(b, d))], f"Top times top, bottom times bottom: {_f(_over(a * c, b * d))}.{_shorter(a * c, b * d)}")
+
+
+def _fra_whole(rng: Rng) -> Made:
+    k, low = rng.int(2, 9), rng.int(3, 11)
+    top = rng.int(1, low - 1)
+    if math.gcd(top, low) > 1:
+        return _fra_whole(rng)
+    return _part(f"{SHORT} {_f(f'{k} {TIMES} {_over(top, low)}')}", k * top, low, [(k * top, k * low), (k + top, low), (top, k * low), (k * low + top, low)], f"Only the top is multiplied: {_f(_over(k * top, low))}. {k} times as many pieces of the same size.{_shorter(k * top, low)}")
+
+
+def _fra_back(rng: Rng) -> Made:
+    low, one = rng.int(3, 10), rng.int(3, 12)
+    top = rng.int(2, low - 1)
+    if math.gcd(top, low) > 1:
+        return _fra_back(rng)
+    return _rest_is(f"{_f(_over(top, low))} of a number is {top * one}. What's the number?", low * one, [one, top * top * one // low, top * one + low, top * top * one, low * one + one], f"{top * one} is {top} parts, so one part is {one}. The whole number has {low} of them.")
+
+
+def _fra_mixtimes(rng: Rng) -> Made:
+    w, v, b, d = rng.int(1, 4), rng.int(1, 4), rng.int(2, 6), rng.int(2, 6)
+    a, c = rng.int(1, b - 1), rng.int(1, d - 1)
+    if math.gcd(a, b) > 1 or math.gcd(c, d) > 1:
+        return _fra_mixtimes(rng)
+    p, q = w * b + a, v * d + c
+    return _mixed_part(f"Work it out: {_f(f'{w}{_over(a, b)} {TIMES} {v}{_over(c, d)}')}", p * q, b * d, [(w * v * b * d + a * c, b * d), (p * q + b * d, b * d), (p * d + q * b, b * d), (p * q + 1, b * d)],
+                       f"Turn both into fractions: {_f(f'{_over(p, b)} {TIMES} {_over(q, d)} = {_over(p * q, b * d)}')}.")
+
+
+def _fra_fits(rng: Rng) -> Made:
+    k, low = rng.int(2, 9), rng.int(2, 9)
+    return _rest_is(f"How often does {_f(_over(1, low))} fit into {k}?", k * low, [low, k + low, k * low + k, k * low - 1], f"{_f(f'{k} {OVER} {_over(1, low)} = {k} {TIMES} {low}')}, because it fits {low} times into each whole one.")
+
+
+def _fra_divide(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng)
+    return _part(f"{SHORT} {_f(f'{_over(a, b)} {OVER} {_over(c, d)}')}", a * d, b * c, [(a * c, b * d), (b * c, a * d), (a + d, b + c), (b * d, a * c)], f"Turn the second one around: {_f(f'{_over(a, b)} {TIMES} {_over(d, c)} = {_over(a * d, b * c)}')}.{_shorter(a * d, b * c)}")
+
+
+def _fra_reciprocal(rng: Rng) -> Made:
+    low, shape = rng.int(2, 9), rng.int(0, 2)
+    top = 1 if shape == 0 else rng.int(1, low - 1)
+    if math.gcd(top, low) > 1 or shape == 1 and top == 1:
+        return _fra_reciprocal(rng)
+    if shape == 0:
+        return _part(f"What's the reciprocal of {low}?", 1, low, [(low, 1), (low - 1, low), (2, low), (1, low + 1)], f"{low} is {_f(_over(low, 1))}. Turned around, it's {_f(_over(1, low))}.")
+    if shape == 1:
+        return _part(f"What's the reciprocal of {_f(_over(top, low))}?", low, top, [(top, low), (low - top, low), (1, low), (1, top)], f"Turn it around. {_f(f'{_over(top, low)} {TIMES} {_over(low, top)} = 1')}")
+    w = rng.int(1, 5)
+    n = w * low + top
+    return _part(f"What's the reciprocal of {_f(f'{w}{_over(top, low)}')}?", low, n, [(n, low), (w * top + low, top), (low, top), (top, n)], f"Write it as a fraction first: {_f(_over(n, low))}. Then turn it around.")
+
+
+def _fra_glasses(rng: Rng) -> Made:
+    k, low, thing = rng.int(2, 9), rng.int(3, 8), rng.int(0, 1)
+    top = rng.int(2, low - 1)
+    if math.gcd(top, low) > 1 or k * low % top == 0:
+        return _fra_glasses(rng)
+    ask = (f"You have {k} liters of juice, and a glass holds {_f(_over(top, low))} liter. How many glasses can you fill to the top?",
+           f"You have {k} meters of ribbon, and a bow takes {_f(_over(top, low))} meter. How many bows can you make?")[thing]
+    n = k * low // top
+    return _rest_is(ask, n, [n + 1, k * low, k * top // low, n - 1], f"{_f(f'{k} {OVER} {_over(top, low)} = {k} {TIMES} {_over(low, top)} = {_mixed_tex(k * low, top)}')}, and only the full ones count.")
+
+
+def _fra_factor(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng, 7)
+    return _part(f"Which number is missing? {_f(f'{_over(a, b)} {TIMES} {BOX} = {_over(c, d)}')}", c * b, d * a, [(a * c, b * d), (a * d, b * c), (c, a) if c > a else (a, c), (b, d)], f"Undo the times: {_f(f'{_over(c, d)} {OVER} {_over(a, b)} = {_over(c, d)} {TIMES} {_over(b, a)}')}.")
+
+
+def _fra_rest(rng: Rng) -> Made:
+    a, b, one = rng.int(2, 6), rng.int(2, 6), rng.int(2, 12)
+    n = a * b * one
+    left = (a - 1) * (b - 1) * one
+    rest = n - n // a
+    return _rest_is(f"You have {n} euros. You spend {_f(_over(1, a))} of it on a present, and {_f(_over(1, b))} of the rest on lunch. How many euros are left?", left, [n - n // a - n // b, rest, rest // b, n // a, left + one],
+                    f"After the present, {rest} euros are left. Lunch costs {_f(_over(1, b))} of these {rest}, and that's {rest // b}.")
+
+
+def _fra_way(rng: Rng) -> Made:
+    low, one = rng.int(4, 9), rng.int(2, 15)
+    top = rng.int(1, low - 2)
+    if math.gcd(top, low) > 1:
+        return _fra_way(rng)
+    left = (low - top) * one
+    return _rest_is(f"After {_f(_over(top, low))} of a trip, there are {left} km left. How many km long is the trip?", low * one, [top * one, left + top, left * low, one, low * one + left],
+                    f"The {left} km are the other {low - top} of {low} parts. One part is {one} km.")
+
+
+def _fra_taps(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(3, 12)
+    if a >= b:
+        return _fra_taps(rng)
+    return _part(f"One tap fills a tub in {a} hours, another one in {b} hours. Both are open. Which part of the tub do they fill in one hour?", a + b, a * b, [(1, a + b), (2, a + b), (1, a * b), (a * b, a + b)],
+                 f"The first one fills {_f(_over(1, a))} in an hour, the second one {_f(_over(1, b))}: {_f(f'{_over(1, a)} + {_over(1, b)} = {_frac(a + b, a * b)}')}.")
+
+
+def _fra_amount(rng: Rng) -> Made:
+    kg, low, share = rng.int(2, 6), rng.int(3, 8), rng.int(0, 1)
+    top = rng.int(1, low - 1)
+    if math.gcd(top, low) > 1:
+        return _fra_amount(rng)
+    part, other = kg * low - top, kg * (low - top)
+    right, wrong = (other, part) if share else (part, other)
+    what = f"{_f(_over(top, low))} of it" if share else f"{_f(_over(top, low))} kg"
+    why = f"It's a share: {_f(f'{_over(top, low)} {TIMES} {kg} = {_frac(top * kg, low)}')} kg are gone." if share else f"It's an amount: {_f(f'{kg} - {_over(top, low)}')}."
+    return _mixed_part(f"A bag holds {kg} kg of flour, and you use {what}. How many kg are left?", right, low, [(wrong, low), (kg * top, low), (right + 1, low), (low - top, low)], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -10956,6 +11316,42 @@ KINDS: dict[str, Kind] = {
     "ops-time": Kind("four-operations", "From words to numbers", "intermediate", _ops_time),
     "ops-posts": Kind("four-operations", "From words to numbers", "intermediate", _ops_posts),
     "ops-two": Kind("four-operations", "From words to numbers", "advanced", _ops_two),
+    "fra-left": Kind("fractions", "What a fraction is", "entry", _fra_left),
+    "fra-unit": Kind("fractions", "What a fraction is", "entry", _fra_unit, typed=False),
+    "fra-share": Kind("fractions", "What a fraction is", "entry", _fra_share),
+    "fra-wholes": Kind("fractions", "What a fraction is", "entry", _fra_wholes),
+    "fra-mixed": Kind("fractions", "What a fraction is", "entry", _fra_mixed, typed=False),
+    "fra-top": Kind("fractions", "What a fraction is", "entry", _fra_top),
+    "fra-same": Kind("fractions", "The same amount", "entry", _fra_same),
+    "fra-below": Kind("fractions", "The same amount", "entry", _fra_below),
+    "fra-shorten": Kind("fractions", "The same amount", "entry", _fra_shorten),
+    "fra-divisor": Kind("fractions", "The same amount", "intermediate", _fra_divisor),
+    "fra-digits": Kind("fractions", "The same amount", "intermediate", _fra_digits, typed=False),
+    "fra-minutes": Kind("fractions", "The same amount", "entry", _fra_minutes),
+    "fra-larger": Kind("fractions", "Comparing", "intermediate", _fra_larger, typed=False),
+    "fra-half": Kind("fractions", "Comparing", "entry", _fra_half, typed=False),
+    "fra-common": Kind("fractions", "Comparing", "entry", _fra_common),
+    "fra-together": Kind("fractions", "Comparing", "intermediate", _fra_together),
+    "fra-count": Kind("fractions", "Adding and subtracting", "entry", _fra_count),
+    "fra-one": Kind("fractions", "Adding and subtracting", "entry", _fra_one),
+    "fra-add": Kind("fractions", "Adding and subtracting", "entry", _fra_add),
+    "fra-subtract": Kind("fractions", "Adding and subtracting", "entry", _fra_subtract),
+    "fra-mixadd": Kind("fractions", "Adding and subtracting", "intermediate", _fra_mixadd),
+    "fra-mixsub": Kind("fractions", "Adding and subtracting", "intermediate", _fra_mixsub),
+    "fra-of": Kind("fractions", "Multiplying", "entry", _fra_of),
+    "fra-times": Kind("fractions", "Multiplying", "entry", _fra_times),
+    "fra-whole": Kind("fractions", "Multiplying", "entry", _fra_whole),
+    "fra-back": Kind("fractions", "Multiplying", "intermediate", _fra_back),
+    "fra-mixtimes": Kind("fractions", "Multiplying", "intermediate", _fra_mixtimes),
+    "fra-fits": Kind("fractions", "Dividing", "entry", _fra_fits),
+    "fra-divide": Kind("fractions", "Dividing", "entry", _fra_divide),
+    "fra-reciprocal": Kind("fractions", "Dividing", "entry", _fra_reciprocal),
+    "fra-glasses": Kind("fractions", "Dividing", "intermediate", _fra_glasses),
+    "fra-factor": Kind("fractions", "Dividing", "advanced", _fra_factor),
+    "fra-rest": Kind("fractions", "Fractions in words", "intermediate", _fra_rest),
+    "fra-way": Kind("fractions", "Fractions in words", "intermediate", _fra_way),
+    "fra-taps": Kind("fractions", "Fractions in words", "advanced", _fra_taps),
+    "fra-amount": Kind("fractions", "Fractions in words", "intermediate", _fra_amount),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

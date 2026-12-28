@@ -21,6 +21,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless four operations',
     about: 'Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.',
   },
+  {
+    id: 'fractions',
+    title: 'Endless fractions',
+    about: 'Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.',
+  },
   { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
   {
     id: 'equations',

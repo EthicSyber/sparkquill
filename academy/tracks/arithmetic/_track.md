@@ -4,7 +4,7 @@ summary: "Everything that comes before algebra, from the first digit on: whole n
 project: change, recipes, distances and discounts, worked out by hand and checked
 school: Mathematics
 order: 99
-decks: [four-operations]
+decks: [four-operations, fractions]
 quiz: arithmetic-quiz
 tags: [arithmetic]
 ---
@@ -24,9 +24,9 @@ Take a pen and paper. Most of this can be done in your head, but your head works
 
 Before you calculate, guess. After you've calculated, compare. That one habit finds more mistakes than anything else.
 
-The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. If you type a calculation such as `20 - 2*(1 + 3)^2/4`, you see which part comes first. Do it yourself, and then look where your way was different.
+The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
 
-After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations) has new numbers on every run. In the deck [The four operations](/decks/four-operations), you type your answers.
+After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations) and [Endless fractions](/decks/generate:fractions) have new numbers on every run. In the decks [The four operations](/decks/four-operations) and [Fractions](/decks/fractions), you type your answers.
 
 ## The path
 
@@ -50,3 +50,24 @@ After each lesson, take its quiz. [Endless four operations](/decks/generate:four
 | AR13 | Times is a bundle, so it comes before plus |
 | AR14 | The exponent counts the factors |
 | AR15 | Understand the story first, and calculate last |
+
+### Unit 2: Fractions
+
+| Lesson | The new idea |
+|---|---|
+| AR16 | The bottom is the name of the pieces, the top counts them |
+| AR17 | A fraction is one number, and it's a division |
+| AR18 | A mixed number has a hidden plus |
+| AR19 | Cut the pieces again, and the amount stays the same |
+| AR20 | Divide the top and the bottom until only 1 divides both |
+| AR21 | Make the pieces equal, or find a trick that saves you the work |
+| AR22 | With equal pieces, you only count |
+| AR23 | The common bottom is in the table of both |
+| AR24 | Equal pieces first, then add |
+| AR25 | Break up a whole one when there aren't enough pieces |
+| AR26 | "Of" means times |
+| AR27 | Top times top, bottom times bottom, and a rectangle shows why |
+| AR28 | Cross out one above with one below |
+| AR29 | Dividing asks how often it fits |
+| AR30 | Dividing is multiplying by the reciprocal |
+| AR31 | Always ask: a part of what? |

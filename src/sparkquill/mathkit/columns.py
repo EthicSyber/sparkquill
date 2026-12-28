@@ -312,14 +312,6 @@ def in_order(t) -> list[tuple] | None:
     return steps if len(steps) > 1 else None
 
 
-def bysteps(t) -> tuple:
-    """A calculation, one operation at a time, in the right order."""
-    steps = in_order(t)
-    if not steps:
-        raise MathSyntaxError("This needs a calculation with whole numbers and at least two operations.", hint="Try 20 - 2*(1 + 3)^2/4.")
-    return steps[-1][1], steps, "", None
-
-
 def column(t) -> tuple:
     """A sum, a difference or a product as it's written by hand, one number under the other."""
     ns = [_value(x[1] if x[0] == "neg" else x) for x in t[1:]] if t[0] in ("add", "mul", "div") else []

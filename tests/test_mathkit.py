@@ -2442,6 +2442,82 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_fraction(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about fractions: everything is worked out again from the prompt alone."""
+    F = Fraction
+    prompt, choices = q["prompt"], {c["id"]: c["text"] for c in q["choices"]}
+    lines = re.findall(r"\$`(.+?)`\$", prompt)
+
+    def worth(tex: str) -> Fraction:
+        code = re.sub(r"(\d*)\\frac\{(\d+)\}\{(\d+)\}", lambda m: f"(F({m[1] or 0})+F({m[2]},{m[3]}))", tex.strip("$`"))
+        return F(eval(re.sub(r"(?<![\w(,])(\d+)(?![\w,)])", r"F(\1)", code.replace(r"\times", "*").replace(r"\div", "/")), {"__builtins__": {}, "F": F}))
+
+    def first(fits, most: int = 5000) -> int:
+        return next(x for x in range(1, most) if fits(x))
+
+    n = [int(v) for v in re.findall(r"\d+", re.sub(r"\$`.+?`\$", "", prompt))]
+    values = {k: worth(v) for k, v in choices.items()}
+    right = values[q["answer"]]
+    assert len(set(values.values())) == 4, prompt
+    if kind in ("fra-unit", "fra-larger"):
+        assert right == max(values.values()) and (kind == "fra-unit" or n == [math.lcm(*(v.denominator for v in values.values()))]), prompt
+        return
+    if kind == "fra-digits":
+        assert [k for k, v in values.items() if v % n[0] == 0] == [q["answer"]], prompt
+        return
+    if kind == "fra-half":
+        assert [k for k, v in values.items() if (v > F(1, 2) if "more" in prompt else v < F(1, 2))] == [q["answer"]], prompt
+        return
+
+    def solve() -> int | Fraction:
+        parts = [worth(line) for line in lines if r"\square" not in line]
+        if kind == "fra-left":
+            return 1 - n[1] * F(1, n[0])
+        if kind == "fra-share":
+            return F(n[1], n[0])
+        if kind == "fra-wholes":
+            return first(lambda x: x + 1 > parts[0])
+        if kind in ("fra-top", "fra-same", "fra-below", "fra-factor"):
+            left, other = lines[0].split("=")
+            if kind == "fra-factor":
+                return worth(other) / worth(left.replace(r"\times \square", ""))
+            return first(lambda x: worth(left) == worth(other.replace(r"\square", str(x))))
+        if kind == "fra-divisor":
+            return max(d for d in range(1, n[0] + 1) if n[0] % d == n[1] % d == 0)
+        if kind == "fra-minutes":
+            return 60 * parts[0]
+        if kind == "fra-common":
+            return first(lambda x: all((x * p).denominator == 1 for p in parts))
+        if kind == "fra-together":
+            return first(lambda x: x % n[0] == x % n[1] == 0)
+        if kind == "fra-of":
+            return parts[0] * n[0]
+        if kind == "fra-back":
+            return first(lambda x: parts[0] * x == n[0])
+        if kind == "fra-fits":
+            return n[0] / parts[0]
+        if kind == "fra-reciprocal":
+            return 1 / (parts[0] if parts else F(n[0]))
+        if kind == "fra-glasses":
+            return first(lambda x: (x + 1) * parts[0] > n[0])
+        if kind == "fra-rest":
+            return n[0] * (1 - parts[0]) * (1 - parts[1])
+        if kind == "fra-way":
+            return first(lambda x: x - parts[0] * x == n[0])
+        if kind == "fra-taps":
+            return F(1, n[0]) + F(1, n[1])
+        if kind == "fra-amount":
+            return n[0] - parts[0] * (n[0] if "of it" in prompt else 1)
+        assert len(lines) == 1, prompt
+        return parts[0]
+
+    assert right == solve(), f"{prompt}: {choices[q['answer']]}, not {solve()}"
+    top, low = re.search(r"\\frac\{(\d+)\}\{(\d+)\}", choices[q["answer"]] + r"\frac{1}{1}").groups()
+    assert math.gcd(int(top), int(low)) == 1, prompt
+    if asked and "accept" in asked:
+        assert Fraction(asked["accept"][0]) == right, prompt
+
+
 def check_four_operations(kind: str, q: dict, asked: dict | None) -> None:
     """A question about the four operations: a line of numbers is worked out, and for the rest, the numbers are tried one after the other."""
     prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
@@ -3504,6 +3580,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("whl-"):
             check_whole_numbers(kind, q, asked)
+            continue
+        if kind.startswith("fra-"):
+            check_fraction(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

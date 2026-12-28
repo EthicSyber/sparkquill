@@ -341,15 +341,6 @@ export function inOrder(start) {
   return steps.length > 1 ? steps : null;
 }
 
-/** A calculation, one operation at a time, in the right order. */
-export function bysteps(t) {
-  const steps = inOrder(t);
-  if (!steps) {
-    throw new MathSyntaxError('This needs a calculation with whole numbers and at least two operations.', { hint: 'Try 20 - 2*(1 + 3)^2/4.' });
-  }
-  return [steps.at(-1)[1], steps];
-}
-
 /** A sum, a difference or a product as it's written by hand, one number under the other. */
 export function column(t) {
   const [kind, ...parts] = t;

@@ -12907,6 +12907,524 @@ function opsTwo(rng) {
   return restIs(ask, right, near, why + (asked ? ` The larger one has the ${more} on top.` : ''));
 }
 
+const SHORT = 'Work it out, and shorten the result if you can:';
+const BOX = '\\square';
+const CAKES = ['cake', 'pizza', 'chocolate bar', 'melon'];
+const boxOver = (low) => `\\frac{${BOX}}{${low}}`;
+const lcm = (...ns) => ns.reduce((a, b) => (a * b) / gcd(a, b));
+const arePieces = (n) => (n === 1 ? 'is' : 'are');
+const positive = (pairs) => pairs.filter(([a, b]) => a > 0 && b > 0);
+
+/** A question with a fraction, as short as possible, as its answer. */
+function part(ask, top, low, wrong, why) {
+  const right = f(frac(top, low));
+  return {
+    prompt: ask,
+    right,
+    accept: [slash(top, low)],
+    match: 'math',
+    form: 'simplest',
+    wrong: without(
+      positive(wrong).map((w) => f(frac(...w))),
+      right,
+    ),
+    more: [1, 2, 3, 4].map((k) => f(frac(top + k, low))),
+    why,
+  };
+}
+
+/** 7/4 as 1 3/4, as short as possible. */
+function mixedTex(top, low) {
+  [top, low] = lowest(top, low);
+  const [whole, more] = [div(top, low), top % low];
+  return more ? `${whole || ''}${over(more, low)}` : String(whole);
+}
+
+/** A question with a mixed number as its answer. Typed as a fraction, it counts as well. */
+function mixedPart(ask, top, low, wrong, why) {
+  const right = f(mixedTex(top, low));
+  return {
+    prompt: ask,
+    right,
+    accept: [slash(top, low)],
+    match: 'math',
+    wrong: without(
+      positive(wrong).map((w) => f(mixedTex(...w))),
+      right,
+    ),
+    more: [1, 2, 3, 4].map((k) => f(mixedTex(top + k * low, low))),
+    why,
+  };
+}
+
+/** The last step, if there is one. */
+const shorter = (top, low) => (lowest(top, low)[1] === low ? '' : ` Shortened, that's ${f(frac(top, low))}.`);
+
+/** Two fractions below 1 that can't be shortened, with different bottoms. */
+function twoParts(rng, most = 9) {
+  const [a, b] = [rng.int(1, most - 1), rng.int(2, most)];
+  const [c, d] = [rng.int(1, most - 1), rng.int(2, most)];
+  const fine = a < b && c < d && b !== d && gcd(a, b) === 1 && gcd(c, d) === 1;
+  return fine ? [a, b, c, d] : twoParts(rng, most);
+}
+
+function fraLeft(rng) {
+  const [n, cake] = [rng.int(5, 12), rng.pick(CAKES)];
+  const k = rng.int(2, n - 1);
+  const ask = `A ${cake} is cut into ${n} equal pieces, and you eat ${k} of them. Which part of the ${cake} is left?`;
+  const near = [
+    [k, n],
+    [n - k, k],
+    [1, n - k],
+    [k, n + k],
+  ];
+  return part(ask, n - k, n, near, `${n - k} of the ${n} pieces ${arePieces(n - k)} left: ${f(over(n - k, n))}.${shorter(n - k, n)}`);
+}
+
+function fraUnit(rng) {
+  const lows = rng.shuffled(range(2, 12)).slice(0, 4);
+  const low = Math.min(...lows);
+  return {
+    prompt: 'Which of these fractions is the largest?',
+    right: f(over(1, low)),
+    wrong: lows.filter((d) => d !== low).map((d) => f(over(1, d))),
+    why: `It's one piece each time, and pieces are largest if the whole is cut into only ${low}.`,
+  };
+}
+
+function fraShare(rng) {
+  const [k, n] = [rng.int(2, 9), rng.int(3, 12)];
+  if (k >= n) return fraShare(rng);
+  const thing = rng.pick(['liters of juice', 'pizzas', 'kg of rice', 'meters of ribbon']);
+  const ask = `${n} friends share ${k} ${thing} equally. How many ${thing.split(' ')[0]} does each one get?`;
+  const near = [
+    [n, k],
+    [1, n],
+    [1, k],
+    [k, n + k],
+  ];
+  return part(ask, k, n, near, `${f(`${k} ${OVER} ${n} = ${over(k, n)}`)}, because the bar means divided by.${shorter(k, n)}`);
+}
+
+function fraWholes(rng) {
+  const [low, whole] = [rng.int(3, 9), rng.int(2, 9)];
+  const more = rng.int(1, low - 1);
+  const top = whole * low + more;
+  const why = `${f(`${whole} ${TIMES} ${low} = ${whole * low}`)}, and ${more} ${arePieces(more)} left. So it's ${f(`${whole}${over(more, low)}`)}.`;
+  return restIs(`How many whole ones are in ${f(over(top, low))}?`, whole, [whole + 1, more, top - low, low], why);
+}
+
+function fraMixed(rng) {
+  const [low, whole] = [rng.int(3, 9), rng.int(1, 9)];
+  const more = rng.int(1, low - 1);
+  if (whole === more || gcd(more, low) > 1) return fraMixed(rng);
+  const top = whole * low + more;
+  const near = [
+    [more * low + whole, low],
+    [whole * low + low - more, low],
+    [(whole + 1) * low + more, low],
+  ];
+  const why = `${low} goes into ${top} ${whole} time${whole === 1 ? '' : 's'}, and the rest is ${more}. The bottom stays.`;
+  return mixedPart(`Which mixed number is ${f(over(top, low))}?`, top, low, near, why);
+}
+
+function fraTop(rng) {
+  const [low, whole] = [rng.int(3, 9), rng.int(2, 9)];
+  const more = rng.int(1, low - 1);
+  const why = `The whole ones are ${f(`${whole} ${TIMES} ${low} = ${whole * low}`)} pieces, and there ${arePieces(more)} ${more} more.`;
+  const near = [whole + more, whole * more, whole * more + low, whole * low];
+  return restIs(`Which number is missing? ${f(`${whole}${over(more, low)} = ${boxOver(low)}`)}`, whole * low + more, near, why);
+}
+
+function fraSame(rng) {
+  const [low, k] = [rng.int(2, 9), rng.int(2, 9)];
+  const top = rng.int(1, low - 1);
+  const why = `From ${low} to ${low * k}, it's times ${k}. So the top needs times ${k}, too: ${f(`${top} ${TIMES} ${k}`)}.`;
+  const near = [top, top + low * k - low, low * k - low + top + 1, top * k + k, k];
+  return restIs(`Which number is missing? ${f(`${over(top, low)} = ${boxOver(low * k)}`)}`, top * k, near, why);
+}
+
+function fraBelow(rng) {
+  const [low, k] = [rng.int(3, 9), rng.int(2, 9)];
+  const top = rng.int(2, low);
+  if (top === low) return fraBelow(rng);
+  const why = `From ${top} to ${top * k}, it's times ${k}. So the bottom needs times ${k}, too: ${f(`${low} ${TIMES} ${k}`)}.`;
+  const near = [low, low + top * k - top, low * k + k, top * k * low];
+  return restIs(`Which number is missing? ${f(`${over(top, low)} = ${over(top * k, BOX)}`)}`, low * k, near, why);
+}
+
+function fraShorten(rng) {
+  const [low, k] = [rng.int(3, 12), rng.pick([2, 3, 4, 5, 6, 8, 9, 10, 12])];
+  const top = rng.int(1, low - 1);
+  if (gcd(top, low) > 1) return fraShorten(rng);
+  const near = [
+    [top + 1, low + 1],
+    [top, low + 1],
+    [low - top, low],
+    [top + 1, low],
+  ];
+  const [one, two] = [top, low].map((n) => f(`${n * k} ${OVER} ${k} = ${n}`));
+  const why = `The largest number that divides both is ${k}: ${one} and ${two}.`;
+  return part(`Shorten ${f(over(top * k, low * k))} as much as possible.`, top, low, near, why);
+}
+
+function fraDivisor(rng) {
+  const [g, a, b] = [rng.int(3, 15), rng.int(2, 8), rng.int(2, 8)];
+  if (a >= b || gcd(a, b) > 1) return fraDivisor(rng);
+  const small = [2, 3, 5, 7, 11, 13].find((p) => g % p === 0);
+  const near = [small < g ? small : 1, b - a > 1 ? (b - a) * g : g * a, g * 2, g + 1, a];
+  const why = `${f(`${g * a} = ${a} ${TIMES} ${g}`)} and ${f(`${g * b} = ${b} ${TIMES} ${g}`)}, and ${a} and ${b} have nothing in common.`;
+  return restIs(`What's the largest number that divides both ${g * a} and ${g * b}?`, g, near, why);
+}
+
+function fraDigits(rng) {
+  const by = rng.pick([3, 9]);
+  const row = [rng.int(12, 109) * by];
+  while (row.length < 4) row.push(rng.int(12, 109) * by + rng.int(1, by - 1));
+  if (new Set(row).size < 4) return fraDigits(rng);
+  const digits = [...String(row[0])].map(Number);
+  const why = `Add the digits: ${f(`${digits.join(' + ')} = ${sum(digits)}`)}, and ${by} goes into that.`;
+  const [right, ...wrong] = row.map((n) => f(String(n)));
+  return { prompt: `Which of these numbers can be divided by ${by}?`, right, wrong, why };
+}
+
+function fraMinutes(rng) {
+  const low = rng.pick([2, 3, 4, 5, 6, 10, 12, 15, 20]);
+  const top = rng.int(1, low - 1);
+  if (gcd(top, low) > 1) return fraMinutes(rng);
+  const one = 60 / low;
+  const why = `An hour has 60 minutes, so one part is ${f(`60 ${OVER} ${low} = ${one}`)}.`;
+  const near = [60 - top * one, one, low, top * one + 5, top * 10 + low];
+  return restIs(`How many minutes are ${f(over(top, low))} of an hour?`, top * one, near, why);
+}
+
+function fraLarger(rng) {
+  const row = [];
+  while (row.length < 4) {
+    const low = rng.int(3, 12);
+    const top = rng.int(1, low - 1);
+    if (gcd(top, low) === 1 && row.every(([n, d]) => top * d !== n * low)) row.push([top, low]);
+  }
+  const common = lcm(...row.map(([, d]) => d));
+  if (common > 120) return fraLarger(rng);
+  const sorted = [...row].sort(([a, b], [c, d]) => a / b - c / d);
+  const best = sorted.at(-1);
+  return {
+    prompt: `Which of these fractions is the largest? They all have the common bottom ${common}.`,
+    right: f(over(...best)),
+    wrong: row.filter((v) => v !== best).map((v) => f(over(...v))),
+    why: `With the bottom ${common}, the tops are ${sorted.map(([n, d]) => (n * common) / d).join(', ')}, from the smallest to the largest.`,
+  };
+}
+
+function fraHalf(rng) {
+  const more = rng.int(0, 1);
+  const row = [];
+  while (row.length < 4) {
+    const low = rng.int(5, 25);
+    const off = rng.int(1, 2);
+    const up = Boolean(more) !== row.length > 0;
+    const top = up ? div(low + off, 2) + (low % 2 === 0 && off === 1 ? 1 : 0) : div(low - off, 2);
+    if (2 * top !== low && 2 * top > low === up && row.every(([n, d]) => d !== low && n * low !== top * d)) row.push([top, low]);
+  }
+  const [n, d] = row[0];
+  const word = more ? 'more' : 'less';
+  const [right, ...wrong] = row.map((v) => f(over(...v)));
+  const why = `Twice the top is ${2 * n}, and that's ${word} than ${d}. For the others, it's the other way around.`;
+  return { prompt: `Which of these fractions is ${word} than a half?`, right, wrong, why };
+}
+
+function fraCommon(rng) {
+  const [a, b] = [rng.int(2, 15), rng.int(2, 15)];
+  const m = lcm(a, b);
+  if (a >= b || (a * b === m && a * b > 60)) return fraCommon(rng);
+  const why = `Go through the table of ${b}, until ${a} fits: ${f(`${m} = ${m / b} ${TIMES} ${b} = ${m / a} ${TIMES} ${a}`)}.`;
+  return restIs(`What's the smallest common bottom of ${f(over(1, a))} and ${f(over(1, b))}?`, m, [a * b, a + b, 2 * m, b, m + b], why);
+}
+
+function fraTogether(rng) {
+  const [a, b, shape] = [rng.int(4, 20), rng.int(4, 24), rng.int(0, 1)];
+  const m = lcm(a, b);
+  if (a >= b || m === b || m > 180) return fraTogether(rng);
+  const ask = shape
+    ? `One bus leaves every ${a} minutes, another one every ${b} minutes. Now they leave together. After how many minutes does that happen again?`
+    : `One light blinks every ${a} seconds, another one every ${b} seconds. Now they blink together. After how many seconds does that happen again?`;
+  const why = `It's the smallest number in both tables: ${f(`${m} = ${m / a} ${TIMES} ${a} = ${m / b} ${TIMES} ${b}`)}.`;
+  return restIs(ask, m, [a * b, a + b, 2 * m, b, m + b], why);
+}
+
+function fraCount(rng) {
+  const [n, isMinus] = [rng.int(5, 15), rng.int(0, 1)];
+  const [a, b] = [rng.int(2, n - 1), rng.int(1, n - 1)];
+  if (isMinus && a <= b) return fraCount(rng);
+  const [top, sign] = isMinus ? [a - b, '-'] : [a + b, '+'];
+  const near = [[top, 2 * n], [a * b, n], [top + 1, n], isMinus ? [a + b, n] : [top, n - 1]];
+  const why = `The pieces are the same, so only count: ${f(over(top, n))}. The bottom stays.${shorter(top, n)}`;
+  return part(`${SHORT} ${f(`${over(a, n)} ${sign} ${over(b, n)}`)}`, top, n, near, why);
+}
+
+function fraOne(rng) {
+  const [whole, low] = [rng.int(1, 6), rng.int(3, 12)];
+  const a = rng.int(1, low - 1);
+  if (gcd(a, low) > 1) return fraOne(rng);
+  const before = `${whole === 1 ? '' : whole - 1}${over(low, low)}`;
+  const near = [
+    [whole * low + low - a, low],
+    [(whole - 1) * low + a, low],
+    [whole * low + a, low],
+    [whole * low - 1, low],
+  ];
+  const why = `Cut a whole one into ${low} pieces: ${f(`${before} - ${over(a, low)}`)}.`;
+  return mixedPart(`Work it out: ${f(`${whole} - ${over(a, low)}`)}`, whole * low - a, low, near, why);
+}
+
+function fraAdd(rng) {
+  const [a, b, c, d] = twoParts(rng);
+  const m = lcm(b, d);
+  const [p, q] = [(a * m) / b, (c * m) / d];
+  const near = [
+    [a + c, b + d],
+    [a + c, m],
+    [a + c, b * d],
+    [a * c, b * d],
+  ];
+  const why = `Equal pieces first: ${f(`${over(p, m)} + ${over(q, m)} = ${over(p + q, m)}`)}.${shorter(p + q, m)}`;
+  return part(`${SHORT} ${f(`${over(a, b)} + ${over(c, d)}`)}`, p + q, m, near, why);
+}
+
+function fraSubtract(rng) {
+  const [a, b, c, d] = twoParts(rng);
+  const m = lcm(b, d);
+  const [p, q] = [(a * m) / b, (c * m) / d];
+  if (p <= q) return fraSubtract(rng);
+  const near = [
+    [abs(a - c), abs(b - d)],
+    [abs(a - c), m],
+    [p + q, m],
+    [p - q, b + d],
+  ];
+  const why = `Equal pieces first: ${f(`${over(p, m)} - ${over(q, m)} = ${over(p - q, m)}`)}.${shorter(p - q, m)}`;
+  return part(`${SHORT} ${f(`${over(a, b)} - ${over(c, d)}`)}`, p - q, m, near, why);
+}
+
+function fraMixadd(rng) {
+  const [[a, b, c, d], w, v] = [twoParts(rng, 6), rng.int(1, 6), rng.int(1, 6)];
+  const m = lcm(b, d);
+  const [p, q] = [(a * m) / b, (c * m) / d];
+  const top = (w + v) * m + p + q;
+  let more = '';
+  if (p + q > m) more = ` The parts are more than a whole, so 1 goes to the ${w + v}.`;
+  else if (p + q === m) more = " That's one more whole.";
+  const near = [
+    [(w + v) * (b + d) + a + c, b + d],
+    [top - m, m],
+    [top + 1, m],
+    [w * v * m + p + q, m],
+    [top - 1, m],
+  ];
+  const why = `The whole ones are ${w + v}, and the parts are ${f(`${over(p, m)} + ${over(q, m)} = ${over(p + q, m)}`)}.${more}`;
+  return mixedPart(`Work it out: ${f(`${w}${over(a, b)} + ${v}${over(c, d)}`)}`, top, m, near, why);
+}
+
+function fraMixsub(rng) {
+  const [n, w, v] = [rng.int(3, 9), rng.int(3, 9), rng.int(1, 7)];
+  const [a, b] = [rng.int(1, n - 2), rng.int(2, n - 1)];
+  if (a >= b || w - v < 2 || gcd(a, n) > 1 || gcd(b, n) > 1) return fraMixsub(rng);
+  const top = (w - v) * n + a - b;
+  const near = [
+    [(w - v) * n + b - a, n],
+    [top + n, n],
+    [(w - v - 1) * n + b - a, n],
+    [top - n, n],
+    [top + 1, n],
+  ];
+  const last = shorter(a + n - b, n) ? ' Shorten at the end.' : '';
+  const why = `There aren't enough pieces, only ${a}, so break up a whole one: ${f(`${w - 1}${over(a + n, n)} - ${v}${over(b, n)}`)}.${last}`;
+  return mixedPart(`Work it out: ${f(`${w}${over(a, n)} - ${v}${over(b, n)}`)}`, top, n, near, why);
+}
+
+function fraOf(rng) {
+  const [low, one] = [rng.int(3, 10), rng.int(3, 15)];
+  const top = rng.int(2, low - 1);
+  const n = low * one;
+  if (gcd(top, low) > 1) return fraOf(rng);
+  const near = [one, n - top * one, n - top, n % top ? top * one + top : n / top, (top + 1) * one];
+  return restIs(`What's ${f(over(top, low))} of ${n}?`, top * one, near, `One part is ${f(`${n} ${OVER} ${low} = ${one}`)}, and you need ${top} of them.`);
+}
+
+function fraTimes(rng) {
+  const [a, b, c, d] = twoParts(rng);
+  const near = [
+    [a * d, b * c],
+    [a + c, b + d],
+    [a * c, b + d],
+    [a * c, lcm(b, d)],
+  ];
+  const why = `Top times top, bottom times bottom: ${f(over(a * c, b * d))}.${shorter(a * c, b * d)}`;
+  return part(`${SHORT} ${f(`${over(a, b)} ${TIMES} ${over(c, d)}`)}`, a * c, b * d, near, why);
+}
+
+function fraWhole(rng) {
+  const [k, low] = [rng.int(2, 9), rng.int(3, 11)];
+  const top = rng.int(1, low - 1);
+  if (gcd(top, low) > 1) return fraWhole(rng);
+  const near = [
+    [k * top, k * low],
+    [k + top, low],
+    [top, k * low],
+    [k * low + top, low],
+  ];
+  const why = `Only the top is multiplied: ${f(over(k * top, low))}. ${k} times as many pieces of the same size.${shorter(k * top, low)}`;
+  return part(`${SHORT} ${f(`${k} ${TIMES} ${over(top, low)}`)}`, k * top, low, near, why);
+}
+
+function fraBack(rng) {
+  const [low, one] = [rng.int(3, 10), rng.int(3, 12)];
+  const top = rng.int(2, low - 1);
+  if (gcd(top, low) > 1) return fraBack(rng);
+  const n = top * one;
+  const why = `${n} is ${top} parts, so one part is ${one}. The whole number has ${low} of them.`;
+  const near = [one, div(top * n, low), n + low, top * n, low * one + one];
+  return restIs(`${f(over(top, low))} of a number is ${n}. What's the number?`, low * one, near, why);
+}
+
+function fraMixtimes(rng) {
+  const [w, v, b, d] = [rng.int(1, 4), rng.int(1, 4), rng.int(2, 6), rng.int(2, 6)];
+  const [a, c] = [rng.int(1, b - 1), rng.int(1, d - 1)];
+  if (gcd(a, b) > 1 || gcd(c, d) > 1) return fraMixtimes(rng);
+  const [p, q] = [w * b + a, v * d + c];
+  const near = [
+    [w * v * b * d + a * c, b * d],
+    [p * q + b * d, b * d],
+    [p * d + q * b, b * d],
+    [p * q + 1, b * d],
+  ];
+  const why = `Turn both into fractions: ${f(`${over(p, b)} ${TIMES} ${over(q, d)} = ${over(p * q, b * d)}`)}.`;
+  return mixedPart(`Work it out: ${f(`${w}${over(a, b)} ${TIMES} ${v}${over(c, d)}`)}`, p * q, b * d, near, why);
+}
+
+function fraFits(rng) {
+  const [k, low] = [rng.int(2, 9), rng.int(2, 9)];
+  const why = `${f(`${k} ${OVER} ${over(1, low)} = ${k} ${TIMES} ${low}`)}, because it fits ${low} times into each whole one.`;
+  return restIs(`How often does ${f(over(1, low))} fit into ${k}?`, k * low, [low, k + low, k * low + k, k * low - 1], why);
+}
+
+function fraDivide(rng) {
+  const [a, b, c, d] = twoParts(rng);
+  const near = [
+    [a * c, b * d],
+    [b * c, a * d],
+    [a + d, b + c],
+    [b * d, a * c],
+  ];
+  const why = `Turn the second one around: ${f(`${over(a, b)} ${TIMES} ${over(d, c)} = ${over(a * d, b * c)}`)}.${shorter(a * d, b * c)}`;
+  return part(`${SHORT} ${f(`${over(a, b)} ${OVER} ${over(c, d)}`)}`, a * d, b * c, near, why);
+}
+
+function fraReciprocal(rng) {
+  const [low, shape] = [rng.int(2, 9), rng.int(0, 2)];
+  const top = shape === 0 ? 1 : rng.int(1, low - 1);
+  if (gcd(top, low) > 1 || (shape === 1 && top === 1)) return fraReciprocal(rng);
+  const ask = (tex) => `What's the reciprocal of ${tex}?`;
+  if (shape === 0) {
+    const near = [
+      [low, 1],
+      [low - 1, low],
+      [2, low],
+      [1, low + 1],
+    ];
+    return part(ask(low), 1, low, near, `${low} is ${f(over(low, 1))}. Turned around, it's ${f(over(1, low))}.`);
+  }
+  if (shape === 1) {
+    const near = [
+      [top, low],
+      [low - top, low],
+      [1, low],
+      [1, top],
+    ];
+    return part(ask(f(over(top, low))), low, top, near, `Turn it around. ${f(`${over(top, low)} ${TIMES} ${over(low, top)} = 1`)}`);
+  }
+  const w = rng.int(1, 5);
+  const n = w * low + top;
+  const near = [
+    [n, low],
+    [w * top + low, top],
+    [low, top],
+    [top, n],
+  ];
+  return part(ask(f(`${w}${over(top, low)}`)), low, n, near, `Write it as a fraction first: ${f(over(n, low))}. Then turn it around.`);
+}
+
+function fraGlasses(rng) {
+  const [k, low, thing] = [rng.int(2, 9), rng.int(3, 8), rng.int(0, 1)];
+  const top = rng.int(2, low - 1);
+  if (gcd(top, low) > 1 || (k * low) % top === 0) return fraGlasses(rng);
+  const ask = thing
+    ? `You have ${k} meters of ribbon, and a bow takes ${f(over(top, low))} meter. How many bows can you make?`
+    : `You have ${k} liters of juice, and a glass holds ${f(over(top, low))} liter. How many glasses can you fill to the top?`;
+  const n = div(k * low, top);
+  const line = f(`${k} ${OVER} ${over(top, low)} = ${k} ${TIMES} ${over(low, top)} = ${mixedTex(k * low, top)}`);
+  return restIs(ask, n, [n + 1, k * low, div(k * top, low), n - 1], `${line}, and only the full ones count.`);
+}
+
+function fraFactor(rng) {
+  const [a, b, c, d] = twoParts(rng, 7);
+  const near = [[a * c, b * d], [a * d, b * c], c > a ? [c, a] : [a, c], [b, d]];
+  const why = `Undo the times: ${f(`${over(c, d)} ${OVER} ${over(a, b)} = ${over(c, d)} ${TIMES} ${over(b, a)}`)}.`;
+  return part(`Which number is missing? ${f(`${over(a, b)} ${TIMES} ${BOX} = ${over(c, d)}`)}`, c * b, d * a, near, why);
+}
+
+function fraRest(rng) {
+  const [a, b, one] = [rng.int(2, 6), rng.int(2, 6), rng.int(2, 12)];
+  const n = a * b * one;
+  const left = (a - 1) * (b - 1) * one;
+  const rest = n - n / a;
+  const ask = `You have ${n} euros. You spend ${f(over(1, a))} of it on a present, and ${f(over(1, b))} of the rest on lunch. How many euros are left?`;
+  const why = `After the present, ${rest} euros are left. Lunch costs ${f(over(1, b))} of these ${rest}, and that's ${rest / b}.`;
+  return restIs(ask, left, [n - n / a - n / b, rest, rest / b, n / a, left + one], why);
+}
+
+function fraWay(rng) {
+  const [low, one] = [rng.int(4, 9), rng.int(2, 15)];
+  const top = rng.int(1, low - 2);
+  if (gcd(top, low) > 1) return fraWay(rng);
+  const left = (low - top) * one;
+  const ask = `After ${f(over(top, low))} of a trip, there are ${left} km left. How many km long is the trip?`;
+  const why = `The ${left} km are the other ${low - top} of ${low} parts. One part is ${one} km.`;
+  return restIs(ask, low * one, [top * one, left + top, left * low, one, low * one + left], why);
+}
+
+function fraTaps(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(3, 12)];
+  if (a >= b) return fraTaps(rng);
+  const near = [
+    [1, a + b],
+    [2, a + b],
+    [1, a * b],
+    [a * b, a + b],
+  ];
+  const [one, two] = [over(1, a), over(1, b)];
+  const ask = `One tap fills a tub in ${a} hours, another one in ${b} hours. Both are open. Which part of the tub do they fill in one hour?`;
+  const why = `The first one fills ${f(one)} in an hour, the second one ${f(two)}: ${f(`${one} + ${two} = ${frac(a + b, a * b)}`)}.`;
+  return part(ask, a + b, a * b, near, why);
+}
+
+function fraAmount(rng) {
+  const [kg, low, share] = [rng.int(2, 6), rng.int(3, 8), rng.int(0, 1)];
+  const top = rng.int(1, low - 1);
+  if (gcd(top, low) > 1) return fraAmount(rng);
+  const both = [kg * low - top, kg * (low - top)];
+  const [right, wrong] = share ? both.reverse() : both;
+  const what = over(top, low);
+  const why = share ? `It's a share: ${f(`${what} ${TIMES} ${kg} = ${frac(top * kg, low)}`)} kg are gone.` : `It's an amount: ${f(`${kg} - ${what}`)}.`;
+  const near = [
+    [wrong, low],
+    [kg * top, low],
+    [right + 1, low],
+    [low - top, low],
+  ];
+  return mixedPart(`A bag holds ${kg} kg of flour, and you use ${f(what)} ${share ? 'of it' : 'kg'}. How many kg are left?`, right, low, near, why);
+}
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -14058,6 +14576,42 @@ export const KINDS = Object.freeze({
   'ops-time': kind('four-operations', 'From words to numbers', 'intermediate', opsTime),
   'ops-posts': kind('four-operations', 'From words to numbers', 'intermediate', opsPosts),
   'ops-two': kind('four-operations', 'From words to numbers', 'advanced', opsTwo),
+  'fra-left': kind('fractions', 'What a fraction is', 'entry', fraLeft),
+  'fra-unit': kind('fractions', 'What a fraction is', 'entry', fraUnit, false),
+  'fra-share': kind('fractions', 'What a fraction is', 'entry', fraShare),
+  'fra-wholes': kind('fractions', 'What a fraction is', 'entry', fraWholes),
+  'fra-mixed': kind('fractions', 'What a fraction is', 'entry', fraMixed, false),
+  'fra-top': kind('fractions', 'What a fraction is', 'entry', fraTop),
+  'fra-same': kind('fractions', 'The same amount', 'entry', fraSame),
+  'fra-below': kind('fractions', 'The same amount', 'entry', fraBelow),
+  'fra-shorten': kind('fractions', 'The same amount', 'entry', fraShorten),
+  'fra-divisor': kind('fractions', 'The same amount', 'intermediate', fraDivisor),
+  'fra-digits': kind('fractions', 'The same amount', 'intermediate', fraDigits, false),
+  'fra-minutes': kind('fractions', 'The same amount', 'entry', fraMinutes),
+  'fra-larger': kind('fractions', 'Comparing', 'intermediate', fraLarger, false),
+  'fra-half': kind('fractions', 'Comparing', 'entry', fraHalf, false),
+  'fra-common': kind('fractions', 'Comparing', 'entry', fraCommon),
+  'fra-together': kind('fractions', 'Comparing', 'intermediate', fraTogether),
+  'fra-count': kind('fractions', 'Adding and subtracting', 'entry', fraCount),
+  'fra-one': kind('fractions', 'Adding and subtracting', 'entry', fraOne),
+  'fra-add': kind('fractions', 'Adding and subtracting', 'entry', fraAdd),
+  'fra-subtract': kind('fractions', 'Adding and subtracting', 'entry', fraSubtract),
+  'fra-mixadd': kind('fractions', 'Adding and subtracting', 'intermediate', fraMixadd),
+  'fra-mixsub': kind('fractions', 'Adding and subtracting', 'intermediate', fraMixsub),
+  'fra-of': kind('fractions', 'Multiplying', 'entry', fraOf),
+  'fra-times': kind('fractions', 'Multiplying', 'entry', fraTimes),
+  'fra-whole': kind('fractions', 'Multiplying', 'entry', fraWhole),
+  'fra-back': kind('fractions', 'Multiplying', 'intermediate', fraBack),
+  'fra-mixtimes': kind('fractions', 'Multiplying', 'intermediate', fraMixtimes),
+  'fra-fits': kind('fractions', 'Dividing', 'entry', fraFits),
+  'fra-divide': kind('fractions', 'Dividing', 'entry', fraDivide),
+  'fra-reciprocal': kind('fractions', 'Dividing', 'entry', fraReciprocal),
+  'fra-glasses': kind('fractions', 'Dividing', 'intermediate', fraGlasses),
+  'fra-factor': kind('fractions', 'Dividing', 'advanced', fraFactor),
+  'fra-rest': kind('fractions', 'Fractions in words', 'intermediate', fraRest),
+  'fra-way': kind('fractions', 'Fractions in words', 'intermediate', fraWay),
+  'fra-taps': kind('fractions', 'Fractions in words', 'advanced', fraTaps),
+  'fra-amount': kind('fractions', 'Fractions in words', 'intermediate', fraAmount),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

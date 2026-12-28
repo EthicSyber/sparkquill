@@ -31,6 +31,7 @@ import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
 import * as hy from './hypotheses.js';
+import * as pt from './parts.js';
 import * as pp from './perpendicular.js';
 import * as rel from './relations.js';
 import * as sa from './samples.js';
@@ -1762,6 +1763,35 @@ const wholeTool =
     return explained([shape === 'set' && found[0] !== 'word' ? wholeSet(found) : found, ...more]);
   };
 
+/** An exact number that isn't a root or the like, as a fraction. */
+function exact(v) {
+  const e = simplify(expression(v));
+  if (!isNum(e)) throw new MathSyntaxError('This needs whole numbers or fractions.', { hint: 'Write 3/4 or 1 3/4.' });
+  return e.q;
+}
+
+/** A tool for fractions. */
+const partTool =
+  (work) =>
+  (...vs) =>
+    explained(work(...vs.map(exact)));
+
+/** What a calculation comes to, with every step if its numbers are whole or fractions. */
+function byHand(t, found, least = 2) {
+  const whole = co.inOrder(t);
+  let [steps, note] = whole ? [whole, ''] : (pt.inParts(t) ?? [[], '']);
+  if (steps.length < least && ['Add.', 'Subtract.', 'Multiply.', 'Divide.'].includes(steps[0]?.[0])) steps = [];
+  return new Answer(found.value, { steps, note: found.note || note });
+}
+
+function byStepsTool(t) {
+  const a = byHand(t, new Answer(simplify(numberOf(t))), 1);
+  if (!a.steps.length) {
+    throw new MathSyntaxError('This needs a calculation with whole numbers or fractions.', { hint: 'Try 20 - 2*(1 + 3)^2/4 or 3/4 + 5/6.' });
+  }
+  return a;
+}
+
 const folded =
   (work) =>
   (...vs) =>
@@ -2130,12 +2160,17 @@ function units(n) {
 const RUN = {
   places: wholeTool(co.places),
   words: wholeTool(co.words),
-  compare: wholeTool(co.compare),
+  compare: partTool(pt.compare),
   nearest: wholeTool(co.nearest),
   column: (t) => explained(co.column(t)),
   boxes: wholeTool(co.boxes),
   longdiv: wholeTool(co.longDivision),
-  bysteps: (t) => explained(co.bysteps(t)),
+  shorten: (t) => explained(pt.shorten(t)),
+  mixed: partTool(pt.mixed),
+  samebottom: partTool(pt.commonBottom),
+  partof: partTool(pt.partOf),
+  wholefrom: partTool(pt.wholeFrom),
+  bysteps: byStepsTool,
   simplify: shorten,
   decimal: (e, digits = num(10)) => {
     const n = small(digits);
@@ -2537,7 +2572,7 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
 const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
-const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS, 'column', 'bysteps']);
+const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS, 'column', 'bysteps', 'shorten']);
 
 function call(t) {
   const [, name, ...args] = t;
@@ -2613,8 +2648,7 @@ function work(t) {
   if (endless) throw new MathDomainError('Infinity is not a number you can calculate with.', { hint: 'Use it in limit, integrate or sum.' });
   const out = shorten(v);
   const a = out instanceof Answer ? out : new Answer(out);
-  if (!a.steps.length) a.steps = co.inOrder(t) ?? [];
-  return a;
+  return a.steps.length ? a : byHand(t, a);
 }
 
 const MAX_PARTS = 4000;

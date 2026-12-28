@@ -1,0 +1,750 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fractions",
+  "title": "Fractions",
+  "description": "What a fraction is, shortening, comparing, adding, subtracting, multiplying and dividing, and questions from real life. You type every answer.",
+  "tags": [
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "what-slices",
+      "type": "command",
+      "prompt": "A cake is cut into 12 equal slices, and 5 are eaten. Which part of the cake is left?",
+      "accept": [
+        "7/12"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "7 of the 12 slices are left."
+    },
+    {
+      "id": "what-group",
+      "type": "command",
+      "prompt": "There are 9 cats and 14 dogs in a shelter. Which part of these animals are cats?",
+      "accept": [
+        "9/23"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The bottom is the whole group, $`9 + 14`$, and not the number of dogs."
+    },
+    {
+      "id": "what-square",
+      "type": "command",
+      "prompt": "A square is cut into 4 equal strips, and one of the strips is cut into 3 equal pieces. Which part of the square is such a small piece?",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "intermediate",
+      "explanation": "Cut the other strips in the same way, and there are $`4 \\times 3`$ equal pieces."
+    },
+    {
+      "id": "what-divide",
+      "type": "command",
+      "prompt": "5 pizzas are shared by 8 people. How much pizza does each one get?",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`5 \\div 8`$, and the bar means divided by."
+    },
+    {
+      "id": "what-hidden",
+      "type": "command",
+      "prompt": "$`\\frac{42}{6}`$ is a whole number. Which one?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`42 \\div 6`$"
+    },
+    {
+      "id": "what-line",
+      "type": "command",
+      "prompt": "The way from 0 to 1 is cut into 9 equal steps. Where are you after 13 of them?",
+      "accept": [
+        "13/9"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "Each step is a ninth, and you've walked past the 1."
+    },
+    {
+      "id": "what-wholes",
+      "type": "command",
+      "prompt": "How many whole ones are in $`\\frac{50}{7}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 7 = 49`$, and one seventh is left."
+    },
+    {
+      "id": "what-back",
+      "type": "command",
+      "prompt": "Write $`6\\frac{3}{8}`$ as a fraction. What's its top, if the bottom is 8?",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 8 + 3`$"
+    },
+    {
+      "id": "what-hours",
+      "type": "command",
+      "prompt": "A flight takes 200 minutes. How many hours is that? Give a fraction or a mixed number.",
+      "accept": [
+        "3 1/3"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "intermediate",
+      "explanation": "3 hours are 180 minutes, and 20 minutes are a third of an hour."
+    },
+    {
+      "id": "same-top",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{5}{9} = \\frac{\\square}{63}`$",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 9 to 63, it's times 7."
+    },
+    {
+      "id": "same-bottom",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{4}{7} = \\frac{24}{\\square}`$",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 4 to 24, it's times 6."
+    },
+    {
+      "id": "same-short",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{36}{48}`$ as much as possible.",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "Both can be divided by 12."
+    },
+    {
+      "id": "same-digits",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{111}{234}`$ as much as possible.",
+      "accept": [
+        "37/78"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "The sums of the digits are 3 and 9, so 3 goes into both."
+    },
+    {
+      "id": "same-seven",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{91}{119}`$ as much as possible.",
+      "accept": [
+        "13/17"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`91 = 7 \\times 13`$ and $`119 = 7 \\times 17`$"
+    },
+    {
+      "id": "same-gcd",
+      "type": "command",
+      "prompt": "What's the largest number that divides both 72 and 120?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`72 = 3 \\times 24`$ and $`120 = 5 \\times 24`$"
+    },
+    {
+      "id": "same-digit",
+      "type": "command",
+      "prompt": "Which digit makes $`4\\square7`$ a number that can be divided by 9?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "advanced",
+      "explanation": "$`4 + 7 = 11`$, and the next number in the table of 9 is 18."
+    },
+    {
+      "id": "same-sum",
+      "type": "command",
+      "prompt": "$`\\frac{3 + 9}{3 + 15}`$, as short as possible",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "Work out the top and the bottom first: $`\\frac{12}{18}`$. You can't cross out the 3 in a sum."
+    },
+    {
+      "id": "comp-tops",
+      "type": "command",
+      "prompt": "Which one is larger, $`\\frac{4}{11}`$ or $`\\frac{4}{9}`$?",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Four pieces each time, and ninths are larger."
+    },
+    {
+      "id": "comp-one",
+      "type": "command",
+      "prompt": "Which one is larger, $`\\frac{14}{15}`$ or $`\\frac{10}{11}`$?",
+      "accept": [
+        "14/15"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Both miss one piece, and a fifteenth is the smaller one."
+    },
+    {
+      "id": "comp-cross",
+      "type": "command",
+      "prompt": "Which one is larger, $`\\frac{5}{7}`$ or $`\\frac{8}{11}`$?",
+      "accept": [
+        "8/11"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 77, it's 55 against 56."
+    },
+    {
+      "id": "comp-three",
+      "type": "command",
+      "prompt": "Which one is the smallest, $`\\frac{5}{6}`$, $`\\frac{7}{9}`$ or $`\\frac{3}{4}`$?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 36, the tops are 30, 28 and 27."
+    },
+    {
+      "id": "comp-between",
+      "type": "command",
+      "prompt": "Which fraction with the bottom 12 lies between $`\\frac{1}{2}`$ and $`\\frac{2}{3}`$?",
+      "accept": [
+        "7/12"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "advanced",
+      "explanation": "They are $`\\frac{6}{12}`$ and $`\\frac{8}{12}`$."
+    },
+    {
+      "id": "comp-common",
+      "type": "command",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{10}`$ and $`\\frac{1}{15}`$?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "15 doesn't work, and 30 does."
+    },
+    {
+      "id": "comp-blink",
+      "type": "command",
+      "prompt": "One alarm rings every 8 minutes, another one every 14 minutes. They've just rung together. After how many minutes does that happen again?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`7 \\times 8 = 4 \\times 14`$."
+    },
+    {
+      "id": "plus-same",
+      "type": "command",
+      "prompt": "$`\\frac{5}{12} + \\frac{1}{12}`$, as short as possible",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "6 twelfths are a half."
+    },
+    {
+      "id": "plus-half",
+      "type": "command",
+      "prompt": "$`\\frac{1}{2} + \\frac{1}{7}`$",
+      "accept": [
+        "9/14"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{7}{14} + \\frac{2}{14}`$"
+    },
+    {
+      "id": "plus-goes",
+      "type": "command",
+      "prompt": "$`\\frac{2}{3} + \\frac{1}{12}`$",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{8}{12} + \\frac{1}{12} = \\frac{9}{12}`$"
+    },
+    {
+      "id": "plus-over",
+      "type": "command",
+      "prompt": "$`\\frac{3}{4} + \\frac{5}{6}`$",
+      "accept": [
+        "19/12"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{9}{12} + \\frac{10}{12}`$, so it's $`1\\frac{7}{12}`$."
+    },
+    {
+      "id": "plus-three",
+      "type": "command",
+      "prompt": "$`\\frac{1}{2} + \\frac{2}{3} + \\frac{3}{4}`$",
+      "accept": [
+        "23/12"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6 + 8 + 9}{12}`$"
+    },
+    {
+      "id": "plus-friends",
+      "type": "command",
+      "prompt": "$`\\frac{5}{8} + \\frac{4}{7} + \\frac{3}{8}`$",
+      "accept": [
+        "1 4/7"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5}{8} + \\frac{3}{8} = 1`$"
+    },
+    {
+      "id": "plus-mixed",
+      "type": "command",
+      "prompt": "$`2\\frac{3}{5} + 4\\frac{7}{10}`$",
+      "accept": [
+        "7 3/10"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "6 whole ones, and $`\\frac{6}{10} + \\frac{7}{10} = 1\\frac{3}{10}`$."
+    },
+    {
+      "id": "plus-chain",
+      "type": "command",
+      "prompt": "$`\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\ldots + \\frac{1}{64}`$",
+      "accept": [
+        "63/64"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "advanced",
+      "explanation": "Each step fills half of what's missing, so one 64th is missing at the end."
+    },
+    {
+      "id": "less-one",
+      "type": "command",
+      "prompt": "$`1 - \\frac{4}{13}`$",
+      "accept": [
+        "9/13"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{13}{13} - \\frac{4}{13}`$"
+    },
+    {
+      "id": "less-whole",
+      "type": "command",
+      "prompt": "$`6 - \\frac{3}{8}`$",
+      "accept": [
+        "5 5/8"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "$`5\\frac{8}{8} - \\frac{3}{8}`$"
+    },
+    {
+      "id": "less-simple",
+      "type": "command",
+      "prompt": "$`\\frac{4}{5} - \\frac{1}{3}`$",
+      "accept": [
+        "7/15"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{15} - \\frac{5}{15}`$"
+    },
+    {
+      "id": "less-goes",
+      "type": "command",
+      "prompt": "$`\\frac{7}{8} - \\frac{1}{4}`$",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{7}{8} - \\frac{2}{8}`$"
+    },
+    {
+      "id": "less-break",
+      "type": "command",
+      "prompt": "$`6\\frac{2}{7} - 2\\frac{5}{7}`$",
+      "accept": [
+        "3 4/7"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "$`5\\frac{9}{7} - 2\\frac{5}{7}`$"
+    },
+    {
+      "id": "less-mixed",
+      "type": "command",
+      "prompt": "$`5\\frac{1}{3} - 3\\frac{3}{4}`$",
+      "accept": [
+        "1 7/12"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\frac{16}{12} - 3\\frac{9}{12}`$"
+    },
+    {
+      "id": "less-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square + \\frac{1}{6} = \\frac{3}{4}`$",
+      "accept": [
+        "7/12"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{12} - \\frac{2}{12}`$"
+    },
+    {
+      "id": "times-of",
+      "type": "command",
+      "prompt": "What's $`\\frac{5}{7}`$ of 42?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One seventh is 6."
+    },
+    {
+      "id": "times-back",
+      "type": "command",
+      "prompt": "$`\\frac{4}{9}`$ of a number is 28. What's the number?",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "One ninth is 7."
+    },
+    {
+      "id": "times-whole",
+      "type": "command",
+      "prompt": "$`6 \\times \\frac{4}{5}`$",
+      "accept": [
+        "24/5"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied."
+    },
+    {
+      "id": "times-two",
+      "type": "command",
+      "prompt": "$`\\frac{3}{8} \\times \\frac{4}{9}`$, as short as possible",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "3 and 9 become 1 and 3, and 4 and 8 become 1 and 2."
+    },
+    {
+      "id": "times-half",
+      "type": "command",
+      "prompt": "What's half of $`\\frac{5}{6}`$?",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\times \\frac{5}{6}`$"
+    },
+    {
+      "id": "times-square",
+      "type": "command",
+      "prompt": "$`(\\frac{3}{5})^2`$",
+      "accept": [
+        "9/25"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "The top and the bottom are squared."
+    },
+    {
+      "id": "times-mixed",
+      "type": "command",
+      "prompt": "$`2\\frac{1}{4} \\times 1\\frac{1}{3}`$",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{4} \\times \\frac{4}{3} = \\frac{9}{3}`$"
+    },
+    {
+      "id": "times-chain",
+      "type": "command",
+      "prompt": "$`\\frac{3}{4} \\times \\frac{4}{5} \\times \\frac{5}{6}`$",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "The 4 and the 5 disappear, and $`\\frac{3}{6}`$ is left."
+    },
+    {
+      "id": "div-fits",
+      "type": "command",
+      "prompt": "How often does $`\\frac{1}{6}`$ fit into 4?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "6 times into each whole one."
+    },
+    {
+      "id": "div-same",
+      "type": "command",
+      "prompt": "$`\\frac{12}{13} \\div \\frac{4}{13}`$",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "12 pieces, 4 at a time."
+    },
+    {
+      "id": "div-flip",
+      "type": "command",
+      "prompt": "$`\\frac{2}{7} \\div \\frac{3}{5}`$",
+      "accept": [
+        "10/21"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{2}{7} \\times \\frac{5}{3}`$"
+    },
+    {
+      "id": "div-share",
+      "type": "command",
+      "prompt": "$`\\frac{4}{5} \\div 3`$",
+      "accept": [
+        "4/15"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "A third of it: $`\\frac{4}{5} \\times \\frac{1}{3}`$"
+    },
+    {
+      "id": "div-mixed",
+      "type": "command",
+      "prompt": "$`4\\frac{1}{2} \\div 1\\frac{1}{8}`$",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{2} \\times \\frac{8}{9}`$"
+    },
+    {
+      "id": "div-turned",
+      "type": "command",
+      "prompt": "What's the reciprocal of $`3\\frac{1}{4}`$?",
+      "accept": [
+        "4/13"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "It's $`\\frac{13}{4}`$, turned around."
+    },
+    {
+      "id": "div-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{2}{3} \\times \\square = \\frac{5}{6}`$",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{5}{6} \\times \\frac{3}{2} = \\frac{15}{12}`$"
+    },
+    {
+      "id": "div-glasses",
+      "type": "command",
+      "prompt": "How many full glasses of $`\\frac{3}{10}`$ liter can you pour from 2 liters?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\div \\frac{3}{10} = 6\\frac{2}{3}`$, and only full ones count."
+    },
+    {
+      "id": "story-recipe",
+      "type": "command",
+      "prompt": "A recipe for 6 people needs $`\\frac{3}{4}`$ kg of potatoes. How many kg do you need for 2 people?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "entry",
+      "explanation": "2 people are a third of 6."
+    },
+    {
+      "id": "story-sale",
+      "type": "command",
+      "prompt": "A jacket for 90 euros is a third cheaper today. How many euros does it cost?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "entry",
+      "explanation": "A third is 30."
+    },
+    {
+      "id": "story-rest",
+      "type": "command",
+      "prompt": "You spend $`\\frac{1}{4}`$ of your 100 euros on food and $`\\frac{2}{5}`$ of the rest on clothes. How many euros are left?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "75 are left after the food, and the clothes cost 30."
+    },
+    {
+      "id": "story-way",
+      "type": "command",
+      "prompt": "After $`\\frac{4}{7}`$ of a hike, there are 9 km to go. How many km long is the hike?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 9 km are 3 of the 7 parts."
+    },
+    {
+      "id": "story-class",
+      "type": "command",
+      "prompt": "In a school, $`\\frac{3}{8}`$ of the children take the bus, and $`\\frac{1}{3}`$ ride a bike. Which part of the children come in another way?",
+      "accept": [
+        "7/24"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{24 - 9 - 8}{24}`$"
+    },
+    {
+      "id": "story-taps",
+      "type": "command",
+      "prompt": "One tap fills a tub in 3 hours, another one in 6 hours. How many hours does it take with both of them open?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "Together, they fill $`\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}`$ in an hour."
+    }
+  ]
+}

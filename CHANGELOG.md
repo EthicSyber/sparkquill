@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.73.0] - 2026-12-28
+
+### Added
+
+- **Arithmetic, unit 2: fractions.** 16 lessons, AR16 to AR31: cut into equal parts, a number between numbers, more than one whole, same amount in other pieces, as short as possible, which piece is larger, same pieces and just count, pieces that fit both, cut and then add, wholes and parts apart, a part of a number, a part of a part, shorten before you multiply, how often does it fit, turn it around, and fractions in words.
+- **Fractions**, a deck of 61 questions with typed answers, 64 more questions in the arithmetic lesson quiz, and 15 achievements.
+- **Endless fractions**: 36 kinds of questions with new numbers on every run, on the site and with `sparkquill generate fractions`.
+- **Math tools for fractions**: `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`, each with its steps.
+
+### Changed
+
+- A calculation with fractions, such as `3/4 + 5/6` or `(2 1/2)/(3/4)`, shows every step, and the result as a mixed number.
+- `compare` and `bysteps` work with fractions, too.
+
 ## [2.72.0] - 2026-12-28
 
 ### Added
@@ -3080,7 +3094,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.73.0...HEAD
+[2.73.0]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...v2.73.0
 [2.72.0]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...v2.72.0
 [2.71.0]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...v2.71.0
 [2.70.0]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...v2.70.0

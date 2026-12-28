@@ -23,7 +23,7 @@ export const TOOLS = [
     "call": "compare(a, b)",
     "topic": "Arithmetic",
     "about": "Which of two numbers is larger, and why.",
-    "example": "compare(4507, 4570)",
+    "example": "compare(3/4, 5/6)",
     "least": 2,
     "most": 2
   },
@@ -60,6 +60,51 @@ export const TOOLS = [
     "topic": "Arithmetic",
     "about": "Long division, with the rest.",
     "example": "longdiv(7384, 6)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "shorten",
+    "call": "shorten(fraction)",
+    "topic": "Arithmetic",
+    "about": "A fraction, as short as possible.",
+    "example": "shorten(84/126)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "mixed",
+    "call": "mixed(fraction)",
+    "topic": "Arithmetic",
+    "about": "A fraction as whole ones and a part.",
+    "example": "mixed(17/5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "samebottom",
+    "call": "samebottom(fraction, fraction, ...)",
+    "topic": "Arithmetic",
+    "about": "Fractions cut into pieces of the same size.",
+    "example": "samebottom(3/4, 5/6)",
+    "least": 2,
+    "most": 8
+  },
+  {
+    "name": "partof",
+    "call": "partof(share, number)",
+    "topic": "Arithmetic",
+    "about": "A part of a number, such as 3/4 of 60.",
+    "example": "partof(3/4, 60)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "wholefrom",
+    "call": "wholefrom(share, part)",
+    "topic": "Arithmetic",
+    "about": "The whole behind a part: 3/4 of what is 45?",
+    "example": "wholefrom(3/4, 45)",
     "least": 2,
     "most": 2
   },

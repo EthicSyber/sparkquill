@@ -142773,9 +142773,5570 @@
       "explanation": "Take the 4 away, and two equal parts are left: $`72 \\div 2 = 36`$."
     },
     {
-      "id": "angle-letter-t-9e38cdf3",
+      "id": "fra-left-t-9e38cdf3",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (2x + 3) = 180`$",
+      "prompt": "A cake is cut into 8 equal pieces, and you eat 2 of them. Which part of the cake is left?",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "6 of the 8 pieces are left: $`\\frac{6}{8}`$. Shortened, that's $`\\frac{3}{4}`$."
+    },
+    {
+      "id": "fra-left-t-3c7047a4",
+      "type": "command",
+      "prompt": "A chocolate bar is cut into 12 equal pieces, and you eat 7 of them. Which part of the chocolate bar is left?",
+      "shell": "answer>",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "5 of the 12 pieces are left: $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "fra-left-t-daa7c155",
+      "type": "command",
+      "prompt": "A melon is cut into 6 equal pieces, and you eat 2 of them. Which part of the melon is left?",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "4 of the 6 pieces are left: $`\\frac{4}{6}`$. Shortened, that's $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "fra-left-t-78df3b06",
+      "type": "command",
+      "prompt": "A chocolate bar is cut into 7 equal pieces, and you eat 6 of them. Which part of the chocolate bar is left?",
+      "shell": "answer>",
+      "accept": [
+        "1/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "1 of the 7 pieces is left: $`\\frac{1}{7}`$."
+    },
+    {
+      "id": "fra-left-c-9e38cdf3",
+      "type": "multiple-choice",
+      "prompt": "A cake is cut into 8 equal pieces, and you eat 2 of them. Which part of the cake is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "6 of the 8 pieces are left: $`\\frac{6}{8}`$. Shortened, that's $`\\frac{3}{4}`$."
+    },
+    {
+      "id": "fra-left-c-3c7047a4",
+      "type": "multiple-choice",
+      "prompt": "A chocolate bar is cut into 12 equal pieces, and you eat 7 of them. Which part of the chocolate bar is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{19}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "5 of the 12 pieces are left: $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "fra-left-c-daa7c155",
+      "type": "multiple-choice",
+      "prompt": "A melon is cut into 6 equal pieces, and you eat 2 of them. Which part of the melon is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "4 of the 6 pieces are left: $`\\frac{4}{6}`$. Shortened, that's $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "fra-left-c-78df3b06",
+      "type": "multiple-choice",
+      "prompt": "A chocolate bar is cut into 7 equal pieces, and you eat 6 of them. Which part of the chocolate bar is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "1 of the 7 pieces is left: $`\\frac{1}{7}`$."
+    },
+    {
+      "id": "fra-unit-c-9e38ce54",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "It's one piece each time, and pieces are largest if the whole is cut into only 3."
+    },
+    {
+      "id": "fra-unit-c-3c704805",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "It's one piece each time, and pieces are largest if the whole is cut into only 2."
+    },
+    {
+      "id": "fra-unit-c-daa7c1b6",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "It's one piece each time, and pieces are largest if the whole is cut into only 4."
+    },
+    {
+      "id": "fra-unit-c-78df3b67",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "It's one piece each time, and pieces are largest if the whole is cut into only 2."
+    },
+    {
+      "id": "fra-share-t-9e38ceb5",
+      "type": "command",
+      "prompt": "9 friends share 2 pizzas equally. How many pizzas does each one get?",
+      "shell": "answer>",
+      "accept": [
+        "2/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 9 = \\frac{2}{9}`$, because the bar means divided by."
+    },
+    {
+      "id": "fra-share-t-3c704866",
+      "type": "command",
+      "prompt": "11 friends share 6 meters of ribbon equally. How many meters does each one get?",
+      "shell": "answer>",
+      "accept": [
+        "6/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`6 \\div 11 = \\frac{6}{11}`$, because the bar means divided by."
+    },
+    {
+      "id": "fra-share-t-daa7c217",
+      "type": "command",
+      "prompt": "4 friends share 2 pizzas equally. How many pizzas does each one get?",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 4 = \\frac{2}{4}`$, because the bar means divided by. Shortened, that's $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "fra-share-t-78df3bc8",
+      "type": "command",
+      "prompt": "12 friends share 2 kg of rice equally. How many kg does each one get?",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 12 = \\frac{2}{12}`$, because the bar means divided by. Shortened, that's $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-share-c-9e38ceb5",
+      "type": "multiple-choice",
+      "prompt": "9 friends share 2 pizzas equally. How many pizzas does each one get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 9 = \\frac{2}{9}`$, because the bar means divided by."
+    },
+    {
+      "id": "fra-share-c-3c704866",
+      "type": "multiple-choice",
+      "prompt": "11 friends share 6 meters of ribbon equally. How many meters does each one get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{17}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{11}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`6 \\div 11 = \\frac{6}{11}`$, because the bar means divided by."
+    },
+    {
+      "id": "fra-share-c-daa7c217",
+      "type": "multiple-choice",
+      "prompt": "4 friends share 2 pizzas equally. How many pizzas does each one get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 4 = \\frac{2}{4}`$, because the bar means divided by. Shortened, that's $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "fra-share-c-78df3bc8",
+      "type": "multiple-choice",
+      "prompt": "12 friends share 2 kg of rice equally. How many kg does each one get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\div 12 = \\frac{2}{12}`$, because the bar means divided by. Shortened, that's $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-wholes-t-9e38cf16",
+      "type": "command",
+      "prompt": "How many whole ones are in $`\\frac{27}{4}`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 4 = 24`$, and 3 are left. So it's $`6\\frac{3}{4}`$."
+    },
+    {
+      "id": "fra-wholes-t-3c7048c7",
+      "type": "command",
+      "prompt": "How many whole ones are in $`\\frac{20}{7}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\times 7 = 14`$, and 6 are left. So it's $`2\\frac{6}{7}`$."
+    },
+    {
+      "id": "fra-wholes-t-daa7c278",
+      "type": "command",
+      "prompt": "How many whole ones are in $`\\frac{55}{6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`9 \\times 6 = 54`$, and 1 is left. So it's $`9\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-wholes-t-78df3c29",
+      "type": "command",
+      "prompt": "How many whole ones are in $`\\frac{30}{4}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 4 = 28`$, and 2 are left. So it's $`7\\frac{2}{4}`$."
+    },
+    {
+      "id": "fra-wholes-c-9e38cf16",
+      "type": "multiple-choice",
+      "prompt": "How many whole ones are in $`\\frac{27}{4}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 4 = 24`$, and 3 are left. So it's $`6\\frac{3}{4}`$."
+    },
+    {
+      "id": "fra-wholes-c-3c7048c7",
+      "type": "multiple-choice",
+      "prompt": "How many whole ones are in $`\\frac{20}{7}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`2 \\times 7 = 14`$, and 6 are left. So it's $`2\\frac{6}{7}`$."
+    },
+    {
+      "id": "fra-wholes-c-daa7c278",
+      "type": "multiple-choice",
+      "prompt": "How many whole ones are in $`\\frac{55}{6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`9 \\times 6 = 54`$, and 1 is left. So it's $`9\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-wholes-c-78df3c29",
+      "type": "multiple-choice",
+      "prompt": "How many whole ones are in $`\\frac{30}{4}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 4 = 28`$, and 2 are left. So it's $`7\\frac{2}{4}`$."
+    },
+    {
+      "id": "fra-mixed-c-9e38cf77",
+      "type": "multiple-choice",
+      "prompt": "Which mixed number is $`\\frac{47}{5}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\frac{3}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10\\frac{2}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9\\frac{2}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "5 goes into 47 9 times, and the rest is 2. The bottom stays."
+    },
+    {
+      "id": "fra-mixed-c-3c704928",
+      "type": "multiple-choice",
+      "prompt": "Which mixed number is $`\\frac{23}{5}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{3}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "5 goes into 23 4 times, and the rest is 3. The bottom stays."
+    },
+    {
+      "id": "fra-mixed-c-daa7c2d9",
+      "type": "multiple-choice",
+      "prompt": "Which mixed number is $`\\frac{17}{7}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\frac{3}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\frac{2}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\frac{3}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "7 goes into 17 2 times, and the rest is 3. The bottom stays."
+    },
+    {
+      "id": "fra-mixed-c-78df3c8a",
+      "type": "multiple-choice",
+      "prompt": "Which mixed number is $`\\frac{16}{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "3 goes into 16 5 times, and the rest is 1. The bottom stays."
+    },
+    {
+      "id": "fra-top-t-9e38cfd8",
+      "type": "command",
+      "prompt": "Which number is missing? $`2\\frac{6}{9} = \\frac{\\square}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`2 \\times 9 = 18`$ pieces, and there are 6 more."
+    },
+    {
+      "id": "fra-top-t-3c704989",
+      "type": "command",
+      "prompt": "Which number is missing? $`7\\frac{2}{6} = \\frac{\\square}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`7 \\times 6 = 42`$ pieces, and there are 2 more."
+    },
+    {
+      "id": "fra-top-t-daa7c33a",
+      "type": "command",
+      "prompt": "Which number is missing? $`6\\frac{4}{7} = \\frac{\\square}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`6 \\times 7 = 42`$ pieces, and there are 4 more."
+    },
+    {
+      "id": "fra-top-t-78df3ceb",
+      "type": "command",
+      "prompt": "Which number is missing? $`2\\frac{3}{4} = \\frac{\\square}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`2 \\times 4 = 8`$ pieces, and there are 3 more."
+    },
+    {
+      "id": "fra-top-c-9e38cfd8",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`2\\frac{6}{9} = \\frac{\\square}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`2 \\times 9 = 18`$ pieces, and there are 6 more."
+    },
+    {
+      "id": "fra-top-c-3c704989",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`7\\frac{2}{6} = \\frac{\\square}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`7 \\times 6 = 42`$ pieces, and there are 2 more."
+    },
+    {
+      "id": "fra-top-c-daa7c33a",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`6\\frac{4}{7} = \\frac{\\square}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`6 \\times 7 = 42`$ pieces, and there are 4 more."
+    },
+    {
+      "id": "fra-top-c-78df3ceb",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`2\\frac{3}{4} = \\frac{\\square}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a fraction is",
+      "difficulty": "entry",
+      "explanation": "The whole ones are $`2 \\times 4 = 8`$ pieces, and there are 3 more."
+    },
+    {
+      "id": "fra-same-t-9e38d039",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{2}{6} = \\frac{\\square}{36}`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 36, it's times 6. So the top needs times 6, too: $`2 \\times 6`$."
+    },
+    {
+      "id": "fra-same-t-3c7049ea",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{\\square}{36}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 36, it's times 6. So the top needs times 6, too: $`4 \\times 6`$."
+    },
+    {
+      "id": "fra-same-t-daa7c39b",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{1}{2} = \\frac{\\square}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 2 to 8, it's times 4. So the top needs times 4, too: $`1 \\times 4`$."
+    },
+    {
+      "id": "fra-same-t-78df3d4c",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{1}{3} = \\frac{\\square}{24}`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 3 to 24, it's times 8. So the top needs times 8, too: $`1 \\times 8`$."
+    },
+    {
+      "id": "fra-same-c-9e38d039",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{2}{6} = \\frac{\\square}{36}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 36, it's times 6. So the top needs times 6, too: $`2 \\times 6`$."
+    },
+    {
+      "id": "fra-same-c-3c7049ea",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{\\square}{36}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 36, it's times 6. So the top needs times 6, too: $`4 \\times 6`$."
+    },
+    {
+      "id": "fra-same-c-daa7c39b",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{1}{2} = \\frac{\\square}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 2 to 8, it's times 4. So the top needs times 4, too: $`1 \\times 4`$."
+    },
+    {
+      "id": "fra-same-c-78df3d4c",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{1}{3} = \\frac{\\square}{24}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 3 to 24, it's times 8. So the top needs times 8, too: $`1 \\times 8`$."
+    },
+    {
+      "id": "fra-below-t-9e38d09a",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{12}{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 4 to 12, it's times 3. So the bottom needs times 3, too: $`6 \\times 3`$."
+    },
+    {
+      "id": "fra-below-t-3c704a4b",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{2}{4} = \\frac{18}{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 2 to 18, it's times 9. So the bottom needs times 9, too: $`4 \\times 9`$."
+    },
+    {
+      "id": "fra-below-t-daa7c3fc",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{20}{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 4 to 20, it's times 5. So the bottom needs times 5, too: $`6 \\times 5`$."
+    },
+    {
+      "id": "fra-below-t-78df3dad",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{6}{9} = \\frac{54}{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 54, it's times 9. So the bottom needs times 9, too: $`9 \\times 9`$."
+    },
+    {
+      "id": "fra-below-c-9e38d09a",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{12}{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 4 to 12, it's times 3. So the bottom needs times 3, too: $`6 \\times 3`$."
+    },
+    {
+      "id": "fra-below-c-3c704a4b",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{2}{4} = \\frac{18}{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 2 to 18, it's times 9. So the bottom needs times 9, too: $`4 \\times 9`$."
+    },
+    {
+      "id": "fra-below-c-daa7c3fc",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{4}{6} = \\frac{20}{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 4 to 20, it's times 5. So the bottom needs times 5, too: $`6 \\times 5`$."
+    },
+    {
+      "id": "fra-below-c-78df3dad",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{6}{9} = \\frac{54}{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`486`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "From 6 to 54, it's times 9. So the bottom needs times 9, too: $`9 \\times 9`$."
+    },
+    {
+      "id": "fra-shorten-t-9e38d0fb",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{2}{16}`$ as much as possible.",
+      "shell": "answer>",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 2: $`2 \\div 2 = 1`$ and $`16 \\div 2 = 8`$."
+    },
+    {
+      "id": "fra-shorten-t-3c704aac",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{60}{70}`$ as much as possible.",
+      "shell": "answer>",
+      "accept": [
+        "6/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 10: $`60 \\div 10 = 6`$ and $`70 \\div 10 = 7`$."
+    },
+    {
+      "id": "fra-shorten-t-daa7c45d",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{54}{63}`$ as much as possible.",
+      "shell": "answer>",
+      "accept": [
+        "6/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 9: $`54 \\div 9 = 6`$ and $`63 \\div 9 = 7`$."
+    },
+    {
+      "id": "fra-shorten-t-78df3e0e",
+      "type": "command",
+      "prompt": "Shorten $`\\frac{28}{32}`$ as much as possible.",
+      "shell": "answer>",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 4: $`28 \\div 4 = 7`$ and $`32 \\div 4 = 8`$."
+    },
+    {
+      "id": "fra-shorten-c-9e38d0fb",
+      "type": "multiple-choice",
+      "prompt": "Shorten $`\\frac{2}{16}`$ as much as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{9}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 2: $`2 \\div 2 = 1`$ and $`16 \\div 2 = 8`$."
+    },
+    {
+      "id": "fra-shorten-c-3c704aac",
+      "type": "multiple-choice",
+      "prompt": "Shorten $`\\frac{60}{70}`$ as much as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 10: $`60 \\div 10 = 6`$ and $`70 \\div 10 = 7`$."
+    },
+    {
+      "id": "fra-shorten-c-daa7c45d",
+      "type": "multiple-choice",
+      "prompt": "Shorten $`\\frac{54}{63}`$ as much as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 9: $`54 \\div 9 = 6`$ and $`63 \\div 9 = 7`$."
+    },
+    {
+      "id": "fra-shorten-c-78df3e0e",
+      "type": "multiple-choice",
+      "prompt": "Shorten $`\\frac{28}{32}`$ as much as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "The largest number that divides both is 4: $`28 \\div 4 = 7`$ and $`32 \\div 4 = 8`$."
+    },
+    {
+      "id": "fra-divisor-t-9e38d15c",
+      "type": "command",
+      "prompt": "What's the largest number that divides both 20 and 30?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`20 = 2 \\times 10`$ and $`30 = 3 \\times 10`$, and 2 and 3 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-t-3c704b0d",
+      "type": "command",
+      "prompt": "What's the largest number that divides both 30 and 42?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`30 = 5 \\times 6`$ and $`42 = 7 \\times 6`$, and 5 and 7 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-t-daa7c4be",
+      "type": "command",
+      "prompt": "What's the largest number that divides both 45 and 75?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`45 = 3 \\times 15`$ and $`75 = 5 \\times 15`$, and 3 and 5 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-t-78df3e6f",
+      "type": "command",
+      "prompt": "What's the largest number that divides both 75 and 105?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`75 = 5 \\times 15`$ and $`105 = 7 \\times 15`$, and 5 and 7 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-c-9e38d15c",
+      "type": "multiple-choice",
+      "prompt": "What's the largest number that divides both 20 and 30?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`20 = 2 \\times 10`$ and $`30 = 3 \\times 10`$, and 2 and 3 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-c-3c704b0d",
+      "type": "multiple-choice",
+      "prompt": "What's the largest number that divides both 30 and 42?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`30 = 5 \\times 6`$ and $`42 = 7 \\times 6`$, and 5 and 7 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-c-daa7c4be",
+      "type": "multiple-choice",
+      "prompt": "What's the largest number that divides both 45 and 75?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`45 = 3 \\times 15`$ and $`75 = 5 \\times 15`$, and 3 and 5 have nothing in common."
+    },
+    {
+      "id": "fra-divisor-c-78df3e6f",
+      "type": "multiple-choice",
+      "prompt": "What's the largest number that divides both 75 and 105?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "$`75 = 5 \\times 15`$ and $`105 = 7 \\times 15`$, and 5 and 7 have nothing in common."
+    },
+    {
+      "id": "fra-digits-c-9e38d1bd",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers can be divided by 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`309`$"
+        },
+        {
+          "id": "B",
+          "text": "$`296`$"
+        },
+        {
+          "id": "C",
+          "text": "$`298`$"
+        },
+        {
+          "id": "D",
+          "text": "$`101`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "Add the digits: $`3 + 0 + 9 = 12`$, and 3 goes into that."
+    },
+    {
+      "id": "fra-digits-c-3c704b6e",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers can be divided by 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`761`$"
+        },
+        {
+          "id": "B",
+          "text": "$`297`$"
+        },
+        {
+          "id": "C",
+          "text": "$`335`$"
+        },
+        {
+          "id": "D",
+          "text": "$`975`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "Add the digits: $`2 + 9 + 7 = 18`$, and 9 goes into that."
+    },
+    {
+      "id": "fra-digits-c-daa7c51f",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers can be divided by 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`128`$"
+        },
+        {
+          "id": "B",
+          "text": "$`315`$"
+        },
+        {
+          "id": "C",
+          "text": "$`284`$"
+        },
+        {
+          "id": "D",
+          "text": "$`313`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "Add the digits: $`3 + 1 + 5 = 9`$, and 3 goes into that."
+    },
+    {
+      "id": "fra-digits-c-78df3ed0",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers can be divided by 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`179`$"
+        },
+        {
+          "id": "C",
+          "text": "$`313`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "intermediate",
+      "explanation": "Add the digits: $`3 + 6 = 9`$, and 3 goes into that."
+    },
+    {
+      "id": "fra-minutes-t-9e38d21e",
+      "type": "command",
+      "prompt": "How many minutes are $`\\frac{1}{5}`$ of an hour?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 5 = 12`$."
+    },
+    {
+      "id": "fra-minutes-t-3c704bcf",
+      "type": "command",
+      "prompt": "How many minutes are $`\\frac{3}{10}`$ of an hour?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 10 = 6`$."
+    },
+    {
+      "id": "fra-minutes-t-daa7c580",
+      "type": "command",
+      "prompt": "How many minutes are $`\\frac{5}{12}`$ of an hour?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 12 = 5`$."
+    },
+    {
+      "id": "fra-minutes-t-78df3f31",
+      "type": "command",
+      "prompt": "How many minutes are $`\\frac{4}{5}`$ of an hour?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 5 = 12`$."
+    },
+    {
+      "id": "fra-minutes-c-9e38d21e",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are $`\\frac{1}{5}`$ of an hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 5 = 12`$."
+    },
+    {
+      "id": "fra-minutes-c-3c704bcf",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are $`\\frac{3}{10}`$ of an hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 10 = 6`$."
+    },
+    {
+      "id": "fra-minutes-c-daa7c580",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are $`\\frac{5}{12}`$ of an hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 12 = 5`$."
+    },
+    {
+      "id": "fra-minutes-c-78df3f31",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are $`\\frac{4}{5}`$ of an hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`53`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The same amount",
+      "difficulty": "entry",
+      "explanation": "An hour has 60 minutes, so one part is $`60 \\div 5 = 12`$."
+    },
+    {
+      "id": "fra-larger-c-9e38d27f",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest? They all have the common bottom 63.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{9}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 63, the tops are 18, 28, 35, 49, from the smallest to the largest."
+    },
+    {
+      "id": "fra-larger-c-3c704c30",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest? They all have the common bottom 84.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 84, the tops are 21, 36, 49, 77, from the smallest to the largest."
+    },
+    {
+      "id": "fra-larger-c-daa7c5e1",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest? They all have the common bottom 84.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 84, the tops are 12, 14, 72, 77, from the smallest to the largest."
+    },
+    {
+      "id": "fra-larger-c-78df3f92",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is the largest? They all have the common bottom 60.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "With the bottom 60, the tops are 5, 40, 45, 48, from the smallest to the largest."
+    },
+    {
+      "id": "fra-half-c-9e38d2e0",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is more than a half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{18}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{24}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{20}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Twice the top is 12, and that's more than 11. For the others, it's the other way around."
+    },
+    {
+      "id": "fra-half-c-3c704c91",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is less than a half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{11}{21}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Twice the top is 12, and that's less than 15. For the others, it's the other way around."
+    },
+    {
+      "id": "fra-half-c-daa7c642",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is less than a half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{14}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{12}{23}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Twice the top is 12, and that's less than 14. For the others, it's the other way around."
+    },
+    {
+      "id": "fra-half-c-78df3ff3",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is more than a half?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{17}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Twice the top is 26, and that's more than 25. For the others, it's the other way around."
+    },
+    {
+      "id": "fra-common-t-9e38d341",
+      "type": "command",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{5}`$ and $`\\frac{1}{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 11, until 5 fits: $`55 = 5 \\times 11 = 11 \\times 5`$."
+    },
+    {
+      "id": "fra-common-t-3c704cf2",
+      "type": "command",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{3}`$ and $`\\frac{1}{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 11, until 3 fits: $`33 = 3 \\times 11 = 11 \\times 3`$."
+    },
+    {
+      "id": "fra-common-t-daa7c6a3",
+      "type": "command",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{3}`$ and $`\\frac{1}{9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 9, until 3 fits: $`9 = 1 \\times 9 = 3 \\times 3`$."
+    },
+    {
+      "id": "fra-common-t-78df4054",
+      "type": "command",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{2}`$ and $`\\frac{1}{15}`$?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 15, until 2 fits: $`30 = 2 \\times 15 = 15 \\times 2`$."
+    },
+    {
+      "id": "fra-common-c-9e38d341",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{5}`$ and $`\\frac{1}{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`110`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 11, until 5 fits: $`55 = 5 \\times 11 = 11 \\times 5`$."
+    },
+    {
+      "id": "fra-common-c-3c704cf2",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{3}`$ and $`\\frac{1}{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`44`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 11, until 3 fits: $`33 = 3 \\times 11 = 11 \\times 3`$."
+    },
+    {
+      "id": "fra-common-c-daa7c6a3",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{3}`$ and $`\\frac{1}{9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 9, until 3 fits: $`9 = 1 \\times 9 = 3 \\times 3`$."
+    },
+    {
+      "id": "fra-common-c-78df4054",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest common bottom of $`\\frac{1}{2}`$ and $`\\frac{1}{15}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "entry",
+      "explanation": "Go through the table of 15, until 2 fits: $`30 = 2 \\times 15 = 15 \\times 2`$."
+    },
+    {
+      "id": "fra-together-t-9e38d3a2",
+      "type": "command",
+      "prompt": "One bus leaves every 12 minutes, another one every 22 minutes. Now they leave together. After how many minutes does that happen again?",
+      "shell": "answer>",
+      "accept": [
+        "132"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`132 = 11 \\times 12 = 6 \\times 22`$."
+    },
+    {
+      "id": "fra-together-t-3c704d53",
+      "type": "command",
+      "prompt": "One light blinks every 4 seconds, another one every 13 seconds. Now they blink together. After how many seconds does that happen again?",
+      "shell": "answer>",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`52 = 13 \\times 4 = 4 \\times 13`$."
+    },
+    {
+      "id": "fra-together-t-daa7c704",
+      "type": "command",
+      "prompt": "One light blinks every 5 seconds, another one every 24 seconds. Now they blink together. After how many seconds does that happen again?",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`120 = 24 \\times 5 = 5 \\times 24`$."
+    },
+    {
+      "id": "fra-together-t-78df40b5",
+      "type": "command",
+      "prompt": "One bus leaves every 7 minutes, another one every 12 minutes. Now they leave together. After how many minutes does that happen again?",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`84 = 12 \\times 7 = 7 \\times 12`$."
+    },
+    {
+      "id": "fra-together-c-9e38d3a2",
+      "type": "multiple-choice",
+      "prompt": "One bus leaves every 12 minutes, another one every 22 minutes. Now they leave together. After how many minutes does that happen again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`264`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`132`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`132 = 11 \\times 12 = 6 \\times 22`$."
+    },
+    {
+      "id": "fra-together-c-3c704d53",
+      "type": "multiple-choice",
+      "prompt": "One light blinks every 4 seconds, another one every 13 seconds. Now they blink together. After how many seconds does that happen again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`65`$"
+        },
+        {
+          "id": "C",
+          "text": "$`104`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`52 = 13 \\times 4 = 4 \\times 13`$."
+    },
+    {
+      "id": "fra-together-c-daa7c704",
+      "type": "multiple-choice",
+      "prompt": "One light blinks every 5 seconds, another one every 24 seconds. Now they blink together. After how many seconds does that happen again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`240`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`120 = 24 \\times 5 = 5 \\times 24`$."
+    },
+    {
+      "id": "fra-together-c-78df40b5",
+      "type": "multiple-choice",
+      "prompt": "One bus leaves every 7 minutes, another one every 12 minutes. Now they leave together. After how many minutes does that happen again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`168`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing",
+      "difficulty": "intermediate",
+      "explanation": "It's the smallest number in both tables: $`84 = 12 \\times 7 = 7 \\times 12`$."
+    },
+    {
+      "id": "fra-count-t-9e38d403",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{8} + \\frac{5}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{7}{8}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-t-3c704db4",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{9}{13} - \\frac{6}{13}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{13}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-t-daa7c765",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{10} - \\frac{3}{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{10}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-t-78df4116",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{13} + \\frac{1}{13}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{13}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-c-9e38d403",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{8} + \\frac{5}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{7}{8}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-c-3c704db4",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{9}{13} - \\frac{6}{13}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{26}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{15}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{13}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{13}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-c-daa7c765",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{10} - \\frac{3}{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{10}`$. The bottom stays."
+    },
+    {
+      "id": "fra-count-c-78df4116",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{13} + \\frac{1}{13}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{26}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The pieces are the same, so only count: $`\\frac{3}{13}`$. The bottom stays."
+    },
+    {
+      "id": "fra-one-t-9e38d464",
+      "type": "command",
+      "prompt": "Work it out: $`3 - \\frac{6}{11}`$",
+      "shell": "answer>",
+      "accept": [
+        "27/11"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 11 pieces: $`2\\frac{11}{11} - \\frac{6}{11}`$."
+    },
+    {
+      "id": "fra-one-t-3c704e15",
+      "type": "command",
+      "prompt": "Work it out: $`1 - \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 4 pieces: $`\\frac{4}{4} - \\frac{1}{4}`$."
+    },
+    {
+      "id": "fra-one-t-daa7c7c6",
+      "type": "command",
+      "prompt": "Work it out: $`6 - \\frac{1}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "35/6"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 6 pieces: $`5\\frac{6}{6} - \\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-one-t-78df4177",
+      "type": "command",
+      "prompt": "Work it out: $`5 - \\frac{7}{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "43/10"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 10 pieces: $`4\\frac{10}{10} - \\frac{7}{10}`$."
+    },
+    {
+      "id": "fra-one-c-9e38d464",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3 - \\frac{6}{11}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\frac{6}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\frac{5}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\frac{5}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\frac{10}{11}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 11 pieces: $`2\\frac{11}{11} - \\frac{6}{11}`$."
+    },
+    {
+      "id": "fra-one-c-3c704e15",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`1 - \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 4 pieces: $`\\frac{4}{4} - \\frac{1}{4}`$."
+    },
+    {
+      "id": "fra-one-c-daa7c7c6",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6 - \\frac{1}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\frac{5}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\frac{5}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\frac{1}{6}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 6 pieces: $`5\\frac{6}{6} - \\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-one-c-78df4177",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`5 - \\frac{7}{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\frac{3}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\frac{7}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{3}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\frac{7}{10}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Cut a whole one into 10 pieces: $`4\\frac{10}{10} - \\frac{7}{10}`$."
+    },
+    {
+      "id": "fra-add-t-9e38d4c5",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{4} + \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "13/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{9}{12} + \\frac{4}{12} = \\frac{13}{12}`$."
+    },
+    {
+      "id": "fra-add-t-3c704e76",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{8} + \\frac{4}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "59/72"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{27}{72} + \\frac{32}{72} = \\frac{59}{72}`$."
+    },
+    {
+      "id": "fra-add-t-daa7c827",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{5} + \\frac{7}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "53/45"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{18}{45} + \\frac{35}{45} = \\frac{53}{45}`$."
+    },
+    {
+      "id": "fra-add-t-78df41d8",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{7} + \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "55/56"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{48}{56} + \\frac{7}{56} = \\frac{55}{56}`$."
+    },
+    {
+      "id": "fra-add-c-9e38d4c5",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{4} + \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{9}{12} + \\frac{4}{12} = \\frac{13}{12}`$."
+    },
+    {
+      "id": "fra-add-c-3c704e76",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{8} + \\frac{4}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{17}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{72}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{59}{72}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{27}{72} + \\frac{32}{72} = \\frac{59}{72}`$."
+    },
+    {
+      "id": "fra-add-c-daa7c827",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{2}{5} + \\frac{7}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{53}{45}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{14}{45}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{18}{45} + \\frac{35}{45} = \\frac{53}{45}`$."
+    },
+    {
+      "id": "fra-add-c-78df41d8",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{7} + \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{55}{56}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{28}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{48}{56} + \\frac{7}{56} = \\frac{55}{56}`$."
+    },
+    {
+      "id": "fra-subtract-t-9e38d526",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{5} - \\frac{3}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/40"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{24}{40} - \\frac{15}{40} = \\frac{9}{40}`$."
+    },
+    {
+      "id": "fra-subtract-t-3c704ed7",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{7} - \\frac{3}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/28"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{24}{28} - \\frac{21}{28} = \\frac{3}{28}`$."
+    },
+    {
+      "id": "fra-subtract-t-daa7c888",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{7}{9} - \\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{7}{9} - \\frac{6}{9} = \\frac{1}{9}`$."
+    },
+    {
+      "id": "fra-subtract-t-78df4239",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{6} - \\frac{5}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/24"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{20}{24} - \\frac{15}{24} = \\frac{5}{24}`$."
+    },
+    {
+      "id": "fra-subtract-c-9e38d526",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{5} - \\frac{3}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{40}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{39}{40}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{24}{40} - \\frac{15}{40} = \\frac{9}{40}`$."
+    },
+    {
+      "id": "fra-subtract-c-3c704ed7",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{6}{7} - \\frac{3}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{28}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{45}{28}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{11}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{24}{28} - \\frac{21}{28} = \\frac{3}{28}`$."
+    },
+    {
+      "id": "fra-subtract-c-daa7c888",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{7}{9} - \\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{7}{9} - \\frac{6}{9} = \\frac{1}{9}`$."
+    },
+    {
+      "id": "fra-subtract-c-78df4239",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{6} - \\frac{5}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{35}{24}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{14}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Equal pieces first: $`\\frac{20}{24} - \\frac{15}{24} = \\frac{5}{24}`$."
+    },
+    {
+      "id": "fra-mixadd-t-9e38d587",
+      "type": "command",
+      "prompt": "Work it out: $`1\\frac{1}{2} + 3\\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "47/10"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 4, and the parts are $`\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}`$."
+    },
+    {
+      "id": "fra-mixadd-t-3c704f38",
+      "type": "command",
+      "prompt": "Work it out: $`4\\frac{1}{3} + 5\\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "143/15"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 9, and the parts are $`\\frac{5}{15} + \\frac{3}{15} = \\frac{8}{15}`$."
+    },
+    {
+      "id": "fra-mixadd-t-daa7c8e9",
+      "type": "command",
+      "prompt": "Work it out: $`6\\frac{1}{3} + 6\\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "151/12"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 12, and the parts are $`\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}`$."
+    },
+    {
+      "id": "fra-mixadd-t-78df429a",
+      "type": "command",
+      "prompt": "Work it out: $`1\\frac{3}{4} + 3\\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "21/4"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 4, and the parts are $`\\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4}`$. The parts are more than a whole, so 1 goes to the 4."
+    },
+    {
+      "id": "fra-mixadd-c-9e38d587",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`1\\frac{1}{2} + 3\\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\frac{4}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\frac{2}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\frac{7}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\frac{7}{10}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 4, and the parts are $`\\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}`$."
+    },
+    {
+      "id": "fra-mixadd-c-3c704f38",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4\\frac{1}{3} + 5\\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9\\frac{3}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\frac{8}{15}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\frac{8}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20\\frac{8}{15}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 9, and the parts are $`\\frac{5}{15} + \\frac{3}{15} = \\frac{8}{15}`$."
+    },
+    {
+      "id": "fra-mixadd-c-daa7c8e9",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6\\frac{1}{3} + 6\\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12\\frac{7}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11\\frac{7}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\frac{2}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 12, and the parts are $`\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}`$."
+    },
+    {
+      "id": "fra-mixadd-c-78df429a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`1\\frac{3}{4} + 3\\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The whole ones are 4, and the parts are $`\\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4}`$. The parts are more than a whole, so 1 goes to the 4."
+    },
+    {
+      "id": "fra-mixsub-t-9e38d5e8",
+      "type": "command",
+      "prompt": "Work it out: $`4\\frac{1}{7} - 1\\frac{5}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "17/7"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 1, so break up a whole one: $`3\\frac{8}{7} - 1\\frac{5}{7}`$."
+    },
+    {
+      "id": "fra-mixsub-t-3c704f99",
+      "type": "command",
+      "prompt": "Work it out: $`4\\frac{3}{5} - 2\\frac{4}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/5"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 3, so break up a whole one: $`3\\frac{8}{5} - 2\\frac{4}{5}`$."
+    },
+    {
+      "id": "fra-mixsub-t-daa7c94a",
+      "type": "command",
+      "prompt": "Work it out: $`8\\frac{2}{7} - 4\\frac{6}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "24/7"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 2, so break up a whole one: $`7\\frac{9}{7} - 4\\frac{6}{7}`$."
+    },
+    {
+      "id": "fra-mixsub-t-78df42fb",
+      "type": "command",
+      "prompt": "Work it out: $`6\\frac{1}{3} - 3\\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 1, so break up a whole one: $`5\\frac{4}{3} - 3\\frac{2}{3}`$."
+    },
+    {
+      "id": "fra-mixsub-c-9e38d5e8",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4\\frac{1}{7} - 1\\frac{5}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1\\frac{3}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\frac{4}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\frac{3}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3\\frac{3}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 1, so break up a whole one: $`3\\frac{8}{7} - 1\\frac{5}{7}`$."
+    },
+    {
+      "id": "fra-mixsub-c-3c704f99",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4\\frac{3}{5} - 2\\frac{4}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1\\frac{4}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\frac{4}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 3, so break up a whole one: $`3\\frac{8}{5} - 2\\frac{4}{5}`$."
+    },
+    {
+      "id": "fra-mixsub-c-daa7c94a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`8\\frac{2}{7} - 4\\frac{6}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\frac{3}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\frac{4}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\frac{3}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 2, so break up a whole one: $`7\\frac{9}{7} - 4\\frac{6}{7}`$."
+    },
+    {
+      "id": "fra-mixsub-c-78df42fb",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6\\frac{1}{3} - 3\\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "There aren't enough pieces, only 1, so break up a whole one: $`5\\frac{4}{3} - 3\\frac{2}{3}`$."
+    },
+    {
+      "id": "fra-of-t-9e38d649",
+      "type": "command",
+      "prompt": "What's $`\\frac{5}{7}`$ of 63?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`63 \\div 7 = 9`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-t-3c704ffa",
+      "type": "command",
+      "prompt": "What's $`\\frac{5}{8}`$ of 40?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`40 \\div 8 = 5`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-t-daa7c9ab",
+      "type": "command",
+      "prompt": "What's $`\\frac{5}{6}`$ of 42?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`42 \\div 6 = 7`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-t-78df435c",
+      "type": "command",
+      "prompt": "What's $`\\frac{2}{7}`$ of 21?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`21 \\div 7 = 3`$, and you need 2 of them."
+    },
+    {
+      "id": "fra-of-c-9e38d649",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\frac{5}{7}`$ of 63?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`63 \\div 7 = 9`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-c-3c704ffa",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\frac{5}{8}`$ of 40?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`40 \\div 8 = 5`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-c-daa7c9ab",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\frac{5}{6}`$ of 42?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`42 \\div 6 = 7`$, and you need 5 of them."
+    },
+    {
+      "id": "fra-of-c-78df435c",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\frac{2}{7}`$ of 21?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One part is $`21 \\div 7 = 3`$, and you need 2 of them."
+    },
+    {
+      "id": "fra-times-t-9e38d6aa",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{4}{7} \\times \\frac{1}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/63"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{4}{63}`$."
+    },
+    {
+      "id": "fra-times-t-3c70505b",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{8} \\times \\frac{4}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/14"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{20}{56}`$. Shortened, that's $`\\frac{5}{14}`$."
+    },
+    {
+      "id": "fra-times-t-daa7ca0c",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{8} \\times \\frac{2}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{6}{40}`$. Shortened, that's $`\\frac{3}{20}`$."
+    },
+    {
+      "id": "fra-times-t-78df43bd",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{6} \\times \\frac{8}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "20/27"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{40}{54}`$. Shortened, that's $`\\frac{20}{27}`$."
+    },
+    {
+      "id": "fra-times-c-9e38d6aa",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{4}{7} \\times \\frac{1}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{36}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{63}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{4}{63}`$."
+    },
+    {
+      "id": "fra-times-c-3c70505b",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{8} \\times \\frac{4}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{35}{32}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{20}{56}`$. Shortened, that's $`\\frac{5}{14}`$."
+    },
+    {
+      "id": "fra-times-c-daa7ca0c",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{8} \\times \\frac{2}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{15}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{13}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{6}{40}`$. Shortened, that's $`\\frac{3}{20}`$."
+    },
+    {
+      "id": "fra-times-c-78df43bd",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{5}{6} \\times \\frac{8}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{20}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{15}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{20}{27}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Top times top, bottom times bottom: $`\\frac{40}{54}`$. Shortened, that's $`\\frac{20}{27}`$."
+    },
+    {
+      "id": "fra-whole-t-9e38d70b",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`3 \\times \\frac{10}{11}`$",
+      "shell": "answer>",
+      "accept": [
+        "30/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{30}{11}`$. 3 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-whole-t-3c7050bc",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`2 \\times \\frac{7}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{14}{8}`$. 2 times as many pieces of the same size. Shortened, that's $`\\frac{7}{4}`$."
+    },
+    {
+      "id": "fra-whole-t-daa7ca6d",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`4 \\times \\frac{3}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "12/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{12}{5}`$. 4 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-whole-t-78df441e",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`5 \\times \\frac{4}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "20/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{20}{9}`$. 5 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-whole-c-9e38d70b",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`3 \\times \\frac{10}{11}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{43}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{13}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{10}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{30}{11}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{30}{11}`$. 3 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-whole-c-3c7050bc",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`2 \\times \\frac{7}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{23}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{14}{8}`$. 2 times as many pieces of the same size. Shortened, that's $`\\frac{7}{4}`$."
+    },
+    {
+      "id": "fra-whole-c-daa7ca6d",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`4 \\times \\frac{3}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{12}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{12}{5}`$. 4 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-whole-c-78df441e",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`5 \\times \\frac{4}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{45}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{20}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Only the top is multiplied: $`\\frac{20}{9}`$. 5 times as many pieces of the same size."
+    },
+    {
+      "id": "fra-back-t-9e38d76c",
+      "type": "command",
+      "prompt": "$`\\frac{3}{5}`$ of a number is 33. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "33 is 3 parts, so one part is 11. The whole number has 5 of them."
+    },
+    {
+      "id": "fra-back-t-3c70511d",
+      "type": "command",
+      "prompt": "$`\\frac{2}{9}`$ of a number is 20. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "20 is 2 parts, so one part is 10. The whole number has 9 of them."
+    },
+    {
+      "id": "fra-back-t-daa7cace",
+      "type": "command",
+      "prompt": "$`\\frac{6}{7}`$ of a number is 66. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "77"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "66 is 6 parts, so one part is 11. The whole number has 7 of them."
+    },
+    {
+      "id": "fra-back-t-78df447f",
+      "type": "command",
+      "prompt": "$`\\frac{3}{4}`$ of a number is 33. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "33 is 3 parts, so one part is 11. The whole number has 4 of them."
+    },
+    {
+      "id": "fra-back-c-9e38d76c",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{3}{5}`$ of a number is 33. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`99`$"
+        },
+        {
+          "id": "D",
+          "text": "$`66`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "33 is 3 parts, so one part is 11. The whole number has 5 of them."
+    },
+    {
+      "id": "fra-back-c-3c70511d",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{2}{9}`$ of a number is 20. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "20 is 2 parts, so one part is 10. The whole number has 9 of them."
+    },
+    {
+      "id": "fra-back-c-daa7cace",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{6}{7}`$ of a number is 66. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`88`$"
+        },
+        {
+          "id": "C",
+          "text": "$`77`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "66 is 6 parts, so one part is 11. The whole number has 7 of them."
+    },
+    {
+      "id": "fra-back-c-78df447f",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{3}{4}`$ of a number is 33. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`99`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "33 is 3 parts, so one part is 11. The whole number has 4 of them."
+    },
+    {
+      "id": "fra-mixtimes-t-9e38d7cd",
+      "type": "command",
+      "prompt": "Work it out: $`3\\frac{3}{4} \\times 1\\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "45/8"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{15}{4} \\times \\frac{3}{2} = \\frac{45}{8}`$."
+    },
+    {
+      "id": "fra-mixtimes-t-3c70517e",
+      "type": "command",
+      "prompt": "Work it out: $`3\\frac{1}{2} \\times 2\\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "28/3"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{7}{2} \\times \\frac{8}{3} = \\frac{56}{6}`$."
+    },
+    {
+      "id": "fra-mixtimes-t-daa7cb2f",
+      "type": "command",
+      "prompt": "Work it out: $`3\\frac{5}{6} \\times 4\\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "161/10"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{23}{6} \\times \\frac{21}{5} = \\frac{483}{30}`$."
+    },
+    {
+      "id": "fra-mixtimes-t-78df44e0",
+      "type": "command",
+      "prompt": "Work it out: $`2\\frac{1}{4} \\times 2\\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "45/8"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{9}{4} \\times \\frac{5}{2} = \\frac{45}{8}`$."
+    },
+    {
+      "id": "fra-mixtimes-c-9e38d7cd",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3\\frac{3}{4} \\times 1\\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\frac{5}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{15}{4} \\times \\frac{3}{2} = \\frac{45}{8}`$."
+    },
+    {
+      "id": "fra-mixtimes-c-3c70517e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3\\frac{1}{2} \\times 2\\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{7}{2} \\times \\frac{8}{3} = \\frac{56}{6}`$."
+    },
+    {
+      "id": "fra-mixtimes-c-daa7cb2f",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3\\frac{5}{6} \\times 4\\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16\\frac{1}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17\\frac{1}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16\\frac{2}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8\\frac{1}{30}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{23}{6} \\times \\frac{21}{5} = \\frac{483}{30}`$."
+    },
+    {
+      "id": "fra-mixtimes-c-78df44e0",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`2\\frac{1}{4} \\times 2\\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\frac{5}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5\\frac{5}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Turn both into fractions: $`\\frac{9}{4} \\times \\frac{5}{2} = \\frac{45}{8}`$."
+    },
+    {
+      "id": "fra-fits-t-9e38d82e",
+      "type": "command",
+      "prompt": "How often does $`\\frac{1}{3}`$ fit into 8?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`8 \\div \\frac{1}{3} = 8 \\times 3`$, because it fits 3 times into each whole one."
+    },
+    {
+      "id": "fra-fits-t-3c7051df",
+      "type": "command",
+      "prompt": "How often does $`\\frac{1}{6}`$ fit into 7?",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`7 \\div \\frac{1}{6} = 7 \\times 6`$, because it fits 6 times into each whole one."
+    },
+    {
+      "id": "fra-fits-t-daa7cb90",
+      "type": "command",
+      "prompt": "How often does $`\\frac{1}{9}`$ fit into 5?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`5 \\div \\frac{1}{9} = 5 \\times 9`$, because it fits 9 times into each whole one."
+    },
+    {
+      "id": "fra-fits-t-78df4541",
+      "type": "command",
+      "prompt": "How often does $`\\frac{1}{9}`$ fit into 5?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`5 \\div \\frac{1}{9} = 5 \\times 9`$, because it fits 9 times into each whole one."
+    },
+    {
+      "id": "fra-fits-c-9e38d82e",
+      "type": "multiple-choice",
+      "prompt": "How often does $`\\frac{1}{3}`$ fit into 8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`8 \\div \\frac{1}{3} = 8 \\times 3`$, because it fits 3 times into each whole one."
+    },
+    {
+      "id": "fra-fits-c-3c7051df",
+      "type": "multiple-choice",
+      "prompt": "How often does $`\\frac{1}{6}`$ fit into 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`7 \\div \\frac{1}{6} = 7 \\times 6`$, because it fits 6 times into each whole one."
+    },
+    {
+      "id": "fra-fits-c-daa7cb90",
+      "type": "multiple-choice",
+      "prompt": "How often does $`\\frac{1}{9}`$ fit into 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`44`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`5 \\div \\frac{1}{9} = 5 \\times 9`$, because it fits 9 times into each whole one."
+    },
+    {
+      "id": "fra-fits-c-78df4541",
+      "type": "multiple-choice",
+      "prompt": "How often does $`\\frac{1}{9}`$ fit into 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`5 \\div \\frac{1}{9} = 5 \\times 9`$, because it fits 9 times into each whole one."
+    },
+    {
+      "id": "fra-divide-t-9e38d88f",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{7} \\div \\frac{1}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{7} \\times \\frac{9}{1} = \\frac{9}{7}`$."
+    },
+    {
+      "id": "fra-divide-t-3c705240",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{8} \\div \\frac{1}{5}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{8} \\times \\frac{5}{1} = \\frac{5}{8}`$."
+    },
+    {
+      "id": "fra-divide-t-daa7cbf1",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{2} \\div \\frac{5}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{2} \\times \\frac{9}{5} = \\frac{9}{10}`$."
+    },
+    {
+      "id": "fra-divide-t-78df45a2",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{4} \\div \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{3}{4} \\times \\frac{2}{1} = \\frac{6}{4}`$. Shortened, that's $`\\frac{3}{2}`$."
+    },
+    {
+      "id": "fra-divide-c-9e38d88f",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{7} \\div \\frac{1}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{63}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{7}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{7} \\times \\frac{9}{1} = \\frac{9}{7}`$."
+    },
+    {
+      "id": "fra-divide-c-3c705240",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{8} \\div \\frac{1}{5}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{8} \\times \\frac{5}{1} = \\frac{5}{8}`$."
+    },
+    {
+      "id": "fra-divide-c-daa7cbf1",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{1}{2} \\div \\frac{5}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{18}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{18}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{10}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{1}{2} \\times \\frac{9}{5} = \\frac{9}{10}`$."
+    },
+    {
+      "id": "fra-divide-c-78df45a2",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`\\frac{3}{4} \\div \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Turn the second one around: $`\\frac{3}{4} \\times \\frac{2}{1} = \\frac{6}{4}`$. Shortened, that's $`\\frac{3}{2}`$."
+    },
+    {
+      "id": "fra-reciprocal-t-9e38d8f0",
+      "type": "command",
+      "prompt": "What's the reciprocal of $`2\\frac{1}{2}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Write it as a fraction first: $`\\frac{5}{2}`$. Then turn it around."
+    },
+    {
+      "id": "fra-reciprocal-t-3c7052a1",
+      "type": "command",
+      "prompt": "What's the reciprocal of 9?",
+      "shell": "answer>",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "9 is $`\\frac{9}{1}`$. Turned around, it's $`\\frac{1}{9}`$."
+    },
+    {
+      "id": "fra-reciprocal-t-daa7cc52",
+      "type": "command",
+      "prompt": "What's the reciprocal of $`1\\frac{1}{2}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Write it as a fraction first: $`\\frac{3}{2}`$. Then turn it around."
+    },
+    {
+      "id": "fra-reciprocal-t-78df4603",
+      "type": "command",
+      "prompt": "What's the reciprocal of 6?",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "6 is $`\\frac{6}{1}`$. Turned around, it's $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-reciprocal-c-9e38d8f0",
+      "type": "multiple-choice",
+      "prompt": "What's the reciprocal of $`2\\frac{1}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Write it as a fraction first: $`\\frac{5}{2}`$. Then turn it around."
+    },
+    {
+      "id": "fra-reciprocal-c-3c7052a1",
+      "type": "multiple-choice",
+      "prompt": "What's the reciprocal of 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{8}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "9 is $`\\frac{9}{1}`$. Turned around, it's $`\\frac{1}{9}`$."
+    },
+    {
+      "id": "fra-reciprocal-c-daa7cc52",
+      "type": "multiple-choice",
+      "prompt": "What's the reciprocal of $`1\\frac{1}{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Write it as a fraction first: $`\\frac{3}{2}`$. Then turn it around."
+    },
+    {
+      "id": "fra-reciprocal-c-78df4603",
+      "type": "multiple-choice",
+      "prompt": "What's the reciprocal of 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "6 is $`\\frac{6}{1}`$. Turned around, it's $`\\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-glasses-t-9e38d951",
+      "type": "command",
+      "prompt": "You have 3 meters of ribbon, and a bow takes $`\\frac{2}{7}`$ meter. How many bows can you make?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\div \\frac{2}{7} = 3 \\times \\frac{7}{2} = 10\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-t-3c705302",
+      "type": "command",
+      "prompt": "You have 5 meters of ribbon, and a bow takes $`\\frac{2}{3}`$ meter. How many bows can you make?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\div \\frac{2}{3} = 5 \\times \\frac{3}{2} = 7\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-t-daa7ccb3",
+      "type": "command",
+      "prompt": "You have 7 liters of juice, and a glass holds $`\\frac{2}{3}`$ liter. How many glasses can you fill to the top?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\div \\frac{2}{3} = 7 \\times \\frac{3}{2} = 10\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-t-78df4664",
+      "type": "command",
+      "prompt": "You have 7 meters of ribbon, and a bow takes $`\\frac{2}{5}`$ meter. How many bows can you make?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\div \\frac{2}{5} = 7 \\times \\frac{5}{2} = 17\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-c-9e38d951",
+      "type": "multiple-choice",
+      "prompt": "You have 3 meters of ribbon, and a bow takes $`\\frac{2}{7}`$ meter. How many bows can you make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\div \\frac{2}{7} = 3 \\times \\frac{7}{2} = 10\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-c-3c705302",
+      "type": "multiple-choice",
+      "prompt": "You have 5 meters of ribbon, and a bow takes $`\\frac{2}{3}`$ meter. How many bows can you make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\div \\frac{2}{3} = 5 \\times \\frac{3}{2} = 7\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-c-daa7ccb3",
+      "type": "multiple-choice",
+      "prompt": "You have 7 liters of juice, and a glass holds $`\\frac{2}{3}`$ liter. How many glasses can you fill to the top?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\div \\frac{2}{3} = 7 \\times \\frac{3}{2} = 10\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-glasses-c-78df4664",
+      "type": "multiple-choice",
+      "prompt": "You have 7 meters of ribbon, and a bow takes $`\\frac{2}{5}`$ meter. How many bows can you make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\div \\frac{2}{5} = 7 \\times \\frac{5}{2} = 17\\frac{1}{2}`$, and only the full ones count."
+    },
+    {
+      "id": "fra-factor-t-9e38d9b2",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{1}{5} \\times \\square = \\frac{2}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "10/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{2}{7} \\div \\frac{1}{5} = \\frac{2}{7} \\times \\frac{5}{1}`$."
+    },
+    {
+      "id": "fra-factor-t-3c705363",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{5}{6} \\times \\square = \\frac{4}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "24/35"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{4}{7} \\div \\frac{5}{6} = \\frac{4}{7} \\times \\frac{6}{5}`$."
+    },
+    {
+      "id": "fra-factor-t-daa7cd14",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{1}{4} \\times \\square = \\frac{3}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "12/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{3}{7} \\div \\frac{1}{4} = \\frac{3}{7} \\times \\frac{4}{1}`$."
+    },
+    {
+      "id": "fra-factor-t-78df46c5",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\frac{4}{5} \\times \\square = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{1}{4} \\div \\frac{4}{5} = \\frac{1}{4} \\times \\frac{5}{4}`$."
+    },
+    {
+      "id": "fra-factor-c-9e38d9b2",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{1}{5} \\times \\square = \\frac{2}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{35}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{2}{7} \\div \\frac{1}{5} = \\frac{2}{7} \\times \\frac{5}{1}`$."
+    },
+    {
+      "id": "fra-factor-c-3c705363",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{5}{6} \\times \\square = \\frac{4}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{24}{35}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{35}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{4}{7} \\div \\frac{5}{6} = \\frac{4}{7} \\times \\frac{6}{5}`$."
+    },
+    {
+      "id": "fra-factor-c-daa7cd14",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{1}{4} \\times \\square = \\frac{3}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{28}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{12}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{3}{7} \\div \\frac{1}{4} = \\frac{3}{7} \\times \\frac{4}{1}`$."
+    },
+    {
+      "id": "fra-factor-c-78df46c5",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\frac{4}{5} \\times \\square = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "Undo the times: $`\\frac{1}{4} \\div \\frac{4}{5} = \\frac{1}{4} \\times \\frac{5}{4}`$."
+    },
+    {
+      "id": "fra-rest-t-9e38da13",
+      "type": "command",
+      "prompt": "You have 80 euros. You spend $`\\frac{1}{2}`$ of it on a present, and $`\\frac{1}{5}`$ of the rest on lunch. How many euros are left?",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 40 euros are left. Lunch costs $`\\frac{1}{5}`$ of these 40, and that's 8."
+    },
+    {
+      "id": "fra-rest-t-3c7053c4",
+      "type": "command",
+      "prompt": "You have 48 euros. You spend $`\\frac{1}{6}`$ of it on a present, and $`\\frac{1}{4}`$ of the rest on lunch. How many euros are left?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 40 euros are left. Lunch costs $`\\frac{1}{4}`$ of these 40, and that's 10."
+    },
+    {
+      "id": "fra-rest-t-daa7cd75",
+      "type": "command",
+      "prompt": "You have 44 euros. You spend $`\\frac{1}{2}`$ of it on a present, and $`\\frac{1}{2}`$ of the rest on lunch. How many euros are left?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 22 euros are left. Lunch costs $`\\frac{1}{2}`$ of these 22, and that's 11."
+    },
+    {
+      "id": "fra-rest-t-78df4726",
+      "type": "command",
+      "prompt": "You have 216 euros. You spend $`\\frac{1}{6}`$ of it on a present, and $`\\frac{1}{6}`$ of the rest on lunch. How many euros are left?",
+      "shell": "answer>",
+      "accept": [
+        "150"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 180 euros are left. Lunch costs $`\\frac{1}{6}`$ of these 180, and that's 30."
+    },
+    {
+      "id": "fra-rest-c-9e38da13",
+      "type": "multiple-choice",
+      "prompt": "You have 80 euros. You spend $`\\frac{1}{2}`$ of it on a present, and $`\\frac{1}{5}`$ of the rest on lunch. How many euros are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 40 euros are left. Lunch costs $`\\frac{1}{5}`$ of these 40, and that's 8."
+    },
+    {
+      "id": "fra-rest-c-3c7053c4",
+      "type": "multiple-choice",
+      "prompt": "You have 48 euros. You spend $`\\frac{1}{6}`$ of it on a present, and $`\\frac{1}{4}`$ of the rest on lunch. How many euros are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 40 euros are left. Lunch costs $`\\frac{1}{4}`$ of these 40, and that's 10."
+    },
+    {
+      "id": "fra-rest-c-daa7cd75",
+      "type": "multiple-choice",
+      "prompt": "You have 44 euros. You spend $`\\frac{1}{2}`$ of it on a present, and $`\\frac{1}{2}`$ of the rest on lunch. How many euros are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 22 euros are left. Lunch costs $`\\frac{1}{2}`$ of these 22, and that's 11."
+    },
+    {
+      "id": "fra-rest-c-78df4726",
+      "type": "multiple-choice",
+      "prompt": "You have 216 euros. You spend $`\\frac{1}{6}`$ of it on a present, and $`\\frac{1}{6}`$ of the rest on lunch. How many euros are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`150`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`144`$"
+        },
+        {
+          "id": "D",
+          "text": "$`180`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "After the present, 180 euros are left. Lunch costs $`\\frac{1}{6}`$ of these 180, and that's 30."
+    },
+    {
+      "id": "fra-way-t-9e38da74",
+      "type": "command",
+      "prompt": "After $`\\frac{1}{5}`$ of a trip, there are 56 km left. How many km long is the trip?",
+      "shell": "answer>",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 56 km are the other 4 of 5 parts. One part is 14 km."
+    },
+    {
+      "id": "fra-way-t-3c705425",
+      "type": "command",
+      "prompt": "After $`\\frac{2}{9}`$ of a trip, there are 98 km left. How many km long is the trip?",
+      "shell": "answer>",
+      "accept": [
+        "126"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 98 km are the other 7 of 9 parts. One part is 14 km."
+    },
+    {
+      "id": "fra-way-t-daa7cdd6",
+      "type": "command",
+      "prompt": "After $`\\frac{2}{7}`$ of a trip, there are 30 km left. How many km long is the trip?",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 30 km are the other 5 of 7 parts. One part is 6 km."
+    },
+    {
+      "id": "fra-way-t-78df4787",
+      "type": "command",
+      "prompt": "After $`\\frac{5}{9}`$ of a trip, there are 52 km left. How many km long is the trip?",
+      "shell": "answer>",
+      "accept": [
+        "117"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 52 km are the other 4 of 9 parts. One part is 13 km."
+    },
+    {
+      "id": "fra-way-c-9e38da74",
+      "type": "multiple-choice",
+      "prompt": "After $`\\frac{1}{5}`$ of a trip, there are 56 km left. How many km long is the trip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`126`$"
+        },
+        {
+          "id": "D",
+          "text": "$`57`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 56 km are the other 4 of 5 parts. One part is 14 km."
+    },
+    {
+      "id": "fra-way-c-3c705425",
+      "type": "multiple-choice",
+      "prompt": "After $`\\frac{2}{9}`$ of a trip, there are 98 km left. How many km long is the trip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`126`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`224`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 98 km are the other 7 of 9 parts. One part is 14 km."
+    },
+    {
+      "id": "fra-way-c-daa7cdd6",
+      "type": "multiple-choice",
+      "prompt": "After $`\\frac{2}{7}`$ of a trip, there are 30 km left. How many km long is the trip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 30 km are the other 5 of 7 parts. One part is 6 km."
+    },
+    {
+      "id": "fra-way-c-78df4787",
+      "type": "multiple-choice",
+      "prompt": "After $`\\frac{5}{9}`$ of a trip, there are 52 km left. How many km long is the trip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`169`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`65`$"
+        },
+        {
+          "id": "D",
+          "text": "$`117`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "The 52 km are the other 4 of 9 parts. One part is 13 km."
+    },
+    {
+      "id": "fra-taps-t-9e38dad5",
+      "type": "command",
+      "prompt": "One tap fills a tub in 3 hours, another one in 6 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{3}`$ in an hour, the second one $`\\frac{1}{6}`$: $`\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}`$."
+    },
+    {
+      "id": "fra-taps-t-3c705486",
+      "type": "command",
+      "prompt": "One tap fills a tub in 7 hours, another one in 12 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "19/84"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{7}`$ in an hour, the second one $`\\frac{1}{12}`$: $`\\frac{1}{7} + \\frac{1}{12} = \\frac{19}{84}`$."
+    },
+    {
+      "id": "fra-taps-t-daa7ce37",
+      "type": "command",
+      "prompt": "One tap fills a tub in 2 hours, another one in 9 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "11/18"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{2}`$ in an hour, the second one $`\\frac{1}{9}`$: $`\\frac{1}{2} + \\frac{1}{9} = \\frac{11}{18}`$."
+    },
+    {
+      "id": "fra-taps-t-78df47e8",
+      "type": "command",
+      "prompt": "One tap fills a tub in 8 hours, another one in 12 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "5/24"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{8}`$ in an hour, the second one $`\\frac{1}{12}`$: $`\\frac{1}{8} + \\frac{1}{12} = \\frac{5}{24}`$."
+    },
+    {
+      "id": "fra-taps-c-9e38dad5",
+      "type": "multiple-choice",
+      "prompt": "One tap fills a tub in 3 hours, another one in 6 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{3}`$ in an hour, the second one $`\\frac{1}{6}`$: $`\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}`$."
+    },
+    {
+      "id": "fra-taps-c-3c705486",
+      "type": "multiple-choice",
+      "prompt": "One tap fills a tub in 7 hours, another one in 12 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{19}{84}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{19}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{19}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{84}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{7}`$ in an hour, the second one $`\\frac{1}{12}`$: $`\\frac{1}{7} + \\frac{1}{12} = \\frac{19}{84}`$."
+    },
+    {
+      "id": "fra-taps-c-daa7ce37",
+      "type": "multiple-choice",
+      "prompt": "One tap fills a tub in 2 hours, another one in 9 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{11}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{2}`$ in an hour, the second one $`\\frac{1}{9}`$: $`\\frac{1}{2} + \\frac{1}{9} = \\frac{11}{18}`$."
+    },
+    {
+      "id": "fra-taps-c-78df47e8",
+      "type": "multiple-choice",
+      "prompt": "One tap fills a tub in 8 hours, another one in 12 hours. Both are open. Which part of the tub do they fill in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{24}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions in words",
+      "difficulty": "advanced",
+      "explanation": "The first one fills $`\\frac{1}{8}`$ in an hour, the second one $`\\frac{1}{12}`$: $`\\frac{1}{8} + \\frac{1}{12} = \\frac{5}{24}`$."
+    },
+    {
+      "id": "fra-amount-t-9e38db36",
+      "type": "command",
+      "prompt": "A bag holds 5 kg of flour, and you use $`\\frac{3}{5}`$ of it. How many kg are left?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's a share: $`\\frac{3}{5} \\times 5 = 3`$ kg are gone."
+    },
+    {
+      "id": "fra-amount-t-3c7054e7",
+      "type": "command",
+      "prompt": "A bag holds 2 kg of flour, and you use $`\\frac{3}{8}`$ of it. How many kg are left?",
+      "shell": "answer>",
+      "accept": [
+        "5/4"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's a share: $`\\frac{3}{8} \\times 2 = \\frac{3}{4}`$ kg are gone."
+    },
+    {
+      "id": "fra-amount-t-daa7ce98",
+      "type": "command",
+      "prompt": "A bag holds 5 kg of flour, and you use $`\\frac{4}{5}`$ kg. How many kg are left?",
+      "shell": "answer>",
+      "accept": [
+        "21/5"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's an amount: $`5 - \\frac{4}{5}`$."
+    },
+    {
+      "id": "fra-amount-t-78df4849",
+      "type": "command",
+      "prompt": "A bag holds 6 kg of flour, and you use $`\\frac{1}{6}`$ kg. How many kg are left?",
+      "shell": "answer>",
+      "accept": [
+        "35/6"
+      ],
+      "match": "math",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's an amount: $`6 - \\frac{1}{6}`$."
+    },
+    {
+      "id": "fra-amount-c-9e38db36",
+      "type": "multiple-choice",
+      "prompt": "A bag holds 5 kg of flour, and you use $`\\frac{3}{5}`$ of it. How many kg are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\frac{2}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's a share: $`\\frac{3}{5} \\times 5 = 3`$ kg are gone."
+    },
+    {
+      "id": "fra-amount-c-3c7054e7",
+      "type": "multiple-choice",
+      "prompt": "A bag holds 2 kg of flour, and you use $`\\frac{3}{8}`$ of it. How many kg are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{8}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's a share: $`\\frac{3}{8} \\times 2 = \\frac{3}{4}`$ kg are gone."
+    },
+    {
+      "id": "fra-amount-c-daa7ce98",
+      "type": "multiple-choice",
+      "prompt": "A bag holds 5 kg of flour, and you use $`\\frac{4}{5}`$ kg. How many kg are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\frac{1}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's an amount: $`5 - \\frac{4}{5}`$."
+    },
+    {
+      "id": "fra-amount-c-78df4849",
+      "type": "multiple-choice",
+      "prompt": "A bag holds 6 kg of flour, and you use $`\\frac{1}{6}`$ kg. How many kg are left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\frac{5}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions in words",
+      "difficulty": "intermediate",
+      "explanation": "It's an amount: $`6 - \\frac{1}{6}`$."
+    },
+    {
+      "id": "angle-letter-t-9e38db97",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (2x + 16) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-3c705548",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 6x - 26`$",
       "shell": "answer>",
       "accept": [
         "x = 16"
@@ -142783,154 +148344,141 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 2x - 26`$. Add $`26`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-3c7047a4",
+      "id": "angle-letter-t-daa7cef9",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 11 = 8x - 85`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 3 = 8x - 97`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 25"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
     },
     {
-      "id": "angle-letter-t-daa7c155",
+      "id": "angle-letter-t-78df48aa",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 7x - 34`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 118) + (2x + 2) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "x = 20"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 3x - 34`$. Add $`34`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-78df3b06",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 4x + 3`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 14"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = x + 3`$. Subtract $`3`$ from both sides: $`14 = x`$. So $`x = 14`$."
-    },
-    {
-      "id": "angle-letter-c-9e38cdf3",
+      "id": "angle-letter-c-9e38db97",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (2x + 3) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (2x + 16) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 60`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "B",
-          "text": "$`x = 15`$"
+          "text": "$`x = -5`$"
         },
         {
           "id": "C",
-          "text": "$`x = 16`$"
+          "text": "$`x = 41`$"
         },
         {
           "id": "D",
+          "text": "$`x = 24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-c-3c705548",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 6x - 26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 2x - 26`$. Add $`26`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-daa7cef9",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 3 = 8x - 97`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{47}{2}`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-3c7047a4",
+      "id": "angle-letter-c-78df48aa",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 11 = 8x - 85`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 118) + (2x + 2) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 24`$"
+          "text": "$`x = 19`$"
         },
         {
           "id": "B",
-          "text": "$`x = \\frac{127}{6}`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "C",
-          "text": "$`x = -\\frac{37}{2}`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "D",
-          "text": "$`x = 35`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
-    },
-    {
-      "id": "angle-letter-c-daa7c155",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 7x - 34`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 13`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -\\frac{32}{3}`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 3x - 34`$. Add $`34`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
-    },
-    {
-      "id": "angle-letter-c-78df3b06",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 4x + 3`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 31`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = \\frac{160}{7}`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 14`$"
+          "text": "$`x = 20`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = x + 3`$. Subtract $`3`$ from both sides: $`14 = x`$. So $`x = 14`$."
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     }
   ],
   "runs": [
