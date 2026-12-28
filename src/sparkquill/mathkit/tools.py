@@ -29,6 +29,7 @@ from . import shape as sh
 from . import integrals as it
 from . import measures as me
 from . import limits as li
+from . import machines as mc
 from . import matrix as mx
 from . import numbers as nt
 from . import series as se
@@ -1811,7 +1812,8 @@ def t_jacobian(fs, names):
 
 
 def t_det(m):
-    return Answer(*sy.determinant(mx.check(m, True)))
+    m = mx.check(m, True)
+    return Answer(*(mc if len(m) > 3 else sy).determinant(m))
 
 
 def t_inv(m):
@@ -2549,6 +2551,13 @@ TOOLS = (
     _t(5, "augmented(equation, ...)", "A system of equations as a table of numbers.", "augmented(x + y + z = 6, x - y = 1, y + 2z = 8)", t_augmented, 1, 8),
     _t(5, "gauss(equation, ...)", "A system solved with row operations, step by step.", "gauss(x + y + z = 6, x - y = 1, y + 2z = 8)", t_gauss, 1, 8),
     _t(5, "cramer(equation, ...)", "A system solved with determinants.", "cramer(2x + y = 5, x - 3y = -1)", t_cramer, 1, 8),
+    _t(5, "use(matrix, vector)", "What a matrix makes of a vector, as a mix of its columns.", "use([[2, 1], [0, 3]], [4, 1])", lambda m, v: Answer(*mc.use(m, v)), 2),
+    _t(5, "sends(starts, goals)", "The one matrix that takes each start to its goal.", "sends([[1, 1], [1, 2]], [[3, 0], [4, 1]])", lambda a, b: Answer(*mc.sends(a, b)), 2),
+    _t(5, "turn(angle, axis)", "The matrix of a turn to the left, or around an axis in space.", "turn(60°)", lambda *a: Answer(*mc.turn(a[0], *a[1:])), 1, 2),
+    _t(5, "mirror(vector)", "The matrix that mirrors in the line along a vector.", "mirror([2, 1])", lambda v: Answer(*mc.mirror(v)), 1),
+    _t(5, "shadow(vector)", "The matrix that drops everything straight onto the line along a vector.", "shadow([2, 1])", lambda v: Answer(*mc.shadow(v)), 1),
+    _t(5, "shift(vector)", "The matrix that slides points, with one more row and column.", "shift([3, 1])", lambda v: Answer(*mc.shift(v)), 1),
+    _t(5, "lu(matrix)", "A matrix as a lower triangle times an upper one.", "lu([[2, 1], [6, 8]])", lambda m: Answer(*mc.split(m)), 1),
     _t(5, "transpose(matrix)", "Rows and columns swapped.", "transpose([[1, 2, 3], [4, 5, 6]])", t_transpose, 1),
     _t(5, "rref(matrix)", "Reduced row echelon form, with every step.", "rref([[1, 2, 3], [4, 5, 6]])", t_rref, 1),
     _t(5, "rank(matrix)", "How many rows are independent.", "rank([[1, 2], [2, 4]])", t_rank, 1),

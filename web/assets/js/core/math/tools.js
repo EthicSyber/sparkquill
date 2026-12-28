@@ -20,6 +20,7 @@ import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
+import * as mc from './machines.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
@@ -2046,7 +2047,7 @@ const RUN = {
   ode: odeTool,
   grad: gradient,
   jacobian: (fs, names) => mx.vector(fs).map((f) => gradient(f, names)),
-  det: (m) => explained(sy.determinant(mx.check(m, true))),
+  det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),
   inv: invert,
   matmul: (a, b) => explained(sy.matmul(a, b)),
   augmented: (...rels) => explained(sy.augmented(sidesOf(rels))),
@@ -2058,6 +2059,13 @@ const RUN = {
     const [done, , steps] = mx.rref(m);
     return new Answer(done, { steps: steps.map(([s, g]) => [s, tree(g)]) });
   },
+  use: (m, v) => explained(mc.use(m, v)),
+  sends: (starts, goals) => explained(mc.sends(starts, goals)),
+  turn: (angle, axis) => explained(mc.turn(angle, axis)),
+  mirror: (v) => explained(mc.mirror(v)),
+  shadow: (v) => explained(mc.shadow(v)),
+  shift: (v) => explained(mc.shift(v)),
+  lu: (m) => explained(mc.split(m)),
   rank: (m) => explained(sn.rank(m)),
   combine: (numbersOf, vs) => explained(sn.combine(numbersOf, vs)),
   weights: (goal, vs) => explained(sn.weights(goal, vs)),

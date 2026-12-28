@@ -1144,6 +1144,69 @@ export const TOOLS = [
     "most": 8
   },
   {
+    "name": "use",
+    "call": "use(matrix, vector)",
+    "topic": "Linear algebra",
+    "about": "What a matrix makes of a vector, as a mix of its columns.",
+    "example": "use([[2, 1], [0, 3]], [4, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "sends",
+    "call": "sends(starts, goals)",
+    "topic": "Linear algebra",
+    "about": "The one matrix that takes each start to its goal.",
+    "example": "sends([[1, 1], [1, 2]], [[3, 0], [4, 1]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "turn",
+    "call": "turn(angle, axis)",
+    "topic": "Linear algebra",
+    "about": "The matrix of a turn to the left, or around an axis in space.",
+    "example": "turn(60°)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "mirror",
+    "call": "mirror(vector)",
+    "topic": "Linear algebra",
+    "about": "The matrix that mirrors in the line along a vector.",
+    "example": "mirror([2, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "shadow",
+    "call": "shadow(vector)",
+    "topic": "Linear algebra",
+    "about": "The matrix that drops everything straight onto the line along a vector.",
+    "example": "shadow([2, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "shift",
+    "call": "shift(vector)",
+    "topic": "Linear algebra",
+    "about": "The matrix that slides points, with one more row and column.",
+    "example": "shift([3, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "lu",
+    "call": "lu(matrix)",
+    "topic": "Linear algebra",
+    "about": "A matrix as a lower triangle times an upper one.",
+    "example": "lu([[2, 1], [6, 8]])",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "transpose",
     "call": "transpose(matrix)",
     "topic": "Linear algebra",

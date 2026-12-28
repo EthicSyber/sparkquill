@@ -8,6 +8,8 @@ import { graphProblem } from './graph.js';
 import { chi2Inverse, normalInverse, tInverse } from './numbers.js';
 import { heights as heightsOf } from './spread.js';
 import { bestLine, growth, powerLaw } from './connections.js';
+import { inverse } from './matrix.js';
+import { mirror, sends, shadow, turn } from './machines.js';
 import { weights } from './spans.js';
 import { toText } from './syntax.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
@@ -25,6 +27,9 @@ const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr
 const OF_PAIRS = new Set('linreg corr cov rsquared residuals predict spearman slopetest slopeinterval forecast expreg powreg'.split(' '));
 /** Tools for a few vectors. In the plane, they are arrows. */
 const OF_ARROWS = new Set(['combine', 'weights', 'independent', 'relation', 'cosine', 'dot', 'angle']);
+/** Tools about a matrix as a machine. The ones in MADE build it, and the others get it. */
+const OF_MACHINES = new Set(['turn', 'mirror', 'shadow', 'sends', 'inv', 'use', 'det']);
+const MADE = { turn, mirror, shadow, sends, inv: inverse };
 /** Tools about chance with a picture of their own. */
 const OF_CHANCE = new Set(['dice', 'expected', 'expvar', 'expsd', 'tries']);
 /** Tools about a distribution: which one, and which part of it gets filled. */
@@ -305,6 +310,39 @@ function arrowsOf(t) {
   ].join('\n');
 }
 
+/** What a 2 by 2 matrix does: the grid and a flag, before and after. For a determinant, the unit square. */
+function machineOf(t) {
+  const [, name, ...given] = t;
+  const made = Object.hasOwn(MADE, name) ? MADE[name](...given.map((g) => (g[0] === 'group' ? exact(g) : fromTree(g)))) : exact(given[0]);
+  const m = name in MADE && name !== 'inv' ? made[0] : made;
+  if (!Array.isArray(m) || m.length !== 2 || !m.every((r) => Array.isArray(r) && r.length === 2)) return null;
+  const [[a, b], [c, d]] = m.map((r) => r.map((e) => Number(evalf(e).toPrecision(8))));
+  const [u, v] = [
+    [a, c],
+    [b, d],
+  ];
+  if (![...u, ...v].every(Number.isFinite)) return null;
+  const to = ([x, y]) => [x * a + y * b, x * c + y * d];
+  const start = name === 'use' ? places(given[1]) : null;
+  const isSquare = name === 'det';
+  const before = isSquare ? [[1, 1]] : [[0, 2], [1.5, 1.5], ...(start ? [start] : [])]; // prettier-ignore
+  const all = [[0, 0], [1, 0], [0, 1], u, v, ...before, ...before.map(to)];
+  const span = (i) => [Math.min(...all.map((p) => p[i])), Math.max(...all.map((p) => p[i]))];
+  const room = Math.max(...[0, 1].map((i) => span(i)[1] - span(i)[0])) * 0.15;
+  const at = ([x, y]) => `(${Number(x.toPrecision(8))}, ${Number(y.toPrecision(8))})`;
+  const range = (i) => `${(span(i)[0] - room).toPrecision(5)}..${(span(i)[1] + room).toPrecision(5)}`;
+  const along = name === 'mirror' || name === 'shadow' ? [`dashed line (0, 0) ${at(places(given[0]))}`] : [];
+  const drawn = isSquare
+    ? [`polygon (0, 0) ${at(u)} ${at(to([1, 1]))} ${at(v)}`]
+    : [
+        'dashed flag (1, 0) (0, 1)',
+        `flag ${at(u)} ${at(v)}`,
+        ...(start ? [`vector (0, 0) ${at(start)} "before"`, `vector (0, 0) ${at(to(start))} "after"`] : []),
+      ];
+  const alt = isSquare ? 'What the matrix makes of the unit square, and its grid.' : 'A small flag, dashed, and what the matrix makes of it, with its grid.';
+  return [`alt: ${alt}`, 'size: equal', `x: ${range(0)}`, `y: ${range(1)}`, `lattice ${at(u)} ${at(v)}`, ...along, ...drawn].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
@@ -313,6 +351,7 @@ export function graphOf(text) {
     if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
     if (t[0] === 'call' && OF_PAIRS.has(t[1])) return drawable(pairsOf(t));
     if (t[0] === 'call' && OF_ARROWS.has(t[1])) return drawable(arrowsOf(t));
+    if (t[0] === 'call' && OF_MACHINES.has(t[1])) return drawable(machineOf(t));
     if (t[0] === 'call' && OF_CHANCE.has(t[1])) return chanceOf(t);
     if (t[0] === 'call' && (t[1] === 'expcdf' || Object.hasOwn(OF_SPREADS, t[1]))) return drawable(spreadOf(t));
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;

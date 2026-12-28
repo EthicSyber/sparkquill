@@ -75,6 +75,7 @@ TOPICS = (
     Topic("tests", "Endless tests", "Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.", "math"),
     Topic("connections", "Endless connections", "Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.", "math"),
     Topic("vector-combinations", "Endless vector combinations", "Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.", "math"),
+    Topic("matrix-machines", "Endless matrix machines", "What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.", "math"),
 )
 
 
@@ -6028,6 +6029,281 @@ def _lin_family(rng: Rng) -> Made:
     return _vector(f"All solutions of a system are {_f(f'{_places(one)} + t {DOT} {_places(move)}')}. Which one belongs to {_f(f't = {t}')}?", right, _without_rows([_mixed(1, one, 1, move), _mixed(t, one, 1, move), _mixed(1, one, -t, move), _mixed(0, one, t, move)], right), why)
 
 
+def _some_table(rng: Rng, rows: int, wide: int, most: int) -> list[list[int]]:
+    return [_some_row(rng, wide, most) for _ in range(rows)]
+
+
+def _made_of(m, v) -> list[int]:
+    """What a matrix makes of a vector."""
+    return [_dot_of(r, v) for r in m]
+
+
+def _flipped(m) -> list[list[int]]:
+    """The rows as columns."""
+    return [list(c) for c in zip(*m)]
+
+
+def _mac_feed(rng: Rng) -> Made:
+    m, v = _some_table(rng, 3, 2, 5), _some_row(rng, 2, 5)
+    one, two = _flipped(m)
+    right = _made_of(m, v)
+    why = f"Mix the columns: {_f(f'{v[0]} {DOT} {_places(one)} {_plus(v[1], _places(two))} = {_places(right)}')}."
+    return _vector(f"What does the machine {_f(_grid_tex(m))} make of {_f(_places(v))}?", right, _without_rows([_mixed(v[1], one, v[0], two), _mixed(1, one, 1, two), _mixed(v[0], one, -v[1], two)], right), why)
+
+
+def _mac_size(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 9)
+    if a == b:
+        b += 1
+    goes_in = rng.int(0, 1)
+    right = b if goes_in else a
+    ask = f"A matrix has {a} rows and {b} columns. How many numbers does the vector have that {'goes in' if goes_in else 'comes out'}?"
+    return _length(ask, right, _without((a, b, a * b, a + b), right), "Each number of the input belongs to one column, and each number of the output to one row.")
+
+
+def _mac_rule(rng: Rng) -> Made:
+    u, v, a, b = _some_row(rng, 2, 6), _some_row(rng, 2, 6), rng.int(2, 5), _nonzero(rng, -4, 4)
+    first, second = _f(f"T({chr(92)}vec{{u}}) = {_places(u)}"), _f(f"T({chr(92)}vec{{v}}) = {_places(v)}")
+    what = _f(f"T({a}{chr(92)}vec{{u}} {'-' if b < 0 else '+'} {_in_front(abs(b))}{chr(92)}vec{{v}})")
+    right = _mixed(a, u, b, v)
+    why = f"A linear machine keeps the weights: {_f(f'{a} {DOT} {_places(u)} {_plus(b, _places(v))}')}."
+    return _vector(f"{_f('T')} is linear, {first} and {second}. What is {what}?", right, _without_rows([_mixed(1, u, 1, v), _mixed(b, u, a, v), _mixed(a, u, -b, v)], right), why)
+
+
+def _mac_land(rng: Rng) -> Made:
+    p, q = _some_row(rng, 2, 9), _some_row(rng, 2, 9)
+    right = _flipped([p, q])
+    why = "Write the two places next to each other, as columns."
+    return _tables(f"A linear machine sends {_f('(1, 0)')} to {_f(_places(p))}, and {_f('(0, 1)')} to {_f(_places(q))}. What's its matrix?", right, [[p, q], _flipped([q, p]), [q, p]], why)
+
+
+def _mac_other(rng: Rng) -> Made:
+    p, q, k = _some_row(rng, 2, 5), _some_row(rng, 2, 5), rng.pick((-2, -1, 1, 2, 3))
+    goal = _mixed(k, p, 1, q)
+    why = f"{_f(f'(0, 1) = ({k}, 1) - {_signed(k)} {DOT} (1, 0)')}, so it goes to {_f(f'{_places(goal)} - {_signed(k)} {DOT} {_places(p)} = {_places(q)}')}. That's the second column."
+    return _tables(f"A linear machine sends {_f('(1, 0)')} to {_f(_places(p))}, and {_f(f'({k}, 1)')} to {_f(_places(goal))}. What's its matrix?", _flipped([p, q]), [_flipped([p, goal]), [p, q], [p, goal]], why)
+
+
+#: Directions of lines through the origin.
+THROUGH_ORIGIN = ((1, 1), (2, 1), (1, 2), (3, 1), (1, 3), (-1, 1), (-2, 1), (-1, 2), (3, 2), (-3, 1))
+
+
+def _on_a_line(rng: Rng) -> tuple[list[int], list[int], list[int], list[int]]:
+    """A line, a point next to it, its shadow and its mirror image."""
+    a = list(rng.pick(THROUGH_ORIGIN))
+    t, s = _nonzero(rng, -3, 3), _nonzero(rng, -2, 2)
+    across = [-a[1], a[0]]
+    return a, _mixed(t, a, s, across), [t * p for p in a], _mixed(t, a, -s, across)
+
+
+def _mac_shadow(rng: Rng) -> Made:
+    a, u, right, image = _on_a_line(rng)
+    dot, size = _dot_of(u, a), _dot_of(a, a)
+    why = f"The dot product is {dot}, and the square of the length is {size}. So it's {_f(f'{dot // size} {DOT} {_places(a)}')}."
+    return _vector(f"Where's the shadow of {_f(_places(u))} on the line along {_f(_places(a))}?", right, _without_rows([image, _mixed(1, u, -1, right), [dot * p for p in a], a], right), why)
+
+
+def _mac_mirror(rng: Rng) -> Made:
+    a, u, drop, right = _on_a_line(rng)
+    why = f"The shadow is {_f(_places(drop))}. Twice the shadow, less the point: {_f(f'{_places([2 * p for p in drop])} - {_places(u)} = {_places(right)}')}."
+    return _vector(f"Where's the mirror image of {_f(_places(u))} in the line along {_f(_places(a))}?", right, _without_rows([drop, [-p for p in u], u[::-1], [-p for p in right]], right), why)
+
+
+def _mac_shear(rng: Rng) -> Made:
+    k, n = _nonzero(rng, -5, 5), rng.int(3, 20)
+    right = k * n
+    why = f"Each shear slides the top by {k}, and {n} of them slide it by {_f(f'{n} {DOT} {_signed(k)} = {right}')}."
+    return _length(f"What stands at the top right of {_f(f'{_grid_tex([[1, k], [0, 1]])}^{{{n}}}')}?", right, _without((k, n, k + n, -right, k ** 3), right), why)
+
+
+def _mac_chain(rng: Rng) -> Made:
+    a, b = _some_table(rng, 2, 2, 4), _some_table(rng, 2, 2, 4)
+    right = _grid_times(b, a)
+    top = _f(_places([r[0] for r in a]))
+    why = f"The one that works first stands on the right: {_f('BA')}. Its first column is {_f('B')} times {top}, so {_f(_places([r[0] for r in right]))}."
+    return _tables(f"First {_f(f'A = {_grid_tex(a)}')} works, and then {_f(f'B = {_grid_tex(b)}')}. Which matrix does both?", right, [_grid_times(a, b), [_mixed(1, r, 1, s) for r, s in zip(a, b)], _flipped(right)], why)
+
+
+def _mac_chain_size(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 9), rng.int(2, 9), rng.int(2, 9)
+    if a == c:
+        c += 1
+    ask = f"The machine {_f('A')} takes {a} numbers and returns {b}. The machine {_f('B')} takes {b} and returns {c}. How many rows and columns does {_f('BA')} have? Give (rows, columns)."
+    return _vector(ask, [c, a], _without_rows([[a, c], [b, b], [c, b], [b, a]], [c, a]), f"{a} numbers go in, so there are {a} columns. {c} numbers come out, so there are {c} rows.")
+
+
+def _mac_across(rng: Rng) -> Made:
+    m, p = _some_table(rng, 2, 3, 5), _some_row(rng, 2, 5)
+    right = _made_of(_flipped(m), p)
+    why = f"The rows of {_f('A')} are the columns of {_f('A^T')}. Mix them: {_f(f'{p[0]} {DOT} {_places(m[0])} {_plus(p[1], _places(m[1]))}')}."
+    return _vector(f"{_f(f'A = {_grid_tex(m)}')}. What is {_f(f'A^T {_grid_tex([[v] for v in p])}')}?", right, _without_rows([_mixed(p[1], m[0], p[0], m[1]), _mixed(1, m[0], 1, m[1]), _mixed(p[0], m[0], -p[1], m[1])], right), why)
+
+
+def _mac_symmetric(rng: Rng) -> Made:
+    a, d, right, b, c = rng.int(-9, 9), rng.int(-9, 9), rng.int(-9, 9), _nonzero(rng, -9, 9), rng.int(2, 5)
+    other = c * right + b
+    entry = f"{c}k" + _tail(b, "")
+    m = _grid_tex([[a, entry], [other, d]])
+    why = f"The two numbers beside the diagonal have to be equal: {_f(f'{entry} = {other}')}."
+    return _length(f"For which {_f('k')} is {_f(m)} symmetric?", right, _without((other, -right, other - b, right + b, c), right), why)
+
+
+def _mac_move(rng: Rng) -> Made:
+    k, on = _nonzero(rng, -9, 9), rng.int(0, 1)
+    first, second = ("row 1", "row 2") if on else ("row 2", "row 1")
+    made = lambda n, low: [[1, 0], [n, 1]] if low else [[1, n], [0, 1]]  # noqa: E731
+    right = made(k, on)
+    often = "" if abs(k) == 1 else f"{abs(k)} times "
+    what = f"adds {often}{first} to {second}" if k > 0 else f"subtracts {often}{first} from {second}"
+    return _tables(f"Which matrix {what} when it's multiplied from the left?", right, [made(-k, on), made(k, not on), made(-k, not on)], "Do the move with the identity, and you have the matrix.")
+
+
+def _mac_split(rng: Rng) -> Made:
+    a, b, k, right = _nonzero(rng, -5, 5), _nonzero(rng, -6, 6), _nonzero(rng, -4, 4), _nonzero(rng, -9, 9)
+    m = [[a, b], [k * a, k * b + right]]
+    why = f"{_f(f'{k * a}')} is {k} times {a}, so take away {k} times row 1: {_f(f'{m[1][1]} - {_signed(k)} {DOT} {_signed(b)} = {right}')}."
+    return _length(f"You split {_f(f'{_grid_tex(m)} = LU')}, with ones on the diagonal of {_f('L')}. What's the last number of {_f('U')}?", right, _without((m[1][1], k, -right, m[1][1] + k * b), right), why)
+
+
+def _mac_triangles(rng: Rng) -> Made:
+    x, k, a, b, d = _some_row(rng, 2, 5), _nonzero(rng, -4, 4), rng.int(1, 4), _nonzero(rng, -4, 4), rng.int(1, 4)
+    up = [[a, b], [0, d]]
+    y = _made_of(up, x)
+    goal = [y[0], k * y[0] + y[1]]
+    ask = f"Solve {_f(f'{_grid_tex([[1, 0], [k, 1]])} {_grid_tex(up)} {chr(92)}vec{{x}} = {_grid_tex([[g] for g in goal])}')}."
+    return _vector(ask, x, _without_rows([y, x[::-1], goal, [-p for p in x]], x), f"The first triangle gives {_f(_places(y))}, from top to bottom. The second one gives {_f(_places(x))}, from the bottom up.")
+
+
+def _mac_flat(rng: Rng) -> Made:
+    a, b, k = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.pick((-3, -2, 2, 3, 4))
+    right = k * b
+    why = f"Then the second row has to be {k} times the first one, and the determinant is 0: {_f(f'{k} {DOT} {_signed(b)} = {right}')}."
+    return _length(f"For which {_f('k')} does {_f(_grid_tex([[a, b], [k * a, 'k']]))} have no inverse?", right, _without((-right, b, k, k * a, k + b), right), why)
+
+
+def _mac_back(rng: Rng) -> Made:
+    m, v = _some_table(rng, 2, 2, 5), _some_row(rng, 2, 6)
+    if _det_of(m) == 0:
+        m[1][1] = -m[1][1]
+    right = _made_of(m, v)
+    why = f"{_f(f'{chr(92)}vec{{x}} = A^{{-1}}{chr(92)}vec{{b}}')}, so multiply by the inverse."
+    wrong = [_made_of(_flipped(m), v), right[::-1], [m[0][0] * v[0], m[1][1] * v[1]]]
+    return _vector(f"{_f(f'A^{{-1}} = {_grid_tex(m)}')}. Solve {_f(f'A{chr(92)}vec{{x}} = {_grid_tex([[p] for p in v])}')}.", right, _without_rows(wrong, right), why)
+
+
+def _mac_product(rng: Rng) -> Made:
+    p, q, which = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), rng.int(0, 3)
+    what, right, why = (
+        ("AB", p * q, f"The factors get multiplied: {_f(f'{_signed(p)} {DOT} {_signed(q)}')}."),
+        ("A^2", p * p, f"It works twice: {_f(f'{_signed(p)} {DOT} {_signed(p)}')}."),
+        ("A^T B", p * q, f"Rows and columns play the same role, so {_f(f'{chr(92)}det(A^T) = {p}')}, too."),
+        ("A^{-1}BA", q, f"{_f('A')} and its inverse cancel, and only {_f(f'{chr(92)}det B')} is left."),
+    )[which]
+    return _length(f"{_f(f'{chr(92)}det A = {p}')} and {_f(f'{chr(92)}det B = {q}')}. What is {_f(f'{chr(92)}det({what})')}?", right, _without((p * q, p + q, p * p, q, p, -p * q), right), why)
+
+
+def _mac_stretch(rng: Rng) -> Made:
+    n, c, p = rng.int(2, 4), rng.pick((-2, -1, 2, 3)), _nonzero(rng, -5, 5)
+    right = c ** n * p
+    why = f"Each of the {n} rows gets {c} times as large: {_f(f'{_signed(c)}^{n} {DOT} {_signed(p)} = {right}')}."
+    ask = f"{_f('A')} has {n} rows and {n} columns, and {_f(f'{chr(92)}det A = {p}')}. What is {_f(f'{chr(92)}det({_in_front(c) if c > 0 else chr(45) + _in_front(-c)}A)')}?"
+    return _length(ask, right, _without((c * p, n * c * p, -right, p, c ** n), right), why)
+
+
+def _mac_rows(rng: Rng) -> Made:
+    p, c, k, swaps = _nonzero(rng, -9, 9), rng.int(2, 6), rng.int(2, 9), rng.int(1, 4)
+    right = p * c * (-1) ** swaps
+    ask = f"{_f(f'{chr(92)}det A = {p}')}. You multiply one row by {c}, then add {k} times row 1 to row 2, and then swap two rows {'once' if swaps == 1 else f'{swaps} times'}. What's the determinant now?"
+    why = f"It gets {c} times as large. Adding a multiple of a row changes nothing, and each swap changes the sign."
+    return _length(ask, right, _without((-right, right * k, p, -p, p * k), right), why)
+
+
+def _mac_four(rng: Rng) -> Made:
+    d = [rng.pick((-2, -1, 1, 2, 3)) for _ in range(4)]
+    up = [[d[i] if i == j else rng.int(-2, 2) if j > i else 0 for j in range(4)] for i in range(4)]
+    a, b, c = _some_row(rng, 3, 2)
+    second = _mixed(1, up[1], a, up[0])
+    m = [up[0], second, _mixed(1, up[2], b, second), _mixed(1, up[3], c, up[0])]
+    right = d[0] * d[1] * d[2] * d[3]
+    why = f"Eliminate down to a triangle with {_f(', '.join(map(str, d)))} on the diagonal, and multiply them."
+    return _whole("What is this determinant?", _grid_tex(m, "v"), right, _without([-right, sum(d), m[0][0] * m[1][1] * m[2][2] * m[3][3], 2 * right], right), why)
+
+
+def _mac_slide(rng: Rng) -> Made:
+    m, move, p = _some_table(rng, 2, 2, 3), _some_row(rng, 2, 9), _some_row(rng, 2, 5)
+    there = _made_of(m, p)
+    right = _mixed(1, there, 1, move)
+    big = [[*m[0], move[0]], [*m[1], move[1]], [0, 0, 1]]
+    why = f"The block at the top left gives {_f(_places(there))}, and the last column slides it by {_f(_places(move))}."
+    return _vector(f"Points are written with a 1 as their last number. Where does {_f(_grid_tex(big))} send the point {_f(_places(p))}?", right, _without_rows([there, _mixed(1, p, 1, move), _mixed(1, there, -1, move)], right), why)
+
+
+def _mac_around(rng: Rng) -> Made:
+    hub, way, quarters = _some_row(rng, 2, 6), _some_row(rng, 2, 5), rng.int(1, 3)
+    left, back = [-way[1], way[0]], [-way[0], -way[1]]
+    turned = (left, back, [way[1], -way[0]])[quarters - 1]
+    start, right = _mixed(1, hub, 1, way), _mixed(1, hub, 1, turned)
+    why = f"Seen from the center, it's at {_f(_places(way))}. Turned, that's {_f(_places(turned))}. Then go back: {_f(f'{_places(hub)} + {_places(turned)}')}."
+    return _vector(f"You turn {_f(_places(start))} by {90 * quarters}° to the left, around the point {_f(_places(hub))}. Where does it go?", right, _without_rows([turned, _mixed(1, hub, -1, turned), _mixed(1, hub, 1, left), _mixed(1, hub, 1, back)], right), why)
+
+
+def _mac_screen(rng: Rng) -> Made:
+    d, k, right = rng.int(1, 4), rng.int(2, 5), _some_row(rng, 2, 6)
+    p = [*(k * v for v in right), k * d]
+    why = f"Everything shrinks by the factor {_f(_over(d, k * d))}, the distance of the screen divided by {_f('z')}."
+    return _vector(f"Your eye is at the origin and looks along the z-axis. The screen is at the distance {d}. Where does the point {_f(_places(p))} appear on it?", right, _without_rows([p[:2], [d * v for v in p[:2]], [d * v for v in right], right[::-1]], right), why)
+
+
+def _mac_last(rng: Rng) -> Made:
+    right, w = _some_row(rng, 3, 6), rng.pick((2, 3, 4, 5))
+    p = [w * v for v in right]
+    return _vector(f"In a game, four numbers stand for a point in space, and the last one is what you divide by. Which point is {_f(_places([*p, w]))}?", right, _without_rows([p, _mixed(1, p, -1, [w] * 3), [w * v for v in p]], right), f"Divide the first three numbers by {w}.")
+
+
+def _mac_network(rng: Rng) -> Made:
+    m = [[0] * 4 for _ in range(4)]
+    for i in range(4):
+        for j in range(4):
+            if i != j:
+                m[i][j] = rng.int(0, 1)
+    start, end = rng.int(1, 4), rng.int(1, 4)
+    way, stops = m[start - 1], [r[end - 1] for r in m]
+    right = _dot_of(way, stops)
+    ask = f"A 1 in row {_f('i')} and column {_f('j')} means that there's a flight from {_f('i')} to {_f('j')}. In how many ways can you get from {start} to {end} with exactly two flights?\n\n{_f(_grid_tex(m))}"
+    why = f"It's row {start} times column {end}: {_f(f' {DOT} '.join((_places(way), _places(stops))))}."
+    return {"prompt": ask, "right": _f(str(right)), "accept": [str(right)], "match": "math", "wrong": [_f(str(n)) for n in (0, 1, 2, 3) if n != right], "why": why}
+
+
+def _tenths(n: int) -> str:
+    return f"0.{n}"
+
+
+def _mac_factory(rng: Rng) -> Made:
+    m = [[rng.int(1, 4), rng.int(1, 4)], [rng.int(1, 4), rng.int(1, 4)]]
+    x = [10 * rng.int(5, 20), 10 * rng.int(5, 20)]
+    used = [v // 10 for v in _made_of(m, x)]
+    right = _mixed(1, x, -1, used)
+    ask = f"Two factories use up part of what they make, with the matrix {_f(f'A = {_grid_tex([[_tenths(v) for v in r] for r in m])}')}. They make {_f(_places(x))}. What's left for the people?"
+    return _vector(ask, right, _without_rows([used, _mixed(1, x, 1, used), [v // 10 for v in _made_of(_flipped(m), x)]], right), f"The factories use up {_f(f'A{chr(92)}vec{{x}} = {_places(used)}')}, and the rest is left.")
+
+
+def _mac_make(rng: Rng) -> Made:
+    share, right = rng.pick((1, 2, 3, 4, 5, 6)), 10 * rng.int(4, 40)
+    left = right * (10 - share) // 10
+    why = f"Of each unit, {_f(_tenths(10 - share))} is left. So divide: {_f(f'{left} {OVER} {_tenths(10 - share)} = {right}')}."
+    return _length(f"To make 1 unit of power, a power plant uses up {_tenths(share)} units of its own power. How much does it have to make, so that {left} units are left?", right, _without((left + left * share // 10, left, left + share * 10, 2 * left), right), why)
+
+
+def _mac_bend(rng: Rng) -> Made:
+    w, b, x = _some_table(rng, 2, 2, 3), _some_row(rng, 2, 6), _some_row(rng, 2, 4)
+    if _dot_of(w[0], x) + b[0] > 0 and _dot_of(w[1], x) + b[1] > 0:
+        w[0], b[0] = [-v for v in w[0]], -b[0]
+    slid = _mixed(1, _made_of(w, x), 1, b)
+    right = [max(0, v) for v in slid]
+    ask = f"A layer multiplies by {_f(f'W = {_grid_tex(w)}')}, adds {_f(_places(b))}, and turns every negative number into 0. What does it make of {_f(_places(x))}?"
+    return _vector(ask, right, _without_rows([slid, [abs(v) for v in slid], [max(0, v) for v in _made_of(w, x)], [max(0, -v) for v in slid]], right), f"Before the bend, it's {_f(_places(slid))}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -6742,6 +7018,35 @@ KINDS: dict[str, Kind] = {
     "lin-curve": Kind("vector-combinations", "Points and flows", "intermediate", _lin_curve),
     "lin-flow": Kind("vector-combinations", "Points and flows", "entry", _lin_flow),
     "lin-family": Kind("vector-combinations", "Points and flows", "entry", _lin_family),
+    "mac-feed": Kind("matrix-machines", "One machine", "entry", _mac_feed),
+    "mac-size": Kind("matrix-machines", "One machine", "entry", _mac_size),
+    "mac-rule": Kind("matrix-machines", "One machine", "intermediate", _mac_rule),
+    "mac-land": Kind("matrix-machines", "One machine", "entry", _mac_land),
+    "mac-other": Kind("matrix-machines", "One machine", "intermediate", _mac_other),
+    "mac-shadow": Kind("matrix-machines", "The gallery", "intermediate", _mac_shadow),
+    "mac-mirror": Kind("matrix-machines", "The gallery", "intermediate", _mac_mirror),
+    "mac-shear": Kind("matrix-machines", "The gallery", "intermediate", _mac_shear),
+    "mac-chain": Kind("matrix-machines", "Chains and rows", "intermediate", _mac_chain),
+    "mac-chain-size": Kind("matrix-machines", "Chains and rows", "entry", _mac_chain_size),
+    "mac-across": Kind("matrix-machines", "Chains and rows", "intermediate", _mac_across),
+    "mac-symmetric": Kind("matrix-machines", "Chains and rows", "entry", _mac_symmetric),
+    "mac-move": Kind("matrix-machines", "Chains and rows", "intermediate", _mac_move),
+    "mac-split": Kind("matrix-machines", "Chains and rows", "intermediate", _mac_split),
+    "mac-triangles": Kind("matrix-machines", "Chains and rows", "advanced", _mac_triangles),
+    "mac-flat": Kind("matrix-machines", "Undo and enlarge", "intermediate", _mac_flat),
+    "mac-back": Kind("matrix-machines", "Undo and enlarge", "entry", _mac_back),
+    "mac-product": Kind("matrix-machines", "Undo and enlarge", "entry", _mac_product),
+    "mac-stretch": Kind("matrix-machines", "Undo and enlarge", "intermediate", _mac_stretch),
+    "mac-rows": Kind("matrix-machines", "Undo and enlarge", "intermediate", _mac_rows),
+    "mac-four": Kind("matrix-machines", "Undo and enlarge", "advanced", _mac_four),
+    "mac-slide": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_slide),
+    "mac-around": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_around),
+    "mac-screen": Kind("matrix-machines", "Pictures and networks", "entry", _mac_screen),
+    "mac-last": Kind("matrix-machines", "Pictures and networks", "entry", _mac_last),
+    "mac-network": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_network),
+    "mac-factory": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_factory),
+    "mac-make": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_make),
+    "mac-bend": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_bend),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

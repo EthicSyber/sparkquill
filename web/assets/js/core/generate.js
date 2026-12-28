@@ -8077,6 +8077,349 @@ function linFamily(rng) {
   return vector(ask, right, withoutRows(near, right), why);
 }
 
+const someTable = (rng, rows, wide, most) => Array.from({ length: rows }, () => someRow(rng, wide, most));
+/** What a matrix makes of a vector. */
+const madeOf = (m, v) => m.map((r) => dotOf(r, v));
+/** The rows as columns. */
+const flipped = (m) => m[0].map((_, j) => m.map((r) => r[j]));
+const column = (v) => gridTex(v.map((p) => [p]));
+
+function macFeed(rng) {
+  const [m, v] = [someTable(rng, 3, 2, 5), someRow(rng, 2, 5)];
+  const [one, two] = flipped(m);
+  const right = madeOf(m, v);
+  const why = `Mix the columns: ${f(`${v[0]} ${DOT} ${vecOf(one)} ${plusPart(v[1], vecOf(two))} = ${vecOf(right)}`)}.`;
+  const near = [mixed(v[1], one, v[0], two), mixed(1, one, 1, two), mixed(v[0], one, -v[1], two)];
+  return vector(`What does the machine ${f(gridTex(m))} make of ${f(vecOf(v))}?`, right, withoutRows(near, right), why);
+}
+
+function macSize(rng) {
+  let [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  if (a === b) b += 1;
+  const goesIn = rng.int(0, 1);
+  const right = goesIn ? b : a;
+  const ask = `A matrix has ${a} rows and ${b} columns. How many numbers does the vector have that ${goesIn ? 'goes in' : 'comes out'}?`;
+  const why = 'Each number of the input belongs to one column, and each number of the output to one row.';
+  return length(ask, right, without([a, b, a * b, a + b], right), why);
+}
+
+function macRule(rng) {
+  const [u, v, a, b] = [someRow(rng, 2, 6), someRow(rng, 2, 6), rng.int(2, 5), nonzero(rng, -4, 4)];
+  const [first, second] = [f(`T(\\vec{u}) = ${vecOf(u)}`), f(`T(\\vec{v}) = ${vecOf(v)}`)];
+  const what = f(`T(${a}\\vec{u} ${b < 0 ? '-' : '+'} ${inFront(abs(b))}\\vec{v})`);
+  const right = mixed(a, u, b, v);
+  const why = `A linear machine keeps the weights: ${f(`${a} ${DOT} ${vecOf(u)} ${plusPart(b, vecOf(v))}`)}.`;
+  const near = [mixed(1, u, 1, v), mixed(b, u, a, v), mixed(a, u, -b, v)];
+  return vector(`${f('T')} is linear, ${first} and ${second}. What is ${what}?`, right, withoutRows(near, right), why);
+}
+
+function macLand(rng) {
+  const [p, q] = [someRow(rng, 2, 9), someRow(rng, 2, 9)];
+  const ask = `A linear machine sends ${f('(1, 0)')} to ${f(vecOf(p))}, and ${f('(0, 1)')} to ${f(vecOf(q))}. What's its matrix?`;
+  return tables(ask, flipped([p, q]), [[p, q], flipped([q, p]), [q, p]], 'Write the two places next to each other, as columns.');
+}
+
+function macOther(rng) {
+  const [p, q, k] = [someRow(rng, 2, 5), someRow(rng, 2, 5), rng.pick([-2, -1, 1, 2, 3])];
+  const goal = mixed(k, p, 1, q);
+  const start = f(`(0, 1) = (${k}, 1) - ${inBrackets(k)} ${DOT} (1, 0)`);
+  const end = f(`${vecOf(goal)} - ${inBrackets(k)} ${DOT} ${vecOf(p)} = ${vecOf(q)}`);
+  const ask = `A linear machine sends ${f('(1, 0)')} to ${f(vecOf(p))}, and ${f(`(${k}, 1)`)} to ${f(vecOf(goal))}. What's its matrix?`;
+  return tables(ask, flipped([p, q]), [flipped([p, goal]), [p, q], [p, goal]], `${start}, so it goes to ${end}. That's the second column.`);
+}
+
+/** Directions of lines through the origin. */
+// prettier-ignore
+const THROUGH_ORIGIN = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [-1, 1], [-2, 1], [-1, 2], [3, 2], [-3, 1]];
+
+/** A line, a point next to it, its shadow and its mirror image. */
+function onALine(rng) {
+  const a = rng.pick(THROUGH_ORIGIN);
+  const [t, s] = [nonzero(rng, -3, 3), nonzero(rng, -2, 2)];
+  const across = [-a[1], a[0]];
+  return [a, mixed(t, a, s, across), times(t, a), mixed(t, a, -s, across)];
+}
+
+function macShadow(rng) {
+  const [a, u, right, image] = onALine(rng);
+  const [dot, size] = [dotOf(u, a), dotOf(a, a)];
+  const why = `The dot product is ${dot}, and the square of the length is ${size}. So it's ${f(`${dot / size} ${DOT} ${vecOf(a)}`)}.`;
+  const near = [image, mixed(1, u, -1, right), times(dot, a), a];
+  return vector(`Where's the shadow of ${f(vecOf(u))} on the line along ${f(vecOf(a))}?`, right, withoutRows(near, right), why);
+}
+
+function macMirror(rng) {
+  const [a, u, drop, right] = onALine(rng);
+  const less = f(`${vecOf(times(2, drop))} - ${vecOf(u)} = ${vecOf(right)}`);
+  const why = `The shadow is ${f(vecOf(drop))}. Twice the shadow, less the point: ${less}.`;
+  const near = [drop, times(-1, u), [u[1], u[0]], times(-1, right)];
+  return vector(`Where's the mirror image of ${f(vecOf(u))} in the line along ${f(vecOf(a))}?`, right, withoutRows(near, right), why);
+}
+
+function macShear(rng) {
+  const [k, n] = [nonzero(rng, -5, 5), rng.int(3, 20)];
+  const right = k * n;
+  const why = `Each shear slides the top by ${k}, and ${n} of them slide it by ${f(`${n} ${DOT} ${inBrackets(k)} = ${right}`)}.`;
+  const shear = gridTex([
+    [1, k],
+    [0, 1],
+  ]);
+  return length(`What stands at the top right of ${f(`${shear}^{${n}}`)}?`, right, without([k, n, k + n, -right, k ** 3], right), why);
+}
+
+function macChain(rng) {
+  const [a, b] = [someTable(rng, 2, 2, 4), someTable(rng, 2, 2, 4)];
+  const right = gridTimes(b, a);
+  const [top, out] = [a, right].map((m) => f(vecOf(flipped(m)[0])));
+  const why = `The one that works first stands on the right: ${f('BA')}. Its first column is ${f('B')} times ${top}, so ${out}.`;
+  const ask = `First ${f(`A = ${gridTex(a)}`)} works, and then ${f(`B = ${gridTex(b)}`)}. Which matrix does both?`;
+  return tables(ask, right, [gridTimes(a, b), eachOf(a, b, (p, q) => p + q), flipped(right)], why);
+}
+
+function macChainSize(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  let c = rng.int(2, 9);
+  if (a === c) c += 1;
+  const [first, second] = [`The machine ${f('A')} takes ${a} numbers and returns ${b}.`, `The machine ${f('B')} takes ${b} and returns ${c}.`];
+  const near = [
+    [a, c],
+    [b, b],
+    [c, b],
+    [b, a],
+  ];
+  const why = `${a} numbers go in, so there are ${a} columns. ${c} numbers come out, so there are ${c} rows.`;
+  const ask = `${first} ${second} How many rows and columns does ${f('BA')} have? Give (rows, columns).`;
+  return vector(ask, [c, a], withoutRows(near, [c, a]), why);
+}
+
+function macAcross(rng) {
+  const [m, p] = [someTable(rng, 2, 3, 5), someRow(rng, 2, 5)];
+  const right = madeOf(flipped(m), p);
+  const mix = f(`${p[0]} ${DOT} ${vecOf(m[0])} ${plusPart(p[1], vecOf(m[1]))}`);
+  const why = `The rows of ${f('A')} are the columns of ${f('A^T')}. Mix them: ${mix}.`;
+  const near = [mixed(p[1], m[0], p[0], m[1]), mixed(1, m[0], 1, m[1]), mixed(p[0], m[0], -p[1], m[1])];
+  return vector(`${f(`A = ${gridTex(m)}`)}. What is ${f(`A^T ${column(p)}`)}?`, right, withoutRows(near, right), why);
+}
+
+function macSymmetric(rng) {
+  const [a, d, right, b, c] = [rng.int(-9, 9), rng.int(-9, 9), rng.int(-9, 9), nonzero(rng, -9, 9), rng.int(2, 5)];
+  const other = c * right + b;
+  const entry = `${c}k${tailTerm(b, '')}`;
+  const m = gridTex([
+    [a, entry],
+    [other, d],
+  ]);
+  const why = `The two numbers beside the diagonal have to be equal: ${f(`${entry} = ${other}`)}.`;
+  return length(`For which ${f('k')} is ${f(m)} symmetric?`, right, without([other, -right, other - b, right + b, c], right), why);
+}
+
+function macMove(rng) {
+  const [k, on] = [nonzero(rng, -9, 9), rng.int(0, 1)];
+  const [first, second] = on ? ['row 1', 'row 2'] : ['row 2', 'row 1'];
+  const made = (n, low) => [
+    [1, low ? 0 : n],
+    [low ? n : 0, 1],
+  ];
+  const often = abs(k) === 1 ? '' : `${abs(k)} times `;
+  const what = k > 0 ? `adds ${often}${first} to ${second}` : `subtracts ${often}${first} from ${second}`;
+  const near = [made(-k, on), made(k, !on), made(-k, !on)];
+  return tables(`Which matrix ${what} when it's multiplied from the left?`, made(k, on), near, 'Do the move with the identity, and you have the matrix.');
+}
+
+function macSplit(rng) {
+  const [a, b, k, right] = [nonzero(rng, -5, 5), nonzero(rng, -6, 6), nonzero(rng, -4, 4), nonzero(rng, -9, 9)];
+  const [low, last] = [k * a, k * b + right];
+  const m = gridTex([
+    [a, b],
+    [low, last],
+  ]);
+  const less = f(`${last} - ${inBrackets(k)} ${DOT} ${inBrackets(b)} = ${right}`);
+  const why = `${f(String(low))} is ${k} times ${a}, so take away ${k} times row 1: ${less}.`;
+  const ask = `You split ${f(`${m} = LU`)}, with ones on the diagonal of ${f('L')}. What's the last number of ${f('U')}?`;
+  return length(ask, right, without([last, k, -right, last + k * b], right), why);
+}
+
+function macTriangles(rng) {
+  const [x, k, a, b, d] = [someRow(rng, 2, 5), nonzero(rng, -4, 4), rng.int(1, 4), nonzero(rng, -4, 4), rng.int(1, 4)];
+  const up = [
+    [a, b],
+    [0, d],
+  ];
+  const y = madeOf(up, x);
+  const goal = [y[0], k * y[0] + y[1]];
+  const low = gridTex([
+    [1, 0],
+    [k, 1],
+  ]);
+  const why = `The first triangle gives ${f(vecOf(y))}, from top to bottom. The second one gives ${f(vecOf(x))}, from the bottom up.`;
+  const near = [y, [x[1], x[0]], goal, times(-1, x)];
+  return vector(`Solve ${f(`${low} ${gridTex(up)} \\vec{x} = ${column(goal)}`)}.`, x, withoutRows(near, x), why);
+}
+
+function macFlat(rng) {
+  const [a, b, k] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), rng.pick([-3, -2, 2, 3, 4])];
+  const right = k * b;
+  const m = gridTex([
+    [a, b],
+    [k * a, 'k'],
+  ]);
+  const why = `Then the second row has to be ${k} times the first one, and the determinant is 0: ${f(`${k} ${DOT} ${inBrackets(b)} = ${right}`)}.`;
+  return length(`For which ${f('k')} does ${f(m)} have no inverse?`, right, without([-right, b, k, k * a, k + b], right), why);
+}
+
+function macBack(rng) {
+  const [m, v] = [someTable(rng, 2, 2, 5), someRow(rng, 2, 6)];
+  if (m[0][0] * m[1][1] === m[0][1] * m[1][0]) m[1][1] = -m[1][1];
+  const right = madeOf(m, v);
+  const near = [madeOf(flipped(m), v), [right[1], right[0]], [m[0][0] * v[0], m[1][1] * v[1]]];
+  const why = `${f('\\vec{x} = A^{-1}\\vec{b}')}, so multiply by the inverse.`;
+  return vector(`${f(`A^{-1} = ${gridTex(m)}`)}. Solve ${f(`A\\vec{x} = ${column(v)}`)}.`, right, withoutRows(near, right), why);
+}
+
+function macProduct(rng) {
+  const [p, q, which] = [nonzero(rng, -7, 7), nonzero(rng, -7, 7), rng.int(0, 3)];
+  const [what, right, why] = [
+    ['AB', p * q, `The factors get multiplied: ${f(`${inBrackets(p)} ${DOT} ${inBrackets(q)}`)}.`],
+    ['A^2', p * p, `It works twice: ${f(`${inBrackets(p)} ${DOT} ${inBrackets(p)}`)}.`],
+    ['A^T B', p * q, `Rows and columns play the same role, so ${f(`\\det(A^T) = ${p}`)}, too.`],
+    ['A^{-1}BA', q, `${f('A')} and its inverse cancel, and only ${f('\\det B')} is left.`],
+  ][which];
+  const near = without([p * q, p + q, p * p, q, p, -p * q], right);
+  return length(`${f(`\\det A = ${p}`)} and ${f(`\\det B = ${q}`)}. What is ${f(`\\det(${what})`)}?`, right, near, why);
+}
+
+function macStretch(rng) {
+  const [n, c, p] = [rng.int(2, 4), rng.pick([-2, -1, 2, 3]), nonzero(rng, -5, 5)];
+  const right = c ** n * p;
+  const why = `Each of the ${n} rows gets ${c} times as large: ${f(`${inBrackets(c)}^${n} ${DOT} ${inBrackets(p)} = ${right}`)}.`;
+  const what = f(`\\det(${c < 0 ? '-' : ''}${inFront(abs(c))}A)`);
+  const ask = `${f('A')} has ${n} rows and ${n} columns, and ${f(`\\det A = ${p}`)}. What is ${what}?`;
+  return length(ask, right, without([c * p, n * c * p, -right, p, c ** n], right), why);
+}
+
+function macRows(rng) {
+  const [p, c, k, swaps] = [nonzero(rng, -9, 9), rng.int(2, 6), rng.int(2, 9), rng.int(1, 4)];
+  const right = p * c * (-1) ** swaps;
+  const ask =
+    `${f(`\\det A = ${p}`)}. You multiply one row by ${c}, then add ${k} times row 1 to row 2, ` +
+    `and then swap two rows ${swaps === 1 ? 'once' : `${swaps} times`}. What's the determinant now?`;
+  const why = `It gets ${c} times as large. Adding a multiple of a row changes nothing, and each swap changes the sign.`;
+  return length(ask, right, without([-right, right * k, p, -p, p * k], right), why);
+}
+
+function macFour(rng) {
+  const d = [1, 2, 3, 4].map(() => rng.pick([-2, -1, 1, 2, 3]));
+  const up = d.map((v, i) => d.map((_, j) => (i === j ? v : j > i ? rng.int(-2, 2) : 0)));
+  const [a, b, c] = someRow(rng, 3, 2);
+  const second = mixed(1, up[1], a, up[0]);
+  const m = [up[0], second, mixed(1, up[2], b, second), mixed(1, up[3], c, up[0])];
+  const right = d[0] * d[1] * d[2] * d[3];
+  const why = `Eliminate down to a triangle with ${f(d.join(', '))} on the diagonal, and multiply them.`;
+  const near = without([-right, sumOf(d), m[0][0] * m[1][1] * m[2][2] * m[3][3] + 0, 2 * right], right);
+  return whole('What is this determinant?', gridTex(m, 'v'), right, near, why);
+}
+
+function macSlide(rng) {
+  const [m, move, p] = [someTable(rng, 2, 2, 3), someRow(rng, 2, 9), someRow(rng, 2, 5)];
+  const there = madeOf(m, p);
+  const right = mixed(1, there, 1, move);
+  const big = gridTex([
+    [...m[0], move[0]],
+    [...m[1], move[1]],
+    [0, 0, 1],
+  ]);
+  const why = `The block at the top left gives ${f(vecOf(there))}, and the last column slides it by ${f(vecOf(move))}.`;
+  const ask = `Points are written with a 1 as their last number. Where does ${f(big)} send the point ${f(vecOf(p))}?`;
+  return vector(ask, right, withoutRows([there, mixed(1, p, 1, move), mixed(1, there, -1, move)], right), why);
+}
+
+function macAround(rng) {
+  const [hub, way, quarters] = [someRow(rng, 2, 6), someRow(rng, 2, 5), rng.int(1, 3)];
+  const [left, back, last] = [[-way[1], way[0]], times(-1, way), [way[1], -way[0]]];
+  const there = [left, back, last][quarters - 1];
+  const [start, right] = [mixed(1, hub, 1, way), mixed(1, hub, 1, there)];
+  const end = f(`${vecOf(hub)} + ${vecOf(there)}`);
+  const why = `Seen from the center, it's at ${f(vecOf(way))}. Turned, that's ${f(vecOf(there))}. Then go back: ${end}.`;
+  const ask = `You turn ${f(vecOf(start))} by ${90 * quarters}° to the left, around the point ${f(vecOf(hub))}. Where does it go?`;
+  const near = [there, mixed(1, hub, -1, there), mixed(1, hub, 1, left), mixed(1, hub, 1, back)];
+  return vector(ask, right, withoutRows(near, right), why);
+}
+
+function macScreen(rng) {
+  const [d, k, right] = [rng.int(1, 4), rng.int(2, 5), someRow(rng, 2, 6)];
+  const flat = times(k, right);
+  const why = `Everything shrinks by the factor ${f(over(d, k * d))}, the distance of the screen divided by ${f('z')}.`;
+  const ask =
+    `Your eye is at the origin and looks along the z-axis. The screen is at the distance ${d}. ` +
+    `Where does the point ${f(vecOf([...flat, k * d]))} appear on it?`;
+  return vector(ask, right, withoutRows([flat, times(d, flat), times(d, right), [right[1], right[0]]], right), why);
+}
+
+function macLast(rng) {
+  const [right, w] = [someRow(rng, 3, 6), rng.pick([2, 3, 4, 5])];
+  const p = times(w, right);
+  const ask = `In a game, four numbers stand for a point in space, and the last one is what you divide by. Which point is ${f(vecOf([...p, w]))}?`;
+  return vector(ask, right, withoutRows([p, mixed(1, p, -1, [w, w, w]), times(w, p)], right), `Divide the first three numbers by ${w}.`);
+}
+
+function macNetwork(rng) {
+  const four = [0, 1, 2, 3];
+  const m = four.map((i) => four.map((j) => (i === j ? 0 : rng.int(0, 1))));
+  const [start, end] = [rng.int(1, 4), rng.int(1, 4)];
+  const [way, stops] = [m[start - 1], m.map((r) => r[end - 1])];
+  const right = dotOf(way, stops);
+  const ask =
+    `A 1 in row ${f('i')} and column ${f('j')} means that there's a flight from ${f('i')} to ${f('j')}. ` +
+    `In how many ways can you get from ${start} to ${end} with exactly two flights?`;
+  return {
+    prompt: `${ask}\n\n${f(gridTex(m))}`,
+    right: f(String(right)),
+    accept: [String(right)],
+    match: 'math',
+    wrong: without(four, right).map((n) => f(String(n))),
+    why: `It's row ${start} times column ${end}: ${f(`${vecOf(way)} ${DOT} ${vecOf(stops)}`)}.`,
+  };
+}
+
+function macFactory(rng) {
+  const share = () => rng.int(1, 4);
+  const m = [
+    [share(), share()],
+    [share(), share()],
+  ];
+  const x = [10 * rng.int(5, 20), 10 * rng.int(5, 20)];
+  const [used, other] = [m, flipped(m)].map((t) => madeOf(t, x).map((v) => v / 10));
+  const right = mixed(1, x, -1, used);
+  const ask =
+    `Two factories use up part of what they make, with the matrix ${f(`A = ${gridTex(m.map((r) => r.map((v) => `0.${v}`)))}`)}. ` +
+    `They make ${f(vecOf(x))}. What's left for the people?`;
+  const why = `The factories use up ${f(`A\\vec{x} = ${vecOf(used)}`)}, and the rest is left.`;
+  return vector(ask, right, withoutRows([used, mixed(1, x, 1, used), other], right), why);
+}
+
+function macMake(rng) {
+  const [share, right] = [rng.pick([1, 2, 3, 4, 5, 6]), 10 * rng.int(4, 40)];
+  const left = (right * (10 - share)) / 10;
+  const rest = `0.${10 - share}`;
+  const why = `Of each unit, ${f(rest)} is left. So divide: ${f(`${left} ${OVER} ${rest} = ${right}`)}.`;
+  const ask =
+    `To make 1 unit of power, a power plant uses up 0.${share} units of its own power. ` + `How much does it have to make, so that ${left} units are left?`;
+  const near = [left + Math.floor((left * share) / 10), left, left + share * 10, 2 * left];
+  return length(ask, right, without(near, right), why);
+}
+
+function macBend(rng) {
+  const [w, b, x] = [someTable(rng, 2, 2, 3), someRow(rng, 2, 6), someRow(rng, 2, 4)];
+  if (w.every((r, i) => dotOf(r, x) + b[i] > 0)) [w[0], b[0]] = [times(-1, w[0]), -b[0]];
+  const bent = (v) => v.map((p) => Math.max(0, p));
+  const slid = mixed(1, madeOf(w, x), 1, b);
+  const right = bent(slid);
+  const ask =
+    `A layer multiplies by ${f(`W = ${gridTex(w)}`)}, adds ${f(vecOf(b))}, and turns every negative number into 0. ` + `What does it make of ${f(vecOf(x))}?`;
+  const near = [slid, slid.map(abs), bent(madeOf(w, x)), bent(times(-1, slid))];
+  return vector(ask, right, withoutRows(near, right), `Before the bend, it's ${f(vecOf(slid))}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -8875,6 +9218,35 @@ export const KINDS = Object.freeze({
   'lin-curve': kind('vector-combinations', 'Points and flows', 'intermediate', linCurve),
   'lin-flow': kind('vector-combinations', 'Points and flows', 'entry', linFlow),
   'lin-family': kind('vector-combinations', 'Points and flows', 'entry', linFamily),
+  'mac-feed': kind('matrix-machines', 'One machine', 'entry', macFeed),
+  'mac-size': kind('matrix-machines', 'One machine', 'entry', macSize),
+  'mac-rule': kind('matrix-machines', 'One machine', 'intermediate', macRule),
+  'mac-land': kind('matrix-machines', 'One machine', 'entry', macLand),
+  'mac-other': kind('matrix-machines', 'One machine', 'intermediate', macOther),
+  'mac-shadow': kind('matrix-machines', 'The gallery', 'intermediate', macShadow),
+  'mac-mirror': kind('matrix-machines', 'The gallery', 'intermediate', macMirror),
+  'mac-shear': kind('matrix-machines', 'The gallery', 'intermediate', macShear),
+  'mac-chain': kind('matrix-machines', 'Chains and rows', 'intermediate', macChain),
+  'mac-chain-size': kind('matrix-machines', 'Chains and rows', 'entry', macChainSize),
+  'mac-across': kind('matrix-machines', 'Chains and rows', 'intermediate', macAcross),
+  'mac-symmetric': kind('matrix-machines', 'Chains and rows', 'entry', macSymmetric),
+  'mac-move': kind('matrix-machines', 'Chains and rows', 'intermediate', macMove),
+  'mac-split': kind('matrix-machines', 'Chains and rows', 'intermediate', macSplit),
+  'mac-triangles': kind('matrix-machines', 'Chains and rows', 'advanced', macTriangles),
+  'mac-flat': kind('matrix-machines', 'Undo and enlarge', 'intermediate', macFlat),
+  'mac-back': kind('matrix-machines', 'Undo and enlarge', 'entry', macBack),
+  'mac-product': kind('matrix-machines', 'Undo and enlarge', 'entry', macProduct),
+  'mac-stretch': kind('matrix-machines', 'Undo and enlarge', 'intermediate', macStretch),
+  'mac-rows': kind('matrix-machines', 'Undo and enlarge', 'intermediate', macRows),
+  'mac-four': kind('matrix-machines', 'Undo and enlarge', 'advanced', macFour),
+  'mac-slide': kind('matrix-machines', 'Pictures and networks', 'intermediate', macSlide),
+  'mac-around': kind('matrix-machines', 'Pictures and networks', 'intermediate', macAround),
+  'mac-screen': kind('matrix-machines', 'Pictures and networks', 'entry', macScreen),
+  'mac-last': kind('matrix-machines', 'Pictures and networks', 'entry', macLast),
+  'mac-network': kind('matrix-machines', 'Pictures and networks', 'intermediate', macNetwork),
+  'mac-factory': kind('matrix-machines', 'Pictures and networks', 'intermediate', macFactory),
+  'mac-make': kind('matrix-machines', 'Pictures and networks', 'intermediate', macMake),
+  'mac-bend': kind('matrix-machines', 'Pictures and networks', 'intermediate', macBend),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

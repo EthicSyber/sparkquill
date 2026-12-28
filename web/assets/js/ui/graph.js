@@ -23,6 +23,12 @@ const DOT = 5.5;
 const FAR = 5000;
 /** More lines than this of one grid would only be a gray patch. */
 const MAX_LATTICE = 120;
+const FLAG = [
+  [0, 0],
+  [0, 1],
+  [0, 2],
+  [1.5, 1.5],
+];
 const SERIES = 5;
 
 let made = 0;
@@ -573,6 +579,17 @@ class Drawing {
     const ofU = corners.map(([x, y]) => (x * v[1] - y * v[0]) / area);
     const ofV = corners.map(([x, y]) => (u[0] * y - u[1] * x) / area);
     this.stroke(item, lines(u, v, ofU) + lines(v, u, ofV), 'graph__lattice');
+  }
+
+  /** A flag on a pole, after a matrix with these two columns has moved it. It isn't symmetric, so a mirror shows. */
+  flag(item) {
+    const [u, v] = item.points.map((p) => this.of(p));
+    const from = item.at ? this.of(item.at) : [0, 0];
+    if (!allFinite(u, v, from)) return;
+    const [foot, low, top, tip] = FLAG.map(([a, b]) => [0, 1].map((i) => from[i] + a * u[i] + b * v[i]));
+    if (!item.dashed) this.fill(item, `${path(this.scale, [low, top, tip])}Z`);
+    this.stroke(item, path(this.scale, [foot, top, tip, low]));
+    this.spot(tip, item.label);
   }
 
   polygon(item) {

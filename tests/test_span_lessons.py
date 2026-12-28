@@ -129,9 +129,13 @@ WORLDS = {
 OTHERS = {0: {r"\vec{v} = (2, 0, 5) = \begin{bmatrix}2 \\ 0 \\ 5\end{bmatrix}"}, 7: {"0 = 1"}}
 
 
-def text_of(lesson: int) -> str:
+def before_practice(path) -> str:
     """The text before the practice problems, without graphs."""
-    return re.sub(r"^```(?!math)\w+.*?^```$", "", LESSONS[lesson].read_text(encoding="utf-8"), flags=re.S | re.M).split("## Practice")[0]
+    return re.sub(r"^```(?!math)\w+.*?^```$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M).split("## Practice")[0]
+
+
+def text_of(lesson: int) -> str:
+    return before_practice(LESSONS[lesson])
 
 
 TABLE = re.compile(r"\\begin\{bmatrix\}.*?\\end\{bmatrix\}", re.S)
@@ -145,36 +149,42 @@ def split(block: str) -> list[str]:
     return [t.strip().removesuffix(",") for t in lines]
 
 
+def formulas(text: str) -> list[str]:
+    return [*(t for b in BLOCK.findall(text) for t in split(b)), *INLINE.findall(BLOCK.sub("", text))]
+
+
 def is_true(tex: str, world: dict) -> bool:
     sides = [value(re.split(r"\\le(?![a-z])", s)[-1], world) for s in tex.split("=")]
     return all(is_near(a, b) for a, b in itertools.pairwise(sides))
 
 
-def check_equation(tex: str, lesson: int) -> bool:
-    """Whether there was something to check."""
-    if "\\text{" in tex or "mathbb" in tex or tex in OTHERS.get(lesson, ()):
+def is_checked(tex: str, worlds: list[dict]) -> bool:
+    """Whether there was something to check. An equation has to be true in one of the worlds."""
+    if "\\text{" in tex or "mathbb" in tex or "ldots" in tex:
         return False
     if r"\approx" in tex:
         exact, said = tex.split(r"\approx")
-        assert is_near(round(value(exact), len(said.strip().partition(".")[2])), float(said)), f"LA{lesson}: {tex}"
+        assert is_near(round(value(exact), len(said.strip().partition(".")[2])), float(said)), tex
         return True
     if "=" not in tex:
         return False
     found = []
-    for world in WORLDS[lesson]:
+    for world in worlds:
         try:
             found.append(is_true(tex, world))
         except KeyError:  # this world doesn't know all the letters
             continue
-    assert any(found), f"LA{lesson}: {tex}"
+    assert any(found), tex
     return True
+
+
+def check_equation(tex: str, lesson: int) -> bool:
+    return tex not in OTHERS.get(lesson, ()) and is_checked(tex, WORLDS[lesson])
 
 
 @pytest.mark.parametrize("lesson", UNIT)
 def test_every_equation_is_true(lesson):
-    text = text_of(lesson)
-    lines = [*(t for b in BLOCK.findall(text) for t in split(b)), *INLINE.findall(BLOCK.sub("", text))]
-    assert sum(check_equation(tex, lesson) for tex in lines) >= 2
+    assert sum(check_equation(tex, lesson) for tex in formulas(text_of(lesson))) >= 2
 
 
 def tables_of(lesson: int, world: dict | None = None) -> list:
@@ -250,15 +260,19 @@ def check_answer(right, answer: str) -> None:
         assert re.match(r"Yes\b|No\b", answer)[0] == ("Yes" if right else "No"), answer
         return
     said = value(re.match(r"\$`(.+?)`\$", answer)[1])
-    assert is_near(said, tuple(map(float, right)) if isinstance(right, tuple) else float(right)), f"{answer}: it's {right}"
+    assert isinstance(said, Grid) == isinstance(right, Grid) and is_near(said, right), f"{answer}: it's {right}"
 
 
 @pytest.mark.parametrize("lesson", UNIT)
 def test_every_practice_answer_is_right(lesson):
-    _, body = parse_front_matter(LESSONS[lesson].read_text(encoding="utf-8"))
+    check_practice(LESSONS[lesson], PRACTICE[lesson])
+
+
+def check_practice(path, rights: list) -> None:
+    _, body = parse_front_matter(path.read_text(encoding="utf-8"))
     problems, answers = (dict(ITEM.findall(part)) for part in ANSWERS.search(re.sub(r"```graph.*?```", "", body, flags=re.S)).groups())
-    assert [*problems] == [*answers] == [str(k + 1) for k in range(len(PRACTICE[lesson]))]
-    for right, answer in zip(PRACTICE[lesson], answers.values()):
+    assert [*problems] == [*answers] == [str(k + 1) for k in range(len(rights))]
+    for right, answer in zip(rights, answers.values()):
         check_answer(right, answer)
         for tex in INLINE.findall(answer):
             if "=" in tex and not re.search(r"[a-zA-Z]", re.sub(r"\\[a-z]+", "", tex)):

@@ -4,7 +4,7 @@ summary: "Lists of numbers that you can add and stretch, and machines that turn 
 project: recipes, traffic, movie tastes, and pictures that move
 school: Mathematics
 order: 107
-decks: [vectors-and-combinations]
+decks: [vectors-and-combinations, matrices-as-machines]
 quiz: linear-algebra-quiz
 tags: [linear-algebra]
 ---
@@ -27,7 +27,9 @@ Do the practice problems on paper. The numbers are small on purpose, so that you
 
 The [math tools](/math) show every step. Write a vector in square brackets, such as `[1, 2, 3]`. Then `combine` mixes vectors, `weights` finds out how to mix a goal, `independent` tests if each of them brings something new, and `relation` finds a mix that gives zero. `norm`, `dist`, `dot`, `cosine` and `angle` measure. Press "Draw the graph" to see vectors with two numbers as arrows, with the grid that they make.
 
-After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations) has new numbers on every run. In the [Vectors and combinations](/decks/vectors-and-combinations) deck you type your answers.
+A matrix is a list of rows, such as `[[1, 2], [3, 4]]`. `use` lets it work on a vector, `sends` finds it from what it does, and `turn`, `mirror`, `shadow` and `shift` build the most useful ones. `*` puts two machines in a row, `inv` runs one backwards, `det` says how much larger things get, and `lu` takes one apart.
+
+After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations) and [Endless matrix machines](/decks/generate:matrix-machines) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations) and [Matrices as machines](/decks/matrices-as-machines) you type your answers.
 
 ## The path
 
@@ -51,3 +53,24 @@ After each lesson, take its quiz. [Endless vector combinations](/decks/generate:
 | LA13 | A dot product is never larger than both lengths multiplied |
 | LA14 | Weights that add up to 1 stay between the points |
 | LA15 | One solution, plus every mix that gives zero |
+
+### Unit 2: Matrices as machines
+
+| Lesson | The new idea |
+|---|---|
+| LA16 | A matrix times a vector mixes the columns |
+| LA17 | Adding and stretching may come first or last |
+| LA18 | The columns are the places where the unit vectors land |
+| LA19 | A mirror is twice the shadow, less the identity |
+| LA20 | A product of matrices is a chain of machines |
+| LA21 | The transpose answers the opposite question |
+| LA22 | A row move is a matrix from the left |
+| LA23 | Elimination hides two triangles |
+| LA24 | There's a way back only if no two inputs share an output |
+| LA25 | One factor for all areas |
+| LA26 | A triangle's determinant is its diagonal multiplied |
+| LA27 | One more number, always 1, lets a matrix slide |
+| LA28 | Far away means that you divide by more |
+| LA29 | Powers of a network count the ways |
+| LA30 | What's made, less what's used up, is what's left |
+| LA31 | Without a bend, many layers are only one matrix |

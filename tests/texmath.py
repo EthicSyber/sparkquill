@@ -11,7 +11,7 @@ import re
 
 from sparkquill.errors import MathError
 
-_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z]'*(?:_(?:\w|\{\w+\}))?)|\S")
+_TOKEN = re.compile(r"\\(?:left|right)|\\vec\{(?P<vec>\w(?:_\w)?)\}|\\[A-Za-z]+|\\[;,]|(?P<num>\d+(?:\.\d+)?)|(?P<name>[A-Za-z]'*(?:_(?:\w|\{\w+\}))?)|\S")
 
 
 class Grid(tuple):
@@ -52,7 +52,16 @@ def _tables(tex: str) -> str:
     return _TABLE.sub(one, tex.replace(r"\dfrac", r"\frac"))
 
 
+def _alike(a, b) -> tuple:
+    """A vector next to a matrix is written as a column."""
+    column = lambda v: v if isinstance(v[0], tuple) else Grid((x,) for x in v)  # noqa: E731
+    if isinstance(a, tuple) and isinstance(b, tuple) and isinstance(a, Grid) != isinstance(b, Grid):
+        return (a, column(b)) if isinstance(a, Grid) else (column(a), b)
+    return a, b
+
+
 def _pairs(a, b, change):
+    a, b = _alike(a, b)
     if isinstance(a, Grid) and isinstance(b, Grid):
         return Grid(tuple(change(p, q) for p, q in zip(r, s, strict=True)) for r, s in zip(a, b, strict=True))
     if isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b):
@@ -62,6 +71,8 @@ def _pairs(a, b, change):
 
 
 def _times(a, b, sign: str):
+    if sign == r"\cdot" and isinstance(a, tuple) and isinstance(b, tuple) and isinstance(a, Grid) != isinstance(b, Grid):  # A times x, dot p
+        a, b = (tuple(x for x, in v) if isinstance(v, Grid) else v for v in (a, b))
     if isinstance(a, Grid) and isinstance(b, tuple):
         return a.times(b)
     if isinstance(b, Grid):
@@ -159,8 +170,8 @@ class _Reader:
         if m["num"]:
             return float(m[0])
         if m["vec"]:
-            return self.places[m["vec"] + ">"]
-        if m[0] in (r"\alpha", r"\theta"):
+            return self.places[m["vec"].replace("_", "") + ">"]
+        if m[0] in (r"\alpha", r"\beta", r"\theta"):
             return self.places[m[0][1:]]
         if m[0] == r"\pi":
             return math.pi
@@ -229,8 +240,8 @@ def letters(tex: str) -> set[str]:
     found = set()
     for m in _TOKEN.finditer(_tables(tex).replace("^T", "")):
         if m["vec"]:
-            found.add(m["vec"] + ">")
-        elif m[0] in (r"\alpha", r"\theta"):
+            found.add(m["vec"].replace("_", "") + ">")
+        elif m[0] in (r"\alpha", r"\beta", r"\theta"):
             found.add(m[0][1:])
         elif m["name"] and m[0] != "e":
             found.add(re.sub(r"[_{}]", "", m[0]))
@@ -239,6 +250,7 @@ def letters(tex: str) -> set[str]:
 
 def is_near(a, b, room: float = 1e-7) -> bool:
     if isinstance(a, tuple) or isinstance(b, tuple):
+        a, b = _alike(a, b)
         return isinstance(a, tuple) and isinstance(b, tuple) and len(a) == len(b) and all(is_near(p, q, room) for p, q in zip(a, b))
     return abs(a - b) <= room * max(1, abs(a), abs(b))
 

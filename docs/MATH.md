@@ -171,12 +171,13 @@ show "Slope" = m
 | `gaps 2x + 1 to (1, 2) (2, 6) A "sum"` | A stroke from each point straight up or down to the line. With a label, the sum of the squares of these gaps is shown below the graph |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `lattice (2, 1) (-1, 1)` | The grid that two arrows from the origin make, with a line for each whole step. Parallel arrows make a single line. The arrows can be points to drag |
+| `flag (2, 1) (-1, 1) "after"` | A small flag on a grid with these two arrows, so you see what a matrix with these columns does with a picture. `flag (1, 0) (0, 1)` is the flag itself, and `dashed` in front draws it dashed. `at (4, 1)` before the label moves it to another place |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
 | `angle A B C` | The mark of the angle at B: an arc, or a small square for a right angle. `angle 2 A B C` has two arcs |
 | `equal A B`, `equal 2 A B` | One, two or three short strokes across a side. Sides with the same strokes are equally long |
 | `parallel A B`, `parallel 2 A B` | One, two or three arrow heads along a side. Sides with the same arrow heads are parallel |
-| `dashed segment A B` | A line that is hidden, or only there to help. `line`, `ray` and `curve` can be dashed, too |
+| `dashed segment A B` | A line that is hidden, or only there to help. `line`, `ray`, `curve` and `flag` can be dashed, too |
 | `circle A 2` | A circle with its middle and its radius |
 | `text (1, 1) "words"` | Words at a place |
 | `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |
@@ -298,6 +299,8 @@ A sum without an end can have an exact value: `sum(1/n^2, n, 1, inf)` is `pi^2/6
 An equation with `y'` or `y''` in it is a differential equation, and you can simply type it: `y' = 2x*y` gives every solution, with the constant C, and `y' = 2x*y, y(0) = 3` the one through that point. Equations with two derivatives need two facts: `y'' + 4y = 0, y(0) = 1, y'(0) = 2`. You can write `dy/dx` instead of `y'`, and use other letters, as in `P' = 0.4P*(1 - P/500), P(0) = 50`. `issolution(y = 5/x, x*y' + y = 0)` puts a function in and compares both sides. `rests(y' = y*(3 - y))` finds the places where nothing changes, and says which are stable. `euler(y' = x + y, y(0) = 1, 1, 4)` goes to x = 1 in 4 steps and shows the table, and `ode(x + y, (0, 1), 1)` does it with the better method of Runge and Kutta. That works for equations without a formula, too.
 
 `combine([2, -1], [[1, 2], [3, 0]])` mixes vectors: first the numbers, then a list of the vectors. `weights([7, 4], [[1, 2], [3, 0]])` goes the other way and finds the numbers for a goal, or says why there are none. `independent([1, 2, 3], [4, 5, 6], [7, 8, 9])` tests if each vector brings something new, and `relation` finds the numbers that mix the zero vector. `norm`, `dist`, `dot` and `angle` work with any number of components, and `cosine([1, 1, 0], [3, 2, 0])` compares directions. For vectors with two numbers, the math page draws the arrows.
+
+`use([[3, 2], [2, 1], [1, 3]], [4, 5])` shows a matrix times a vector as a mix of its columns. `sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])` finds the matrix that takes each vector of the first list to the one at the same place in the second list. `turn(60°)`, `mirror([2, 1])` and `shadow([2, 1])` build the matrix for a turn, for the mirror in the line along a vector, and for the shadow on that line. `turn(90°, z)` turns in space, around the x-, y- or z-axis. `shift([2, 1])` slides, with one more row and column, so that `shift([2, 1])*turn(90°, z)*shift([-2, -1])` turns around a point. `lu([[2, 1], [6, 8]])` takes a matrix apart into two triangles and says which rows it had to swap. For a matrix with two rows and two columns, the math page draws what it does with a flag, and for `det`, what becomes of the unit square.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

@@ -1673,6 +1673,1670 @@
       "answer": "C",
       "category": "LA15: Traffic that adds up",
       "explanation": "As soon as you know one of the four numbers, the equations give you the others."
+    },
+    {
+      "id": "la16-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a matrix times a vector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A mix of the matrix's rows"
+        },
+        {
+          "id": "B",
+          "text": "The sum of all its numbers"
+        },
+        {
+          "id": "C",
+          "text": "A longer version of the vector"
+        },
+        {
+          "id": "D",
+          "text": "A mix of the matrix's columns"
+        }
+      ],
+      "answer": "D",
+      "category": "LA16: A machine for vectors",
+      "explanation": "The vector holds the weights: so much of the first column, so much of the second."
+    },
+    {
+      "id": "la16-q2",
+      "type": "multiple-choice",
+      "prompt": "A matrix has 3 rows and 5 columns. Which vectors does it take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Vectors with 3 numbers"
+        },
+        {
+          "id": "B",
+          "text": "Vectors with 15 numbers"
+        },
+        {
+          "id": "C",
+          "text": "Vectors with 8 numbers"
+        },
+        {
+          "id": "D",
+          "text": "Vectors with 5 numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "LA16: A machine for vectors",
+      "explanation": "One weight for each column. Then 3 numbers come out."
+    },
+    {
+      "id": "la16-q3",
+      "type": "multiple-choice",
+      "prompt": "Which vectors can come out of the machine $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those that are in one of its rows"
+        },
+        {
+          "id": "B",
+          "text": "All vectors that have the right size"
+        },
+        {
+          "id": "C",
+          "text": "Those in the span of its columns"
+        },
+        {
+          "id": "D",
+          "text": "Only the columns themselves"
+        }
+      ],
+      "answer": "C",
+      "category": "LA16: A machine for vectors",
+      "explanation": "Each output is a mix of the columns, and the span is all of these mixes."
+    },
+    {
+      "id": "la16-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`(0, 1, 0)`$ get out of a matrix with 3 columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its second column"
+        },
+        {
+          "id": "B",
+          "text": "Its second row"
+        },
+        {
+          "id": "C",
+          "text": "Three zeros"
+        },
+        {
+          "id": "D",
+          "text": "The number in the middle"
+        }
+      ],
+      "answer": "A",
+      "category": "LA16: A machine for vectors",
+      "explanation": "Zero times the others, and once the second one."
+    },
+    {
+      "id": "la17-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a machine linear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its graph is a straight line in the plane"
+        },
+        {
+          "id": "B",
+          "text": "You may add and stretch before it or after it"
+        },
+        {
+          "id": "C",
+          "text": "It never makes a vector longer than before"
+        },
+        {
+          "id": "D",
+          "text": "It returns as many numbers as it takes"
+        }
+      ],
+      "answer": "B",
+      "category": "LA17: What makes it linear?",
+      "explanation": "Two orders on one list, or two lists added up: it's the same."
+    },
+    {
+      "id": "la17-q2",
+      "type": "multiple-choice",
+      "prompt": "A machine sends $`(0, 0)`$ to $`(0, 3)`$. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's linear, but not a matrix"
+        },
+        {
+          "id": "B",
+          "text": "It's a turn by 90°"
+        },
+        {
+          "id": "C",
+          "text": "Its matrix has a 3 in it"
+        },
+        {
+          "id": "D",
+          "text": "It isn't linear"
+        }
+      ],
+      "answer": "D",
+      "category": "LA17: What makes it linear?",
+      "explanation": "0 times anything is the zero vector, so a linear machine leaves it alone."
+    },
+    {
+      "id": "la17-q3",
+      "type": "multiple-choice",
+      "prompt": "Which machine is linear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x, y) \\to (xy, x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x, y) \\to (y, 2x - y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x, y) \\to (x + 1, y)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x, y) \\to (x, y^2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA17: What makes it linear?",
+      "explanation": "Only numbers times letters, added up. No products, no powers, and nothing added at the end."
+    },
+    {
+      "id": "la17-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is every linear machine in the plane a matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every table of numbers is a machine"
+        },
+        {
+          "id": "B",
+          "text": "What it does with $`(1, 0)`$ and $`(0, 1)`$ decides the rest"
+        },
+        {
+          "id": "C",
+          "text": "It has exactly two inputs and two outputs"
+        },
+        {
+          "id": "D",
+          "text": "The grid turns into a table with four boxes"
+        }
+      ],
+      "answer": "B",
+      "category": "LA17: What makes it linear?",
+      "explanation": "Each vector is a mix of these two, and a linear machine keeps the weights."
+    },
+    {
+      "id": "la18-q1",
+      "type": "multiple-choice",
+      "prompt": "What stands in the second column of a matrix with 2 columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place where $`(1, 0)`$ lands"
+        },
+        {
+          "id": "B",
+          "text": "What comes out as the second number"
+        },
+        {
+          "id": "C",
+          "text": "The second vector that you put in"
+        },
+        {
+          "id": "D",
+          "text": "The place where $`(0, 1)`$ lands"
+        }
+      ],
+      "answer": "D",
+      "category": "LA18: Where the arrows land",
+      "explanation": "$`A`$ times $`(0, 1)`$ takes the second column once, and nothing else."
+    },
+    {
+      "id": "la18-q2",
+      "type": "multiple-choice",
+      "prompt": "The machine swaps $`x`$ and $`y`$. Which matrix is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & 1 \\\\ 0 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -1 \\\\ -1 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA18: Where the arrows land",
+      "explanation": "$`(1, 0)`$ lands at $`(0, 1)`$, and $`(0, 1)`$ at $`(1, 0)`$."
+    },
+    {
+      "id": "la18-q3",
+      "type": "multiple-choice",
+      "prompt": "You know what a linear machine does with $`(1, 1)`$ and $`(3, 3)`$. Is it fixed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, two facts are always enough here"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because both vectors have two numbers"
+        },
+        {
+          "id": "C",
+          "text": "No, the second fact adds nothing new"
+        },
+        {
+          "id": "D",
+          "text": "No, you always need three facts"
+        }
+      ],
+      "answer": "C",
+      "category": "LA18: Where the arrows land",
+      "explanation": "They're parallel. You need two independent starts."
+    },
+    {
+      "id": "la18-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find $`T(0, 1)`$ from $`T(1, 0)`$ and $`T(1, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract: $`T(1, 1) - T(1, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "Add: $`T(1, 1) + T(1, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "Take half of $`T(1, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "You can't, one fact is missing"
+        }
+      ],
+      "answer": "A",
+      "category": "LA18: Where the arrows land",
+      "explanation": "$`(0, 1) = (1, 1) - (1, 0)`$, and a linear machine keeps this mix."
+    },
+    {
+      "id": "la19-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a shear do with the points on the x-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It pushes them to the right"
+        },
+        {
+          "id": "B",
+          "text": "It leaves them where they are"
+        },
+        {
+          "id": "C",
+          "text": "It lifts them all to the same height"
+        },
+        {
+          "id": "D",
+          "text": "It drops them onto the origin"
+        }
+      ],
+      "answer": "B",
+      "category": "LA19: A gallery of machines",
+      "explanation": "The higher a point is, the further it slides. On the axis, the height is 0."
+    },
+    {
+      "id": "la19-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens if you apply a shadow twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shadow gets half as long"
+        },
+        {
+          "id": "B",
+          "text": "You get the first vector back"
+        },
+        {
+          "id": "C",
+          "text": "The same as if you apply it once"
+        },
+        {
+          "id": "D",
+          "text": "Everything ends up at the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "LA19: A gallery of machines",
+      "explanation": "A point on the line is its own shadow, so $`P \\cdot P = P`$."
+    },
+    {
+      "id": "la19-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get a mirror from the shadow $`P`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P - I`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2P - I`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2P + I`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA19: A gallery of machines",
+      "explanation": "Walk to the shadow, and then the same way once more."
+    },
+    {
+      "id": "la19-q4",
+      "type": "multiple-choice",
+      "prompt": "Which matrix turns everything by 90° to the left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 1 \\\\ -1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA19: A gallery of machines",
+      "explanation": "$`(1, 0)`$ goes up to $`(0, 1)`$, and $`(0, 1)`$ goes to $`(-1, 0)`$."
+    },
+    {
+      "id": "la20-q1",
+      "type": "multiple-choice",
+      "prompt": "Which machine works first in $`BA\\vec{u}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`B`$, because it stands on the left"
+        },
+        {
+          "id": "B",
+          "text": "$`A`$, because it stands next to the vector"
+        },
+        {
+          "id": "C",
+          "text": "Both work at the same time"
+        },
+        {
+          "id": "D",
+          "text": "The one with more rows"
+        }
+      ],
+      "answer": "B",
+      "category": "LA20: One after the other",
+      "explanation": "$`\\vec{u}`$ goes into $`A`$, and what comes out goes into $`B`$."
+    },
+    {
+      "id": "la20-q2",
+      "type": "multiple-choice",
+      "prompt": "What are the columns of $`BA`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A`$ times each column of $`B`$"
+        },
+        {
+          "id": "B",
+          "text": "The columns of $`B`$ and then those of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "The sums of both first columns, and so on"
+        },
+        {
+          "id": "D",
+          "text": "$`B`$ times each column of $`A`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA20: One after the other",
+      "explanation": "$`A`$ sends the unit vectors to its columns, and $`B`$ moves these on."
+    },
+    {
+      "id": "la20-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is $`C(BA) = (CB)A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order of matrices never matters"
+        },
+        {
+          "id": "B",
+          "text": "All three matrices have the same size"
+        },
+        {
+          "id": "C",
+          "text": "Both do the same three things in the same order"
+        },
+        {
+          "id": "D",
+          "text": "Each of the three can be undone"
+        }
+      ],
+      "answer": "C",
+      "category": "LA20: One after the other",
+      "explanation": "First $`A`$, then $`B`$, then $`C`$. The brackets only say which two you've packed together."
+    },
+    {
+      "id": "la20-q4",
+      "type": "multiple-choice",
+      "prompt": "Which formula do you get if you multiply two turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The law of cosines"
+        },
+        {
+          "id": "B",
+          "text": "The theorem of Pythagoras"
+        },
+        {
+          "id": "C",
+          "text": "The one for the area of a circle"
+        },
+        {
+          "id": "D",
+          "text": "The one for $`\\cos(\\alpha + \\beta)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA20: One after the other",
+      "explanation": "Two turns in a row are one turn by the sum of the angles."
+    },
+    {
+      "id": "la21-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the transpose do with a table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the signs change"
+        },
+        {
+          "id": "B",
+          "text": "The first and the last row swap"
+        },
+        {
+          "id": "C",
+          "text": "The table gets turned upside down"
+        },
+        {
+          "id": "D",
+          "text": "The rows become the columns"
+        }
+      ],
+      "answer": "D",
+      "category": "LA21: Rows become columns",
+      "explanation": "Row 1 becomes column 1, row 2 becomes column 2, and so on."
+    },
+    {
+      "id": "la21-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the transpose of $`AB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A^T B^T`$"
+        },
+        {
+          "id": "B",
+          "text": "$`AB`$"
+        },
+        {
+          "id": "C",
+          "text": "$`B^T A^T`$"
+        },
+        {
+          "id": "D",
+          "text": "$`BA`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA21: Rows become columns",
+      "explanation": "The order turns around. Otherwise, the sizes often wouldn't even fit."
+    },
+    {
+      "id": "la21-q3",
+      "type": "multiple-choice",
+      "prompt": "What are the entries of $`A^T A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The squares of the entries of $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "The sums of the rows of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "The products of the rows and columns of $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "The dot products of the columns of $`A`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA21: Rows become columns",
+      "explanation": "The rows of $`A^T`$ are the columns of $`A`$, and row times column is a dot product."
+    },
+    {
+      "id": "la21-q4",
+      "type": "multiple-choice",
+      "prompt": "Which matrix is symmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}4 & 7 \\\\ -7 & 4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}4 & 4 \\\\ 1 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}4 & 7 \\\\ 7 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}7 & 4 \\\\ 1 & 7\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA21: Rows become columns",
+      "explanation": "It equals its own transpose: the two numbers beside the diagonal are the same."
+    },
+    {
+      "id": "la22-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the matrix of a row move?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Do the move with the zero matrix"
+        },
+        {
+          "id": "B",
+          "text": "Write the row number into each place"
+        },
+        {
+          "id": "C",
+          "text": "Do the move with the identity"
+        },
+        {
+          "id": "D",
+          "text": "Take the transpose of the table"
+        }
+      ],
+      "answer": "C",
+      "category": "LA22: Row moves are machines",
+      "explanation": "$`E`$ times the identity is $`E`$, and it's also the identity after the move."
+    },
+    {
+      "id": "la22-q2",
+      "type": "multiple-choice",
+      "prompt": "On which side does the matrix of a row move stand?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the right"
+        },
+        {
+          "id": "B",
+          "text": "On both sides at once"
+        },
+        {
+          "id": "C",
+          "text": "On the left"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter which one"
+        }
+      ],
+      "answer": "C",
+      "category": "LA22: Row moves are machines",
+      "explanation": "From the left, a matrix mixes rows. From the right, it mixes columns."
+    },
+    {
+      "id": "la22-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you undo \"subtract 3 times row 1 from row 2\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add 3 times row 2 to row 1"
+        },
+        {
+          "id": "B",
+          "text": "Divide row 2 by 3"
+        },
+        {
+          "id": "C",
+          "text": "Swap row 1 and row 2"
+        },
+        {
+          "id": "D",
+          "text": "Add 3 times row 1 to row 2"
+        }
+      ],
+      "answer": "D",
+      "category": "LA22: Row moves are machines",
+      "explanation": "The opposite move with the same rows brings the old row back."
+    },
+    {
+      "id": "la22-q4",
+      "type": "multiple-choice",
+      "prompt": "Why may you never multiply a row by 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers would get too large"
+        },
+        {
+          "id": "B",
+          "text": "The row would swap with the one above"
+        },
+        {
+          "id": "C",
+          "text": "Zeros aren't allowed in a matrix"
+        },
+        {
+          "id": "D",
+          "text": "No other move could bring the row back"
+        }
+      ],
+      "answer": "D",
+      "category": "LA22: Row moves are machines",
+      "explanation": "The information of a whole equation would be gone."
+    },
+    {
+      "id": "la23-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`L`$ remember in $`A = LU`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The multiples that you subtracted"
+        },
+        {
+          "id": "B",
+          "text": "The solution of the system"
+        },
+        {
+          "id": "C",
+          "text": "The rows that you've swapped"
+        },
+        {
+          "id": "D",
+          "text": "The numbers on the diagonal"
+        }
+      ],
+      "answer": "A",
+      "category": "LA23: Take it apart",
+      "explanation": "Each one stands at the place where it made a zero."
+    },
+    {
+      "id": "la23-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you solve $`LU\\vec{x} = \\vec{b}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First with $`U`$ from the top, then with $`L`$ from the bottom"
+        },
+        {
+          "id": "B",
+          "text": "Multiply $`L`$ and $`U`$, and start all over again"
+        },
+        {
+          "id": "C",
+          "text": "First with $`L`$ from the top, then with $`U`$ from the bottom"
+        },
+        {
+          "id": "D",
+          "text": "With both at the same time, row by row"
+        }
+      ],
+      "answer": "C",
+      "category": "LA23: Take it apart",
+      "explanation": "$`L\\vec{y} = \\vec{b}`$ gives $`\\vec{y}`$, and $`U\\vec{x} = \\vec{y}`$ gives $`\\vec{x}`$."
+    },
+    {
+      "id": "la23-q3",
+      "type": "multiple-choice",
+      "prompt": "When does taking a matrix apart save the most work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When many right sides come with the same matrix"
+        },
+        {
+          "id": "B",
+          "text": "When the matrix is very small"
+        },
+        {
+          "id": "C",
+          "text": "When there's only one right side"
+        },
+        {
+          "id": "D",
+          "text": "When the matrix changes every time"
+        }
+      ],
+      "answer": "A",
+      "category": "LA23: Take it apart",
+      "explanation": "The hard part is done once, and each new right side needs only two triangles."
+    },
+    {
+      "id": "la23-q4",
+      "type": "multiple-choice",
+      "prompt": "There's a 0 where you need a leading number. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by the 0 and go on"
+        },
+        {
+          "id": "B",
+          "text": "Replace the 0 with a 1"
+        },
+        {
+          "id": "C",
+          "text": "Swap it with a row below that has no 0 there"
+        },
+        {
+          "id": "D",
+          "text": "Stop, because there's no solution"
+        }
+      ],
+      "answer": "C",
+      "category": "LA23: Take it apart",
+      "explanation": "Then $`LU`$ is the matrix with its rows swapped."
+    },
+    {
+      "id": "la24-q1",
+      "type": "multiple-choice",
+      "prompt": "When can't a machine be undone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it makes everything larger"
+        },
+        {
+          "id": "B",
+          "text": "When it turns the picture around"
+        },
+        {
+          "id": "C",
+          "text": "When its matrix has a 0 in it"
+        },
+        {
+          "id": "D",
+          "text": "When two inputs have the same output"
+        }
+      ],
+      "answer": "D",
+      "category": "LA24: Run it backwards",
+      "explanation": "Then the output doesn't tell you where it came from."
+    },
+    {
+      "id": "la24-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the inverse appear next to the identity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The identity is the inverse of every matrix there is"
+        },
+        {
+          "id": "B",
+          "text": "The same moves that turn $`A`$ into $`I`$ turn $`I`$ into the inverse"
+        },
+        {
+          "id": "C",
+          "text": "Somebody has tried it, and it works for most matrices"
+        },
+        {
+          "id": "D",
+          "text": "The right side always becomes the transpose of $`A`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA24: Run it backwards",
+      "explanation": "All the moves together are one matrix $`E`$ with $`EA = I`$."
+    },
+    {
+      "id": "la24-q3",
+      "type": "multiple-choice",
+      "prompt": "The columns of a square matrix are independent. What else is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its determinant is 1"
+        },
+        {
+          "id": "B",
+          "text": "It's symmetric"
+        },
+        {
+          "id": "C",
+          "text": "It has an inverse"
+        },
+        {
+          "id": "D",
+          "text": "All its entries are positive"
+        }
+      ],
+      "answer": "C",
+      "category": "LA24: Run it backwards",
+      "explanation": "Six statements belong together: if one is true, all of them are."
+    },
+    {
+      "id": "la24-q4",
+      "type": "multiple-choice",
+      "prompt": "How should a program solve $`A\\vec{x} = \\vec{b}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With elimination, without the inverse"
+        },
+        {
+          "id": "B",
+          "text": "With the inverse, since it's exact"
+        },
+        {
+          "id": "C",
+          "text": "By trying all the possible vectors"
+        },
+        {
+          "id": "D",
+          "text": "With the transpose of $`A`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA24: Run it backwards",
+      "explanation": "It's faster, and the rounding errors are smaller."
+    },
+    {
+      "id": "la25-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the determinant tell you in the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many times as large each area gets"
+        },
+        {
+          "id": "B",
+          "text": "How far each point moves"
+        },
+        {
+          "id": "C",
+          "text": "How long the longest column is"
+        },
+        {
+          "id": "D",
+          "text": "By which angle everything turns"
+        }
+      ],
+      "answer": "A",
+      "category": "LA25: How much bigger?",
+      "explanation": "It's the same factor for every shape, because the grid stays a grid."
+    },
+    {
+      "id": "la25-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a determinant of 0 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing moves at all"
+        },
+        {
+          "id": "B",
+          "text": "Everything gets mirrored"
+        },
+        {
+          "id": "C",
+          "text": "All the areas stay the same"
+        },
+        {
+          "id": "D",
+          "text": "Everything gets squashed flat"
+        }
+      ],
+      "answer": "D",
+      "category": "LA25: How much bigger?",
+      "explanation": "The columns depend on each other, and there's no way back."
+    },
+    {
+      "id": "la25-q3",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ has 3 rows and 3 columns. How does $`\\det(2A)`$ compare to $`\\det A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 2 times as large"
+        },
+        {
+          "id": "B",
+          "text": "It's 6 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It's 9 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It's 8 times as large"
+        }
+      ],
+      "answer": "D",
+      "category": "LA25: How much bigger?",
+      "explanation": "Each of the three sides of the box gets twice as long: $`2^3 = 8`$."
+    },
+    {
+      "id": "la25-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule is wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\det(AB) = \\det A \\cdot \\det B`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\det(A^{-1}) = \\frac{1}{\\det A}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\det(A + B) = \\det A + \\det B`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\det(A^T) = \\det A`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA25: How much bigger?",
+      "explanation": "Take the identity twice: $`\\det(2I)`$ is 4 in the plane, and not 2."
+    },
+    {
+      "id": "la26-q1",
+      "type": "multiple-choice",
+      "prompt": "Which row move doesn't change the determinant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Swapping two rows with each other"
+        },
+        {
+          "id": "B",
+          "text": "Adding a multiple of one row to another"
+        },
+        {
+          "id": "C",
+          "text": "Multiplying one row by a number"
+        },
+        {
+          "id": "D",
+          "text": "All three change it"
+        }
+      ],
+      "answer": "B",
+      "category": "LA26: Determinants without pain",
+      "explanation": "It's a shear, and a shear doesn't change any volume."
+    },
+    {
+      "id": "la26-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the determinant of a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of its diagonal"
+        },
+        {
+          "id": "B",
+          "text": "Always 1"
+        },
+        {
+          "id": "C",
+          "text": "The product of all its entries"
+        },
+        {
+          "id": "D",
+          "text": "The product of its diagonal"
+        }
+      ],
+      "answer": "D",
+      "category": "LA26: Determinants without pain",
+      "explanation": "Shears clear the rest, and a plain box is left."
+    },
+    {
+      "id": "la26-q3",
+      "type": "multiple-choice",
+      "prompt": "Two rows of a matrix are the same. What's its determinant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "Twice the one of a single row"
+        },
+        {
+          "id": "C",
+          "text": "You have to work it out"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "LA26: Determinants without pain",
+      "explanation": "Swap the two: the sign changes, but the matrix doesn't. Only 0 is its own opposite."
+    },
+    {
+      "id": "la26-q4",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't anybody use the long formula for 20 rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's wrong for more than 3 rows"
+        },
+        {
+          "id": "B",
+          "text": "It only works with whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "It needs the inverse first"
+        },
+        {
+          "id": "D",
+          "text": "It adds up $`20!`$ products"
+        }
+      ],
+      "answer": "D",
+      "category": "LA26: Determinants without pain",
+      "explanation": "That would take a fast computer 77 years, and elimination takes a blink."
+    },
+    {
+      "id": "la27-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't a 2 × 2 matrix slide a picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A picture has too many points"
+        },
+        {
+          "id": "B",
+          "text": "It can only make things larger"
+        },
+        {
+          "id": "C",
+          "text": "The origin would have to move"
+        },
+        {
+          "id": "D",
+          "text": "You'd need negative numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "LA27: Slide with a matrix",
+      "explanation": "A linear machine always sends the zero vector to the zero vector."
+    },
+    {
+      "id": "la27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the 1 at the end of $`(x, y, 1)`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the point one step longer"
+        },
+        {
+          "id": "B",
+          "text": "It adds the last column of the matrix"
+        },
+        {
+          "id": "C",
+          "text": "It counts how often you've moved"
+        },
+        {
+          "id": "D",
+          "text": "It stands for the color of the point"
+        }
+      ],
+      "answer": "B",
+      "category": "LA27: Slide with a matrix",
+      "explanation": "The last column gets multiplied by 1, so it's simply added."
+    },
+    {
+      "id": "la27-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you turn a picture around the point $`P`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Turn first, and then slide by $`P`$ twice"
+        },
+        {
+          "id": "B",
+          "text": "Slide $`P`$ to the origin, turn, and slide back"
+        },
+        {
+          "id": "C",
+          "text": "Turn, and multiply everything by $`P`$"
+        },
+        {
+          "id": "D",
+          "text": "Slide to $`P`$, and turn there twice"
+        }
+      ],
+      "answer": "B",
+      "category": "LA27: Slide with a matrix",
+      "explanation": "\"Go there, do it, go back\" works for mirrors and zooms, too."
+    },
+    {
+      "id": "la27-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the last number of a direction, such as \"north\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, so that it doesn't slide"
+        },
+        {
+          "id": "B",
+          "text": "1, like every other vector"
+        },
+        {
+          "id": "C",
+          "text": "The length of the direction"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't get a last number"
+        }
+      ],
+      "answer": "A",
+      "category": "LA27: Slide with a matrix",
+      "explanation": "North is still north when the whole map moves."
+    },
+    {
+      "id": "la28-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do things look smaller when they're far away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You subtract the distance"
+        },
+        {
+          "id": "B",
+          "text": "You divide by the distance"
+        },
+        {
+          "id": "C",
+          "text": "The light gets weaker on its way"
+        },
+        {
+          "id": "D",
+          "text": "The matrix has small numbers in it"
+        }
+      ],
+      "answer": "B",
+      "category": "LA28: Space on a flat screen",
+      "explanation": "The rays to your eye form similar triangles."
+    },
+    {
+      "id": "la28-q2",
+      "type": "multiple-choice",
+      "prompt": "You turn around the z-axis. What happens to $`z`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes negative"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It swaps with $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "It becomes 0"
+        }
+      ],
+      "answer": "B",
+      "category": "LA28: Space on a flat screen",
+      "explanation": "The axis itself doesn't move, and neither does the height along it."
+    },
+    {
+      "id": "la28-q3",
+      "type": "multiple-choice",
+      "prompt": "Two rails run away from you. What happens on the screen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They stay equally far apart"
+        },
+        {
+          "id": "B",
+          "text": "They cross and go on"
+        },
+        {
+          "id": "C",
+          "text": "They run toward the same point"
+        },
+        {
+          "id": "D",
+          "text": "They bend away from each other"
+        }
+      ],
+      "answer": "C",
+      "category": "LA28: Space on a flat screen",
+      "explanation": "The gap is divided by a larger and larger distance. That's the vanishing point."
+    },
+    {
+      "id": "la28-q4",
+      "type": "multiple-choice",
+      "prompt": "Is the picture on a real screen a linear machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because lines stay lines"
+        },
+        {
+          "id": "B",
+          "text": "Yes, every picture is a matrix"
+        },
+        {
+          "id": "C",
+          "text": "No, because it turns things upside down"
+        },
+        {
+          "id": "D",
+          "text": "No, because you divide by one of the letters"
+        }
+      ],
+      "answer": "D",
+      "category": "LA28: Space on a flat screen",
+      "explanation": "That's why the graphics card keeps a fourth number and divides at the very end."
+    },
+    {
+      "id": "la29-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a 1 in row 2 and column 5 mean in a network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 and 5 have one friend in common"
+        },
+        {
+          "id": "B",
+          "text": "It takes one step more from 2 than from 5"
+        },
+        {
+          "id": "C",
+          "text": "Person 2 has five friends"
+        },
+        {
+          "id": "D",
+          "text": "There's a line from 2 to 5"
+        }
+      ],
+      "answer": "D",
+      "category": "LA29: Friends of friends",
+      "explanation": "And a 0 means that there's none."
+    },
+    {
+      "id": "la29-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the entries of $`A^2`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The people with two friends"
+        },
+        {
+          "id": "B",
+          "text": "The ways with exactly two steps"
+        },
+        {
+          "id": "C",
+          "text": "The lines that are used twice"
+        },
+        {
+          "id": "D",
+          "text": "The ways with two steps or fewer"
+        }
+      ],
+      "answer": "B",
+      "category": "LA29: Friends of friends",
+      "explanation": "For two friends, that's how many others they both know."
+    },
+    {
+      "id": "la29-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you count the triangles among friends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add up all the entries of $`A`$, and divide by 3"
+        },
+        {
+          "id": "B",
+          "text": "Count the ones on the diagonal of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "Add up all of $`A^3`$, and divide by 3"
+        },
+        {
+          "id": "D",
+          "text": "Add the diagonal of $`A^3`$, and divide by 6"
+        }
+      ],
+      "answer": "D",
+      "category": "LA29: Friends of friends",
+      "explanation": "Each triangle has 3 corners to start at and 2 directions."
+    },
+    {
+      "id": "la29-q4",
+      "type": "multiple-choice",
+      "prompt": "When isn't the matrix of a network symmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When somebody has no friends"
+        },
+        {
+          "id": "B",
+          "text": "When there's an odd number of people"
+        },
+        {
+          "id": "C",
+          "text": "When the network has a triangle"
+        },
+        {
+          "id": "D",
+          "text": "When some lines go only one way"
+        }
+      ],
+      "answer": "D",
+      "category": "LA29: Friends of friends",
+      "explanation": "You can follow somebody who doesn't follow you."
+    },
+    {
+      "id": "la30-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`A\\vec{x}`$ stand for in the economy?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What the industries use up themselves"
+        },
+        {
+          "id": "B",
+          "text": "What's left over for the people"
+        },
+        {
+          "id": "C",
+          "text": "What gets sold to other countries"
+        },
+        {
+          "id": "D",
+          "text": "The price of all the products"
+        }
+      ],
+      "answer": "A",
+      "category": "LA30: What a factory needs",
+      "explanation": "To make $`\\vec{x}`$, they need power and steel, too."
+    },
+    {
+      "id": "la30-q2",
+      "type": "multiple-choice",
+      "prompt": "Which equation gives the amounts that have to be made?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(I - A)\\vec{x} = \\vec{d}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`A\\vec{x} = \\vec{d}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(I + A)\\vec{x} = \\vec{d}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\vec{x} = A\\vec{d}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA30: What a factory needs",
+      "explanation": "What's made, less what's used up, has to be what the people want."
+    },
+    {
+      "id": "la30-q3",
+      "type": "multiple-choice",
+      "prompt": "What is $`I + A + A^2 + A^3 + \\ldots`$, if the parts get small fast enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inverse of $`I - A`$"
+        },
+        {
+          "id": "B",
+          "text": "The inverse of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "Always endlessly large"
+        },
+        {
+          "id": "D",
+          "text": "The transpose of $`I - A`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA30: What a factory needs",
+      "explanation": "It's the geometric series, with a matrix instead of a number."
+    },
+    {
+      "id": "la30-q4",
+      "type": "multiple-choice",
+      "prompt": "The industries use up more than they make. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The people get exactly what's left over"
+        },
+        {
+          "id": "B",
+          "text": "The matrix turns into the identity"
+        },
+        {
+          "id": "C",
+          "text": "Only the first round is needed"
+        },
+        {
+          "id": "D",
+          "text": "The sum without end grows and grows"
+        }
+      ],
+      "answer": "D",
+      "category": "LA30: What a factory needs",
+      "explanation": "Then nobody can ever make enough, whatever the plan is."
+    },
+    {
+      "id": "la31-q1",
+      "type": "multiple-choice",
+      "prompt": "What happens in one layer of a neural network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply by a matrix, slide, and bend"
+        },
+        {
+          "id": "B",
+          "text": "Sort the numbers, and keep the largest"
+        },
+        {
+          "id": "C",
+          "text": "Turn the picture until it fits"
+        },
+        {
+          "id": "D",
+          "text": "Look up the answer in a table"
+        }
+      ],
+      "answer": "A",
+      "category": "LA31: A machine that learns",
+      "explanation": "The matrix and the slide are learned, and the bend is always the same."
+    },
+    {
+      "id": "la31-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the bend $`\\max(0, x)`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns negative numbers into 0"
+        },
+        {
+          "id": "B",
+          "text": "It turns every number into 0 or 1"
+        },
+        {
+          "id": "C",
+          "text": "It makes negative numbers positive"
+        },
+        {
+          "id": "D",
+          "text": "It rounds down to a whole number"
+        }
+      ],
+      "answer": "A",
+      "category": "LA31: A machine that learns",
+      "explanation": "Positive numbers pass through unchanged."
+    },
+    {
+      "id": "la31-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a network need bends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Without them, the numbers would get too large"
+        },
+        {
+          "id": "B",
+          "text": "They make the network faster"
+        },
+        {
+          "id": "C",
+          "text": "Without them, all layers would be one matrix"
+        },
+        {
+          "id": "D",
+          "text": "They keep the pictures sharp"
+        }
+      ],
+      "answer": "C",
+      "category": "LA31: A machine that learns",
+      "explanation": "A chain of linear machines is linear again, so nothing would be gained."
+    },
+    {
+      "id": "la31-q4",
+      "type": "multiple-choice",
+      "prompt": "What does \"learning\" mean here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Changing the numbers in the matrices a little"
+        },
+        {
+          "id": "B",
+          "text": "Adding a new layer for every example"
+        },
+        {
+          "id": "C",
+          "text": "Writing down all the right answers"
+        },
+        {
+          "id": "D",
+          "text": "Asking a person after each layer"
+        }
+      ],
+      "answer": "A",
+      "category": "LA31: A machine that learns",
+      "explanation": "Each small change makes the mistake a little smaller, and calculus says in which direction."
     }
   ]
 }

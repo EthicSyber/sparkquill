@@ -57,7 +57,7 @@ const SAMPLES = {
 /** Pairs of numbers as points, and how many they need. */
 const CLOUDS = { scatter: 1, fit: 2, gaps: 1 };
 const MAX_POINTS = 60;
-const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
+const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow', 'flag'];
 
 const len = (s) => [...s].length;
 const strip = (s) => s.replace(/^ +| +$/g, '');
@@ -369,7 +369,7 @@ function item(r, line) {
   const [word, , after] = partition(line, ' ');
   const rest = strip(after);
   if (word === 'dashed') {
-    if (!DASHED.includes(partition(rest, ' ')[0])) throw wrong('Only a segment, a line, a ray or a curve can be dashed.');
+    if (!DASHED.includes(partition(rest, ' ')[0])) throw wrong('Only a segment, a line, a ray, a curve or a flag can be dashed.');
     return { ...item(r, rest), label, dashed: true };
   }
   if (word === 'hollow') {
@@ -401,6 +401,12 @@ function item(r, line) {
     const points = operands(strip(rest)).map((p) => r.point(p));
     if (points.length !== 2) throw wrong('lattice needs two arrows, with a space between them: lattice (2, 1) (-1, 1).');
     return { kind: word, points, label: '' };
+  }
+  if (word === 'flag') {
+    const m = /^(.+) +at +(.+)$/s.exec(rest);
+    const points = operands(strip(m ? m[1] : rest)).map((p) => r.point(p));
+    if (points.length !== 2) throw wrong('flag needs the places where (1, 0) and (0, 1) go: flag (2, 1) (-1, 1).');
+    return { kind: word, points, label, ...(m ? { at: r.point(m[2]) } : {}) };
   }
   if (Object.hasOwn(CLOUDS, word)) return cloud(r, word, rest, label);
   if (Object.hasOwn(SAMPLES, word)) return samples(r, word, rest, label);

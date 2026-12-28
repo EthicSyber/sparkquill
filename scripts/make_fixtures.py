@@ -1259,6 +1259,10 @@ expreg([0, 1, 2, 3], [5, 8, 11, 17]) | expreg([1, 2], [0, 2]) | powreg([1, 2, 4,
 combine([2, -1], [[1, 2], [3, 0]]) | combine([a, b], [[1, 2, 0], [3, 0, 1]]) | combine([1], [[1, 2], [3, 4]]) | combine([1, 2], [[1, 2], [3]]) | weights([7, 4], [[1, 2], [3, 0]]) | weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]]) | weights([3, 3], [[1, 1], [2, 2], [1, 0]]) | weights([a, 1], [[1, 2]]) | weights([1, 2], [[1, 2, 3]])
 independent([1, 2, 3], [4, 5, 6], [7, 8, 9]) | independent([[1, 0], [2, 0.5]]) | independent([0, 0], [1, 1]) | independent([1, 2]) | independent([[1, 2]]) | independent([a, 1], [1, 2]) | relation([2, 0], [0, 2], [-2, -1]) | relation([sqrt(2), 2], [1, sqrt(2)]) | relation([1, 2], [2, 4], [3, 6]) | relation([1, 0], [0, 1]) | relation([0, 0], [1, 1])
 cosine([1, 2, 3, 4], [2, 4, 6, 9]) | cosine([1, 0], [0, 0]) | cosine([1, 2], [1, 2, 3]) | cosine([a, 1], [1, 0]) | cosine([1, 1], [-2, -2]) | rank([[1, 2], [2, 4]]) | rank([[0, 0]])
+use([[3, 2], [2, 1], [1, 3]], [4, 5]) | use([[a, 1/2], [0, b]], [2, x]) | use([[1, 2]], [1]) | use([1, 2], [1, 2]) | sends([[1, 1], [1, -1]], [[3, 1], [1, 5]]) | sends([[2]], [[6, 4]]) | sends([[1, 2], [2, 4]], [[1, 0], [0, 1]]) | sends([[1, 2, 3]], [[1]]) | sends([[1, 0], [0, 1]], [[1, 2]]) | sends([[a, 1], [0, 1]], [[1, 2], [3, 4]])
+turn(60°) | turn(pi/2) | turn(a) | turn(-45°, x) | turn(90°, y) | turn(90°, z) | turn(90°, w) | turn([1, 2]) | shadow([2, 1]) | shadow([1, 2, 2]) | shadow([a, 1]) | shadow([0, 0]) | mirror([2, 1]) | mirror([0, 3]) | mirror([1, 1, 1]) | mirror([0, 0]) | mirror([1, sqrt(3)]) | shift([5, -2]) | shift([1, 2, 3]) | shift([a]) | shift(3)
+shift([2, 1])*turn(90°, z)*shift([-2, -1]) | lu([[2, 1, 1], [4, 3, 3], [8, 7, 9]]) | lu([[0, 1], [1, 0]]) | lu([[0, 2, 1], [1, 1, 0], [2, 2, 5]]) | lu([[1, 2], [2, 4]]) | lu([[0, 0], [0, 3]]) | lu([[1/2, 3], [1, a]]) | lu([[1, 2, 3], [4, 5, 6]]) | lu([[a, 1], [1, 2]]) | lu([[5]])
+det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]]) | det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) | det([[1, 2, 3, 4], [2, 4, 6, 8], [0, 1, 0, 1], [1, 1, 1, 1]]) | det([[a, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, a]])
 """
 
 #: (typed, right, form, tolerance)
@@ -1327,6 +1331,7 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: A flag.\nx: -6..6\ny: -4..4\nslider a = 1 (-2..2)\ndrag U = (2, 1)\ndashed flag (1, 0) (0, 1)\nflag U (a, 1) \"after\"\nflag (1, 0) (0, 1) at (a, 2) \"moved\"", "alt: x\nflag (1, 2)", "alt: x\nflag (1, 2) (q, 1)", "alt: x\nflag (1, 0) (0, 1) at 3", "alt: x\ndashed lattice (1, 0) (0, 1)",
     "alt: A grid of two arrows.\nx: -6..6\ny: -4..4\nslider a = 2 (-2..2)\ndrag V = (-1, 1)\nlattice (a, 1) V\nvector (0, 0) V", "alt: x\nlattice (1, 2)", "alt: x\nlattice (1, 2) (q, 1)",
     "alt: Pairs.\nx: 0..6\ny: 0..8\nslider m = 1 (0..3)\ndrag P = (4, 3)\nscatter (1, 2) (2, 4) P\nfit (1, 2) (2, 4) P \"r\"\ngaps m*x + 1 to (1, 2) (2, 4) P \"sum of squares\"\ndashed segment (1, 2) P",
     "alt: x\nscatter", "alt: x\nfit (1, 2)", "alt: x\ngaps 2x + 1", "alt: x\ngaps q*x to (1, 2)", "alt: x\ngaps 2x to ", "alt: x\nscatter " + "(1, 2) " * 61,

@@ -90,6 +90,9 @@ FACTS = [
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
     ("norminv(1/2, 170, 8)", "170"),
+    ("use([[3, 2], [2, 1], [1, 3]], [4, 5])", "[22, 13, 19]"), ("sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])", "[[2, 1], [3, -2]]"), ("turn(90°)", "[[0, -1], [1, 0]]"), ("turn(180°, x)", "[[1, 0, 0], [0, -1, 0], [0, 0, -1]]"),
+    ("shadow([2, 1])", "[[4/5, 2/5], [2/5, 1/5]]"), ("mirror([1, 1])", "[[0, 1], [1, 0]]"), ("shift([5, -2])", "[[1, 0, 5], [0, 1, -2], [0, 0, 1]]"), ("lu([[2, 1], [6, 8]])", "[[[1, 0], [3, 1]], [[2, 1], [0, 5]]]"),
+    ("det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])", "6"), ("det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])", "-1"),
     ("combine([2, -1], [[1, 2], [3, 0]])", "[-1, 4]"), ("weights([8, 9], [[2, 1], [1, 3]])", "[3, 2]"), ("weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]])", "none"), ("independent([1, 2, 3], [4, 5, 6], [7, 8, 9])", "false"), ("independent([1, 2])", "true"),
     ("relation([3, 8, 0], [0, 0, 2], [1, 0, 2], [0, 2, 1])", "[1, 5, -3, -4]"), ("relation([1, 0], [0, 1])", "none"), ("cosine([1, 2, 2], [2, 1, 2])", "8/9"), ("rank([[1, 2], [2, 4]])", "1"),
     ("linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "y = 3x/5 + 11/5"), ("cov([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/2"), ("rsquared([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/5"), ("spearman([1, 2, 3], [5, 9, 100])", "1"), ("slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "0.124027"),
@@ -240,6 +243,20 @@ def test_mixes_come_with_steps_and_a_reason():
     assert run("relation([1/2, 1/3], [3/2, 1])").text == "[3, -1]" and run("relation([[1, 2], [2, 4]])").text == "[2, -1]"
     for line in ("combine([2, -1], [[1, 2], [3, 0]])", "cosine([1, 2], [3, 4])", "rank([[1, 2], [3, 5]])"):
         assert len(run(line).steps) >= 2, line
+
+
+@pytest.mark.parametrize("line", ["use([[1, 2]], [1])", "use([1, 2], [1, 2])", "sends([[1, 2], [2, 4]], [[1, 0], [0, 1]])", "sends([[1, 2, 3]], [[1]])", "sends([[1, 0], [0, 1]], [[1, 2]])", "sends([[a, 1], [0, 1]], [[1, 2], [3, 4]])", "turn(90°, w)", "turn([1, 2])", "shadow([0, 0])", "mirror([0, 0])", "shift(3)",
+                                  "lu([[1, 2, 3], [4, 5, 6]])"])
+def test_what_machines_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith(".")
+
+
+def test_machines_come_with_steps_and_a_reason():
+    assert "order 2, 1." in run("lu([[0, 1], [1, 0]])").note and run("lu([[1, 2], [3, 4]])").note == "L times U is the matrix."
+    for line in ("use([[1, 2], [3, 4]], [5, 6])", "sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])", "turn(30°)", "mirror([2, 1])", "shadow([2, 1])", "shift([1, 2])", "lu([[1, 2], [3, 4]])", "det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])"):
+        assert run(line).steps, line
 
 
 @pytest.mark.parametrize("line", ["linreg([1, 1], [2, 3])", "linreg([1], [2])", "corr([1, 2], [3, 3])", "cov([1, 2], [1])", "predict([1, 2], [3, 4], x)", "spearman([1, 1], [2, 3])", "slopetest([1, 2], [2, 3])", "slopetest([1, 2, 3], [2, 3, 4])", "slopeinterval([1, 2, 3], [2, 3, 5], 2)",
@@ -1374,13 +1391,112 @@ def span_answer(kind: str, prompt: str):
     raise AssertionError(f"no way to check {kind}")
 
 
-def check_span(kind: str, q: dict, asked: dict) -> None:
-    from .texmath import is_near, value
-    right = span_answer(kind, q["prompt"])
+def check_span(kind: str, q: dict, asked: dict, solve=span_answer) -> None:
+    from .texmath import Grid, is_near, value
+    right = solve(kind, q["prompt"])
     sizes = {c["id"]: value(c["text"].strip("$`")) for c in q["choices"]}
     assert [k for k, v in sizes.items() if is_near(v, right)] == [q["answer"]], (q, right)
     assert not any(is_near(v, w) for v, w in itertools.combinations(sizes.values(), 2)), q
-    assert is_near(value(re.sub(r"(-?\d+)/(\d+)", r"\\frac{\1}{\2}", asked["accept"][0])), right), (asked, right)
+    typed = asked["accept"][0]
+    said = Grid(map(tuple, json.loads(typed))) if typed.startswith("[") else value(re.sub(r"(-?\d+)/(\d+)", r"\\frac{\1}{\2}", typed))
+    assert is_near(said, right), (asked, right)
+
+
+def machine_answer(kind: str, prompt: str):
+    """The answer to a question about matrices as machines: by asking where vectors land, by trying numbers, or with an example."""
+    from .texmath import Grid, value
+    grids = [value(m) for m in re.findall(r"\\begin\{bmatrix\}[^k]*?\\end\{bmatrix\}", prompt)]
+    rows = [tuple(map(int, m.split(", "))) for m in re.findall(r"\((-?\d+(?:, -?\d+)+)\)", prompt)]
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"(?<![\w.^])\d+(?!\w|\.\d)", re.sub(r"\$`.*?`\$", "", prompt))]
+    units = lambda size: [tuple(int(i == j) for i in range(size)) for j in range(size)]  # noqa: E731
+    use = lambda m, v: tuple(x for x, in m.times(v))  # noqa: E731
+    tried = lambda good, most=99: next(k for k in range(-most, most + 1) if good(k))  # noqa: E731
+    if kind == "mac-feed":
+        return use(grids[0], rows[0])
+    if kind == "mac-size":
+        return len(units(n[1])[0]) if "goes in" in prompt else len([(0,) * n[1]] * n[0])
+    if kind == "mac-rule":
+        return value(parts[-1], {"T": lambda v: v, "u>": rows[0], "v>": rows[1]})
+    if kind in ("mac-land", "mac-other"):
+        one, there, two, then = rows
+        return Grid(next((a, b) for a in range(-30, 31) for b in range(-30, 31) if a * one[0] + b * one[1] == there[i] and a * two[0] + b * two[1] == then[i]) for i in (0, 1))
+    if kind == "mac-shadow":
+        u, a = rows
+        return min((tuple(k * p for p in a) for k in range(-9, 10)), key=lambda p: math.dist(p, u))
+    if kind == "mac-mirror":
+        u, a = rows
+        return next(p for p in itertools.product(range(-20, 21), repeat=2) if p != u and all(math.isclose(math.dist(p, q), math.dist(u, q)) for q in ((0, 0), a)))
+    if kind == "mac-shear":
+        return value(parts[0])[0][1]
+    if kind == "mac-chain":
+        return Grid(zip(*(use(grids[1], use(grids[0], e)) for e in units(2))))
+    if kind == "mac-chain-size":
+        assert n[1] == n[2]
+        return n[3], n[0]
+    if kind == "mac-across":
+        p = [v for v, in grids[1]]
+        return tuple(sum(a * b for a, b in zip(use(grids[0], e), p)) for e in units(3))
+    if kind == "mac-symmetric":
+        return tried(lambda k: (m := value(parts[1], {"k": k}))[0][1] == m[1][0])
+    if kind == "mac-move":
+        often, start, end = re.search(r"(?:(\d) times )?row (\d) (?:to|from) row (\d)", prompt).groups()
+        m = [list(e) for e in units(2)]
+        m[int(end) - 1][int(start) - 1] = int(often or 1) * (1 if "adds" in prompt else -1)
+        return Grid(map(tuple, m))
+    if kind == "mac-split":
+        return grids[0].det() / grids[0][0][0]
+    if kind == "mac-triangles":
+        return next(x for x in itertools.product(range(-5, 6), repeat=2) if use(grids[0], use(grids[1], x)) == tuple(v for v, in grids[2]))
+    if kind == "mac-flat":
+        return tried(lambda k: value(parts[1], {"k": k}).det() == 0)
+    if kind == "mac-back":
+        (a, b), (c, d) = grids[0].inverse()
+        p, q = (v for v, in grids[1])
+        return (p * d - b * q) / (a * d - b * c), (a * q - p * c) / (a * d - b * c)
+    if kind == "mac-product":
+        p, q = (int(v.split("=")[1]) for v in parts[:2])
+        return value(parts[2], {"A": Grid([(p, 0), (1, 1)]), "B": Grid([(1, 2), (0, q)])})
+    if kind == "mac-stretch":
+        m = units(n[0])
+        return value(parts[2], {"A": Grid([tuple(int(parts[1].split("=")[1]) * v for v in m[0]), *m[1:]])})
+    if kind == "mac-rows":
+        times, often = int(re.search(r"one row by (\d)", prompt)[1]), int(re.search(r"add (\d)", prompt)[1])
+        one, two = (int(parts[0].split("=")[1]) * times, 0), (0, 1)
+        two = tuple(q + often * p for p, q in zip(one, two))
+        for _ in range(1 if "once" in prompt else n[-1]):
+            one, two = two, one
+        return Grid([one, two]).det()
+    if kind == "mac-four":
+        return value(parts[0])
+    if kind == "mac-slide":
+        return use(grids[0], (*rows[0], 1))[:2]
+    if kind == "mac-around":
+        start, hub = (complex(*v) for v in rows)
+        end = hub + (start - hub) * 1j ** (int(re.search(r"(\d+)°", prompt)[1]) // 90)
+        return end.real, end.imag
+    if kind == "mac-screen":  # walk along the ray from the point to the eye
+        (x, y, z), d = rows[0], n[0]
+        return next((x * t / 60, y * t / 60) for t in range(61) if z * t == d * 60)
+    if kind == "mac-last":
+        *p, w = rows[0]
+        return tuple(Fraction(v, w) for v in p)
+    if kind == "mac-network":
+        start, end = (int(v) - 1 for v in re.search(r"from (\d) to (\d) with", prompt).groups())
+        return sum(1 for r, k in zip(grids[0], range(4)) if grids[0][start][k] and r[end])
+    if kind == "mac-factory":
+        return tuple(p - q for p, q in zip(rows[0], use(grids[0], rows[0])))
+    if kind == "mac-make":
+        share = float(re.search(r"0\.\d", prompt)[0])
+        return tried(lambda k: math.isclose(k - k * share, n[-1]), 999)
+    if kind == "mac-bend":
+        add, x = rows
+        return tuple(v if v > 0 else 0 for v in (p + q for p, q in zip(use(grids[0], x), add)))
+    raise AssertionError(f"no way to check {kind}")
+
+
+def check_machine(kind: str, q: dict, asked: dict) -> None:
+    check_span(kind, q, asked, machine_answer)
 
 
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
@@ -1935,6 +2051,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("lin-"):
             check_span(kind, q, asked)
+            continue
+        if kind.startswith("mac-"):
+            check_machine(kind, q, asked)
             continue
         if kind.startswith("cor-"):
             check_chance(kind, q, connection_answer)

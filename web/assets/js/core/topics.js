@@ -85,4 +85,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless vector combinations',
     about: 'Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.',
   },
+  {
+    id: 'matrix-machines',
+    title: 'Endless matrix machines',
+    about: 'What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.',
+  },
 ]);

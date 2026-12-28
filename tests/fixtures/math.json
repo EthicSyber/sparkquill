@@ -3466,6 +3466,143 @@
       }
     },
     {
+      "line": "use([[2, 1], [0, 3]], [4, 1])",
+      "result": {
+        "typed": "\\operatorname{use}\\left(\\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}, \\left[4, 1\\right]\\right)",
+        "text": "[9, 3]",
+        "tex": "\\left[9, 3\\right]",
+        "steps": [
+          {
+            "say": "Multiply each column by the number that belongs to it.",
+            "text": "[8, 0], [1, 3]",
+            "tex": "\\left[8, 0\\right],\\; \\left[1, 3\\right]"
+          },
+          {
+            "say": "Add everything that stands at the same place.",
+            "text": "[9, 3]",
+            "tex": "\\left[9, 3\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sends([[1, 1], [1, 2]], [[3, 0], [4, 1]])",
+      "result": {
+        "typed": "\\operatorname{sends}\\left(\\begin{bmatrix}1 & 1 \\\\ 1 & 2\\end{bmatrix}, \\begin{bmatrix}3 & 0 \\\\ 4 & 1\\end{bmatrix}\\right)",
+        "text": "[[2, 1], [-1, 1]]",
+        "tex": "\\begin{bmatrix}2 & 1 \\\\ -1 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the starts as the columns of S, and the goals as the columns of G. Then M*S = G.",
+            "text": "S = [[1, 1], [1, 2]], G = [[3, 4], [0, 1]]",
+            "tex": "S = \\begin{bmatrix}1 & 1 \\\\ 1 & 2\\end{bmatrix},\\; G = \\begin{bmatrix}3 & 4 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Undo S. This is its inverse.",
+            "text": "[[2, -1], [-1, 1]]",
+            "tex": "\\begin{bmatrix}2 & -1 \\\\ -1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply from the right: M is G times the inverse of S.",
+            "text": "[[2, 1], [-1, 1]]",
+            "tex": "\\begin{bmatrix}2 & 1 \\\\ -1 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(60°)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(60^{\\circ}\\right)",
+        "text": "[[1/2, -sqrt(3)/2], [sqrt(3)/2, 1/2]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & \\frac{1}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first column is where (1, 0) goes, and the second one where (0, 1) goes.",
+            "text": "[1/2, sqrt(3)/2], [-sqrt(3)/2, 1/2]",
+            "tex": "\\left[\\frac{1}{2}, \\frac{\\sqrt{3}}{2}\\right],\\; \\left[-\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "mirror([2, 1])",
+      "result": {
+        "typed": "\\operatorname{mirror}\\left(\\left[2, 1\\right]\\right)",
+        "text": "[[3/5, 4/5], [4/5, -3/5]]",
+        "tex": "\\begin{bmatrix}\\frac{3}{5} & \\frac{4}{5} \\\\ \\frac{4}{5} & -\\frac{3}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This matrix drops everything onto the line.",
+            "text": "[[4/5, 2/5], [2/5, 1/5]]",
+            "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "The mirror goes twice as far: 2 times this matrix, less the identity.",
+            "text": "[[3/5, 4/5], [4/5, -3/5]]",
+            "tex": "\\begin{bmatrix}\\frac{3}{5} & \\frac{4}{5} \\\\ \\frac{4}{5} & -\\frac{3}{5}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shadow([2, 1])",
+      "result": {
+        "typed": "\\operatorname{shadow}\\left(\\left[2, 1\\right]\\right)",
+        "text": "[[4/5, 2/5], [2/5, 1/5]]",
+        "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply each number of the vector by each one.",
+            "text": "[[4, 2], [2, 1]]",
+            "tex": "\\begin{bmatrix}4 & 2 \\\\ 2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide by the square of its length, 5.",
+            "text": "[[4/5, 2/5], [2/5, 1/5]]",
+            "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shift([3, 1])",
+      "result": {
+        "typed": "\\operatorname{shift}\\left(\\left[3, 1\\right]\\right)",
+        "text": "[[1, 0, 3], [0, 1, 1], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 0 & 3 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Take the identity with one more row and column, and write the vector into the last column.",
+            "text": "[[1, 0, 3], [0, 1, 1], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 3 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "Every point gets a 1 as its last number."
+      }
+    },
+    {
+      "line": "lu([[2, 1], [6, 8]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}2 & 1 \\\\ 6 & 8\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [3, 1]], [[2, 1], [0, 5]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[3, 1\\right] \\\\ \\left[2, 1\\right] & \\left[0, 5\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 3 times row 1 from row 2.",
+            "text": "[[2, 1], [0, 5]]",
+            "tex": "\\begin{bmatrix}2 & 1 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [3, 1]], U = [[2, 1], [0, 5]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ 3 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}2 & 1 \\\\ 0 & 5\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
       "line": "transpose([[1, 2, 3], [4, 5, 6]])",
       "result": {
         "typed": "\\operatorname{transpose}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6\\end{bmatrix}\\right)",
@@ -61638,6 +61775,766 @@
         "tex": "0",
         "note": "Every number in it is 0."
       }
+    },
+    {
+      "line": "use([[3, 2], [2, 1], [1, 3]], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{use}\\left(\\begin{bmatrix}3 & 2 \\\\ 2 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[4, 5\\right]\\right)",
+        "text": "[22, 13, 19]",
+        "tex": "\\left[22, 13, 19\\right]",
+        "steps": [
+          {
+            "say": "Multiply each column by the number that belongs to it.",
+            "text": "[12, 8, 4], [10, 5, 15]",
+            "tex": "\\left[12, 8, 4\\right],\\; \\left[10, 5, 15\\right]"
+          },
+          {
+            "say": "Add everything that stands at the same place.",
+            "text": "[22, 13, 19]",
+            "tex": "\\left[22, 13, 19\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "use([[a, 1/2], [0, b]], [2, x])",
+      "result": {
+        "typed": "\\operatorname{use}\\left(\\begin{bmatrix}a & \\frac{1}{2} \\\\ 0 & b\\end{bmatrix}, \\left[2, x\\right]\\right)",
+        "text": "[2a + x/2, b*x]",
+        "tex": "\\left[2a + \\frac{x}{2}, b x\\right]",
+        "steps": [
+          {
+            "say": "Multiply each column by the number that belongs to it.",
+            "text": "[2a, 0], [x/2, b*x]",
+            "tex": "\\left[2a, 0\\right],\\; \\left[\\frac{x}{2}, b x\\right]"
+          },
+          {
+            "say": "Add everything that stands at the same place.",
+            "text": "[2a + x/2, b*x]",
+            "tex": "\\left[2a + \\frac{x}{2}, b x\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "use([[1, 2]], [1])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The matrix has 2 columns, so the vector needs 2 numbers and not 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "use([1, 2], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a matrix.",
+        "hint": "Write one as rows in brackets: [[1, 2], [3, 4]]."
+      }
+    },
+    {
+      "line": "sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])",
+      "result": {
+        "typed": "\\operatorname{sends}\\left(\\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}, \\begin{bmatrix}3 & 1 \\\\ 1 & 5\\end{bmatrix}\\right)",
+        "text": "[[2, 1], [3, -2]]",
+        "tex": "\\begin{bmatrix}2 & 1 \\\\ 3 & -2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the starts as the columns of S, and the goals as the columns of G. Then M*S = G.",
+            "text": "S = [[1, 1], [1, -1]], G = [[3, 1], [1, 5]]",
+            "tex": "S = \\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix},\\; G = \\begin{bmatrix}3 & 1 \\\\ 1 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "Undo S. This is its inverse.",
+            "text": "[[1/2, 1/2], [1/2, -1/2]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2} & \\frac{1}{2} \\\\ \\frac{1}{2} & -\\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply from the right: M is G times the inverse of S.",
+            "text": "[[2, 1], [3, -2]]",
+            "tex": "\\begin{bmatrix}2 & 1 \\\\ 3 & -2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sends([[2]], [[6, 4]])",
+      "result": {
+        "typed": "\\operatorname{sends}\\left(\\begin{bmatrix}2\\end{bmatrix}, \\begin{bmatrix}6 & 4\\end{bmatrix}\\right)",
+        "text": "[[3], [2]]",
+        "tex": "\\begin{bmatrix}3 \\\\ 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the starts as the columns of S, and the goals as the columns of G. Then M*S = G.",
+            "text": "S = [[2]], G = [[6], [4]]",
+            "tex": "S = \\begin{bmatrix}2\\end{bmatrix},\\; G = \\begin{bmatrix}6 \\\\ 4\\end{bmatrix}"
+          },
+          {
+            "say": "Undo S. This is its inverse.",
+            "text": "[[1/2]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply from the right: M is G times the inverse of S.",
+            "text": "[[3], [2]]",
+            "tex": "\\begin{bmatrix}3 \\\\ 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "sends([[1, 2], [2, 4]], [[1, 0], [0, 1]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The starts depend on each other, so they can't be chosen freely.",
+        "hint": "Take 2 independent vectors as starts."
+      }
+    },
+    {
+      "line": "sends([[1, 2, 3]], [[1]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "1 of 3 starts are there. Many matrices fit, because nothing says where the other directions go.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sends([[1, 0], [0, 1]], [[1, 2]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Every start needs one goal.",
+        "hint": "Write both as lists: sends([[1, 1], [1, 2]], [[3, 0], [4, 1]])."
+      }
+    },
+    {
+      "line": "sends([[a, 1], [0, 1]], [[1, 2], [3, 4]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The starts can have only numbers in them, and no letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "turn(60°)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(60^{\\circ}\\right)",
+        "text": "[[1/2, -sqrt(3)/2], [sqrt(3)/2, 1/2]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{2} & -\\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & \\frac{1}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first column is where (1, 0) goes, and the second one where (0, 1) goes.",
+            "text": "[1/2, sqrt(3)/2], [-sqrt(3)/2, 1/2]",
+            "tex": "\\left[\\frac{1}{2}, \\frac{\\sqrt{3}}{2}\\right],\\; \\left[-\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(pi/2)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(\\frac{\\pi}{2}\\right)",
+        "text": "[[0, -1], [1, 0]]",
+        "tex": "\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first column is where (1, 0) goes, and the second one where (0, 1) goes.",
+            "text": "[0, 1], [-1, 0]",
+            "tex": "\\left[0, 1\\right],\\; \\left[-1, 0\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(a)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(a\\right)",
+        "text": "[[cos(a), -sin(a)], [sin(a), cos(a)]]",
+        "tex": "\\begin{bmatrix}\\cos\\left(a\\right) & -\\sin\\left(a\\right) \\\\ \\sin\\left(a\\right) & \\cos\\left(a\\right)\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first column is where (1, 0) goes, and the second one where (0, 1) goes.",
+            "text": "[cos(a), sin(a)], [-sin(a), cos(a)]",
+            "tex": "\\left[\\cos\\left(a\\right), \\sin\\left(a\\right)\\right],\\; \\left[-\\sin\\left(a\\right), \\cos\\left(a\\right)\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(-45°, x)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(-45^{\\circ}, x\\right)",
+        "text": "[[1, 0, 0], [0, sqrt(2)/2, sqrt(2)/2], [0, -sqrt(2)/2, sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}1 & 0 & 0 \\\\ 0 & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ 0 & -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The x-axis stays where it is, and the plane of the other two axes turns.",
+            "text": "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]",
+            "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(90°, y)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(90^{\\circ}, y\\right)",
+        "text": "[[0, 0, 1], [0, 1, 0], [-1, 0, 0]]",
+        "tex": "\\begin{bmatrix}0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ -1 & 0 & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The y-axis stays where it is, and the plane of the other two axes turns.",
+            "text": "[[0, -1], [1, 0]]",
+            "tex": "\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(90°, z)",
+      "result": {
+        "typed": "\\operatorname{turn}\\left(90^{\\circ}, z\\right)",
+        "text": "[[0, -1, 0], [1, 0, 0], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}0 & -1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The z-axis stays where it is, and the plane of the other two axes turns.",
+            "text": "[[0, -1], [1, 0]]",
+            "tex": "\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "turn(90°, w)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The axis is x, y or z.",
+        "hint": "Write turn(90°, z)."
+      }
+    },
+    {
+      "line": "turn([1, 2])",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A turn needs an angle.",
+        "hint": "Write turn(90°), or turn(90°, z) to turn around the z-axis."
+      }
+    },
+    {
+      "line": "shadow([2, 1])",
+      "result": {
+        "typed": "\\operatorname{shadow}\\left(\\left[2, 1\\right]\\right)",
+        "text": "[[4/5, 2/5], [2/5, 1/5]]",
+        "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply each number of the vector by each one.",
+            "text": "[[4, 2], [2, 1]]",
+            "tex": "\\begin{bmatrix}4 & 2 \\\\ 2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide by the square of its length, 5.",
+            "text": "[[4/5, 2/5], [2/5, 1/5]]",
+            "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shadow([1, 2, 2])",
+      "result": {
+        "typed": "\\operatorname{shadow}\\left(\\left[1, 2, 2\\right]\\right)",
+        "text": "[[1/9, 2/9, 2/9], [2/9, 4/9, 4/9], [2/9, 4/9, 4/9]]",
+        "tex": "\\begin{bmatrix}\\frac{1}{9} & \\frac{2}{9} & \\frac{2}{9} \\\\ \\frac{2}{9} & \\frac{4}{9} & \\frac{4}{9} \\\\ \\frac{2}{9} & \\frac{4}{9} & \\frac{4}{9}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply each number of the vector by each one.",
+            "text": "[[1, 2, 2], [2, 4, 4], [2, 4, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 2 \\\\ 2 & 4 & 4 \\\\ 2 & 4 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Divide by the square of its length, 9.",
+            "text": "[[1/9, 2/9, 2/9], [2/9, 4/9, 4/9], [2/9, 4/9, 4/9]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{9} & \\frac{2}{9} & \\frac{2}{9} \\\\ \\frac{2}{9} & \\frac{4}{9} & \\frac{4}{9} \\\\ \\frac{2}{9} & \\frac{4}{9} & \\frac{4}{9}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shadow([a, 1])",
+      "result": {
+        "typed": "\\operatorname{shadow}\\left(\\left[a, 1\\right]\\right)",
+        "text": "[[a^2/(a^2 + 1), a/(a^2 + 1)], [a/(a^2 + 1), 1/(a^2 + 1)]]",
+        "tex": "\\begin{bmatrix}\\frac{a^{2}}{a^{2} + 1} & \\frac{a}{a^{2} + 1} \\\\ \\frac{a}{a^{2} + 1} & \\frac{1}{a^{2} + 1}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply each number of the vector by each one.",
+            "text": "[[a^2, a], [a, 1]]",
+            "tex": "\\begin{bmatrix}a^{2} & a \\\\ a & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide by the square of its length, a^2 + 1.",
+            "text": "[[a^2/(a^2 + 1), a/(a^2 + 1)], [a/(a^2 + 1), 1/(a^2 + 1)]]",
+            "tex": "\\begin{bmatrix}\\frac{a^{2}}{a^{2} + 1} & \\frac{a}{a^{2} + 1} \\\\ \\frac{a}{a^{2} + 1} & \\frac{1}{a^{2} + 1}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shadow([0, 0])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The zero vector has no direction.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "mirror([2, 1])",
+      "result": {
+        "typed": "\\operatorname{mirror}\\left(\\left[2, 1\\right]\\right)",
+        "text": "[[3/5, 4/5], [4/5, -3/5]]",
+        "tex": "\\begin{bmatrix}\\frac{3}{5} & \\frac{4}{5} \\\\ \\frac{4}{5} & -\\frac{3}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This matrix drops everything onto the line.",
+            "text": "[[4/5, 2/5], [2/5, 1/5]]",
+            "tex": "\\begin{bmatrix}\\frac{4}{5} & \\frac{2}{5} \\\\ \\frac{2}{5} & \\frac{1}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "The mirror goes twice as far: 2 times this matrix, less the identity.",
+            "text": "[[3/5, 4/5], [4/5, -3/5]]",
+            "tex": "\\begin{bmatrix}\\frac{3}{5} & \\frac{4}{5} \\\\ \\frac{4}{5} & -\\frac{3}{5}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "mirror([0, 3])",
+      "result": {
+        "typed": "\\operatorname{mirror}\\left(\\left[0, 3\\right]\\right)",
+        "text": "[[-1, 0], [0, 1]]",
+        "tex": "\\begin{bmatrix}-1 & 0 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This matrix drops everything onto the line.",
+            "text": "[[0, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The mirror goes twice as far: 2 times this matrix, less the identity.",
+            "text": "[[-1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}-1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "mirror([1, 1, 1])",
+      "result": {
+        "typed": "\\operatorname{mirror}\\left(\\left[1, 1, 1\\right]\\right)",
+        "text": "[[-1/3, 2/3, 2/3], [2/3, -1/3, 2/3], [2/3, 2/3, -1/3]]",
+        "tex": "\\begin{bmatrix}-\\frac{1}{3} & \\frac{2}{3} & \\frac{2}{3} \\\\ \\frac{2}{3} & -\\frac{1}{3} & \\frac{2}{3} \\\\ \\frac{2}{3} & \\frac{2}{3} & -\\frac{1}{3}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This matrix drops everything onto the line.",
+            "text": "[[1/3, 1/3, 1/3], [1/3, 1/3, 1/3], [1/3, 1/3, 1/3]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{3} & \\frac{1}{3} & \\frac{1}{3} \\\\ \\frac{1}{3} & \\frac{1}{3} & \\frac{1}{3} \\\\ \\frac{1}{3} & \\frac{1}{3} & \\frac{1}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The mirror goes twice as far: 2 times this matrix, less the identity.",
+            "text": "[[-1/3, 2/3, 2/3], [2/3, -1/3, 2/3], [2/3, 2/3, -1/3]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{3} & \\frac{2}{3} & \\frac{2}{3} \\\\ \\frac{2}{3} & -\\frac{1}{3} & \\frac{2}{3} \\\\ \\frac{2}{3} & \\frac{2}{3} & -\\frac{1}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "mirror([0, 0])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The zero vector has no direction.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "mirror([1, sqrt(3)])",
+      "result": {
+        "typed": "\\operatorname{mirror}\\left(\\left[1, \\sqrt{3}\\right]\\right)",
+        "text": "[[-1/2, sqrt(3)/2], [sqrt(3)/2, 1/2]]",
+        "tex": "\\begin{bmatrix}-\\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & \\frac{1}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This matrix drops everything onto the line.",
+            "text": "[[1/4, sqrt(3)/4], [sqrt(3)/4, 3/4]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{4} & \\frac{\\sqrt{3}}{4} \\\\ \\frac{\\sqrt{3}}{4} & \\frac{3}{4}\\end{bmatrix}"
+          },
+          {
+            "say": "The mirror goes twice as far: 2 times this matrix, less the identity.",
+            "text": "[[-1/2, sqrt(3)/2], [sqrt(3)/2, 1/2]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\ \\frac{\\sqrt{3}}{2} & \\frac{1}{2}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "shift([5, -2])",
+      "result": {
+        "typed": "\\operatorname{shift}\\left(\\left[5, -2\\right]\\right)",
+        "text": "[[1, 0, 5], [0, 1, -2], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Take the identity with one more row and column, and write the vector into the last column.",
+            "text": "[[1, 0, 5], [0, 1, -2], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "Every point gets a 1 as its last number."
+      }
+    },
+    {
+      "line": "shift([1, 2, 3])",
+      "result": {
+        "typed": "\\operatorname{shift}\\left(\\left[1, 2, 3\\right]\\right)",
+        "text": "[[1, 0, 0, 1], [0, 1, 0, 2], [0, 0, 1, 3], [0, 0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Take the identity with one more row and column, and write the vector into the last column.",
+            "text": "[[1, 0, 0, 1], [0, 1, 0, 2], [0, 0, 1, 3], [0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "Every point gets a 1 as its last number."
+      }
+    },
+    {
+      "line": "shift([a])",
+      "result": {
+        "typed": "\\operatorname{shift}\\left(\\left[a\\right]\\right)",
+        "text": "[[1, a], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & a \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Take the identity with one more row and column, and write the vector into the last column.",
+            "text": "[[1, a], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & a \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "Every point gets a 1 as its last number."
+      }
+    },
+    {
+      "line": "shift(3)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a vector.",
+        "hint": "Write one in brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "shift([2, 1])*turn(90°, z)*shift([-2, -1])",
+      "result": {
+        "typed": "\\operatorname{shift}\\left(\\left[2, 1\\right]\\right) \\operatorname{turn}\\left(90^{\\circ}, z\\right) \\operatorname{shift}\\left(\\left[-2, -1\\right]\\right)",
+        "text": "[[0, -1, 3], [1, 0, -1], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}0 & -1 & 3 \\\\ 1 & 0 & -1 \\\\ 0 & 0 & 1\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "lu([[2, 1, 1], [4, 3, 3], [8, 7, 9]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}2 & 1 & 1 \\\\ 4 & 3 & 3 \\\\ 8 & 7 & 9\\end{bmatrix}\\right)",
+        "text": "[[[1, 0, 0], [2, 1, 0], [4, 3, 1]], [[2, 1, 1], [0, 1, 1], [0, 0, 2]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0, 0\\right] & \\left[2, 1, 0\\right] & \\left[4, 3, 1\\right] \\\\ \\left[2, 1, 1\\right] & \\left[0, 1, 1\\right] & \\left[0, 0, 2\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[2, 1, 1], [0, 1, 1], [8, 7, 9]]",
+            "tex": "\\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 8 & 7 & 9\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 4 times row 1 from row 3.",
+            "text": "[[2, 1, 1], [0, 1, 1], [0, 3, 5]]",
+            "tex": "\\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 3 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 2 from row 3.",
+            "text": "[[2, 1, 1], [0, 1, 1], [0, 0, 2]]",
+            "tex": "\\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0, 0], [2, 1, 0], [4, 3, 1]], U = [[2, 1, 1], [0, 1, 1], [0, 0, 2]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 4 & 3 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 2\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "lu([[0, 1], [1, 0]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [0, 1]], [[1, 0], [0, 1]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[0, 1\\right] \\\\ \\left[1, 0\\right] & \\left[0, 1\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Swap row 1 and row 2.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The order of the rows is now 2, 1."
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [0, 1]], U = [[1, 0], [0, 1]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix with its rows in the order 2, 1."
+      }
+    },
+    {
+      "line": "lu([[0, 2, 1], [1, 1, 0], [2, 2, 5]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}0 & 2 & 1 \\\\ 1 & 1 & 0 \\\\ 2 & 2 & 5\\end{bmatrix}\\right)",
+        "text": "[[[1, 0, 0], [0, 1, 0], [2, 0, 1]], [[1, 1, 0], [0, 2, 1], [0, 0, 5]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0, 0\\right] & \\left[0, 1, 0\\right] & \\left[2, 0, 1\\right] \\\\ \\left[1, 1, 0\\right] & \\left[0, 2, 1\\right] & \\left[0, 0, 5\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Swap row 1 and row 2.",
+            "text": "[[1, 1, 0], [0, 2, 1], [2, 2, 5]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 2 & 2 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 3.",
+            "text": "[[1, 1, 0], [0, 2, 1], [0, 0, 5]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "The order of the rows is now 2, 1, 3."
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0, 0], [0, 1, 0], [2, 0, 1]], U = [[1, 1, 0], [0, 2, 1], [0, 0, 5]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 0 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 5\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix with its rows in the order 2, 1, 3."
+      }
+    },
+    {
+      "line": "lu([[1, 2], [2, 4]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [2, 1]], [[1, 2], [0, 0]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[2, 1\\right] \\\\ \\left[1, 2\\right] & \\left[0, 0\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [2, 1]], U = [[1, 2], [0, 0]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "lu([[0, 0], [0, 3]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}0 & 0 \\\\ 0 & 3\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [0, 1]], [[0, 0], [0, 3]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[0, 1\\right] \\\\ \\left[0, 0\\right] & \\left[0, 3\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [0, 1]], U = [[0, 0], [0, 3]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}0 & 0 \\\\ 0 & 3\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "lu([[1/2, 3], [1, a]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}\\frac{1}{2} & 3 \\\\ 1 & a\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [2, 1]], [[1/2, 3], [0, a - 6]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[2, 1\\right] \\\\ \\left[\\frac{1}{2}, 3\\right] & \\left[0, a - 6\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1/2, 3], [0, a - 6]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2} & 3 \\\\ 0 & a - 6\\end{bmatrix}"
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [2, 1]], U = [[1/2, 3], [0, a - 6]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix},\\; U = \\begin{bmatrix}\\frac{1}{2} & 3 \\\\ 0 & a - 6\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "lu([[1, 2, 3], [4, 5, 6]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix, and yours is 2 by 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "lu([[a, 1], [1, 2]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}a & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
+        "text": "[[[1, 0], [1/a, 1]], [[a, 1], [0, 2 - 1/a]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 0\\right] & \\left[\\frac{1}{a}, 1\\right] \\\\ \\left[a, 1\\right] & \\left[0, 2 - \\frac{1}{a}\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Subtract 1/a times row 1 from row 2.",
+            "text": "[[a, 1], [0, 2 - 1/a]]",
+            "tex": "\\begin{bmatrix}a & 1 \\\\ 0 & 2 - \\frac{1}{a}\\end{bmatrix}"
+          },
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1, 0], [1/a, 1]], U = [[a, 1], [0, 2 - 1/a]]",
+            "tex": "L = \\begin{bmatrix}1 & 0 \\\\ \\frac{1}{a} & 1\\end{bmatrix},\\; U = \\begin{bmatrix}a & 1 \\\\ 0 & 2 - \\frac{1}{a}\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "lu([[5]])",
+      "result": {
+        "typed": "\\operatorname{lu}\\left(\\begin{bmatrix}5\\end{bmatrix}\\right)",
+        "text": "[[[1]], [[5]]]",
+        "tex": "\\begin{bmatrix}\\left[1\\right] \\\\ \\left[5\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "What is left is U. The numbers that you multiplied the rows by go into L, each one where it made its zero.",
+            "text": "L = [[1]], U = [[5]]",
+            "tex": "L = \\begin{bmatrix}1\\end{bmatrix},\\; U = \\begin{bmatrix}5\\end{bmatrix}"
+          }
+        ],
+        "note": "L times U is the matrix."
+      }
+    },
+    {
+      "line": "det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 & 1 & 0 \\\\ 2 & 5 & 3 & 1 \\\\ 0 & 1 & 3 & 2 \\\\ 1 & 2 & 3 & 4\\end{bmatrix}\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 1, 0], [0, 1, 1, 1], [0, 1, 3, 2], [1, 2, 3, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 1 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 2 \\\\ 1 & 2 & 3 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 4.",
+            "text": "[[1, 2, 1, 0], [0, 1, 1, 1], [0, 1, 3, 2], [0, 0, 2, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 1 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 2 \\\\ 0 & 0 & 2 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 3.",
+            "text": "[[1, 2, 1, 0], [0, 1, 1, 1], [0, 0, 2, 1], [0, 0, 2, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 1 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 2 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 3 from row 4.",
+            "text": "[[1, 2, 1, 0], [0, 1, 1, 1], [0, 0, 2, 1], [0, 0, 0, 3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 1 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply the numbers on the diagonal.",
+            "text": "1*1*2*3 = 6",
+            "tex": "1 \\cdot 1 \\cdot 2 \\cdot 3 = 6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}0 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1\\end{bmatrix}\\right)",
+        "text": "-1",
+        "tex": "-1",
+        "steps": [
+          {
+            "say": "Swap row 1 and row 2.",
+            "text": "[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Each swap changes the sign, and there was 1 swap."
+          },
+          {
+            "say": "Multiply the numbers on the diagonal.",
+            "text": "-1*1*1*1 = -1",
+            "tex": "-1 \\cdot 1 \\cdot 1 \\cdot 1 = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[1, 2, 3, 4], [2, 4, 6, 8], [0, 1, 0, 1], [1, 1, 1, 1]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 6 & 8 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 1\\end{bmatrix}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3, 4], [0, 0, 0, 0], [0, 1, 0, 1], [1, 1, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 4.",
+            "text": "[[1, 2, 3, 4], [0, 0, 0, 0], [0, 1, 0, 1], [0, -1, -2, -3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & -1 & -2 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Swap row 2 and row 3.",
+            "text": "[[1, 2, 3, 4], [0, 1, 0, 1], [0, 0, 0, 0], [0, -1, -2, -3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & -1 & -2 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Add row 2 to row 4.",
+            "text": "[[1, 2, 3, 4], [0, 1, 0, 1], [0, 0, 0, 0], [0, 0, -2, -2]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & -2 & -2\\end{bmatrix}"
+          },
+          {
+            "say": "Swap row 3 and row 4.",
+            "text": "[[1, 2, 3, 4], [0, 1, 0, 1], [0, 0, -2, -2], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & -2 & -2 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Each swap changes the sign, and there were 2 swaps."
+          },
+          {
+            "say": "Multiply the numbers on the diagonal.",
+            "text": "1*1(-2)*0 = 0",
+            "tex": "1 \\cdot 1 \\left(-2\\right) \\cdot 0 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "det([[a, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, a]])",
+      "result": {
+        "typed": "\\operatorname{det}\\left(\\begin{bmatrix}a & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & a\\end{bmatrix}\\right)",
+        "text": "a^2 - 1",
+        "tex": "a^{2} - 1"
+      }
     }
   ],
   "answers": [
@@ -63504,6 +64401,134 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: A flag.\nx: -6..6\ny: -4..4\nslider a = 1 (-2..2)\ndrag U = (2, 1)\ndashed flag (1, 0) (0, 1)\nflag U (a, 1) \"after\"\nflag (1, 0) (0, 1) at (a, 2) \"moved\"",
+      "problem": null,
+      "result": {
+        "alt": "A flag.",
+        "title": "",
+        "x": [
+          -6.0,
+          6.0
+        ],
+        "y": [
+          -4.0,
+          4.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "U",
+            "at": [
+              "2",
+              "1"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "flag",
+            "points": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "label": "",
+            "dashed": true
+          },
+          {
+            "kind": "flag",
+            "points": [
+              [
+                "U_x",
+                "U_y"
+              ],
+              [
+                "a",
+                "1"
+              ]
+            ],
+            "label": "after"
+          },
+          {
+            "kind": "flag",
+            "points": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "label": "moved",
+            "at": [
+              "a",
+              "2"
+            ]
+          }
+        ],
+        "sliders": [
+          {
+            "name": "a",
+            "value": 1.0,
+            "min": -2.0,
+            "max": 2.0,
+            "step": 0.04
+          }
+        ],
+        "points": [
+          "U"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\nflag (1, 2)",
+      "problem": "line 2: flag needs the places where (1, 0) and (0, 1) go: flag (2, 1) (-1, 1).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nflag (1, 2) (q, 1)",
+      "problem": "line 2: \"q\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nflag (1, 0) (0, 1) at 3",
+      "problem": "line 2: A point is a name such as A, or two numbers such as (1, 2).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ndashed lattice (1, 0) (0, 1)",
+      "problem": "line 2: Only a segment, a line, a ray, a curve or a flag can be dashed.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: A grid of two arrows.\nx: -6..6\ny: -4..4\nslider a = 2 (-2..2)\ndrag V = (-1, 1)\nlattice (a, 1) V\nvector (0, 0) V",
       "problem": null,
@@ -65384,7 +66409,7 @@
     },
     {
       "lines": "alt: x\ndashed point (0, 0)\ndashed\ndashed dashed line (0, 0) (1, 1)\ndashed segment (0, 0)",
-      "problem": "line 2: Only a segment, a line, a ray or a curve can be dashed.; line 3: Only a segment, a line, a ray or a curve can be dashed.; line 4: Only a segment, a line, a ray or a curve can be dashed.",
+      "problem": "line 2: Only a segment, a line, a ray, a curve or a flag can be dashed.; line 3: Only a segment, a line, a ray, a curve or a flag can be dashed.; line 4: Only a segment, a line, a ray, a curve or a flag can be dashed.",
       "result": {
         "error": "SQ_MATH_GRAPH",
         "message": "This graph can't be drawn.",

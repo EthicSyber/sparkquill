@@ -119,4 +119,4 @@ A negative number would mean that cars drive the wrong way down a one-way street
 
 ## Checkpoint
 
-That's unit 1. You can mix vectors, find the weights, see what can be reached, and compare lists of any length. In the next unit, matrices will take vectors and turn them into others: machines that you can chain, take apart and run backwards. Until then, the [practice deck](/decks/vectors-and-combinations) is waiting for you.
+That's unit 1. You can mix vectors, find the weights, see what can be reached, and compare lists of any length. The [practice deck](/decks/vectors-and-combinations) has more problems. In the next unit, matrices take vectors and turn them into others: machines that you can chain, take apart and run backwards. The first one works in a kitchen: [LA16](/tracks/linear-algebra/la16-a-machine-for-vectors).

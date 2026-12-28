@@ -1,0 +1,860 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "matrices-as-machines",
+  "title": "Matrices as machines",
+  "description": "What a matrix does with vectors: landing places, turns, shadows and mirrors, chains, row moves, two triangles, the way back, determinants, slides, perspective, networks, factories, and the layers of a neural network. You type every answer, and it's compared as math.",
+  "tags": [
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "mix-two",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}3 & 1 \\\\ 2 & 5\\end{bmatrix} \\begin{bmatrix}2 \\\\ 1\\end{bmatrix}`$",
+      "accept": [
+        "(7, 9)"
+      ],
+      "match": "math",
+      "category": "Mix the columns",
+      "difficulty": "entry",
+      "explanation": "2 times the first column and once the second one: $`(6, 4) + (1, 5)`$"
+    },
+    {
+      "id": "mix-long",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}1 & 4 \\\\ 0 & 2 \\\\ 3 & 1\\end{bmatrix} \\begin{bmatrix}2 \\\\ -1\\end{bmatrix}`$",
+      "accept": [
+        "(-2, -2, 5)"
+      ],
+      "match": "math",
+      "category": "Mix the columns",
+      "difficulty": "entry",
+      "explanation": "$`(2, 0, 6) - (4, 2, 1)`$"
+    },
+    {
+      "id": "mix-size",
+      "type": "command",
+      "prompt": "A matrix has 3 rows and 8 columns. How many numbers go in, and how many come out? Write (in, out).",
+      "accept": [
+        "(8, 3)"
+      ],
+      "match": "math",
+      "category": "Mix the columns",
+      "difficulty": "entry",
+      "explanation": "The input belongs to the columns, and the output to the rows."
+    },
+    {
+      "id": "mix-back",
+      "type": "command",
+      "prompt": "Which input does $`\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$ turn into $`(7, 5)`$?",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Mix the columns",
+      "difficulty": "intermediate",
+      "explanation": "$`2a + b = 7`$ and $`a + b = 5`$"
+    },
+    {
+      "id": "mix-bakery",
+      "type": "command",
+      "prompt": "A loaf needs 5 dl of flour and 2 eggs, and a cake needs 3 dl and 4 eggs. An order has 4 loaves and 2 cakes. Write (flour in dl, eggs).",
+      "accept": [
+        "(26, 16)"
+      ],
+      "match": "math",
+      "category": "Mix the columns",
+      "difficulty": "entry",
+      "explanation": "The loaf and the cake are the columns, and the order holds the weights."
+    },
+    {
+      "id": "rule-plus",
+      "type": "command",
+      "prompt": "Is the machine $`(x, y) \\to (x + 4, y)`$ linear? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Two fair rules",
+      "difficulty": "entry",
+      "explanation": "It sends the zero vector to $`(4, 0)`$."
+    },
+    {
+      "id": "rule-mix",
+      "type": "command",
+      "prompt": "Is the machine $`(x, y) \\to (x - y, 5x)`$ linear? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Two fair rules",
+      "difficulty": "entry",
+      "explanation": "There are only numbers times letters, added up."
+    },
+    {
+      "id": "rule-size",
+      "type": "command",
+      "prompt": "Is the machine that returns the length of a vector linear? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Two fair rules",
+      "difficulty": "intermediate",
+      "explanation": "$`(3, 0)`$ and $`(0, 4)`$ have the lengths 3 and 4, but their sum has the length 5."
+    },
+    {
+      "id": "rule-use",
+      "type": "command",
+      "prompt": "$`T`$ is linear, $`T(\\vec{u}) = (2, 1)`$ and $`T(\\vec{v}) = (0, 3)`$. What's $`T(3\\vec{u} - 2\\vec{v})`$?",
+      "accept": [
+        "(6, -3)"
+      ],
+      "match": "math",
+      "category": "Two fair rules",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot (2, 1) - 2 \\cdot (0, 3)`$"
+    },
+    {
+      "id": "land-two",
+      "type": "command",
+      "prompt": "$`(1, 0)`$ lands at $`(4, 1)`$, and $`(0, 1)`$ at $`(2, 7)`$. What's the matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[4, 2], [1, 7]]"
+      ],
+      "match": "math",
+      "category": "Landing places",
+      "difficulty": "entry",
+      "explanation": "The landing places are the columns."
+    },
+    {
+      "id": "land-rule",
+      "type": "command",
+      "prompt": "What's the matrix of $`(x, y) \\to (3y, x - y)`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[0, 3], [1, -1]]"
+      ],
+      "match": "math",
+      "category": "Landing places",
+      "difficulty": "entry",
+      "explanation": "$`(1, 0)`$ goes to $`(0, 1)`$, and $`(0, 1)`$ to $`(3, -1)`$."
+    },
+    {
+      "id": "land-one",
+      "type": "command",
+      "prompt": "$`T`$ is linear, $`T(1, 0) = (2, 5)`$ and $`T(1, 1) = (3, 3)`$. What's $`T(0, 1)`$?",
+      "accept": [
+        "(1, -2)"
+      ],
+      "match": "math",
+      "category": "Landing places",
+      "difficulty": "intermediate",
+      "explanation": "$`(0, 1) = (1, 1) - (1, 0)`$"
+    },
+    {
+      "id": "land-half",
+      "type": "command",
+      "prompt": "$`T`$ is linear, $`T(2, 0) = (4, 8)`$ and $`T(0, 5) = (5, 10)`$. What's its matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[2, 1], [4, 2]]"
+      ],
+      "match": "math",
+      "category": "Landing places",
+      "difficulty": "intermediate",
+      "explanation": "Half of the first goal, and a fifth of the second one."
+    },
+    {
+      "id": "land-far",
+      "type": "command",
+      "prompt": "$`T`$ is linear, $`T(2, 1) = (5, 0)`$ and $`T(1, 1) = (3, 1)`$. What's its matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[2, 1], [-1, 2]]"
+      ],
+      "match": "math",
+      "category": "Landing places",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0) = (2, 1) - (1, 1)`$, and $`(0, 1) = 2 \\cdot (1, 1) - (2, 1)`$."
+    },
+    {
+      "id": "look-turn",
+      "type": "command",
+      "prompt": "What's the matrix of a turn by 90° to the left? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[0, -1], [1, 0]]"
+      ],
+      "match": "math",
+      "category": "Turns, shadows and mirrors",
+      "difficulty": "entry",
+      "explanation": "$`(1, 0)`$ goes to $`(0, 1)`$, and $`(0, 1)`$ to $`(-1, 0)`$."
+    },
+    {
+      "id": "look-shear",
+      "type": "command",
+      "prompt": "Where does the shear $`\\begin{bmatrix}1 & 3 \\\\ 0 & 1\\end{bmatrix}`$ send $`(2, 4)`$?",
+      "accept": [
+        "(14, 4)"
+      ],
+      "match": "math",
+      "category": "Turns, shadows and mirrors",
+      "difficulty": "entry",
+      "explanation": "The height stays, and the point slides by 3 times the height."
+    },
+    {
+      "id": "look-shadow",
+      "type": "command",
+      "prompt": "Where's the shadow of $`(2, 9)`$ on the line along $`(1, 2)`$?",
+      "accept": [
+        "(4, 8)"
+      ],
+      "match": "math",
+      "category": "Turns, shadows and mirrors",
+      "difficulty": "intermediate",
+      "explanation": "The dot product is 20, and the square of the length is 5. So it's $`4 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "look-mirror",
+      "type": "command",
+      "prompt": "Where's the mirror image of $`(2, 9)`$ in the line along $`(1, 2)`$?",
+      "accept": [
+        "(6, 7)"
+      ],
+      "match": "math",
+      "category": "Turns, shadows and mirrors",
+      "difficulty": "intermediate",
+      "explanation": "The shadow is $`(4, 8)`$, and $`2 \\cdot (4, 8) - (2, 9) = (6, 7)`$."
+    },
+    {
+      "id": "look-onto",
+      "type": "command",
+      "prompt": "What's the matrix that drops everything onto the line along $`(1, 3)`$? Fractions such as 1/2 are fine. Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1/10, 3/10], [3/10, 9/10]]"
+      ],
+      "match": "math",
+      "category": "Turns, shadows and mirrors",
+      "difficulty": "advanced",
+      "explanation": "Multiply each number of $`(1, 3)`$ by each one, and divide by $`1^2 + 3^2 = 10`$."
+    },
+    {
+      "id": "two-first",
+      "type": "command",
+      "prompt": "First $`A = \\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}`$ works, and then $`B = \\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}`$. What's the matrix of both? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[0, 1], [1, 2]]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "It's $`BA`$: swap both numbers in each column of $`A`$."
+    },
+    {
+      "id": "two-other",
+      "type": "command",
+      "prompt": "First $`B = \\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}`$ works, and then $`A = \\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}`$. What's the matrix of both? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[2, 1], [1, 0]]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "It's $`AB`$, and it isn't the same as $`BA`$."
+    },
+    {
+      "id": "two-size",
+      "type": "command",
+      "prompt": "$`A`$ takes 5 numbers and returns 3. $`B`$ takes 3 and returns 4. How many rows and columns does $`BA`$ have? Write (rows, columns).",
+      "accept": [
+        "(4, 5)"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "5 numbers go in, and 4 come out."
+    },
+    {
+      "id": "two-turns",
+      "type": "command",
+      "prompt": "How many turns by 40° give the identity, at least?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 40° = 360°`$"
+    },
+    {
+      "id": "two-power",
+      "type": "command",
+      "prompt": "What stands at the top right of $`\\begin{bmatrix}1 & 4 \\\\ 0 & 1\\end{bmatrix}^{25}`$?",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "intermediate",
+      "explanation": "Each shear slides the top by 4 more."
+    },
+    {
+      "id": "flip-plain",
+      "type": "command",
+      "prompt": "What's the transpose of $`\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d], [e, f]].",
+      "accept": [
+        "[[1, 4], [2, 5], [3, 6]]"
+      ],
+      "match": "math",
+      "category": "Rows and columns swapped",
+      "difficulty": "entry",
+      "explanation": "The first row becomes the first column."
+    },
+    {
+      "id": "flip-same",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`\\begin{bmatrix}2 & k + 1 \\\\ 6 & 9\\end{bmatrix}`$ symmetric?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Rows and columns swapped",
+      "difficulty": "entry",
+      "explanation": "$`k + 1 = 6`$"
+    },
+    {
+      "id": "flip-square",
+      "type": "command",
+      "prompt": "$`A = \\begin{bmatrix}1 & 2 \\\\ 3 & 0\\end{bmatrix}`$. What's $`A^T A`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[10, 2], [2, 4]]"
+      ],
+      "match": "math",
+      "category": "Rows and columns swapped",
+      "difficulty": "intermediate",
+      "explanation": "The entries are the dot products of the columns $`(1, 3)`$ and $`(2, 0)`$."
+    },
+    {
+      "id": "flip-side",
+      "type": "command",
+      "prompt": "$`A\\vec{x} \\cdot \\vec{y} = -7`$. What's $`\\vec{x} \\cdot (A^T\\vec{y})`$?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Rows and columns swapped",
+      "difficulty": "intermediate",
+      "explanation": "In a dot product, a matrix can change sides if it gets transposed."
+    },
+    {
+      "id": "move-less",
+      "type": "command",
+      "prompt": "Which 2 × 2 matrix subtracts 5 times row 1 from row 2 when it stands on the left? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 0], [-5, 1]]"
+      ],
+      "match": "math",
+      "category": "Row moves",
+      "difficulty": "entry",
+      "explanation": "Do the move on the identity."
+    },
+    {
+      "id": "move-undo",
+      "type": "command",
+      "prompt": "Which matrix undoes the row move $`\\begin{bmatrix}1 & 0 \\\\ 7 & 1\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 0], [-7, 1]]"
+      ],
+      "match": "math",
+      "category": "Row moves",
+      "difficulty": "entry",
+      "explanation": "It adds 7 times row 1, so subtract it again."
+    },
+    {
+      "id": "move-both",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}1 & 0 \\\\ 4 & 1\\end{bmatrix} \\begin{bmatrix}1 & 0 \\\\ -1 & 1\\end{bmatrix}`$ Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 0], [3, 1]]"
+      ],
+      "match": "math",
+      "category": "Row moves",
+      "difficulty": "intermediate",
+      "explanation": "First take row 1 away once, then add it 4 times."
+    },
+    {
+      "id": "move-swap",
+      "type": "command",
+      "prompt": "Which 3 × 3 matrix swaps rows 2 and 3? Write it row by row, as [[a, b, c], [d, e, f], [g, h, i]].",
+      "accept": [
+        "[[1, 0, 0], [0, 0, 1], [0, 1, 0]]"
+      ],
+      "match": "math",
+      "category": "Row moves",
+      "difficulty": "intermediate",
+      "explanation": "Swap them in the identity."
+    },
+    {
+      "id": "move-count",
+      "type": "command",
+      "prompt": "A matrix has 6 rows and 6 columns. How many entries below the diagonal have to become 0?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Row moves",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + 4 + 3 + 2 + 1`$"
+    },
+    {
+      "id": "lu-low",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}2 & 5 \\\\ 6 & 16\\end{bmatrix} = LU`$. What's $`L`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 0], [3, 1]]"
+      ],
+      "match": "math",
+      "category": "Two triangles",
+      "difficulty": "entry",
+      "explanation": "You subtract 3 times row 1 from row 2."
+    },
+    {
+      "id": "lu-up",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}2 & 5 \\\\ 6 & 16\\end{bmatrix} = LU`$. What's $`U`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[2, 5], [0, 1]]"
+      ],
+      "match": "math",
+      "category": "Two triangles",
+      "difficulty": "entry",
+      "explanation": "$`16 - 3 \\cdot 5 = 1`$"
+    },
+    {
+      "id": "lu-first",
+      "type": "command",
+      "prompt": "Solve $`\\begin{bmatrix}1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 1 & 3 & 1\\end{bmatrix} \\vec{y} = (1, 5, 12)`$.",
+      "accept": [
+        "(1, 3, 2)"
+      ],
+      "match": "math",
+      "category": "Two triangles",
+      "difficulty": "intermediate",
+      "explanation": "From the top down: $`y_1 = 1`$, $`y_2 = 5 - 2`$ and $`y_3 = 12 - 1 - 9`$."
+    },
+    {
+      "id": "lu-second",
+      "type": "command",
+      "prompt": "Solve $`\\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 2\\end{bmatrix} \\vec{x} = (7, 5, 2)`$.",
+      "accept": [
+        "(2, 2, 1)"
+      ],
+      "match": "math",
+      "category": "Two triangles",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: $`x_3 = 1`$, $`x_2 = 5 - 3`$ and $`x_1 = \\frac{7 - 2 - 1}{2}`$."
+    },
+    {
+      "id": "lu-work",
+      "type": "command",
+      "prompt": "$`L`$ and $`U`$ for 600 equations take about $`\\frac{600^3}{3}`$ multiplications. Solving with them takes about $`600^2`$. How many times as much work is the first step?",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Two triangles",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{600}{3}`$"
+    },
+    {
+      "id": "back-two",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}2 & 1 \\\\ 5 & 3\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[3, -1], [-5, 2]]"
+      ],
+      "match": "math",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "The determinant is 1, so swap the diagonal and change the other two signs."
+    },
+    {
+      "id": "back-three",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1\\end{bmatrix}`$? Write it row by row, as [[a, b, c], [d, e, f], [g, h, i]].",
+      "accept": [
+        "[[1, -2, 6], [0, 1, -3], [0, 0, 1]]"
+      ],
+      "match": "math",
+      "category": "The way back",
+      "difficulty": "advanced",
+      "explanation": "Subtract 3 times row 3 from row 2, and then 2 times the new row 2 from row 1."
+    },
+    {
+      "id": "back-none",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}4 & k \\\\ 2 & 3\\end{bmatrix}`$ have no inverse?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 3 - 2k = 0`$"
+    },
+    {
+      "id": "back-shadow",
+      "type": "command",
+      "prompt": "Does the shadow on a line have an inverse? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "The way back",
+      "difficulty": "entry",
+      "explanation": "Many vectors have the same shadow, so nobody can tell where it came from."
+    },
+    {
+      "id": "back-solve",
+      "type": "command",
+      "prompt": "$`A^{-1} = \\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}`$. Solve $`A\\vec{x} = (5, -1)`$.",
+      "accept": [
+        "(3, 11)"
+      ],
+      "match": "math",
+      "category": "The way back",
+      "difficulty": "intermediate",
+      "explanation": "$`\\vec{x} = A^{-1}\\vec{b}`$"
+    },
+    {
+      "id": "big-area",
+      "type": "command",
+      "prompt": "A cookie has the area 7. How large is it after $`\\begin{bmatrix}3 & 1 \\\\ 1 & 2\\end{bmatrix}`$?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "entry",
+      "explanation": "The determinant is 5."
+    },
+    {
+      "id": "big-ellipse",
+      "type": "command",
+      "prompt": "An ellipse is 10 wide and 4 high. Its area is $`k\\pi`$. What's $`k`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "intermediate",
+      "explanation": "A circle with the radius 1 gets 5 times as wide and 2 times as high."
+    },
+    {
+      "id": "big-chain",
+      "type": "command",
+      "prompt": "$`\\det A = 5`$ and $`\\det B = -3`$. What's $`\\det(AB)`$?",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "entry",
+      "explanation": "The factors get multiplied."
+    },
+    {
+      "id": "big-stretch",
+      "type": "command",
+      "prompt": "$`A`$ has 4 rows and 4 columns, and $`\\det A = 3`$. What's $`\\det(2A)`$?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "intermediate",
+      "explanation": "$`2^4 \\cdot 3`$"
+    },
+    {
+      "id": "big-cancel",
+      "type": "command",
+      "prompt": "$`\\det A = 8`$ and $`\\det B = 5`$. What's $`\\det(A^{-1}BA)`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{8} \\cdot 5 \\cdot 8`$"
+    },
+    {
+      "id": "big-triangle",
+      "type": "command",
+      "prompt": "A triangle has the corners $`(1, 1)`$, $`(5, 2)`$ and $`(3, 7)`$. What's its area?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "How much larger?",
+      "difficulty": "intermediate",
+      "explanation": "From $`(1, 1)`$, the sides are $`(4, 1)`$ and $`(2, 6)`$. Half of $`4 \\cdot 6 - 2 \\cdot 1`$."
+    },
+    {
+      "id": "det-stairs",
+      "type": "command",
+      "prompt": "$`\\det \\begin{bmatrix}5 & 9 & 1 \\\\ 0 & 2 & 8 \\\\ 0 & 0 & -1\\end{bmatrix}`$",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Determinants by elimination",
+      "difficulty": "entry",
+      "explanation": "It's a triangle, so multiply the diagonal."
+    },
+    {
+      "id": "det-moves",
+      "type": "command",
+      "prompt": "$`\\det A = 6`$. You swap two rows, and then multiply one row by 4. What's the determinant now?",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Determinants by elimination",
+      "difficulty": "entry",
+      "explanation": "The swap changes the sign, and the 4 comes in as a factor."
+    },
+    {
+      "id": "det-add",
+      "type": "command",
+      "prompt": "$`\\det A = 6`$. You add 100 times row 2 to row 3. What's the determinant now?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Determinants by elimination",
+      "difficulty": "entry",
+      "explanation": "That's a shear, so the volume stays the same."
+    },
+    {
+      "id": "det-four",
+      "type": "command",
+      "prompt": "$`\\det \\begin{bmatrix}1 & 1 & 0 & 2 \\\\ 2 & 3 & 1 & 4 \\\\ 0 & 1 & 3 & 1 \\\\ 1 & 1 & 2 & 5\\end{bmatrix}`$",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Determinants by elimination",
+      "difficulty": "advanced",
+      "explanation": "Eliminate down to a triangle with 1, 1, 2 and 2 on the diagonal."
+    },
+    {
+      "id": "det-equal",
+      "type": "command",
+      "prompt": "$`\\det \\begin{bmatrix}7 & 1 & 7 \\\\ 2 & 5 & 2 \\\\ 9 & 4 & 9\\end{bmatrix}`$",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Determinants by elimination",
+      "difficulty": "intermediate",
+      "explanation": "The first and the last column are the same."
+    },
+    {
+      "id": "slide-write",
+      "type": "command",
+      "prompt": "Points are written as $`(x, y, 1)`$. Which matrix slides by $`(-3, 4)`$? Write it row by row, as [[a, b, c], [d, e, f], [g, h, i]].",
+      "accept": [
+        "[[1, 0, -3], [0, 1, 4], [0, 0, 1]]"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "Write the slide into the last column of the identity."
+    },
+    {
+      "id": "slide-use",
+      "type": "command",
+      "prompt": "Where does $`\\begin{bmatrix}0 & -1 & 5 \\\\ 1 & 0 & 2 \\\\ 0 & 0 & 1\\end{bmatrix}`$ send the point $`(3, 1)`$?",
+      "accept": [
+        "(4, 5)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "The turn gives $`(-1, 3)`$, and the last column slides it by $`(5, 2)`$."
+    },
+    {
+      "id": "slide-hub",
+      "type": "command",
+      "prompt": "You turn $`(7, 3)`$ by 90° to the left, around the point $`(4, 1)`$. Where does it go?",
+      "accept": [
+        "(2, 4)"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "intermediate",
+      "explanation": "From the center it's $`(3, 2)`$. Turned, that's $`(-2, 3)`$."
+    },
+    {
+      "id": "slide-way",
+      "type": "command",
+      "prompt": "Points get a 1 as their last number. Which number do directions get, so that they never slide?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Slides",
+      "difficulty": "entry",
+      "explanation": "Then the last column is multiplied by 0."
+    },
+    {
+      "id": "screen-turn",
+      "type": "command",
+      "prompt": "Turn $`(3, -1, 8)`$ by 90° around the z-axis.",
+      "accept": [
+        "(1, 3, 8)"
+      ],
+      "match": "math",
+      "category": "Onto the screen",
+      "difficulty": "entry",
+      "explanation": "$`z`$ stays, and $`(x, y)`$ goes to $`(-y, x)`$."
+    },
+    {
+      "id": "screen-ray",
+      "type": "command",
+      "prompt": "Your eye is at the origin and looks along the z-axis. The screen is at the distance 3. Where does $`(10, -4, 6)`$ appear on it?",
+      "accept": [
+        "(5, -2)"
+      ],
+      "match": "math",
+      "category": "Onto the screen",
+      "difficulty": "intermediate",
+      "explanation": "Everything shrinks by the factor $`\\frac{3}{6}`$."
+    },
+    {
+      "id": "screen-small",
+      "type": "command",
+      "prompt": "A tower looks 6 cm tall on the screen. You walk until you're three times as far away. How many cm tall does it look now?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Onto the screen",
+      "difficulty": "entry",
+      "explanation": "You divide by the distance."
+    },
+    {
+      "id": "screen-last",
+      "type": "command",
+      "prompt": "Which point in space does $`(10, 15, -5, 5)`$ stand for?",
+      "accept": [
+        "(2, 3, -1)"
+      ],
+      "match": "math",
+      "category": "Onto the screen",
+      "difficulty": "intermediate",
+      "explanation": "Divide by the last number."
+    },
+    {
+      "id": "net-common",
+      "type": "command",
+      "prompt": "Who's friends with whom: $`A = \\begin{bmatrix}0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0\\end{bmatrix}`$. How many friends do 2 and 3 have in common?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Networks",
+      "difficulty": "entry",
+      "explanation": "Row 2 times column 3. Only person 1 is a friend of both."
+    },
+    {
+      "id": "net-round",
+      "type": "command",
+      "prompt": "Who's friends with whom: $`A = \\begin{bmatrix}0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0\\end{bmatrix}`$. The diagonal of $`A^3`$ adds up to 6. How many triangles are there?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Networks",
+      "difficulty": "intermediate",
+      "explanation": "Each triangle is counted 6 times: 3 corners to start, and 2 directions."
+    },
+    {
+      "id": "net-ways",
+      "type": "command",
+      "prompt": "$`M = \\begin{bmatrix}0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0\\end{bmatrix}`$ shows the one-way flights. In how many ways can you get from 1 to 2 with exactly three flights?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Networks",
+      "difficulty": "intermediate",
+      "explanation": "It's the entry of $`M^3`$ in row 1 and column 2: 1, 2, 1, 2 and 1, 2, 3, 2."
+    },
+    {
+      "id": "make-left",
+      "type": "command",
+      "prompt": "Two factories use up $`A\\vec{x}`$ with $`A = \\begin{bmatrix}0.1 & 0.2 \\\\ 0.3 & 0.1\\end{bmatrix}`$. They make $`\\vec{x} = (100, 200)`$. What's left? Write (first, second).",
+      "accept": [
+        "(50, 150)"
+      ],
+      "match": "math",
+      "category": "Factories",
+      "difficulty": "entry",
+      "explanation": "They use up $`(50, 50)`$."
+    },
+    {
+      "id": "make-one",
+      "type": "command",
+      "prompt": "To make 1 unit of steel, a factory uses up 0.25 units of its own steel. How much does it have to make, so that 90 units are left?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Factories",
+      "difficulty": "intermediate",
+      "explanation": "$`90 \\div 0.75`$"
+    },
+    {
+      "id": "make-both",
+      "type": "command",
+      "prompt": "With $`A = \\begin{bmatrix}0 & 0.5 \\\\ 0.2 & 0\\end{bmatrix}`$, how much has to be made, so that $`(30, 12)`$ is left?",
+      "accept": [
+        "(40, 20)"
+      ],
+      "match": "math",
+      "category": "Factories",
+      "difficulty": "advanced",
+      "explanation": "Solve $`x - 0.5y = 30`$ and $`-0.2x + y = 12`$."
+    },
+    {
+      "id": "layer-bend",
+      "type": "command",
+      "prompt": "A layer turns every negative number into 0. What does it make of $`(-2, 0, 7)`$?",
+      "accept": [
+        "(0, 0, 7)"
+      ],
+      "match": "math",
+      "category": "Layers",
+      "difficulty": "entry",
+      "explanation": "7 stays, and 0 is 0 anyway."
+    },
+    {
+      "id": "layer-all",
+      "type": "command",
+      "prompt": "A layer multiplies by $`\\begin{bmatrix}1 & -2 \\\\ 3 & 1\\end{bmatrix}`$, adds $`(1, -4)`$, and turns negative numbers into 0. What does it make of $`(2, 1)`$?",
+      "accept": [
+        "(1, 3)"
+      ],
+      "match": "math",
+      "category": "Layers",
+      "difficulty": "intermediate",
+      "explanation": "$`(0, 7) + (1, -4)`$, and nothing is negative."
+    },
+    {
+      "id": "layer-count",
+      "type": "command",
+      "prompt": "A layer takes 50 numbers and returns 10. How many numbers can it learn, weights and shifts together?",
+      "accept": [
+        "510"
+      ],
+      "match": "math",
+      "category": "Layers",
+      "difficulty": "intermediate",
+      "explanation": "$`50 \\cdot 10`$ weights and 10 shifts"
+    }
+  ]
+}
