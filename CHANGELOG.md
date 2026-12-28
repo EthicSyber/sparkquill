@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.68.0] - 2026-12-28
+
+### Added
+
+- **Discrete math, unit 3: counting.** 16 lessons, DM32 to DM47: multiply or add, count the rest, everybody in a row, divide by the doubles, choose a few, the sum of two, count it twice, stars and bars, more pigeons than holes, everybody gets the wrong hat, no box stays empty, split a number, one step back, jump to step n, powers that count, and brackets that match.
+- **Counting**, a deck of 69 questions with typed answers, 64 more questions in the discrete math lesson quiz, and 17 achievements.
+- **Endless counting**: 36 kinds of questions with new numbers on every run, on the site and with `sparkquill generate counting`.
+- **New math tools for counting**: `choices` and `orders` list them all, `multichoose` counts choices with repeats, `pigeonhole` says what's certain, `derange` counts orders with nothing in its place, `stirling`, `bell` and `surjections` count groups and full boxes, `partitions` splits a number, `catalan` counts brackets that match, `change` counts the ways to pay, `unroll` follows a rule step by step, and `recur` finds its formula.
+
 ## [2.67.0] - 2026-12-28
 
 ### Added
@@ -3028,7 +3037,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...HEAD
+[2.68.0]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...v2.68.0
 [2.67.0]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...v2.65.0

@@ -11028,6 +11028,427 @@ function setCountable(rng) {
   return { prompt: `Which of these sets is ${word}?`, right: rng.pick(one), wrong: rng.shuffled(three).slice(0, 3), why };
 }
 
+/** A counting question. A wrong answer that isn't above 0 is left out. */
+const sure = (ask, right, wrong, why) =>
+  length(
+    ask,
+    right,
+    without(wrong, right).filter((w) => w > 0),
+    why,
+  );
+const productText = (values) => values.join(` ${DOT} `);
+const overText = (top, bottom) => `\\frac{${top}}{${bottom}}`;
+const chooseText = (n, k) => `\\binom{${n}}{${k}}`;
+/** The k whole numbers from n down. */
+const countDown = (n, k) => upTo(k, (i) => n - i);
+const perm = (n, k) => product(countDown(n, k));
+
+function cntMenu(rng) {
+  const [a, b, c] = [rng.int(2, 6), rng.int(3, 8), rng.int(2, 5)];
+  const right = a * b * c;
+  const ask = `A menu has ${a} starters, ${b} main dishes and ${c} desserts. How many meals with one of each can you put together?`;
+  return sure(ask, right, [a + b + c, a * b + c, a * b, right * 2], `One step after the other, so multiply: ${f(`${productText([a, b, c])} = ${right}`)}.`);
+}
+
+function cntShelf(rng) {
+  const [a, b, both] = [rng.int(5, 20), rng.int(4, 15), rng.int(0, 1)];
+  const ask = `A shelf has ${a} novels and ${b} comics. `;
+  if (both) {
+    const why = `"And" multiplies: ${f(`${a} ${DOT} ${b} = ${a * b}`)}.`;
+    return sure(`${ask}You take one novel and one comic. How many ways are there?`, a * b, [a + b, a * b - 1, 2 * a * b, a * (b - 1)], why);
+  }
+  return sure(`${ask}You take one book. How many ways are there?`, a + b, [a * b, a + b - 1, 2 * (a + b), a], `"Or" adds: ${f(`${a} + ${b} = ${a + b}`)}.`);
+}
+
+function cntCode(rng) {
+  const [size, n, twice] = [rng.int(4, 9), rng.int(3, 4), rng.int(0, 1)];
+  const [every, once] = [size ** n, perm(size, n)];
+  const ask = `A code has ${n} places, and each one is a digit from 1 to ${size}.`;
+  if (twice) {
+    const why = `There are ${size} choices for each place: ${f(`${size}^${n} = ${every}`)}.`;
+    return sure(`${ask} How many codes are there?`, every, [once, size * n, n ** size, size ** (n - 1)], why);
+  }
+  const why = `There's one choice less for each place: ${f(`${productText(countDown(size, n))} = ${once}`)}.`;
+  return sure(`${ask} No digit comes twice. How many codes are there?`, once, [every, size * n, choose(size, n), once * 2], why);
+}
+
+function cntRoads(rng) {
+  const [a, b, c] = [rng.int(2, 7), rng.int(2, 7), rng.int(1, 5)];
+  const right = a * b + c;
+  const straight = c === 1 ? 'is 1 road' : `are ${c} roads`;
+  const ask = `There are ${a} roads from Ash to Birch and ${b} from Birch to Cedar. There ${straight} straight from Ash to Cedar. In how many ways can you get from Ash to Cedar, without going back?`;
+  return sure(ask, right, [a + b + c, a * b * c, a * b, a * (b + c)], `Through Birch or straight: ${f(`${a} ${DOT} ${b} + ${c} = ${right}`)}.`);
+}
+
+function cntRest(rng) {
+  const [size, n] = [rng.int(4, 10), rng.int(2, 4)];
+  const last = size - 1;
+  const digit = rng.int(0, last);
+  const [every, none] = [size ** n, last ** n];
+  const ask = `A code has ${n} places, and each one is a digit from 0 to ${last}. How many codes have at least one ${digit}?`;
+  const why = `Take the codes without it away from all of them: ${f(`${size}^${n} - ${last}^${n} = ${every} - ${none}`)}.`;
+  return sure(ask, every - none, [none, n * size ** (n - 1), n * last ** (n - 1), every - none - 1], why);
+}
+
+function cntApart(rng) {
+  const n = rng.int(4, 7);
+  const [every, beside] = [factorial(n), 2 * factorial(n - 1)];
+  const ask = `${n} people stand in a row, and two of them don't want to stand side by side. In how many ways can they stand?`;
+  const why = `Glue the two together to count the bad rows: ${f(`${n}! - 2 ${DOT} ${n - 1}! = ${every} - ${beside}`)}.`;
+  return sure(ask, every - beside, [every, beside, every - beside / 2, every - 2], why);
+}
+
+function cntOrder(rng) {
+  const n = rng.int(3, 8);
+  const right = factorial(n);
+  const thing = rng.pick(['songs', 'books', 'photos', 'flags', 'cards']);
+  const why = `${f(`${n}! = ${productText(countDown(n, n))} = ${right}`)}.`;
+  return sure(`In how many orders can you put ${n} different ${thing}?`, right, [n * n, (n * (n + 1)) / 2, right / n, 2 ** n], why);
+}
+
+function cntPodium(rng) {
+  const [n, k] = [rng.int(6, 12), rng.int(2, 3)];
+  const right = perm(n, k);
+  const jobs = k === 2 ? 'a chair and a deputy' : 'a chair, a deputy and a treasurer';
+  const ask = `A club with ${n} members needs ${jobs}, all of them different people. How many ways are there?`;
+  const why = `There's one choice less for each job: ${f(`${productText(countDown(n, k))} = ${right}`)}.`;
+  return sure(ask, right, [n ** k, choose(n, k), n * k, right / (n - k + 1)], why);
+}
+
+function cntGlue(rng) {
+  const [a, b] = [rng.int(2, 4), rng.int(2, 4)];
+  const right = factorial(a) * factorial(b + 1);
+  const ask = `${a} cats and ${b} dogs stand in a row, and all the cats stand together. How many ways are there?`;
+  const why = `The cats are one block with ${f(`${a}!`)} orders inside, and with the dogs there are ${b + 1} things in a row: ${f(`${a}! ${DOT} ${b + 1}! = ${right}`)}.`;
+  return sure(ask, right, [factorial(a + b), factorial(a) * factorial(b), factorial(b + 1), 2 * right], why);
+}
+
+function cntGaps(rng) {
+  const b = rng.int(2, 5);
+  const a = rng.int(2, Math.min(3, b + 1));
+  const [dogs, gaps] = [factorial(b), perm(b + 1, a)];
+  const ask = `${a} cats and ${b} dogs stand in a row, and no two cats stand side by side. How many ways are there?`;
+  const chosen = f(`${productText(countDown(b + 1, a))} = ${gaps}`);
+  const why = `The dogs have ${f(`${b}! = ${dogs}`)} orders and make ${b + 1} gaps. The cats choose gaps: ${chosen}. Multiply.`;
+  const every = factorial(a + b);
+  return sure(ask, dogs * gaps, [every, dogs * choose(b + 1, a), dogs * factorial(a), every - factorial(a) * factorial(b + 1)], why);
+}
+
+const COUNT_WORDS =
+  'BOOK KAYAK BANANA PEPPER COFFEE LETTER CHEESE TATTOO BALLOON SUCCESS BUBBLE PUZZLE TOMATO COCOA RADAR EERIE MUMMY BAMBOO POPPY APPLE ROTOR CANAL HAMMER KITTEN'.split(
+    ' ',
+  );
+
+function cntWord(rng) {
+  const word = rng.pick(COUNT_WORDS);
+  const n = word.length;
+  const kinds = [...new Set(word)];
+  const sizes = kinds.map((c) => word.split(c).length - 1).filter((k) => k > 1);
+  const right = factorial(n) / product(sizes.map(factorial));
+  const over = overText(`${n}!`, productText(sizes.map((k) => `${k}!`)));
+  const wrong = [factorial(n), div(factorial(n), total(sizes)), right * 2, div(right, 2), factorial(kinds.length)];
+  const ask = `How many different words can you make from the letters of ${word}? They don't have to mean anything.`;
+  return sure(ask, right, wrong, `Divide by the orders of the equal letters: ${f(`${over} = ${right}`)}.`);
+}
+
+function cntRound(rng) {
+  const [ring, n] = [rng.int(0, 1), rng.int(4, 8)];
+  const seats = factorial(n - 1);
+  const over = overText(`${n}!`, ring ? `${n} ${DOT} 2` : n);
+  if (ring) {
+    const ask = `${n} different beads are on a ring, and you can turn the ring over. How many different rings are there?`;
+    const why = `Turning gives ${n} equal ones and the mirror doubles that: ${f(`${over} = ${seats / 2}`)}.`;
+    return sure(ask, seats / 2, [seats, factorial(n), factorial(n) / 2, div(seats, 4)], why);
+  }
+  const ask = `${n} people sit down at a round table. Only who sits next to whom on which side counts. How many ways are there?`;
+  const why = `All ${n} turns of the table are the same: ${f(`${over} = ${n - 1}! = ${seats}`)}.`;
+  return sure(ask, seats, [factorial(n), seats / 2, n * n, factorial(n - 2)], why);
+}
+
+function cntPartners(rng) {
+  const n = rng.int(2, 5);
+  const odd = upTo(n, (i) => 2 * (n - i) - 1);
+  const right = product(odd);
+  const why = `The first one has ${2 * n - 1} possible partners, the next one that's left has two less, and so on: ${f(`${productText(odd)} = ${right}`)}.`;
+  const wrong = [choose(2 * n, 2), factorial(2 * n) / 2 ** n, factorial(n), right * 2, right + n];
+  return sure(`In how many ways can you split ${2 * n} people into ${n} pairs?`, right, wrong, why);
+}
+
+function cntTeam(rng) {
+  const n = rng.int(5, 12);
+  const k = rng.int(2, Math.min(4, n - 2));
+  const right = choose(n, k);
+  const over = overText(productText(countDown(n, k)), productText(countDown(k, k)));
+  const why = `${f(`${chooseText(n, k)} = ${over} = ${right}`)}.`;
+  return sure(`How many teams of ${k} can you choose from ${n} people?`, right, [perm(n, k), n * k, choose(n, k - 1), choose(n - 1, k)], why);
+}
+
+function cntOnes(rng) {
+  const n = rng.int(5, 10);
+  const k = rng.int(2, n - 2);
+  const right = choose(n, k);
+  const why = `Choose the places for the ones: ${f(`${chooseText(n, k)} = ${right}`)}.`;
+  const wrong = [2 ** n, n * k, 2 ** k, choose(n, k - 1), choose(n - 1, k)];
+  return sure(`How many rows of ${n} digits, each 0 or 1, have exactly ${k} ones?`, right, wrong, why);
+}
+
+function cntCity(rng) {
+  const [a, b] = [rng.int(3, 6), rng.int(2, 4)];
+  const every = choose(a + b, b);
+  const ask = `You go ${a} blocks to the right and ${b} blocks up, and never back.`;
+  if (rng.int(0, 1)) {
+    const why = `A way is a word with ${a} R and ${b} U: ${f(`${chooseText(a + b, b)} = ${every}`)}.`;
+    return sure(`${ask} How many ways are there?`, every, [a * b, 2 ** (a + b), choose(a + b, b - 1), every - 1, (a + 1) * (b + 1)], why);
+  }
+  const [c, d] = [rng.int(1, a - 1), rng.int(1, b - 1)];
+  const [first, then] = [choose(c + d, d), choose(a + b - c - d, b - d)];
+  const right = first * then;
+  const line = `${chooseText(c + d, d)} ${DOT} ${chooseText(a + b - c - d, b - d)} = ${first} ${DOT} ${then} = ${right}`;
+  const wrong = [every, first + then, every - right, first * every];
+  return sure(
+    `${ask} You have to pass the corner that's ${c} to the right and ${d} up. How many ways are there?`,
+    right,
+    wrong,
+    `To the corner and then on: ${f(line)}.`,
+  );
+}
+
+function cntCommittee(rng) {
+  const [a, b] = [rng.int(4, 8), rng.int(4, 8)];
+  const [i, j] = [rng.int(1, 3), rng.int(1, 3)];
+  const [one, two] = [choose(a, i), choose(b, j)];
+  const why = `Two steps, so multiply: ${f(`${chooseText(a, i)} ${DOT} ${chooseText(b, j)} = ${one} ${DOT} ${two} = ${one * two}`)}.`;
+  const wrong = [one + two, choose(a + b, i + j), perm(a, i) * perm(b, j), i * a * j * b];
+  return sure(`You choose ${i} of ${a} women and ${j} of ${b} men for a team. How many teams are there?`, one * two, wrong, why);
+}
+
+function cntOneTeacher(rng) {
+  const [a, b, k] = [rng.int(2, 5), rng.int(4, 7), rng.int(2, 3)];
+  const [every, none] = [choose(a + b, k), choose(b, k)];
+  const why = `Take the teams with no teacher away: ${f(`${chooseText(a + b, k)} - ${chooseText(b, k)} = ${every} - ${none}`)}.`;
+  const wrong = [a * choose(a + b - 1, k - 1), every, none, a * choose(b, k - 1)];
+  return sure(`A team of ${k} is chosen from ${a} teachers and ${b} students. How many teams have at least one teacher?`, every - none, wrong, why);
+}
+
+function cntTwoAbove(rng) {
+  const n = rng.int(6, 12);
+  const k = rng.int(1, n - 2);
+  const [a, b] = [choose(n, k), choose(n, k + 1)];
+  const ask = `${f(`${chooseText(n, k)} = ${a}`)} and ${f(`${chooseText(n, k + 1)} = ${b}`)}. What is ${f(chooseText(n + 1, k + 1))}?`;
+  const why = `Each number in the triangle is the sum of the two above it: ${f(`${a} + ${b} = ${a + b}`)}.`;
+  return sure(ask, a + b, [a * b, abs(a - b), 2 * b, 2 * a, a + b + 1], why);
+}
+
+function cntFront(rng) {
+  const [c, n] = [rng.int(1, 4), rng.int(4, 7)];
+  const k = rng.int(1, n - 1);
+  const some = choose(n, k);
+  const right = some * c ** (n - k);
+  const why = `Take the x from ${k} of the ${n} brackets, and the ${c} from the others: ${f(`${chooseText(n, k)} ${DOT} ${c}^${n - k} = ${right}`)}.`;
+  const ask = `Which number stands in front of ${f(k === 1 ? 'x' : `x^${k}`)} in ${f(`(x + ${c})^${n}`)}?`;
+  return sure(ask, right, [some, some * c, some * c ** k, c ** (n - k), right + some], why);
+}
+
+function cntShakes(rng) {
+  let [n, each] = [rng.int(5, 14), rng.int(2, 4)]; // prettier-ignore
+  if ((n * each) % 2) n += 1;
+  const sum = n * each;
+  const why = `The sum ${f(`${n} ${DOT} ${each} = ${sum}`)} counts each handshake twice.`;
+  const ask = `At a party with ${n} people, each one shook exactly ${each} hands. How many handshakes were there?`;
+  return sure(ask, sum / 2, [sum, choose(n, 2), sum - 1, n + each], why);
+}
+
+function cntScoops(rng) {
+  const [kinds, k] = [rng.int(3, 7), rng.int(2, 6)];
+  const right = choose(kinds + k - 1, k);
+  const ask = `A shop has ${kinds} kinds of donuts. How many different boxes of ${k} are there, if you may take a kind several times?`;
+  const why = `${k} stars and ${kinds - 1} bars: ${f(`${chooseText(kinds + k - 1, k)} = ${right}`)}.`;
+  return sure(ask, right, [kinds ** k, choose(kinds + k, k), kinds * k, k ** kinds, right + 1], why);
+}
+
+function cntEquation(rng) {
+  const [letters, least] = [rng.int(3, 4), rng.int(0, 1)];
+  const n = rng.int(5, 12);
+  const left = n - least * letters;
+  const right = choose(left + letters - 1, letters - 1);
+  const other = least ? choose(n + letters - 1, letters - 1) : choose(n - 1, letters - 1);
+  const why = `${left} stars and ${letters - 1} bars: ${f(`${chooseText(left + letters - 1, letters - 1)} = ${right}`)}.`;
+  const names = [...'xyzw'].slice(0, letters).join(' + ');
+  const ask = `How many solutions with whole numbers from ${least} up does ${f(`${names} = ${n}`)} have?`;
+  const wrong = [other, n < 6 ? letters ** n : n * letters, choose(n, letters), right + letters];
+  return sure(ask, right, wrong, least ? `First give 1 to each letter. Then ${why}` : why);
+}
+
+function cntSocks(rng) {
+  const [colors, same] = [rng.int(3, 8), rng.int(2, 4)];
+  const right = colors * (same - 1) + 1;
+  const ask = `A drawer has many socks in ${colors} colors. How many do you have to take without looking to be sure of ${same} with the same color?`;
+  const why = `In the worst case, you have ${same - 1} of each color, and that's ${colors * (same - 1)}. The next one decides it.`;
+  return sure(ask, right, [colors * same, right - 1, colors + same, same, colors + 1], why);
+}
+
+function cntFullest(rng) {
+  const [holes, things] = [rng.int(3, 12), rng.int(20, 100)];
+  const right = Math.ceil(things / holes);
+  const why = `With at most ${right - 1} in each box, there would be room for only ${holes * (right - 1)}.`;
+  const ask = `${things} letters go into ${holes} boxes. How many letters does the fullest box have at least?`;
+  return sure(ask, right, [div(things, holes), right + 1, right - 1, things - holes, holes], why);
+}
+
+const WRONG_HATS = [1, 0, 1, 2, 9, 44, 265, 1854];
+
+function cntHats(rng) {
+  const n = rng.int(4, 7);
+  const k = rng.int(0, 2);
+  const [some, rest] = [choose(n, k), WRONG_HATS[n - k]];
+  const right = some * rest;
+  const words = ['nobody gets', 'exactly one person gets', 'exactly two people get'][k];
+  const both = f(`${some} ${DOT} D_${n - k} = ${some} ${DOT} ${rest} = ${right}`);
+  const why = k ? `Choose who is right in ${some} ways, and all the others are wrong: ${both}.` : `There are ${f(`D_${n} = ${rest}`)} such orders.`;
+  const wrong = [factorial(n) - right, some * factorial(n - k), WRONG_HATS[n - 1], factorial(n - 1), rest];
+  return sure(`${n} people take their hats back without looking. In how many ways does it happen that ${words} the right hat?`, right, wrong, why);
+}
+
+const ontoCount = (n, k) => total(upTo(k + 1, (j) => (j % 2 ? -1 : 1) * choose(k, j) * (k - j) ** n));
+
+function cntNobodyEmpty(rng) {
+  const k = rng.int(2, 4);
+  const n = rng.int(k + 1, 6);
+  const right = ontoCount(n, k);
+  const why = `Take away the ways that miss one child, and put back what you took away twice. It's ${f(right)} of the ${f(`${k}^${n} = ${k ** n}`)} ways.`;
+  const ask = `${n} different toys go to ${k} children, and each child gets at least one. How many ways are there?`;
+  return sure(ask, right, [k ** n, right / factorial(k), k ** n - k, perm(n, k), n ** k], why);
+}
+
+function cntGroups(rng) {
+  const [n, most] = [rng.int(4, 8), rng.int(2, 4)];
+  const k = Math.min(most, n - 1);
+  const [joins, alone] = [k, k - 1].map((j) => ontoCount(n - 1, j) / factorial(j));
+  const right = k * joins + alone;
+  const before = `${n - 1} people can split into ${k - 1} group${plural(k - 1)} in ${alone} way${plural(alone)}, and into ${k} groups in ${joins} way${plural(joins)}.`;
+  const why = `The last person is alone, or joins one of the ${k} groups: ${f(`${alone} + ${k} ${DOT} ${joins} = ${right}`)}.`;
+  const wrong = [joins + alone, k * (joins + alone), joins + k * alone, k * joins];
+  return sure(`${before} In how many ways can ${n} people split into ${k} groups?`, right, wrong, why);
+}
+
+/** Ways to write n as a sum of k parts, in any order. */
+const splitCount = (n, k) => (n <= 0 || k <= 0 ? Number(n === 0 && k === 0) : splitCount(n - 1, k - 1) + splitCount(n - k, k));
+
+function cntSums(rng) {
+  const [kind, n] = [rng.int(0, 2), rng.int(5, 9)];
+  const unordered = total(range(1, n).map((k) => splitCount(n, k)));
+  const start = `In how many ways can you write ${n} as a sum of`;
+  if (kind === 0) {
+    const right = 2 ** (n - 1);
+    const ask = `${start} whole numbers from 1 up, if the order counts? The number alone counts, too.`;
+    const why = `There are ${n - 1} gaps between ${n} ones, and each one gets a plus or not: ${f(`2^{${n - 1}} = ${right}`)}.`;
+    return sure(ask, right, [unordered, 2 ** n, right - 1, n * n], why);
+  }
+  if (kind === 1) {
+    const k = rng.int(2, 4);
+    const right = choose(n - 1, k - 1);
+    const why = `Choose ${k - 1} of the ${n - 1} gaps for a plus: ${f(`${chooseText(n - 1, k - 1)} = ${right}`)}.`;
+    const wrong = [splitCount(n, k), choose(n, k), 2 ** (n - 1), choose(n + k - 1, k - 1)];
+    return sure(`${start} ${k} whole numbers from 1 up, if the order counts?`, right, wrong, why);
+  }
+  const k = rng.int(2, 3);
+  const right = splitCount(n, k);
+  const ask = `${start} ${k} whole numbers from 1 up, if the order doesn't count?`;
+  return sure(ask, right, [choose(n - 1, k - 1), unordered, right + 1, right + 2], 'Write the largest part first, and go through them one by one.');
+}
+
+const numbered = (c, x) => (c === 1 ? x : `${c}${x}`);
+
+function cntFollow(rng) {
+  const [p, q] = [rng.int(1, 3), rng.int(1, 3)];
+  const values = [rng.int(0, 3), rng.int(1, 4)];
+  while (values.length < 6) values.push(p * values.at(-1) + q * values.at(-2));
+  const rule = `a_n = ${numbered(p, 'a_{n-1}')} + ${numbered(q, 'a_{n-2}')}`;
+  const last = rng.int(4, 5);
+  const [before, earlier] = [values[last - 1], values[last - 2]];
+  const right = values[last];
+  const ask = `${f(rule)} with ${f(`a_0 = ${values[0]}`)} and ${f(`a_1 = ${values[1]}`)}. What is ${f(`a_${last}`)}?`;
+  const why = `Step by step: ${values.slice(0, last + 1).join(', ')}.`;
+  return sure(ask, right, [before, right + 1, p * earlier + q * before, before + earlier, right + p], why);
+}
+
+function cntStairs(rng) {
+  const steps = rng.pick([[1, 2], [1, 3], [1, 2, 3], [2, 3], [1, 4]]); // prettier-ignore
+  const n = rng.int(5, 9);
+  const some = [1];
+  for (let i = 1; i <= n; i += 1) some.push(total(steps.filter((s) => s <= i).map((s) => some[i - s])));
+  const words = steps.length === 2 ? steps.join(' or ') : '1, 2 or 3';
+  const ask = `You go up ${n} stairs. With each step, you take ${words} of them. How many ways are there?`;
+  const why = `Look at the last step: the ways to stair n are the sum of the ways ${steps.join(' and ')} stairs before. That gives ${some.slice(1).join(', ')}.`;
+  return sure(ask, some[n], [some[n - 1], some[n] + 1, 2 ** (n - 1), n, some[n] + some[n - 1]], why);
+}
+
+function cntFormula(rng) {
+  const r = rng.int(2, 6);
+  const s = rng.int(1, r - 1);
+  const [a, b] = [rng.int(1, 3), rng.int(1, 3)];
+  const part = (c, x) => (x === 1 ? String(c) : `${c === 1 ? '' : `${c} ${DOT} `}${x}^n`);
+  const shown = (c, d, x, y) => `${part(c, x)} + ${part(d, y)}`;
+  const right = shown(a, b, r, s);
+  const wrong = without([shown(b, a, r, s), shown(a, b, r + 1, s), shown(a + 1, b, r, s), shown(a, b + 1, r, s)], right);
+  const [p, q] = [r + s, r * s];
+  const start = `${f(`a_0 = ${a + b}`)} and ${f(`a_1 = ${a * r + b * s}`)}`;
+  return {
+    prompt: `${f(`a_n = ${p}a_{n-1} - ${q}a_{n-2}`)} with ${start}. What's the formula for ${f('a_n')}?`,
+    right: f(right),
+    accept: [right.replaceAll(DOT, '*')],
+    match: 'math',
+    wrong: wrong.slice(0, 3).map(f),
+    why: `${f(`x^2 = ${p}x - ${q}`)} has the solutions ${r} and ${s}. The start gives the numbers in front.`,
+  };
+}
+
+function cntGrowth(rng) {
+  const r = rng.int(2, 9);
+  const s = rng.pick(range(-r + 1, r - 1).filter((v) => v));
+  const [p, q] = [r + s, -r * s];
+  const middle = `${numbered(p, 'a_{n-1}')} `;
+  const rule = `${middle}${q < 0 ? '- ' : '+ '}${numbered(abs(q), 'a_{n-2}')}`;
+  const why = `The solutions are ${f(r)} and ${f(s)}, because their sum is ${f(p)} and their product is ${f(r * s)}.`;
+  const ask = `What is the largest solution of the characteristic equation of ${f(`a_n = ${rule}`)}?`;
+  return sure(ask, r, [abs(s), r + 1, p, abs(q), r + 2], why);
+}
+
+function cntCoins(rng) {
+  const coins = rng.pick([[1, 2], [1, 2, 5], [1, 5, 10], [2, 5], [1, 3], [1, 2, 3], [2, 3], [1, 5], [1, 2, 4]]); // prettier-ignore
+  const amount = rng.int(6, 20);
+  const some = [1, ...upTo(amount, () => 0)];
+  for (const coin of coins) for (let i = coin; i <= amount; i += 1) some[i] += some[i - coin];
+  const right = some[amount];
+  const last = coins.at(-1);
+  const ask = `In how many ways can you pay ${amount} with coins of ${coins.slice(0, -1).join(', ')} and ${last}? The order doesn't count.`;
+  const why = `Go through the number of coins of ${last}, and count what's possible for the rest.`;
+  return sure(ask, right, [right + 1, right - 1, div(amount, last), right * 2, amount], why);
+}
+
+function cntBowl(rng) {
+  const [a, b] = [rng.int(2, 5), rng.int(2, 5)];
+  const k = rng.int(2, a + b - 1);
+  const right = range(0, a).filter((i) => k - i >= 0 && k - i <= b).length;
+  const bracket = (m) => `(1 + x${range(2, m).map((i) => ` + x^${i}`).join('')})`; // prettier-ignore
+  const ask = `Which number stands in front of ${f(`x^${k}`)} in ${f(bracket(a) + bracket(b))}?`;
+  return sure(ask, right, [k, k + 1, right + 1, right - 1, a * b], `Count the ways to reach the exponent ${k} with one power from each bracket.`);
+}
+
+const CATALAN = [1, 1, 2, 5, 14, 42, 132, 429];
+
+function cntMatch(rng) {
+  const [n, kind] = [rng.int(2, 6), rng.int(0, 2)];
+  const right = CATALAN[n];
+  const ask = [
+    `In how many ways can you write ${n} pairs of brackets so that they match?`,
+    `In how many ways can you cut a polygon with ${n + 2} corners into triangles, without cuts that cross?`,
+    `In how many ways can you put brackets into a product of ${n + 1} factors, without changing their order?`,
+  ][kind];
+  const why = `It's the Catalan number ${f(`C_${n} = ${overText(1, n + 1)}${chooseText(2 * n, n)} = ${right}`)}.`;
+  return sure(ask, right, [CATALAN[n - 1], choose(2 * n, n), CATALAN[n + 1], 2 ** n, right + n], why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -12023,6 +12444,42 @@ export const KINDS = Object.freeze({
   'set-list': kind('sets', 'Endless sets', 'intermediate', setList),
   'set-diagonal': kind('sets', 'Endless sets', 'advanced', setDiagonal),
   'set-countable': kind('sets', 'Endless sets', 'intermediate', setCountable, false),
+  'cnt-menu': kind('counting', 'Multiply and add', 'entry', cntMenu),
+  'cnt-shelf': kind('counting', 'Multiply and add', 'entry', cntShelf),
+  'cnt-code': kind('counting', 'Multiply and add', 'entry', cntCode),
+  'cnt-roads': kind('counting', 'Multiply and add', 'entry', cntRoads),
+  'cnt-rest': kind('counting', 'Multiply and add', 'intermediate', cntRest),
+  'cnt-apart': kind('counting', 'Multiply and add', 'intermediate', cntApart),
+  'cnt-order': kind('counting', 'Orders and doubles', 'entry', cntOrder),
+  'cnt-podium': kind('counting', 'Orders and doubles', 'entry', cntPodium),
+  'cnt-glue': kind('counting', 'Orders and doubles', 'intermediate', cntGlue),
+  'cnt-gaps': kind('counting', 'Orders and doubles', 'advanced', cntGaps),
+  'cnt-word': kind('counting', 'Orders and doubles', 'intermediate', cntWord),
+  'cnt-round': kind('counting', 'Orders and doubles', 'intermediate', cntRound),
+  'cnt-partners': kind('counting', 'Orders and doubles', 'intermediate', cntPartners),
+  'cnt-team': kind('counting', 'Choices', 'entry', cntTeam),
+  'cnt-ones': kind('counting', 'Choices', 'entry', cntOnes),
+  'cnt-city': kind('counting', 'Choices', 'intermediate', cntCity),
+  'cnt-committee': kind('counting', 'Choices', 'intermediate', cntCommittee),
+  'cnt-one-teacher': kind('counting', 'Choices', 'intermediate', cntOneTeacher),
+  'cnt-two-above': kind('counting', 'Choices', 'entry', cntTwoAbove),
+  'cnt-front': kind('counting', 'Choices', 'intermediate', cntFront),
+  'cnt-shakes': kind('counting', 'Choices', 'entry', cntShakes),
+  'cnt-scoops': kind('counting', 'Choices', 'intermediate', cntScoops),
+  'cnt-equation': kind('counting', 'Choices', 'intermediate', cntEquation),
+  'cnt-socks': kind('counting', 'Boxes and pigeons', 'entry', cntSocks),
+  'cnt-fullest': kind('counting', 'Boxes and pigeons', 'entry', cntFullest),
+  'cnt-hats': kind('counting', 'Boxes and pigeons', 'advanced', cntHats),
+  'cnt-nobody-empty': kind('counting', 'Boxes and pigeons', 'advanced', cntNobodyEmpty),
+  'cnt-groups': kind('counting', 'Boxes and pigeons', 'intermediate', cntGroups),
+  'cnt-sums': kind('counting', 'Boxes and pigeons', 'intermediate', cntSums),
+  'cnt-follow': kind('counting', 'Rules and powers', 'entry', cntFollow),
+  'cnt-stairs': kind('counting', 'Rules and powers', 'intermediate', cntStairs),
+  'cnt-formula': kind('counting', 'Rules and powers', 'advanced', cntFormula),
+  'cnt-growth': kind('counting', 'Rules and powers', 'intermediate', cntGrowth),
+  'cnt-coins': kind('counting', 'Rules and powers', 'intermediate', cntCoins),
+  'cnt-bowl': kind('counting', 'Rules and powers', 'intermediate', cntBowl),
+  'cnt-match': kind('counting', 'Rules and powers', 'advanced', cntMatch),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

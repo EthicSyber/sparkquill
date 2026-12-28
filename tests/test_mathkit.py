@@ -2028,6 +2028,154 @@ def test_logic_tools_say_what_went_wrong(line, word):
         run(line)
 
 
+def check_counting(kind: str, q: dict, asked: dict | None) -> None:
+    """A counting question, checked by going through all the cases one by one."""
+    from itertools import combinations, combinations_with_replacement, permutations, product
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+
+    def rows(size: int, places: int):
+        return product(range(size), repeat=places)
+
+    def side_by_side(row, first) -> int:
+        return sum(a in first and b in first for a, b in zip(row, row[1:], strict=False))
+
+    def splits(members: list) -> list:
+        """All the ways to split the members into groups."""
+        if not members:
+            return [[]]
+        found = []
+        for split in splits(members[1:]):
+            found.append([[members[0]], *split])
+            found += [[*split[:i], [members[0], *split[i]], *split[i + 1:]] for i in range(len(split))]
+        return found
+
+    def sums(left: int, most: int) -> list:
+        return [()] if not left else [(k, *rest) for k in range(min(left, most), 0, -1) for rest in sums(left - k, k)]
+
+    def solve() -> int:
+        if kind == "cnt-menu":
+            return len(list(product(range(n[0]), range(n[1]), range(n[2]))))
+        if kind == "cnt-shelf":
+            return len(list(product(range(n[0]), range(n[1])))) if "one novel and one comic" in prompt else len([*range(n[0]), *range(n[1])])
+        if kind == "cnt-code":
+            return sum(len(set(row)) == n[0] or "twice" not in prompt for row in rows(n[2], n[0]))
+        if kind == "cnt-roads":
+            return len(list(product(range(n[0]), range(n[1])))) + n[2]
+        if kind == "cnt-rest":
+            return sum(n[3] in row for row in rows(n[2] + 1, n[0]))
+        if kind == "cnt-apart":
+            return sum(not side_by_side(row, {0, 1}) for row in permutations(range(n[0])))
+        if kind == "cnt-order":
+            return sum(1 for _ in permutations(range(n[0])))
+        if kind == "cnt-podium":
+            return sum(1 for _ in permutations(range(n[0]), 3 if "treasurer" in prompt else 2))
+        if kind in ("cnt-glue", "cnt-gaps"):
+            cats, want = set(range(n[0])), n[0] - 1 if kind == "cnt-glue" else 0
+            return sum(side_by_side(row, cats) == want for row in permutations(range(n[0] + n[1])))
+        if kind == "cnt-word":
+            letters, words = re.search(r"letters of ([A-Z]+)\?", prompt)[1], {""}
+            for _ in letters:
+                words = {w + c for w in words for c in letters if w.count(c) < letters.count(c)}
+            return len(words)
+        if kind == "cnt-round":
+            seen = set()
+            for row in permutations(range(1, n[0])):
+                row = (0, *row)
+                seen.add(min(row, (0, *row[:0:-1])) if "ring" in prompt else row)
+            return len(seen)
+        if kind == "cnt-partners":
+            def pair(people: tuple) -> int:
+                return 1 if not people else sum(pair(people[1:i] + people[i + 1:]) for i in range(1, len(people)))
+            return pair(tuple(range(n[0])))
+        if kind == "cnt-team":
+            return sum(1 for _ in combinations(range(n[1]), n[0]))
+        if kind == "cnt-ones":
+            return sum(sum(row) == n[3] for row in rows(2, n[0]))
+        if kind == "cnt-city":
+            (a, b), through = n[:2], tuple(n[2:]) or (0, 0)
+            ways = [row for row in rows(2, a + b) if sum(row) == b]
+            return sum(sum(row[:sum(through)]) == through[1] for row in ways)
+        if kind == "cnt-committee":
+            return sum(1 for _ in product(combinations(range(n[1]), n[0]), combinations(range(n[3]), n[2])))
+        if kind == "cnt-one-teacher":
+            return sum(min(team) < n[1] for team in combinations(range(n[1] + n[2]), n[0]))
+        if kind == "cnt-two-above":
+            top, under = map(int, re.search(r"What is .*binom\{(\d+)\}\{(\d+)\}", prompt).groups())
+            return sum(1 for _ in combinations(range(top), under))
+        if kind == "cnt-front":
+            power = int((re.search(r"x\^(\d+)", prompt) or [0, 1])[1])
+            c, times = map(int, re.search(r"\(x \+ (\d+)\)\^(\d+)", prompt).groups())
+            return sum(math.prod(c for take in row if not take) for row in rows(2, times) if sum(row) == power)
+        if kind == "cnt-shakes":
+            assert n[0] > n[1] and n[0] * n[1] % 2 == 0
+            return len({frozenset((i, (i + j) % n[0])) for i in range(n[0]) for j in range(1, n[1] // 2 + 1)}
+                       | ({frozenset((i, (i + n[0] // 2) % n[0])) for i in range(n[0])} if n[1] % 2 else set()))
+        if kind == "cnt-scoops":
+            return sum(1 for _ in combinations_with_replacement(range(n[0]), n[1]))
+        if kind == "cnt-equation":
+            letters = len(set(re.findall(r"[xyzw]", re.search(r"`(.+?)`", prompt)[1])))
+            return sum(sum(row) == n[1] and min(row) >= n[0] for row in rows(n[1] + 1, letters))
+        if kind == "cnt-socks":
+            most = max(sum(row) for row in rows(n[1], n[0])) if n[0] < 6 else n[0] * (n[1] - 1)
+            return most + 1
+        if kind == "cnt-fullest":
+            return next(k for k in range(1, n[0] + 1) if k * n[1] >= n[0])
+        if kind == "cnt-hats":
+            want = 0 if "nobody" in prompt else 1 if "one person" in prompt else 2
+            return sum(sum(i == v for i, v in enumerate(row)) == want for row in permutations(range(n[0])))
+        if kind == "cnt-nobody-empty":
+            return sum(len(set(row)) == n[1] for row in rows(n[1], n[0]))
+        if kind == "cnt-groups":
+            few, joins = [sum(len(split) == k for split in splits([*range(n[0])])) for k in (n[1], n[3])]
+            assert (few, joins) == (n[2], n[4]) and n[5:] == [n[0] + 1, n[3]], prompt
+            return sum(len(split) == n[6] for split in splits([*range(n[5])]))
+        if kind == "cnt-sums":
+            found = sums(n[0], n[0])
+            if "doesn't count" not in prompt:
+                found = [row for split in found for row in set(permutations(split))]
+            return sum("sum of whole" in prompt or len(row) == n[1] for row in found)
+        if kind == "cnt-follow":
+            back = re.search(r"= (\d*)a_\{n-1\} \+ (\d*)a_\{n-2\}", prompt)
+            p, r = (int(v or 1) for v in back.groups())
+            row = [int(v) for v in re.findall(r"a_[01] = (\d+)", prompt)]
+            last = int(re.search(r"What is \$`a_(\d)", prompt)[1])
+            while len(row) <= last:
+                row.append(p * row[-1] + r * row[-2])
+            return row[last]
+        if kind == "cnt-stairs":
+            return climb(n[0], n[1:])
+        if kind == "cnt-coins":
+            return sum(sum(k * c for k, c in zip(row, n[1:], strict=True)) == n[0] for row in product(*(range(n[0] // c + 1) for c in n[1:])))
+        if kind == "cnt-bowl":
+            power = int(re.search(r"x\^(\d+)`", prompt)[1])
+            a, b = (len(part.split("+")) for part in re.findall(r"\((1 [^)]*)\)", prompt))
+            return sum(i + j == power for i in range(a) for j in range(b))
+        if kind == "cnt-growth":
+            p, minus, r = re.search(r"= (\d*)a_\{n-1\} ([+-]) (\d*)a_\{n-2\}", prompt).groups()
+            p, r = int(p or 1), int(r or 1) * (-1 if minus == "-" else 1)
+            return max(x for x in range(-50, 51) if x * x == p * x + r)
+        assert kind == "cnt-match", kind
+        pairs = n[0] - (2 if "polygon" in prompt else 1 if "product" in prompt else 0)
+        return sum(sum(row) == pairs and all(2 * sum(row[:i]) >= i for i in range(2 * pairs)) for row in rows(2, 2 * pairs))
+
+    def climb(stairs: int, steps: list) -> int:
+        return 1 if not stairs else sum(climb(stairs - s, steps) for s in steps if s <= stairs)
+
+    if kind == "cnt-formula":
+        p, minus = (int(v) for v in re.search(r"= (\d+)a_\{n-1\} - (\d+)a", prompt).groups())
+        row = [int(v) for v in re.findall(r"a_[01] = (\d+)", prompt)]
+        while len(row) < 8:
+            row.append(p * row[-1] - minus * row[-2])
+        fits = [k for k, tex in choices.items() if all(eval(tex.replace(r"\cdot", "*").replace("^", "**"), {"n": i}) == v for i, v in enumerate(row))]
+        assert fits == [q["answer"]], (prompt, choices)
+        assert asked and all(eval(asked["accept"][0].replace("^", "**"), {"n": i}) == v for i, v in enumerate(row))
+        return
+    right = solve()
+    assert [k for k, tex in choices.items() if int(tex) == right] == [q["answer"]], (prompt, right, choices)
+    assert asked and int(asked["accept"][0]) == right, (asked, right)
+
+
 def check_sets(kind: str, q: dict, asked: dict | None) -> None:
     """A question about sets, functions or relations, checked with Python's own sets, or by going through all the cases."""
     from . import texsets as ts
@@ -2889,6 +3037,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("cnt-"):
+            check_counting(kind, q, asked)
             continue
         if kind.startswith("set-"):
             check_sets(kind, q, asked)

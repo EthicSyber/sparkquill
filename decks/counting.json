@@ -1,0 +1,839 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "counting",
+  "title": "Counting",
+  "description": "Codes, orders, teams and ways through a city, Pascal's triangle, stars and bars, pigeonholes, wrong hats, groups, sums, rules that go one step back, coins, and brackets that match. You type every answer, and it's compared as math.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "rule-train",
+      "type": "command",
+      "prompt": "A train ticket is for one of 8 cities, for first or second class, and for an adult, a child or a student. How many kinds of tickets are there?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "entry",
+      "explanation": "$`8 \\cdot 2 \\cdot 3`$"
+    },
+    {
+      "id": "rule-shelf",
+      "type": "command",
+      "prompt": "You have 9 German and 6 French books, and you lend **one** of them to a friend. How many choices do you have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "entry",
+      "explanation": "\"Or\" adds: $`9 + 6`$."
+    },
+    {
+      "id": "rule-flag",
+      "type": "command",
+      "prompt": "A flag has 3 stripes in a row, and there are 6 colors. Stripes side by side must have different colors. How many flags are there?",
+      "accept": [
+        "150"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot 5 \\cdot 5`$. The third stripe may look like the first one."
+    },
+    {
+      "id": "rule-even",
+      "type": "command",
+      "prompt": "How many **even** numbers with three different digits are there from 100 to 999?",
+      "accept": [
+        "328"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "intermediate",
+      "explanation": "With 0 at the end, it's $`9 \\cdot 8 = 72`$. With 2, 4, 6 or 8 at the end, it's $`4 \\cdot 8 \\cdot 8 = 256`$."
+    },
+    {
+      "id": "rule-bytes",
+      "type": "command",
+      "prompt": "An IPv4 address has 4 numbers from 0 to 255. How many addresses start with 10?",
+      "accept": [
+        "16777216"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "intermediate",
+      "explanation": "The first number is fixed, and the others have 256 choices each: $`256^3 = 2^{24}`$."
+    },
+    {
+      "id": "rest-six",
+      "type": "command",
+      "prompt": "You throw a die 3 times and write down the row of results. How many rows have at least one 6?",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "entry",
+      "explanation": "$`6^3 - 5^3 = 216 - 125`$"
+    },
+    {
+      "id": "rest-twins",
+      "type": "command",
+      "prompt": "How many numbers from 1000 to 9999 have at least two equal digits?",
+      "accept": [
+        "4464"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "intermediate",
+      "explanation": "$`9000 - 9 \\cdot 9 \\cdot 8 \\cdot 7 = 9000 - 4536`$"
+    },
+    {
+      "id": "rest-two-wishes",
+      "type": "command",
+      "prompt": "How many rows of 4 letters from A, B, C and D have at least one A **and** at least one B?",
+      "accept": [
+        "110"
+      ],
+      "match": "math",
+      "category": "Multiply, add, subtract",
+      "difficulty": "advanced",
+      "explanation": "$`4^4 - 2 \\cdot 3^4 + 2^4 = 256 - 162 + 16`$. The rows with neither were taken away twice."
+    },
+    {
+      "id": "order-planets",
+      "type": "command",
+      "prompt": "In how many orders can 6 runners reach the finish, one after the other?",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "$`6!`$"
+    },
+    {
+      "id": "order-divide",
+      "type": "command",
+      "prompt": "What is $`\\frac{12!}{10!}`$?",
+      "accept": [
+        "132"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "$`12 \\cdot 11`$. Everything else cancels."
+    },
+    {
+      "id": "order-medals",
+      "type": "command",
+      "prompt": "9 teams play for gold, silver and bronze. How many results are possible?",
+      "accept": [
+        "504"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "$`9 \\cdot 8 \\cdot 7`$"
+    },
+    {
+      "id": "order-glue",
+      "type": "command",
+      "prompt": "6 people sit on a bench, and 3 of them want to sit side by side, in any order. How many ways are there?",
+      "accept": [
+        "144"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "Glue the three: 4 blocks have $`4!`$ orders, and inside there are $`3!`$. That's $`24 \\cdot 6`$."
+    },
+    {
+      "id": "order-gaps",
+      "type": "command",
+      "prompt": "2 cellos and 5 violins stand in a row, all of them different, and the cellos aren't side by side. How many ways are there?",
+      "accept": [
+        "3600"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "advanced",
+      "explanation": "The violins have $`5! = 120`$ orders and make 6 gaps: $`120 \\cdot 6 \\cdot 5`$."
+    },
+    {
+      "id": "order-word",
+      "type": "command",
+      "prompt": "How many different words can you make from the letters of LEVEL? They don't have to mean anything.",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5!}{2! \\cdot 2!}`$"
+    },
+    {
+      "id": "order-mississippi",
+      "type": "command",
+      "prompt": "How many different words can you make from the letters of MISSISSIPPI?",
+      "accept": [
+        "34650"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 I, 4 S and 2 P: $`\\frac{11!}{4! \\cdot 4! \\cdot 2!}`$."
+    },
+    {
+      "id": "order-table",
+      "type": "command",
+      "prompt": "7 people sit down at a round table. Turning the table changes nothing. How many ways are there?",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{7!}{7} = 6!`$"
+    },
+    {
+      "id": "order-ring",
+      "type": "command",
+      "prompt": "5 different beads are on a ring, and you can turn the ring over. How many different rings are there?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4!}{2}`$"
+    },
+    {
+      "id": "order-pairs",
+      "type": "command",
+      "prompt": "10 people play tennis, one against one, on 5 equal courts. In how many ways can you make the 5 pairs?",
+      "accept": [
+        "945"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 7 \\cdot 5 \\cdot 3 \\cdot 1`$, or $`\\frac{10!}{2^5 \\cdot 5!}`$."
+    },
+    {
+      "id": "pick-jury",
+      "type": "command",
+      "prompt": "What is $`\\binom{9}{4}`$?",
+      "accept": [
+        "126"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{9 \\cdot 8 \\cdot 7 \\cdot 6}{4 \\cdot 3 \\cdot 2 \\cdot 1}`$"
+    },
+    {
+      "id": "pick-back",
+      "type": "command",
+      "prompt": "What is $`\\binom{100}{98}`$?",
+      "accept": [
+        "4950"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "entry",
+      "explanation": "Choose the 2 that stay out: $`\\frac{100 \\cdot 99}{2}`$."
+    },
+    {
+      "id": "pick-lotto",
+      "type": "command",
+      "prompt": "In a lottery, you tick 6 of 49 numbers. How many tickets are there?",
+      "accept": [
+        "13983816"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{49}{6}`$"
+    },
+    {
+      "id": "pick-diagonals",
+      "type": "command",
+      "prompt": "How many diagonals does a polygon with 9 corners have?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{9}{2} = 36`$ lines join two corners, and 9 of them are sides."
+    },
+    {
+      "id": "pick-city",
+      "type": "command",
+      "prompt": "You go 6 blocks to the right and 3 blocks up, and never back. How many ways are there?",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "intermediate",
+      "explanation": "Choose which 3 of the 9 blocks go up: $`\\binom{9}{3}`$."
+    },
+    {
+      "id": "pick-avoid",
+      "type": "command",
+      "prompt": "You go 4 blocks to the right and 4 up, and the corner in the very middle is closed. How many ways are left?",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "advanced",
+      "explanation": "All $`\\binom{8}{4} = 70`$ ways, without the $`6 \\cdot 6 = 36`$ through the middle."
+    },
+    {
+      "id": "pick-poker",
+      "type": "command",
+      "prompt": "How many hands of 5 cards out of 52 are a full house, three of one kind and two of another? There are 13 kinds with 4 suits each.",
+      "accept": [
+        "3744"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "advanced",
+      "explanation": "$`13 \\cdot \\binom{4}{3} \\cdot 12 \\cdot \\binom{4}{2} = 13 \\cdot 4 \\cdot 12 \\cdot 6`$"
+    },
+    {
+      "id": "pick-teacher",
+      "type": "command",
+      "prompt": "A team of 4 is chosen from 3 teachers and 6 students, with **exactly** one teacher. How many teams are there?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Choices",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot \\binom{6}{3} = 3 \\cdot 20`$"
+    },
+    {
+      "id": "tri-above",
+      "type": "command",
+      "prompt": "$`\\binom{10}{3} = 120`$ and $`\\binom{10}{4} = 210`$. What is $`\\binom{11}{4}`$?",
+      "accept": [
+        "330"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "entry",
+      "explanation": "Each number is the sum of the two above it."
+    },
+    {
+      "id": "tri-row",
+      "type": "command",
+      "prompt": "What do all the numbers in row 11 of Pascal's triangle add up to? The top row is row 0.",
+      "accept": [
+        "2048"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "entry",
+      "explanation": "$`2^{11}`$"
+    },
+    {
+      "id": "tri-hockey",
+      "type": "command",
+      "prompt": "What is $`\\binom{3}{3} + \\binom{4}{3} + \\binom{5}{3} + \\binom{6}{3} + \\binom{7}{3}`$?",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "The hockey stick: $`\\binom{8}{4}`$."
+    },
+    {
+      "id": "tri-front",
+      "type": "command",
+      "prompt": "Which number stands in front of $`x^3`$ in $`(x + 3)^5`$?",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{5}{3} \\cdot 3^2 = 10 \\cdot 9`$"
+    },
+    {
+      "id": "tri-minus",
+      "type": "command",
+      "prompt": "Which number stands in front of $`x^4`$ in $`(2x - 1)^6`$?",
+      "accept": [
+        "240"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "advanced",
+      "explanation": "$`\\binom{6}{4} \\cdot 2^4 \\cdot (-1)^2 = 15 \\cdot 16`$"
+    },
+    {
+      "id": "tri-find-n",
+      "type": "command",
+      "prompt": "$`\\binom{n}{2} = 105`$. What's $`n`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "$`n(n - 1) = 210 = 15 \\cdot 14`$"
+    },
+    {
+      "id": "twice-captain",
+      "type": "command",
+      "prompt": "How many teams with a captain can you choose from 7 people? A team has at least one member.",
+      "accept": [
+        "448"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "First the captain, then the others are in or out: $`7 \\cdot 2^6`$."
+    },
+    {
+      "id": "twice-squares",
+      "type": "command",
+      "prompt": "What do you get if you **square** all the numbers of row 6 and add them up?",
+      "accept": [
+        "924"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "advanced",
+      "explanation": "$`\\binom{12}{6}`$, from two groups of 6."
+    },
+    {
+      "id": "twice-cube",
+      "type": "command",
+      "prompt": "A solid has 6 faces with 8 sides each and 8 faces with 3 sides each. Two sides meet at each edge. How many edges does it have?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Pascal's triangle",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6 \\cdot 8 + 8 \\cdot 3}{2} = \\frac{72}{2}`$"
+    },
+    {
+      "id": "twice-party",
+      "type": "command",
+      "prompt": "Can there be a party with 9 people in which each one shook exactly 5 hands? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Pascal's triangle",
+      "difficulty": "intermediate",
+      "explanation": "The sum would be 45, but every handshake counts for two people, so it has to be even."
+    },
+    {
+      "id": "bars-flowers",
+      "type": "command",
+      "prompt": "A shop has 3 kinds of flowers. How many different bunches of 5 can you make, if you may take a kind several times?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "entry",
+      "explanation": "5 stars and 2 bars: $`\\binom{7}{2}`$."
+    },
+    {
+      "id": "bars-zero",
+      "type": "command",
+      "prompt": "How many solutions with whole numbers from 0 up does $`x + y + z = 12`$ have?",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "intermediate",
+      "explanation": "12 stars and 2 bars: $`\\binom{14}{2}`$."
+    },
+    {
+      "id": "bars-one",
+      "type": "command",
+      "prompt": "How many solutions with whole numbers from 1 up does $`w + x + y + z = 9`$ have?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "intermediate",
+      "explanation": "8 gaps, and 3 of them get a bar: $`\\binom{8}{3}`$."
+    },
+    {
+      "id": "bars-limit",
+      "type": "command",
+      "prompt": "How many solutions with whole numbers from 0 to **5** does $`x + y + z = 9`$ have?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "advanced",
+      "explanation": "$`\\binom{11}{2} = 55`$ without a limit. If one of them is at least 6, 3 are left for all: $`3 \\cdot \\binom{5}{2} = 30`$ to take away. Two can't be too large at once."
+    },
+    {
+      "id": "holes-gloves",
+      "type": "command",
+      "prompt": "A box has marbles in 7 colors. How many do you have to take without looking to be sure of two with the same color?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "entry",
+      "explanation": "7 could all be different."
+    },
+    {
+      "id": "holes-exams",
+      "type": "command",
+      "prompt": "100 students get one of 6 grades. How many students have the most common grade at least?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "intermediate",
+      "explanation": "If each grade came at most 16 times, there would be only 96 students."
+    },
+    {
+      "id": "holes-three",
+      "type": "command",
+      "prompt": "How many people do you need to be sure that 4 of them were born in the same month?",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "intermediate",
+      "explanation": "36 could be three for each month."
+    },
+    {
+      "id": "holes-difference",
+      "type": "command",
+      "prompt": "How many different numbers from 1 to 20 do you have to choose to be sure that two of them add up to 21?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Stars, bars and pigeons",
+      "difficulty": "intermediate",
+      "explanation": "There are 10 pairs with this sum, such as 1 and 20."
+    },
+    {
+      "id": "hats-five",
+      "type": "command",
+      "prompt": "5 people take their hats back without looking. In how many ways does nobody get the right hat?",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "entry",
+      "explanation": "$`120 - 120 + 60 - 20 + 5 - 1`$"
+    },
+    {
+      "id": "hats-three-right",
+      "type": "command",
+      "prompt": "7 letters go into 7 envelopes without looking. In how many ways are **exactly 3** in the right one?",
+      "accept": [
+        "315"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "Choose the three, and the other four are all wrong: $`\\binom{7}{3} \\cdot 9`$."
+    },
+    {
+      "id": "hats-divisible",
+      "type": "command",
+      "prompt": "How many numbers from 1 to 210 are divisible by none of 2, 3, 5 and 7?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "Plus and minus take turns. It's the same as $`210 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot \\frac{4}{5} \\cdot \\frac{6}{7}`$."
+    },
+    {
+      "id": "box-toys",
+      "type": "command",
+      "prompt": "6 different toys go to 3 children, and each child gets at least one. How many ways are there?",
+      "accept": [
+        "540"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`3^6 - 3 \\cdot 2^6 + 3 = 729 - 192 + 3`$"
+    },
+    {
+      "id": "box-stirling",
+      "type": "command",
+      "prompt": "What is $`S(5, 2)`$, the number of ways to split 5 people into 2 groups?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`2^4 - 1`$. Each of the other 4 is with Ada or not, but they can't all be."
+    },
+    {
+      "id": "box-rule",
+      "type": "command",
+      "prompt": "$`S(7, 3) = 301`$ and $`S(7, 2) = 63`$. What is $`S(8, 3)`$?",
+      "accept": [
+        "966"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "The last one is alone or joins one of 3 groups: $`63 + 3 \\cdot 301`$."
+    },
+    {
+      "id": "box-bell",
+      "type": "command",
+      "prompt": "How many equivalence relations are there on a set with 6 members?",
+      "accept": [
+        "203"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "advanced",
+      "explanation": "It's the Bell number for 6: $`1 + 31 + 90 + 65 + 15 + 1`$."
+    },
+    {
+      "id": "sum-ordered",
+      "type": "command",
+      "prompt": "In how many ways can you write 7 as a sum of whole numbers from 1 up, if the order counts? The 7 alone counts, too.",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "entry",
+      "explanation": "6 gaps, and each one gets a plus or not: $`2^6`$."
+    },
+    {
+      "id": "sum-unordered",
+      "type": "command",
+      "prompt": "How many partitions does the number 7 have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "Write the largest part first, from 7 down to seven ones."
+    },
+    {
+      "id": "sum-three",
+      "type": "command",
+      "prompt": "6 equal coins go to 3 **different** children, and each one gets at least one. How many ways are there?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Hats and boxes",
+      "difficulty": "intermediate",
+      "explanation": "5 gaps and 2 bars: $`\\binom{5}{2}`$."
+    },
+    {
+      "id": "back-walk",
+      "type": "command",
+      "prompt": "$`a_n = 2a_{n-1} + a_{n-2}`$ with $`a_0 = 1`$ and $`a_1 = 3`$. What is $`a_5`$?",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "entry",
+      "explanation": "1, 3, 7, 17, 41, 99"
+    },
+    {
+      "id": "back-stairs",
+      "type": "command",
+      "prompt": "You go up 9 stairs, one or two at a time. How many ways are there?",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "intermediate",
+      "explanation": "1, 2, 3, 5, 8, 13, 21, 34, 55"
+    },
+    {
+      "id": "back-no-three",
+      "type": "command",
+      "prompt": "How many rows of 7 digits, each 0 or 1, have no **three** 1s side by side?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "advanced",
+      "explanation": "Each number is the sum of the three before: 2, 4, 7, 13, 24, 44, 81."
+    },
+    {
+      "id": "back-hanoi",
+      "type": "command",
+      "prompt": "How many moves do you need at least to bring a tower of Hanoi with 10 disks to another peg?",
+      "accept": [
+        "1023"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "entry",
+      "explanation": "$`2^{10} - 1`$"
+    },
+    {
+      "id": "back-lines",
+      "type": "command",
+      "prompt": "Into how many parts can 10 straight lines cut the plane at most?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + \\frac{10 \\cdot 11}{2}`$"
+    },
+    {
+      "id": "back-formula",
+      "type": "command",
+      "prompt": "$`a_n = 7a_{n-1} - 12a_{n-2}`$ with $`a_0 = 2`$ and $`a_1 = 7`$. Find a formula for $`a_n`$.",
+      "accept": [
+        "3^n + 4^n"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 = 7x - 12`$ has the solutions 3 and 4, and the start gives 1 for both numbers in front."
+    },
+    {
+      "id": "back-constant",
+      "type": "command",
+      "prompt": "$`a_n = 5a_{n-1} - 8`$ with $`a_0 = 3`$. Find a formula for $`a_n`$.",
+      "accept": [
+        "5^n + 2"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "advanced",
+      "explanation": "The constant row that fits is 2, because $`2 = 5 \\cdot 2 - 8`$. The start leaves 1 for the power."
+    },
+    {
+      "id": "back-double",
+      "type": "command",
+      "prompt": "$`a_n = 2a_{n-1} - a_{n-2}`$ with $`a_0 = 4`$ and $`a_1 = 7`$. Find a formula for $`a_n`$.",
+      "accept": [
+        "3n + 4"
+      ],
+      "match": "math",
+      "category": "Rules that go back",
+      "difficulty": "advanced",
+      "explanation": "The root 1 comes twice, so it's $`A + Bn`$."
+    },
+    {
+      "id": "hook-bowl",
+      "type": "command",
+      "prompt": "Which number stands in front of $`x^4`$ in $`(1 + x + x^2)(1 + x + x^2)(1 + x + x^2)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "intermediate",
+      "explanation": "4 as a sum of three numbers from 0 to 2: 2 + 2 + 0 in 3 orders, and 2 + 1 + 1 in 3 orders."
+    },
+    {
+      "id": "hook-three-dice",
+      "type": "command",
+      "prompt": "In how many ways can three different dice show a sum of 10?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "advanced",
+      "explanation": "It's the number in front of $`x^{10}`$ in $`(x + x^2 + \\ldots + x^6)^3`$."
+    },
+    {
+      "id": "hook-coins",
+      "type": "command",
+      "prompt": "In how many ways can you pay 12 with coins of 1, 2 and 5? The order doesn't count.",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "intermediate",
+      "explanation": "With no coin of 5, there are 7 ways. With one, 7 is left, and there are 4. With two, 2 is left, and there are 2."
+    },
+    {
+      "id": "hook-fraction",
+      "type": "command",
+      "prompt": "Which number stands in front of $`x^5`$ in $`\\frac{1}{(1 - x)^3}`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "advanced",
+      "explanation": "5 things of 3 kinds: $`\\binom{7}{2}`$."
+    },
+    {
+      "id": "match-four",
+      "type": "command",
+      "prompt": "In how many ways can you write 4 pairs of brackets so that they match?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "entry",
+      "explanation": "$`C_4 = \\frac{1}{5}\\binom{8}{4} = \\frac{70}{5}`$"
+    },
+    {
+      "id": "match-seven",
+      "type": "command",
+      "prompt": "In how many ways can you cut a polygon with 9 corners into triangles, without cuts that cross?",
+      "accept": [
+        "429"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "intermediate",
+      "explanation": "$`C_7 = \\frac{1}{8}\\binom{14}{7} = \\frac{3432}{8}`$"
+    },
+    {
+      "id": "match-bad",
+      "type": "command",
+      "prompt": "How many rows of 5 opening and 5 closing brackets **don't** match?",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Powers and brackets",
+      "difficulty": "advanced",
+      "explanation": "$`\\binom{10}{5} - C_5 = 252 - 42`$, and that's also $`\\binom{10}{6}`$."
+    }
+  ]
+}

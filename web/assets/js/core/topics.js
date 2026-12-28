@@ -118,4 +118,10 @@ export const TOPICS = Object.freeze([
     about:
       'Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.',
   },
+  {
+    id: 'counting',
+    title: 'Endless counting',
+    about:
+      'Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.',
+  },
 ]);

@@ -20,6 +20,7 @@ from . import calculus as ca
 from . import chance as pr
 from . import conics
 from . import connections as cn
+from . import counting as ct
 from . import data as da
 from . import derivatives as de
 from . import diffeq as dq
@@ -2433,6 +2434,48 @@ def t_powerset(a):
 _MOST_PAIRS = 400
 
 
+def _listing(a, k, pick, what: str, count) -> SetOf:
+    items = _set(a).items
+    k = len(items) if k is None else _int(k)
+    if k < 0 or count(len(items), k) > _MOST_PAIRS:
+        raise MathLimitError(f"That is more than {_MOST_PAIRS} {what}.") if k >= 0 else MathDomainError("Counting needs whole numbers from 0 up.")
+    found = list(pick(items, k))
+    return Answer(SetOf(tuple(found)), note=f"It has {len(found)} member{'' if len(found) == 1 else 's'}.")
+
+
+def t_choices(a, k):
+    """Every choice of k members, where the order doesn't count."""
+    return _listing(a, k, lambda items, k: map(SetOf, itertools.combinations(items, k)), "choices", math.comb)
+
+
+def t_orders(a, k=None):
+    """Every order of the members, or of k of them."""
+    if len(_set(a).items) < 2 or k is not None and _int(k) == 1:
+        raise MathDomainError("An order needs at least two members.")
+    return _listing(a, k, lambda items, k: map(list, itertools.permutations(items, k)), "orders", math.perm)
+
+
+def _counted(tool):
+    """A counting tool for whole numbers."""
+    return lambda *ns: Answer(*tool(*map(_int, ns)))
+
+
+def _coins(v) -> list[int]:
+    return [_int(c) for c in (v.items if isinstance(v, SetOf) else _data([v] if isinstance(v, (list, Expr)) else v))]
+
+
+def _row_of(v) -> list[Expr]:
+    return [v] if isinstance(v, Expr) else _data([v])
+
+
+def t_recur(rule, starts, extra=None):
+    return Answer(*ct.recur(_row_of(rule), _row_of(starts), None if extra is None else _expr(extra)))
+
+
+def t_unroll(rule, starts, last, extra=None):
+    return Answer(*ct.unroll(_row_of(rule), _row_of(starts), _int(last), None if extra is None else _expr(extra)))
+
+
 def t_pairs(a, b):
     if len(_set(a).items) * len(_set(b).items) > _MOST_PAIRS:
         raise MathLimitError(f"That is more than {_MOST_PAIRS} pairs.")
@@ -2577,7 +2620,7 @@ class Tool:
 
 #: Subjects in the order people learn them.
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -2896,6 +2939,19 @@ TOOLS = (
     _t(9, "units(n)", "The multiplication group modulo n, with its table.", "units(8)", t_units, 1),
     _t(9, "cycles(permutation)", "A permutation as cycles, with its order.", "cycles([2, 3, 1, 5, 4])", t_cycles, 1),
     _t(9, "compose(p, q)", "Two permutations or sets of pairs after each other.", "compose([2, 1, 3], [1, 3, 2])", t_compose, 2),
+    _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
+    _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
+    _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
+    _t(10, "pigeonhole(things, holes)", "How many things the fullest hole has at least.", "pigeonhole(30, 7)", _counted(ct.pigeonhole), 2),
+    _t(10, "derange(n)", "Orders in which nobody gets their own thing.", "derange(5)", _counted(ct.derange), 1),
+    _t(10, "surjections(n, k)", "Functions from n members to k goals that miss no goal.", "surjections(5, 3)", _counted(ct.surjections), 2),
+    _t(10, "stirling(n, k)", "Ways to split n different things into k groups.", "stirling(5, 2)", _counted(ct.stirling), 2),
+    _t(10, "bell(n)", "Ways to split n different things into groups.", "bell(4)", _counted(ct.bell), 1),
+    _t(10, "partitions(n, k)", "Ways to write n as a sum, or as a sum of k parts, in any order.", "partitions(5)", _counted(ct.partitions), 1, 2),
+    _t(10, "catalan(n)", "Ways to write n pairs of brackets that match.", "catalan(4)", _counted(ct.catalan), 1),
+    _t(10, "change(amount, coins)", "Ways to pay an amount with these coins.", "change(10, {1, 2, 5})", lambda amount, coins: Answer(*ct.change(_int(amount), _coins(coins))), 2),
+    _t(10, "unroll(rule, start, last, extra)", "Numbers that are made from the ones before.", "unroll([1, 1], [0, 1], 10)", t_unroll, 3, 4),
+    _t(10, "recur(rule, start, extra)", "A formula for numbers that are made from the ones before.", "recur([5, -6], [2, 5])", t_recur, 2, 3),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

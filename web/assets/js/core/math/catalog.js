@@ -2798,5 +2798,122 @@ export const TOOLS = [
     "example": "compose([2, 1, 3], [1, 3, 2])",
     "least": 2,
     "most": 2
+  },
+  {
+    "name": "choices",
+    "call": "choices(set, k)",
+    "topic": "Counting",
+    "about": "Every choice of k members, where the order doesn't count.",
+    "example": "choices({a, b, c, d}, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "orders",
+    "call": "orders(set, k)",
+    "topic": "Counting",
+    "about": "Every order of the members, or of k of them.",
+    "example": "orders({a, b, c})",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "multichoose",
+    "call": "multichoose(kinds, k)",
+    "topic": "Counting",
+    "about": "Ways to take k things of some kinds, as often as you like.",
+    "example": "multichoose(4, 6)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "pigeonhole",
+    "call": "pigeonhole(things, holes)",
+    "topic": "Counting",
+    "about": "How many things the fullest hole has at least.",
+    "example": "pigeonhole(30, 7)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "derange",
+    "call": "derange(n)",
+    "topic": "Counting",
+    "about": "Orders in which nobody gets their own thing.",
+    "example": "derange(5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "surjections",
+    "call": "surjections(n, k)",
+    "topic": "Counting",
+    "about": "Functions from n members to k goals that miss no goal.",
+    "example": "surjections(5, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "stirling",
+    "call": "stirling(n, k)",
+    "topic": "Counting",
+    "about": "Ways to split n different things into k groups.",
+    "example": "stirling(5, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bell",
+    "call": "bell(n)",
+    "topic": "Counting",
+    "about": "Ways to split n different things into groups.",
+    "example": "bell(4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "partitions",
+    "call": "partitions(n, k)",
+    "topic": "Counting",
+    "about": "Ways to write n as a sum, or as a sum of k parts, in any order.",
+    "example": "partitions(5)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "catalan",
+    "call": "catalan(n)",
+    "topic": "Counting",
+    "about": "Ways to write n pairs of brackets that match.",
+    "example": "catalan(4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "change",
+    "call": "change(amount, coins)",
+    "topic": "Counting",
+    "about": "Ways to pay an amount with these coins.",
+    "example": "change(10, {1, 2, 5})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "unroll",
+    "call": "unroll(rule, start, last, extra)",
+    "topic": "Counting",
+    "about": "Numbers that are made from the ones before.",
+    "example": "unroll([1, 1], [0, 1], 10)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "recur",
+    "call": "recur(rule, start, extra)",
+    "topic": "Counting",
+    "about": "A formula for numbers that are made from the ones before.",
+    "example": "recur([5, -6], [2, 5])",
+    "least": 2,
+    "most": 3
   }
 ];

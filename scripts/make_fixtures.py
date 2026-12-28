@@ -906,6 +906,11 @@ closure({(1, 2), (2, 3), (3, 4)}) | closure({(1,2),(2,1)}) | hasse(relate(mod(y,
 toposort({(a,b),(c,b),(b,d)}) | toposort({(1,2),(2,3)}) | mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b}) | mapping({(1, a), (2, b)}, {1, 2}, {a, b})
 mapping({(1, a), (1, b)}, {1, 2}, {a, b}) | mapping({(1, a)}, {1, 2}, {a, b}) | mapping({(1, a),(2,c)}, {1, 2}, {a, b, c, d}) | mapping({(1, a),(2,a)}, {1, 2}, {a, b, c, d})
 compose({(a,x),(b,z)},{(1,a),(2,b)}) | inverse({(1,a),(2,b)}) | size({1,2,2}) | size(pairs({1,2,3},{a,b})) | pairs({(1,2),3},{4}) | {((1,2),(3,4)),[5]}
+choices({a,b,c,d}, 2) | choices({1,2,3}, 0) | orders({a,b,c}) | orders({1,2,3,4}, 2) | choices({1,2}, -1) | multichoose(4, 6) | multichoose(3, 0) | multichoose(1/2, 3)
+pigeonhole(30, 7) | pigeonhole(13, 12) | pigeonhole(3, 7) | pigeonhole(5, 0) | derange(4) | derange(0) | derange(12) | derange(-1) | catalan(3) | catalan(10) | catalan(3000)
+stirling(5, 3) | stirling(8, 1) | stirling(3, 5) | bell(4) | bell(0) | bell(12) | surjections(5, 3) | surjections(3, 4) | partitions(5) | partitions(7, 3) | partitions(40)
+change(10, {1, 2, 5}) | change(3, {2}) | change(5, {0, 1}) | unroll([1, 1], [1, 2], 9) | unroll([2], [0], 6, 1) | unroll([1/2, -1], [3, 2/3], 5) | unroll([1], [1], -1)
+recur([5, -6], [2, 5]) | recur([4, -4], [1, 6]) | recur([1, 1], [0, 1]) | recur([2], [0], 1) | recur([1], [1], 3) | recur([6, -11, 6], [0, 1, 5]) | recur([0, -1], [1, 1]) | recur([1, 2], [1])
 hasse({(1,3)}, 3) | properties({1,2}) | relate(x < y, 3, y, {1})
 log2(8) | log10(1000) | log_2(8) | log_3 81 | log_b(x) | log_2(8, 3) | log_ab(3) | log2 x | lg2(8) | log(8)/log(2) | log(6) + log(5) - log(3) | ln(4)/2 | e^(2 - ln(3)) | log_e(e^3)
 splitlogs(ln(x^2/y)) | splitlogs(log_2(8x^3*sqrt(y)/z)) | splitlogs(ln(x + 1)) | splitlogs(x) | joinlogs(2ln(x) - ln(y)) | joinlogs(3log_2(x) + log_2(5) + 4) | joinlogs(log(6) + log(5) - log(3)) | joinlogs(ln(x) + log(x))

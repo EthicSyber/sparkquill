@@ -8856,6 +8856,542 @@
       }
     },
     {
+      "line": "choices({a, b, c, d}, 2)",
+      "result": {
+        "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
+        "text": "{{a, b}, {a, c}, {a, d}, {b, c}, {b, d}, {c, d}}",
+        "tex": "\\left\\{\\left\\{a, b\\right\\}, \\left\\{a, c\\right\\}, \\left\\{a, d\\right\\}, \\left\\{b, c\\right\\}, \\left\\{b, d\\right\\}, \\left\\{c, d\\right\\}\\right\\}",
+        "note": "It has 6 members."
+      }
+    },
+    {
+      "line": "orders({a, b, c})",
+      "result": {
+        "typed": "\\operatorname{orders}\\left(\\left\\{a, b, c\\right\\}\\right)",
+        "text": "{(a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)}",
+        "tex": "\\left\\{\\left(a, b, c\\right), \\left(a, c, b\\right), \\left(b, a, c\\right), \\left(b, c, a\\right), \\left(c, a, b\\right), \\left(c, b, a\\right)\\right\\}",
+        "note": "It has 6 members."
+      }
+    },
+    {
+      "line": "multichoose(4, 6)",
+      "result": {
+        "typed": "\\operatorname{multichoose}\\left(4, 6\\right)",
+        "text": "84",
+        "tex": "84",
+        "steps": [
+          {
+            "say": "Draw 6 stars for what you take, and 3 bars between the kinds. That makes 9 places."
+          },
+          {
+            "say": "Choose the places for the stars. The bars get the rest.",
+            "text": "comb(9, 6) = 84",
+            "tex": "\\operatorname{comb}\\left(9, 6\\right) = 84"
+          }
+        ]
+      }
+    },
+    {
+      "line": "pigeonhole(30, 7)",
+      "result": {
+        "typed": "\\operatorname{pigeonhole}\\left(30, 7\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "If no hole had more than 4, there would be room for only 28.",
+            "text": "7*4 = 28",
+            "tex": "7 \\cdot 4 = 28"
+          },
+          {
+            "say": "But there are 30. So some hole has at least 5."
+          }
+        ],
+        "note": "It can be more. This is what you can be sure of."
+      }
+    },
+    {
+      "line": "derange(5)",
+      "result": {
+        "typed": "\\operatorname{derange}\\left(5\\right)",
+        "text": "44",
+        "tex": "44",
+        "steps": [
+          {
+            "say": "Start with all 5! orders. Take away those where one person is right, put back those where two are right, and so on.",
+            "text": "120 - 120 + 60 - 20 + 5 - 1 = 44",
+            "tex": "120 - 120 + 60 - 20 + 5 - 1 = 44"
+          }
+        ],
+        "note": "That's 11/30 of all 120 orders.",
+        "table": {
+          "head": [
+            "right for sure",
+            "ways to choose them",
+            "orders of the rest",
+            "with its sign"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "120",
+              "120"
+            ],
+            [
+              "1",
+              "5",
+              "24",
+              "-120"
+            ],
+            [
+              "2",
+              "10",
+              "6",
+              "60"
+            ],
+            [
+              "3",
+              "10",
+              "2",
+              "-20"
+            ],
+            [
+              "4",
+              "5",
+              "1",
+              "5"
+            ],
+            [
+              "5",
+              "1",
+              "1",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "surjections(5, 3)",
+      "result": {
+        "typed": "\\operatorname{surjections}\\left(5, 3\\right)",
+        "text": "150",
+        "tex": "150",
+        "steps": [
+          {
+            "say": "Start with all functions. Take away those that miss one goal, put back those that miss two, and so on.",
+            "text": "3^5 - 3*2^5 + 3*1^5",
+            "tex": "3^{5} - 3 \\cdot 2^{5} + 3 \\cdot 1^{5}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "243 - 96 + 3 = 150",
+            "tex": "243 - 96 + 3 = 150"
+          }
+        ]
+      }
+    },
+    {
+      "line": "stirling(5, 2)",
+      "result": {
+        "typed": "\\operatorname{stirling}\\left(5, 2\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "Take the last thing out, and split the other 4. If they make 2 groups, the last thing joins one of them.",
+            "text": "2*7 = 14",
+            "tex": "2 \\cdot 7 = 14"
+          },
+          {
+            "say": "If they make 1 group, the last thing is a group of its own.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Add both.",
+            "text": "14 + 1 = 15",
+            "tex": "14 + 1 = 15"
+          }
+        ],
+        "note": "Neither the order of the groups nor the order inside of them counts.",
+        "table": {
+          "head": [
+            "things",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "1",
+              "7",
+              "6",
+              "1",
+              ""
+            ],
+            [
+              "5",
+              "1",
+              "15",
+              "25",
+              "10",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bell(4)",
+      "result": {
+        "typed": "\\operatorname{bell}\\left(4\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "Add the ways for 1 group, 2 groups and so on.",
+            "text": "1 + 7 + 6 + 1 = 15",
+            "tex": "1 + 7 + 6 + 1 = 15"
+          }
+        ],
+        "table": {
+          "head": [
+            "things",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "1",
+              ""
+            ],
+            [
+              "4",
+              "1",
+              "7",
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partitions(5)",
+      "result": {
+        "typed": "\\operatorname{partitions}\\left(5\\right)",
+        "text": "7",
+        "tex": "7",
+        "note": "The order of the parts doesn't count.",
+        "table": {
+          "head": [
+            "sum"
+          ],
+          "rows": [
+            [
+              "5"
+            ],
+            [
+              "4 + 1"
+            ],
+            [
+              "3 + 2"
+            ],
+            [
+              "3 + 1 + 1"
+            ],
+            [
+              "2 + 2 + 1"
+            ],
+            [
+              "2 + 1 + 1 + 1"
+            ],
+            [
+              "1 + 1 + 1 + 1 + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "catalan(4)",
+      "result": {
+        "typed": "\\operatorname{catalan}\\left(4\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "Put 4 opening brackets on 8 places, in any way.",
+            "text": "comb(8, 4) = 70",
+            "tex": "\\operatorname{comb}\\left(8, 4\\right) = 70"
+          },
+          {
+            "say": "Only one in 5 of these rows never closes a bracket that isn't open.",
+            "text": "70/5 = 14",
+            "tex": "\\frac{70}{5} = 14"
+          }
+        ],
+        "table": {
+          "head": [
+            "row"
+          ],
+          "rows": [
+            [
+              "(((())))"
+            ],
+            [
+              "((()()))"
+            ],
+            [
+              "((())())"
+            ],
+            [
+              "(()(()))"
+            ],
+            [
+              "(()()())"
+            ],
+            [
+              "((()))()"
+            ],
+            [
+              "(()())()"
+            ],
+            [
+              "(())(())"
+            ],
+            [
+              "(())()()"
+            ],
+            [
+              "()((()))"
+            ],
+            [
+              "()(()())"
+            ],
+            [
+              "()(())()"
+            ],
+            [
+              "()()(())"
+            ],
+            [
+              "()()()()"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "change(10, {1, 2, 5})",
+      "result": {
+        "typed": "\\operatorname{change}\\left(10, \\left\\{1, 2, 5\\right\\}\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Add one coin after the other. Each amount can be paid as before, or with one more of the new coin, and then the rest is an amount to its left."
+          }
+        ],
+        "table": {
+          "head": [
+            "coins",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "and 2",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "3",
+              "4",
+              "4",
+              "5",
+              "5",
+              "6"
+            ],
+            [
+              "and 5",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "unroll([1, 1], [0, 1], 10)",
+      "result": {
+        "typed": "\\operatorname{unroll}\\left(\\left[1, 1\\right], \\left[0, 1\\right], 10\\right)",
+        "text": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]",
+        "tex": "\\left[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55\\right]",
+        "steps": [
+          {
+            "say": "The number at place 2:",
+            "text": "1 + 0 = 1",
+            "tex": "1 + 0 = 1"
+          },
+          {
+            "say": "The number at place 3:",
+            "text": "1 + 1 = 2",
+            "tex": "1 + 1 = 2"
+          },
+          {
+            "say": "The number at place 4:",
+            "text": "2 + 1 = 3",
+            "tex": "2 + 1 = 3"
+          }
+        ],
+        "note": "The first number is at place 0."
+      }
+    },
+    {
+      "line": "recur([5, -6], [2, 5])",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[5, -6\\right], \\left[2, 5\\right]\\right)",
+        "text": "2^n + 3^n",
+        "tex": "2^{n} + 3^{n}",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x^2 - 5x + 6 = 0",
+            "tex": "x^{2} - 5x + 6 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 3, x = 2",
+            "tex": "x = 3,\\; x = 2"
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*3^n + B*2^n",
+            "tex": "A \\cdot 3^{n} + B \\cdot 2^{n}"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A + B = 2, 3A + 2B = 5",
+            "tex": "A + B = 2,\\; 3A + 2B = 5"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = 1",
+            "tex": "A = 1,\\; B = 1"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "2",
+              "5",
+              "13",
+              "35",
+              "97",
+              "275",
+              "793",
+              "2315"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "{1,{2},{},(1,2),a}",
       "result": {
         "typed": "\\left\\{1, \\left\\{2\\right\\}, \\left\\{\\right\\}, \\left(1, 2\\right), a\\right\\}",
@@ -9408,6 +9944,1476 @@
         "typed": "\\left\\{\\left(\\left(1, 2\\right), \\left(3, 4\\right)\\right), \\left[5\\right]\\right\\}",
         "text": "{[5], ((1, 2), (3, 4))}",
         "tex": "\\left\\{\\left[5\\right], \\left(\\left(1, 2\\right), \\left(3, 4\\right)\\right)\\right\\}"
+      }
+    },
+    {
+      "line": "choices({a,b,c,d}, 2)",
+      "result": {
+        "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
+        "text": "{{a, b}, {a, c}, {a, d}, {b, c}, {b, d}, {c, d}}",
+        "tex": "\\left\\{\\left\\{a, b\\right\\}, \\left\\{a, c\\right\\}, \\left\\{a, d\\right\\}, \\left\\{b, c\\right\\}, \\left\\{b, d\\right\\}, \\left\\{c, d\\right\\}\\right\\}",
+        "note": "It has 6 members."
+      }
+    },
+    {
+      "line": "choices({1,2,3}, 0)",
+      "result": {
+        "typed": "\\operatorname{choices}\\left(\\left\\{1, 2, 3\\right\\}, 0\\right)",
+        "text": "{{}}",
+        "tex": "\\left\\{\\left\\{\\right\\}\\right\\}",
+        "note": "It has 1 member."
+      }
+    },
+    {
+      "line": "orders({a,b,c})",
+      "result": {
+        "typed": "\\operatorname{orders}\\left(\\left\\{a, b, c\\right\\}\\right)",
+        "text": "{(a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)}",
+        "tex": "\\left\\{\\left(a, b, c\\right), \\left(a, c, b\\right), \\left(b, a, c\\right), \\left(b, c, a\\right), \\left(c, a, b\\right), \\left(c, b, a\\right)\\right\\}",
+        "note": "It has 6 members."
+      }
+    },
+    {
+      "line": "orders({1,2,3,4}, 2)",
+      "result": {
+        "typed": "\\operatorname{orders}\\left(\\left\\{1, 2, 3, 4\\right\\}, 2\\right)",
+        "text": "{(1, 2), (1, 3), (1, 4), (2, 1), (2, 3), (2, 4), (3, 1), (3, 2), (3, 4), (4, 1), (4, 2), (4, 3)}",
+        "tex": "\\left\\{\\left(1, 2\\right), \\left(1, 3\\right), \\left(1, 4\\right), \\left(2, 1\\right), \\left(2, 3\\right), \\left(2, 4\\right), \\left(3, 1\\right), \\left(3, 2\\right), \\left(3, 4\\right), \\left(4, 1\\right), \\left(4, 2\\right), \\left(4, 3\\right)\\right\\}",
+        "note": "It has 12 members."
+      }
+    },
+    {
+      "line": "choices({1,2}, -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Counting needs whole numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "multichoose(4, 6)",
+      "result": {
+        "typed": "\\operatorname{multichoose}\\left(4, 6\\right)",
+        "text": "84",
+        "tex": "84",
+        "steps": [
+          {
+            "say": "Draw 6 stars for what you take, and 3 bars between the kinds. That makes 9 places."
+          },
+          {
+            "say": "Choose the places for the stars. The bars get the rest.",
+            "text": "comb(9, 6) = 84",
+            "tex": "\\operatorname{comb}\\left(9, 6\\right) = 84"
+          }
+        ]
+      }
+    },
+    {
+      "line": "multichoose(3, 0)",
+      "result": {
+        "typed": "\\operatorname{multichoose}\\left(3, 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Draw 0 stars for what you take, and 2 bars between the kinds. That makes 2 places."
+          },
+          {
+            "say": "Choose the places for the stars. The bars get the rest.",
+            "text": "comb(2, 0) = 1",
+            "tex": "\\operatorname{comb}\\left(2, 0\\right) = 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "multichoose(1/2, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "pigeonhole(30, 7)",
+      "result": {
+        "typed": "\\operatorname{pigeonhole}\\left(30, 7\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "If no hole had more than 4, there would be room for only 28.",
+            "text": "7*4 = 28",
+            "tex": "7 \\cdot 4 = 28"
+          },
+          {
+            "say": "But there are 30. So some hole has at least 5."
+          }
+        ],
+        "note": "It can be more. This is what you can be sure of."
+      }
+    },
+    {
+      "line": "pigeonhole(13, 12)",
+      "result": {
+        "typed": "\\operatorname{pigeonhole}\\left(13, 12\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "If no hole had more than 1, there would be room for only 12.",
+            "text": "12*1 = 12",
+            "tex": "12 \\cdot 1 = 12"
+          },
+          {
+            "say": "But there are 13. So some hole has at least 2."
+          }
+        ],
+        "note": "It can be more. This is what you can be sure of."
+      }
+    },
+    {
+      "line": "pigeonhole(3, 7)",
+      "result": {
+        "typed": "\\operatorname{pigeonhole}\\left(3, 7\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "If no hole had more than 0, there would be room for only 0.",
+            "text": "7*0 = 0",
+            "tex": "7 \\cdot 0 = 0"
+          },
+          {
+            "say": "But there are 3. So some hole has at least 1."
+          }
+        ],
+        "note": "It can be more. This is what you can be sure of."
+      }
+    },
+    {
+      "line": "pigeonhole(5, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There has to be a hole.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "derange(4)",
+      "result": {
+        "typed": "\\operatorname{derange}\\left(4\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Start with all 4! orders. Take away those where one person is right, put back those where two are right, and so on.",
+            "text": "24 - 24 + 12 - 4 + 1 = 9",
+            "tex": "24 - 24 + 12 - 4 + 1 = 9"
+          }
+        ],
+        "note": "That's 3/8 of all 24 orders.",
+        "table": {
+          "head": [
+            "right for sure",
+            "ways to choose them",
+            "orders of the rest",
+            "with its sign"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "24",
+              "24"
+            ],
+            [
+              "1",
+              "4",
+              "6",
+              "-24"
+            ],
+            [
+              "2",
+              "6",
+              "2",
+              "12"
+            ],
+            [
+              "3",
+              "4",
+              "1",
+              "-4"
+            ],
+            [
+              "4",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "derange(0)",
+      "result": {
+        "typed": "\\operatorname{derange}\\left(0\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "derange(12)",
+      "result": {
+        "typed": "\\operatorname{derange}\\left(12\\right)",
+        "text": "176214841",
+        "tex": "176214841",
+        "steps": [
+          {
+            "say": "Start with all 12! orders. Take away those where one person is right, put back those where two are right, and so on.",
+            "text": "479001600 - 479001600 + 239500800 - 79833600 + 19958400 - 3991680 + 665280 - 95040 + 11880 - 1320 + 132 - 12 + 1 = 176214841",
+            "tex": "479001600 - 479001600 + 239500800 - 79833600 + 19958400 - 3991680 + 665280 - 95040 + 11880 - 1320 + 132 - 12 + 1 = 176214841"
+          }
+        ],
+        "note": "That's 16019531/43545600 of all 479001600 orders.",
+        "table": {
+          "head": [
+            "right for sure",
+            "ways to choose them",
+            "orders of the rest",
+            "with its sign"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "479001600",
+              "479001600"
+            ],
+            [
+              "1",
+              "12",
+              "39916800",
+              "-479001600"
+            ],
+            [
+              "2",
+              "66",
+              "3628800",
+              "239500800"
+            ],
+            [
+              "3",
+              "220",
+              "362880",
+              "-79833600"
+            ],
+            [
+              "4",
+              "495",
+              "40320",
+              "19958400"
+            ],
+            [
+              "5",
+              "792",
+              "5040",
+              "-3991680"
+            ],
+            [
+              "6",
+              "924",
+              "720",
+              "665280"
+            ],
+            [
+              "7",
+              "792",
+              "120",
+              "-95040"
+            ],
+            [
+              "8",
+              "495",
+              "24",
+              "11880"
+            ],
+            [
+              "9",
+              "220",
+              "6",
+              "-1320"
+            ],
+            [
+              "10",
+              "66",
+              "2",
+              "132"
+            ],
+            [
+              "11",
+              "12",
+              "1",
+              "-12"
+            ],
+            [
+              "12",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "derange(-1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Counting needs whole numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "catalan(3)",
+      "result": {
+        "typed": "\\operatorname{catalan}\\left(3\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Put 3 opening brackets on 6 places, in any way.",
+            "text": "comb(6, 3) = 20",
+            "tex": "\\operatorname{comb}\\left(6, 3\\right) = 20"
+          },
+          {
+            "say": "Only one in 4 of these rows never closes a bracket that isn't open.",
+            "text": "20/4 = 5",
+            "tex": "\\frac{20}{4} = 5"
+          }
+        ],
+        "table": {
+          "head": [
+            "row"
+          ],
+          "rows": [
+            [
+              "((()))"
+            ],
+            [
+              "(()())"
+            ],
+            [
+              "(())()"
+            ],
+            [
+              "()(())"
+            ],
+            [
+              "()()()"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "catalan(10)",
+      "result": {
+        "typed": "\\operatorname{catalan}\\left(10\\right)",
+        "text": "16796",
+        "tex": "16796",
+        "steps": [
+          {
+            "say": "Put 10 opening brackets on 20 places, in any way.",
+            "text": "comb(20, 10) = 184756",
+            "tex": "\\operatorname{comb}\\left(20, 10\\right) = 184756"
+          },
+          {
+            "say": "Only one in 11 of these rows never closes a bracket that isn't open.",
+            "text": "184756/11 = 16796",
+            "tex": "\\frac{184756}{11} = 16796"
+          }
+        ]
+      }
+    },
+    {
+      "line": "catalan(3000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "stirling(5, 3)",
+      "result": {
+        "typed": "\\operatorname{stirling}\\left(5, 3\\right)",
+        "text": "25",
+        "tex": "25",
+        "steps": [
+          {
+            "say": "Take the last thing out, and split the other 4. If they make 3 groups, the last thing joins one of them.",
+            "text": "3*6 = 18",
+            "tex": "3 \\cdot 6 = 18"
+          },
+          {
+            "say": "If they make 2 groups, the last thing is a group of its own.",
+            "text": "7",
+            "tex": "7"
+          },
+          {
+            "say": "Add both.",
+            "text": "18 + 7 = 25",
+            "tex": "18 + 7 = 25"
+          }
+        ],
+        "note": "Neither the order of the groups nor the order inside of them counts.",
+        "table": {
+          "head": [
+            "things",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "1",
+              "7",
+              "6",
+              "1",
+              ""
+            ],
+            [
+              "5",
+              "1",
+              "15",
+              "25",
+              "10",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stirling(8, 1)",
+      "result": {
+        "typed": "\\operatorname{stirling}\\left(8, 1\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "stirling(3, 5)",
+      "result": {
+        "typed": "\\operatorname{stirling}\\left(3, 5\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "bell(4)",
+      "result": {
+        "typed": "\\operatorname{bell}\\left(4\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "Add the ways for 1 group, 2 groups and so on.",
+            "text": "1 + 7 + 6 + 1 = 15",
+            "tex": "1 + 7 + 6 + 1 = 15"
+          }
+        ],
+        "table": {
+          "head": [
+            "things",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "1",
+              ""
+            ],
+            [
+              "4",
+              "1",
+              "7",
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bell(0)",
+      "result": {
+        "typed": "\\operatorname{bell}\\left(0\\right)",
+        "text": "1",
+        "tex": "1"
+      }
+    },
+    {
+      "line": "bell(12)",
+      "result": {
+        "typed": "\\operatorname{bell}\\left(12\\right)",
+        "text": "4213597",
+        "tex": "4213597",
+        "steps": [
+          {
+            "say": "Add the ways for 1 group, 2 groups and so on.",
+            "text": "1 + 2047 + 86526 + 611501 + 1379400 + 1323652 + 627396 + 159027 + 22275 + 1705 + 66 + 1 = 4213597",
+            "tex": "1 + 2047 + 86526 + 611501 + 1379400 + 1323652 + 627396 + 159027 + 22275 + 1705 + 66 + 1 = 4213597"
+          }
+        ],
+        "table": {
+          "head": [
+            "things",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "1",
+              "7",
+              "6",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "1",
+              "15",
+              "25",
+              "10",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "1",
+              "31",
+              "90",
+              "65",
+              "15",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "1",
+              "63",
+              "301",
+              "350",
+              "140",
+              "21",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "1",
+              "127",
+              "966",
+              "1701",
+              "1050",
+              "266",
+              "28",
+              "1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "1",
+              "255",
+              "3025",
+              "7770",
+              "6951",
+              "2646",
+              "462",
+              "36",
+              "1",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "1",
+              "511",
+              "9330",
+              "34105",
+              "42525",
+              "22827",
+              "5880",
+              "750",
+              "45",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "11",
+              "1",
+              "1023",
+              "28501",
+              "145750",
+              "246730",
+              "179487",
+              "63987",
+              "11880",
+              "1155",
+              "55",
+              "1",
+              ""
+            ],
+            [
+              "12",
+              "1",
+              "2047",
+              "86526",
+              "611501",
+              "1379400",
+              "1323652",
+              "627396",
+              "159027",
+              "22275",
+              "1705",
+              "66",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "surjections(5, 3)",
+      "result": {
+        "typed": "\\operatorname{surjections}\\left(5, 3\\right)",
+        "text": "150",
+        "tex": "150",
+        "steps": [
+          {
+            "say": "Start with all functions. Take away those that miss one goal, put back those that miss two, and so on.",
+            "text": "3^5 - 3*2^5 + 3*1^5",
+            "tex": "3^{5} - 3 \\cdot 2^{5} + 3 \\cdot 1^{5}"
+          },
+          {
+            "say": "Work it out.",
+            "text": "243 - 96 + 3 = 150",
+            "tex": "243 - 96 + 3 = 150"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surjections(3, 4)",
+      "result": {
+        "typed": "\\operatorname{surjections}\\left(3, 4\\right)",
+        "text": "0",
+        "tex": "0",
+        "note": "3 arrows can't reach 4 goals."
+      }
+    },
+    {
+      "line": "partitions(5)",
+      "result": {
+        "typed": "\\operatorname{partitions}\\left(5\\right)",
+        "text": "7",
+        "tex": "7",
+        "note": "The order of the parts doesn't count.",
+        "table": {
+          "head": [
+            "sum"
+          ],
+          "rows": [
+            [
+              "5"
+            ],
+            [
+              "4 + 1"
+            ],
+            [
+              "3 + 2"
+            ],
+            [
+              "3 + 1 + 1"
+            ],
+            [
+              "2 + 2 + 1"
+            ],
+            [
+              "2 + 1 + 1 + 1"
+            ],
+            [
+              "1 + 1 + 1 + 1 + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partitions(7, 3)",
+      "result": {
+        "typed": "\\operatorname{partitions}\\left(7, 3\\right)",
+        "text": "4",
+        "tex": "4",
+        "note": "The order of the parts doesn't count.",
+        "table": {
+          "head": [
+            "sum"
+          ],
+          "rows": [
+            [
+              "5 + 1 + 1"
+            ],
+            [
+              "4 + 2 + 1"
+            ],
+            [
+              "3 + 3 + 1"
+            ],
+            [
+              "3 + 2 + 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partitions(40)",
+      "result": {
+        "typed": "\\operatorname{partitions}\\left(40\\right)",
+        "text": "37338",
+        "tex": "37338"
+      }
+    },
+    {
+      "line": "change(10, {1, 2, 5})",
+      "result": {
+        "typed": "\\operatorname{change}\\left(10, \\left\\{1, 2, 5\\right\\}\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Add one coin after the other. Each amount can be paid as before, or with one more of the new coin, and then the rest is an amount to its left."
+          }
+        ],
+        "table": {
+          "head": [
+            "coins",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "and 2",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "3",
+              "4",
+              "4",
+              "5",
+              "5",
+              "6"
+            ],
+            [
+              "and 5",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "change(3, {2})",
+      "result": {
+        "typed": "\\operatorname{change}\\left(3, \\left\\{2\\right\\}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Add one coin after the other. Each amount can be paid as before, or with one more of the new coin, and then the rest is an amount to its left."
+          }
+        ],
+        "table": {
+          "head": [
+            "coins",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "rows": [
+            [
+              "2",
+              "1",
+              "0",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "change(5, {0, 1})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A coin is worth a whole number from 1 up.",
+        "hint": "Write change(10, {1, 2, 5})."
+      }
+    },
+    {
+      "line": "unroll([1, 1], [1, 2], 9)",
+      "result": {
+        "typed": "\\operatorname{unroll}\\left(\\left[1, 1\\right], \\left[1, 2\\right], 9\\right)",
+        "text": "[1, 2, 3, 5, 8, 13, 21, 34, 55, 89]",
+        "tex": "\\left[1, 2, 3, 5, 8, 13, 21, 34, 55, 89\\right]",
+        "steps": [
+          {
+            "say": "The number at place 2:",
+            "text": "2 + 1 = 3",
+            "tex": "2 + 1 = 3"
+          },
+          {
+            "say": "The number at place 3:",
+            "text": "3 + 2 = 5",
+            "tex": "3 + 2 = 5"
+          },
+          {
+            "say": "The number at place 4:",
+            "text": "5 + 3 = 8",
+            "tex": "5 + 3 = 8"
+          }
+        ],
+        "note": "The first number is at place 0."
+      }
+    },
+    {
+      "line": "unroll([2], [0], 6, 1)",
+      "result": {
+        "typed": "\\operatorname{unroll}\\left(\\left[2\\right], \\left[0\\right], 6, 1\\right)",
+        "text": "[0, 1, 3, 7, 15, 31, 63]",
+        "tex": "\\left[0, 1, 3, 7, 15, 31, 63\\right]",
+        "steps": [
+          {
+            "say": "The number at place 1:",
+            "text": "2*0 + 1 = 1",
+            "tex": "2 \\cdot 0 + 1 = 1"
+          },
+          {
+            "say": "The number at place 2:",
+            "text": "2*1 + 1 = 3",
+            "tex": "2 \\cdot 1 + 1 = 3"
+          },
+          {
+            "say": "The number at place 3:",
+            "text": "2*3 + 1 = 7",
+            "tex": "2 \\cdot 3 + 1 = 7"
+          }
+        ],
+        "note": "The first number is at place 0."
+      }
+    },
+    {
+      "line": "unroll([1/2, -1], [3, 2/3], 5)",
+      "result": {
+        "typed": "\\operatorname{unroll}\\left(\\left[\\frac{1}{2}, -1\\right], \\left[3, \\frac{2}{3}\\right], 5\\right)",
+        "text": "[3, 2/3, -8/3, -2, 5/3, 17/6]",
+        "tex": "\\left[3, \\frac{2}{3}, -\\frac{8}{3}, -2, \\frac{5}{3}, \\frac{17}{6}\\right]",
+        "decimal": "3, 0.6666666667, -2.666666667, -2, 1.666666667, 2.833333333",
+        "steps": [
+          {
+            "say": "The number at place 2:",
+            "text": "(1/2)(2/3) - 3 = -8/3",
+            "tex": "\\frac{1}{2} \\cdot \\frac{2}{3} - 3 = -\\frac{8}{3}"
+          },
+          {
+            "say": "The number at place 3:",
+            "text": "(1/2)(-8/3) - 2/3 = -2",
+            "tex": "\\frac{1}{2} \\left(-\\frac{8}{3}\\right) - \\frac{2}{3} = -2"
+          },
+          {
+            "say": "The number at place 4:",
+            "text": "(1/2)(-2) - (-8/3) = 5/3",
+            "tex": "\\frac{1}{2} \\left(-2\\right) - \\left(-\\frac{8}{3}\\right) = \\frac{5}{3}"
+          }
+        ],
+        "note": "The first number is at place 0."
+      }
+    },
+    {
+      "line": "unroll([1], [1], -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Counting needs whole numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "recur([5, -6], [2, 5])",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[5, -6\\right], \\left[2, 5\\right]\\right)",
+        "text": "2^n + 3^n",
+        "tex": "2^{n} + 3^{n}",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x^2 - 5x + 6 = 0",
+            "tex": "x^{2} - 5x + 6 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 3, x = 2",
+            "tex": "x = 3,\\; x = 2"
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*3^n + B*2^n",
+            "tex": "A \\cdot 3^{n} + B \\cdot 2^{n}"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A + B = 2, 3A + 2B = 5",
+            "tex": "A + B = 2,\\; 3A + 2B = 5"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = 1",
+            "tex": "A = 1,\\; B = 1"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "2",
+              "5",
+              "13",
+              "35",
+              "97",
+              "275",
+              "793",
+              "2315"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([4, -4], [1, 6])",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[4, -4\\right], \\left[1, 6\\right]\\right)",
+        "text": "2n*2^n + 2^n",
+        "tex": "2n \\cdot 2^{n} + 2^{n}",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x^2 - 4x + 4 = 0",
+            "tex": "x^{2} - 4x + 4 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "A root that comes twice also gives n times its power."
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*2^n + B*n*2^n",
+            "tex": "A \\cdot 2^{n} + B n \\cdot 2^{n}"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A = 1, 2A + 2B = 6",
+            "tex": "A = 1,\\; 2A + 2B = 6"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = 2",
+            "tex": "A = 1,\\; B = 2"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "1",
+              "6",
+              "20",
+              "56",
+              "144",
+              "352",
+              "832",
+              "1920"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([1, 1], [0, 1])",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[1, 1\\right], \\left[0, 1\\right]\\right)",
+        "text": "sqrt(5)((1 + sqrt(5))/2)^n/5 - sqrt(5)((1 - sqrt(5))/2)^n/5",
+        "tex": "\\frac{\\sqrt{5} \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}}{5} - \\frac{\\sqrt{5} \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}}{5}",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x^2 - x - 1 = 0",
+            "tex": "x^{2} - x - 1 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = (1 + sqrt(5))/2, x = (1 - sqrt(5))/2",
+            "tex": "x = \\frac{1 + \\sqrt{5}}{2},\\; x = \\frac{1 - \\sqrt{5}}{2}"
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*((1 + sqrt(5))/2)^n + B*((1 - sqrt(5))/2)^n",
+            "tex": "A \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n} + B \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A + B = 0, B*(1 - sqrt(5))/2 + A*(1 + sqrt(5))/2 = 1",
+            "tex": "A + B = 0,\\; \\frac{B \\left(1 - \\sqrt{5}\\right)}{2} + \\frac{A \\left(1 + \\sqrt{5}\\right)}{2} = 1"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = sqrt(5)/5, B = -sqrt(5)/5",
+            "tex": "A = \\frac{\\sqrt{5}}{5},\\; B = -\\frac{\\sqrt{5}}{5}"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "0",
+              "1",
+              "1",
+              "2",
+              "3",
+              "5",
+              "8",
+              "13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([2], [0], 1)",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[2\\right], \\left[0\\right], 1\\right)",
+        "text": "2^n - 1",
+        "tex": "2^{n} - 1",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x - 2 = 0",
+            "tex": "x - 2 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 2",
+            "tex": "x = 2"
+          },
+          {
+            "say": "The same number is added every time. That works like one more root, 1."
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*2^n + B",
+            "tex": "A \\cdot 2^{n} + B"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A + B = 0, 2A + B = 1",
+            "tex": "A + B = 0,\\; 2A + B = 1"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = -1",
+            "tex": "A = 1,\\; B = -1"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "0",
+              "1",
+              "3",
+              "7",
+              "15",
+              "31",
+              "63",
+              "127"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([1], [1], 3)",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[1\\right], \\left[1\\right], 3\\right)",
+        "text": "3n + 1",
+        "tex": "3n + 1",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x - 1 = 0",
+            "tex": "x - 1 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 1",
+            "tex": "x = 1"
+          },
+          {
+            "say": "The same number is added every time. That works like one more root, 1."
+          },
+          {
+            "say": "But 1 is a root already, so it comes once more, with one more n in front."
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A + B*n",
+            "tex": "A + B n"
+          },
+          {
+            "say": "Use the first 2 numbers to find the letters.",
+            "text": "A = 1, A + B = 4",
+            "tex": "A = 1,\\; A + B = 4"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = 3",
+            "tex": "A = 1,\\; B = 3"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "1",
+              "4",
+              "7",
+              "10",
+              "13",
+              "16",
+              "19",
+              "22"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([6, -11, 6], [0, 1, 5])",
+      "result": {
+        "typed": "\\operatorname{recur}\\left(\\left[6, -11, 6\\right], \\left[0, 1, 5\\right]\\right)",
+        "text": "3^n - 2^n",
+        "tex": "3^{n} - 2^{n}",
+        "steps": [
+          {
+            "say": "Try a power: put x^n in the place of the number at n. After you divide by the smallest power, this is left.",
+            "text": "x^3 - 6x^2 + 11x - 6 = 0",
+            "tex": "x^{3} - 6x^{2} + 11x - 6 = 0"
+          },
+          {
+            "say": "Solve it.",
+            "text": "x = 3, x = 2, x = 1",
+            "tex": "x = 3,\\; x = 2,\\; x = 1"
+          },
+          {
+            "say": "So the formula has this form.",
+            "text": "A*3^n + B*2^n + C",
+            "tex": "A \\cdot 3^{n} + B \\cdot 2^{n} + C"
+          },
+          {
+            "say": "Use the first 3 numbers to find the letters.",
+            "text": "A + B + C = 0, 3A + 2B + C = 1, 9A + 4B + C = 5",
+            "tex": "A + B + C = 0,\\; 3A + 2B + C = 1,\\; 9A + 4B + C = 5"
+          },
+          {
+            "say": "This is the solution.",
+            "text": "A = 1, B = -1, C = 0",
+            "tex": "A = 1,\\; B = -1,\\; C = 0"
+          }
+        ],
+        "note": "n counts from 0.",
+        "table": {
+          "head": [
+            "n",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "rows": [
+            [
+              "number",
+              "0",
+              "1",
+              "5",
+              "19",
+              "65",
+              "211",
+              "665",
+              "2059"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "recur([0, -1], [1, 1])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This rule has no formula with real numbers that SparkQuill can write.",
+        "hint": "unroll shows the numbers themselves."
+      }
+    },
+    {
+      "line": "recur([1, 2], [1])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The rule and the start need the same length.",
+        "hint": "For a(n) = a(n-1) + a(n-2) with 0 and 1 at the start, write recur([1, 1], [0, 1])."
       }
     },
     {

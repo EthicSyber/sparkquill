@@ -4,7 +4,7 @@ summary: "The math of separate things: true and false, sets, counting, networks 
 project: puzzles, circuits, stamps, and proofs of your own
 school: Mathematics
 order: 108
-decks: [logic-and-proofs, sets-functions-relations]
+decks: [logic-and-proofs, sets-functions-relations, counting]
 quiz: discrete-math-quiz
 tags: [discrete-math]
 ---
@@ -30,7 +30,9 @@ The [math tools](/math) know logic. Type `and`, `or`, `not`, `->` and `<->` betw
 
 For sets, there are `union`, `intersect`, `difference` and `powerset`, and `regions` fills a Venn diagram. A set of pairs is a relation. `properties` tests it, `closure` and `hasse` add or remove its shortcuts, and `mapping` says what kind of function it is.
 
-After each lesson, take its quiz. [Endless logic](/decks/generate:logic) and [Endless sets and relations](/decks/generate:sets) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs) and [Sets, functions and relations](/decks/sets-functions-relations), you type your answers.
+For counting, `choices` and `orders` write down every case, so you can check a formula with small numbers. `multichoose`, `derange`, `stirling`, `partitions` and `catalan` show the steps for the famous numbers, and `recur` turns a rule into a formula.
+
+After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets) and [Endless counting](/decks/generate:counting) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations) and [Counting](/decks/counting), you type your answers.
 
 ## The path
 
@@ -75,3 +77,24 @@ After each lesson, take its quiz. [Endless logic](/decks/generate:logic) and [En
 | DM29 | Pairing up compares sets that never end |
 | DM30 | No list can hold all the real numbers |
 | DM31 | Not every rule makes a set |
+
+### Unit 3: Counting
+
+| Lesson | The new idea |
+|---|---|
+| DM32 | "And" multiplies, "or" adds |
+| DM33 | The opposite is often easier to count |
+| DM34 | n things have n! orders |
+| DM35 | If everything was counted d times, divide by d |
+| DM36 | A team is a subset |
+| DM37 | With Ada or without her |
+| DM38 | Two answers to one question make a proof |
+| DM39 | Bars between the stars turn a box into a row |
+| DM40 | More things than places means a shared place |
+| DM41 | Plus and minus take turns until it's right |
+| DM42 | Ask if you can tell the boxes apart |
+| DM43 | Dots turned on their side are a proof |
+| DM44 | The last step gives you the rule |
+| DM45 | Powers fit a rule, and a mix fits the start |
+| DM46 | Multiplying brackets counts for you |
+| DM47 | One mirror turns bad rows into easy ones |

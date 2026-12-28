@@ -81,6 +81,7 @@ TOPICS = (
     Topic("eigenvalues", "Endless eigenvalues", "Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.", "math"),
     Topic("logic", "Endless logic", "Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.", "math"),
     Topic("sets", "Endless sets and relations", "Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.", "math"),
+    Topic("counting", "Endless counting", "Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.", "math"),
 )
 
 
@@ -8246,6 +8247,370 @@ def _set_countable(rng: Rng) -> Made:
     return {"prompt": "Which of these sets is countable?", "right": rng.pick(COUNTABLE), "wrong": rng.shuffled(UNCOUNTABLE)[:3], "why": "You can put them in a list so that each one comes up at some point. For the other three, no list is enough."}
 
 
+def _sure(ask: str, right: int, wrong: Iterable[int], why: str) -> Made:
+    """A counting question. A wrong answer that isn't above 0 is left out."""
+    return _length(ask, right, [w for w in _without(wrong, right) if w > 0], why)
+
+
+def _product_text(values: Iterable[int]) -> str:
+    return f" {DOT} ".join(map(str, values))
+
+
+def _over_text(top, bottom) -> str:
+    return f"\\frac{{{top}}}{{{bottom}}}"
+
+
+def _choose_text(n: int, k: int) -> str:
+    return f"\\binom{{{n}}}{{{k}}}"
+
+
+def _cnt_menu(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 6), rng.int(3, 8), rng.int(2, 5)
+    right = a * b * c
+    return _sure(f"A menu has {a} starters, {b} main dishes and {c} desserts. How many meals with one of each can you put together?", right,
+                 [a + b + c, a * b + c, a * b, right * 2], f"One step after the other, so multiply: {_f(f'{_product_text((a, b, c))} = {right}')}.")
+
+
+def _cnt_shelf(rng: Rng) -> Made:
+    a, b, both = rng.int(5, 20), rng.int(4, 15), rng.int(0, 1)
+    ask = f"A shelf has {a} novels and {b} comics. "
+    if both:
+        return _sure(ask + "You take one novel and one comic. How many ways are there?", a * b, [a + b, a * b - 1, 2 * a * b, a * (b - 1)], f"\"And\" multiplies: {_f(f'{a} {DOT} {b} = {a * b}')}.")
+    return _sure(ask + "You take one book. How many ways are there?", a + b, [a * b, a + b - 1, 2 * (a + b), a], f"\"Or\" adds: {_f(f'{a} + {b} = {a + b}')}.")
+
+
+def _cnt_code(rng: Rng) -> Made:
+    size, n, twice = rng.int(4, 9), rng.int(3, 4), rng.int(0, 1)
+    every, once = size ** n, math.perm(size, n)
+    ask = f"A code has {n} places, and each one is a digit from 1 to {size}."
+    if twice:
+        return _sure(f"{ask} How many codes are there?", every, [once, size * n, n ** size, size ** (n - 1)], f"There are {size} choices for each place: {_f(f'{size}^{n} = {every}')}.")
+    return _sure(f"{ask} No digit comes twice. How many codes are there?", once, [every, size * n, math.comb(size, n), once * 2], f"There's one choice less for each place: {_f(f'{_product_text(range(size, size - n, -1))} = {once}')}.")
+
+
+def _cnt_roads(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 7), rng.int(2, 7), rng.int(1, 5)
+    right = a * b + c
+    return _sure(f"There are {a} roads from Ash to Birch and {b} from Birch to Cedar. There {'is 1 road' if c == 1 else f'are {c} roads'} straight from Ash to Cedar. In how many ways can you get from Ash to Cedar, without going back?", right,
+                 [a + b + c, a * b * c, a * b, a * (b + c)], f"Through Birch or straight: {_f(f'{a} {DOT} {b} + {c} = {right}')}.")
+
+
+def _cnt_rest(rng: Rng) -> Made:
+    size, n = rng.int(4, 10), rng.int(2, 4)
+    last, digit = size - 1, rng.int(0, size - 1)
+    every, none = size ** n, (size - 1) ** n
+    return _sure(f"A code has {n} places, and each one is a digit from 0 to {last}. How many codes have at least one {digit}?", every - none,
+                 [none, n * size ** (n - 1), n * (size - 1) ** (n - 1), every - none - 1], f"Take the codes without it away from all of them: {_f(f'{size}^{n} - {size - 1}^{n} = {every} - {none}')}.")
+
+
+def _cnt_apart(rng: Rng) -> Made:
+    n = rng.int(4, 7)
+    every, beside = math.factorial(n), 2 * math.factorial(n - 1)
+    return _sure(f"{n} people stand in a row, and two of them don't want to stand side by side. In how many ways can they stand?", every - beside,
+                 [every, beside, every - beside // 2, every - 2], f"Glue the two together to count the bad rows: {_f(f'{n}! - 2 {DOT} {n - 1}! = {every} - {beside}')}.")
+
+
+def _cnt_order(rng: Rng) -> Made:
+    n = rng.int(3, 8)
+    right = math.factorial(n)
+    thing = rng.pick(("songs", "books", "photos", "flags", "cards"))
+    return _sure(f"In how many orders can you put {n} different {thing}?", right, [n * n, n * (n + 1) // 2, right // n, 2 ** n], f"{_f(f'{n}! = {_product_text(range(n, 0, -1))} = {right}')}.")
+
+
+def _cnt_podium(rng: Rng) -> Made:
+    n, k = rng.int(6, 12), rng.int(2, 3)
+    right = math.perm(n, k)
+    jobs = "a chair and a deputy" if k == 2 else "a chair, a deputy and a treasurer"
+    return _sure(f"A club with {n} members needs {jobs}, all of them different people. How many ways are there?", right, [n ** k, math.comb(n, k), n * k, right // (n - k + 1)],
+                 f"There's one choice less for each job: {_f(f'{_product_text(range(n, n - k, -1))} = {right}')}.")
+
+
+def _cnt_glue(rng: Rng) -> Made:
+    a, b = rng.int(2, 4), rng.int(2, 4)
+    right = math.factorial(a) * math.factorial(b + 1)
+    return _sure(f"{a} cats and {b} dogs stand in a row, and all the cats stand together. How many ways are there?", right,
+                 [math.factorial(a + b), math.factorial(a) * math.factorial(b), math.factorial(b + 1), 2 * right], f"The cats are one block with {_f(f'{a}!')} orders inside, and with the dogs there are {b + 1} things in a row: {_f(f'{a}! {DOT} {b + 1}! = {right}')}.")
+
+
+def _cnt_gaps(rng: Rng) -> Made:
+    b = rng.int(2, 5)
+    a = rng.int(2, min(3, b + 1))
+    dogs, gaps = math.factorial(b), math.perm(b + 1, a)
+    return _sure(f"{a} cats and {b} dogs stand in a row, and no two cats stand side by side. How many ways are there?", dogs * gaps,
+                 [math.factorial(a + b), dogs * math.comb(b + 1, a), dogs * math.factorial(a), math.factorial(a + b) - math.factorial(a) * math.factorial(b + 1)],
+                 f"The dogs have {_f(f'{b}! = {dogs}')} orders and make {b + 1} gaps. The cats choose gaps: {_f(f'{_product_text(range(b + 1, b + 1 - a, -1))} = {gaps}')}. Multiply.")
+
+
+COUNT_WORDS = ("BOOK", "KAYAK", "BANANA", "PEPPER", "COFFEE", "LETTER", "CHEESE", "TATTOO", "BALLOON", "SUCCESS", "BUBBLE", "PUZZLE", "TOMATO", "COCOA", "RADAR", "EERIE", "MUMMY", "BAMBOO", "POPPY", "APPLE", "ROTOR", "CANAL", "HAMMER", "KITTEN")
+
+
+def _cnt_word(rng: Rng) -> Made:
+    word = rng.pick(COUNT_WORDS)
+    n = len(word)
+    sizes = [word.count(c) for c in dict.fromkeys(word) if word.count(c) > 1]
+    below = math.prod(map(math.factorial, sizes))
+    right = math.factorial(n) // below
+    over = _over_text(f"{n}!", f" {DOT} ".join(f"{k}!" for k in sizes))
+    return _sure(f"How many different words can you make from the letters of {word}? They don't have to mean anything.", right,
+                 [math.factorial(n), math.factorial(n) // sum(sizes), right * 2, right // 2, math.factorial(len(set(word)))], f"Divide by the orders of the equal letters: {_f(f'{over} = {right}')}.")
+
+
+def _cnt_round(rng: Rng) -> Made:
+    ring, n = rng.int(0, 1), rng.int(4, 8)
+    seats = math.factorial(n - 1)
+    over = _over_text(f"{n}!", f"{n} {DOT} 2" if ring else n)
+    if ring:
+        return _sure(f"{n} different beads are on a ring, and you can turn the ring over. How many different rings are there?", seats // 2, [seats, math.factorial(n), math.factorial(n) // 2, seats // 4],
+                     f"Turning gives {n} equal ones and the mirror doubles that: {_f(f'{over} = {seats // 2}')}.")
+    return _sure(f"{n} people sit down at a round table. Only who sits next to whom on which side counts. How many ways are there?", seats, [math.factorial(n), seats // 2, n * n, math.factorial(n - 2)],
+                 f"All {n} turns of the table are the same: {_f(f'{over} = {n - 1}! = {seats}')}.")
+
+
+def _cnt_partners(rng: Rng) -> Made:
+    n = rng.int(2, 5)
+    odd = list(range(2 * n - 1, 0, -2))
+    right = math.prod(odd)
+    return _sure(f"In how many ways can you split {2 * n} people into {n} pairs?", right, [math.comb(2 * n, 2), math.factorial(2 * n) // 2 ** n, math.factorial(n), right * 2, right + n],
+                 f"The first one has {2 * n - 1} possible partners, the next one that's left has two less, and so on: {_f(f'{_product_text(odd)} = {right}')}.")
+
+
+def _cnt_team(rng: Rng) -> Made:
+    n = rng.int(5, 12)
+    k = rng.int(2, min(4, n - 2))
+    right = math.comb(n, k)
+    over = _over_text(_product_text(range(n, n - k, -1)), _product_text(range(k, 0, -1)))
+    return _sure(f"How many teams of {k} can you choose from {n} people?", right, [math.perm(n, k), n * k, math.comb(n, k - 1), math.comb(n - 1, k)],
+                 f"{_f(f'{_choose_text(n, k)} = {over} = {right}')}.")
+
+
+def _cnt_ones(rng: Rng) -> Made:
+    n = rng.int(5, 10)
+    k = rng.int(2, n - 2)
+    right = math.comb(n, k)
+    return _sure(f"How many rows of {n} digits, each 0 or 1, have exactly {k} ones?", right, [2 ** n, n * k, 2 ** k, math.comb(n, k - 1), math.comb(n - 1, k)], f"Choose the places for the ones: {_f(f'{_choose_text(n, k)} = {right}')}.")
+
+
+def _cnt_city(rng: Rng) -> Made:
+    a, b = rng.int(3, 6), rng.int(2, 4)
+    every = math.comb(a + b, b)
+    ask = f"You go {a} blocks to the right and {b} blocks up, and never back."
+    if rng.int(0, 1):
+        return _sure(f"{ask} How many ways are there?", every, [a * b, 2 ** (a + b), math.comb(a + b, b - 1), every - 1, (a + 1) * (b + 1)], f"A way is a word with {a} R and {b} U: {_f(f'{_choose_text(a + b, b)} = {every}')}.")
+    c, d = rng.int(1, a - 1), rng.int(1, b - 1)
+    first, then = math.comb(c + d, d), math.comb(a + b - c - d, b - d)
+    return _sure(f"{ask} You have to pass the corner that's {c} to the right and {d} up. How many ways are there?", first * then, [every, first + then, every - first * then, first * every],
+                 f"To the corner and then on: {_f(f'{_choose_text(c + d, d)} {DOT} {_choose_text(a + b - c - d, b - d)} = {first} {DOT} {then} = {first * then}')}.")
+
+
+def _cnt_committee(rng: Rng) -> Made:
+    a, b = rng.int(4, 8), rng.int(4, 8)
+    i, j = rng.int(1, 3), rng.int(1, 3)
+    one, two = math.comb(a, i), math.comb(b, j)
+    return _sure(f"You choose {i} of {a} women and {j} of {b} men for a team. How many teams are there?", one * two, [one + two, math.comb(a + b, i + j), math.perm(a, i) * math.perm(b, j), i * a * j * b],
+                 f"Two steps, so multiply: {_f(f'{_choose_text(a, i)} {DOT} {_choose_text(b, j)} = {one} {DOT} {two} = {one * two}')}.")
+
+
+def _cnt_one_teacher(rng: Rng) -> Made:
+    a, b, k = rng.int(2, 5), rng.int(4, 7), rng.int(2, 3)
+    every, none = math.comb(a + b, k), math.comb(b, k)
+    return _sure(f"A team of {k} is chosen from {a} teachers and {b} students. How many teams have at least one teacher?", every - none, [a * math.comb(a + b - 1, k - 1), every, none, a * math.comb(b, k - 1)],
+                 f"Take the teams with no teacher away: {_f(f'{_choose_text(a + b, k)} - {_choose_text(b, k)} = {every} - {none}')}.")
+
+
+def _cnt_two_above(rng: Rng) -> Made:
+    n = rng.int(6, 12)
+    k = rng.int(1, n - 2)
+    a, b = math.comb(n, k), math.comb(n, k + 1)
+    return _sure(f"{_f(f'{_choose_text(n, k)} = {a}')} and {_f(f'{_choose_text(n, k + 1)} = {b}')}. What is {_f(_choose_text(n + 1, k + 1))}?", a + b, [a * b, abs(a - b), 2 * b, 2 * a, a + b + 1],
+                 f"Each number in the triangle is the sum of the two above it: {_f(f'{a} + {b} = {a + b}')}.")
+
+
+def _cnt_front(rng: Rng) -> Made:
+    c, n = rng.int(1, 4), rng.int(4, 7)
+    k = rng.int(1, n - 1)
+    ways = math.comb(n, k)
+    right = ways * c ** (n - k)
+    return _sure(f"Which number stands in front of {_f('x' if k == 1 else f'x^{k}')} in {_f(f'(x + {c})^{n}')}?", right, [ways, ways * c, ways * c ** k, c ** (n - k), right + ways],
+                 f"Take the x from {k} of the {n} brackets, and the {c} from the others: {_f(f'{_choose_text(n, k)} {DOT} {c}^{n - k} = {right}')}.")
+
+
+def _cnt_shakes(rng: Rng) -> Made:
+    n, each = rng.int(5, 14), rng.int(2, 4)
+    if n * each % 2:
+        n += 1
+    right = n * each // 2
+    return _sure(f"At a party with {n} people, each one shook exactly {each} hands. How many handshakes were there?", right, [n * each, math.comb(n, 2), n * each - 1, n + each], f"The sum {_f(f'{n} {DOT} {each} = {n * each}')} counts each handshake twice.")
+
+
+def _cnt_scoops(rng: Rng) -> Made:
+    kinds, k = rng.int(3, 7), rng.int(2, 6)
+    right = math.comb(kinds + k - 1, k)
+    return _sure(f"A shop has {kinds} kinds of donuts. How many different boxes of {k} are there, if you may take a kind several times?", right, [kinds ** k, math.comb(kinds + k, k), kinds * k, k ** kinds, right + 1],
+                 f"{k} stars and {kinds - 1} bars: {_f(f'{_choose_text(kinds + k - 1, k)} = {right}')}.")
+
+
+def _cnt_equation(rng: Rng) -> Made:
+    letters, least = rng.int(3, 4), rng.int(0, 1)
+    n = rng.int(5, 12)
+    left = n - least * letters
+    right = math.comb(left + letters - 1, letters - 1)
+    other = math.comb(n + letters - 1, letters - 1) if least else math.comb(n - 1, letters - 1)
+    why = f"{left} stars and {letters - 1} bars: {_f(f'{_choose_text(left + letters - 1, letters - 1)} = {right}')}."
+    names = " + ".join("xyzw"[:letters])
+    return _sure(f"How many solutions with whole numbers from {least} up does {_f(f'{names} = {n}')} have?", right,
+                 [other, letters ** n if n < 6 else n * letters, math.comb(n, letters), right + letters], f"First give 1 to each letter. Then {why}" if least else why)
+
+
+def _cnt_socks(rng: Rng) -> Made:
+    colors, same = rng.int(3, 8), rng.int(2, 4)
+    right = colors * (same - 1) + 1
+    return _sure(f"A drawer has many socks in {colors} colors. How many do you have to take without looking to be sure of {same} with the same color?", right, [colors * same, right - 1, colors + same, same, colors + 1],
+                 f"In the worst case, you have {same - 1} of each color, and that's {colors * (same - 1)}. The next one decides it.")
+
+
+def _cnt_fullest(rng: Rng) -> Made:
+    holes, things = rng.int(3, 12), rng.int(20, 100)
+    right = -(-things // holes)
+    return _sure(f"{things} letters go into {holes} boxes. How many letters does the fullest box have at least?", right, [things // holes, right + 1, right - 1, things - holes, holes],
+                 f"With at most {right - 1} in each box, there would be room for only {holes * (right - 1)}.")
+
+
+WRONG_HATS = (1, 0, 1, 2, 9, 44, 265, 1854)
+
+
+def _cnt_hats(rng: Rng) -> Made:
+    n = rng.int(4, 7)
+    k = rng.int(0, 2)
+    ways, rest = math.comb(n, k), WRONG_HATS[n - k]
+    right = ways * rest
+    words = ("nobody gets", "exactly one person gets", "exactly two people get")[k]
+    why = f"There are {_f(f'D_{n} = {rest}')} such orders." if k == 0 else f"Choose who is right in {ways} ways, and all the others are wrong: {_f(f'{ways} {DOT} D_{n - k} = {ways} {DOT} {rest} = {right}')}."
+    return _sure(f"{n} people take their hats back without looking. In how many ways does it happen that {words} the right hat?", right, [math.factorial(n) - right, ways * math.factorial(n - k), WRONG_HATS[n - 1], math.factorial(n - 1), rest], why)
+
+
+def _onto_count(n: int, k: int) -> int:
+    return sum((-1) ** j * math.comb(k, j) * (k - j) ** n for j in range(k + 1))
+
+
+def _cnt_nobody_empty(rng: Rng) -> Made:
+    k = rng.int(2, 4)
+    n = rng.int(k + 1, 6)
+    right = _onto_count(n, k)
+    return _sure(f"{n} different toys go to {k} children, and each child gets at least one. How many ways are there?", right, [k ** n, right // math.factorial(k), k ** n - k, math.perm(n, k), n ** k],
+                 f"Take away the ways that miss one child, and put back what you took away twice. It's {_f(str(right))} of the {_f(f'{k}^{n} = {k ** n}')} ways.")
+
+
+def _cnt_groups(rng: Rng) -> Made:
+    n, k = rng.int(4, 8), rng.int(2, 4)
+    if k >= n:
+        k = n - 1
+    joins, alone = (_onto_count(n - 1, j) // math.factorial(j) for j in (k, k - 1))
+    right = k * joins + alone
+    return _sure(f"{n - 1} people can split into {k - 1} group{'' if k == 2 else 's'} in {alone} way{'' if alone == 1 else 's'}, and into {k} groups in {joins} way{'' if joins == 1 else 's'}. In how many ways can {n} people split into {k} groups?", right,
+                 [joins + alone, k * (joins + alone), joins + k * alone, k * joins], f"The last person is alone, or joins one of the {k} groups: {_f(f'{alone} + {k} {DOT} {joins} = {right}')}.")
+
+
+def _split_count(n: int, k: int) -> int:
+    """Ways to write n as a sum of k parts, in any order."""
+    if n <= 0 or k <= 0:
+        return int(n == k == 0)
+    return _split_count(n - 1, k - 1) + _split_count(n - k, k)
+
+
+def _cnt_sums(rng: Rng) -> Made:
+    kind, n = rng.int(0, 2), rng.int(5, 9)
+    unordered = sum(_split_count(n, k) for k in range(1, n + 1))
+    if kind == 0:
+        right = 2 ** (n - 1)
+        return _sure(f"In how many ways can you write {n} as a sum of whole numbers from 1 up, if the order counts? The number alone counts, too.", right, [unordered, 2 ** n, right - 1, n * n], f"There are {n - 1} gaps between {n} ones, and each one gets a plus or not: {_f(f'2^{{{n - 1}}} = {right}')}.")
+    if kind == 1:
+        k = rng.int(2, 4)
+        right = math.comb(n - 1, k - 1)
+        return _sure(f"In how many ways can you write {n} as a sum of {k} whole numbers from 1 up, if the order counts?", right, [_split_count(n, k), math.comb(n, k), 2 ** (n - 1), math.comb(n + k - 1, k - 1)], f"Choose {k - 1} of the {n - 1} gaps for a plus: {_f(f'{_choose_text(n - 1, k - 1)} = {right}')}.")
+    k = rng.int(2, 3)
+    right = _split_count(n, k)
+    return _sure(f"In how many ways can you write {n} as a sum of {k} whole numbers from 1 up, if the order doesn't count?", right, [math.comb(n - 1, k - 1), unordered, right + 1, right + 2], "Write the largest part first, and go through them one by one.")
+
+
+def _cnt_follow(rng: Rng) -> Made:
+    p, q = rng.int(1, 3), rng.int(1, 3)
+    values = [rng.int(0, 3), rng.int(1, 4)]
+    while len(values) < 6:
+        values.append(p * values[-1] + q * values[-2])
+    rule = f"a_n = {p if p > 1 else ''}a_{{n-1}} + {q if q > 1 else ''}a_{{n-2}}"
+    last = rng.int(4, 5)
+    return _sure(f"{_f(rule)} with {_f(f'a_0 = {values[0]}')} and {_f(f'a_1 = {values[1]}')}. What is {_f(f'a_{last}')}?", values[last], [values[last - 1], values[last] + 1, p * values[last - 2] + q * values[last - 1], values[last - 1] + values[last - 2], values[last] + p],
+                 f"Step by step: {', '.join(map(str, values[:last + 1]))}.")
+
+
+def _cnt_stairs(rng: Rng) -> Made:
+    steps = rng.pick(((1, 2), (1, 3), (1, 2, 3), (2, 3), (1, 4)))
+    n = rng.int(5, 9)
+    ways = [1]
+    for i in range(1, n + 1):
+        ways.append(sum(ways[i - s] for s in steps if s <= i))
+    words = " or ".join(map(str, steps)) if len(steps) == 2 else "1, 2 or 3"
+    return _sure(f"You go up {n} stairs. With each step, you take {words} of them. How many ways are there?", ways[n], [ways[n - 1], ways[n] + 1, 2 ** (n - 1), n, ways[n] + ways[n - 1]],
+                 f"Look at the last step: the ways to stair n are the sum of the ways {' and '.join(str(s) for s in steps)} stairs before. That gives {', '.join(map(str, ways[1:]))}.")
+
+
+def _cnt_formula(rng: Rng) -> Made:
+    r = rng.int(2, 6)
+    s = rng.int(1, r - 1)
+    a, b = rng.int(1, 3), rng.int(1, 3)
+    first, second = a + b, a * r + b * s
+
+    def shown(a: int, b: int, r: int, s: int) -> str:
+        part = lambda c, x: str(c) if x == 1 else f"{'' if c == 1 else f'{c} {DOT} '}{x}^n"  # noqa: E731
+        return f"{part(a, r)} + {part(b, s)}"
+    right = shown(a, b, r, s)
+    wrong = [w for w in dict.fromkeys((shown(b, a, r, s), shown(a, b, r + 1, s), shown(a + 1, b, r, s), shown(a, b + 1, r, s))) if w != right]
+    p, q = r + s, r * s
+    return {"prompt": f"{_f(f'a_n = {p}a_{{n-1}} - {q}a_{{n-2}}')} with {_f(f'a_0 = {first}')} and {_f(f'a_1 = {second}')}. What's the formula for {_f('a_n')}?", "right": _f(right), "accept": [right.replace(DOT, "*")], "match": "math",
+            "wrong": [_f(w) for w in wrong[:3]], "why": f"{_f(f'x^2 = {p}x - {q}')} has the solutions {r} and {s}. The start gives the numbers in front."}
+
+
+def _cnt_growth(rng: Rng) -> Made:
+    r = rng.int(2, 9)
+    s = rng.pick([v for v in range(-r + 1, r) if v])
+    p, q = r + s, -r * s
+    rule = f"{'' if p == 1 else p}a_{{n-1}} {'-' if q < 0 else '+'} {'' if abs(q) == 1 else abs(q)}a_{{n-2}}"
+    return _sure(f"What is the largest solution of the characteristic equation of {_f(f'a_n = {rule}')}?", r, [abs(s), r + 1, p, abs(q), r + 2], f"The solutions are {_f(str(r))} and {_f(str(s))}, because their sum is {_f(str(p))} and their product is {_f(str(r * s))}.")
+
+
+def _cnt_coins(rng: Rng) -> Made:
+    coins = rng.pick(((1, 2), (1, 2, 5), (1, 5, 10), (2, 5), (1, 3), (1, 2, 3), (2, 3), (1, 5), (1, 2, 4)))
+    amount = rng.int(6, 20)
+    ways = [1] + [0] * amount
+    for coin in coins:
+        for i in range(coin, amount + 1):
+            ways[i] += ways[i - coin]
+    right = ways[amount]
+    names = ", ".join(map(str, coins[:-1])) + f" and {coins[-1]}"
+    return _sure(f"In how many ways can you pay {amount} with coins of {names}? The order doesn't count.", right, [right + 1, right - 1, amount // coins[-1], right * 2, amount],
+                 f"Go through the number of coins of {coins[-1]}, and count what's possible for the rest.")
+
+
+def _cnt_bowl(rng: Rng) -> Made:
+    a, b = rng.int(2, 5), rng.int(2, 5)
+    k = rng.int(2, a + b - 1)
+    right = sum(1 for i in range(a + 1) if 0 <= k - i <= b)
+    bracket = lambda m: "(1 + x" + "".join(f" + x^{i}" for i in range(2, m + 1)) + ")"  # noqa: E731
+    return _sure(f"Which number stands in front of {_f(f'x^{k}')} in {_f(bracket(a) + bracket(b))}?", right, [k, k + 1, right + 1, right - 1, a * b],
+                 f"Count the ways to reach the exponent {k} with one power from each bracket.")
+
+
+CATALAN = (1, 1, 2, 5, 14, 42, 132, 429)
+
+
+def _cnt_match(rng: Rng) -> Made:
+    n, kind = rng.int(2, 6), rng.int(0, 2)
+    right = CATALAN[n]
+    ask = (f"In how many ways can you write {n} pairs of brackets so that they match?", f"In how many ways can you cut a polygon with {n + 2} corners into triangles, without cuts that cross?",
+           f"In how many ways can you put brackets into a product of {n + 1} factors, without changing their order?")[kind]
+    return _sure(ask, right, [CATALAN[n - 1], math.comb(2 * n, n), CATALAN[n + 1], 2 ** n, right + n], f"It's the Catalan number {_f(f'C_{n} = {_over_text(1, n + 1)}{_choose_text(2 * n, n)} = {right}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -9157,6 +9522,42 @@ KINDS: dict[str, Kind] = {
     "set-list": Kind("sets", "Endless sets", "intermediate", _set_list),
     "set-diagonal": Kind("sets", "Endless sets", "advanced", _set_diagonal),
     "set-countable": Kind("sets", "Endless sets", "intermediate", _set_countable, typed=False),
+    "cnt-menu": Kind("counting", "Multiply and add", "entry", _cnt_menu),
+    "cnt-shelf": Kind("counting", "Multiply and add", "entry", _cnt_shelf),
+    "cnt-code": Kind("counting", "Multiply and add", "entry", _cnt_code),
+    "cnt-roads": Kind("counting", "Multiply and add", "entry", _cnt_roads),
+    "cnt-rest": Kind("counting", "Multiply and add", "intermediate", _cnt_rest),
+    "cnt-apart": Kind("counting", "Multiply and add", "intermediate", _cnt_apart),
+    "cnt-order": Kind("counting", "Orders and doubles", "entry", _cnt_order),
+    "cnt-podium": Kind("counting", "Orders and doubles", "entry", _cnt_podium),
+    "cnt-glue": Kind("counting", "Orders and doubles", "intermediate", _cnt_glue),
+    "cnt-gaps": Kind("counting", "Orders and doubles", "advanced", _cnt_gaps),
+    "cnt-word": Kind("counting", "Orders and doubles", "intermediate", _cnt_word),
+    "cnt-round": Kind("counting", "Orders and doubles", "intermediate", _cnt_round),
+    "cnt-partners": Kind("counting", "Orders and doubles", "intermediate", _cnt_partners),
+    "cnt-team": Kind("counting", "Choices", "entry", _cnt_team),
+    "cnt-ones": Kind("counting", "Choices", "entry", _cnt_ones),
+    "cnt-city": Kind("counting", "Choices", "intermediate", _cnt_city),
+    "cnt-committee": Kind("counting", "Choices", "intermediate", _cnt_committee),
+    "cnt-one-teacher": Kind("counting", "Choices", "intermediate", _cnt_one_teacher),
+    "cnt-two-above": Kind("counting", "Choices", "entry", _cnt_two_above),
+    "cnt-front": Kind("counting", "Choices", "intermediate", _cnt_front),
+    "cnt-shakes": Kind("counting", "Choices", "entry", _cnt_shakes),
+    "cnt-scoops": Kind("counting", "Choices", "intermediate", _cnt_scoops),
+    "cnt-equation": Kind("counting", "Choices", "intermediate", _cnt_equation),
+    "cnt-socks": Kind("counting", "Boxes and pigeons", "entry", _cnt_socks),
+    "cnt-fullest": Kind("counting", "Boxes and pigeons", "entry", _cnt_fullest),
+    "cnt-hats": Kind("counting", "Boxes and pigeons", "advanced", _cnt_hats),
+    "cnt-nobody-empty": Kind("counting", "Boxes and pigeons", "advanced", _cnt_nobody_empty),
+    "cnt-groups": Kind("counting", "Boxes and pigeons", "intermediate", _cnt_groups),
+    "cnt-sums": Kind("counting", "Boxes and pigeons", "intermediate", _cnt_sums),
+    "cnt-follow": Kind("counting", "Rules and powers", "entry", _cnt_follow),
+    "cnt-stairs": Kind("counting", "Rules and powers", "intermediate", _cnt_stairs),
+    "cnt-formula": Kind("counting", "Rules and powers", "advanced", _cnt_formula),
+    "cnt-growth": Kind("counting", "Rules and powers", "intermediate", _cnt_growth),
+    "cnt-coins": Kind("counting", "Rules and powers", "intermediate", _cnt_coins),
+    "cnt-bowl": Kind("counting", "Rules and powers", "intermediate", _cnt_bowl),
+    "cnt-match": Kind("counting", "Rules and powers", "advanced", _cnt_match),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

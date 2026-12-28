@@ -14,6 +14,7 @@ import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
 import * as cn from './connections.js';
+import * as ct from './counting.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
 import * as di from './distributions.js';
@@ -1881,6 +1882,45 @@ function powerSet(a) {
 }
 
 const MOST_PAIRS = 400;
+
+/** Every way to pick k of the items one after the other. `next` says which items are left after one was taken. */
+function pickings(items, k, next) {
+  if (!k) return [[]];
+  return items.flatMap((v, i) => pickings(next(items, i), k - 1, next).map((rest) => [v, ...rest]));
+}
+
+function listing(a, k, next, what, count) {
+  const { items } = setOf(a);
+  const many = k === undefined ? items.length : whole(k);
+  if (many < 0) throw new MathDomainError('Counting needs whole numbers from 0 up.');
+  if (many <= items.length && count(BigInt(items.length), BigInt(many)) > MOST_PAIRS) {
+    throw new MathLimitError(`That is more than ${MOST_PAIRS} ${what}.`);
+  }
+  const found = many > items.length ? [] : pickings(items, many, next);
+  return [found, { note: `It has ${counted(found.length, 'member')}.` }];
+}
+
+/** Every choice of k members, where the order doesn't count. */
+function allChoices(a, k) {
+  const [found, more] = listing(a, k, (items, i) => items.slice(i + 1), 'choices', nt.combinations);
+  return new Answer(new SetOf(found.map((c) => new SetOf(c))), more);
+}
+
+/** Every order of the members, or of k of them. */
+function allOrders(a, k) {
+  if (setOf(a).items.length < 2 || (k !== undefined && whole(k) === 1)) throw new MathDomainError('An order needs at least two members.');
+  const [found, more] = listing(a, k, (items, i) => items.filter((_, j) => j !== i), 'orders', nt.permutations);
+  return new Answer(new SetOf(found), more);
+}
+
+/** A counting tool for whole numbers. */
+const countedBy =
+  (tool) =>
+  (...ns) =>
+    explained(tool(...ns.map(whole)));
+const coinsOf = (v) => (v instanceof SetOf ? v.items : data([v])).map(whole);
+const rowOf = (v) => (isExpr(v) ? [v] : data([v]));
+const orNull = (v) => (v === undefined ? null : expression(v));
 const TOO_MANY_PAIRS = `That is more than ${MOST_PAIRS} pairs.`;
 
 function allPairs(a, b) {
@@ -2321,6 +2361,19 @@ const RUN = {
   units,
   cycles,
   compose,
+  choices: allChoices,
+  orders: allOrders,
+  multichoose: countedBy(ct.multichoose),
+  pigeonhole: countedBy(ct.pigeonhole),
+  derange: countedBy(ct.derange),
+  surjections: countedBy(ct.surjections),
+  stirling: countedBy(ct.stirling),
+  bell: countedBy(ct.bell),
+  partitions: countedBy(ct.partitions),
+  catalan: countedBy(ct.catalan),
+  change: (amount, coins) => explained(ct.change(whole(amount), coinsOf(coins))),
+  unroll: (rule, starts, last, extra) => explained(ct.unroll(rowOf(rule), rowOf(starts), whole(last), orNull(extra))),
+  recur: (rule, starts, extra) => explained(ct.recur(rowOf(rule), rowOf(starts), orNull(extra))),
 };
 
 export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));

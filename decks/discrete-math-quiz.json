@@ -3337,6 +3337,1670 @@
       "answer": "A",
       "category": "DM31: The barber's problem",
       "explanation": "A program that asks about itself and does the opposite would prove any answer wrong."
+    },
+    {
+      "id": "dm32-q1",
+      "type": "multiple-choice",
+      "prompt": "When do you multiply the numbers of choices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If you do one thing **or** another"
+        },
+        {
+          "id": "B",
+          "text": "If you do one step **and** then another"
+        },
+        {
+          "id": "C",
+          "text": "If the numbers are the same"
+        },
+        {
+          "id": "D",
+          "text": "If the order doesn't count"
+        }
+      ],
+      "answer": "B",
+      "category": "DM32: Multiply or add",
+      "explanation": "Each choice of the first step goes with each choice of the second one."
+    },
+    {
+      "id": "dm32-q2",
+      "type": "multiple-choice",
+      "prompt": "When may you add two numbers of choices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If both cases have the same size"
+        },
+        {
+          "id": "B",
+          "text": "If no result belongs to both cases"
+        },
+        {
+          "id": "C",
+          "text": "If the cases come one after the other"
+        },
+        {
+          "id": "D",
+          "text": "If one case lies inside the other one"
+        }
+      ],
+      "answer": "B",
+      "category": "DM32: Multiply or add",
+      "explanation": "Otherwise, you'd count some results twice."
+    },
+    {
+      "id": "dm32-q3",
+      "type": "multiple-choice",
+      "prompt": "A cinema has 3 films in the afternoon and 4 in the evening. You see one film. How many choices do you have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "81"
+        }
+      ],
+      "answer": "B",
+      "category": "DM32: Multiply or add",
+      "explanation": "Afternoon **or** evening: $`3 + 4`$."
+    },
+    {
+      "id": "dm32-q4",
+      "type": "multiple-choice",
+      "prompt": "Three-digit numbers must be odd and have no 0 at the front. Which place should you fill first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always the one in the middle"
+        },
+        {
+          "id": "B",
+          "text": "The one with the most choices"
+        },
+        {
+          "id": "C",
+          "text": "It has to be the first one"
+        },
+        {
+          "id": "D",
+          "text": "One with a special rule"
+        }
+      ],
+      "answer": "D",
+      "category": "DM32: Multiply or add",
+      "explanation": "If you leave the hardest place for last, its number of choices may depend on the others."
+    },
+    {
+      "id": "dm33-q1",
+      "type": "multiple-choice",
+      "prompt": "Which words tell you to count the rest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least one"
+        },
+        {
+          "id": "B",
+          "text": "Exactly one"
+        },
+        {
+          "id": "C",
+          "text": "One after the other"
+        },
+        {
+          "id": "D",
+          "text": "In a circle"
+        }
+      ],
+      "answer": "A",
+      "category": "DM33: Count the rest",
+      "explanation": "The opposite is just \"none\", and that's a single case."
+    },
+    {
+      "id": "dm33-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of \"at least two lamps are broken\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No lamp is broken at all"
+        },
+        {
+          "id": "B",
+          "text": "Two lamps still work"
+        },
+        {
+          "id": "C",
+          "text": "At most two lamps are broken"
+        },
+        {
+          "id": "D",
+          "text": "None or exactly one is broken"
+        }
+      ],
+      "answer": "D",
+      "category": "DM33: Count the rest",
+      "explanation": "Say the opposite in full words before you calculate."
+    },
+    {
+      "id": "dm33-q3",
+      "type": "multiple-choice",
+      "prompt": "How many rows of 4 coin tosses have at least one tail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "D",
+      "category": "DM33: Count the rest",
+      "explanation": "$`2^4 - 1`$. Only the row with four heads is out."
+    },
+    {
+      "id": "dm33-q4",
+      "type": "multiple-choice",
+      "prompt": "You subtract the codes without an A and the codes without a B. Why do you add something back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Codes with both were never counted"
+        },
+        {
+          "id": "B",
+          "text": "The result has to be an even number"
+        },
+        {
+          "id": "C",
+          "text": "Codes with neither were taken away twice"
+        },
+        {
+          "id": "D",
+          "text": "Some codes start with the letter A"
+        }
+      ],
+      "answer": "C",
+      "category": "DM33: Count the rest",
+      "explanation": "They're in both of the kinds that you took away."
+    },
+    {
+      "id": "dm34-q1",
+      "type": "multiple-choice",
+      "prompt": "What is $`0!`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "It isn't defined"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "category": "DM34: Everybody in a row",
+      "explanation": "There's exactly one way to put nothing in order."
+    },
+    {
+      "id": "dm34-q2",
+      "type": "multiple-choice",
+      "prompt": "Four friends want to stand together in a long row. Which trick helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Glue them into one block"
+        },
+        {
+          "id": "B",
+          "text": "Choose gaps between the others"
+        },
+        {
+          "id": "C",
+          "text": "Divide by the four friends"
+        },
+        {
+          "id": "D",
+          "text": "Count them twice"
+        }
+      ],
+      "answer": "A",
+      "category": "DM34: Everybody in a row",
+      "explanation": "Count the orders of the blocks, and multiply by the orders inside."
+    },
+    {
+      "id": "dm34-q3",
+      "type": "multiple-choice",
+      "prompt": "No two cats may sit side by side. Who sits down first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The oldest cat"
+        },
+        {
+          "id": "B",
+          "text": "All the cats"
+        },
+        {
+          "id": "C",
+          "text": "All the others"
+        },
+        {
+          "id": "D",
+          "text": "It has to be one of each"
+        }
+      ],
+      "answer": "C",
+      "category": "DM34: Everybody in a row",
+      "explanation": "They make the gaps, and then each cat gets a gap of its own."
+    },
+    {
+      "id": "dm34-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\frac{n!}{(n - k)!}`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Teams of $`k`$ people"
+        },
+        {
+          "id": "B",
+          "text": "Codes with $`k`$ digits that may repeat"
+        },
+        {
+          "id": "C",
+          "text": "Ways to fill $`k`$ places in order"
+        },
+        {
+          "id": "D",
+          "text": "Subsets of any size"
+        }
+      ],
+      "answer": "C",
+      "category": "DM34: Everybody in a row",
+      "explanation": "It's the product of the first $`k`$ factors: $`n`$, $`n - 1`$ and so on."
+    },
+    {
+      "id": "dm35-q1",
+      "type": "multiple-choice",
+      "prompt": "When may you divide by $`d`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If you counted some of them $`d`$ times"
+        },
+        {
+          "id": "B",
+          "text": "If there are $`d`$ different results"
+        },
+        {
+          "id": "C",
+          "text": "If the number is divisible by $`d`$"
+        },
+        {
+          "id": "D",
+          "text": "If you counted each result exactly $`d`$ times"
+        }
+      ],
+      "answer": "D",
+      "category": "DM35: Divide by the doubles",
+      "explanation": "If some results were counted less often, the division goes wrong."
+    },
+    {
+      "id": "dm35-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you divide by $`3!`$ for the letters of BANANA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The word has three different letters"
+        },
+        {
+          "id": "B",
+          "text": "There are three letters in each half"
+        },
+        {
+          "id": "C",
+          "text": "The three A can trade places unseen"
+        },
+        {
+          "id": "D",
+          "text": "The A stands at every third place"
+        }
+      ],
+      "answer": "C",
+      "category": "DM35: Divide by the doubles",
+      "explanation": "Each word was counted once for every order of the three A."
+    },
+    {
+      "id": "dm35-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a round table divide by the number of people?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One chair has to stay empty"
+        },
+        {
+          "id": "B",
+          "text": "Every turn of the table looks the same"
+        },
+        {
+          "id": "C",
+          "text": "Every mirror image looks the same"
+        },
+        {
+          "id": "D",
+          "text": "Nobody may sit alone"
+        }
+      ],
+      "answer": "B",
+      "category": "DM35: Divide by the doubles",
+      "explanation": "With 6 people, there are 6 turns of the same circle."
+    },
+    {
+      "id": "dm35-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a ring that you can turn over change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You multiply by 2"
+        },
+        {
+          "id": "B",
+          "text": "You divide by 2 once more"
+        },
+        {
+          "id": "C",
+          "text": "You divide by the number of beads twice"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "B",
+      "category": "DM35: Divide by the doubles",
+      "explanation": "Each circle is now the same as its mirror image."
+    },
+    {
+      "id": "dm36-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\binom{n}{k}`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subsets with $`k`$ members"
+        },
+        {
+          "id": "B",
+          "text": "Orders of $`k`$ things"
+        },
+        {
+          "id": "C",
+          "text": "Functions with $`k`$ goals"
+        },
+        {
+          "id": "D",
+          "text": "Rows of $`k`$ digits"
+        }
+      ],
+      "answer": "A",
+      "category": "DM36: Choose a few",
+      "explanation": "A team is a set: nobody comes first."
+    },
+    {
+      "id": "dm36-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\binom{20}{17} = \\binom{20}{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because 17 and 3 are both odd numbers"
+        },
+        {
+          "id": "B",
+          "text": "If you choose who goes, you've chosen who stays"
+        },
+        {
+          "id": "C",
+          "text": "Because $`20 - 3`$ is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "Because the larger number never counts"
+        }
+      ],
+      "answer": "B",
+      "category": "DM36: Choose a few",
+      "explanation": "Each team of 17 leaves out exactly 3."
+    },
+    {
+      "id": "dm36-q3",
+      "type": "multiple-choice",
+      "prompt": "\"Choose one teacher, then two more from everybody.\" What's wrong with that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaves out teams with one teacher"
+        },
+        {
+          "id": "B",
+          "text": "It makes teams with four members"
+        },
+        {
+          "id": "C",
+          "text": "Teams with two teachers are counted twice"
+        },
+        {
+          "id": "D",
+          "text": "It only works with one teacher in all"
+        }
+      ],
+      "answer": "C",
+      "category": "DM36: Choose a few",
+      "explanation": "The first teacher could be either of the two. Count the rest instead."
+    },
+    {
+      "id": "dm36-q4",
+      "type": "multiple-choice",
+      "prompt": "How does a way through a street grid turn into a choice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Choose the corner where you start"
+        },
+        {
+          "id": "B",
+          "text": "Choose a street for each day"
+        },
+        {
+          "id": "C",
+          "text": "Choose the shortest street"
+        },
+        {
+          "id": "D",
+          "text": "Choose which steps go up"
+        }
+      ],
+      "answer": "D",
+      "category": "DM36: Choose a few",
+      "explanation": "A way is a row of R and U, and the places of the U decide everything."
+    },
+    {
+      "id": "dm37-q1",
+      "type": "multiple-choice",
+      "prompt": "Which two kinds of teams stand behind Pascal's rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Large ones and small ones"
+        },
+        {
+          "id": "B",
+          "text": "Even ones and odd ones"
+        },
+        {
+          "id": "C",
+          "text": "With Ada and without her"
+        },
+        {
+          "id": "D",
+          "text": "With a captain and without one"
+        }
+      ],
+      "answer": "C",
+      "category": "DM37: The sum of two",
+      "explanation": "Then you choose the others from everybody else."
+    },
+    {
+      "id": "dm37-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a row of the triangle add up to a power of 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each row has twice as many numbers"
+        },
+        {
+          "id": "B",
+          "text": "All the numbers in it are even"
+        },
+        {
+          "id": "C",
+          "text": "The first number is always 2"
+        },
+        {
+          "id": "D",
+          "text": "It counts all the subsets, sorted by size"
+        }
+      ],
+      "answer": "D",
+      "category": "DM37: The sum of two",
+      "explanation": "Each member is in or out, so there are $`2^n`$ subsets."
+    },
+    {
+      "id": "dm37-q3",
+      "type": "multiple-choice",
+      "prompt": "What stands in front of $`a^4 b`$ in $`(a + b)^5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "category": "DM37: The sum of two",
+      "explanation": "You take the $`b`$ from one of 5 brackets."
+    },
+    {
+      "id": "dm37-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you get from row 9 if plus and minus take turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "512"
+        }
+      ],
+      "answer": "C",
+      "category": "DM37: The sum of two",
+      "explanation": "There are as many subsets of even size as of odd size."
+    },
+    {
+      "id": "dm38-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes counting in two ways a proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both sides answer the same question"
+        },
+        {
+          "id": "B",
+          "text": "Both sides were checked with numbers"
+        },
+        {
+          "id": "C",
+          "text": "Both sides use the same letters"
+        },
+        {
+          "id": "D",
+          "text": "One side is longer than the other"
+        }
+      ],
+      "answer": "A",
+      "category": "DM38: Count it twice",
+      "explanation": "The same things can't have two different numbers."
+    },
+    {
+      "id": "dm38-q2",
+      "type": "multiple-choice",
+      "prompt": "Which story fits $`k \\binom{n}{k}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`k`$ teams with one member each"
+        },
+        {
+          "id": "B",
+          "text": "A row of $`k`$ people"
+        },
+        {
+          "id": "C",
+          "text": "A team without its captain"
+        },
+        {
+          "id": "D",
+          "text": "A team of $`k`$ with a captain"
+        }
+      ],
+      "answer": "D",
+      "category": "DM38: Count it twice",
+      "explanation": "First the team, then one of its members."
+    },
+    {
+      "id": "dm38-q3",
+      "type": "multiple-choice",
+      "prompt": "Everybody at a party says how many hands they shook. What do you know about the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's odd"
+        },
+        {
+          "id": "B",
+          "text": "It's a square number"
+        },
+        {
+          "id": "C",
+          "text": "It's even"
+        },
+        {
+          "id": "D",
+          "text": "It's the number of guests"
+        }
+      ],
+      "answer": "C",
+      "category": "DM38: Count it twice",
+      "explanation": "Each handshake is counted by two people."
+    },
+    {
+      "id": "dm38-q4",
+      "type": "multiple-choice",
+      "prompt": "Can exactly 3 guests of a party have shaken an odd number of hands?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "No, never"
+        },
+        {
+          "id": "C",
+          "text": "Only with 3 guests"
+        },
+        {
+          "id": "D",
+          "text": "Only if nobody left early"
+        }
+      ],
+      "answer": "B",
+      "category": "DM38: Count it twice",
+      "explanation": "With three odd numbers, the sum would be odd."
+    },
+    {
+      "id": "dm39-q1",
+      "type": "multiple-choice",
+      "prompt": "You buy 8 donuts of 5 kinds. How many bars do you draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "A",
+      "category": "DM39: Stars and bars",
+      "explanation": "The bars stand between the kinds, so there's one less than kinds."
+    },
+    {
+      "id": "dm39-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't it work to divide $`4^6`$ by $`6!`$ for a box of 6 donuts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number $`4^6`$ is too small for it"
+        },
+        {
+          "id": "B",
+          "text": "The boxes weren't counted equally often"
+        },
+        {
+          "id": "C",
+          "text": "There are more kinds than donuts"
+        },
+        {
+          "id": "D",
+          "text": "A box needs six different donuts"
+        }
+      ],
+      "answer": "B",
+      "category": "DM39: Stars and bars",
+      "explanation": "Six equal donuts have only one order, six different ones have many."
+    },
+    {
+      "id": "dm39-q3",
+      "type": "multiple-choice",
+      "prompt": "Each child must get at least one coin. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give one to each child"
+        },
+        {
+          "id": "B",
+          "text": "Take one from each child"
+        },
+        {
+          "id": "C",
+          "text": "Add one more bar"
+        },
+        {
+          "id": "D",
+          "text": "Multiply by the number of children"
+        }
+      ],
+      "answer": "A",
+      "category": "DM39: Stars and bars",
+      "explanation": "Then share out the rest without any limit."
+    },
+    {
+      "id": "dm39-q4",
+      "type": "multiple-choice",
+      "prompt": "With repeats, and the order counts. Which formula is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\binom{n}{k}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\binom{n + k - 1}{k}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{n!}{(n - k)!}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n^k`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM39: Stars and bars",
+      "explanation": "Each of the $`k`$ places has all $`n`$ choices."
+    },
+    {
+      "id": "dm40-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the pigeonhole principle tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which hole has two"
+        },
+        {
+          "id": "B",
+          "text": "That some hole has at least two"
+        },
+        {
+          "id": "C",
+          "text": "That no hole stays empty"
+        },
+        {
+          "id": "D",
+          "text": "That each hole has at least one"
+        }
+      ],
+      "answer": "B",
+      "category": "DM40: More pigeons than holes",
+      "explanation": "It never says which one it is."
+    },
+    {
+      "id": "dm40-q2",
+      "type": "multiple-choice",
+      "prompt": "Two people at each party have shaken the same number of hands. Why can't all the numbers from 0 to $`n - 1`$ happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody ever shakes 0 hands"
+        },
+        {
+          "id": "B",
+          "text": "0 and $`n - 1`$ can't both happen"
+        },
+        {
+          "id": "C",
+          "text": "All the numbers have to be even"
+        },
+        {
+          "id": "D",
+          "text": "There are more numbers than people"
+        }
+      ],
+      "answer": "B",
+      "category": "DM40: More pigeons than holes",
+      "explanation": "If somebody shook every hand, nobody is left with 0."
+    },
+    {
+      "id": "dm40-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't a zip program make every file smaller?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Computers work with whole bytes"
+        },
+        {
+          "id": "B",
+          "text": "There aren't enough shorter files"
+        },
+        {
+          "id": "C",
+          "text": "Some files are already empty"
+        },
+        {
+          "id": "D",
+          "text": "It would take too long"
+        }
+      ],
+      "answer": "B",
+      "category": "DM40: More pigeons than holes",
+      "explanation": "Two files would turn into the same one, and you couldn't get both back."
+    },
+    {
+      "id": "dm40-q4",
+      "type": "multiple-choice",
+      "prompt": "25 books go on 6 shelves. What's certain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each shelf has at least 4"
+        },
+        {
+          "id": "B",
+          "text": "Some shelf has exactly 4"
+        },
+        {
+          "id": "C",
+          "text": "No shelf has more than 5"
+        },
+        {
+          "id": "D",
+          "text": "Some shelf has at least 5"
+        }
+      ],
+      "answer": "D",
+      "category": "DM40: More pigeons than holes",
+      "explanation": "If each had at most 4, there would be room for only 24."
+    },
+    {
+      "id": "dm41-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a derangement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An order that's exactly backward"
+        },
+        {
+          "id": "B",
+          "text": "An order with one thing in its place"
+        },
+        {
+          "id": "C",
+          "text": "A row with two equal things"
+        },
+        {
+          "id": "D",
+          "text": "An order with nothing in its own place"
+        }
+      ],
+      "answer": "D",
+      "category": "DM41: Everybody gets the wrong hat",
+      "explanation": "Everybody goes home with a wrong hat."
+    },
+    {
+      "id": "dm41-q2",
+      "type": "multiple-choice",
+      "prompt": "About how large is the chance that none of 100 guests gets the right hat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1%"
+        },
+        {
+          "id": "B",
+          "text": "37%"
+        },
+        {
+          "id": "C",
+          "text": "50%"
+        },
+        {
+          "id": "D",
+          "text": "99%"
+        }
+      ],
+      "answer": "B",
+      "category": "DM41: Everybody gets the wrong hat",
+      "explanation": "The share hardly changes after a few guests. It gets close to $`\\frac{1}{e}`$."
+    },
+    {
+      "id": "dm41-q3",
+      "type": "multiple-choice",
+      "prompt": "In how many orders of 4 things are exactly 3 in the right place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "B",
+      "category": "DM41: Everybody gets the wrong hat",
+      "explanation": "If three are right, the fourth one has no other place to go."
+    },
+    {
+      "id": "dm41-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do plus and minus take turns in the formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of all the orders are negative"
+        },
+        {
+          "id": "B",
+          "text": "Each step repairs what the last one overdid"
+        },
+        {
+          "id": "C",
+          "text": "The guests take turns with their hats"
+        },
+        {
+          "id": "D",
+          "text": "It makes the numbers easier to add"
+        }
+      ],
+      "answer": "B",
+      "category": "DM41: Everybody gets the wrong hat",
+      "explanation": "You take away too much, put back too much, and so on."
+    },
+    {
+      "id": "dm42-q1",
+      "type": "multiple-choice",
+      "prompt": "Which functions put something into every box?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The injective ones"
+        },
+        {
+          "id": "B",
+          "text": "The surjective ones"
+        },
+        {
+          "id": "C",
+          "text": "The constant ones"
+        },
+        {
+          "id": "D",
+          "text": "The ones without a formula"
+        }
+      ],
+      "answer": "B",
+      "category": "DM42: No box stays empty",
+      "explanation": "Every goal gets hit at least once."
+    },
+    {
+      "id": "dm42-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you divide by if the $`k`$ groups have no names?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`k^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`k!`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM42: No box stays empty",
+      "explanation": "The names could be given out in $`k!`$ ways."
+    },
+    {
+      "id": "dm42-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`k`$ in $`S(n - 1, k - 1) + k \\cdot S(n - 1, k)`$ come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ada has $`k`$ friends in all"
+        },
+        {
+          "id": "B",
+          "text": "Ada can join any of the $`k`$ groups"
+        },
+        {
+          "id": "C",
+          "text": "Each group has $`k`$ members"
+        },
+        {
+          "id": "D",
+          "text": "There are $`k`$ groups with only Ada"
+        }
+      ],
+      "answer": "B",
+      "category": "DM42: No box stays empty",
+      "explanation": "If she isn't alone, the others make $`k`$ groups, and she picks one."
+    },
+    {
+      "id": "dm42-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the Bell numbers count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ways to split a set into groups"
+        },
+        {
+          "id": "B",
+          "text": "Ways to ring $`n`$ bells in a row"
+        },
+        {
+          "id": "C",
+          "text": "Subsets with an even size"
+        },
+        {
+          "id": "D",
+          "text": "Groups with exactly one member"
+        }
+      ],
+      "answer": "A",
+      "category": "DM42: No box stays empty",
+      "explanation": "However many groups there are, so you add up a row of Stirling numbers."
+    },
+    {
+      "id": "dm43-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are there $`2^{n - 1}`$ sums for $`n`$ if the order counts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each gap between the ones gets a plus or not"
+        },
+        {
+          "id": "B",
+          "text": "Each number from 1 to $`n`$ is used or not"
+        },
+        {
+          "id": "C",
+          "text": "Each sum has a partner in the other order"
+        },
+        {
+          "id": "D",
+          "text": "Each part is a power of 2"
+        }
+      ],
+      "answer": "A",
+      "category": "DM43: Split a number",
+      "explanation": "$`n`$ ones in a row have $`n - 1`$ gaps."
+    },
+    {
+      "id": "dm43-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens if you turn the dots of a partition on their side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum gets one larger each time"
+        },
+        {
+          "id": "B",
+          "text": "The parts change their order only"
+        },
+        {
+          "id": "C",
+          "text": "The largest part disappears"
+        },
+        {
+          "id": "D",
+          "text": "The number of parts becomes the largest part"
+        }
+      ],
+      "answer": "D",
+      "category": "DM43: Split a number",
+      "explanation": "Rows turn into columns."
+    },
+    {
+      "id": "dm43-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **not** a new partition of 6 next to $`4 + 1 + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + 4 + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 + 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 + 2 + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 + 2 + 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM43: Split a number",
+      "explanation": "Without an order, it's the same sum."
+    },
+    {
+      "id": "dm43-q4",
+      "type": "multiple-choice",
+      "prompt": "What do Stirling numbers split that partitions of a number don't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equal things"
+        },
+        {
+          "id": "B",
+          "text": "Even numbers"
+        },
+        {
+          "id": "C",
+          "text": "Different things"
+        },
+        {
+          "id": "D",
+          "text": "Empty boxes"
+        }
+      ],
+      "answer": "C",
+      "category": "DM43: Split a number",
+      "explanation": "If the things are all equal, only the sizes of the groups are left."
+    },
+    {
+      "id": "dm44-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a recurrence need besides its rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A formula for step $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "Enough numbers to start with"
+        },
+        {
+          "id": "C",
+          "text": "A largest number"
+        },
+        {
+          "id": "D",
+          "text": "A proof by contradiction"
+        }
+      ],
+      "answer": "B",
+      "category": "DM44: One step back",
+      "explanation": "A rule that looks back two steps needs two of them."
+    },
+    {
+      "id": "dm44-q2",
+      "type": "multiple-choice",
+      "prompt": "Where do you look to find a rule for the stairs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the last step"
+        },
+        {
+          "id": "B",
+          "text": "At the step in the middle"
+        },
+        {
+          "id": "C",
+          "text": "At the longest way"
+        },
+        {
+          "id": "D",
+          "text": "At the number of stairs"
+        }
+      ],
+      "answer": "A",
+      "category": "DM44: One step back",
+      "explanation": "What's before it is the same problem, only smaller."
+    },
+    {
+      "id": "dm44-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a tower with one more disk need twice as many moves, and one more?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest disk has to move twice"
+        },
+        {
+          "id": "B",
+          "text": "The smaller tower has to move twice"
+        },
+        {
+          "id": "C",
+          "text": "There are two pegs with disks"
+        },
+        {
+          "id": "D",
+          "text": "Each disk is twice as large"
+        }
+      ],
+      "answer": "B",
+      "category": "DM44: One step back",
+      "explanation": "Once out of the way, and once back on top of the large disk."
+    },
+    {
+      "id": "dm44-q4",
+      "type": "multiple-choice",
+      "prompt": "What does dynamic programming do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It guesses the answer and checks it"
+        },
+        {
+          "id": "B",
+          "text": "It starts at the largest problem"
+        },
+        {
+          "id": "C",
+          "text": "It keeps each small answer"
+        },
+        {
+          "id": "D",
+          "text": "It runs several programs at once"
+        }
+      ],
+      "answer": "C",
+      "category": "DM44: One step back",
+      "explanation": "So it never works out the same thing twice."
+    },
+    {
+      "id": "dm45-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you try in a rule such as $`a_n = 5a_{n-1} - 6a_{n-2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A straight line"
+        },
+        {
+          "id": "B",
+          "text": "A power $`x^n`$"
+        },
+        {
+          "id": "C",
+          "text": "A square root"
+        },
+        {
+          "id": "D",
+          "text": "The number $`n!`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM45: Jump to step n",
+      "explanation": "After you divide by $`x^{n-2}`$, only a quadratic equation is left."
+    },
+    {
+      "id": "dm45-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the letters $`A`$ and $`B`$ in the formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the first two numbers"
+        },
+        {
+          "id": "B",
+          "text": "From the two roots"
+        },
+        {
+          "id": "C",
+          "text": "From the last two numbers"
+        },
+        {
+          "id": "D",
+          "text": "They're always 1"
+        }
+      ],
+      "answer": "A",
+      "category": "DM45: Jump to step n",
+      "explanation": "Two unknowns need two equations, for $`n = 0`$ and $`n = 1`$."
+    },
+    {
+      "id": "dm45-q3",
+      "type": "multiple-choice",
+      "prompt": "The root 5 comes twice. Which powers do you mix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5^n`$ and $`n \\cdot 5^n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5^n`$ and $`(-5)^n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5^n`$ and $`10^n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5^n`$ and $`5^n + 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM45: Jump to step n",
+      "explanation": "You need a second row of numbers that fits the rule."
+    },
+    {
+      "id": "dm45-q4",
+      "type": "multiple-choice",
+      "prompt": "The roots are 4 and 3. How fast do the numbers grow after many steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 4 times as large each step"
+        },
+        {
+          "id": "B",
+          "text": "About 7 times as large each step"
+        },
+        {
+          "id": "C",
+          "text": "About 12 times as large each step"
+        },
+        {
+          "id": "D",
+          "text": "About 3 times as large each step"
+        }
+      ],
+      "answer": "A",
+      "category": "DM45: Jump to step n",
+      "explanation": "The largest root wins, unless its letter is 0."
+    },
+    {
+      "id": "dm46-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the exponent of $`x`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How much you take"
+        },
+        {
+          "id": "B",
+          "text": "How many ways there are"
+        },
+        {
+          "id": "C",
+          "text": "How many kinds there are"
+        },
+        {
+          "id": "D",
+          "text": "How often you multiply"
+        }
+      ],
+      "answer": "A",
+      "category": "DM46: Powers that count",
+      "explanation": "The number **in front** says how many ways there are."
+    },
+    {
+      "id": "dm46-q2",
+      "type": "multiple-choice",
+      "prompt": "Which bracket belongs to \"an even number of apples, at most 4\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 + x^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + x + x^2 + x^3 + x^4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1 + x^2)^4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + x^2 + x^4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM46: Powers that count",
+      "explanation": "None is even, too, and that's the 1."
+    },
+    {
+      "id": "dm46-q3",
+      "type": "multiple-choice",
+      "prompt": "Which fraction stands for as many coins of 5 as you like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{1 - x^5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{1 - x}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{(1 - x)^5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{5 - x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM46: Powers that count",
+      "explanation": "The exponents are 0, 5, 10 and so on."
+    },
+    {
+      "id": "dm46-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you put in for $`x`$ in a generating function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of things"
+        },
+        {
+          "id": "B",
+          "text": "Always 1"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "The amount you pay"
+        }
+      ],
+      "answer": "C",
+      "category": "DM46: Powers that count",
+      "explanation": "It's only a hook that keeps the numbers in order."
+    },
+    {
+      "id": "dm47-q1",
+      "type": "multiple-choice",
+      "prompt": "When does a row of brackets match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It starts and ends with the same bracket"
+        },
+        {
+          "id": "B",
+          "text": "It has an even number of brackets"
+        },
+        {
+          "id": "C",
+          "text": "It never closes more than it has opened"
+        },
+        {
+          "id": "D",
+          "text": "It looks the same from both sides"
+        }
+      ],
+      "answer": "C",
+      "category": "DM47: Brackets that match",
+      "explanation": "And in the end, all of them are closed."
+    },
+    {
+      "id": "dm47-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the mirror do in the proof of the formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns bad rows into rows you can count"
+        },
+        {
+          "id": "B",
+          "text": "It turns good rows into bad ones"
+        },
+        {
+          "id": "C",
+          "text": "It turns each row around, end to start"
+        },
+        {
+          "id": "D",
+          "text": "It shows that all the rows are bad"
+        }
+      ],
+      "answer": "A",
+      "category": "DM47: Brackets that match",
+      "explanation": "After the first mistake, every bracket is swapped."
+    },
+    {
+      "id": "dm47-q3",
+      "type": "multiple-choice",
+      "prompt": "What else do the Catalan numbers count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ways to cut a polygon into triangles"
+        },
+        {
+          "id": "B",
+          "text": "Subsets of a set with $`n`$ members"
+        },
+        {
+          "id": "C",
+          "text": "Ways to seat people at a table"
+        },
+        {
+          "id": "D",
+          "text": "Orders of $`n`$ different books"
+        }
+      ],
+      "answer": "A",
+      "category": "DM47: Brackets that match",
+      "explanation": "The same rule stands behind both of them."
+    },
+    {
+      "id": "dm47-q4",
+      "type": "multiple-choice",
+      "prompt": "In how many ways can 3 pairs of brackets match?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "C",
+      "category": "DM47: Brackets that match",
+      "explanation": "((())), (()()), (())(), ()(()) and ()()()."
     }
   ]
 }
