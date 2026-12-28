@@ -30,6 +30,7 @@ from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
 from . import logic as lo
+from . import networks as ne
 from . import relations as links
 from . import machines as mc
 from . import matrix as mx
@@ -2534,6 +2535,85 @@ def t_toposort(pairs, members=None):
     return Answer([back(m) for m in found], steps, note)
 
 
+def _net_of(v, way: bool = False) -> tuple[list, list[tuple[int, int, int]]]:
+    """The dots of a network and its lines, from pairs, triples with a number, and dots without a line."""
+    if not isinstance(v, SetOf) or not v.items:
+        raise MathSyntaxError("This needs a set of lines, such as {(a, b), (b, c)}.", hint="Write (a, b, 7) for a line with a length, and a name without brackets for a dot without a line.")
+    ends = [p for p in v.items if isinstance(p, list)]
+    if not all(len(p) in (2, 3) for p in ends):
+        raise MathSyntaxError("A line is a pair such as (a, b), or a triple such as (a, b, 7).")
+    every = {_key(x): x for x in [*(x for p in ends for x in p[:2]), *(x for x in v.items if not isinstance(x, list))]}
+    dots = sorted(every.values(), key=lambda x: (0, evalf(x), "") if isinstance(x, Expr) and is_num(x) else (1, 0.0, _key(x)))  # the letter e is no number here
+    place = {_key(x): i for i, x in enumerate(dots)}
+    lines: dict[tuple[int, int], int] = {}
+    for p in ends:
+        a, b = place[_key(p[0])], place[_key(p[1])]
+        size = _int(p[2], "a whole number for each line") if len(p) == 3 else 1
+        if a == b:
+            raise MathDomainError(f"A line has to join two different dots, but both ends are {_key(p[0])}.")
+        if size < 0:
+            raise MathDomainError("The number of a line can't be negative.")
+        if size > 10 ** 9:
+            raise MathLimitError("The number of a line can be a billion at most.")
+        ends_ = (a, b) if way else (min(a, b), max(a, b))
+        if lines.setdefault(ends_, size) != size:
+            raise MathDomainError(f"The line from {_key(p[0])} to {_key(p[1])} has two different numbers.")
+    return dots, sorted((a, b, w) for (a, b), w in lines.items())
+
+
+def _dot(dots: list, x) -> int:
+    names = [_key(d) for d in dots]
+    if _key(x) not in names:
+        raise MathDomainError(f"{_key(x)} isn't a dot of this network.")
+    return names.index(_key(x))
+
+
+def _drawn(work: Callable, shape: str = ""):
+    """A tool for networks. The shape says what the places in its value stand for."""
+    def tool(v, *more):
+        dots, lines = _net_of(v)
+        found, steps, note, table = work(ne.Net([_key(d) for d in dots], lines), *more)
+        if not isinstance(found, tuple):
+            if shape == "way":
+                found = [dots[i] for i in found]
+            elif shape == "lines":
+                found = SetOf(tuple([dots[a], dots[b]] for a, b in found))
+            elif shape == "sets":
+                found = SetOf(tuple(SetOf(tuple(dots[i] for i in part)) for part in found))
+            elif shape == "grid":
+                found = [[num(x) for x in row] for row in found]
+        return Answer(found, steps, note, table)
+    return tool
+
+
+def _between(work: Callable, shape: str = ""):
+    """A tool that goes from one dot to another."""
+    def tool(v, start, end, *more):
+        dots = _net_of(v)[0]
+        return _drawn(work, shape)(v, _dot(dots, start), _dot(dots, end), *map(_int, more))
+    return tool
+
+
+def t_hops(v, start, end=None):
+    if end is not None:
+        return _between(ne.hops, "way")(v, start, end)
+    dots = _net_of(v)[0]
+    out = _drawn(ne.hops)(v, _dot(dots, start))
+    out.value = SetOf(tuple([dots[i], num(far)] for i, far in out.value))
+    return out
+
+
+def t_maxflow(v, start, end):
+    dots, lines = _net_of(v, way=True)
+    return Answer(*ne.maxflow([_key(d) for d in dots], lines, _dot(dots, start), _dot(dots, end)))
+
+
+def t_samenet(one, two):
+    (dots, lines), (others, rest) = _net_of(one), _net_of(two)
+    found, steps, note, table = ne.samenet(ne.Net([_key(d) for d in dots], lines), ne.Net([_key(d) for d in others], rest))
+    return Answer(found if isinstance(found, tuple) else SetOf(tuple([dots[a], others[b]] for a, b in found)), steps, note, table)
+
+
 def t_mapping(pairs, start, goal):
     names = [(_key(a), _key(b)) for a, b in _pairs_of(pairs)]
     return Answer(*links.mapping(names, list(_members(start)), list(_members(goal))))
@@ -2620,7 +2700,7 @@ class Tool:
 
 #: Subjects in the order people learn them.
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra", "Counting")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -2952,6 +3032,23 @@ TOOLS = (
     _t(10, "change(amount, coins)", "Ways to pay an amount with these coins.", "change(10, {1, 2, 5})", lambda amount, coins: Answer(*ct.change(_int(amount), _coins(coins))), 2),
     _t(10, "unroll(rule, start, last, extra)", "Numbers that are made from the ones before.", "unroll([1, 1], [0, 1], 10)", t_unroll, 3, 4),
     _t(10, "recur(rule, start, extra)", "A formula for numbers that are made from the ones before.", "recur([5, -6], [2, 5])", t_recur, 2, 3),
+    _t(11, "degseq(network)", "How many lines each dot has, the largest number first.", "degseq({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.degseq), 1),
+    _t(11, "adjmatrix(network)", "The network as a matrix with a 1 for each line.", "adjmatrix({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.adjmatrix, "grid"), 1),
+    _t(11, "samenet(network, network)", "Whether two networks are the same with other names, and who is who.", "samenet({(a, b), (b, c)}, {(1, 2), (1, 3)})", t_samenet, 2),
+    _t(11, "components(network)", "The parts that hang together.", "components({(a, b), (b, c), (d, e)})", _drawn(ne.components, "sets"), 1),
+    _t(11, "bridges(network)", "The lines that cut something off if they fail.", "bridges({(a, b), (b, c), (c, a), (c, d)})", _drawn(ne.bridges, "lines"), 1),
+    _t(11, "walks(network, start, end, steps)", "The number of ways with this many steps.", "walks({(a, b), (b, c), (c, d), (d, a), (a, c)}, a, c, 3)", _between(ne.walks), 4),
+    _t(11, "hops(network, start, end)", "The way with the fewest steps, or how far away everything is.", "hops({(a, b), (b, c), (c, d), (d, a), (a, c)}, b, d)", t_hops, 2, 3),
+    _t(11, "route(network, start, end)", "The shortest way if the lines have lengths.", "route({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)}, a, d)", _between(ne.route, "way"), 3),
+    _t(11, "onestroke(network)", "A way that uses every line exactly once.", "onestroke({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.onestroke, "way"), 1),
+    _t(11, "roundtrip(network)", "The shortest round trip through all the dots.", "roundtrip({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})", _drawn(ne.roundtrip, "way"), 1),
+    _t(11, "spantree(network)", "The cheapest lines that connect everything.", "spantree({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})", _drawn(ne.spantree, "lines"), 1),
+    _t(11, "treecount(network)", "How many trees with all the dots are in it.", "treecount({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.treecount), 1),
+    _t(11, "twoteams(network)", "Two teams, so that every line goes from one to the other.", "twoteams({(a, b), (b, c), (c, d), (d, a)})", _drawn(ne.twoteams, "sets"), 1),
+    _t(11, "matching(network)", "As many pairs as possible between two teams.", "matching({(1, a), (1, b), (2, a), (3, b), (3, c)})", _drawn(ne.matching, "lines"), 1),
+    _t(11, "colors(network)", "The smallest number of colors, so that no line joins two equal ones.", "colors({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.colors), 1),
+    _t(11, "planar(network)", "Whether it can be drawn without crossings.", "planar({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.planar), 1),
+    _t(11, "maxflow(network, start, end)", "As much as possible through one-way lines with limits.", "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)", t_maxflow, 3),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

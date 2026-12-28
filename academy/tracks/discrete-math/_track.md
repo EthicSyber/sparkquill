@@ -4,7 +4,7 @@ summary: "The math of separate things: true and false, sets, counting, networks 
 project: puzzles, circuits, stamps, and proofs of your own
 school: Mathematics
 order: 108
-decks: [logic-and-proofs, sets-functions-relations, counting]
+decks: [logic-and-proofs, sets-functions-relations, counting, graphs-and-networks]
 quiz: discrete-math-quiz
 tags: [discrete-math]
 ---
@@ -32,7 +32,9 @@ For sets, there are `union`, `intersect`, `difference` and `powerset`, and `regi
 
 For counting, `choices` and `orders` write down every case, so you can check a formula with small numbers. `multichoose`, `derange`, `stirling`, `partitions` and `catalan` show the steps for the famous numbers, and `recur` turns a rule into a formula.
 
-After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets) and [Endless counting](/decks/generate:counting) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations) and [Counting](/decks/counting), you type your answers.
+A network is a set of lines, such as `{(a, b, 4), (b, c, 1)}`. `route` finds the shortest way in it, `spantree` the cheapest net, and `maxflow` the largest flow, always with the steps. `colors`, `matching` and `planar` also tell you why it can't be done better.
+
+After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets), [Endless counting](/decks/generate:counting) and [Endless networks](/decks/generate:networks) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations), [Counting](/decks/counting) and [Graphs and networks](/decks/graphs-and-networks), you type your answers.
 
 ## The path
 
@@ -98,3 +100,24 @@ After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endle
 | DM45 | Powers fit a rule, and a mix fits the start |
 | DM46 | Multiplying brackets counts for you |
 | DM47 | One mirror turns bad rows into easy ones |
+
+### Unit 4: Graphs and networks
+
+| Lesson | The new idea |
+|---|---|
+| DM48 | The degrees add up to twice the lines |
+| DM49 | A drawing isn't the network |
+| DM50 | Everybody with everybody makes n(n - 1)/2 lines |
+| DM51 | A table with 0 and 1 is a network, too |
+| DM52 | A line outside every circle is a bridge |
+| DM53 | Go out one ring at a time |
+| DM54 | Only the start and the end may be odd |
+| DM55 | Easy to check, hard to find |
+| DM56 | A tree has one line less than dots |
+| DM57 | Take the cheapest line that closes no circle |
+| DM58 | The nearest open dot is final |
+| DM59 | Only odd circles are in the way |
+| DM60 | A coloring shows that it's enough, a group shows that it's needed |
+| DM61 | Dots minus lines plus faces is 2 |
+| DM62 | If you're stuck, swap along a zigzag |
+| DM63 | The largest flow is the smallest cut |

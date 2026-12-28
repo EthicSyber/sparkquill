@@ -10,6 +10,7 @@
  * existing kind draws its numbers would change questions people have flagged, so add a new kind.
  */
 import { InvalidArgumentError, QuizStateError, ErrorCode } from './errors.js';
+import * as nets from './math/networks.js';
 import { createRng, newSeed } from './random.js';
 import { DIFFICULTIES, LIMITS, validateQuestion } from './schema.js';
 import { GENERATE_PREFIX, TOPICS } from './topics.js';
@@ -11449,6 +11450,406 @@ function cntMatch(rng) {
   return sure(ask, right, [CATALAN[n - 1], choose(2 * n, n), CATALAN[n + 1], 2 ** n, right + n], why);
 }
 
+const RINGS = {
+  4: ['-1.2, 1.2', '1.2, 1.2', '1.2, -1.2', '-1.2, -1.2'],
+  5: ['0, 1.6', '1.52, 0.49', '0.94, -1.29', '-0.94, -1.29', '-1.52, 0.49'],
+  6: ['0, 1.6', '1.39, 0.8', '1.39, -0.8', '0, -1.6', '-1.39, -0.8', '-1.39, 0.8'],
+  7: ['0, 1.6', '1.25, 1', '1.56, -0.36', '0.69, -1.44', '-0.69, -1.44', '-1.56, -0.36', '-1.25, 1'],
+};
+const MAP = ['-3, 0', '-1.2, 1.3', '-1.2, -1.3', '1.2, 1.3', '1.2, -1.3', '3, 0'];
+/** From, to, and where the number stands. */
+const ROADS = [
+  [0, 1, '-2.24, 0.85'],
+  [0, 2, '-2.24, -0.85'],
+  [1, 2, '-1.44, 0'],
+  [1, 3, '0, 1.54'],
+  [2, 3, '0.35, -0.05'],
+  [2, 4, '0, -1.54'],
+  [3, 4, '1.44, 0'],
+  [3, 5, '2.24, 0.85'],
+  [4, 5, '2.24, -0.85'],
+];
+const DOTS = 'abcdefg';
+
+function drawing(spots, lines, alt, wide = '-2.3..2.3') {
+  const dots = spots.map((spot, i) => `point (${spot}) "${DOTS[i]}"`);
+  return [`alt: ${alt}`, 'grid: none', `x: ${wide}`, 'y: -2.1..2.1', ...lines, ...dots].join('\n');
+}
+
+const pairText = ([a, b, ...size]) => `(${[DOTS[a], DOTS[b], ...size].join(', ')})`;
+const byPlace = (a, b) => a[0] - b[0] || a[1] - b[1];
+
+/** A network with its drawing: n dots on a ring, with these lines. */
+class Picture {
+  constructor(n, lines) {
+    this.lines = [...lines].sort(byPlace);
+    this.net = new nets.Net(
+      [...DOTS.slice(0, n)],
+      this.lines.map(([a, b]) => [a, b, 1]),
+    );
+    this.text = `A network has the dots a to ${DOTS[n - 1]} and the lines ${this.lines.map(pairText).join(', ')}.`;
+    const drawn = this.lines.map(([a, b]) => `segment (${RINGS[n][a]}) (${RINGS[n][b]})`);
+    this.graph = drawing(RINGS[n], drawn, this.text);
+  }
+
+  ask(question, right, wrong, why) {
+    return { ...sure(`${this.text} ${question}`, right, wrong, why), graph: this.graph };
+  }
+}
+
+const everyPair = (n) => range(0, n - 1).flatMap((a) => range(a + 1, n - 1).map((b) => [a, b]));
+const someNet = (rng, n, low, high) => {
+  const pairs = rng.shuffled(everyPair(n));
+  return new Picture(n, pairs.slice(0, rng.int(low, high)));
+};
+const steps2 = (way) => way.slice(1).map((b, i) => [way[i], b]);
+
+function netLines(rng) {
+  const n = rng.int(4, 7);
+  const degrees = someNet(rng, n, n - 1, 2 * n - 2)
+    .net.next.map((near) => near.length)
+    .sort((a, b) => b - a);
+  const sum = total(degrees);
+  const ask = `The dots of a network have the degrees ${degrees.join(', ')}. How many lines does it have?`;
+  return sure(ask, sum / 2, [sum, n, sum / 2 + 1, sum / 2 - 1], `The sum is ${sum}, and it counts each line twice.`);
+}
+
+function netDegree(rng) {
+  const n = rng.int(5, 7);
+  const shown = someNet(rng, n, n, 2 * n - 1);
+  const d = rng.int(0, n - 1);
+  const near = shown.net.next[d];
+  const many = near.length;
+  const why = many ? `The lines at ${DOTS[d]} go to ${shown.net.few(near)}.` : 'No line ends there.';
+  return shown.ask(`What is the degree of ${DOTS[d]}?`, many, [many + 1, many - 1, many + 2, shown.lines.length], why);
+}
+
+function netRegular(rng) {
+  const k = rng.int(3, 6);
+  let n = rng.int(k + 2, 14);
+  if ((n * k) % 2) n += 1;
+  const right = (n * k) / 2;
+  const ask = `In a network with ${n} dots, each dot has the degree ${k}. How many lines are there?`;
+  return sure(ask, right, [n * k, choose(n, 2), n + k, right - 1], `The degrees add up to ${f(`${n} ${DOT} ${k} = ${n * k}`)}, twice the number of lines.`);
+}
+
+function netMissing(rng) {
+  const n = rng.int(5, 12);
+  const most = choose(n, 2);
+  const m = rng.int(3, most - 2);
+  const over = overText(`${n} ${DOT} ${n - 1}`, 2);
+  const ask = `A network has ${n} dots and ${m} lines. How many lines does its complement have?`;
+  const why = `There are ${f(`${over} = ${most}`)} pairs of dots, and ${m} of them are taken.`;
+  return sure(ask, most - m, [most, m, n * n - m, most - m + n], why);
+}
+
+function netFamily(rng) {
+  let [kind, n, m] = [rng.int(0, 4), rng.int(4, 9), rng.int(2, 6)];
+  if (kind === 4) n = rng.int(3, 6);
+  const [name, right, why] = [
+    [`K_${n}`, choose(n, 2), 'Every two dots have a line.'],
+    [`K_{${m},${n}}`, m * n, `Each of the ${m} dots on one side is linked to all ${n} on the other side.`],
+    [`C_${n}`, n, 'A ring has as many lines as dots.'],
+    [`P_${n}`, n - 1, 'A path has one line less than dots.'],
+    [`Q_${n}`, n * 2 ** (n - 1), `There are ${f(`2^${n}`)} dots with the degree ${n}, and each line is counted twice.`],
+  ][kind];
+  const wrong = [n * n, n * (n - 1), choose(n + 1, 2), m + n, 2 ** n, right + 1, right - 1];
+  return sure(`How many lines does ${f(name)} have?`, right, wrong.slice(kind % 3), why);
+}
+
+function netMatrix(rng) {
+  const [n, zeros] = [rng.int(5, 12), rng.int(0, 1)];
+  const m = rng.int(n - 1, choose(n, 2) - 1);
+  const ask = `A network has ${n} dots and ${m} lines. How many entries of its adjacency matrix are ${zeros ? '0' : '1'}?`;
+  if (zeros) {
+    const why = `The matrix has ${f(`${n}^2 = ${n * n}`)} entries, and each line makes two of them 1.`;
+    return sure(ask, n * n - 2 * m, [n * n - m, 2 * m, n * (n - 1) - 2 * m, choose(n, 2) - m], why);
+  }
+  return sure(ask, 2 * m, [m, n * n - 2 * m, 2 * m + n, n * m], 'Each line is in the matrix twice, once in each direction.');
+}
+
+function netWalks(rng) {
+  const [n, steps] = [rng.int(4, 5), rng.int(2, 3)];
+  const shown = someNet(rng, n, n, n + 2);
+  const [a, b] = rng.shuffled(range(0, n - 1));
+  const [ways, , , table] = nets.walks(shown.net, a, b, steps);
+  const right = Number(ways);
+  if (!right) return netWalks(rng);
+  const before = table.rows[steps - 1].slice(1).join(', ');
+  const why = `After ${steps - 1} step${steps > 2 ? 's' : ''}, the numbers of ways to ${shown.net.names.join(', ')} are ${before}. Add up the ones next to ${DOTS[b]}.`;
+  const ask = `How many walks with exactly ${steps} steps go from ${DOTS[a]} to ${DOTS[b]}? A walk may come back to the same dot.`;
+  return shown.ask(ask, right, [right + 1, right - 1, right + 2, right * 2], why);
+}
+
+function netFar(rng) {
+  const n = rng.int(6, 7);
+  const shown = someNet(rng, n, n - 1, n + 1);
+  const [far] = nets.hops(shown.net, 0);
+  const [last, right] = far.reduce((best, now) => (now[1] > best[1] ? now : best));
+  if (right < 2) return netFar(rng);
+  const [way] = nets.hops(shown.net, 0, last);
+  const ask = `How many steps is ${DOTS[last]} away from a, on a way with as few steps as possible?`;
+  return shown.ask(ask, right, [right + 1, right - 1, right + 2, n - 1], `For example: ${shown.net.way(way)}.`);
+}
+
+function netParts(rng) {
+  const n = rng.int(6, 7);
+  const shown = someNet(rng, n, 2, 5);
+  const [parts] = nets.components(shown.net);
+  const many = parts.length;
+  const why = `The parts: ${parts.map((p) => `{${shown.net.few(p)}}`).join(', ')}. A dot without a line counts, too.`;
+  return shown.ask('How many components does it have?', many, [many + 1, many - 1, n - shown.lines.length + 1, shown.lines.length], why);
+}
+
+function netBridges(rng) {
+  const n = rng.int(5, 7);
+  const shown = someNet(rng, n, n - 1, n + 1);
+  const [found] = nets.bridges(shown.net);
+  const [many, all] = [found.length, shown.lines.length];
+  if (!many) return netBridges(rng);
+  const why = `The bridges: ${found.map(pairText).join(', ')}.${many < all ? ' The other lines are part of a circle.' : ''}`;
+  return shown.ask('How many bridges does it have?', many, [many + 1, many - 1, all, all - many], why);
+}
+
+function netLeast(rng) {
+  const n = rng.int(8, 40);
+  if (rng.int(0, 1)) {
+    const why = "Without lines, there's one part for each dot. Each line makes at most one part less.";
+    return sure(`How many lines does a connected network with ${n} dots have at least?`, n - 1, [n, n + 1, div(n, 2), choose(n, 2)], why);
+  }
+  const m = rng.int(2, n - 3);
+  const why = `Without lines, there are ${n} parts. Each line makes at most one part less: ${f(`${n} - ${m} = ${n - m}`)}.`;
+  return sure(`A network has ${n} dots and ${m} lines. How many components does it have at least?`, n - m, [n - m + 1, n - m - 1, 1, m], why);
+}
+
+const STROKES = [
+  'Yes, and you end where you started',
+  'Yes, but you end at another dot',
+  'No, too many dots have an odd degree',
+  "No, the lines aren't all connected",
+];
+
+function netStroke(rng) {
+  const [kind, n] = [rng.int(0, 2), rng.int(5, 6)];
+  for (;;) {
+    const shown = someNet(rng, n, n, n + 4);
+    const degrees = shown.net.next.map((near) => near.length);
+    const odd = shown.net.dots.filter((d) => degrees[d] % 2);
+    if (!Math.min(...degrees) || nets.components(shown.net)[0].length > 1 || Math.min(odd.length, 3) !== [0, 2, 3][kind]) continue;
+    const rule = kind === 1 ? 'They have to be the start and the end' : 'Only two are allowed';
+    return {
+      prompt: `${shown.text} Can you draw it in one stroke, with every line exactly once?`,
+      right: STROKES[kind],
+      wrong: STROKES.filter((s) => s !== STROKES[kind]),
+      why: odd.length ? `The dots with an odd degree are ${shown.net.few(odd)}. ${rule}.` : `All the degrees are even: ${degrees.join(', ')}.`,
+      graph: shown.graph,
+    };
+  }
+}
+
+function netRepair(rng) {
+  const [odd, even] = [2 * rng.int(2, 6), rng.int(1, 9)];
+  const back = rng.int(0, 1);
+  const half = odd / 2;
+  const end = back ? 'comes back to its start' : 'starts and ends anywhere';
+  const ask = `A connected network has ${odd} dots with an odd degree and ${even} with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that ${end}? Two dots may get more than one line.`;
+  const why = `Each new line repairs two odd dots. ${back ? 'None may be left' : 'Two may be left, the start and the end'}.`;
+  return sure(ask, back ? half : half - 1, [odd, half, half - 1, odd - 2, half + 1], why);
+}
+
+function netTrips(rng) {
+  const n = rng.int(4, 9);
+  const right = factorial(n - 1) / 2;
+  const ask = `There's a road between every two of ${n} towns. How many different round trips go through every town once? The start and the direction don't matter.`;
+  const why = `There are ${f(`${n - 1}! = ${2 * right}`)} orders after the first town, and each trip was counted in both directions.`;
+  return sure(ask, right, [2 * right, factorial(n), factorial(n) / 2, choose(n, 2)], why);
+}
+
+function netTree(rng) {
+  const [kind, n] = [rng.int(0, 3), rng.int(6, 60)];
+  if (kind === 0)
+    return sure(`How many lines does a tree with ${n} dots have?`, n - 1, [n, n + 1, div(n, 2), 2 * n - 2], 'A tree always has one line less than dots.');
+  if (kind === 1) {
+    const why = `It has ${n - 1} lines, and each one counts for two dots.`;
+    return sure(`What do all the degrees of a tree with ${n} dots add up to?`, 2 * n - 2, [n - 1, 2 * n, n, 2 * n - 1], why);
+  }
+  if (kind === 2) {
+    const ask = `In a knockout tournament, the loser of each game is out. ${n} teams start. How many games are there until one team is left?`;
+    return sure(ask, n - 1, [n, div(n, 2), n + 1, 2 * n], `${n - 1} teams have to lose, and each game has one loser.`);
+  }
+  const parts = rng.int(2, 5);
+  const ask = `A network has ${n} dots, no circle and ${parts} components. How many lines does it have?`;
+  return sure(ask, n - parts, [n - 1, n - parts + 1, n + parts, n - parts - 1], 'Each component is a tree, with one line less than dots.');
+}
+
+function netLeaves(rng) {
+  const inner = upTo(rng.int(2, 5), () => rng.int(2, 5)).sort((a, b) => b - a);
+  const sum = total(inner);
+  const right = 2 + sum - 2 * inner.length;
+  const n = inner.length + right;
+  const ask = `In a tree, the dots that aren't leaves have the degrees ${inner.join(', ')}. How many leaves does it have?`;
+  const why = `With ${right} leaves, there are ${n} dots and ${n - 1} lines, and the degrees add up to ${f(`${sum} + ${right} = ${2 * n - 2}`)}, twice as many.`;
+  return sure(ask, right, [right - 1, right + 1, right - 2, sum], why);
+}
+
+function netCayley(rng) {
+  const n = rng.int(3, 7);
+  const right = n ** (n - 2);
+  const why = n > 3 ? `Cayley's formula: ${f(`${n}^${n - 2} = ${right}`)}.` : 'Leave out any one of the three lines.';
+  return sure(`How many spanning trees does ${f(`K_${n}`)} have?`, right, [n ** (n - 1), factorial(n - 1), choose(n, 2), 2 ** n, right + n], why);
+}
+
+/** Six towns, and roads with lengths that are all different. */
+function mapNet(rng) {
+  const sizes = rng.shuffled(range(1, 12));
+  const lines = ROADS.map(([a, b], i) => [a, b, sizes[i]]);
+  const text = `The roads between six towns, each one with its length: ${lines.map(pairText).join(', ')}.`;
+  const drawn = [...ROADS.map(([a, b]) => `segment (${MAP[a]}) (${MAP[b]})`), ...ROADS.map(([, , spot], i) => `text (${spot}) "${sizes[i]}"`)];
+  return { net: new nets.Net([...'abcdef'], lines), text, graph: drawing(MAP, drawn, text, '-3.6..3.6') };
+}
+
+const farAlong = (net, way) => steps2(way).map(([a, b]) => net.far(a, b));
+
+function netCheapest(rng) {
+  const { net, text, graph } = mapNet(rng);
+  const upward = (a, b) => a - b;
+  const sizes = nets
+    .spantree(net)[0]
+    .map(([a, b]) => net.far(a, b))
+    .sort(upward);
+  const right = total(sizes);
+  const every = net.lines.map(([, , w]) => w).sort(upward);
+  const ask = `${text} Choose roads that connect all the towns, with the smallest sum. What's the sum?`;
+  const why = `Take the shortest roads first, and leave out what closes a circle: ${f(`${sizes.join(' + ')} = ${right}`)}.`;
+  return { ...sure(ask, right, [total(every.slice(0, 5)), right + 1, right + 2, right - 1, total(every)], why), graph };
+}
+
+function netRoute(rng) {
+  const { net, text, graph } = mapNet(rng);
+  const [way] = nets.route(net, 0, 5);
+  const sizes = farAlong(net, way);
+  const right = total(sizes);
+  const simple = total(farAlong(net, nets.hops(net, 0, 5)[0]));
+  const why = `It's ${net.way(way)}, with ${f(`${sizes.join(' + ')} = ${right}`)}.`;
+  return { ...sure(`${text} How long is the shortest way from a to f?`, right, [simple, right + 1, right + 2, right - 1, right + 3], why), graph };
+}
+
+/** From, to, where the number stands, and the two ends of the arrow. */
+const PIPES = [
+  [0, 1, '-2.24, 0.85', '-2.88, 0.08', '-1.32, 1.22'],
+  [0, 2, '-2.24, -0.85', '-2.88, -0.08', '-1.32, -1.22'],
+  [1, 2, '-1.5, 0', '-1.2, 1.15', '-1.2, -1.15'],
+  [1, 3, '0, 1.56', '-1.05, 1.3', '1.05, 1.3'],
+  [2, 3, '0.3, -0.1', '-1.1, -1.19', '1.1, 1.19'],
+  [2, 4, '0, -1.56', '-1.05, -1.3', '1.05, -1.3'],
+  [3, 5, '2.24, 0.85', '1.32, 1.22', '2.88, 0.08'],
+  [4, 5, '2.24, -0.85', '1.32, -1.22', '2.88, -0.08'],
+];
+
+function netFlow(rng) {
+  const lines = PIPES.map(([a, b]) => [a, b, rng.int(1, 9)]);
+  const sizes = lines.map(([, , size]) => size);
+  const [right, steps] = nets.maxflow([...'abcdef'], lines, 0, 5);
+  const text = `One-way pipes, each one with its limit: ${lines.map(pairText).join(', ')}.`;
+  const drawn = [...PIPES.map(([, , , start, end]) => `vector (${start}) (${end})`), ...PIPES.map(([, , spot], i) => `text (${spot}) "${sizes[i]}"`)];
+  const why = steps.at(-1)[0].replace('Now every way is blocked. ', '');
+  const wrong = [sizes[0] + sizes[1], sizes[6] + sizes[7], right + 1, right - 1, right + 2];
+  return { ...sure(`${text} How much can flow from a to f at most?`, right, wrong, why), graph: drawing(MAP, drawn, text, '-3.6..3.6') };
+}
+
+function netSides(rng) {
+  const n = rng.int(6, 25);
+  const a = div(n, 2);
+  const b = n - a;
+  const why = `Make the teams as equal as possible: ${f(`${a} ${DOT} ${b} = ${a * b}`)}.`;
+  return sure(
+    `A bipartite network has ${n} dots. How many lines can it have at most?`,
+    a * b,
+    [choose(n, 2), div(n * n, 2), a * b - 1, (a - 1) * (b + 1), n],
+    why,
+  );
+}
+
+function netColors(rng) {
+  const n = rng.int(5, 6);
+  const shown = someNet(rng, n, n, 2 * n);
+  const [right, steps, , table] = nets.colors(shown.net);
+  const rows = table.rows.map(([, dots]) => `{${dots}}`).join(' and ');
+  const reason = steps
+    .slice(0, -1)
+    .map(([said]) => said)
+    .join(' ');
+  const ask = 'How many colors do you need, so that no line joins two dots of the same color?';
+  return shown.ask(ask, right, [right + 1, right - 1, right + 2, n], `This works: ${rows}. ${reason}`);
+}
+
+function netChi(rng) {
+  const [kind, n, m] = [rng.int(0, 4), rng.int(5, 15), rng.int(2, 7)];
+  const odd = n % 2;
+  const ring = f(`C_{${n}}`);
+  const [ask, right, why] = [
+    [`the ring ${ring}`, 2 + odd, `The ring has an ${odd ? 'odd' : 'even'} length.`],
+    [f(`K_{${n}}`), n, 'Every two dots are linked, so all colors are different.'],
+    [f(`K_{${m},${n}}`), 2, 'Give each side one color.'],
+    [`a tree with ${n} dots`, 2, "A tree has no circles, so it's bipartite."],
+    [
+      `a wheel: the ring ${ring} and one dot in the middle that's linked to all of them`,
+      3 + odd,
+      `The ring needs ${2 + odd}, and the middle needs one of its own.`,
+    ],
+  ][kind];
+  return sure(`What's the chromatic number of ${ask}?`, right, [2, 3, 4, n, n - 1, m].slice(kind % 2), why);
+}
+
+function netPairs(rng) {
+  const lines = rng
+    .shuffled(range(0, 3).flatMap((a) => range(0, 3).map((b) => [a, b])))
+    .slice(0, rng.int(5, 7))
+    .sort(byPlace);
+  const names = [...'1234abcd'];
+  const net = new nets.Net(
+    names,
+    lines.map(([a, b]) => [a, b + 4, 1]),
+  );
+  if (net.next.some((near) => !near.length)) return netPairs(rng);
+  const pairs = nets
+    .matching(net)[0]
+    .map(([a, b]) => (a < b ? [a, b] : [b, a]))
+    .sort(byPlace);
+  const right = pairs.length;
+  const text = `Who can do which job? ${lines.map(([a, b]) => `${names[a]} ${names[b + 4]}`).join(', ')}.`;
+  const spots = ['-2', '2'].flatMap((side) => ['1.5', '0.5', '-0.5', '-1.5'].map((y) => `${side}, ${y}`));
+  const drawn = [...lines.map(([a, b]) => `segment (${spots[a]}) (${spots[b + 4]})`), ...spots.map((spot, i) => `point (${spot}) "${names[i]}"`)];
+  const graph = [`alt: Four people 1 to 4 and four jobs a to d. ${text}`, 'grid: none', 'x: -2.7..2.7', 'y: -2.1..2.1', ...drawn].join('\n');
+  const found = `For example: ${pairs.map(([a, b]) => `${names[a]} ${names[b]}`).join(', ')}.`;
+  const ask = `${text} Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?`;
+  const why = right === 4 ? found : `${found} Some group has fewer jobs than people, so one more isn't possible.`;
+  return { ...sure(ask, right, [4, 3, 2, 1, 5], why), graph };
+}
+
+function netFaces(rng) {
+  const [v, kind] = [rng.int(5, 20), rng.int(0, 2)];
+  const faces = rng.int(3, v < 8 ? 2 * v - 6 : 12);
+  const e = v + faces - 2;
+  const ask = 'A connected network is drawn without crossings. It has';
+  const why = `Euler's formula: ${f(`${v} - ${e} + ${faces} = 2`)}.`;
+  if (kind === 0)
+    return sure(`${ask} ${v} dots and ${e} lines. How many faces are there, with the one outside?`, faces, [faces - 1, faces + 1, e - v, faces + 2], why);
+  if (kind === 1) return sure(`${ask} ${v} dots and ${faces} faces, with the one outside. How many lines are there?`, e, [e + 2, e - 1, e + 1, v + faces], why);
+  return sure(`${ask} ${e} lines and ${faces} faces, with the one outside. How many dots are there?`, v, [v + 1, v - 1, v - 2, e - faces], why);
+}
+
+function netRoom(rng) {
+  const [n, sides] = [rng.int(5, 25), rng.int(0, 1)];
+  const right = sides ? 2 * n - 4 : 3 * n - 6;
+  if (sides) {
+    const ask = `How many lines can a **bipartite** network with ${n} dots have at most, if you can draw it without crossings?`;
+    return sure(ask, right, [3 * n - 6, 2 * n, right - 1, right + 1], `Each face has at least 4 lines around it: ${f(`2 ${DOT} ${n} - 4 = ${right}`)}.`);
+  }
+  const ask = `How many lines can a network with ${n} dots have at most, if you can draw it without crossings?`;
+  return sure(ask, right, [choose(n, 2), 3 * n, 2 * n - 4, right + 1], `Each face has at least 3 lines around it: ${f(`3 ${DOT} ${n} - 6 = ${right}`)}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -12480,6 +12881,32 @@ export const KINDS = Object.freeze({
   'cnt-coins': kind('counting', 'Rules and powers', 'intermediate', cntCoins),
   'cnt-bowl': kind('counting', 'Rules and powers', 'intermediate', cntBowl),
   'cnt-match': kind('counting', 'Rules and powers', 'advanced', cntMatch),
+  'net-lines': kind('networks', 'Dots and lines', 'entry', netLines),
+  'net-degree': kind('networks', 'Dots and lines', 'entry', netDegree),
+  'net-regular': kind('networks', 'Dots and lines', 'entry', netRegular),
+  'net-missing': kind('networks', 'Dots and lines', 'intermediate', netMissing),
+  'net-family': kind('networks', 'Dots and lines', 'entry', netFamily),
+  'net-matrix': kind('networks', 'Dots and lines', 'intermediate', netMatrix),
+  'net-walks': kind('networks', 'Ways', 'advanced', netWalks),
+  'net-far': kind('networks', 'Ways', 'entry', netFar),
+  'net-parts': kind('networks', 'Ways', 'entry', netParts),
+  'net-bridges': kind('networks', 'Ways', 'intermediate', netBridges),
+  'net-least': kind('networks', 'Ways', 'intermediate', netLeast),
+  'net-stroke': kind('networks', 'Ways', 'intermediate', netStroke, false),
+  'net-repair': kind('networks', 'Ways', 'advanced', netRepair),
+  'net-trips': kind('networks', 'Ways', 'intermediate', netTrips),
+  'net-tree': kind('networks', 'Trees', 'entry', netTree),
+  'net-leaves': kind('networks', 'Trees', 'advanced', netLeaves),
+  'net-cayley': kind('networks', 'Trees', 'intermediate', netCayley),
+  'net-cheapest': kind('networks', 'Trees', 'intermediate', netCheapest),
+  'net-sides': kind('networks', 'Teams and colors', 'intermediate', netSides),
+  'net-colors': kind('networks', 'Teams and colors', 'intermediate', netColors),
+  'net-chi': kind('networks', 'Teams and colors', 'intermediate', netChi),
+  'net-pairs': kind('networks', 'Teams and colors', 'intermediate', netPairs),
+  'net-route': kind('networks', 'Lengths, limits and faces', 'intermediate', netRoute),
+  'net-flow': kind('networks', 'Lengths, limits and faces', 'advanced', netFlow),
+  'net-faces': kind('networks', 'Lengths, limits and faces', 'entry', netFaces),
+  'net-room': kind('networks', 'Lengths, limits and faces', 'intermediate', netRoom),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 
@@ -12519,7 +12946,7 @@ export function buildQuestion(id) {
     question.choices = texts.map((text, i) => ({ id: 'ABCD'[i], text }));
     question.answer = 'ABCD'[texts.indexOf(made.right)];
   }
-  if (made.code) question.code = made.code;
+  for (const key of ['code', 'graph']) if (made[key]) question[key] = made[key];
   Object.assign(question, { category: parsed.kind.category, difficulty: parsed.kind.difficulty, explanation: made.why });
   return validateQuestion(question);
 }

@@ -15,6 +15,7 @@ import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
 import * as cn from './connections.js';
 import * as ct from './counting.js';
+import * as ne from './networks.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
 import * as di from './distributions.js';
@@ -1955,6 +1956,78 @@ const withNames = (work, show) => (pairs, everything) => {
   return explained([show(found, back), ...rest]);
 };
 
+/** The dots of a network and its lines, from pairs, triples with a number, and dots without a line. */
+function netOf(v, way = false) {
+  if (!(v instanceof SetOf) || !v.items.length) {
+    throw new MathSyntaxError('This needs a set of lines, such as {(a, b), (b, c)}.', {
+      hint: 'Write (a, b, 7) for a line with a length, and a name without brackets for a dot without a line.',
+    });
+  }
+  const ends = v.items.filter(isList);
+  if (!ends.every((p) => p.length === 2 || p.length === 3)) throw new MathSyntaxError('A line is a pair such as (a, b), or a triple such as (a, b, 7).');
+  const every = new Map([...ends.flatMap((p) => p.slice(0, 2)), ...v.items.filter((x) => !isList(x))].map((x) => [nameOf(x), x]));
+  // The letter e is no number here.
+  const dots = sortBy([...every.values()], (x) => (isExpr(x) && isNum(x) ? [0, evalf(x), ''] : [1, 0, nameOf(x)]));
+  const spots = new Map(dots.map((x, i) => [nameOf(x), i]));
+  const lines = new Map();
+  for (const p of ends) {
+    const [a, b] = p.slice(0, 2).map((x) => spots.get(nameOf(x)));
+    const size = p.length === 3 ? Number(int(p[2], 'a whole number for each line')) : 1;
+    if (a === b) throw new MathDomainError(`A line has to join two different dots, but both ends are ${nameOf(p[0])}.`);
+    if (size < 0) throw new MathDomainError("The number of a line can't be negative.");
+    if (size > 1e9) throw new MathLimitError('The number of a line can be a billion at most.');
+    const line = way || a < b ? [a, b] : [b, a];
+    const known = lines.get(String(line)) ?? [...line, size];
+    if (known[2] !== size) throw new MathDomainError(`The line from ${nameOf(p[0])} to ${nameOf(p[1])} has two different numbers.`);
+    lines.set(String(line), known);
+  }
+  return [dots, sortBy([...lines.values()], (line) => line)];
+}
+
+function dotOf(dots, x) {
+  const spot = dots.findIndex((d) => nameOf(d) === nameOf(x));
+  if (spot < 0) throw new MathDomainError(`${nameOf(x)} isn't a dot of this network.`);
+  return spot;
+}
+
+/** What the places in the value of a network tool stand for. */
+const SHAPES = {
+  way: (found, dots) => found.map((i) => dots[i]),
+  lines: (found, dots) => new SetOf(found.map((line) => line.map((i) => dots[i]))),
+  sets: (found, dots) => new SetOf(found.map((part) => new SetOf(part.map((i) => dots[i])))),
+  far: (found, dots) => new SetOf(found.map(([i, far]) => [dots[i], num(far)])),
+  grid: (found) => found.map((row) => row.map((x) => num(x))),
+};
+
+const drawn =
+  (work, shape = '') =>
+  (v, ...more) => {
+    const [dots, lines] = netOf(v);
+    const [found, ...rest] = work(new ne.Net(dots.map(nameOf), lines), ...more);
+    return explained([shape && found[0] !== 'word' ? SHAPES[shape](found, dots) : found, ...rest]);
+  };
+
+/** A tool that goes from one dot to another. */
+const between =
+  (work, shape = '') =>
+  (v, start, end, ...more) => {
+    const [dots] = netOf(v);
+    return drawn(work, shape)(v, dotOf(dots, start), dotOf(dots, end), ...more.map(whole));
+  };
+
+const hops = (v, start, end) => (end === undefined ? drawn(ne.hops, 'far')(v, dotOf(netOf(v)[0], start)) : between(ne.hops, 'way')(v, start, end));
+
+function maxflow(v, start, end) {
+  const [dots, lines] = netOf(v, true);
+  return explained(ne.maxflow(dots.map(nameOf), lines, dotOf(dots, start), dotOf(dots, end)));
+}
+
+function samenet(...both) {
+  const nets = both.map((v) => netOf(v));
+  const [found, ...rest] = ne.samenet(...nets.map(([dots, lines]) => new ne.Net(dots.map(nameOf), lines)));
+  return explained([found[0] === 'word' ? found : new SetOf(found.map(([a, b]) => [nets[0][0][a], nets[1][0][b]])), ...rest]);
+}
+
 /** What two sets of pairs make after each other. The second one is done first. */
 function chained(second, first) {
   const out = first.flatMap(([a, b]) => second.filter(([c]) => nameOf(b) === nameOf(c)).map(([, d]) => [a, d]));
@@ -2374,6 +2447,23 @@ const RUN = {
   change: (amount, coins) => explained(ct.change(whole(amount), coinsOf(coins))),
   unroll: (rule, starts, last, extra) => explained(ct.unroll(rowOf(rule), rowOf(starts), whole(last), orNull(extra))),
   recur: (rule, starts, extra) => explained(ct.recur(rowOf(rule), rowOf(starts), orNull(extra))),
+  degseq: drawn(ne.degseq),
+  adjmatrix: drawn(ne.adjmatrix, 'grid'),
+  samenet,
+  components: drawn(ne.components, 'sets'),
+  bridges: drawn(ne.bridges, 'lines'),
+  walks: between(ne.walks),
+  hops,
+  route: between(ne.route, 'way'),
+  onestroke: drawn(ne.onestroke, 'way'),
+  roundtrip: drawn(ne.roundtrip, 'way'),
+  spantree: drawn(ne.spantree, 'lines'),
+  treecount: drawn(ne.treecount),
+  twoteams: drawn(ne.twoteams, 'sets'),
+  matching: drawn(ne.matching, 'lines'),
+  colors: drawn(ne.colors),
+  planar: drawn(ne.planar),
+  maxflow,
 };
 
 export const BY_NAME = new Map(TOOLS.map((t) => [t.name, t]));

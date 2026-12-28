@@ -9392,6 +9392,437 @@
       }
     },
     {
+      "line": "degseq({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{degseq}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[3, 3, 2, 2]",
+        "tex": "\\left[3, 3, 2, 2\\right]",
+        "steps": [
+          {
+            "say": "Count the lines at each dot."
+          },
+          {
+            "say": "The sum is 10, twice the number of lines, because each line has two ends."
+          }
+        ],
+        "note": "4 dots, 5 lines, and 2 dots with an odd degree.",
+        "table": {
+          "head": [
+            "Dot",
+            "Linked to",
+            "Degree"
+          ],
+          "rows": [
+            [
+              "a",
+              "b, c, d",
+              "3"
+            ],
+            [
+              "b",
+              "a, c",
+              "2"
+            ],
+            [
+              "c",
+              "a, b, d",
+              "3"
+            ],
+            [
+              "d",
+              "a, c",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adjmatrix({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{adjmatrix}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 1], [1, 0, 1, 0]]",
+        "tex": "\\begin{bmatrix}0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0\\end{bmatrix}",
+        "note": "The rows and columns stand for a, b, c, d. A 1 means that there's a line."
+      }
+    },
+    {
+      "line": "samenet({(a, b), (b, c)}, {(1, 2), (1, 3)})",
+      "result": {
+        "typed": "\\operatorname{samenet}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right)\\right\\}, \\left\\{\\left(1, 2\\right), \\left(1, 3\\right)\\right\\}\\right)",
+        "text": "{(a, 2), (b, 1), (c, 3)}",
+        "tex": "\\left\\{\\left(a, 2\\right), \\left(b, 1\\right), \\left(c, 3\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Both have the same number of dots and lines, and the same degrees."
+          },
+          {
+            "say": "With these partners, every line of one is a line of the other."
+          }
+        ],
+        "note": "It's the same network with other names."
+      }
+    },
+    {
+      "line": "components({(a, b), (b, c), (d, e)})",
+      "result": {
+        "typed": "\\operatorname{components}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(d, e\\right)\\right\\}\\right)",
+        "text": "{{a, b, c}, {d, e}}",
+        "tex": "\\left\\{\\left\\{a, b, c\\right\\}, \\left\\{d, e\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "From a, you get to b, c."
+          },
+          {
+            "say": "From d, you get to e."
+          }
+        ],
+        "note": "2 parts, with no line between them."
+      }
+    },
+    {
+      "line": "bridges({(a, b), (b, c), (c, a), (c, d)})",
+      "result": {
+        "typed": "\\operatorname{bridges}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, a\\right), \\left(c, d\\right)\\right\\}\\right)",
+        "text": "{(c, d)}",
+        "tex": "\\left\\{\\left(c, d\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Take away one line at a time, and look whether its two ends are still connected."
+          }
+        ],
+        "note": "1 line can't fail without cutting something off."
+      }
+    },
+    {
+      "line": "walks({(a, b), (b, c), (c, d), (d, a), (a, c)}, a, c, 3)",
+      "result": {
+        "typed": "\\operatorname{walks}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}, a, c, 3\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Before the first step, there's one way to be at a: stay there."
+          },
+          {
+            "say": "In each step, the number at a dot is the sum of the last numbers at the dots next to it."
+          }
+        ],
+        "note": "It's a number in a power of the adjacency matrix. A walk may use a line several times.",
+        "table": {
+          "head": [
+            "Steps",
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3",
+              "1",
+              "2",
+              "1"
+            ],
+            [
+              "3",
+              "4",
+              "5",
+              "5",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hops({(a, b), (b, c), (c, d), (d, a), (a, c)}, b, d)",
+      "result": {
+        "typed": "\\operatorname{hops}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}, b, d\\right)",
+        "text": "[b, a, d]",
+        "tex": "\\left[b, a, d\\right]",
+        "steps": [
+          {
+            "say": "Go out in rings: first everything next to the start, then everything new next to that."
+          },
+          {
+            "say": "Go back from the end, one ring at a time."
+          }
+        ],
+        "note": "2 steps, and it can't be done with fewer.",
+        "table": {
+          "head": [
+            "Steps",
+            "Dots"
+          ],
+          "rows": [
+            [
+              "0",
+              "b"
+            ],
+            [
+              "1",
+              "a, c"
+            ],
+            [
+              "2",
+              "d"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "route({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)}, a, d)",
+      "result": {
+        "typed": "\\operatorname{route}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}, a, d\\right)",
+        "text": "[a, c, b, d]",
+        "tex": "\\left[a, c, b, d\\right]",
+        "steps": [
+          {
+            "say": "a is settled at 0. New: b at 4, c at 2."
+          },
+          {
+            "say": "c is settled at 2. New: b at 3, d at 10."
+          },
+          {
+            "say": "b is settled at 3. New: d at 8."
+          },
+          {
+            "say": "d is the nearest open dot now, at 8. That's the end."
+          }
+        ],
+        "note": "The length is 8."
+      }
+    },
+    {
+      "line": "onestroke({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{onestroke}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[a, b, c, a, d, c]",
+        "tex": "\\left[a, b, c, a, d, c\\right]",
+        "steps": [
+          {
+            "say": "Two dots have an odd degree, a and c. So start at one, and end at the other."
+          },
+          {
+            "say": "Walk until you're stuck. Then add a round trip wherever a line is left."
+          }
+        ],
+        "note": "Every line is used once."
+      }
+    },
+    {
+      "line": "roundtrip({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+      "result": {
+        "typed": "\\operatorname{roundtrip}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}\\right)",
+        "text": "[a, b, d, c, a]",
+        "tex": "\\left[a, b, d, c, a\\right]",
+        "steps": [
+          {
+            "say": "Start at a, and try every order. Give up on a way as soon as it's too long or stuck."
+          }
+        ],
+        "note": "The length is 19."
+      }
+    },
+    {
+      "line": "spantree({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+      "result": {
+        "typed": "\\operatorname{spantree}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}\\right)",
+        "text": "{(a, c), (b, c), (b, d)}",
+        "tex": "\\left\\{\\left(a, c\\right), \\left(b, c\\right), \\left(b, d\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Take (b, c) for 1."
+          },
+          {
+            "say": "Take (a, c) for 2."
+          },
+          {
+            "say": "Leave out (a, b) for 4. It would close a circle."
+          },
+          {
+            "say": "Take (b, d) for 5."
+          }
+        ],
+        "note": "The sum is 8."
+      }
+    },
+    {
+      "line": "treecount({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{treecount}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Make a matrix with the degrees on the diagonal, and a -1 for each line."
+          },
+          {
+            "say": "Leave out the row and the column of d. The determinant is the answer.",
+            "text": "[[3, -1, -1], [-1, 2, -1], [-1, -1, 3]]",
+            "tex": "\\begin{bmatrix}3 & -1 & -1 \\\\ -1 & 2 & -1 \\\\ -1 & -1 & 3\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "twoteams({(a, b), (b, c), (c, d), (d, a)})",
+      "result": {
+        "typed": "\\operatorname{twoteams}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right)\\right\\}\\right)",
+        "text": "{{a, c}, {b, d}}",
+        "tex": "\\left\\{\\left\\{a, c\\right\\}, \\left\\{b, d\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "Put a dot into the first team, everything next to it into the second one, and so on."
+          }
+        ],
+        "note": "Every line goes from one team to the other."
+      }
+    },
+    {
+      "line": "matching({(1, a), (1, b), (2, a), (3, b), (3, c)})",
+      "result": {
+        "typed": "\\operatorname{matching}\\left(\\left\\{\\left(1, a\\right), \\left(1, b\\right), \\left(2, a\\right), \\left(3, b\\right), \\left(3, c\\right)\\right\\}\\right)",
+        "text": "{(1, b), (2, a), (3, c)}",
+        "tex": "\\left\\{\\left(1, b\\right), \\left(2, a\\right), \\left(3, c\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "1 takes a."
+          },
+          {
+            "say": "2 needs a swap: 2 → a → 1 → b. Every second line is new."
+          },
+          {
+            "say": "3 takes c."
+          }
+        ],
+        "note": "3 pairs."
+      }
+    },
+    {
+      "line": "colors({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{colors}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "a, b, c are all linked to each other, so they need 3 colors."
+          },
+          {
+            "say": "With 3 colors, it works."
+          }
+        ],
+        "table": {
+          "head": [
+            "Color",
+            "Dots"
+          ],
+          "rows": [
+            [
+              "1",
+              "a"
+            ],
+            [
+              "2",
+              "c"
+            ],
+            [
+              "3",
+              "b, d"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planar({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{planar}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Draw a circle, and then add one piece after the other, each one inside a face. It works out."
+          }
+        ],
+        "note": "The drawing has 3 faces, with the one outside."
+      }
+    },
+    {
+      "line": "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)",
+      "result": {
+        "typed": "\\operatorname{maxflow}\\left(\\left\\{\\left(s, a, 4\\right), \\left(s, b, 3\\right), \\left(a, b, 2\\right), \\left(a, t, 2\\right), \\left(b, t, 5\\right)\\right\\}, s, t\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Send 2 along s → a → t."
+          },
+          {
+            "say": "Send 3 along s → b → t."
+          },
+          {
+            "say": "Send 2 along s → a → b → t."
+          },
+          {
+            "say": "Now every way is blocked. The lines (s, a), (s, b) are full, and together they let 7 through."
+          }
+        ],
+        "table": {
+          "head": [
+            "Line",
+            "Used",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "(a, b)",
+              "2",
+              "2"
+            ],
+            [
+              "(a, t)",
+              "2",
+              "2"
+            ],
+            [
+              "(b, t)",
+              "5",
+              "5"
+            ],
+            [
+              "(s, a)",
+              "4",
+              "4"
+            ],
+            [
+              "(s, b)",
+              "3",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "{1,{2},{},(1,2),a}",
       "result": {
         "typed": "\\left\\{1, \\left\\{2\\right\\}, \\left\\{\\right\\}, \\left(1, 2\\right), a\\right\\}",
@@ -11414,6 +11845,591 @@
         "error": "SQ_MATH_SHAPE",
         "message": "The rule and the start need the same length.",
         "hint": "For a(n) = a(n-1) + a(n-2) with 0 and 1 at the start, write recur([1, 1], [0, 1])."
+      }
+    },
+    {
+      "line": "degseq({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{degseq}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[3, 3, 2, 2]",
+        "tex": "\\left[3, 3, 2, 2\\right]",
+        "steps": [
+          {
+            "say": "Count the lines at each dot."
+          },
+          {
+            "say": "The sum is 10, twice the number of lines, because each line has two ends."
+          }
+        ],
+        "note": "4 dots, 5 lines, and 2 dots with an odd degree.",
+        "table": {
+          "head": [
+            "Dot",
+            "Linked to",
+            "Degree"
+          ],
+          "rows": [
+            [
+              "a",
+              "b, c, d",
+              "3"
+            ],
+            [
+              "b",
+              "a, c",
+              "2"
+            ],
+            [
+              "c",
+              "a, b, d",
+              "3"
+            ],
+            [
+              "d",
+              "a, c",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adjmatrix({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{adjmatrix}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 1], [1, 0, 1, 0]]",
+        "tex": "\\begin{bmatrix}0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0\\end{bmatrix}",
+        "note": "The rows and columns stand for a, b, c, d. A 1 means that there's a line."
+      }
+    },
+    {
+      "line": "samenet({(a, b), (b, c)}, {(1, 2), (1, 3)})",
+      "result": {
+        "typed": "\\operatorname{samenet}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right)\\right\\}, \\left\\{\\left(1, 2\\right), \\left(1, 3\\right)\\right\\}\\right)",
+        "text": "{(a, 2), (b, 1), (c, 3)}",
+        "tex": "\\left\\{\\left(a, 2\\right), \\left(b, 1\\right), \\left(c, 3\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Both have the same number of dots and lines, and the same degrees."
+          },
+          {
+            "say": "With these partners, every line of one is a line of the other."
+          }
+        ],
+        "note": "It's the same network with other names."
+      }
+    },
+    {
+      "line": "components({(a, b), (b, c), (d, e)})",
+      "result": {
+        "typed": "\\operatorname{components}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(d, e\\right)\\right\\}\\right)",
+        "text": "{{a, b, c}, {d, e}}",
+        "tex": "\\left\\{\\left\\{a, b, c\\right\\}, \\left\\{d, e\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "From a, you get to b, c."
+          },
+          {
+            "say": "From d, you get to e."
+          }
+        ],
+        "note": "2 parts, with no line between them."
+      }
+    },
+    {
+      "line": "bridges({(a, b), (b, c), (c, a), (c, d)})",
+      "result": {
+        "typed": "\\operatorname{bridges}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, a\\right), \\left(c, d\\right)\\right\\}\\right)",
+        "text": "{(c, d)}",
+        "tex": "\\left\\{\\left(c, d\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Take away one line at a time, and look whether its two ends are still connected."
+          }
+        ],
+        "note": "1 line can't fail without cutting something off."
+      }
+    },
+    {
+      "line": "walks({(a, b), (b, c), (c, d), (d, a), (a, c)}, a, c, 3)",
+      "result": {
+        "typed": "\\operatorname{walks}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}, a, c, 3\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Before the first step, there's one way to be at a: stay there."
+          },
+          {
+            "say": "In each step, the number at a dot is the sum of the last numbers at the dots next to it."
+          }
+        ],
+        "note": "It's a number in a power of the adjacency matrix. A walk may use a line several times.",
+        "table": {
+          "head": [
+            "Steps",
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3",
+              "1",
+              "2",
+              "1"
+            ],
+            [
+              "3",
+              "4",
+              "5",
+              "5",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hops({(a, b), (b, c), (c, d), (d, a), (a, c)}, b, d)",
+      "result": {
+        "typed": "\\operatorname{hops}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}, b, d\\right)",
+        "text": "[b, a, d]",
+        "tex": "\\left[b, a, d\\right]",
+        "steps": [
+          {
+            "say": "Go out in rings: first everything next to the start, then everything new next to that."
+          },
+          {
+            "say": "Go back from the end, one ring at a time."
+          }
+        ],
+        "note": "2 steps, and it can't be done with fewer.",
+        "table": {
+          "head": [
+            "Steps",
+            "Dots"
+          ],
+          "rows": [
+            [
+              "0",
+              "b"
+            ],
+            [
+              "1",
+              "a, c"
+            ],
+            [
+              "2",
+              "d"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "route({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)}, a, d)",
+      "result": {
+        "typed": "\\operatorname{route}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}, a, d\\right)",
+        "text": "[a, c, b, d]",
+        "tex": "\\left[a, c, b, d\\right]",
+        "steps": [
+          {
+            "say": "a is settled at 0. New: b at 4, c at 2."
+          },
+          {
+            "say": "c is settled at 2. New: b at 3, d at 10."
+          },
+          {
+            "say": "b is settled at 3. New: d at 8."
+          },
+          {
+            "say": "d is the nearest open dot now, at 8. That's the end."
+          }
+        ],
+        "note": "The length is 8."
+      }
+    },
+    {
+      "line": "onestroke({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{onestroke}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "[a, b, c, a, d, c]",
+        "tex": "\\left[a, b, c, a, d, c\\right]",
+        "steps": [
+          {
+            "say": "Two dots have an odd degree, a and c. So start at one, and end at the other."
+          },
+          {
+            "say": "Walk until you're stuck. Then add a round trip wherever a line is left."
+          }
+        ],
+        "note": "Every line is used once."
+      }
+    },
+    {
+      "line": "roundtrip({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+      "result": {
+        "typed": "\\operatorname{roundtrip}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}\\right)",
+        "text": "[a, b, d, c, a]",
+        "tex": "\\left[a, b, d, c, a\\right]",
+        "steps": [
+          {
+            "say": "Start at a, and try every order. Give up on a way as soon as it's too long or stuck."
+          }
+        ],
+        "note": "The length is 19."
+      }
+    },
+    {
+      "line": "spantree({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+      "result": {
+        "typed": "\\operatorname{spantree}\\left(\\left\\{\\left(a, b, 4\\right), \\left(a, c, 2\\right), \\left(b, c, 1\\right), \\left(b, d, 5\\right), \\left(c, d, 8\\right)\\right\\}\\right)",
+        "text": "{(a, c), (b, c), (b, d)}",
+        "tex": "\\left\\{\\left(a, c\\right), \\left(b, c\\right), \\left(b, d\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Take (b, c) for 1."
+          },
+          {
+            "say": "Take (a, c) for 2."
+          },
+          {
+            "say": "Leave out (a, b) for 4. It would close a circle."
+          },
+          {
+            "say": "Take (b, d) for 5."
+          }
+        ],
+        "note": "The sum is 8."
+      }
+    },
+    {
+      "line": "treecount({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{treecount}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Make a matrix with the degrees on the diagonal, and a -1 for each line."
+          },
+          {
+            "say": "Leave out the row and the column of d. The determinant is the answer.",
+            "text": "[[3, -1, -1], [-1, 2, -1], [-1, -1, 3]]",
+            "tex": "\\begin{bmatrix}3 & -1 & -1 \\\\ -1 & 2 & -1 \\\\ -1 & -1 & 3\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "twoteams({(a, b), (b, c), (c, d), (d, a)})",
+      "result": {
+        "typed": "\\operatorname{twoteams}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right)\\right\\}\\right)",
+        "text": "{{a, c}, {b, d}}",
+        "tex": "\\left\\{\\left\\{a, c\\right\\}, \\left\\{b, d\\right\\}\\right\\}",
+        "steps": [
+          {
+            "say": "Put a dot into the first team, everything next to it into the second one, and so on."
+          }
+        ],
+        "note": "Every line goes from one team to the other."
+      }
+    },
+    {
+      "line": "matching({(1, a), (1, b), (2, a), (3, b), (3, c)})",
+      "result": {
+        "typed": "\\operatorname{matching}\\left(\\left\\{\\left(1, a\\right), \\left(1, b\\right), \\left(2, a\\right), \\left(3, b\\right), \\left(3, c\\right)\\right\\}\\right)",
+        "text": "{(1, b), (2, a), (3, c)}",
+        "tex": "\\left\\{\\left(1, b\\right), \\left(2, a\\right), \\left(3, c\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "1 takes a."
+          },
+          {
+            "say": "2 needs a swap: 2 → a → 1 → b. Every second line is new."
+          },
+          {
+            "say": "3 takes c."
+          }
+        ],
+        "note": "3 pairs."
+      }
+    },
+    {
+      "line": "colors({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{colors}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "a, b, c are all linked to each other, so they need 3 colors."
+          },
+          {
+            "say": "With 3 colors, it works."
+          }
+        ],
+        "table": {
+          "head": [
+            "Color",
+            "Dots"
+          ],
+          "rows": [
+            [
+              "1",
+              "a"
+            ],
+            [
+              "2",
+              "c"
+            ],
+            [
+              "3",
+              "b, d"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planar({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+      "result": {
+        "typed": "\\operatorname{planar}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, d\\right), \\left(d, a\\right), \\left(a, c\\right)\\right\\}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Draw a circle, and then add one piece after the other, each one inside a face. It works out."
+          }
+        ],
+        "note": "The drawing has 3 faces, with the one outside."
+      }
+    },
+    {
+      "line": "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)",
+      "result": {
+        "typed": "\\operatorname{maxflow}\\left(\\left\\{\\left(s, a, 4\\right), \\left(s, b, 3\\right), \\left(a, b, 2\\right), \\left(a, t, 2\\right), \\left(b, t, 5\\right)\\right\\}, s, t\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Send 2 along s → a → t."
+          },
+          {
+            "say": "Send 3 along s → b → t."
+          },
+          {
+            "say": "Send 2 along s → a → b → t."
+          },
+          {
+            "say": "Now every way is blocked. The lines (s, a), (s, b) are full, and together they let 7 through."
+          }
+        ],
+        "table": {
+          "head": [
+            "Line",
+            "Used",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "(a, b)",
+              "2",
+              "2"
+            ],
+            [
+              "(a, t)",
+              "2",
+              "2"
+            ],
+            [
+              "(b, t)",
+              "5",
+              "5"
+            ],
+            [
+              "(s, a)",
+              "4",
+              "4"
+            ],
+            [
+              "(s, b)",
+              "3",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hops({(a, b), c}, a, c)",
+      "result": {
+        "typed": "\\operatorname{hops}\\left(\\left\\{\\left(a, b\\right), c\\right\\}, a, c\\right)",
+        "text": "no way",
+        "tex": "\\text{no way}",
+        "steps": [
+          {
+            "say": "Go out in rings: first everything next to the start, then everything new next to that."
+          }
+        ],
+        "note": "c is in another part.",
+        "table": {
+          "head": [
+            "Steps",
+            "Dots"
+          ],
+          "rows": [
+            [
+              "0",
+              "a"
+            ],
+            [
+              "1",
+              "b"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "twoteams({(a, b), (b, c), (c, a)})",
+      "result": {
+        "typed": "\\operatorname{twoteams}\\left(\\left\\{\\left(a, b\\right), \\left(b, c\\right), \\left(c, a\\right)\\right\\}\\right)",
+        "text": "not possible",
+        "tex": "\\text{not possible}",
+        "steps": [
+          {
+            "say": "Put a dot into the first team, everything next to it into the second one, and so on."
+          },
+          {
+            "say": "This circle has an odd length, 3: a → b → c → a."
+          }
+        ]
+      }
+    },
+    {
+      "line": "onestroke({(a, b), (a, c), (a, d)})",
+      "result": {
+        "typed": "\\operatorname{onestroke}\\left(\\left\\{\\left(a, b\\right), \\left(a, c\\right), \\left(a, d\\right)\\right\\}\\right)",
+        "text": "not possible",
+        "tex": "\\text{not possible}",
+        "steps": [
+          {
+            "say": "4 dots have an odd degree: a, b, c, d. Only the start and the end may be odd."
+          }
+        ]
+      }
+    },
+    {
+      "line": "matching({(1, a), (2, a), (3, b)})",
+      "result": {
+        "typed": "\\operatorname{matching}\\left(\\left\\{\\left(1, a\\right), \\left(2, a\\right), \\left(3, b\\right)\\right\\}\\right)",
+        "text": "{(1, a), (3, b)}",
+        "tex": "\\left\\{\\left(1, a\\right), \\left(3, b\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "1 takes a."
+          },
+          {
+            "say": "2 stays alone."
+          },
+          {
+            "say": "3 takes b."
+          }
+        ],
+        "note": "2 pairs. More isn't possible: 1, 2 together have only a to choose from."
+      }
+    },
+    {
+      "line": "planar({(1, a), (1, b), (1, c), (2, a), (2, b), (2, c), (3, a), (3, b), (3, c)})",
+      "result": {
+        "typed": "\\operatorname{planar}\\left(\\left\\{\\left(1, a\\right), \\left(1, b\\right), \\left(1, c\\right), \\left(2, a\\right), \\left(2, b\\right), \\left(2, c\\right), \\left(3, a\\right), \\left(3, b\\right), \\left(3, c\\right)\\right\\}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "It has two teams, so each face has at least 4 sides, and there's room for at most 2 · 6 - 4 = 8 lines. Here are 9."
+          }
+        ],
+        "note": "K5 or K3,3 is hidden in it."
+      }
+    },
+    {
+      "line": "degseq({(a, a)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A line has to join two different dots, but both ends are a.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "spantree({(a, b), (c, d)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no tree, because the network isn't connected.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "maxflow({(s, a, 2), (b, t, 3)}, s, t)",
+      "result": {
+        "typed": "\\operatorname{maxflow}\\left(\\left\\{\\left(s, a, 2\\right), \\left(b, t, 3\\right)\\right\\}, s, t\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "There's no way from s to t."
+          }
+        ],
+        "table": {
+          "head": [
+            "Line",
+            "Used",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "(b, t)",
+              "0",
+              "3"
+            ],
+            [
+              "(s, a)",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "samenet({(1, 2), (2, 3), (3, 1), (4, 5), (5, 6), (6, 4)}, {(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1)})",
+      "result": {
+        "typed": "\\operatorname{samenet}\\left(\\left\\{\\left(1, 2\\right), \\left(2, 3\\right), \\left(3, 1\\right), \\left(4, 5\\right), \\left(5, 6\\right), \\left(6, 4\\right)\\right\\}, \\left\\{\\left(1, 2\\right), \\left(2, 3\\right), \\left(3, 4\\right), \\left(4, 5\\right), \\left(5, 6\\right), \\left(6, 1\\right)\\right\\}\\right)",
+        "text": "different",
+        "tex": "\\text{different}",
+        "steps": [
+          {
+            "say": "The dots, the lines and the degrees fit, but none of the ways to give out the names works."
+          }
+        ]
       }
     },
     {

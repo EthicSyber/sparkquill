@@ -2915,5 +2915,158 @@ export const TOOLS = [
     "example": "recur([5, -6], [2, 5])",
     "least": 2,
     "most": 3
+  },
+  {
+    "name": "degseq",
+    "call": "degseq(network)",
+    "topic": "Networks",
+    "about": "How many lines each dot has, the largest number first.",
+    "example": "degseq({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "adjmatrix",
+    "call": "adjmatrix(network)",
+    "topic": "Networks",
+    "about": "The network as a matrix with a 1 for each line.",
+    "example": "adjmatrix({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "samenet",
+    "call": "samenet(network, network)",
+    "topic": "Networks",
+    "about": "Whether two networks are the same with other names, and who is who.",
+    "example": "samenet({(a, b), (b, c)}, {(1, 2), (1, 3)})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "components",
+    "call": "components(network)",
+    "topic": "Networks",
+    "about": "The parts that hang together.",
+    "example": "components({(a, b), (b, c), (d, e)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "bridges",
+    "call": "bridges(network)",
+    "topic": "Networks",
+    "about": "The lines that cut something off if they fail.",
+    "example": "bridges({(a, b), (b, c), (c, a), (c, d)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "walks",
+    "call": "walks(network, start, end, steps)",
+    "topic": "Networks",
+    "about": "The number of ways with this many steps.",
+    "example": "walks({(a, b), (b, c), (c, d), (d, a), (a, c)}, a, c, 3)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "hops",
+    "call": "hops(network, start, end)",
+    "topic": "Networks",
+    "about": "The way with the fewest steps, or how far away everything is.",
+    "example": "hops({(a, b), (b, c), (c, d), (d, a), (a, c)}, b, d)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "route",
+    "call": "route(network, start, end)",
+    "topic": "Networks",
+    "about": "The shortest way if the lines have lengths.",
+    "example": "route({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)}, a, d)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "onestroke",
+    "call": "onestroke(network)",
+    "topic": "Networks",
+    "about": "A way that uses every line exactly once.",
+    "example": "onestroke({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "roundtrip",
+    "call": "roundtrip(network)",
+    "topic": "Networks",
+    "about": "The shortest round trip through all the dots.",
+    "example": "roundtrip({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "spantree",
+    "call": "spantree(network)",
+    "topic": "Networks",
+    "about": "The cheapest lines that connect everything.",
+    "example": "spantree({(a, b, 4), (a, c, 2), (b, c, 1), (b, d, 5), (c, d, 8)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "treecount",
+    "call": "treecount(network)",
+    "topic": "Networks",
+    "about": "How many trees with all the dots are in it.",
+    "example": "treecount({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "twoteams",
+    "call": "twoteams(network)",
+    "topic": "Networks",
+    "about": "Two teams, so that every line goes from one to the other.",
+    "example": "twoteams({(a, b), (b, c), (c, d), (d, a)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "matching",
+    "call": "matching(network)",
+    "topic": "Networks",
+    "about": "As many pairs as possible between two teams.",
+    "example": "matching({(1, a), (1, b), (2, a), (3, b), (3, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "colors",
+    "call": "colors(network)",
+    "topic": "Networks",
+    "about": "The smallest number of colors, so that no line joins two equal ones.",
+    "example": "colors({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "planar",
+    "call": "planar(network)",
+    "topic": "Networks",
+    "about": "Whether it can be drawn without crossings.",
+    "example": "planar({(a, b), (b, c), (c, d), (d, a), (a, c)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "maxflow",
+    "call": "maxflow(network, start, end)",
+    "topic": "Networks",
+    "about": "As much as possible through one-way lines with limits.",
+    "example": "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)",
+    "least": 3,
+    "most": 3
   }
 ];

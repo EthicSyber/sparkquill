@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.69.0] - 2026-12-28
+
+### Added
+
+- **Discrete math, unit 4: graphs and networks.** 16 lessons, DM48 to DM63: dots and lines, same network, other drawing, famous networks, write it down, can you get there, ring by ring, every bridge once, every town once, no way around, the cheapest net, the shortest way, two teams, how many colors, without crossings, everybody gets a partner, and as much as fits.
+- **Graphs and networks**, a deck of 75 questions with typed answers, 64 more questions in the discrete math lesson quiz, and 17 achievements.
+- **Endless networks**: 26 kinds of questions with new numbers on every run, on the site and with `sparkquill generate networks`. Many of them come with a drawing of the network, which is new for questions with random numbers.
+- **New math tools for networks**, written as a set of lines such as `{(a, b, 4), (b, c, 1)}`: `degseq`, `adjmatrix`, `walks`, `components`, `bridges`, `hops` for the fewest steps, `route` for the shortest way, `onestroke`, `roundtrip`, `spantree`, `treecount`, `twoteams`, `matching`, `colors`, `samenet`, `planar`, and `maxflow`. Each one shows its steps, and says why if something isn't possible.
+
 ## [2.68.0] - 2026-12-28
 
 ### Added
@@ -3037,7 +3046,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...HEAD
+[2.69.0]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...v2.68.0
 [2.67.0]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...v2.66.0

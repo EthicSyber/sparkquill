@@ -19,6 +19,16 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
 from .errors import ErrorCode, InvalidArgumentError, QuizStateError
+from .mathkit.networks import Net
+from .mathkit.networks import bridges as net_bridges
+from .mathkit.networks import colors as net_colors
+from .mathkit.networks import components as net_components
+from .mathkit.networks import hops as net_hops
+from .mathkit.networks import matching as net_matching
+from .mathkit.networks import maxflow as net_flow
+from .mathkit.networks import route as net_route
+from .mathkit.networks import spantree as net_spantree
+from .mathkit.networks import walks as net_walks
 from .models import Deck, Question
 from .schema import DIFFICULTIES, LIMITS, validate_question
 
@@ -82,6 +92,7 @@ TOPICS = (
     Topic("logic", "Endless logic", "Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.", "math"),
     Topic("sets", "Endless sets and relations", "Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.", "math"),
     Topic("counting", "Endless counting", "Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.", "math"),
+    Topic("networks", "Endless networks", "Dots and lines with a drawing: degrees, steps, bridges, drawing in one stroke, trees, cheapest nets, shortest ways, colors, pairs, flows, and faces without crossings.", "math"),
 )
 
 
@@ -8611,6 +8622,312 @@ def _cnt_match(rng: Rng) -> Made:
     return _sure(ask, right, [CATALAN[n - 1], math.comb(2 * n, n), CATALAN[n + 1], 2 ** n, right + n], f"It's the Catalan number {_f(f'C_{n} = {_over_text(1, n + 1)}{_choose_text(2 * n, n)} = {right}')}.")
 
 
+RINGS = {
+    4: ("-1.2, 1.2", "1.2, 1.2", "1.2, -1.2", "-1.2, -1.2"),
+    5: ("0, 1.6", "1.52, 0.49", "0.94, -1.29", "-0.94, -1.29", "-1.52, 0.49"),
+    6: ("0, 1.6", "1.39, 0.8", "1.39, -0.8", "0, -1.6", "-1.39, -0.8", "-1.39, 0.8"),
+    7: ("0, 1.6", "1.25, 1", "1.56, -0.36", "0.69, -1.44", "-0.69, -1.44", "-1.56, -0.36", "-1.25, 1"),
+}
+_MAP = ("-3, 0", "-1.2, 1.3", "-1.2, -1.3", "1.2, 1.3", "1.2, -1.3", "3, 0")
+_ROADS = ((0, 1, "-2.24, 0.85"), (0, 2, "-2.24, -0.85"), (1, 2, "-1.44, 0"), (1, 3, "0, 1.54"), (2, 3, "0.35, -0.05"), (2, 4, "0, -1.54"), (3, 4, "1.44, 0"), (3, 5, "2.24, 0.85"), (4, 5, "2.24, -0.85"))
+Edge = tuple[int, int]
+
+
+def _drawing(spots: Iterable[str], lines: list[str], alt: str, wide: str = "-2.3..2.3") -> str:
+    dots = [f'point ({spot}) "{"abcdefg"[i]}"' for i, spot in enumerate(spots)]
+    return "\n".join([f"alt: {alt}", "grid: none", f"x: {wide}", "y: -2.1..2.1", *lines, *dots])
+
+
+def _pair_text(line: tuple) -> str:
+    a, b, *size = line
+    return f"({', '.join(['abcdefg'[a], 'abcdefg'[b], *map(str, size)])})"
+
+
+class _Picture:
+    """A network with its drawing: ``n`` dots on a ring, with these lines."""
+
+    def __init__(self, n: int, lines: Iterable[Edge]) -> None:
+        self.lines = sorted(lines)
+        self.net = Net([*"abcdefg"[:n]], [(a, b, 1) for a, b in self.lines])
+        self.text = f"A network has the dots a to {'abcdefg'[n - 1]} and the lines {', '.join(map(_pair_text, self.lines))}."
+        self.graph = _drawing(RINGS[n], [f"segment ({RINGS[n][a]}) ({RINGS[n][b]})" for a, b in self.lines], self.text)
+
+    def ask(self, question: str, right: int, wrong: Iterable[int], why: str) -> Made:
+        return {**_sure(f"{self.text} {question}", right, wrong, why), "graph": self.graph}
+
+
+def _every_pair(n: int) -> list[Edge]:
+    return [(a, b) for a in range(n) for b in range(a + 1, n)]
+
+
+def _some_net(rng: Rng, n: int, low: int, high: int) -> _Picture:
+    return _Picture(n, rng.shuffled(_every_pair(n))[:rng.int(low, high)])
+
+
+def _net_lines(rng: Rng) -> Made:
+    n = rng.int(4, 7)
+    degrees = sorted((len(near) for near in _some_net(rng, n, n - 1, 2 * n - 2).net.next), reverse=True)
+    total = sum(degrees)
+    return _sure(f"The dots of a network have the degrees {', '.join(map(str, degrees))}. How many lines does it have?", total // 2, [total, n, total // 2 + 1, total // 2 - 1], f"The sum is {total}, and it counts each line twice.")
+
+
+def _net_degree(rng: Rng) -> Made:
+    n = rng.int(5, 7)
+    shown = _some_net(rng, n, n, 2 * n - 1)
+    d = rng.int(0, n - 1)
+    near = shown.net.next[d]
+    why = f"The lines at {'abcdefg'[d]} go to {shown.net.few(near)}." if near else "No line ends there."
+    return shown.ask(f"What is the degree of {'abcdefg'[d]}?", len(near), [len(near) + 1, len(near) - 1, len(near) + 2, len(shown.lines)], why)
+
+
+def _net_regular(rng: Rng) -> Made:
+    k = rng.int(3, 6)
+    n = rng.int(k + 2, 14)
+    if n * k % 2:
+        n += 1
+    return _sure(f"In a network with {n} dots, each dot has the degree {k}. How many lines are there?", n * k // 2, [n * k, n * (n - 1) // 2, n + k, n * k // 2 - 1], f"The degrees add up to {_f(f'{n} {DOT} {k} = {n * k}')}, twice the number of lines.")
+
+
+def _net_missing(rng: Rng) -> Made:
+    n = rng.int(5, 12)
+    most = n * (n - 1) // 2
+    m = rng.int(3, most - 2)
+    over = _over_text(f"{n} {DOT} {n - 1}", 2)
+    return _sure(f"A network has {n} dots and {m} lines. How many lines does its complement have?", most - m, [most, m, n * n - m, most - m + n], f"There are {_f(f'{over} = {most}')} pairs of dots, and {m} of them are taken.")
+
+
+def _net_family(rng: Rng) -> Made:
+    kind, n, m = rng.int(0, 4), rng.int(4, 9), rng.int(2, 6)
+    if kind == 4:
+        n = rng.int(3, 6)
+    name = (f"K_{n}", f"K_{{{m},{n}}}", f"C_{n}", f"P_{n}", f"Q_{n}")[kind]
+    right = (n * (n - 1) // 2, m * n, n, n - 1, n * 2 ** (n - 1))[kind]
+    why = ("Every two dots have a line.", f"Each of the {m} dots on one side is linked to all {n} on the other side.", "A ring has as many lines as dots.",
+           "A path has one line less than dots.", f"There are {_f(f'2^{n}')} dots with the degree {n}, and each line is counted twice.")[kind]
+    return _sure(f"How many lines does {_f(name)} have?", right, [n * n, n * (n - 1), n * (n + 1) // 2, m + n, 2 ** n, right + 1, right - 1][kind % 3:], why)
+
+
+def _net_matrix(rng: Rng) -> Made:
+    n, zeros = rng.int(5, 12), rng.int(0, 1)
+    m = rng.int(n - 1, n * (n - 1) // 2 - 1)
+    ask = f"A network has {n} dots and {m} lines. How many entries of its adjacency matrix are {'0' if zeros else '1'}?"
+    if zeros:
+        return _sure(ask, n * n - 2 * m, [n * n - m, 2 * m, n * (n - 1) - 2 * m, n * (n - 1) // 2 - m], f"The matrix has {_f(f'{n}^2 = {n * n}')} entries, and each line makes two of them 1.")
+    return _sure(ask, 2 * m, [m, n * n - 2 * m, 2 * m + n, n * m], "Each line is in the matrix twice, once in each direction.")
+
+
+def _net_walks(rng: Rng) -> Made:
+    n, steps = rng.int(4, 5), rng.int(2, 3)
+    shown = _some_net(rng, n, n, n + 2)
+    a, b = rng.shuffled(range(n))[:2]
+    right, _, _, table = net_walks(shown.net, a, b, steps)
+    before = table["rows"][steps - 1][1:]
+    if not right:
+        return _net_walks(rng)
+    why = f"After {steps - 1} step{'s' if steps > 2 else ''}, the numbers of ways to {', '.join(shown.net.names)} are {', '.join(before)}. Add up the ones next to {'abcdefg'[b]}."
+    return shown.ask(f"How many walks with exactly {steps} steps go from {'abcdefg'[a]} to {'abcdefg'[b]}? A walk may come back to the same dot.", right, [right + 1, right - 1, right + 2, right * 2], why)
+
+
+def _net_far(rng: Rng) -> Made:
+    n = rng.int(6, 7)
+    shown = _some_net(rng, n, n - 1, n + 1)
+    far = dict(net_hops(shown.net, 0)[0])
+    last = max(far, key=lambda d: (far[d], -d))
+    if far[last] < 2:
+        return _net_far(rng)
+    way = net_hops(shown.net, 0, last)[0]
+    return shown.ask(f"How many steps is {'abcdefg'[last]} away from a, on a way with as few steps as possible?", far[last], [far[last] + 1, far[last] - 1, far[last] + 2, n - 1], f"For example: {shown.net.way(way)}.")
+
+
+def _net_parts(rng: Rng) -> Made:
+    n = rng.int(6, 7)
+    shown = _some_net(rng, n, 2, 5)
+    parts = net_components(shown.net)[0]
+    return shown.ask("How many components does it have?", len(parts), [len(parts) + 1, len(parts) - 1, n - len(shown.lines) + 1, len(shown.lines)], f"The parts: {', '.join('{' + shown.net.few(p) + '}' for p in parts)}. A dot without a line counts, too.")
+
+
+def _net_bridges(rng: Rng) -> Made:
+    n = rng.int(5, 7)
+    shown = _some_net(rng, n, n - 1, n + 1)
+    found = net_bridges(shown.net)[0]
+    if not found:
+        return _net_bridges(rng)
+    return shown.ask("How many bridges does it have?", len(found), [len(found) + 1, len(found) - 1, len(shown.lines), len(shown.lines) - len(found)], f"The bridges: {', '.join(map(_pair_text, found))}." + (" The other lines are part of a circle." if len(found) < len(shown.lines) else ""))
+
+
+def _net_least(rng: Rng) -> Made:
+    n = rng.int(8, 40)
+    if rng.int(0, 1):
+        return _sure(f"How many lines does a connected network with {n} dots have at least?", n - 1, [n, n + 1, n // 2, n * (n - 1) // 2], "Without lines, there's one part for each dot. Each line makes at most one part less.")
+    m = rng.int(2, n - 3)
+    return _sure(f"A network has {n} dots and {m} lines. How many components does it have at least?", n - m, [n - m + 1, n - m - 1, 1, m], f"Without lines, there are {n} parts. Each line makes at most one part less: {_f(f'{n} - {m} = {n - m}')}.")
+
+
+STROKES = ("Yes, and you end where you started", "Yes, but you end at another dot", "No, too many dots have an odd degree", "No, the lines aren't all connected")
+
+
+def _net_stroke(rng: Rng) -> Made:
+    kind, n = rng.int(0, 2), rng.int(5, 6)
+    while True:
+        shown = _some_net(rng, n, n, n + 4)
+        degrees = [len(near) for near in shown.net.next]
+        odd = [d for d in range(n) if degrees[d] % 2]
+        if min(degrees) and len(net_components(shown.net)[0]) == 1 and min(len(odd), 3) == (0, 2, 3)[kind]:
+            break
+    why = f"All the degrees are even: {', '.join(map(str, degrees))}." if not odd else f"The dots with an odd degree are {shown.net.few(odd)}. {'They have to be the start and the end' if kind == 1 else 'Only two are allowed'}."
+    return {"prompt": f"{shown.text} Can you draw it in one stroke, with every line exactly once?", "right": STROKES[kind], "wrong": [s for s in STROKES if s != STROKES[kind]], "why": why, "graph": shown.graph}
+
+
+def _net_repair(rng: Rng) -> Made:
+    odd, even = 2 * rng.int(2, 6), rng.int(1, 9)
+    back = rng.int(0, 1)
+    right = odd // 2 - (0 if back else 1)
+    end = "comes back to its start" if back else "starts and ends anywhere"
+    ask = f"A connected network has {odd} dots with an odd degree and {even} with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that {end}? Two dots may get more than one line."
+    return _sure(ask, right, [odd, odd // 2, odd // 2 - 1, odd - 2, odd // 2 + 1], f"Each new line repairs two odd dots. {'None may be left' if back else 'Two may be left, the start and the end'}.")
+
+
+def _net_trips(rng: Rng) -> Made:
+    n = rng.int(4, 9)
+    right = math.factorial(n - 1) // 2
+    return _sure(f"There's a road between every two of {n} towns. How many different round trips go through every town once? The start and the direction don't matter.", right, [2 * right, math.factorial(n), math.factorial(n) // 2, n * (n - 1) // 2], f"There are {_f(f'{n - 1}! = {2 * right}')} orders after the first town, and each trip was counted in both directions.")
+
+
+def _net_tree(rng: Rng) -> Made:
+    kind, n = rng.int(0, 3), rng.int(6, 60)
+    if kind == 0:
+        return _sure(f"How many lines does a tree with {n} dots have?", n - 1, [n, n + 1, n // 2, 2 * n - 2], "A tree always has one line less than dots.")
+    if kind == 1:
+        return _sure(f"What do all the degrees of a tree with {n} dots add up to?", 2 * n - 2, [n - 1, 2 * n, n, 2 * n - 1], f"It has {n - 1} lines, and each one counts for two dots.")
+    if kind == 2:
+        return _sure(f"In a knockout tournament, the loser of each game is out. {n} teams start. How many games are there until one team is left?", n - 1, [n, n // 2, n + 1, 2 * n], f"{n - 1} teams have to lose, and each game has one loser.")
+    parts = rng.int(2, 5)
+    return _sure(f"A network has {n} dots, no circle and {parts} components. How many lines does it have?", n - parts, [n - 1, n - parts + 1, n + parts, n - parts - 1], "Each component is a tree, with one line less than dots.")
+
+
+def _net_leaves(rng: Rng) -> Made:
+    inner = sorted((rng.int(2, 5) for _ in range(rng.int(2, 5))), reverse=True)
+    right = 2 + sum(d - 2 for d in inner)
+    n = len(inner) + right
+    ask = f"In a tree, the dots that aren't leaves have the degrees {', '.join(map(str, inner))}. How many leaves does it have?"
+    return _sure(ask, right, [right - 1, right + 1, right - 2, sum(inner)], f"With {right} leaves, there are {n} dots and {n - 1} lines, and the degrees add up to {_f(f'{sum(inner)} + {right} = {2 * n - 2}')}, twice as many.")
+
+
+def _net_cayley(rng: Rng) -> Made:
+    n = rng.int(3, 7)
+    right = n ** (n - 2)
+    return _sure(f"How many spanning trees does {_f(f'K_{n}')} have?", right, [n ** (n - 1), math.factorial(n - 1), n * (n - 1) // 2, 2 ** n, right + n], f"Cayley's formula: {_f(f'{n}^{n - 2} = {right}')}." if n > 3 else "Leave out any one of the three lines.")
+
+
+def _map_net(rng: Rng) -> tuple[Net, str, str]:
+    """Six towns, and roads with lengths that are all different."""
+    sizes = rng.shuffled(range(1, 13))[:9]
+    lines = [(a, b, size) for (a, b, _), size in zip(_ROADS, sizes)]
+    text = f"The roads between six towns, each one with its length: {', '.join(map(_pair_text, lines))}."
+    drawn = [f"segment ({_MAP[a]}) ({_MAP[b]})" for a, b, _ in _ROADS] + [f'text ({spot}) "{size}"' for (_, _, spot), size in zip(_ROADS, sizes)]
+    return Net([*"abcdef"], lines), text, _drawing(_MAP, drawn, text, "-3.6..3.6")
+
+
+def _net_cheapest(rng: Rng) -> Made:
+    net, text, graph = _map_net(rng)
+    taken = net_spantree(net)[0]
+    sizes = sorted(net.weight[line] for line in taken)
+    right = sum(sizes)
+    every = sorted(w for *_, w in net.lines)
+    added = " + ".join(map(str, sizes))
+    wrong = [sum(every[:5]), right + 1, right + 2, right - 1, sum(every)]
+    return {**_sure(f"{text} Choose roads that connect all the towns, with the smallest sum. What's the sum?", right, wrong, f"Take the shortest roads first, and leave out what closes a circle: {_f(f'{added} = {right}')}."), "graph": graph}
+
+
+def _net_route(rng: Rng) -> Made:
+    net, text, graph = _map_net(rng)
+    way = net_route(net, 0, 5)[0]
+    sizes = [net.weight[line] for line in zip(way, way[1:])]
+    right = sum(sizes)
+    added = " + ".join(map(str, sizes))
+    fewest = net_hops(net, 0, 5)[0]
+    simple = sum(net.weight[line] for line in zip(fewest, fewest[1:]))
+    return {**_sure(f"{text} How long is the shortest way from a to f?", right, [simple, right + 1, right + 2, right - 1, right + 3], f"It's {net.way(way)}, with {_f(f'{added} = {right}')}."), "graph": graph}
+
+
+_PIPES = ((0, 1, "-2.24, 0.85", "-2.88, 0.08", "-1.32, 1.22"), (0, 2, "-2.24, -0.85", "-2.88, -0.08", "-1.32, -1.22"), (1, 2, "-1.5, 0", "-1.2, 1.15", "-1.2, -1.15"), (1, 3, "0, 1.56", "-1.05, 1.3", "1.05, 1.3"),
+          (2, 3, "0.3, -0.1", "-1.1, -1.19", "1.1, 1.19"), (2, 4, "0, -1.56", "-1.05, -1.3", "1.05, -1.3"), (3, 5, "2.24, 0.85", "1.32, 1.22", "2.88, 0.08"), (4, 5, "2.24, -0.85", "1.32, -1.22", "2.88, -0.08"))
+
+
+def _net_flow(rng: Rng) -> Made:
+    sizes = [rng.int(1, 9) for _ in _PIPES]
+    lines = [(a, b, size) for (a, b, *_), size in zip(_PIPES, sizes)]
+    right, steps, _, _ = net_flow([*"abcdef"], lines, 0, 5)
+    text = f"One-way pipes, each one with its limit: {', '.join(map(_pair_text, lines))}."
+    drawn = [f"vector ({start}) ({end})" for *_, start, end in _PIPES] + [f'text ({spot}) "{size}"' for (_, _, spot, *_), size in zip(_PIPES, sizes)]
+    first, last = sizes[0] + sizes[1], sizes[6] + sizes[7]
+    why = steps[-1][0].removeprefix("Now every way is blocked. ")
+    return {**_sure(f"{text} How much can flow from a to f at most?", right, [first, last, right + 1, right - 1, right + 2], why), "graph": _drawing(_MAP, drawn, text, "-3.6..3.6")}
+
+
+def _net_sides(rng: Rng) -> Made:
+    n = rng.int(6, 25)
+    a, b = n // 2, n - n // 2
+    return _sure(f"A bipartite network has {n} dots. How many lines can it have at most?", a * b, [n * (n - 1) // 2, n * n // 2, a * b - 1, (a - 1) * (b + 1), n], f"Make the teams as equal as possible: {_f(f'{a} {DOT} {b} = {a * b}')}.")
+
+
+def _net_colors(rng: Rng) -> Made:
+    n = rng.int(5, 6)
+    shown = _some_net(rng, n, n, 2 * n)
+    right, steps, _, table = net_colors(shown.net)
+    rows = " and ".join("{" + dots + "}" for _, dots in table["rows"])
+    reason = " ".join(said for said, _ in steps[:-1])
+    return shown.ask("How many colors do you need, so that no line joins two dots of the same color?", right, [right + 1, right - 1, right + 2, n], f"This works: {rows}. {reason}")
+
+
+def _net_chi(rng: Rng) -> Made:
+    kind, n, m = rng.int(0, 4), rng.int(5, 15), rng.int(2, 7)
+    odd = n % 2
+    ask = (f"the ring {_f(f'C_{{{n}}}')}", _f(f"K_{{{n}}}"), _f(f"K_{{{m},{n}}}"), f"a tree with {n} dots", f"a wheel: the ring {_f(f'C_{{{n}}}')} and one dot in the middle that's linked to all of them")[kind]
+    right = (2 + odd, n, 2, 2, 3 + odd)[kind]
+    why = (f"The ring has an {'odd' if odd else 'even'} length.", "Every two dots are linked, so all colors are different.", "Give each side one color.",
+           "A tree has no circles, so it's bipartite.", f"The ring needs {2 + odd}, and the middle needs one of its own.")[kind]
+    return _sure(f"What's the chromatic number of {ask}?", right, [2, 3, 4, n, n - 1, m][kind % 2:], why)
+
+
+def _net_pairs(rng: Rng) -> Made:
+    lines = sorted(rng.shuffled([(a, b) for a in range(4) for b in range(4)])[:rng.int(5, 7)])
+    names = [*"1234abcd"]
+    net = Net(names, [(a, b + 4, 1) for a, b in lines])
+    if not all(net.next):
+        return _net_pairs(rng)
+    found, _, _, _ = net_matching(net)
+    pairs = [(min(p), max(p)) for p in found]
+    right = len(pairs)
+    text = f"Who can do which job? {', '.join(f'{names[a]} {names[b + 4]}' for a, b in lines)}."
+    spots = [f"{side}, {y}" for side in ("-2", "2") for y in ("1.5", "0.5", "-0.5", "-1.5")]
+    graph = "\n".join([f"alt: Four people 1 to 4 and four jobs a to d. {text}", "grid: none", "x: -2.7..2.7", "y: -2.1..2.1", *(f"segment ({spots[a]}) ({spots[b + 4]})" for a, b in lines), *(f'point ({spots[i]}) "{names[i]}"' for i in range(8))])
+    why = f"For example: {', '.join(f'{names[a]} {names[b]}' for a, b in sorted(pairs))}." + ("" if right == 4 else " Some group has fewer jobs than people, so one more isn't possible.")
+    return {**_sure(f"{text} Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?", right, [4, 3, 2, 1, 5], why), "graph": graph}
+
+
+def _net_faces(rng: Rng) -> Made:
+    v, kind = rng.int(5, 20), rng.int(0, 2)
+    f = rng.int(3, 2 * v - 6 if v < 8 else 12)
+    e = v + f - 2
+    ask = "A connected network is drawn without crossings. It has"
+    line = _f(f"{v} - {e} + {f} = 2")
+    if kind == 0:
+        return _sure(f"{ask} {v} dots and {e} lines. How many faces are there, with the one outside?", f, [f - 1, f + 1, e - v, f + 2], f"Euler's formula: {line}.")
+    if kind == 1:
+        return _sure(f"{ask} {v} dots and {f} faces, with the one outside. How many lines are there?", e, [e + 2, e - 1, e + 1, v + f], f"Euler's formula: {line}.")
+    return _sure(f"{ask} {e} lines and {f} faces, with the one outside. How many dots are there?", v, [v + 1, v - 1, v - 2, e - f], f"Euler's formula: {line}.")
+
+
+def _net_room(rng: Rng) -> Made:
+    n, sides = rng.int(5, 25), rng.int(0, 1)
+    if sides:
+        right = 2 * n - 4
+        return _sure(f"How many lines can a **bipartite** network with {n} dots have at most, if you can draw it without crossings?", right, [3 * n - 6, 2 * n, right - 1, right + 1], f"Each face has at least 4 lines around it: {_f(f'2 {DOT} {n} - 4 = {right}')}.")
+    right = 3 * n - 6
+    return _sure(f"How many lines can a network with {n} dots have at most, if you can draw it without crossings?", right, [n * (n - 1) // 2, 3 * n, 2 * n - 4, right + 1], f"Each face has at least 3 lines around it: {_f(f'3 {DOT} {n} - 6 = {right}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -9558,6 +9875,32 @@ KINDS: dict[str, Kind] = {
     "cnt-coins": Kind("counting", "Rules and powers", "intermediate", _cnt_coins),
     "cnt-bowl": Kind("counting", "Rules and powers", "intermediate", _cnt_bowl),
     "cnt-match": Kind("counting", "Rules and powers", "advanced", _cnt_match),
+    "net-lines": Kind("networks", "Dots and lines", "entry", _net_lines),
+    "net-degree": Kind("networks", "Dots and lines", "entry", _net_degree),
+    "net-regular": Kind("networks", "Dots and lines", "entry", _net_regular),
+    "net-missing": Kind("networks", "Dots and lines", "intermediate", _net_missing),
+    "net-family": Kind("networks", "Dots and lines", "entry", _net_family),
+    "net-matrix": Kind("networks", "Dots and lines", "intermediate", _net_matrix),
+    "net-walks": Kind("networks", "Ways", "advanced", _net_walks),
+    "net-far": Kind("networks", "Ways", "entry", _net_far),
+    "net-parts": Kind("networks", "Ways", "entry", _net_parts),
+    "net-bridges": Kind("networks", "Ways", "intermediate", _net_bridges),
+    "net-least": Kind("networks", "Ways", "intermediate", _net_least),
+    "net-stroke": Kind("networks", "Ways", "intermediate", _net_stroke, typed=False),
+    "net-repair": Kind("networks", "Ways", "advanced", _net_repair),
+    "net-trips": Kind("networks", "Ways", "intermediate", _net_trips),
+    "net-tree": Kind("networks", "Trees", "entry", _net_tree),
+    "net-leaves": Kind("networks", "Trees", "advanced", _net_leaves),
+    "net-cayley": Kind("networks", "Trees", "intermediate", _net_cayley),
+    "net-cheapest": Kind("networks", "Trees", "intermediate", _net_cheapest),
+    "net-sides": Kind("networks", "Teams and colors", "intermediate", _net_sides),
+    "net-colors": Kind("networks", "Teams and colors", "intermediate", _net_colors),
+    "net-chi": Kind("networks", "Teams and colors", "intermediate", _net_chi),
+    "net-pairs": Kind("networks", "Teams and colors", "intermediate", _net_pairs),
+    "net-route": Kind("networks", "Lengths, limits and faces", "intermediate", _net_route),
+    "net-flow": Kind("networks", "Lengths, limits and faces", "advanced", _net_flow),
+    "net-faces": Kind("networks", "Lengths, limits and faces", "entry", _net_faces),
+    "net-room": Kind("networks", "Lengths, limits and faces", "intermediate", _net_room),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 
@@ -9591,8 +9934,9 @@ def build_question(question_id: str) -> dict[str, Any]:
         texts = rng.shuffled([made["right"], *wrong])
         question["choices"] = [{"id": "ABCD"[i], "text": text} for i, text in enumerate(texts)]
         question["answer"] = "ABCD"[texts.index(made["right"])]
-    if "code" in made:
-        question["code"] = made["code"]
+    for key in ("code", "graph"):
+        if key in made:
+            question[key] = made[key]
     question.update(category=kind.category, difficulty=kind.difficulty, explanation=made["why"])
     return validate_question(question)
 

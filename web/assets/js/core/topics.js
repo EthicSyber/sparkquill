@@ -124,4 +124,10 @@ export const TOPICS = Object.freeze([
     about:
       'Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.',
   },
+  {
+    id: 'networks',
+    title: 'Endless networks',
+    about:
+      'Dots and lines with a drawing: degrees, steps, bridges, drawing in one stroke, trees, cheapest nets, shortest ways, colors, pairs, flows, and faces without crossings.',
+  },
 ]);

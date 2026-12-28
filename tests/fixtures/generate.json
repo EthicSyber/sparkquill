@@ -123801,9 +123801,4201 @@
       "explanation": "It's the Catalan number $`C_3 = \\frac{1}{4}\\binom{6}{3} = 5`$."
     },
     {
-      "id": "angle-letter-t-9e38a07b",
+      "id": "net-lines-t-9e38a07b",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 22`$",
+      "prompt": "The dots of a network have the degrees 4, 2, 2, 1, 1, 0. How many lines does it have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 10, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-t-3c701a2c",
+      "type": "command",
+      "prompt": "The dots of a network have the degrees 3, 3, 2, 2. How many lines does it have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 10, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-t-daa793dd",
+      "type": "command",
+      "prompt": "The dots of a network have the degrees 2, 2, 2, 2, 2, 1, 1. How many lines does it have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 12, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-t-78df0d8e",
+      "type": "command",
+      "prompt": "The dots of a network have the degrees 3, 3, 3, 2, 1. How many lines does it have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 12, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-c-9e38a07b",
+      "type": "multiple-choice",
+      "prompt": "The dots of a network have the degrees 4, 2, 2, 1, 1, 0. How many lines does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 10, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-c-3c701a2c",
+      "type": "multiple-choice",
+      "prompt": "The dots of a network have the degrees 3, 3, 2, 2. How many lines does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 10, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-c-daa793dd",
+      "type": "multiple-choice",
+      "prompt": "The dots of a network have the degrees 2, 2, 2, 2, 2, 1, 1. How many lines does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 12, and it counts each line twice."
+    },
+    {
+      "id": "net-lines-c-78df0d8e",
+      "type": "multiple-choice",
+      "prompt": "The dots of a network have the degrees 3, 3, 3, 2, 1. How many lines does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum is 12, and it counts each line twice."
+    },
+    {
+      "id": "net-degree-t-9e38a0dc",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, c), (b, e), (c, d), (c, e), (d, e). What is the degree of b?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, c), (b, e), (c, d), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at b go to a, c, e."
+    },
+    {
+      "id": "net-degree-t-3c701a8d",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, d), (a, e), (b, c), (b, d), (b, e), (c, d), (c, e). What is the degree of e?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, d), (a, e), (b, c), (b, d), (b, e), (c, d), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at e go to a, b, c."
+    },
+    {
+      "id": "net-degree-t-daa7943e",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, e), (a, f), (b, d), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f). What is the degree of d?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, e), (a, f), (b, d), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.39, -0.8)\nsegment (0, 1.6) (-1.39, 0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at d go to b, c, e, f."
+    },
+    {
+      "id": "net-degree-t-78df0def",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, b), (a, d), (b, c), (b, d), (c, d), (c, e), (c, f), (d, e), (d, f), (e, f). What is the degree of e?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (a, d), (b, c), (b, d), (c, d), (c, e), (c, f), (d, e), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, -0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at e go to c, d, f."
+    },
+    {
+      "id": "net-degree-c-9e38a0dc",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, c), (b, e), (c, d), (c, e), (d, e). What is the degree of b?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, c), (b, e), (c, d), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at b go to a, c, e."
+    },
+    {
+      "id": "net-degree-c-3c701a8d",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, d), (a, e), (b, c), (b, d), (b, e), (c, d), (c, e). What is the degree of e?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, d), (a, e), (b, c), (b, d), (b, e), (c, d), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at e go to a, b, c."
+    },
+    {
+      "id": "net-degree-c-daa7943e",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, e), (a, f), (b, d), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f). What is the degree of d?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to f and the lines (a, e), (a, f), (b, d), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.39, -0.8)\nsegment (0, 1.6) (-1.39, 0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at d go to b, c, e, f."
+    },
+    {
+      "id": "net-degree-c-78df0def",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, b), (a, d), (b, c), (b, d), (c, d), (c, e), (c, f), (d, e), (d, f), (e, f). What is the degree of e?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (a, d), (b, c), (b, d), (c, d), (c, e), (c, f), (d, e), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, -0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The lines at e go to c, d, f."
+    },
+    {
+      "id": "net-regular-t-9e38a13d",
+      "type": "command",
+      "prompt": "In a network with 8 dots, each dot has the degree 5. How many lines are there?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`8 \\cdot 5 = 40`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-t-3c701aee",
+      "type": "command",
+      "prompt": "In a network with 12 dots, each dot has the degree 4. How many lines are there?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`12 \\cdot 4 = 48`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-t-daa7949f",
+      "type": "command",
+      "prompt": "In a network with 8 dots, each dot has the degree 4. How many lines are there?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`8 \\cdot 4 = 32`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-t-78df0e50",
+      "type": "command",
+      "prompt": "In a network with 14 dots, each dot has the degree 5. How many lines are there?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`14 \\cdot 5 = 70`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-c-9e38a13d",
+      "type": "multiple-choice",
+      "prompt": "In a network with 8 dots, each dot has the degree 5. How many lines are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`8 \\cdot 5 = 40`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-c-3c701aee",
+      "type": "multiple-choice",
+      "prompt": "In a network with 12 dots, each dot has the degree 4. How many lines are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`12 \\cdot 4 = 48`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-c-daa7949f",
+      "type": "multiple-choice",
+      "prompt": "In a network with 8 dots, each dot has the degree 4. How many lines are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`8 \\cdot 4 = 32`$, twice the number of lines."
+    },
+    {
+      "id": "net-regular-c-78df0e50",
+      "type": "multiple-choice",
+      "prompt": "In a network with 14 dots, each dot has the degree 5. How many lines are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`91`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to $`14 \\cdot 5 = 70`$, twice the number of lines."
+    },
+    {
+      "id": "net-missing-t-9e38a19e",
+      "type": "command",
+      "prompt": "A network has 10 dots and 16 lines. How many lines does its complement have?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{10 \\cdot 9}{2} = 45`$ pairs of dots, and 16 of them are taken."
+    },
+    {
+      "id": "net-missing-t-3c701b4f",
+      "type": "command",
+      "prompt": "A network has 9 dots and 15 lines. How many lines does its complement have?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{9 \\cdot 8}{2} = 36`$ pairs of dots, and 15 of them are taken."
+    },
+    {
+      "id": "net-missing-t-daa79500",
+      "type": "command",
+      "prompt": "A network has 12 dots and 42 lines. How many lines does its complement have?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{12 \\cdot 11}{2} = 66`$ pairs of dots, and 42 of them are taken."
+    },
+    {
+      "id": "net-missing-t-78df0eb1",
+      "type": "command",
+      "prompt": "A network has 6 dots and 4 lines. How many lines does its complement have?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{6 \\cdot 5}{2} = 15`$ pairs of dots, and 4 of them are taken."
+    },
+    {
+      "id": "net-missing-c-9e38a19e",
+      "type": "multiple-choice",
+      "prompt": "A network has 10 dots and 16 lines. How many lines does its complement have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`39`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{10 \\cdot 9}{2} = 45`$ pairs of dots, and 16 of them are taken."
+    },
+    {
+      "id": "net-missing-c-3c701b4f",
+      "type": "multiple-choice",
+      "prompt": "A network has 9 dots and 15 lines. How many lines does its complement have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{9 \\cdot 8}{2} = 36`$ pairs of dots, and 15 of them are taken."
+    },
+    {
+      "id": "net-missing-c-daa79500",
+      "type": "multiple-choice",
+      "prompt": "A network has 12 dots and 42 lines. How many lines does its complement have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`102`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{12 \\cdot 11}{2} = 66`$ pairs of dots, and 42 of them are taken."
+    },
+    {
+      "id": "net-missing-c-78df0eb1",
+      "type": "multiple-choice",
+      "prompt": "A network has 6 dots and 4 lines. How many lines does its complement have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{6 \\cdot 5}{2} = 15`$ pairs of dots, and 4 of them are taken."
+    },
+    {
+      "id": "net-family-t-9e38a1ff",
+      "type": "command",
+      "prompt": "How many lines does $`K_{4,9}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Each of the 4 dots on one side is linked to all 9 on the other side."
+    },
+    {
+      "id": "net-family-t-3c701bb0",
+      "type": "command",
+      "prompt": "How many lines does $`C_7`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "A ring has as many lines as dots."
+    },
+    {
+      "id": "net-family-t-daa79561",
+      "type": "command",
+      "prompt": "How many lines does $`Q_5`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "There are $`2^5`$ dots with the degree 5, and each line is counted twice."
+    },
+    {
+      "id": "net-family-t-78df0f12",
+      "type": "command",
+      "prompt": "How many lines does $`K_{2,5}`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Each of the 2 dots on one side is linked to all 5 on the other side."
+    },
+    {
+      "id": "net-family-c-9e38a1ff",
+      "type": "multiple-choice",
+      "prompt": "How many lines does $`K_{4,9}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`512`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Each of the 4 dots on one side is linked to all 9 on the other side."
+    },
+    {
+      "id": "net-family-c-3c701bb0",
+      "type": "multiple-choice",
+      "prompt": "How many lines does $`C_7`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`128`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "A ring has as many lines as dots."
+    },
+    {
+      "id": "net-family-c-daa79561",
+      "type": "multiple-choice",
+      "prompt": "How many lines does $`Q_5`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "There are $`2^5`$ dots with the degree 5, and each line is counted twice."
+    },
+    {
+      "id": "net-family-c-78df0f12",
+      "type": "multiple-choice",
+      "prompt": "How many lines does $`K_{2,5}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Each of the 2 dots on one side is linked to all 5 on the other side."
+    },
+    {
+      "id": "net-matrix-t-9e38a260",
+      "type": "command",
+      "prompt": "A network has 12 dots and 30 lines. How many entries of its adjacency matrix are 1?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "Each line is in the matrix twice, once in each direction."
+    },
+    {
+      "id": "net-matrix-t-3c701c11",
+      "type": "command",
+      "prompt": "A network has 7 dots and 18 lines. How many entries of its adjacency matrix are 0?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`7^2 = 49`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-matrix-t-daa795c2",
+      "type": "command",
+      "prompt": "A network has 9 dots and 11 lines. How many entries of its adjacency matrix are 0?",
+      "shell": "answer>",
+      "accept": [
+        "59"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`9^2 = 81`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-matrix-t-78df0f73",
+      "type": "command",
+      "prompt": "A network has 5 dots and 5 lines. How many entries of its adjacency matrix are 0?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`5^2 = 25`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-matrix-c-9e38a260",
+      "type": "multiple-choice",
+      "prompt": "A network has 12 dots and 30 lines. How many entries of its adjacency matrix are 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "Each line is in the matrix twice, once in each direction."
+    },
+    {
+      "id": "net-matrix-c-3c701c11",
+      "type": "multiple-choice",
+      "prompt": "A network has 7 dots and 18 lines. How many entries of its adjacency matrix are 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`7^2 = 49`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-matrix-c-daa795c2",
+      "type": "multiple-choice",
+      "prompt": "A network has 9 dots and 11 lines. How many entries of its adjacency matrix are 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`59`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`9^2 = 81`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-matrix-c-78df0f73",
+      "type": "multiple-choice",
+      "prompt": "A network has 5 dots and 5 lines. How many entries of its adjacency matrix are 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`5^2 = 25`$ entries, and each line makes two of them 1."
+    },
+    {
+      "id": "net-walks-t-9e38a2c1",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, d), (b, e), (c, e), (d, e). How many walks with exactly 2 steps go from e to d? A walk may come back to the same dot.",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, d), (b, e), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 1 step, the numbers of ways to a, b, c, d, e are 0, 1, 1, 1, 0. Add up the ones next to d."
+    },
+    {
+      "id": "net-walks-t-3c701c72",
+      "type": "command",
+      "prompt": "A network has the dots a to d and the lines (a, c), (a, d), (b, d), (c, d). How many walks with exactly 2 steps go from c to a? A walk may come back to the same dot.",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to d and the lines (a, c), (a, d), (b, d), (c, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (-1.2, 1.2) (1.2, -1.2)\nsegment (-1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, -1.2) (-1.2, -1.2)\npoint (-1.2, 1.2) \"a\"\npoint (1.2, 1.2) \"b\"\npoint (1.2, -1.2) \"c\"\npoint (-1.2, -1.2) \"d\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 1 step, the numbers of ways to a, b, c, d are 1, 0, 0, 1. Add up the ones next to a."
+    },
+    {
+      "id": "net-walks-t-daa79623",
+      "type": "command",
+      "prompt": "A network has the dots a to d and the lines (a, b), (a, d), (b, c), (b, d), (c, d). How many walks with exactly 3 steps go from c to a? A walk may come back to the same dot.",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to d and the lines (a, b), (a, d), (b, c), (b, d), (c, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (-1.2, 1.2) (1.2, 1.2)\nsegment (-1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, 1.2) (1.2, -1.2)\nsegment (1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, -1.2) (-1.2, -1.2)\npoint (-1.2, 1.2) \"a\"\npoint (1.2, 1.2) \"b\"\npoint (1.2, -1.2) \"c\"\npoint (-1.2, -1.2) \"d\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 2 steps, the numbers of ways to a, b, c, d are 2, 1, 2, 1. Add up the ones next to a."
+    },
+    {
+      "id": "net-walks-t-78df0fd4",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (c, d), (c, e), (d, e). How many walks with exactly 3 steps go from c to d? A walk may come back to the same dot.",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (c, d), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 2 steps, the numbers of ways to a, b, c, d, e are 2, 1, 3, 2, 1. Add up the ones next to d."
+    },
+    {
+      "id": "net-walks-c-9e38a2c1",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, d), (b, e), (c, e), (d, e). How many walks with exactly 2 steps go from e to d? A walk may come back to the same dot.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, d), (b, e), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 1 step, the numbers of ways to a, b, c, d, e are 0, 1, 1, 1, 0. Add up the ones next to d."
+    },
+    {
+      "id": "net-walks-c-3c701c72",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to d and the lines (a, c), (a, d), (b, d), (c, d). How many walks with exactly 2 steps go from c to a? A walk may come back to the same dot.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to d and the lines (a, c), (a, d), (b, d), (c, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (-1.2, 1.2) (1.2, -1.2)\nsegment (-1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, -1.2) (-1.2, -1.2)\npoint (-1.2, 1.2) \"a\"\npoint (1.2, 1.2) \"b\"\npoint (1.2, -1.2) \"c\"\npoint (-1.2, -1.2) \"d\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 1 step, the numbers of ways to a, b, c, d are 1, 0, 0, 1. Add up the ones next to a."
+    },
+    {
+      "id": "net-walks-c-daa79623",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to d and the lines (a, b), (a, d), (b, c), (b, d), (c, d). How many walks with exactly 3 steps go from c to a? A walk may come back to the same dot.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: A network has the dots a to d and the lines (a, b), (a, d), (b, c), (b, d), (c, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (-1.2, 1.2) (1.2, 1.2)\nsegment (-1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, 1.2) (1.2, -1.2)\nsegment (1.2, 1.2) (-1.2, -1.2)\nsegment (1.2, -1.2) (-1.2, -1.2)\npoint (-1.2, 1.2) \"a\"\npoint (1.2, 1.2) \"b\"\npoint (1.2, -1.2) \"c\"\npoint (-1.2, -1.2) \"d\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 2 steps, the numbers of ways to a, b, c, d are 2, 1, 2, 1. Add up the ones next to a."
+    },
+    {
+      "id": "net-walks-c-78df0fd4",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (c, d), (c, e), (d, e). How many walks with exactly 3 steps go from c to d? A walk may come back to the same dot.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (c, d), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "After 2 steps, the numbers of ways to a, b, c, d, e are 2, 1, 3, 2, 1. Add up the ones next to d."
+    },
+    {
+      "id": "net-far-t-9e38a322",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, g), (c, d), (c, g), (d, f), (d, g), (f, g). How many steps is c away from a, on a way with as few steps as possible?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, g), (c, d), (c, g), (d, f), (d, g), (f, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.56, -0.36) (0.69, -1.44)\nsegment (1.56, -0.36) (-1.25, 1)\nsegment (0.69, -1.44) (-1.56, -0.36)\nsegment (0.69, -1.44) (-1.25, 1)\nsegment (-1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → g → c."
+    },
+    {
+      "id": "net-far-t-3c701cd3",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, e), (a, g), (b, c), (b, d), (c, g), (d, e), (d, g), (f, g). How many steps is b away from a, on a way with as few steps as possible?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, e), (a, g), (b, c), (b, d), (c, g), (d, e), (d, g), (f, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.69, -1.44)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.25, 1) (0.69, -1.44)\nsegment (1.56, -0.36) (-1.25, 1)\nsegment (0.69, -1.44) (-0.69, -1.44)\nsegment (0.69, -1.44) (-1.25, 1)\nsegment (-1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → e → d → b."
+    },
+    {
+      "id": "net-far-t-daa79684",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, c), (b, f), (d, e), (e, f). How many steps is c away from a, on a way with as few steps as possible?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, c), (b, f), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → d → e → f → b → c."
+    },
+    {
+      "id": "net-far-t-78df1035",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, c), (a, d), (a, g), (b, f), (c, d), (d, f), (e, g). How many steps is e away from a, on a way with as few steps as possible?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, c), (a, d), (a, g), (b, f), (c, d), (d, f), (e, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (1.56, -0.36)\nsegment (0, 1.6) (0.69, -1.44)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (-1.56, -0.36)\nsegment (1.56, -0.36) (0.69, -1.44)\nsegment (0.69, -1.44) (-1.56, -0.36)\nsegment (-0.69, -1.44) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → g → e."
+    },
+    {
+      "id": "net-far-c-9e38a322",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, g), (c, d), (c, g), (d, f), (d, g), (f, g). How many steps is c away from a, on a way with as few steps as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: A network has the dots a to g and the lines (a, g), (c, d), (c, g), (d, f), (d, g), (f, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.56, -0.36) (0.69, -1.44)\nsegment (1.56, -0.36) (-1.25, 1)\nsegment (0.69, -1.44) (-1.56, -0.36)\nsegment (0.69, -1.44) (-1.25, 1)\nsegment (-1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → g → c."
+    },
+    {
+      "id": "net-far-c-3c701cd3",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, e), (a, g), (b, c), (b, d), (c, g), (d, e), (d, g), (f, g). How many steps is b away from a, on a way with as few steps as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to g and the lines (a, e), (a, g), (b, c), (b, d), (c, g), (d, e), (d, g), (f, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.69, -1.44)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.25, 1) (0.69, -1.44)\nsegment (1.56, -0.36) (-1.25, 1)\nsegment (0.69, -1.44) (-0.69, -1.44)\nsegment (0.69, -1.44) (-1.25, 1)\nsegment (-1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → e → d → b."
+    },
+    {
+      "id": "net-far-c-daa79684",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, c), (b, f), (d, e), (e, f). How many steps is c away from a, on a way with as few steps as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, c), (b, f), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → d → e → f → b → c."
+    },
+    {
+      "id": "net-far-c-78df1035",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, c), (a, d), (a, g), (b, f), (c, d), (d, f), (e, g). How many steps is e away from a, on a way with as few steps as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, c), (a, d), (a, g), (b, f), (c, d), (d, f), (e, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (1.56, -0.36)\nsegment (0, 1.6) (0.69, -1.44)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (-1.56, -0.36)\nsegment (1.56, -0.36) (0.69, -1.44)\nsegment (0.69, -1.44) (-1.56, -0.36)\nsegment (-0.69, -1.44) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "For example: a → g → e."
+    },
+    {
+      "id": "net-parts-t-9e38a383",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, c), (c, f), (d, e), (e, f). How many components does it have?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, c), (c, f), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, b, c, d, e, f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-t-3c701d34",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, d). How many components does it have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (0, -1.6)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, b, d}, {c}, {e}, {f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-t-daa796e5",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, e), (a, f), (a, g). How many components does it have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, e), (a, f), (a, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.69, -1.44)\nsegment (0, 1.6) (-1.56, -0.36)\nsegment (0, 1.6) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, e, f, g}, {b}, {c}, {d}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-t-78df1096",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (b, c), (b, f), (c, f), (d, f), (e, f). How many components does it have?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (b, c), (b, f), (c, f), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a}, {b, c, d, e, f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-c-9e38a383",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, c), (c, f), (d, e), (e, f). How many components does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, c), (c, f), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, b, c, d, e, f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-c-3c701d34",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, d), (b, d). How many components does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (b, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (1.39, 0.8) (0, -1.6)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, b, d}, {c}, {e}, {f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-c-daa796e5",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, e), (a, f), (a, g). How many components does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to g and the lines (a, e), (a, f), (a, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.69, -1.44)\nsegment (0, 1.6) (-1.56, -0.36)\nsegment (0, 1.6) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a, e, f, g}, {b}, {c}, {d}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-parts-c-78df1096",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (b, c), (b, f), (c, f), (d, f), (e, f). How many components does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: A network has the dots a to f and the lines (b, c), (b, f), (c, f), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "entry",
+      "explanation": "The parts: {a}, {b, c, d, e, f}. A dot without a line counts, too."
+    },
+    {
+      "id": "net-bridges-t-9e38a3e4",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, b), (b, d), (b, e), (d, e), (e, f). How many bridges does it have?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (b, d), (b, e), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (a, b), (e, f). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-t-3c701d95",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, g), (b, c), (b, d), (b, e), (c, e). How many bridges does it have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, g), (b, c), (b, d), (b, e), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.25, 1) (0.69, -1.44)\nsegment (1.25, 1) (-0.69, -1.44)\nsegment (1.56, -0.36) (-0.69, -1.44)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (a, b), (a, g), (b, d). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-t-daa79746",
+      "type": "command",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, c), (b, c), (c, e), (c, f), (c, g). How many bridges does it have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, c), (b, c), (c, e), (c, f), (c, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (1.56, -0.36)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.56, -0.36) (-0.69, -1.44)\nsegment (1.56, -0.36) (-1.56, -0.36)\nsegment (1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (c, e), (c, f), (c, g). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-t-78df10f7",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, c), (a, d), (a, e), (b, c), (c, d), (d, e). How many bridges does it have?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, c), (a, d), (a, e), (b, c), (c, d), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (b, c). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-c-9e38a3e4",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, b), (b, d), (b, e), (d, e), (e, f). How many bridges does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (b, d), (b, e), (d, e), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (a, b), (e, f). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-c-3c701d95",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, g), (b, c), (b, d), (b, e), (c, e). How many bridges does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, g), (b, c), (b, d), (b, e), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (-1.25, 1)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.25, 1) (0.69, -1.44)\nsegment (1.25, 1) (-0.69, -1.44)\nsegment (1.56, -0.36) (-0.69, -1.44)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (a, b), (a, g), (b, d). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-c-daa79746",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to g and the lines (a, b), (a, c), (b, c), (c, e), (c, f), (c, g). How many bridges does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to g and the lines (a, b), (a, c), (b, c), (c, e), (c, f), (c, g).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.25, 1)\nsegment (0, 1.6) (1.56, -0.36)\nsegment (1.25, 1) (1.56, -0.36)\nsegment (1.56, -0.36) (-0.69, -1.44)\nsegment (1.56, -0.36) (-1.56, -0.36)\nsegment (1.56, -0.36) (-1.25, 1)\npoint (0, 1.6) \"a\"\npoint (1.25, 1) \"b\"\npoint (1.56, -0.36) \"c\"\npoint (0.69, -1.44) \"d\"\npoint (-0.69, -1.44) \"e\"\npoint (-1.56, -0.36) \"f\"\npoint (-1.25, 1) \"g\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (c, e), (c, f), (c, g). The other lines are part of a circle."
+    },
+    {
+      "id": "net-bridges-c-78df10f7",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, c), (a, d), (a, e), (b, c), (c, d), (d, e). How many bridges does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to e and the lines (a, c), (a, d), (a, e), (b, c), (c, d), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The bridges: (b, c). The other lines are part of a circle."
+    },
+    {
+      "id": "net-least-t-9e38a445",
+      "type": "command",
+      "prompt": "A network has 17 dots and 11 lines. How many components does it have at least?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 17 parts. Each line makes at most one part less: $`17 - 11 = 6`$."
+    },
+    {
+      "id": "net-least-t-3c701df6",
+      "type": "command",
+      "prompt": "A network has 12 dots and 6 lines. How many components does it have at least?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 12 parts. Each line makes at most one part less: $`12 - 6 = 6`$."
+    },
+    {
+      "id": "net-least-t-daa797a7",
+      "type": "command",
+      "prompt": "How many lines does a connected network with 10 dots have at least?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there's one part for each dot. Each line makes at most one part less."
+    },
+    {
+      "id": "net-least-t-78df1158",
+      "type": "command",
+      "prompt": "A network has 24 dots and 14 lines. How many components does it have at least?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 24 parts. Each line makes at most one part less: $`24 - 14 = 10`$."
+    },
+    {
+      "id": "net-least-c-9e38a445",
+      "type": "multiple-choice",
+      "prompt": "A network has 17 dots and 11 lines. How many components does it have at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 17 parts. Each line makes at most one part less: $`17 - 11 = 6`$."
+    },
+    {
+      "id": "net-least-c-3c701df6",
+      "type": "multiple-choice",
+      "prompt": "A network has 12 dots and 6 lines. How many components does it have at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 12 parts. Each line makes at most one part less: $`12 - 6 = 6`$."
+    },
+    {
+      "id": "net-least-c-daa797a7",
+      "type": "multiple-choice",
+      "prompt": "How many lines does a connected network with 10 dots have at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there's one part for each dot. Each line makes at most one part less."
+    },
+    {
+      "id": "net-least-c-78df1158",
+      "type": "multiple-choice",
+      "prompt": "A network has 24 dots and 14 lines. How many components does it have at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 24 parts. Each line makes at most one part less: $`24 - 14 = 10`$."
+    },
+    {
+      "id": "net-stroke-c-9e38a4a6",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, c), (b, e), (c, e). Can you draw it in one stroke, with every line exactly once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, too many dots have an odd degree"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but you end at another dot"
+        },
+        {
+          "id": "C",
+          "text": "Yes, and you end where you started"
+        },
+        {
+          "id": "D",
+          "text": "No, the lines aren't all connected"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (b, c), (b, e), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The dots with an odd degree are a, b, c, d. Only two are allowed."
+    },
+    {
+      "id": "net-stroke-c-3c701e57",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, d), (a, f), (b, d), (b, e), (c, d), (c, e), (d, f). Can you draw it in one stroke, with every line exactly once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, and you end where you started"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but you end at another dot"
+        },
+        {
+          "id": "C",
+          "text": "No, too many dots have an odd degree"
+        },
+        {
+          "id": "D",
+          "text": "No, the lines aren't all connected"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (a, f), (b, d), (b, e), (c, d), (c, e), (d, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (0, 1.6) (-1.39, 0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "All the degrees are even: 2, 2, 2, 4, 2, 2."
+    },
+    {
+      "id": "net-stroke-c-daa79808",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, d), (a, e), (a, f), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f). Can you draw it in one stroke, with every line exactly once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, the lines aren't all connected"
+        },
+        {
+          "id": "B",
+          "text": "No, too many dots have an odd degree"
+        },
+        {
+          "id": "C",
+          "text": "Yes, but you end at another dot"
+        },
+        {
+          "id": "D",
+          "text": "Yes, and you end where you started"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: A network has the dots a to f and the lines (a, d), (a, e), (a, f), (b, e), (b, f), (c, d), (c, f), (d, e), (d, f), (e, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0, -1.6)\nsegment (0, 1.6) (-1.39, -0.8)\nsegment (0, 1.6) (-1.39, 0.8)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "The dots with an odd degree are a, f. They have to be the start and the end."
+    },
+    {
+      "id": "net-stroke-c-78df11b9",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, d), (c, e). Can you draw it in one stroke, with every line exactly once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, and you end where you started"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but you end at another dot"
+        },
+        {
+          "id": "C",
+          "text": "No, too many dots have an odd degree"
+        },
+        {
+          "id": "D",
+          "text": "No, the lines aren't all connected"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to e and the lines (a, b), (a, c), (a, d), (a, e), (b, d), (c, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "All the degrees are even: 4, 2, 2, 2, 2."
+    },
+    {
+      "id": "net-repair-t-9e38a507",
+      "type": "command",
+      "prompt": "A connected network has 4 dots with an odd degree and 7 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-t-3c701eb8",
+      "type": "command",
+      "prompt": "A connected network has 8 dots with an odd degree and 9 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-t-daa79869",
+      "type": "command",
+      "prompt": "A connected network has 6 dots with an odd degree and 5 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-t-78df121a",
+      "type": "command",
+      "prompt": "A connected network has 8 dots with an odd degree and 1 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that starts and ends anywhere? Two dots may get more than one line.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. Two may be left, the start and the end."
+    },
+    {
+      "id": "net-repair-c-9e38a507",
+      "type": "multiple-choice",
+      "prompt": "A connected network has 4 dots with an odd degree and 7 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-c-3c701eb8",
+      "type": "multiple-choice",
+      "prompt": "A connected network has 8 dots with an odd degree and 9 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-c-daa79869",
+      "type": "multiple-choice",
+      "prompt": "A connected network has 6 dots with an odd degree and 5 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that comes back to its start? Two dots may get more than one line.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. None may be left."
+    },
+    {
+      "id": "net-repair-c-78df121a",
+      "type": "multiple-choice",
+      "prompt": "A connected network has 8 dots with an odd degree and 1 with an even one. How many lines do you have to add at least, so that there's a walk over every line exactly once that starts and ends anywhere? Two dots may get more than one line.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ways",
+      "difficulty": "advanced",
+      "explanation": "Each new line repairs two odd dots. Two may be left, the start and the end."
+    },
+    {
+      "id": "net-trips-t-9e38a568",
+      "type": "command",
+      "prompt": "There's a road between every two of 4 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`3! = 6`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-t-3c701f19",
+      "type": "command",
+      "prompt": "There's a road between every two of 7 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "shell": "answer>",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`6! = 720`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-t-daa798ca",
+      "type": "command",
+      "prompt": "There's a road between every two of 6 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`5! = 120`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-t-78df127b",
+      "type": "command",
+      "prompt": "There's a road between every two of 8 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "shell": "answer>",
+      "accept": [
+        "2520"
+      ],
+      "match": "math",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`7! = 5040`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-c-9e38a568",
+      "type": "multiple-choice",
+      "prompt": "There's a road between every two of 4 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`3! = 6`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-c-3c701f19",
+      "type": "multiple-choice",
+      "prompt": "There's a road between every two of 7 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2520`$"
+        },
+        {
+          "id": "B",
+          "text": "$`720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5040`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`6! = 720`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-c-daa798ca",
+      "type": "multiple-choice",
+      "prompt": "There's a road between every two of 6 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`5! = 120`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-trips-c-78df127b",
+      "type": "multiple-choice",
+      "prompt": "There's a road between every two of 8 towns. How many different round trips go through every town once? The start and the direction don't matter.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2520`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40320`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5040`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20160`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ways",
+      "difficulty": "intermediate",
+      "explanation": "There are $`7! = 5040`$ orders after the first town, and each trip was counted in both directions."
+    },
+    {
+      "id": "net-tree-t-9e38a5c9",
+      "type": "command",
+      "prompt": "What do all the degrees of a tree with 23 dots add up to?",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "It has 22 lines, and each one counts for two dots."
+    },
+    {
+      "id": "net-tree-t-3c701f7a",
+      "type": "command",
+      "prompt": "A network has 31 dots, no circle and 4 components. How many lines does it have?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "Each component is a tree, with one line less than dots."
+    },
+    {
+      "id": "net-tree-t-daa7992b",
+      "type": "command",
+      "prompt": "What do all the degrees of a tree with 6 dots add up to?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "It has 5 lines, and each one counts for two dots."
+    },
+    {
+      "id": "net-tree-t-78df12dc",
+      "type": "command",
+      "prompt": "In a knockout tournament, the loser of each game is out. 15 teams start. How many games are there until one team is left?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "14 teams have to lose, and each game has one loser."
+    },
+    {
+      "id": "net-tree-c-9e38a5c9",
+      "type": "multiple-choice",
+      "prompt": "What do all the degrees of a tree with 23 dots add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "It has 22 lines, and each one counts for two dots."
+    },
+    {
+      "id": "net-tree-c-3c701f7a",
+      "type": "multiple-choice",
+      "prompt": "A network has 31 dots, no circle and 4 components. How many lines does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "Each component is a tree, with one line less than dots."
+    },
+    {
+      "id": "net-tree-c-daa7992b",
+      "type": "multiple-choice",
+      "prompt": "What do all the degrees of a tree with 6 dots add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "It has 5 lines, and each one counts for two dots."
+    },
+    {
+      "id": "net-tree-c-78df12dc",
+      "type": "multiple-choice",
+      "prompt": "In a knockout tournament, the loser of each game is out. 15 teams start. How many games are there until one team is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "14 teams have to lose, and each game has one loser."
+    },
+    {
+      "id": "net-leaves-t-9e38a62a",
+      "type": "command",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 4, 4, 3. How many leaves does it have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 10 leaves, there are 14 dots and 13 lines, and the degrees add up to $`16 + 10 = 26`$, twice as many."
+    },
+    {
+      "id": "net-leaves-t-3c701fdb",
+      "type": "command",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 5, 5, 3, 2. How many leaves does it have?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 12 leaves, there are 17 dots and 16 lines, and the degrees add up to $`20 + 12 = 32`$, twice as many."
+    },
+    {
+      "id": "net-leaves-t-daa7998c",
+      "type": "command",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 5, 3, 2. How many leaves does it have?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 9 leaves, there are 13 dots and 12 lines, and the degrees add up to $`15 + 9 = 24`$, twice as many."
+    },
+    {
+      "id": "net-leaves-t-78df133d",
+      "type": "command",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 3, 2, 2, 2. How many leaves does it have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 6 leaves, there are 11 dots and 10 lines, and the degrees add up to $`14 + 6 = 20`$, twice as many."
+    },
+    {
+      "id": "net-leaves-c-9e38a62a",
+      "type": "multiple-choice",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 4, 4, 3. How many leaves does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 10 leaves, there are 14 dots and 13 lines, and the degrees add up to $`16 + 10 = 26`$, twice as many."
+    },
+    {
+      "id": "net-leaves-c-3c701fdb",
+      "type": "multiple-choice",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 5, 5, 3, 2. How many leaves does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 12 leaves, there are 17 dots and 16 lines, and the degrees add up to $`20 + 12 = 32`$, twice as many."
+    },
+    {
+      "id": "net-leaves-c-daa7998c",
+      "type": "multiple-choice",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 5, 3, 2. How many leaves does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 9 leaves, there are 13 dots and 12 lines, and the degrees add up to $`15 + 9 = 24`$, twice as many."
+    },
+    {
+      "id": "net-leaves-c-78df133d",
+      "type": "multiple-choice",
+      "prompt": "In a tree, the dots that aren't leaves have the degrees 5, 3, 2, 2, 2. How many leaves does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Trees",
+      "difficulty": "advanced",
+      "explanation": "With 6 leaves, there are 11 dots and 10 lines, and the degrees add up to $`14 + 6 = 20`$, twice as many."
+    },
+    {
+      "id": "net-cayley-t-9e38a68b",
+      "type": "command",
+      "prompt": "How many spanning trees does $`K_6`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "1296"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`6^4 = 1296`$."
+    },
+    {
+      "id": "net-cayley-t-3c70203c",
+      "type": "command",
+      "prompt": "How many spanning trees does $`K_6`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "1296"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`6^4 = 1296`$."
+    },
+    {
+      "id": "net-cayley-t-daa799ed",
+      "type": "command",
+      "prompt": "How many spanning trees does $`K_4`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`4^2 = 16`$."
+    },
+    {
+      "id": "net-cayley-t-78df139e",
+      "type": "command",
+      "prompt": "How many spanning trees does $`K_4`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`4^2 = 16`$."
+    },
+    {
+      "id": "net-cayley-c-9e38a68b",
+      "type": "multiple-choice",
+      "prompt": "How many spanning trees does $`K_6`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7776`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1296`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`6^4 = 1296`$."
+    },
+    {
+      "id": "net-cayley-c-3c70203c",
+      "type": "multiple-choice",
+      "prompt": "How many spanning trees does $`K_6`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1302`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1296`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`6^4 = 1296`$."
+    },
+    {
+      "id": "net-cayley-c-daa799ed",
+      "type": "multiple-choice",
+      "prompt": "How many spanning trees does $`K_4`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`4^2 = 16`$."
+    },
+    {
+      "id": "net-cayley-c-78df139e",
+      "type": "multiple-choice",
+      "prompt": "How many spanning trees does $`K_4`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Cayley's formula: $`4^2 = 16`$."
+    },
+    {
+      "id": "net-cheapest-t-9e38a6ec",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 7), (a, c, 2), (b, c, 11), (b, d, 10), (c, d, 12), (c, e, 9), (d, e, 8), (d, f, 6), (e, f, 4). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 7), (a, c, 2), (b, c, 11), (b, d, 10), (c, d, 12), (c, e, 9), (d, e, 8), (d, f, 6), (e, f, 4).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"7\"\ntext (-2.24, -0.85) \"2\"\ntext (-1.44, 0) \"11\"\ntext (0, 1.54) \"10\"\ntext (0.35, -0.05) \"12\"\ntext (0, -1.54) \"9\"\ntext (1.44, 0) \"8\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"4\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`2 + 4 + 6 + 7 + 9 = 28`$."
+    },
+    {
+      "id": "net-cheapest-t-3c70209d",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 8), (b, d, 5), (c, d, 1), (c, e, 12), (d, e, 11), (d, f, 7), (e, f, 2). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 8), (b, d, 5), (c, d, 1), (c, e, 12), (d, e, 11), (d, f, 7), (e, f, 2).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"10\"\ntext (-1.44, 0) \"8\"\ntext (0, 1.54) \"5\"\ntext (0.35, -0.05) \"1\"\ntext (0, -1.54) \"12\"\ntext (1.44, 0) \"11\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"2\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 2 + 3 + 5 + 7 = 18`$."
+    },
+    {
+      "id": "net-cheapest-t-daa79a4e",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 6), (b, d, 9), (c, d, 12), (c, e, 11), (d, e, 1), (d, f, 4), (e, f, 7). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 6), (b, d, 9), (c, d, 12), (c, e, 11), (d, e, 1), (d, f, 4), (e, f, 7).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"10\"\ntext (-1.44, 0) \"6\"\ntext (0, 1.54) \"9\"\ntext (0.35, -0.05) \"12\"\ntext (0, -1.54) \"11\"\ntext (1.44, 0) \"1\"\ntext (2.24, 0.85) \"4\"\ntext (2.24, -0.85) \"7\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 3 + 4 + 6 + 9 = 23`$."
+    },
+    {
+      "id": "net-cheapest-t-78df13ff",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 5), (a, c, 6), (b, c, 3), (b, d, 1), (c, d, 2), (c, e, 10), (d, e, 9), (d, f, 12), (e, f, 8). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 5), (a, c, 6), (b, c, 3), (b, d, 1), (c, d, 2), (c, e, 10), (d, e, 9), (d, f, 12), (e, f, 8).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"5\"\ntext (-2.24, -0.85) \"6\"\ntext (-1.44, 0) \"3\"\ntext (0, 1.54) \"1\"\ntext (0.35, -0.05) \"2\"\ntext (0, -1.54) \"10\"\ntext (1.44, 0) \"9\"\ntext (2.24, 0.85) \"12\"\ntext (2.24, -0.85) \"8\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 2 + 5 + 8 + 9 = 25`$."
+    },
+    {
+      "id": "net-cheapest-c-9e38a6ec",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 7), (a, c, 2), (b, c, 11), (b, d, 10), (c, d, 12), (c, e, 9), (d, e, 8), (d, f, 6), (e, f, 4). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`69`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 7), (a, c, 2), (b, c, 11), (b, d, 10), (c, d, 12), (c, e, 9), (d, e, 8), (d, f, 6), (e, f, 4).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"7\"\ntext (-2.24, -0.85) \"2\"\ntext (-1.44, 0) \"11\"\ntext (0, 1.54) \"10\"\ntext (0.35, -0.05) \"12\"\ntext (0, -1.54) \"9\"\ntext (1.44, 0) \"8\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"4\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`2 + 4 + 6 + 7 + 9 = 28`$."
+    },
+    {
+      "id": "net-cheapest-c-3c70209d",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 8), (b, d, 5), (c, d, 1), (c, e, 12), (d, e, 11), (d, f, 7), (e, f, 2). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 8), (b, d, 5), (c, d, 1), (c, e, 12), (d, e, 11), (d, f, 7), (e, f, 2).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"10\"\ntext (-1.44, 0) \"8\"\ntext (0, 1.54) \"5\"\ntext (0.35, -0.05) \"1\"\ntext (0, -1.54) \"12\"\ntext (1.44, 0) \"11\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"2\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 2 + 3 + 5 + 7 = 18`$."
+    },
+    {
+      "id": "net-cheapest-c-daa79a4e",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 6), (b, d, 9), (c, d, 12), (c, e, 11), (d, e, 1), (d, f, 4), (e, f, 7). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 3), (a, c, 10), (b, c, 6), (b, d, 9), (c, d, 12), (c, e, 11), (d, e, 1), (d, f, 4), (e, f, 7).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"10\"\ntext (-1.44, 0) \"6\"\ntext (0, 1.54) \"9\"\ntext (0.35, -0.05) \"12\"\ntext (0, -1.54) \"11\"\ntext (1.44, 0) \"1\"\ntext (2.24, 0.85) \"4\"\ntext (2.24, -0.85) \"7\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 3 + 4 + 6 + 9 = 23`$."
+    },
+    {
+      "id": "net-cheapest-c-78df13ff",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 5), (a, c, 6), (b, c, 3), (b, d, 1), (c, d, 2), (c, e, 10), (d, e, 9), (d, f, 12), (e, f, 8). Choose roads that connect all the towns, with the smallest sum. What's the sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 5), (a, c, 6), (b, c, 3), (b, d, 1), (c, d, 2), (c, e, 10), (d, e, 9), (d, f, 12), (e, f, 8).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"5\"\ntext (-2.24, -0.85) \"6\"\ntext (-1.44, 0) \"3\"\ntext (0, 1.54) \"1\"\ntext (0.35, -0.05) \"2\"\ntext (0, -1.54) \"10\"\ntext (1.44, 0) \"9\"\ntext (2.24, 0.85) \"12\"\ntext (2.24, -0.85) \"8\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Take the shortest roads first, and leave out what closes a circle: $`1 + 2 + 5 + 8 + 9 = 25`$."
+    },
+    {
+      "id": "net-sides-t-9e38a74d",
+      "type": "command",
+      "prompt": "A bipartite network has 22 dots. How many lines can it have at most?",
+      "shell": "answer>",
+      "accept": [
+        "121"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`11 \\cdot 11 = 121`$."
+    },
+    {
+      "id": "net-sides-t-3c7020fe",
+      "type": "command",
+      "prompt": "A bipartite network has 13 dots. How many lines can it have at most?",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`6 \\cdot 7 = 42`$."
+    },
+    {
+      "id": "net-sides-t-daa79aaf",
+      "type": "command",
+      "prompt": "A bipartite network has 8 dots. How many lines can it have at most?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`4 \\cdot 4 = 16`$."
+    },
+    {
+      "id": "net-sides-t-78df1460",
+      "type": "command",
+      "prompt": "A bipartite network has 16 dots. How many lines can it have at most?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`8 \\cdot 8 = 64`$."
+    },
+    {
+      "id": "net-sides-c-9e38a74d",
+      "type": "multiple-choice",
+      "prompt": "A bipartite network has 22 dots. How many lines can it have at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`242`$"
+        },
+        {
+          "id": "B",
+          "text": "$`231`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`121`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`11 \\cdot 11 = 121`$."
+    },
+    {
+      "id": "net-sides-c-3c7020fe",
+      "type": "multiple-choice",
+      "prompt": "A bipartite network has 13 dots. How many lines can it have at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`6 \\cdot 7 = 42`$."
+    },
+    {
+      "id": "net-sides-c-daa79aaf",
+      "type": "multiple-choice",
+      "prompt": "A bipartite network has 8 dots. How many lines can it have at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`4 \\cdot 4 = 16`$."
+    },
+    {
+      "id": "net-sides-c-78df1460",
+      "type": "multiple-choice",
+      "prompt": "A bipartite network has 16 dots. How many lines can it have at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`63`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`128`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Make the teams as equal as possible: $`8 \\cdot 8 = 64`$."
+    },
+    {
+      "id": "net-colors-t-9e38a7ae",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, c), (a, e), (b, c), (c, d), (d, e). How many colors do you need, so that no line joins two dots of the same color?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, c), (a, e), (b, c), (c, d), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {c, e} and {a, b, d}. a, c are all linked to each other, so they need 2 colors."
+    },
+    {
+      "id": "net-colors-t-3c70215f",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, b), (b, c), (b, f), (c, d), (c, f), (d, e), (d, f). How many colors do you need, so that no line joins two dots of the same color?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (b, c), (b, f), (c, d), (c, f), (d, e), (d, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {b, d} and {a, c, e} and {f}. b, c, f are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-colors-t-daa79b10",
+      "type": "command",
+      "prompt": "A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (b, e), (c, e), (d, e). How many colors do you need, so that no line joins two dots of the same color?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (b, e), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {e} and {a, b} and {c, d}. a, d, e are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-colors-t-78df14c1",
+      "type": "command",
+      "prompt": "A network has the dots a to f and the lines (a, e), (b, d), (b, e), (b, f), (c, e), (d, e), (d, f). How many colors do you need, so that no line joins two dots of the same color?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: A network has the dots a to f and the lines (a, e), (b, d), (b, e), (b, f), (c, e), (d, e), (d, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.39, -0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {e, f} and {a, b, c} and {d}. b, d, e are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-colors-c-9e38a7ae",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, c), (a, e), (b, c), (c, d), (d, e). How many colors do you need, so that no line joins two dots of the same color?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to e and the lines (a, c), (a, e), (b, c), (c, d), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {c, e} and {a, b, d}. a, c are all linked to each other, so they need 2 colors."
+    },
+    {
+      "id": "net-colors-c-3c70215f",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, b), (b, c), (b, f), (c, d), (c, f), (d, e), (d, f). How many colors do you need, so that no line joins two dots of the same color?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: A network has the dots a to f and the lines (a, b), (b, c), (b, f), (c, d), (c, f), (d, e), (d, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (1.39, -0.8) (-1.39, 0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {b, d} and {a, c, e} and {f}. b, c, f are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-colors-c-daa79b10",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (b, e), (c, e), (d, e). How many colors do you need, so that no line joins two dots of the same color?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to e and the lines (a, d), (a, e), (b, c), (b, d), (b, e), (c, e), (d, e).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-0.94, -1.29)\nsegment (0, 1.6) (-1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (1.52, 0.49) (-0.94, -1.29)\nsegment (1.52, 0.49) (-1.52, 0.49)\nsegment (0.94, -1.29) (-1.52, 0.49)\nsegment (-0.94, -1.29) (-1.52, 0.49)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {e} and {a, b} and {c, d}. a, d, e are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-colors-c-78df14c1",
+      "type": "multiple-choice",
+      "prompt": "A network has the dots a to f and the lines (a, e), (b, d), (b, e), (b, f), (c, e), (d, e), (d, f). How many colors do you need, so that no line joins two dots of the same color?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: A network has the dots a to f and the lines (a, e), (b, d), (b, e), (b, f), (c, e), (d, e), (d, f).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (-1.39, -0.8)\nsegment (1.39, 0.8) (0, -1.6)\nsegment (1.39, 0.8) (-1.39, -0.8)\nsegment (1.39, 0.8) (-1.39, 0.8)\nsegment (1.39, -0.8) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (0, -1.6) (-1.39, 0.8)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "This works: {e, f} and {a, b, c} and {d}. b, d, e are all linked to each other, so they need 3 colors."
+    },
+    {
+      "id": "net-chi-t-9e38a80f",
+      "type": "command",
+      "prompt": "What's the chromatic number of $`K_{4,9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Give each side one color."
+    },
+    {
+      "id": "net-chi-t-3c7021c0",
+      "type": "command",
+      "prompt": "What's the chromatic number of $`K_{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Every two dots are linked, so all colors are different."
+    },
+    {
+      "id": "net-chi-t-daa79b71",
+      "type": "command",
+      "prompt": "What's the chromatic number of $`K_{6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Every two dots are linked, so all colors are different."
+    },
+    {
+      "id": "net-chi-t-78df1522",
+      "type": "command",
+      "prompt": "What's the chromatic number of $`K_{7,9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Give each side one color."
+    },
+    {
+      "id": "net-chi-c-9e38a80f",
+      "type": "multiple-choice",
+      "prompt": "What's the chromatic number of $`K_{4,9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Give each side one color."
+    },
+    {
+      "id": "net-chi-c-3c7021c0",
+      "type": "multiple-choice",
+      "prompt": "What's the chromatic number of $`K_{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Every two dots are linked, so all colors are different."
+    },
+    {
+      "id": "net-chi-c-daa79b71",
+      "type": "multiple-choice",
+      "prompt": "What's the chromatic number of $`K_{6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Every two dots are linked, so all colors are different."
+    },
+    {
+      "id": "net-chi-c-78df1522",
+      "type": "multiple-choice",
+      "prompt": "What's the chromatic number of $`K_{7,9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "Give each side one color."
+    },
+    {
+      "id": "net-pairs-t-9e38a870",
+      "type": "command",
+      "prompt": "Who can do which job? 1 a, 1 c, 1 d, 2 b, 2 c, 3 b, 4 b. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 a, 1 c, 1 d, 2 b, 2 c, 3 b, 4 b.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, 1.5)\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 1.5) (2, -1.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, 0.5)\nsegment (-2, -1.5) (2, 0.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 a, 2 c, 3 b. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-pairs-t-3c702221",
+      "type": "command",
+      "prompt": "Who can do which job? 1 a, 1 b, 1 d, 2 a, 2 c, 3 c, 4 c. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 a, 1 b, 1 d, 2 a, 2 c, 3 c, 4 c.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, 1.5)\nsegment (-2, 1.5) (2, 0.5)\nsegment (-2, 1.5) (2, -1.5)\nsegment (-2, 0.5) (2, 1.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, -0.5)\nsegment (-2, -1.5) (2, -0.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 b, 2 a, 3 c. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-pairs-t-daa79bd2",
+      "type": "command",
+      "prompt": "Who can do which job? 1 c, 2 a, 2 b, 2 c, 3 a, 4 c, 4 d. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 c, 2 a, 2 b, 2 c, 3 a, 4 c, 4 d.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 0.5) (2, 1.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, 1.5)\nsegment (-2, -1.5) (2, -0.5)\nsegment (-2, -1.5) (2, -1.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 c, 2 b, 3 a, 4 d."
+    },
+    {
+      "id": "net-pairs-t-78df1583",
+      "type": "command",
+      "prompt": "Who can do which job? 1 c, 2 b, 2 d, 3 c, 4 a, 4 c, 4 d. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 c, 2 b, 2 d, 3 c, 4 a, 4 c, 4 d.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -1.5)\nsegment (-2, -0.5) (2, -0.5)\nsegment (-2, -1.5) (2, 1.5)\nsegment (-2, -1.5) (2, -0.5)\nsegment (-2, -1.5) (2, -1.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 c, 2 b, 4 a. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-pairs-c-9e38a870",
+      "type": "multiple-choice",
+      "prompt": "Who can do which job? 1 a, 1 c, 1 d, 2 b, 2 c, 3 b, 4 b. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 a, 1 c, 1 d, 2 b, 2 c, 3 b, 4 b.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, 1.5)\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 1.5) (2, -1.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, 0.5)\nsegment (-2, -1.5) (2, 0.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 a, 2 c, 3 b. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-pairs-c-3c702221",
+      "type": "multiple-choice",
+      "prompt": "Who can do which job? 1 a, 1 b, 1 d, 2 a, 2 c, 3 c, 4 c. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 a, 1 b, 1 d, 2 a, 2 c, 3 c, 4 c.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, 1.5)\nsegment (-2, 1.5) (2, 0.5)\nsegment (-2, 1.5) (2, -1.5)\nsegment (-2, 0.5) (2, 1.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, -0.5)\nsegment (-2, -1.5) (2, -0.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 b, 2 a, 3 c. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-pairs-c-daa79bd2",
+      "type": "multiple-choice",
+      "prompt": "Who can do which job? 1 c, 2 a, 2 b, 2 c, 3 a, 4 c, 4 d. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 c, 2 a, 2 b, 2 c, 3 a, 4 c, 4 d.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 0.5) (2, 1.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -0.5)\nsegment (-2, -0.5) (2, 1.5)\nsegment (-2, -1.5) (2, -0.5)\nsegment (-2, -1.5) (2, -1.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 c, 2 b, 3 a, 4 d."
+    },
+    {
+      "id": "net-pairs-c-78df1583",
+      "type": "multiple-choice",
+      "prompt": "Who can do which job? 1 c, 2 b, 2 d, 3 c, 4 a, 4 c, 4 d. Nobody gets two jobs, and no job goes to two people. How many people can get a job at the same time at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: Four people 1 to 4 and four jobs a to d. Who can do which job? 1 c, 2 b, 2 d, 3 c, 4 a, 4 c, 4 d.\ngrid: none\nx: -2.7..2.7\ny: -2.1..2.1\nsegment (-2, 1.5) (2, -0.5)\nsegment (-2, 0.5) (2, 0.5)\nsegment (-2, 0.5) (2, -1.5)\nsegment (-2, -0.5) (2, -0.5)\nsegment (-2, -1.5) (2, 1.5)\nsegment (-2, -1.5) (2, -0.5)\nsegment (-2, -1.5) (2, -1.5)\npoint (-2, 1.5) \"1\"\npoint (-2, 0.5) \"2\"\npoint (-2, -0.5) \"3\"\npoint (-2, -1.5) \"4\"\npoint (2, 1.5) \"a\"\npoint (2, 0.5) \"b\"\npoint (2, -0.5) \"c\"\npoint (2, -1.5) \"d\"",
+      "category": "Teams and colors",
+      "difficulty": "intermediate",
+      "explanation": "For example: 1 c, 2 b, 4 a. Some group has fewer jobs than people, so one more isn't possible."
+    },
+    {
+      "id": "net-route-t-9e38a8d1",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 9), (a, c, 1), (b, c, 11), (b, d, 10), (c, d, 3), (c, e, 6), (d, e, 12), (d, f, 2), (e, f, 8). How long is the shortest way from a to f?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 9), (a, c, 1), (b, c, 11), (b, d, 10), (c, d, 3), (c, e, 6), (d, e, 12), (d, f, 2), (e, f, 8).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"9\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.44, 0) \"11\"\ntext (0, 1.54) \"10\"\ntext (0.35, -0.05) \"3\"\ntext (0, -1.54) \"6\"\ntext (1.44, 0) \"12\"\ntext (2.24, 0.85) \"2\"\ntext (2.24, -0.85) \"8\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → c → d → f, with $`1 + 3 + 2 = 6`$."
+    },
+    {
+      "id": "net-route-t-3c702282",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 7), (a, c, 9), (b, c, 1), (b, d, 11), (c, d, 4), (c, e, 2), (d, e, 6), (d, f, 8), (e, f, 12). How long is the shortest way from a to f?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 7), (a, c, 9), (b, c, 1), (b, d, 11), (c, d, 4), (c, e, 2), (d, e, 6), (d, f, 8), (e, f, 12).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"7\"\ntext (-2.24, -0.85) \"9\"\ntext (-1.44, 0) \"1\"\ntext (0, 1.54) \"11\"\ntext (0.35, -0.05) \"4\"\ntext (0, -1.54) \"2\"\ntext (1.44, 0) \"6\"\ntext (2.24, 0.85) \"8\"\ntext (2.24, -0.85) \"12\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → b → c → d → f, with $`7 + 1 + 4 + 8 = 20`$."
+    },
+    {
+      "id": "net-route-t-daa79c33",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 2), (a, c, 8), (b, c, 6), (b, d, 12), (c, d, 3), (c, e, 9), (d, e, 10), (d, f, 7), (e, f, 11). How long is the shortest way from a to f?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 2), (a, c, 8), (b, c, 6), (b, d, 12), (c, d, 3), (c, e, 9), (d, e, 10), (d, f, 7), (e, f, 11).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"2\"\ntext (-2.24, -0.85) \"8\"\ntext (-1.44, 0) \"6\"\ntext (0, 1.54) \"12\"\ntext (0.35, -0.05) \"3\"\ntext (0, -1.54) \"9\"\ntext (1.44, 0) \"10\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"11\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → c → d → f, with $`8 + 3 + 7 = 18`$."
+    },
+    {
+      "id": "net-route-t-78df15e4",
+      "type": "command",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 6), (a, c, 4), (b, c, 3), (b, d, 1), (c, d, 5), (c, e, 8), (d, e, 11), (d, f, 7), (e, f, 10). How long is the shortest way from a to f?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 6), (a, c, 4), (b, c, 3), (b, d, 1), (c, d, 5), (c, e, 8), (d, e, 11), (d, f, 7), (e, f, 10).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"6\"\ntext (-2.24, -0.85) \"4\"\ntext (-1.44, 0) \"3\"\ntext (0, 1.54) \"1\"\ntext (0.35, -0.05) \"5\"\ntext (0, -1.54) \"8\"\ntext (1.44, 0) \"11\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"10\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → b → d → f, with $`6 + 1 + 7 = 14`$."
+    },
+    {
+      "id": "net-route-c-9e38a8d1",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 9), (a, c, 1), (b, c, 11), (b, d, 10), (c, d, 3), (c, e, 6), (d, e, 12), (d, f, 2), (e, f, 8). How long is the shortest way from a to f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 9), (a, c, 1), (b, c, 11), (b, d, 10), (c, d, 3), (c, e, 6), (d, e, 12), (d, f, 2), (e, f, 8).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"9\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.44, 0) \"11\"\ntext (0, 1.54) \"10\"\ntext (0.35, -0.05) \"3\"\ntext (0, -1.54) \"6\"\ntext (1.44, 0) \"12\"\ntext (2.24, 0.85) \"2\"\ntext (2.24, -0.85) \"8\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → c → d → f, with $`1 + 3 + 2 = 6`$."
+    },
+    {
+      "id": "net-route-c-3c702282",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 7), (a, c, 9), (b, c, 1), (b, d, 11), (c, d, 4), (c, e, 2), (d, e, 6), (d, f, 8), (e, f, 12). How long is the shortest way from a to f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 7), (a, c, 9), (b, c, 1), (b, d, 11), (c, d, 4), (c, e, 2), (d, e, 6), (d, f, 8), (e, f, 12).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"7\"\ntext (-2.24, -0.85) \"9\"\ntext (-1.44, 0) \"1\"\ntext (0, 1.54) \"11\"\ntext (0.35, -0.05) \"4\"\ntext (0, -1.54) \"2\"\ntext (1.44, 0) \"6\"\ntext (2.24, 0.85) \"8\"\ntext (2.24, -0.85) \"12\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → b → c → d → f, with $`7 + 1 + 4 + 8 = 20`$."
+    },
+    {
+      "id": "net-route-c-daa79c33",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 2), (a, c, 8), (b, c, 6), (b, d, 12), (c, d, 3), (c, e, 9), (d, e, 10), (d, f, 7), (e, f, 11). How long is the shortest way from a to f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 2), (a, c, 8), (b, c, 6), (b, d, 12), (c, d, 3), (c, e, 9), (d, e, 10), (d, f, 7), (e, f, 11).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"2\"\ntext (-2.24, -0.85) \"8\"\ntext (-1.44, 0) \"6\"\ntext (0, 1.54) \"12\"\ntext (0.35, -0.05) \"3\"\ntext (0, -1.54) \"9\"\ntext (1.44, 0) \"10\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"11\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → c → d → f, with $`8 + 3 + 7 = 18`$."
+    },
+    {
+      "id": "net-route-c-78df15e4",
+      "type": "multiple-choice",
+      "prompt": "The roads between six towns, each one with its length: (a, b, 6), (a, c, 4), (b, c, 3), (b, d, 1), (c, d, 5), (c, e, 8), (d, e, 11), (d, f, 7), (e, f, 10). How long is the shortest way from a to f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: The roads between six towns, each one with its length: (a, b, 6), (a, c, 4), (b, c, 3), (b, d, 1), (c, d, 5), (c, e, 8), (d, e, 11), (d, f, 7), (e, f, 10).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nsegment (-3, 0) (-1.2, 1.3)\nsegment (-3, 0) (-1.2, -1.3)\nsegment (-1.2, 1.3) (-1.2, -1.3)\nsegment (-1.2, 1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, 1.3)\nsegment (-1.2, -1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (1.2, -1.3)\nsegment (1.2, 1.3) (3, 0)\nsegment (1.2, -1.3) (3, 0)\ntext (-2.24, 0.85) \"6\"\ntext (-2.24, -0.85) \"4\"\ntext (-1.44, 0) \"3\"\ntext (0, 1.54) \"1\"\ntext (0.35, -0.05) \"5\"\ntext (0, -1.54) \"8\"\ntext (1.44, 0) \"11\"\ntext (2.24, 0.85) \"7\"\ntext (2.24, -0.85) \"10\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "It's a → b → d → f, with $`6 + 1 + 7 = 14`$."
+    },
+    {
+      "id": "net-flow-t-9e38a932",
+      "type": "command",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 3), (a, c, 1), (b, c, 1), (b, d, 1), (c, d, 9), (c, e, 5), (d, f, 1), (e, f, 5). How much can flow from a to f at most?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 3), (a, c, 1), (b, c, 1), (b, d, 1), (c, d, 9), (c, e, 5), (d, f, 1), (e, f, 5).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.5, 0) \"1\"\ntext (0, 1.56) \"1\"\ntext (0.3, -0.1) \"9\"\ntext (0, -1.56) \"5\"\ntext (2.24, 0.85) \"1\"\ntext (2.24, -0.85) \"5\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, c), (b, c), (b, d) are full, and together they let 3 through."
+    },
+    {
+      "id": "net-flow-t-3c7022e3",
+      "type": "command",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 4), (a, c, 3), (b, c, 4), (b, d, 2), (c, d, 6), (c, e, 4), (d, f, 3), (e, f, 2). How much can flow from a to f at most?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 4), (a, c, 3), (b, c, 4), (b, d, 2), (c, d, 6), (c, e, 4), (d, f, 3), (e, f, 2).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"4\"\ntext (-2.24, -0.85) \"3\"\ntext (-1.5, 0) \"4\"\ntext (0, 1.56) \"2\"\ntext (0.3, -0.1) \"6\"\ntext (0, -1.56) \"4\"\ntext (2.24, 0.85) \"3\"\ntext (2.24, -0.85) \"2\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (d, f), (e, f) are full, and together they let 5 through."
+    },
+    {
+      "id": "net-flow-t-daa79c94",
+      "type": "command",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 5), (a, c, 4), (b, c, 4), (b, d, 5), (c, d, 4), (c, e, 4), (d, f, 6), (e, f, 4). How much can flow from a to f at most?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 5), (a, c, 4), (b, c, 4), (b, d, 5), (c, d, 4), (c, e, 4), (d, f, 6), (e, f, 4).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"5\"\ntext (-2.24, -0.85) \"4\"\ntext (-1.5, 0) \"4\"\ntext (0, 1.56) \"5\"\ntext (0.3, -0.1) \"4\"\ntext (0, -1.56) \"4\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"4\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, b), (a, c) are full, and together they let 9 through."
+    },
+    {
+      "id": "net-flow-t-78df1645",
+      "type": "command",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 1), (a, c, 1), (b, c, 8), (b, d, 7), (c, d, 4), (c, e, 1), (d, f, 6), (e, f, 6). How much can flow from a to f at most?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 1), (a, c, 1), (b, c, 8), (b, d, 7), (c, d, 4), (c, e, 1), (d, f, 6), (e, f, 6).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"1\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.5, 0) \"8\"\ntext (0, 1.56) \"7\"\ntext (0.3, -0.1) \"4\"\ntext (0, -1.56) \"1\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"6\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, b), (a, c) are full, and together they let 2 through."
+    },
+    {
+      "id": "net-flow-c-9e38a932",
+      "type": "multiple-choice",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 3), (a, c, 1), (b, c, 1), (b, d, 1), (c, d, 9), (c, e, 5), (d, f, 1), (e, f, 5). How much can flow from a to f at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 3), (a, c, 1), (b, c, 1), (b, d, 1), (c, d, 9), (c, e, 5), (d, f, 1), (e, f, 5).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"3\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.5, 0) \"1\"\ntext (0, 1.56) \"1\"\ntext (0.3, -0.1) \"9\"\ntext (0, -1.56) \"5\"\ntext (2.24, 0.85) \"1\"\ntext (2.24, -0.85) \"5\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, c), (b, c), (b, d) are full, and together they let 3 through."
+    },
+    {
+      "id": "net-flow-c-3c7022e3",
+      "type": "multiple-choice",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 4), (a, c, 3), (b, c, 4), (b, d, 2), (c, d, 6), (c, e, 4), (d, f, 3), (e, f, 2). How much can flow from a to f at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 4), (a, c, 3), (b, c, 4), (b, d, 2), (c, d, 6), (c, e, 4), (d, f, 3), (e, f, 2).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"4\"\ntext (-2.24, -0.85) \"3\"\ntext (-1.5, 0) \"4\"\ntext (0, 1.56) \"2\"\ntext (0.3, -0.1) \"6\"\ntext (0, -1.56) \"4\"\ntext (2.24, 0.85) \"3\"\ntext (2.24, -0.85) \"2\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (d, f), (e, f) are full, and together they let 5 through."
+    },
+    {
+      "id": "net-flow-c-daa79c94",
+      "type": "multiple-choice",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 5), (a, c, 4), (b, c, 4), (b, d, 5), (c, d, 4), (c, e, 4), (d, f, 6), (e, f, 4). How much can flow from a to f at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 5), (a, c, 4), (b, c, 4), (b, d, 5), (c, d, 4), (c, e, 4), (d, f, 6), (e, f, 4).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"5\"\ntext (-2.24, -0.85) \"4\"\ntext (-1.5, 0) \"4\"\ntext (0, 1.56) \"5\"\ntext (0.3, -0.1) \"4\"\ntext (0, -1.56) \"4\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"4\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, b), (a, c) are full, and together they let 9 through."
+    },
+    {
+      "id": "net-flow-c-78df1645",
+      "type": "multiple-choice",
+      "prompt": "One-way pipes, each one with its limit: (a, b, 1), (a, c, 1), (b, c, 8), (b, d, 7), (c, d, 4), (c, e, 1), (d, f, 6), (e, f, 6). How much can flow from a to f at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "graph": "alt: One-way pipes, each one with its limit: (a, b, 1), (a, c, 1), (b, c, 8), (b, d, 7), (c, d, 4), (c, e, 1), (d, f, 6), (e, f, 6).\ngrid: none\nx: -3.6..3.6\ny: -2.1..2.1\nvector (-2.88, 0.08) (-1.32, 1.22)\nvector (-2.88, -0.08) (-1.32, -1.22)\nvector (-1.2, 1.15) (-1.2, -1.15)\nvector (-1.05, 1.3) (1.05, 1.3)\nvector (-1.1, -1.19) (1.1, 1.19)\nvector (-1.05, -1.3) (1.05, -1.3)\nvector (1.32, 1.22) (2.88, 0.08)\nvector (1.32, -1.22) (2.88, -0.08)\ntext (-2.24, 0.85) \"1\"\ntext (-2.24, -0.85) \"1\"\ntext (-1.5, 0) \"8\"\ntext (0, 1.56) \"7\"\ntext (0.3, -0.1) \"4\"\ntext (0, -1.56) \"1\"\ntext (2.24, 0.85) \"6\"\ntext (2.24, -0.85) \"6\"\npoint (-3, 0) \"a\"\npoint (-1.2, 1.3) \"b\"\npoint (-1.2, -1.3) \"c\"\npoint (1.2, 1.3) \"d\"\npoint (1.2, -1.3) \"e\"\npoint (3, 0) \"f\"",
+      "category": "Lengths, limits and faces",
+      "difficulty": "advanced",
+      "explanation": "The lines (a, b), (a, c) are full, and together they let 2 through."
+    },
+    {
+      "id": "net-faces-t-9e38a993",
+      "type": "command",
+      "prompt": "A connected network is drawn without crossings. It has 25 lines and 8 faces, with the one outside. How many dots are there?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`19 - 25 + 8 = 2`$."
+    },
+    {
+      "id": "net-faces-t-3c702344",
+      "type": "command",
+      "prompt": "A connected network is drawn without crossings. It has 9 dots and 15 lines. How many faces are there, with the one outside?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`9 - 15 + 8 = 2`$."
+    },
+    {
+      "id": "net-faces-t-daa79cf5",
+      "type": "command",
+      "prompt": "A connected network is drawn without crossings. It has 27 lines and 11 faces, with the one outside. How many dots are there?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`18 - 27 + 11 = 2`$."
+    },
+    {
+      "id": "net-faces-t-78df16a6",
+      "type": "command",
+      "prompt": "A connected network is drawn without crossings. It has 10 lines and 4 faces, with the one outside. How many dots are there?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`8 - 10 + 4 = 2`$."
+    },
+    {
+      "id": "net-faces-c-9e38a993",
+      "type": "multiple-choice",
+      "prompt": "A connected network is drawn without crossings. It has 25 lines and 8 faces, with the one outside. How many dots are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`19 - 25 + 8 = 2`$."
+    },
+    {
+      "id": "net-faces-c-3c702344",
+      "type": "multiple-choice",
+      "prompt": "A connected network is drawn without crossings. It has 9 dots and 15 lines. How many faces are there, with the one outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`9 - 15 + 8 = 2`$."
+    },
+    {
+      "id": "net-faces-c-daa79cf5",
+      "type": "multiple-choice",
+      "prompt": "A connected network is drawn without crossings. It has 27 lines and 11 faces, with the one outside. How many dots are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`18 - 27 + 11 = 2`$."
+    },
+    {
+      "id": "net-faces-c-78df16a6",
+      "type": "multiple-choice",
+      "prompt": "A connected network is drawn without crossings. It has 10 lines and 4 faces, with the one outside. How many dots are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths, limits and faces",
+      "difficulty": "entry",
+      "explanation": "Euler's formula: $`8 - 10 + 4 = 2`$."
+    },
+    {
+      "id": "net-room-t-9e38a9f4",
+      "type": "command",
+      "prompt": "How many lines can a network with 10 dots have at most, if you can draw it without crossings?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 3 lines around it: $`3 \\cdot 10 - 6 = 24`$."
+    },
+    {
+      "id": "net-room-t-3c7023a5",
+      "type": "command",
+      "prompt": "How many lines can a network with 18 dots have at most, if you can draw it without crossings?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 3 lines around it: $`3 \\cdot 18 - 6 = 48`$."
+    },
+    {
+      "id": "net-room-t-daa79d56",
+      "type": "command",
+      "prompt": "How many lines can a **bipartite** network with 24 dots have at most, if you can draw it without crossings?",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 4 lines around it: $`2 \\cdot 24 - 4 = 44`$."
+    },
+    {
+      "id": "net-room-t-78df1707",
+      "type": "command",
+      "prompt": "How many lines can a **bipartite** network with 22 dots have at most, if you can draw it without crossings?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 4 lines around it: $`2 \\cdot 22 - 4 = 40`$."
+    },
+    {
+      "id": "net-room-c-9e38a9f4",
+      "type": "multiple-choice",
+      "prompt": "How many lines can a network with 10 dots have at most, if you can draw it without crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 3 lines around it: $`3 \\cdot 10 - 6 = 24`$."
+    },
+    {
+      "id": "net-room-c-3c7023a5",
+      "type": "multiple-choice",
+      "prompt": "How many lines can a network with 18 dots have at most, if you can draw it without crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 3 lines around it: $`3 \\cdot 18 - 6 = 48`$."
+    },
+    {
+      "id": "net-room-c-daa79d56",
+      "type": "multiple-choice",
+      "prompt": "How many lines can a **bipartite** network with 24 dots have at most, if you can draw it without crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 4 lines around it: $`2 \\cdot 24 - 4 = 44`$."
+    },
+    {
+      "id": "net-room-c-78df1707",
+      "type": "multiple-choice",
+      "prompt": "How many lines can a **bipartite** network with 22 dots have at most, if you can draw it without crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lengths, limits and faces",
+      "difficulty": "intermediate",
+      "explanation": "Each face has at least 4 lines around it: $`2 \\cdot 22 - 4 = 40`$."
+    },
+    {
+      "id": "angle-letter-t-9e38aa55",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 6x - 51`$",
       "shell": "answer>",
       "accept": [
         "x = 18"
@@ -123811,12 +128003,12 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 22`$. Add $`22`$ to both sides: $`36 = 2x`$. So $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 3x - 51`$. Add $`51`$ to both sides: $`54 = 3x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-t-3c701a2c",
+      "id": "angle-letter-t-3c702406",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 13 = 6x - 27`$",
       "shell": "answer>",
       "accept": [
         "x = 10"
@@ -123824,65 +128016,65 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`13 = 4x - 27`$. Add $`27`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-t-daa793dd",
+      "id": "angle-letter-t-daa79db7",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 92`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 17 = 8x - 35`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "x = 13"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 92`$. Add $`92`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`17 = 4x - 35`$. Add $`35`$ to both sides: $`52 = 4x`$. So $`x = 13`$."
     },
     {
-      "id": "angle-letter-t-78df0d8e",
+      "id": "angle-letter-t-78df1768",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (3x + 18) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 7x - 79`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "x = 22"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = 4x - 79`$. Add $`79`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-9e38a07b",
+      "id": "angle-letter-c-9e38aa55",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 14 = 4x - 22`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 6x - 51`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 18`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 20`$"
         },
         {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
           "id": "C",
-          "text": "$`x = 17`$"
+          "text": "$`x = -16`$"
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{94}{3}`$"
+          "text": "$`x = 18`$"
         }
       ],
-      "answer": "A",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`14 = 2x - 22`$. Add $`22`$ to both sides: $`36 = 2x`$. So $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = 3x - 51`$. Add $`51`$ to both sides: $`54 = 3x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-c-3c701a2c",
+      "id": "angle-letter-c-3c702406",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 4x + 10`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 13 = 6x - 27`$",
       "choices": [
         {
           "id": "A",
@@ -123890,53 +128082,26 @@
         },
         {
           "id": "B",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = 12`$"
         },
         {
-          "id": "C",
-          "text": "$`x = \\frac{150}{7}`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = 11`$"
+          "text": "$`x = \\frac{97}{4}`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = x + 10`$. Subtract $`10`$ from both sides: $`10 = x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`13 = 4x - 27`$. Add $`27`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-c-daa793dd",
+      "id": "angle-letter-c-daa79db7",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 92`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 28`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -22`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 92`$. Add $`92`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
-    },
-    {
-      "id": "angle-letter-c-78df0d8e",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (3x + 18) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 17 = 8x - 35`$",
       "choices": [
         {
           "id": "A",
@@ -123944,7 +128109,7 @@
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
+          "text": "$`x = 30`$"
         },
         {
           "id": "C",
@@ -123952,13 +128117,40 @@
         },
         {
           "id": "D",
-          "text": "$`x = 15`$"
+          "text": "$`x = \\frac{33}{2}`$"
         }
       ],
-      "answer": "A",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 124 = 180`$. Subtract $`124`$ from both sides: $`4x = 56`$. Then divide by $`4`$: $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`17 = 4x - 35`$. Add $`35`$ to both sides: $`52 = 4x`$. So $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-78df1768",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 9 = 7x - 79`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{35}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 31`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`9 = 4x - 79`$. Add $`79`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
     }
   ],
   "runs": [

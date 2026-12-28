@@ -10,6 +10,7 @@ import statistics
 import time
 from collections import Counter
 from fractions import Fraction
+from functools import lru_cache
 
 import pytest
 
@@ -2176,6 +2177,176 @@ def check_counting(kind: str, q: dict, asked: dict | None) -> None:
     assert asked and int(asked["accept"][0]) == right, (asked, right)
 
 
+@lru_cache
+def round_trips(n: int) -> int:
+    """All the round trips through n towns, one by one."""
+    from itertools import permutations
+    return len({min(row, row[::-1]) for row in permutations(range(1, n))})
+
+
+@lru_cache
+def most_lines(n: int, girth: int) -> int:
+    """The most lines without crossings: every face has at least ``girth`` of them, and V - E + F = 2."""
+    return max(e for e in range(n - 1, 3 * n) if girth * (2 - n + e) <= 2 * e)
+
+
+def check_networks(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about a network, checked by trying everything, without the network tools."""
+    from itertools import combinations, permutations, product
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+    found = [(a, b, int(w or 1)) for a, b, w in re.findall(r"\(([a-g]), ([a-g])(?:, (\d+))?\)", prompt)]
+    size = {(a, b): w for a, b, w in found} | {(b, a): w for a, b, w in found if kind != "net-flow"}
+    last = re.search(r"dots a to ([a-g])", prompt)
+    dots = "abcdefg"[:ord(last[1]) - 96] if last else "abcdef"
+    if "graph" in q:
+        drawn = dict(re.findall(r'point \((.+?)\) "(\w)"', q["graph"]))
+        assert len(re.findall("segment|vector", q["graph"])) == (len(found) or len(re.findall(r"\b[1-4] [a-d]\b", prompt)))
+        if kind not in ("net-pairs", "net-flow"):
+            segments = re.findall(r"segment \((.+?)\) \((.+?)\)", q["graph"])
+            assert sorted((drawn[a], drawn[b]) for a, b in segments) == sorted((a, b) for a, b, _ in found), prompt
+
+    def ways(start: str, end: str, seen: str = ""):
+        """Every way from one dot to another that doesn't come back to a dot."""
+        if start == end:
+            yield seen + end
+        elif start not in seen:
+            for a, b in size:
+                if a == start:
+                    yield from ways(b, end, seen + start)
+
+    def joined(lines, among=None) -> int:
+        """The number of parts, with these lines."""
+        part = {d: d for d in among or dots}
+        for a, b, *_ in lines:
+            part = {d: part[a] if p == part[b] else p for d, p in part.items()}
+        return len(set(part.values()))
+
+    def fewest_colors(names, lines) -> int:
+        def fits(given: dict, k: int) -> bool:
+            if len(given) == len(names):
+                return True
+            now = names[len(given)]
+            taken = {given[b] for b in given if (now, b) in lines or (b, now) in lines}
+            return any(c not in taken and fits({**given, now: c}, k) for c in range(min(k, len(set(given.values())) + 1)))
+        return next(k for k in range(1, len(names) + 1) if fits({}, k))
+
+    def solve() -> int:
+        if kind == "net-lines":
+            assert max(n) < len(n)
+            return sum(n) // 2
+        if kind == "net-degree":
+            return sum(a == prompt[-2] for a, _ in size)
+        if kind == "net-regular":
+            # A ring in which everybody is linked to the nearest ones, and across if the degree is odd.
+            lines = {frozenset((i, (i + j) % n[0])) for i in range(n[0]) for j in [*range(1, n[1] // 2 + 1), *([n[0] // 2] if n[1] % 2 else [])]}
+            assert all(sum(i in line for line in lines) == n[1] for i in range(n[0])), prompt
+            return len(lines)
+        if kind == "net-missing":
+            return len(list(combinations(range(n[0]), 2))[n[1]:])
+        if kind == "net-family":
+            letter, first = re.search(r"`([KCPQ])_\{?(\d+)", prompt).groups()
+            first = int(first)
+            if letter == "Q":
+                return sum(bin(a ^ b).count("1") == 1 for a, b in combinations(range(2**first), 2))
+            if len(n) == 2:
+                return len(list(product(range(n[0]), range(n[1]))))
+            return len({"K": [*combinations(range(first), 2)], "C": range(first), "P": range(first)[1:]}[letter])
+        if kind == "net-matrix":
+            matrix = [[0] * n[0] for _ in range(n[0])]
+            for a, b in list(combinations(range(n[0]), 2))[:n[1]]:
+                matrix[a][b] = matrix[b][a] = 1
+            return sum(row.count(n[2]) for row in matrix)
+        if kind == "net-walks":
+            a, b = re.search(r"from (\w) to (\w)\?", prompt).groups()
+            return sum(all(pair in size for pair in zip((a, *mid), (*mid, b), strict=True)) for mid in product(dots, repeat=n[0] - 1))
+        if kind == "net-far":
+            return min(len(way) for way in ways("a", re.search(r"is (\w) away", prompt)[1])) - 1
+        if kind == "net-parts":
+            return joined(found)
+        if kind == "net-bridges":
+            return sum(joined([line for line in found if line != out]) > joined(found) for out in found)
+        if kind == "net-least":
+            lines, among = [(i, i + 1) for i in range(n[0] - 1)], range(n[0])
+            if "connected" in prompt:
+                return next(k for k in range(n[0]) if joined(lines[:k], among) == 1)
+            return joined(lines[:n[1]], among)
+        if kind == "net-repair":
+            left, lines = n[0], 0
+            while left > (0 if "comes back" in prompt else 2):
+                left, lines = left - 2, lines + 1
+            return lines
+        if kind == "net-trips":
+            return round_trips(n[0])
+        if kind == "net-tree":
+            lines = [(i // 2, i) for i in range(1, n[0])]
+            assert joined(lines, range(n[0])) == 1
+            if "degrees" in prompt:
+                return sum(sum(d in line for line in lines) for d in range(n[0]))
+            return len(lines) - (n[1] - 1 if len(n) > 1 else 0)
+        if kind == "net-leaves":
+            # The inner dots in a row; what's left of each degree goes to leaves.
+            return sum(d - (2 if 0 < i < len(n) - 1 else 1) for i, d in enumerate(n))
+        if kind == "net-cayley":
+            if n[0] > 5:
+                # Every tree has one code of n - 2 names (Prüfer).
+                return sum(1 for _ in product(range(n[0]), repeat=n[0] - 2))
+            return sum(joined(some, range(n[0])) == 1 for some in combinations([*combinations(range(n[0]), 2)], n[0] - 1))
+        if kind == "net-cheapest":
+            return min(sum(w for *_, w in some) for some in combinations(found, 5) if joined(some) == 1)
+        if kind == "net-route":
+            return min(sum(size[pair] for pair in zip(way, way[1:], strict=False)) for way in ways("a", "f"))
+        if kind == "net-flow":
+            sides = [{"a", *some} for k in range(5) for some in combinations("bcde", k)]
+            return min(sum(w for (a, b), w in size.items() if a in side and b not in side) for side in sides)
+        if kind == "net-sides":
+            return max(a * (n[0] - a) for a in range(n[0]))
+        if kind == "net-colors":
+            return fewest_colors(dots, size)
+        if kind == "net-chi":
+            many = n[0]
+            ring = {(i, (i + 1) % many) for i in range(many)}
+            if "wheel" in prompt:
+                return fewest_colors(range(many + 1), ring | {(i, many) for i in range(many)})
+            if "tree" in prompt:
+                return fewest_colors(range(many), {(i // 2, i) for i in range(1, many)})
+            if "K_" in prompt:
+                sides = len(n) == 2
+                return fewest_colors(range(sum(n)), {(a, b) for a, b in combinations(range(sum(n)), 2) if not sides or a < many <= b})
+            return fewest_colors(range(many), ring)
+        if kind == "net-pairs":
+            can = set(re.findall(r"\b([1-4]) ([a-d])\b", prompt))
+            return max(sum(pair in can for pair in zip("1234", jobs, strict=True)) for jobs in permutations("abcd"))
+        if kind == "net-faces":
+            v, e, f = (int(m[1]) if (m := re.search(rf"(\d+) {word}", prompt)) else None for word in ("dots", "lines", "faces"))
+            # Start with a path, which has one face. Each new line cuts a face in two.
+            return e - v + 2 if f is None else v - 1 + f - 1 if e is None else e - (f - 1) + 1
+        assert kind == "net-room", kind
+        return most_lines(n[0], 4 if "bipartite" in prompt else 3)
+
+    if kind == "net-stroke":
+        degrees = [sum(a == d for a, _ in size) for d in dots]
+        odd = sum(d % 2 for d in degrees)
+        assert joined(found) == 1
+
+        def stroke(at: str, left: frozenset) -> set:
+            if not left:
+                return {at}
+            return {end for line in left if at in line[:2] for end in stroke(line[1] if line[0] == at else line[0], left - {line})}
+        ends = {(start, end) for start in dots for end in stroke(start, frozenset(found))}
+        want = "No, too many" if not ends else "Yes, and you" if any(a == b for a, b in ends) else "Yes, but you"
+        assert (odd > 2) == (not ends)
+        assert choices[q["answer"]].startswith(want), prompt
+        return
+    right = solve()
+    assert [k for k, tex in choices.items() if int(tex) == right] == [q["answer"]], (prompt, right, choices)
+    assert asked and int(asked["accept"][0]) == right, (asked, right)
+    if kind == "net-colors":
+        teams = re.findall(r"\{(.+?)\}", q["explanation"].split(". ")[0])
+        assert sorted(d for t in teams for d in t.split(", ")) == list(dots) and len(teams) == right
+        assert not any(pair in size for t in teams for pair in permutations(t.split(", "), 2))
+
+
 def check_sets(kind: str, q: dict, asked: dict | None) -> None:
     """A question about sets, functions or relations, checked with Python's own sets, or by going through all the cases."""
     from . import texsets as ts
@@ -3037,6 +3208,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("net-"):
+            check_networks(kind, q, asked)
             continue
         if kind.startswith("cnt-"):
             check_counting(kind, q, asked)

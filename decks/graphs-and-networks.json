@@ -1,0 +1,903 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "graphs-and-networks",
+  "title": "Graphs and networks",
+  "description": "Dots and lines, famous networks, walks, bridges, drawing in one stroke, round trips, trees, the cheapest net, shortest ways, flows, partners, colors, and drawings without crossings. You type every answer, and it's compared as math.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "dots-sum",
+      "type": "command",
+      "prompt": "The degrees of a network are 4, 3, 3, 2, 1 and 1. How many lines does it have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The degrees add up to 14, and each line is counted twice."
+    },
+    {
+      "id": "dots-cables",
+      "type": "command",
+      "prompt": "12 computers are each linked to 3 others by a cable. How many cables are there?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12 \\cdot 3}{2}`$"
+    },
+    {
+      "id": "dots-most",
+      "type": "command",
+      "prompt": "How many lines can a network with 14 dots have at most?",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{14}{2} = \\frac{14 \\cdot 13}{2}`$"
+    },
+    {
+      "id": "dots-same-degree",
+      "type": "command",
+      "prompt": "A network has 21 lines, and every degree is 6. How many dots does it have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "The degrees add up to 42, and $`42 : 6 = 7`$. It's $`K_7`$."
+    },
+    {
+      "id": "dots-odd-number",
+      "type": "command",
+      "prompt": "Can exactly three dots of a network have an odd degree? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "The sum of all degrees is even, so the number of odd ones is even."
+    },
+    {
+      "id": "dots-not-possible",
+      "type": "command",
+      "prompt": "Is there a network with 5 dots and the degrees 4, 4, 2, 1 and 1? Two dots have at most one line between them. Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "Two dots are linked to everybody, so each of the others has at least 2 lines."
+    },
+    {
+      "id": "dots-complete-formula",
+      "type": "command",
+      "prompt": "Every two of $`n`$ dots are linked. Write the number of lines with $`n`$.",
+      "accept": [
+        "n(n - 1)/2"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "intermediate",
+      "explanation": "Each of the $`n`$ dots has $`n - 1`$ lines, and each line is counted twice."
+    },
+    {
+      "id": "same-four",
+      "type": "command",
+      "prompt": "How many different networks with 4 dots are there, if names don't count?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Dots and lines",
+      "difficulty": "advanced",
+      "explanation": "With 0 to 6 lines, there are 1, 1, 2, 3, 2, 1 and 1."
+    },
+    {
+      "id": "same-star-path",
+      "type": "command",
+      "prompt": "One network has the lines (a, b), (a, c), (a, d). The other one has the lines (1, 3), (3, 2), (3, 4). Are they isomorphic? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Dots and lines",
+      "difficulty": "entry",
+      "explanation": "Both are a star with three arms. Take a to 3."
+    },
+    {
+      "id": "same-prism",
+      "type": "command",
+      "prompt": "Two networks have 6 dots, 9 lines and only the degree 3. One is $`K_{3,3}`$. The other one is two triangles, with a line between each pair of matching corners. Are they isomorphic? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Dots and lines",
+      "difficulty": "advanced",
+      "explanation": "The second one has triangles, and $`K_{3,3}`$ has none."
+    },
+    {
+      "id": "family-cube",
+      "type": "command",
+      "prompt": "How many lines does the cube $`Q_5`$ have?",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "entry",
+      "explanation": "There are 32 dots with the degree 5: $`\\frac{32 \\cdot 5}{2}`$."
+    },
+    {
+      "id": "family-sides",
+      "type": "command",
+      "prompt": "How many lines does $`K_{7,9}`$ have?",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "entry",
+      "explanation": "Each of the 7 dots is linked to all 9 on the other side."
+    },
+    {
+      "id": "family-find",
+      "type": "command",
+      "prompt": "$`K_n`$ has 120 lines. What's $`n`$?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "intermediate",
+      "explanation": "$`n(n - 1) = 240 = 16 \\cdot 15`$"
+    },
+    {
+      "id": "family-ring-complement",
+      "type": "command",
+      "prompt": "How many lines does the complement of the ring $`C_8`$ have?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "intermediate",
+      "explanation": "There are 28 pairs of dots, and the ring uses 8 of them."
+    },
+    {
+      "id": "family-own-complement",
+      "type": "command",
+      "prompt": "A network with 9 dots is isomorphic to its own complement. How many lines does it have?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "advanced",
+      "explanation": "Both have the same number of lines, and together they have all $`\\frac{9 \\cdot 8}{2} = 36`$."
+    },
+    {
+      "id": "table-ones",
+      "type": "command",
+      "prompt": "A network has 20 dots and 37 lines. How many entries of its adjacency matrix are 1?",
+      "accept": [
+        "74"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "entry",
+      "explanation": "Each line is in the matrix twice, once in each direction."
+    },
+    {
+      "id": "table-zeros",
+      "type": "command",
+      "prompt": "A network has 9 dots and 14 lines. How many entries of its adjacency matrix are 0?",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "intermediate",
+      "explanation": "The matrix has $`9^2 = 81`$ entries, and $`2 \\cdot 14`$ of them are 1."
+    },
+    {
+      "id": "table-squared",
+      "type": "command",
+      "prompt": "What do the numbers on the diagonal of $`A^2`$ add up to, if $`A`$ is the adjacency matrix of a network with 13 lines?",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Families and tables",
+      "difficulty": "intermediate",
+      "explanation": "On the diagonal, there are the degrees, and they add up to twice the number of lines."
+    },
+    {
+      "id": "walk-two",
+      "type": "command",
+      "prompt": "The network has the lines (a, b), (b, c), (c, d), (d, e), (e, a), (a, c). How many walks with exactly 2 steps go from b to c? A walk may come back to the same dot.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "graph": "alt: Five dots in a ring, with the lines (a, b), (b, c), (c, d), (d, e), (e, a), (a, c).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\nsegment (-1.52, 0.49) (0, 1.6)\nsegment (0, 1.6) (0.94, -1.29)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Walks and parts",
+      "difficulty": "intermediate",
+      "explanation": "Only over a. The walk has to go to a neighbor of b, and that's a or c, and c isn't linked to itself."
+    },
+    {
+      "id": "walk-three",
+      "type": "command",
+      "prompt": "The network has the lines (a, b), (b, c), (c, d), (d, e), (e, a), (a, c). How many walks with exactly 3 steps go from a to c? A walk may come back to the same dot.",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "graph": "alt: Five dots in a ring, with the lines (a, b), (b, c), (c, d), (d, e), (e, a), (a, c).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\nsegment (-1.52, 0.49) (0, 1.6)\nsegment (0, 1.6) (0.94, -1.29)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Walks and parts",
+      "difficulty": "advanced",
+      "explanation": "Add up the ways with 2 steps from a to the neighbors of c, which are a, b and d: there are 3, 1 and 2."
+    },
+    {
+      "id": "walk-triangle",
+      "type": "command",
+      "prompt": "How many walks with exactly 4 steps go from a corner of a triangle back to itself?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Walks and parts",
+      "difficulty": "advanced",
+      "explanation": "After 1 to 4 steps, the numbers of ways back are 0, 2, 2 and 6. Each one is twice the number of ways to one of the others."
+    },
+    {
+      "id": "parts-least",
+      "type": "command",
+      "prompt": "How many lines does a connected network with 75 dots have at least?",
+      "accept": [
+        "74"
+      ],
+      "match": "math",
+      "category": "Walks and parts",
+      "difficulty": "entry",
+      "explanation": "Each line makes at most one part less, and you need to go from 75 parts to 1."
+    },
+    {
+      "id": "parts-many",
+      "type": "command",
+      "prompt": "A network has 30 dots and 18 lines. How many components does it have at least?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Walks and parts",
+      "difficulty": "intermediate",
+      "explanation": "Without lines, there are 30 parts, and each line makes at most one part less."
+    },
+    {
+      "id": "parts-most-lines",
+      "type": "command",
+      "prompt": "A network has 8 dots and **isn't** connected. How many lines can it have at most?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Walks and parts",
+      "difficulty": "advanced",
+      "explanation": "One dot stays alone, and the other 7 are all linked: $`\\binom{7}{2}`$."
+    },
+    {
+      "id": "bridge-count",
+      "type": "command",
+      "prompt": "How many bridges does the network with the lines (a, b), (b, c), (c, a), (c, d), (d, e), (e, f), (f, d) have?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Walks and parts",
+      "difficulty": "entry",
+      "explanation": "Only (c, d). All the others are part of a triangle."
+    },
+    {
+      "id": "bridge-circle",
+      "type": "command",
+      "prompt": "All the degrees of a connected network are even. Can it have a bridge? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Walks and parts",
+      "difficulty": "intermediate",
+      "explanation": "Without the bridge, each side would have exactly one dot with an odd degree, and that's impossible."
+    },
+    {
+      "id": "steps-ring",
+      "type": "command",
+      "prompt": "The network has the lines (a, b), (b, c), (c, d), (d, e), (e, f), (f, a), (a, d). How many steps is c away from f?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: Six dots in a ring, with the lines (a, b), (b, c), (c, d), (d, e), (e, f), (f, a), (a, d).\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.39, 0.8)\nsegment (1.39, 0.8) (1.39, -0.8)\nsegment (1.39, -0.8) (0, -1.6)\nsegment (0, -1.6) (-1.39, -0.8)\nsegment (-1.39, -0.8) (-1.39, 0.8)\nsegment (-1.39, 0.8) (0, 1.6)\nsegment (0, 1.6) (0, -1.6)\npoint (0, 1.6) \"a\"\npoint (1.39, 0.8) \"b\"\npoint (1.39, -0.8) \"c\"\npoint (0, -1.6) \"d\"\npoint (-1.39, -0.8) \"e\"\npoint (-1.39, 0.8) \"f\"",
+      "category": "Fewest steps and round trips",
+      "difficulty": "entry",
+      "explanation": "For example c, b, a, f. In ring 1 around c, there are b and d, in ring 2, there are a and e."
+    },
+    {
+      "id": "steps-ring-far",
+      "type": "command",
+      "prompt": "How far apart are two dots of the ring $`C_{17}`$ at most, in steps?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "entry",
+      "explanation": "You go around on the shorter side."
+    },
+    {
+      "id": "steps-cube",
+      "type": "command",
+      "prompt": "In the cube $`Q_4`$, how many dots are exactly 2 steps away from 0000?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "These are the dots with two ones: $`\\binom{4}{2}`$."
+    },
+    {
+      "id": "steps-knight",
+      "type": "command",
+      "prompt": "How many moves does a knight need at least from one corner of a chessboard with 8 times 8 squares to the opposite one?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "advanced",
+      "explanation": "The squares are dots, and the moves are lines. Ring by ring, you get to the other corner in ring 6."
+    },
+    {
+      "id": "stroke-complete",
+      "type": "command",
+      "prompt": "Can you draw $`K_7`$ in one stroke, with every line exactly once? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "Every degree is 6, and that's even."
+    },
+    {
+      "id": "stroke-six",
+      "type": "command",
+      "prompt": "Can you draw $`K_6`$ in one stroke, with every line exactly once? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "All 6 dots have the degree 5, and at most two may be odd."
+    },
+    {
+      "id": "stroke-add",
+      "type": "command",
+      "prompt": "A city has 6 parts with an odd number of bridges. How many bridges do you have to build at least, so that a walk over every bridge exactly once **comes back to its start**?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "Each new bridge repairs two odd parts, and none may be left."
+    },
+    {
+      "id": "stroke-pencil",
+      "type": "command",
+      "prompt": "You draw the grid of $`n`$ times $`n`$ squares. Its lines are the sides of the small squares. How many lines are there? Write it with $`n`$.",
+      "accept": [
+        "2n(n + 1)"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "advanced",
+      "explanation": "There are $`n + 1`$ rows with $`n`$ lines each, and just as many upright ones."
+    },
+    {
+      "id": "trip-towns",
+      "type": "command",
+      "prompt": "There's a road between every two of 7 towns. How many round trips go through every town once? The start and the direction don't count.",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6!}{2}`$"
+    },
+    {
+      "id": "trip-shortest",
+      "type": "command",
+      "prompt": "Four towns have these roads, with their lengths: (a, b, 4), (b, c, 6), (c, d, 3), (d, a, 5), (a, c, 2), (b, d, 7). How long is the shortest round trip through all of them?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Fewest steps and round trips",
+      "difficulty": "intermediate",
+      "explanation": "There are only three round trips: 16, 18, 20."
+    },
+    {
+      "id": "trip-sides",
+      "type": "command",
+      "prompt": "Does $`K_{4,5}`$ have a round trip that goes through every dot exactly once? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Fewest steps and round trips",
+      "difficulty": "advanced",
+      "explanation": "Each step changes the side, so a round trip needs equally many dots on both."
+    },
+    {
+      "id": "tree-lines",
+      "type": "command",
+      "prompt": "How many lines does a tree with 100 dots have?",
+      "accept": [
+        "99"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "A tree has one line less than dots."
+    },
+    {
+      "id": "tree-forest",
+      "type": "command",
+      "prompt": "A network without circles has 50 dots and 43 lines. How many components does it have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Each component is a tree with one line less than dots."
+    },
+    {
+      "id": "tree-leaves",
+      "type": "command",
+      "prompt": "In a tree, one dot has the degree 5, two have the degree 3, and all the others are leaves. How many leaves are there?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "With $`x`$ leaves: $`5 + 6 + x = 2(2 + x)`$."
+    },
+    {
+      "id": "tree-spanning",
+      "type": "command",
+      "prompt": "How many spanning trees does $`K_6`$ have?",
+      "accept": [
+        "1296"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "Cayley's formula: $`6^4`$."
+    },
+    {
+      "id": "tree-two-triangles",
+      "type": "command",
+      "prompt": "How many spanning trees does the network with the lines (a, b), (b, c), (c, a), (c, d), (d, e), (e, c) have?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "graph": "alt: Two triangles a, b, c and c, d, e that share the dot c.\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (-1.7, 1) (-1.7, -1)\nsegment (-1.7, -1) (0, 0)\nsegment (0, 0) (-1.7, 1)\nsegment (0, 0) (1.7, 1)\nsegment (1.7, 1) (1.7, -1)\nsegment (1.7, -1) (0, 0)\npoint (-1.7, 1) \"a\"\npoint (-1.7, -1) \"b\"\npoint (0, 0) \"c\"\npoint (1.7, 1) \"d\"\npoint (1.7, -1) \"e\"",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "It's two triangles that share c. Take one line out of each: $`3 \\cdot 3`$."
+    },
+    {
+      "id": "tree-games",
+      "type": "command",
+      "prompt": "In a knockout tournament with 64 players, the loser of each game is out. How many games are played?",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "63 players have to lose, once each."
+    },
+    {
+      "id": "tree-levels",
+      "type": "command",
+      "prompt": "In a binary tree, each dot has at most 2 children. How many levels do you need at least for 1000 dots?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "10 levels have room for $`2^{10} - 1 = 1023`$ dots, 9 only for 511."
+    },
+    {
+      "id": "cheap-net",
+      "type": "command",
+      "prompt": "A cable between two towns has a price: (a, b, 6), (a, c, 1), (b, c, 5), (b, d, 3), (c, d, 4), (c, e, 9), (d, e, 2). How much does it cost at least to connect all five towns?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "entry",
+      "explanation": "Take the cheapest cables first: 1, 2, 3 and 4. None of them closes a circle."
+    },
+    {
+      "id": "cheap-bridge",
+      "type": "command",
+      "prompt": "The lines of a network and their prices are (a, b, 2), (b, c, 3), (c, a, 4), (c, d, 8), (d, e, 5), (e, f, 6), (f, d, 7). What's the sum of the minimum spanning tree?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "4 and 7 would close a triangle, but the most expensive line is a bridge: $`2 + 3 + 5 + 6 + 8`$."
+    },
+    {
+      "id": "cheap-raise",
+      "type": "command",
+      "prompt": "A network has 12 dots, and its minimum spanning tree costs 80. Every line gets 3 more expensive. What does the minimum spanning tree cost now?",
+      "accept": [
+        "113"
+      ],
+      "match": "math",
+      "category": "Trees",
+      "difficulty": "intermediate",
+      "explanation": "Every spanning tree has 11 lines, so they all get 33 more expensive."
+    },
+    {
+      "id": "way-shortest",
+      "type": "command",
+      "prompt": "The roads and their lengths are (a, b, 2), (a, c, 7), (b, c, 4), (b, d, 9), (c, d, 1), (c, e, 6), (d, e, 3). How long is the shortest way from a to e?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "entry",
+      "explanation": "It's a, b, c, d, e, with $`2 + 4 + 1 + 3`$."
+    },
+    {
+      "id": "way-count",
+      "type": "command",
+      "prompt": "The network has the lines (a, b), (b, c), (c, d), (a, d), (a, c), (b, d). How many paths go from a to b? A path never comes to the same dot twice.",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "intermediate",
+      "explanation": "One directly, two over one dot, and two over both others."
+    },
+    {
+      "id": "way-detour",
+      "type": "command",
+      "prompt": "The roads and their lengths are (s, a, 4), (s, b, 1), (b, a, 2), (a, c, 5), (b, c, 8), (c, t, 2), (a, t, 9). How long is the shortest way from s to t?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "intermediate",
+      "explanation": "It's s, b, a, c, t, with $`1 + 2 + 5 + 2`$."
+    },
+    {
+      "id": "way-longer",
+      "type": "command",
+      "prompt": "Every road gets 5 km longer. Is the shortest way from a to b always the same as before? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Shortest ways and flows",
+      "difficulty": "advanced",
+      "explanation": "A way with many short roads grows more than a way with few long ones."
+    },
+    {
+      "id": "flow-small",
+      "type": "command",
+      "prompt": "One-way pipes and their limits: (s, a, 5), (s, b, 4), (a, b, 2), (a, t, 3), (b, t, 7). How much can flow from s to t at most?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "entry",
+      "explanation": "Send 3 over a, 4 over b, and 2 from a over b. That fills everything that leaves s."
+    },
+    {
+      "id": "flow-cut",
+      "type": "command",
+      "prompt": "One-way pipes and their limits: (s, a, 9), (s, b, 6), (a, c, 4), (b, c, 3), (b, d, 5), (c, t, 6), (d, t, 8). How much can flow from s to t at most?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "intermediate",
+      "explanation": "Only 4 can leave a, and 6 can come to b. Together, that's a cut with 10."
+    },
+    {
+      "id": "flow-paths",
+      "type": "command",
+      "prompt": "How many ways from one corner of a cube to the opposite one can you find along the edges at most, so that no two of them share an edge?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Shortest ways and flows",
+      "difficulty": "advanced",
+      "explanation": "Each corner has only 3 edges, so more isn't possible, and three ways without a shared edge do exist."
+    },
+    {
+      "id": "team-ring",
+      "type": "command",
+      "prompt": "Is the ring $`C_{101}`$ bipartite? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Teams and partners",
+      "difficulty": "entry",
+      "explanation": "Its length is odd, and on a circle, the team changes at every step."
+    },
+    {
+      "id": "team-cube",
+      "type": "command",
+      "prompt": "Is the cube $`Q_6`$ bipartite? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "One team has an even number of ones, the other one an odd number."
+    },
+    {
+      "id": "team-most",
+      "type": "command",
+      "prompt": "A bipartite network has 20 dots. How many lines can it have at most?",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "entry",
+      "explanation": "Two teams of 10: $`10 \\cdot 10`$."
+    },
+    {
+      "id": "team-most-odd",
+      "type": "command",
+      "prompt": "A network with 15 dots has no triangle. How many lines can it have at most?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "By Mantel's theorem, it's the same as for two teams: $`7 \\cdot 8`$."
+    },
+    {
+      "id": "team-ways",
+      "type": "command",
+      "prompt": "A bipartite network has 5 components. In how many ways can you split its dots into team 1 and team 2?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "For each component, choose the team of one dot. The rest follows."
+    },
+    {
+      "id": "match-jobs",
+      "type": "command",
+      "prompt": "Person 1 can do the jobs a and b, person 2 only a, person 3 only b, and person 4 can do b, c and d. Nobody gets two jobs, and no job goes to two people. How many people can get a job at most?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "1, 2 and 3 have only two jobs together, so one of them gets none."
+    },
+    {
+      "id": "match-complete",
+      "type": "command",
+      "prompt": "In how many ways can you give each of 5 people one of 5 jobs, if everybody can do everything?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "$`5!`$. These are the perfect matchings of $`K_{5,5}`$."
+    },
+    {
+      "id": "match-ring",
+      "type": "command",
+      "prompt": "How many perfect matchings does the ring $`C_{10}`$ have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Teams and partners",
+      "difficulty": "intermediate",
+      "explanation": "Take every second line. There are two ways to do that."
+    },
+    {
+      "id": "match-regular",
+      "type": "command",
+      "prompt": "In a two-sided network with 9 people and 9 jobs, everybody can do exactly 4 jobs, and each job can be done by exactly 4 people. Can everybody get a job at the same time? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Teams and partners",
+      "difficulty": "advanced",
+      "explanation": "$`k`$ people have $`4k`$ lines, and each job takes only 4 of them. So any $`k`$ people have at least $`k`$ jobs, and Hall's theorem says yes."
+    },
+    {
+      "id": "color-complete",
+      "type": "command",
+      "prompt": "What's the chromatic number of $`K_{12}`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "entry",
+      "explanation": "Every two dots are linked, so all the colors are different."
+    },
+    {
+      "id": "color-wheel",
+      "type": "command",
+      "prompt": "A wheel is a ring and one dot in the middle that's linked to all the others. How many colors does a wheel with the ring $`C_8`$ need?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "The ring is even and needs 2, and the middle needs one of its own."
+    },
+    {
+      "id": "color-exams",
+      "type": "command",
+      "prompt": "Two exams with a line between them can't be at the same time: (a, b), (b, c), (c, d), (d, e), (e, a), (a, c), (a, d). How many time slots do you need at least?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "graph": "alt: Five dots in a ring, and two more lines from a to c and from a to d.\ngrid: none\nx: -2.3..2.3\ny: -2.1..2.1\nsegment (0, 1.6) (1.52, 0.49)\nsegment (1.52, 0.49) (0.94, -1.29)\nsegment (0.94, -1.29) (-0.94, -1.29)\nsegment (-0.94, -1.29) (-1.52, 0.49)\nsegment (-1.52, 0.49) (0, 1.6)\nsegment (0, 1.6) (0.94, -1.29)\nsegment (0, 1.6) (-0.94, -1.29)\npoint (0, 1.6) \"a\"\npoint (1.52, 0.49) \"b\"\npoint (0.94, -1.29) \"c\"\npoint (-0.94, -1.29) \"d\"\npoint (-1.52, 0.49) \"e\"",
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "a gets its own slot. Without a, only the path b, c, d, e is left, and 2 slots are enough for that."
+    },
+    {
+      "id": "color-ways",
+      "type": "command",
+      "prompt": "In how many ways can you color the ring $`C_4`$ with 3 colors, so that neighbors are different? You don't have to use all the colors.",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "advanced",
+      "explanation": "If the dots 1 and 3 have the same color, it's $`3 \\cdot 2 \\cdot 2 = 12`$. If they're different, it's $`3 \\cdot 2 \\cdot 1 = 6`$."
+    },
+    {
+      "id": "color-limit",
+      "type": "command",
+      "prompt": "Every degree of a network is at most 9. How many colors are enough for sure?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "entry",
+      "explanation": "At most 9 colors are taken by the neighbors, so the tenth one is always free."
+    },
+    {
+      "id": "face-count",
+      "type": "command",
+      "prompt": "A connected network is drawn without crossings. It has 14 dots and 22 lines. How many faces are there, with the one outside?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "entry",
+      "explanation": "$`14 - 22 + 10 = 2`$"
+    },
+    {
+      "id": "face-soccer",
+      "type": "command",
+      "prompt": "A soccer ball has 12 faces with 5 edges and 20 faces with 6 edges. How many corners does it have?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\frac{12 \\cdot 5 + 20 \\cdot 6}{2} = 90`$ edges, and $`60 - 90 + 32 = 2`$."
+    },
+    {
+      "id": "face-most",
+      "type": "command",
+      "prompt": "A network has 13 dots, and you can draw it without crossings. How many lines can it have at most?",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 13 - 6`$"
+    },
+    {
+      "id": "face-most-sides",
+      "type": "command",
+      "prompt": "A **bipartite** network has 13 dots, and you can draw it without crossings. How many lines can it have at most?",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "Every face has at least 4 lines around it: $`2 \\cdot 13 - 4`$."
+    },
+    {
+      "id": "face-house",
+      "type": "command",
+      "prompt": "Can you draw $`K_{2,50}`$ without crossings? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "Put the 50 dots in a row, one of the two above it and the other one below."
+    },
+    {
+      "id": "face-eight",
+      "type": "command",
+      "prompt": "A network has 8 dots and 19 lines. Can you draw it without crossings? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Colors and faces",
+      "difficulty": "intermediate",
+      "explanation": "At most $`3 \\cdot 8 - 6 = 18`$ lines are possible."
+    },
+    {
+      "id": "face-parts",
+      "type": "command",
+      "prompt": "A drawing without crossings has 4 components, 20 dots and 23 lines. How many faces are there, with the one outside?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Colors and faces",
+      "difficulty": "advanced",
+      "explanation": "3 more lines would connect the components without a new face: $`20 - 26 + 8 = 2`$."
+    }
+  ]
+}

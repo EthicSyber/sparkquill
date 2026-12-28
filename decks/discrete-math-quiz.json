@@ -5001,6 +5001,1670 @@
       "answer": "C",
       "category": "DM47: Brackets that match",
       "explanation": "((())), (()()), (())(), ()(()) and ()()()."
+    },
+    {
+      "id": "dm48-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the degrees of all dots add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of dots"
+        },
+        {
+          "id": "B",
+          "text": "Twice the number of lines"
+        },
+        {
+          "id": "C",
+          "text": "The number of lines"
+        },
+        {
+          "id": "D",
+          "text": "Twice the number of dots"
+        }
+      ],
+      "answer": "B",
+      "category": "DM48: Dots and lines",
+      "explanation": "Each line has two ends, so it's counted at two dots."
+    },
+    {
+      "id": "dm48-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't 5 computers each have exactly 3 cables?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There aren't enough pairs of computers"
+        },
+        {
+          "id": "B",
+          "text": "The sum of the degrees would be odd"
+        },
+        {
+          "id": "C",
+          "text": "Some cables would have to cross"
+        },
+        {
+          "id": "D",
+          "text": "Every computer needs at least 4"
+        }
+      ],
+      "answer": "B",
+      "category": "DM48: Dots and lines",
+      "explanation": "The sum would be 15, and it's always twice a whole number."
+    },
+    {
+      "id": "dm48-q3",
+      "type": "multiple-choice",
+      "prompt": "What's another word for a dot of a network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Edge"
+        },
+        {
+          "id": "B",
+          "text": "Vertex"
+        },
+        {
+          "id": "C",
+          "text": "Degree"
+        },
+        {
+          "id": "D",
+          "text": "Face"
+        }
+      ],
+      "answer": "B",
+      "category": "DM48: Dots and lines",
+      "explanation": "Two of them are vertices, and a line is an edge."
+    },
+    {
+      "id": "dm48-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the largest degree in a network with 10 dots?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "45"
+        }
+      ],
+      "answer": "A",
+      "category": "DM48: Dots and lines",
+      "explanation": "A dot can be linked to every other one, but not to itself."
+    },
+    {
+      "id": "dm49-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"isomorphic\" mean for two networks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have the same number of lines"
+        },
+        {
+          "id": "B",
+          "text": "They're drawn in the same way"
+        },
+        {
+          "id": "C",
+          "text": "They're the same, apart from the names"
+        },
+        {
+          "id": "D",
+          "text": "They have no lines in common"
+        }
+      ],
+      "answer": "C",
+      "category": "DM49: Same network, other drawing",
+      "explanation": "The dots can be paired so that all lines fit, and all the gaps, too."
+    },
+    {
+      "id": "dm49-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you prove that two networks are **different**?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Draw both of them again"
+        },
+        {
+          "id": "B",
+          "text": "Try one way to pair the dots"
+        },
+        {
+          "id": "C",
+          "text": "Rename the dots of one"
+        },
+        {
+          "id": "D",
+          "text": "Find a number that differs"
+        }
+      ],
+      "answer": "D",
+      "category": "DM49: Same network, other drawing",
+      "explanation": "For example the number of triangles. Names can't change it."
+    },
+    {
+      "id": "dm49-q3",
+      "type": "multiple-choice",
+      "prompt": "Two networks have the same list of degrees. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They may still be different"
+        },
+        {
+          "id": "B",
+          "text": "They're isomorphic for sure"
+        },
+        {
+          "id": "C",
+          "text": "They're different for sure"
+        },
+        {
+          "id": "D",
+          "text": "Both of them are connected"
+        }
+      ],
+      "answer": "A",
+      "category": "DM49: Same network, other drawing",
+      "explanation": "A ring with 6 dots and two triangles have the same degrees."
+    },
+    {
+      "id": "dm49-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the star with five points turn out to be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tree with 5 dots"
+        },
+        {
+          "id": "B",
+          "text": "A ring with 5 dots"
+        },
+        {
+          "id": "C",
+          "text": "Two separate triangles"
+        },
+        {
+          "id": "D",
+          "text": "A complete network"
+        }
+      ],
+      "answer": "B",
+      "category": "DM49: Same network, other drawing",
+      "explanation": "Walk along its lines, and you come through all five dots and back."
+    },
+    {
+      "id": "dm50-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`K_n`$ stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n`$ dots in a row"
+        },
+        {
+          "id": "B",
+          "text": "A ring with $`n`$ lines"
+        },
+        {
+          "id": "C",
+          "text": "A star with $`n`$ arms"
+        },
+        {
+          "id": "D",
+          "text": "$`n`$ dots that are all linked"
+        }
+      ],
+      "answer": "D",
+      "category": "DM50: Famous networks",
+      "explanation": "It's called the complete network."
+    },
+    {
+      "id": "dm50-q2",
+      "type": "multiple-choice",
+      "prompt": "When do two dots of the cube $`Q_n`$ have a line between them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If they have the same digits"
+        },
+        {
+          "id": "B",
+          "text": "If they differ in every digit"
+        },
+        {
+          "id": "C",
+          "text": "If their sum is $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "If they differ in one digit"
+        }
+      ],
+      "answer": "D",
+      "category": "DM50: Famous networks",
+      "explanation": "So each dot has the degree $`n`$, one for each place."
+    },
+    {
+      "id": "dm50-q3",
+      "type": "multiple-choice",
+      "prompt": "What's in the complement of a network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same dots, and the missing lines"
+        },
+        {
+          "id": "B",
+          "text": "The same lines, and other dots"
+        },
+        {
+          "id": "C",
+          "text": "Only the dots without a line"
+        },
+        {
+          "id": "D",
+          "text": "The same network with new names"
+        }
+      ],
+      "answer": "A",
+      "category": "DM50: Famous networks",
+      "explanation": "Together, the two networks have every possible line."
+    },
+    {
+      "id": "dm50-q4",
+      "type": "multiple-choice",
+      "prompt": "How many lines does the path $`P_{20}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "21"
+        },
+        {
+          "id": "C",
+          "text": "19"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "DM50: Famous networks",
+      "explanation": "The number stands for the dots, and there's one line less."
+    },
+    {
+      "id": "dm51-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a row of the adjacency matrix add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of dots"
+        },
+        {
+          "id": "B",
+          "text": "Always 1"
+        },
+        {
+          "id": "C",
+          "text": "The degree of its dot"
+        },
+        {
+          "id": "D",
+          "text": "The number of parts"
+        }
+      ],
+      "answer": "C",
+      "category": "DM51: Write it down",
+      "explanation": "There's a 1 for each neighbor."
+    },
+    {
+      "id": "dm51-q2",
+      "type": "multiple-choice",
+      "prompt": "A network has a million dots and few lines. How do you store it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a matrix with 0 and 1"
+        },
+        {
+          "id": "B",
+          "text": "As a drawing on a grid"
+        },
+        {
+          "id": "C",
+          "text": "As a list of all missing lines"
+        },
+        {
+          "id": "D",
+          "text": "As a list of neighbors"
+        }
+      ],
+      "answer": "D",
+      "category": "DM51: Write it down",
+      "explanation": "A matrix would have a million times a million entries, nearly all of them 0."
+    },
+    {
+      "id": "dm51-q3",
+      "type": "multiple-choice",
+      "prompt": "When is the adjacency matrix **not** symmetric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the lines have a direction"
+        },
+        {
+          "id": "B",
+          "text": "If a dot has no neighbors"
+        },
+        {
+          "id": "C",
+          "text": "If the network has a circle"
+        },
+        {
+          "id": "D",
+          "text": "If the degrees are different"
+        }
+      ],
+      "answer": "A",
+      "category": "DM51: Write it down",
+      "explanation": "Then a line from a to b doesn't mean that there's one from b to a."
+    },
+    {
+      "id": "dm51-q4",
+      "type": "multiple-choice",
+      "prompt": "Two matrices are different. Can they belong to the same network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, never"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if the dots are in another order"
+        },
+        {
+          "id": "C",
+          "text": "Only if both have the same diagonal"
+        },
+        {
+          "id": "D",
+          "text": "Only if the network has no lines"
+        }
+      ],
+      "answer": "B",
+      "category": "DM51: Write it down",
+      "explanation": "Swap two dots, and their rows and columns move with them."
+    },
+    {
+      "id": "dm52-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a bridge in a network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line between two dots of a circle"
+        },
+        {
+          "id": "B",
+          "text": "A line that holds two parts together"
+        },
+        {
+          "id": "C",
+          "text": "The longest line of all"
+        },
+        {
+          "id": "D",
+          "text": "A dot with exactly two lines"
+        }
+      ],
+      "answer": "B",
+      "category": "DM52: Can you get there?",
+      "explanation": "Without it, the network has one component more."
+    },
+    {
+      "id": "dm52-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a line **not** a bridge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it ends at a leaf"
+        },
+        {
+          "id": "B",
+          "text": "If it's the only line at a dot"
+        },
+        {
+          "id": "C",
+          "text": "If the network is a tree"
+        },
+        {
+          "id": "D",
+          "text": "If it's part of a circle"
+        }
+      ],
+      "answer": "D",
+      "category": "DM52: Can you get there?",
+      "explanation": "Then the rest of the circle is a way around it."
+    },
+    {
+      "id": "dm52-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`A^3`$ count, if $`A`$ is the adjacency matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Paths with 3 dots"
+        },
+        {
+          "id": "B",
+          "text": "Circles through 3 dots"
+        },
+        {
+          "id": "C",
+          "text": "Walks with 3 steps"
+        },
+        {
+          "id": "D",
+          "text": "Dots with 3 neighbors"
+        }
+      ],
+      "answer": "C",
+      "category": "DM52: Can you get there?",
+      "explanation": "A walk may come back to a dot or a line that it has used."
+    },
+    {
+      "id": "dm52-q4",
+      "type": "multiple-choice",
+      "prompt": "How many lines does it take at least to connect 30 dots?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "29"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "31"
+        }
+      ],
+      "answer": "B",
+      "category": "DM52: Can you get there?",
+      "explanation": "Each line makes at most one part less, from 30 down to 1."
+    },
+    {
+      "id": "dm53-q1",
+      "type": "multiple-choice",
+      "prompt": "What does ring 3 hold in a breadth-first search?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the dots with 3 neighbors"
+        },
+        {
+          "id": "B",
+          "text": "The first 3 dots you find"
+        },
+        {
+          "id": "C",
+          "text": "All the dots that are 3 steps away"
+        },
+        {
+          "id": "D",
+          "text": "All the dots up to 3 steps away"
+        }
+      ],
+      "answer": "C",
+      "category": "DM53: Ring by ring",
+      "explanation": "Everything nearer is in an earlier ring."
+    },
+    {
+      "id": "dm53-q2",
+      "type": "multiple-choice",
+      "prompt": "Which dot does BFS look at next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that was found last"
+        },
+        {
+          "id": "B",
+          "text": "The one with the most lines"
+        },
+        {
+          "id": "C",
+          "text": "Any dot in the network"
+        },
+        {
+          "id": "D",
+          "text": "The one that has waited the longest"
+        }
+      ],
+      "answer": "D",
+      "category": "DM53: Ring by ring",
+      "explanation": "The dots wait in a queue, like people in a shop."
+    },
+    {
+      "id": "dm53-q3",
+      "type": "multiple-choice",
+      "prompt": "The riddle with the goat becomes a network. What are its dots?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The situations"
+        },
+        {
+          "id": "B",
+          "text": "The animals"
+        },
+        {
+          "id": "C",
+          "text": "The crossings"
+        },
+        {
+          "id": "D",
+          "text": "The two sides of the river"
+        }
+      ],
+      "answer": "A",
+      "category": "DM53: Ring by ring",
+      "explanation": "A line joins two situations if one crossing turns one into the other."
+    },
+    {
+      "id": "dm53-q4",
+      "type": "multiple-choice",
+      "prompt": "When is the way that BFS finds maybe not the best one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the network has many circles"
+        },
+        {
+          "id": "B",
+          "text": "If the lines have different lengths"
+        },
+        {
+          "id": "C",
+          "text": "If there are several best ways"
+        },
+        {
+          "id": "D",
+          "text": "If the start has only one line"
+        }
+      ],
+      "answer": "B",
+      "category": "DM53: Ring by ring",
+      "explanation": "BFS only counts steps."
+    },
+    {
+      "id": "dm54-q1",
+      "type": "multiple-choice",
+      "prompt": "When does a connected network have an Euler circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If every degree is odd"
+        },
+        {
+          "id": "B",
+          "text": "If every degree is even"
+        },
+        {
+          "id": "C",
+          "text": "If it has as many lines as dots"
+        },
+        {
+          "id": "D",
+          "text": "If exactly two degrees are odd"
+        }
+      ],
+      "answer": "B",
+      "category": "DM54: Every bridge once",
+      "explanation": "Each visit uses up two lines, one in and one out."
+    },
+    {
+      "id": "dm54-q2",
+      "type": "multiple-choice",
+      "prompt": "Exactly two dots have an odd degree. Where do you start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At any dot with an even degree"
+        },
+        {
+          "id": "B",
+          "text": "At the dot with the most lines"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't matter"
+        },
+        {
+          "id": "D",
+          "text": "At one of the two"
+        }
+      ],
+      "answer": "D",
+      "category": "DM54: Every bridge once",
+      "explanation": "The other one is where you end."
+    },
+    {
+      "id": "dm54-q3",
+      "type": "multiple-choice",
+      "prompt": "Why was there no walk over the seven bridges of Königsberg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Seven is an odd number"
+        },
+        {
+          "id": "B",
+          "text": "One bridge led to nowhere"
+        },
+        {
+          "id": "C",
+          "text": "All four parts had an odd number"
+        },
+        {
+          "id": "D",
+          "text": "The river had two arms"
+        }
+      ],
+      "answer": "C",
+      "category": "DM54: Every bridge once",
+      "explanation": "Only the start and the end may be odd."
+    },
+    {
+      "id": "dm54-q4",
+      "type": "multiple-choice",
+      "prompt": "How many lines repair a network with 8 odd dots, so that it has an Euler circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "C",
+      "category": "DM54: Every bridge once",
+      "explanation": "Each new line makes two odd dots even."
+    },
+    {
+      "id": "dm55-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Hamilton circle use exactly once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every line"
+        },
+        {
+          "id": "B",
+          "text": "Every line and every dot"
+        },
+        {
+          "id": "C",
+          "text": "Every dot"
+        },
+        {
+          "id": "D",
+          "text": "Every bridge"
+        }
+      ],
+      "answer": "C",
+      "category": "DM55: Every town once",
+      "explanation": "The one with every line is the Euler circle."
+    },
+    {
+      "id": "dm55-q2",
+      "type": "multiple-choice",
+      "prompt": "What's special about NP problems?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have no solution at all"
+        },
+        {
+          "id": "B",
+          "text": "A solution is easy to check"
+        },
+        {
+          "id": "C",
+          "text": "They're quick to solve"
+        },
+        {
+          "id": "D",
+          "text": "Only a computer can state them"
+        }
+      ],
+      "answer": "B",
+      "category": "DM55: Every town once",
+      "explanation": "Whether you can always **find** one quickly is an open question."
+    },
+    {
+      "id": "dm55-q3",
+      "type": "multiple-choice",
+      "prompt": "What does \"greedy\" mean for a method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes what looks best right now"
+        },
+        {
+          "id": "B",
+          "text": "It tries all the possible ways"
+        },
+        {
+          "id": "C",
+          "text": "It uses as much memory as it can"
+        },
+        {
+          "id": "D",
+          "text": "It never stops with a result"
+        }
+      ],
+      "answer": "A",
+      "category": "DM55: Every town once",
+      "explanation": "For round trips, that can lead to a long way home."
+    },
+    {
+      "id": "dm55-q4",
+      "type": "multiple-choice",
+      "prompt": "Which network has no Hamilton circle for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One in which all the dots are linked"
+        },
+        {
+          "id": "B",
+          "text": "One in which a dot has just one line"
+        },
+        {
+          "id": "C",
+          "text": "A ring with an odd number of dots"
+        },
+        {
+          "id": "D",
+          "text": "A cube with 8 dots"
+        }
+      ],
+      "answer": "B",
+      "category": "DM55: Every town once",
+      "explanation": "You'd have to leave that dot on the line you came on."
+    },
+    {
+      "id": "dm56-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A network without any bridges"
+        },
+        {
+          "id": "B",
+          "text": "Any network with a root"
+        },
+        {
+          "id": "C",
+          "text": "A connected network without circles"
+        },
+        {
+          "id": "D",
+          "text": "A network in which all degrees are 2"
+        }
+      ],
+      "answer": "C",
+      "category": "DM56: No way around",
+      "explanation": "So there's exactly one path between any two dots."
+    },
+    {
+      "id": "dm56-q2",
+      "type": "multiple-choice",
+      "prompt": "You add one line to a tree. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's exactly one circle"
+        },
+        {
+          "id": "B",
+          "text": "It falls apart"
+        },
+        {
+          "id": "C",
+          "text": "It's still a tree"
+        },
+        {
+          "id": "D",
+          "text": "There are at least two circles"
+        }
+      ],
+      "answer": "A",
+      "category": "DM56: No way around",
+      "explanation": "The path that was there before and the new line close it."
+    },
+    {
+      "id": "dm56-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a leaf?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A dot without any lines"
+        },
+        {
+          "id": "B",
+          "text": "The dot at the top"
+        },
+        {
+          "id": "C",
+          "text": "A dot with exactly one line"
+        },
+        {
+          "id": "D",
+          "text": "A line at the edge"
+        }
+      ],
+      "answer": "C",
+      "category": "DM56: No way around",
+      "explanation": "Every tree with at least two dots has some."
+    },
+    {
+      "id": "dm56-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Cayley's formula $`n^{n-2}`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lines of $`K_n`$"
+        },
+        {
+          "id": "B",
+          "text": "The spanning trees of $`K_n`$"
+        },
+        {
+          "id": "C",
+          "text": "The dots of a binary tree"
+        },
+        {
+          "id": "D",
+          "text": "The circles in a tree"
+        }
+      ],
+      "answer": "B",
+      "category": "DM56: No way around",
+      "explanation": "For 4 dots, that's 16."
+    },
+    {
+      "id": "dm57-q1",
+      "type": "multiple-choice",
+      "prompt": "When does Kruskal's method leave a line out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it isn't the cheapest one left"
+        },
+        {
+          "id": "B",
+          "text": "If it leads to a new dot"
+        },
+        {
+          "id": "C",
+          "text": "If another one costs the same"
+        },
+        {
+          "id": "D",
+          "text": "If it closes a circle"
+        }
+      ],
+      "answer": "D",
+      "category": "DM57: The cheapest net",
+      "explanation": "Its two ends are connected already."
+    },
+    {
+      "id": "dm57-q2",
+      "type": "multiple-choice",
+      "prompt": "In which order does Kruskal go through the lines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From expensive to cheap"
+        },
+        {
+          "id": "B",
+          "text": "From cheap to expensive"
+        },
+        {
+          "id": "C",
+          "text": "From the start to the end"
+        },
+        {
+          "id": "D",
+          "text": "In any order"
+        }
+      ],
+      "answer": "B",
+      "category": "DM57: The cheapest net",
+      "explanation": "So each line it takes is the cheapest one between two parts."
+    },
+    {
+      "id": "dm57-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Prim's method do in each step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It adds the cheapest line of all"
+        },
+        {
+          "id": "B",
+          "text": "It adds the cheapest line that leads out"
+        },
+        {
+          "id": "C",
+          "text": "It takes away the most expensive line"
+        },
+        {
+          "id": "D",
+          "text": "It joins the two smallest parts"
+        }
+      ],
+      "answer": "B",
+      "category": "DM57: The cheapest net",
+      "explanation": "The tree grows from one town."
+    },
+    {
+      "id": "dm57-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a minimum spanning tree **not** give you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A connection for every dot"
+        },
+        {
+          "id": "B",
+          "text": "The smallest sum of prices"
+        },
+        {
+          "id": "C",
+          "text": "The shortest way between two dots"
+        },
+        {
+          "id": "D",
+          "text": "A network without circles"
+        }
+      ],
+      "answer": "C",
+      "category": "DM57: The cheapest net",
+      "explanation": "In the tree, two towns next to each other may be a long way apart."
+    },
+    {
+      "id": "dm58-q1",
+      "type": "multiple-choice",
+      "prompt": "Which dot does Dijkstra's method settle next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that was seen first"
+        },
+        {
+          "id": "B",
+          "text": "The nearest one that's open"
+        },
+        {
+          "id": "C",
+          "text": "The one that's nearest to the goal"
+        },
+        {
+          "id": "D",
+          "text": "The one with the shortest line"
+        }
+      ],
+      "answer": "B",
+      "category": "DM58: The shortest way",
+      "explanation": "Nothing that's still open can lead to a shorter way there."
+    },
+    {
+      "id": "dm58-q2",
+      "type": "multiple-choice",
+      "prompt": "When can you **not** trust Dijkstra's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If two lines have the same length"
+        },
+        {
+          "id": "B",
+          "text": "If the network has circles"
+        },
+        {
+          "id": "C",
+          "text": "If a line has a negative length"
+        },
+        {
+          "id": "D",
+          "text": "If the lengths are fractions"
+        }
+      ],
+      "answer": "C",
+      "category": "DM58: The shortest way",
+      "explanation": "Then a way can get shorter by going on."
+    },
+    {
+      "id": "dm58-q3",
+      "type": "multiple-choice",
+      "prompt": "A dot is open and has the distance 9. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shortest way is 9 long"
+        },
+        {
+          "id": "B",
+          "text": "It's 9 steps away"
+        },
+        {
+          "id": "C",
+          "text": "The best way so far is 9 long"
+        },
+        {
+          "id": "D",
+          "text": "It gets settled at step 9"
+        }
+      ],
+      "answer": "C",
+      "category": "DM58: The shortest way",
+      "explanation": "It may still get better, until it's settled."
+    },
+    {
+      "id": "dm58-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Dijkstra's method turn into if every length is 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kruskal's method"
+        },
+        {
+          "id": "B",
+          "text": "Breadth-first search"
+        },
+        {
+          "id": "C",
+          "text": "An Euler circle"
+        },
+        {
+          "id": "D",
+          "text": "A maximum flow"
+        }
+      ],
+      "answer": "B",
+      "category": "DM58: The shortest way",
+      "explanation": "The nearest dots are settled ring by ring."
+    },
+    {
+      "id": "dm59-q1",
+      "type": "multiple-choice",
+      "prompt": "Which circles does a bipartite network never have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Circles with an even length"
+        },
+        {
+          "id": "B",
+          "text": "Circles with more than 4 dots"
+        },
+        {
+          "id": "C",
+          "text": "Circles with an odd length"
+        },
+        {
+          "id": "D",
+          "text": "Any circles at all"
+        }
+      ],
+      "answer": "C",
+      "category": "DM59: Two teams",
+      "explanation": "On a circle, the team changes at each step, and in the end it has to fit."
+    },
+    {
+      "id": "dm59-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the two teams?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try all the ways to split the dots"
+        },
+        {
+          "id": "B",
+          "text": "Start anywhere, and neighbors change teams"
+        },
+        {
+          "id": "C",
+          "text": "Put the dots with the most lines first"
+        },
+        {
+          "id": "D",
+          "text": "Sort the dots by their degree"
+        }
+      ],
+      "answer": "B",
+      "category": "DM59: Two teams",
+      "explanation": "After the first dot, there's never a choice."
+    },
+    {
+      "id": "dm59-q3",
+      "type": "multiple-choice",
+      "prompt": "Which network is always bipartite?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A complete network"
+        },
+        {
+          "id": "B",
+          "text": "A tree"
+        },
+        {
+          "id": "C",
+          "text": "A ring"
+        },
+        {
+          "id": "D",
+          "text": "A triangle with a tail"
+        }
+      ],
+      "answer": "B",
+      "category": "DM59: Two teams",
+      "explanation": "It has no circles, so it has no odd ones."
+    },
+    {
+      "id": "dm59-q4",
+      "type": "multiple-choice",
+      "prompt": "A knight starts on a white square. Where is it after 9 moves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a white square"
+        },
+        {
+          "id": "B",
+          "text": "On a black square"
+        },
+        {
+          "id": "C",
+          "text": "Back at the start"
+        },
+        {
+          "id": "D",
+          "text": "It can be on either color"
+        }
+      ],
+      "answer": "B",
+      "category": "DM59: Two teams",
+      "explanation": "Each move changes the color, and 9 is odd."
+    },
+    {
+      "id": "dm60-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the chromatic number of a network?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of colors that greedy uses"
+        },
+        {
+          "id": "B",
+          "text": "The largest degree"
+        },
+        {
+          "id": "C",
+          "text": "The smallest number of colors that works"
+        },
+        {
+          "id": "D",
+          "text": "The number of dots of each color"
+        }
+      ],
+      "answer": "C",
+      "category": "DM60: How many colors?",
+      "explanation": "No line may join two dots of the same color."
+    },
+    {
+      "id": "dm60-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show that 4 colors are really needed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Show a coloring with 4 colors"
+        },
+        {
+          "id": "B",
+          "text": "Find a dot with 4 neighbors"
+        },
+        {
+          "id": "C",
+          "text": "Find 4 dots that are all linked"
+        },
+        {
+          "id": "D",
+          "text": "Try one plan with 3 colors"
+        }
+      ],
+      "answer": "C",
+      "category": "DM60: How many colors?",
+      "explanation": "A coloring only shows that 4 are **enough**."
+    },
+    {
+      "id": "dm60-q3",
+      "type": "multiple-choice",
+      "prompt": "The largest degree is 6. How many colors are always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "C",
+      "category": "DM60: How many colors?",
+      "explanation": "At most 6 colors are taken around a dot, so one of 7 is free."
+    },
+    {
+      "id": "dm60-q4",
+      "type": "multiple-choice",
+      "prompt": "What was new about the proof of the four color theorem in 1976?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A computer checked the cases"
+        },
+        {
+          "id": "B",
+          "text": "It was only one page long"
+        },
+        {
+          "id": "C",
+          "text": "It used no networks"
+        },
+        {
+          "id": "D",
+          "text": "A student found it by accident"
+        }
+      ],
+      "answer": "A",
+      "category": "DM60: How many colors?",
+      "explanation": "There were 1834 of them."
+    },
+    {
+      "id": "dm61-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's formula say for a connected drawing without crossings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`V + E + F = 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`V - E + F = 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`V - E - F = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`V + E - F = 2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM61: Without crossings",
+      "explanation": "The face outside counts, too."
+    },
+    {
+      "id": "dm61-q2",
+      "type": "multiple-choice",
+      "prompt": "A drawing of a network has a crossing. Is the network planar?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, one crossing is enough to say so"
+        },
+        {
+          "id": "B",
+          "text": "Maybe, another drawing may have none"
+        },
+        {
+          "id": "C",
+          "text": "Yes, every network is planar"
+        },
+        {
+          "id": "D",
+          "text": "Only if it has a triangle"
+        }
+      ],
+      "answer": "B",
+      "category": "DM61: Without crossings",
+      "explanation": "It counts if there's any drawing without crossings."
+    },
+    {
+      "id": "dm61-q3",
+      "type": "multiple-choice",
+      "prompt": "Which two networks are the only obstacles, by Kuratowski?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`K_4`$ and $`K_{2,3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`C_5`$ and $`C_3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`K_3`$ and $`K_{2,2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`K_5`$ and $`K_{3,3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM61: Without crossings",
+      "explanation": "One of them is hidden in every network that isn't planar."
+    },
+    {
+      "id": "dm61-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't three houses get water, gas and power without a crossing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 lines are more than $`3 \\cdot 6 - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "6 dots are always too many"
+        },
+        {
+          "id": "C",
+          "text": "9 lines are more than $`2 \\cdot 6 - 4`$"
+        },
+        {
+          "id": "D",
+          "text": "An odd number of lines has to cross"
+        }
+      ],
+      "answer": "C",
+      "category": "DM61: Without crossings",
+      "explanation": "Two-sided networks have no triangles, so each face has at least 4 lines."
+    },
+    {
+      "id": "dm62-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a matching?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dots that share no lines"
+        },
+        {
+          "id": "B",
+          "text": "Two networks that are the same"
+        },
+        {
+          "id": "C",
+          "text": "Lines that share no dots"
+        },
+        {
+          "id": "D",
+          "text": "A way through all the dots"
+        }
+      ],
+      "answer": "C",
+      "category": "DM62: Everybody gets a partner",
+      "explanation": "So everybody has at most one partner."
+    },
+    {
+      "id": "dm62-q2",
+      "type": "multiple-choice",
+      "prompt": "You swap the lines on an augmenting path. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One pair more"
+        },
+        {
+          "id": "B",
+          "text": "One pair less"
+        },
+        {
+          "id": "C",
+          "text": "The same number of pairs"
+        },
+        {
+          "id": "D",
+          "text": "Twice as many pairs"
+        }
+      ],
+      "answer": "A",
+      "category": "DM62: Everybody gets a partner",
+      "explanation": "It starts and ends with a free line, so there's one more of these."
+    },
+    {
+      "id": "dm62-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Hall's theorem say about someone who has to stay alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone has too many possible partners"
+        },
+        {
+          "id": "B",
+          "text": "A group has too few possible partners"
+        },
+        {
+          "id": "C",
+          "text": "The method started at the wrong place"
+        },
+        {
+          "id": "D",
+          "text": "There are more lines than dots"
+        }
+      ],
+      "answer": "B",
+      "category": "DM62: Everybody gets a partner",
+      "explanation": "It's the only reason why it can fail."
+    },
+    {
+      "id": "dm62-q4",
+      "type": "multiple-choice",
+      "prompt": "What makes a pairing **stable**?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everybody gets their first choice"
+        },
+        {
+          "id": "B",
+          "text": "Nobody has more than one line"
+        },
+        {
+          "id": "C",
+          "text": "It has the most pairs of all"
+        },
+        {
+          "id": "D",
+          "text": "No two would rather leave for each other"
+        }
+      ],
+      "answer": "D",
+      "category": "DM62: Everybody gets a partner",
+      "explanation": "Gale and Shapley found a method for that."
+    },
+    {
+      "id": "dm63-q1",
+      "type": "multiple-choice",
+      "prompt": "How much can you send along one way through the pipes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As much as the first pipe allows"
+        },
+        {
+          "id": "B",
+          "text": "The sum of all the limits"
+        },
+        {
+          "id": "C",
+          "text": "The average of the limits"
+        },
+        {
+          "id": "D",
+          "text": "As much as the narrowest pipe allows"
+        }
+      ],
+      "answer": "D",
+      "category": "DM63: As much as fits",
+      "explanation": "On every pipe, there has to be room for it."
+    },
+    {
+      "id": "dm63-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you know that a flow can't get any larger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the pipes are full"
+        },
+        {
+          "id": "B",
+          "text": "You've tried several ways"
+        },
+        {
+          "id": "C",
+          "text": "Every dot has a full pipe"
+        },
+        {
+          "id": "D",
+          "text": "There's a cut of the same size"
+        }
+      ],
+      "answer": "D",
+      "category": "DM63: As much as fits",
+      "explanation": "Everything has to get across the cut."
+    },
+    {
+      "id": "dm63-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean to send something **back** through a pipe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You turn the pipe around for good"
+        },
+        {
+          "id": "B",
+          "text": "You raise its limit"
+        },
+        {
+          "id": "C",
+          "text": "You send it back to the source"
+        },
+        {
+          "id": "D",
+          "text": "You send less through it than before"
+        }
+      ],
+      "answer": "D",
+      "category": "DM63: As much as fits",
+      "explanation": "What you take away goes another way, just like a swap in a matching."
+    },
+    {
+      "id": "dm63-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you turn a matching into a flow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give every line the limit 0"
+        },
+        {
+          "id": "B",
+          "text": "Double all the dots"
+        },
+        {
+          "id": "C",
+          "text": "Leave out the source"
+        },
+        {
+          "id": "D",
+          "text": "Give every line the limit 1"
+        }
+      ],
+      "answer": "D",
+      "category": "DM63: As much as fits",
+      "explanation": "With a source and a sink, each person and each job is used at most once."
     }
   ]
 }
