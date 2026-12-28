@@ -159,8 +159,8 @@ class Parser {
     }
   }
 
-  name(word) {
-    if (this.names.has(word)) return ['fn', word];
+  name(word, called = false) {
+    if (this.names.has(word) && (called || word.length !== 2)) return ['fn', word]; // qr and lu are tools in front of a bracket, and letters elsewhere
     let low = word.toLowerCase();
     low = own(ALIASES, low) ?? low;
     if (FUNCTIONS.includes(low)) return ['fn', low];
@@ -170,18 +170,19 @@ class Parser {
   }
 
   word(word, sub, pos, space) {
-    const whole = sub ? null : this.name(word);
-    if (whole) {
-      this.toks.push([...whole, pos, space]);
-      return;
-    }
     const after = this.text
       .slice(pos)
       .replace(/^ +/, '')
       .slice(word.length + sub.length)
       .replace(/^ +/, '');
+    const called = after[0] === '(';
+    const whole = sub ? null : this.name(word, called);
+    if (whole) {
+      this.toks.push([...whole, pos, space]);
+      return;
+    }
     const root = /^..?(?:sqrt|cbrt)$/.test(word); // isqrt(3) is i*sqrt(3)
-    if (this.names.size && word.length > 2 && !root && after[0] === '(' && !sub) {
+    if (this.names.size && word.length > 2 && !root && called && !sub) {
       let known = false;
       for (let n = word.length; n > 1; n -= 1) known = known || Boolean(this.name(word.slice(0, n)));
       if (!known) {

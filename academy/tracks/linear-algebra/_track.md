@@ -4,7 +4,7 @@ summary: "Lists of numbers that you can add and stretch, and machines that turn 
 project: recipes, traffic, movie tastes, and pictures that move
 school: Mathematics
 order: 107
-decks: [vectors-and-combinations, matrices-as-machines, spaces-and-bases]
+decks: [vectors-and-combinations, matrices-as-machines, spaces-and-bases, lengths-and-right-angles]
 quiz: linear-algebra-quiz
 tags: [linear-algebra]
 ---
@@ -19,7 +19,7 @@ As before, each lesson has one new idea and uses only what came before it. Most 
 - **[Algebra from the ground up](/tracks/algebra)**: solving two equations with two letters.
 - From [Trigonometry](/tracks/trigonometry), arrows and the dot product, and from [Precalculus](/tracks/precalculus), systems as tables. Lessons that use them link to the place, and repeat the most important things.
 
-You don't need calculus. Only LA43 is about derivatives, and you can leave it for later.
+You don't need calculus. Only LA43 is about derivatives, and LA60 and LA61 use integrals. You can leave these three for later.
 
 ## How to use it
 
@@ -31,7 +31,9 @@ A matrix is a list of rows, such as `[[1, 2], [3, 4]]`. `use` lets it work on a 
 
 `nullspace`, `colspace` and `rowspace` show what a matrix loses, what it can make and what it looks at. `basis` keeps the vectors that you need, `coords` measures along your own directions, and `inbasis` translates a machine.
 
-After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations), [Endless matrix machines](/decks/generate:matrix-machines) and [Endless spaces and bases](/decks/generate:spaces-and-bases) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations), [Matrices as machines](/decks/matrices-as-machines) and [Spaces and bases](/decks/spaces-and-bases) you type your answers.
+`onto` finds the nearest point of a span, `straighten` gives a basis right angles, and `qr` does the same for the columns of a matrix. If a system has no exact answer, `leastsquares` finds the best one, and if it has many, `shortest` finds the shortest. `polyfit` fits a line or a curve to points.
+
+After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations), [Endless matrix machines](/decks/generate:matrix-machines), [Endless spaces and bases](/decks/generate:spaces-and-bases) and [Endless lengths and right angles](/decks/generate:lengths-and-right-angles) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations), [Matrices as machines](/decks/matrices-as-machines), [Spaces and bases](/decks/spaces-and-bases) and [Lengths and right angles](/decks/lengths-and-right-angles) you type your answers.
 
 ## The path
 
@@ -97,3 +99,24 @@ After each lesson, take its quiz. [Endless vector combinations](/decks/generate:
 | LA45 | Three numbers decide a whole magic square |
 | LA46 | The code word gets lost, and the mistake is left |
 | LA47 | A low rank means a short recipe |
+
+### Unit 4: Lengths and right angles
+
+| Lesson | The new idea |
+|---|---|
+| LA48 | With right angles, a dot product finds each coordinate alone |
+| LA49 | The nearest point on a line is the shadow |
+| LA50 | In a plane, add the shadows on perpendicular directions |
+| LA51 | Take away what the vectors before already cover |
+| LA52 | The transpose undoes a machine that keeps lengths |
+| LA53 | Any matrix is a straight one times a triangle |
+| LA54 | The gap of the best answer is perpendicular to every column |
+| LA55 | The best line is the shadow of the heights |
+| LA56 | Any mix of known columns can be fitted |
+| LA57 | A projection does nothing the second time |
+| LA58 | The shortest solution has no part in the nullspace |
+| LA59 | A mirror clears a column and never makes an error larger |
+| LA60 | An integral is a dot product of functions |
+| LA61 | Waves are perpendicular, so each one can be found alone |
+| LA62 | In a good basis, most of a picture is nearly 0 |
+| LA63 | Distances turn into a linear system |

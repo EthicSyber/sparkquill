@@ -1450,13 +1450,94 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "onto",
+    "call": "onto(vector, vectors)",
+    "topic": "Linear algebra",
+    "about": "The nearest point to a vector in the span of others.",
+    "example": "onto([1, 2, 6], [[1, 1, 0], [0, 1, 1]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "perp",
+    "call": "perp(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "Everything that's perpendicular to all of them.",
+    "example": "perp([1, 1, 0], [0, 1, 1])",
+    "least": 1,
+    "most": 11
+  },
+  {
+    "name": "straighten",
+    "call": "straighten(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "A basis with right angles that spans the same, without roots.",
+    "example": "straighten([1, 1, 0], [0, 1, 1])",
+    "least": 1,
+    "most": 11
+  },
+  {
     "name": "orthonormal",
-    "call": "orthonormal(vectors)",
+    "call": "orthonormal(vector, ...)",
     "topic": "Linear algebra",
     "about": "Perpendicular unit vectors that span the same space.",
-    "example": "orthonormal([[1, 1], [1, 0]])",
+    "example": "orthonormal([1, 1], [1, 0])",
+    "least": 1,
+    "most": 11
+  },
+  {
+    "name": "projector",
+    "call": "projector(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "The matrix that drops everything straight onto a span.",
+    "example": "projector([1, 0, 1], [0, 1, 0])",
+    "least": 1,
+    "most": 11
+  },
+  {
+    "name": "flip",
+    "call": "flip(vector)",
+    "topic": "Linear algebra",
+    "about": "The matrix that mirrors in the plane perpendicular to a vector.",
+    "example": "flip([1, 1, 1])",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "qr",
+    "call": "qr(matrix)",
+    "topic": "Linear algebra",
+    "about": "A matrix as perpendicular columns of length 1, times a triangle.",
+    "example": "qr([[3, 1], [4, 3]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "leastsquares",
+    "call": "leastsquares(matrix, vector)",
+    "topic": "Linear algebra",
+    "about": "The best answer to a system that may have no exact one.",
+    "example": "leastsquares([[1, 0], [1, 1], [1, 2]], [1, 2, 4])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "shortest",
+    "call": "shortest(matrix, vector)",
+    "topic": "Linear algebra",
+    "about": "The shortest of all the best answers.",
+    "example": "shortest([[1, 2, 2]], [9])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "polyfit",
+    "call": "polyfit(degree, point, ...)",
+    "topic": "Linear algebra",
+    "about": "The polynomial that comes closest to the points.",
+    "example": "polyfit(1, [0, 1], [1, 2], [2, 4])",
+    "least": 2,
+    "most": 12
   },
   {
     "name": "summary",

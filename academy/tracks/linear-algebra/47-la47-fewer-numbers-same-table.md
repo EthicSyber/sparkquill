@@ -100,4 +100,4 @@ But taste isn't completely wild. If somebody likes science fiction and doesn't m
 
 ## Checkpoint
 
-That's unit 3. You know now what a machine loses and what it reaches, you can count directions, and you can choose your own. The [practice deck](/decks/spaces-and-bases) has more problems. Most of your bases were tilted so far. In the next unit, you'll make them stand at right angles, and then you can find the best answer to a system that has no exact one.
+That's unit 3. You know now what a machine loses and what it reaches, you can count directions, and you can choose your own. The [practice deck](/decks/spaces-and-bases) has more problems. Most of your bases were tilted so far. In the next unit, you'll make them stand at right angles, and then you can find the best answer to a system that has no exact one. It starts with [LA48](/tracks/linear-algebra/la48-streets-at-right-angles).

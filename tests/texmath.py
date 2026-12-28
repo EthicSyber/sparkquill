@@ -73,8 +73,12 @@ def _pairs(a, b, change):
 def _times(a, b, sign: str):
     if sign == r"\cdot" and isinstance(a, tuple) and isinstance(b, tuple) and isinstance(a, Grid) != isinstance(b, Grid):  # A times x, dot p
         a, b = (tuple(x for x, in v) if isinstance(v, Grid) else v for v in (a, b))
+    elif sign == r"\cdot" and all(isinstance(v, Grid) and len(v) > 1 == len(v[0]) for v in (a, b)):  # A times x, dot A times y
+        a, b = (tuple(x for x, in v) for v in (a, b))
     if isinstance(a, Grid) and isinstance(b, tuple):
         return a.times(b)
+    if isinstance(b, Grid) and isinstance(a, tuple):  # a column times a row
+        return Grid((v,) for v in a).times(b)
     if isinstance(b, Grid):
         return Grid(tuple(a * v for v in r) for r in b)
     if isinstance(a, Grid):
@@ -137,9 +141,9 @@ class _Reader:
             elif self.next() == r"\circ":
                 self.take()
                 out = math.radians(out)
-            elif isinstance(out, Grid) and self.next() == "T":
+            elif isinstance(out, tuple) and self.next() == "T":
                 self.take()
-                out = Grid(zip(*out))
+                out = Grid(zip(*out)) if isinstance(out, Grid) else Grid([out])
             else:
                 n = self.atom()
                 out = out.power(n) if isinstance(out, Grid) else out ** n
@@ -185,7 +189,9 @@ class _Reader:
             self.bars = bars
             return out if m[0] == r"\btable" else out.det()
         if m[0] == r"\frac":
-            return self.braces() / self.braces()
+            above, below = self.braces(), self.braces()
+            below = below[0][0] if isinstance(below, Grid) and len(below) == len(below[0]) == 1 else below  # a row times a column
+            return _times(1 / below, above, "") if isinstance(above, tuple) else above / below
         if m[0] == r"\binom":
             above, below = self.braces(), round(self.braces())
             return math.prod(above - j for j in range(below)) / math.factorial(below)

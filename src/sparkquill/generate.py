@@ -77,6 +77,7 @@ TOPICS = (
     Topic("vector-combinations", "Endless vector combinations", "Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.", "math"),
     Topic("matrix-machines", "Endless matrix machines", "What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.", "math"),
     Topic("spaces-and-bases", "Endless spaces and bases", "What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.", "math"),
+    Topic("lengths-and-right-angles", "Endless lengths and right angles", "Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.", "math"),
 )
 
 
@@ -6608,6 +6609,405 @@ def _bas_rank_one(rng: Rng) -> Made:
     return _length(f"For which {_f('k')} does {_f(_grid_tex([[a, b, c], [k * a, k * b, 'k']]))} have the rank 1?", right, _without((-right, c, k, c + k, k * a + k * b), right), why)
 
 
+#: Three directions in space that are perpendicular to each other.
+SQUARE_CORNERS = (((1, 1, 0), (1, -1, 1), (1, -1, -2)), ((1, 1, 1), (1, -1, 0), (1, 1, -2)), ((2, 1, 2), (1, 2, -2), (2, -2, -1)), ((1, 0, 1), (0, 1, 0), (1, 0, -1)), ((1, 2, -1), (1, 0, 1), (1, -1, -1)),
+                  ((2, 1, 0), (1, -2, 1), (1, -2, -5)))
+#: Vectors whose length comes out even, with their length at the end.
+EVEN_LENGTHS = ((3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (1, 2, 2, 3), (2, 1, 2, 3), (2, 3, 6, 7), (6, 2, 3, 7), (1, 4, 8, 9), (4, 4, 7, 9))
+#: Directions in the plane with short numbers.
+SHORT_WAYS = ((1, 1), (2, 1), (1, 2), (3, 1), (1, 3), (2, 3), (3, 2), (1, -1), (2, -1), (1, -2), (3, -1))
+
+
+def _corner(rng: Rng) -> list[list[int]]:
+    """Three perpendicular directions, in any of three orders."""
+    k, vs = rng.int(0, 2), [list(v) for v in rng.pick(SQUARE_CORNERS)]
+    return vs[k:] + vs[:k]
+
+
+def _across_from(v) -> list[int]:
+    """The direction that's perpendicular to one in the plane."""
+    return [-v[1], v[0]]
+
+
+def _prp_angle(rng: Rng) -> Made:
+    u, v, s = _some_row(rng, 2, 6), _some_row(rng, 2, 6), rng.pick((-1, 1))
+    rest = _dot_of(u, v)
+    right = -s * rest
+    total = f"{'-' if s < 0 else ''}k{_tail(rest, '')} = 0"
+    why = f"The dot product has to be 0: {_f(total)}."
+    return _length(f"For which {_f('k')} are {_f(_places(['k', *u]))} and {_f(_places([s, *v]))} orthogonal?", right, _without((-right, u[0] * v[1] + u[1] * v[0], right + s, u[0] + v[0], u[0] * v[0]), right), why)
+
+
+def _prp_coords(rng: Rng) -> Made:
+    u = list(rng.pick(SHORT_WAYS))
+    v, right = _across_from(u), _some_row(rng, 2, 5)
+    goal, size = _mixed(right[0], u, right[1], v), _dot_of(u, u)
+    why = f"The two are perpendicular, so each coordinate is a dot product: {_f(f'{_over(_dot_of(goal, u), size)} = {right[0]}')} and {_f(f'{_over(_dot_of(goal, v), size)} = {right[1]}')}."
+    wrong = [right[::-1], [_dot_of(goal, u), _dot_of(goal, v)], [right[0], -right[1]], goal]
+    return _vector(f"What are the coordinates of {_f(_places(goal))} in the basis {_f(_places(u))} and {_f(_places(v))}?", right, _without_rows(wrong, right), why)
+
+
+def _prp_one(rng: Rng) -> Made:
+    vs, c, which = _corner(rng), _some_row(rng, 3, 4), rng.int(0, 2)
+    goal = _mixed(1, _mixed(c[0], vs[0], c[1], vs[1]), c[2], vs[2])
+    right, top, size = c[which], _dot_of(goal, vs[which]), _dot_of(vs[which], vs[which])
+    ask = f"{_f(_places(vs[0]))}, {_f(_places(vs[1]))} and {_f(_places(vs[2]))} are orthogonal. What's the **{('first', 'second', 'third')[which]}** coordinate of {_f(_places(goal))} in this basis?"
+    why = f"You only need this one vector. The dot products are {top} and {size}: {_f(f'{_over(top, size)} = {right}')}."
+    return _length(ask, right, _without((top, -right, c[(which + 1) % 3], c[(which + 2) % 3], size), right), why)
+
+
+def _prp_long(rng: Rng) -> Made:
+    *v, right = rng.pick(EVEN_LENGTHS)
+    letters = ("u", "v", "w")[:len(v)]
+    signs = [rng.pick((-1, 1)) for _ in v[1:]]
+    arrow = lambda k, name: f"{_in_front(k)}{chr(92)}vec{{{name}}}"  # noqa: E731
+    shown = arrow(v[0], "u") + "".join(f" {'-' if s < 0 else '+'} {arrow(k, name)}" for s, k, name in zip(signs, v[1:], letters[1:]))
+    names = [_f(f"{chr(92)}vec{{{name}}}") for name in letters]
+    squares = " + ".join(f"{k}^2" for k in v)
+    ask = f"{', '.join(names[:-1])} and {names[-1]} are orthonormal. How long is {_f(shown)}?"
+    return _length(ask, right, _without((sum(v), right * right, right + 1, max(v), right - 1), right), f"Right angles and the length 1, so Pythagoras is enough: {_f(f'{ROOT}{{{squares}}} = {right}')}.")
+
+
+def _prp_nearest(rng: Rng) -> Made:
+    a, t, s = list(rng.pick(SHORT_WAYS)), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3)
+    n = _across_from(a)
+    w, right, size = _mixed(t, a, s, n), _mixed(t, a, 0, a), _dot_of(a, a)
+    why = f"It's the shadow: {_f(f'{_over(t * size, size)} {DOT} {_places(a)} = {_places(right)}')}. What's left, {_f(_places(_mixed(s, n, 0, n)))}, is perpendicular to the line."
+    ask = f"Which point on the line through the origin along {_f(_places(a))} is nearest to {_f(_places(w))}?"
+    return _vector(ask, right, _without_rows([_mixed(s, n, 0, n), _mixed(t + 1, a, 0, a), _mixed(t - 1, a, 0, a), _mixed(t, a, -s, n)], right), why)
+
+
+def _prp_nearest_space(rng: Rng) -> Made:
+    a, n, _ = _corner(rng)
+    t, s = _nonzero(rng, -4, 4), _nonzero(rng, -3, 3)
+    w, right, size = _mixed(t, a, s, n), _mixed(t, a, 0, a), _dot_of(a, a)
+    why = f"The dot products are {t * size} and {size}, so it's {t} times {_f(_places(a))}."
+    ask = f"What's the shadow of {_f(_places(w))} on the line through the origin along {_f(_places(a))}?"
+    return _vector(ask, right, _without_rows([_mixed(s, n, 0, n), _mixed(t + 1, a, 0, a), _mixed(-t, a, 0, a), _mixed(t, a, -s, n)], right), why)
+
+
+def _prp_distance(rng: Rng) -> Made:
+    p, q, h = rng.pick(EVEN_LENGTHS[:5])
+    a = [p, q] if rng.int(0, 1) else [q, -p]
+    t, s = _nonzero(rng, -2, 2), _nonzero(rng, -3, 3)
+    n = _across_from(a)
+    w, right = _mixed(t, a, s, n), abs(s) * h
+    why = f"The nearest point is {_f(_places(_mixed(t, a, 0, a)))}, and what's left is {_f(_places(_mixed(s, n, 0, n)))} with the length {right}."
+    ask = f"How far is {_f(_places(w))} from the line through the origin along {_f(_places(a))}?"
+    return _length(ask, right, _without((abs(t) * h, h, right * h, abs(s), right + h), right), why)
+
+
+def _prp_beside(rng: Rng) -> Made:
+    a, start, t, s = list(rng.pick(SHORT_WAYS)), _some_row(rng, 2, 5), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    n = _across_from(a)
+    moved, shade = _mixed(t, a, s, n), _mixed(t, a, 0, a)
+    w, right = _mixed(1, start, 1, moved), _mixed(1, start, 1, shade)
+    why = f"Slide the line to the origin: {_f(_places(w))} becomes {_f(_places(moved))}, its shadow is {_f(_places(shade))}, and then slide back."
+    ask = f"Which point on the line through {_f(_places(start))} along {_f(_places(a))} is nearest to {_f(_places(w))}?"
+    return _vector(ask, right, _without_rows([shade, _mixed(1, start, t + 1, a), _mixed(1, start, -t, a), _mixed(1, start, s, n)], right), why)
+
+
+def _prp_plane(rng: Rng) -> Made:
+    u, v, n = _corner(rng)
+    c, s = _some_row(rng, 2, 3), _nonzero(rng, -3, 3)
+    right = _mixed(c[0], u, c[1], v)
+    w = _mixed(1, right, s, n)
+    why = f"{_f(_places(u))} and {_f(_places(v))} are perpendicular, so add the two shadows: {_f(f'{c[0]} {DOT} {_places(u)} {_plus(c[1], _places(v))} = {_places(right)}')}."
+    ask = f"Which point in the span of {_f(_places(u))} and {_f(_places(v))} is nearest to {_f(_places(w))}?"
+    return _vector(ask, right, _without_rows([_mixed(c[0], u, 0, v), _mixed(0, u, c[1], v), _mixed(s, n, 0, n), _mixed(1, right, -s, n)], right), why)
+
+
+def _prp_from_plane(rng: Rng) -> Made:
+    u, v, n = _corner(rng)
+    if n[0] < 0:
+        n = _mixed(-1, n, 0, n)
+    c, s = _some_row(rng, 2, 2), _nonzero(rng, -3, 3)
+    right = _mixed(c[0], u, c[1], v)
+    w = _mixed(1, right, s, n)
+    shown = [f"{_in_front(n[0])}x"] if n[0] else []
+    for k, name in ((n[1], "y"), (n[2], "z")):
+        if k:
+            shown.append(_tail(k, name) if shown else f"{'-' if k < 0 else ''}{_in_front(abs(k))}{name}")
+    why = f"{_f(_places(n))} is perpendicular to the plane. The shadow on it is {_f(_places(_mixed(s, n, 0, n)))}, so take that away."
+    ask = f"Which point of the plane {_f(''.join(shown) + ' = 0')} is nearest to {_f(_places(w))}?"
+    return _vector(ask, right, _without_rows([_mixed(s, n, 0, n), _mixed(1, right, 2 * s, n), _mixed(1, right, -s, n), _mixed(-1, right, 0, n)], right), why)
+
+
+def _prp_left(rng: Rng) -> Made:
+    u, n, _ = _corner(rng)
+    t, s = _nonzero(rng, -3, 3), _nonzero(rng, -2, 2)
+    w, right, size = _mixed(t, u, s, n), _mixed(s, n, 0, n), _dot_of(u, u)
+    why = f"The shadow is {_f(f'{_over(t * size, size)} {DOT} {_places(u)} = {_places(_mixed(t, u, 0, u))}')}. Take it away from {_f(_places(w))}."
+    ask = f"You straighten {_f(_places(u))} and {_f(_places(w))}, in this order. What's left of the second vector?"
+    return _vector(ask, right, _without_rows([_mixed(t, u, 0, u), _mixed(1, w, -1, u), _mixed(1, w, t, u), _mixed(-1, right, 0, u)], right), why)
+
+
+def _prp_third(rng: Rng) -> Made:
+    u, v, n = _corner(rng)
+    k, c, s = rng.pick((-1, 1, 2)), _some_row(rng, 2, 2), _nonzero(rng, -2, 2)
+    second, right = _mixed(1, v, k, u), _mixed(s, n, 0, n)
+    w = _mixed(1, _mixed(c[0], u, c[1], v), s, n)
+    why = f"The second one becomes {_f(_places(v))}. From the third one, take away {_f(f'{c[0]} {DOT} {_places(u)}')} and {_f(f'{c[1]} {DOT} {_places(v)}')}."
+    ask = f"You straighten {_f(_places(u))}, {_f(_places(second))} and {_f(_places(w))}, in this order, without changing any lengths to 1. What does the **third** one become?"
+    return _vector(ask, right, _without_rows([v, _mixed(1, w, -c[0], u), _mixed(1, w, -c[1], v), _mixed(-1, right, 0, u)], right), why)
+
+
+def _whole_over(rng: Rng) -> tuple[list[list[int]], int, int]:
+    """A turn or a mirror with fractions: the numbers above, the number below, and 1 or -1 for the determinant."""
+    p, q, h = rng.pick(EVEN_LENGTHS[:5])
+    q, s = q * rng.pick((-1, 1)), rng.pick((-1, 1))
+    return [[p, -s * q], [q, s * p]], h, s
+
+
+def _prp_missing(rng: Rng) -> Made:
+    m, h, _ = _whole_over(rng)
+    right = m[0][1]
+    shown = [[m[0][0], "k"], m[1]]
+    total = f"{m[0][0]}k{_tail(m[1][0] * m[1][1], '')} = 0"
+    why = f"The columns have to be perpendicular: {_f(total)}."
+    return _length(f"For which {_f('k')} does {_f(_over(1, h) + ' ' + _grid_tex(shown))} keep all lengths?", right, _without((-right, m[0][0], m[1][1], -m[0][0], h), right), why)
+
+
+def _prp_undo(rng: Rng) -> Made:
+    m, h, _ = _whole_over(rng)
+    right = _flipped(m)
+    ask = f"The inverse of {_f(_over(1, h) + ' ' + _grid_tex(m))} is {_f(_over(1, h))} times a matrix. Which one?"
+    wrong = [m, [[-p for p in r] for r in right], [m[1], m[0]], [[m[1][1], m[0][1]], [m[1][0], m[0][0]]]]
+    return _tables(ask, right, wrong, "The columns are orthonormal, so the transpose is the inverse: swap rows and columns.")
+
+
+def _prp_keeps(rng: Rng) -> Made:
+    *v, h = rng.pick(EVEN_LENGTHS)
+    v = [rng.pick((-1, 1)) * p for p in v]
+    start = f"{_f('Q')} has orthonormal columns and as many rows."
+    if rng.int(0, 1):
+        ask, right, why = f"{start} How long is {_f(f'Q {_places(v)}')}?", h, f"It keeps lengths: {_f(f'{ROOT}{{{_dot_of(v, v)}}} = {h}')}."
+        near = (h * h, sum(map(abs, v)), h + 1, 1, 0)
+    else:
+        w = _some_row(rng, len(v), 5)
+        right = _dot_of(v, w)
+        ask = f"{start} What's the dot product of {_f(f'Q {_places(v)}')} and {_f(f'Q {_places(w)}')}?"
+        why, near = f"It keeps dot products, so work it out without {_f('Q')}: {right}.", (0, -right, right + h, h, 1)
+    return _length(ask, right, _without(near, right), why)
+
+
+def _prp_triangle(rng: Rng) -> Made:
+    p, q, h = rng.pick(EVEN_LENGTHS[:2])
+    a, b, c = rng.int(1, 3), _nonzero(rng, -3, 3), rng.int(1, 3)
+    m = [[p * a, p * b - q * c], [q * a, q * b + p * c]]
+    right = [[h * a, h * b], [0, h * c]]
+    why = f"The first column has the length {h * a}. The second one has the dot product {h * b} with the first direction, and what's left of it has the length {h * c}."
+    ask = f"Write {_f(_grid_tex(m))} as {_f('QR')}, with orthonormal columns in {_f('Q')} and positive numbers on the diagonal of the triangle {_f('R')}. What's {_f('R')}?"
+    return _tables(ask, right, [[[h * a, 0], [h * b, h * c]], [[p, -q], [q, p]], [[h * a, h * b], [0, 1]], [[a, b], [0, c]]], why)
+
+
+def _prp_solve(rng: Rng) -> Made:
+    a, b, c, right = rng.int(1, 5), _nonzero(rng, -5, 5), rng.int(2, 5), _some_row(rng, 2, 6)
+    x, y = right
+    goal = [a * x + b * y, c * y]
+    ask = f"{_f('A = QR')} with {_f(f'R = {_grid_tex([[a, b], [0, c]])}')} and {_f(f'Q^T{chr(92)}vec{{b}} = {_places(goal)}')}. What's the solution of {_f(f'A{chr(92)}vec{{x}} = {chr(92)}vec{{b}}')}?"
+    first = f"{_in_front(a)}x_1{_tail(b * y, '')} = {goal[0]}"
+    why = f"Solve {_f(f'R{chr(92)}vec{{x}} = Q^T{chr(92)}vec{{b}}')} from the bottom up: {_f(f'{c}x_2 = {goal[1]}')} gives {y}, and then {_f(first)} gives {x}."
+    return _vector(ask, right, _without_rows([right[::-1], goal, [goal[0] - y, y], [-x, y]], right), why)
+
+
+def _prp_volume(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 7), rng.int(2, 7), rng.int(2, 7)
+    p, q, r = _some_row(rng, 3, 6)
+    right = a * b * c
+    ask = f"{_f('A = QR')}, and {_f(f'R = {_grid_tex([[a, p, q], [0, b, r], [0, 0, c]])}')}. What's the volume of the box that the columns of {_f('A')} span?"
+    return _length(ask, right, _without((a + b + c, right + p, a * b, b * c, right * 2), right), f"{_f('Q')} keeps every volume, so only the diagonal of the triangle counts: {_f(f'{a} {DOT} {b} {DOT} {c} = {right}')}.")
+
+
+def _prp_mean(rng: Rng) -> Made:
+    right, gaps = rng.int(20, 90), _some_row(rng, 3, 6)
+    values = [right + g for g in gaps] + [right - sum(gaps)]
+    why = f"The best answer is the mean: {_f(f'{_over(sum(values), 4)} = {right}')}."
+    ask = f"You measure the same length four times: {values[0]}, {values[1]}, {values[2]} and {values[3]} mm. Which {_f('x')} makes the sum of the squares of the four gaps as small as possible?"
+    low, high = sorted(values)[1:3]
+    return _length(ask, right, _without((low, high, max(values), min(values), right - 1), right), why)
+
+
+def _prp_scale(rng: Rng) -> Made:
+    a, b, k = rng.int(10, 60), rng.int(10, 60), _nonzero(rng, -3, 3)
+    c, right = a + b + 3 * k, [a + k, b + k]
+    word = "too much" if k > 0 else "too little"
+    why = f"Together, it's {3 * abs(k)} g {word}. That's shared by three measurements, {abs(k)} g for each. Or solve {_f(f'2x + y = {a + c}')} and {_f(f'x + 2y = {b + c}')}."
+    ask = f"A letter weighs {a} g, another one {b} g, and both together {c} g. That can't be right. What are the best two weights by least squares?"
+    return _vector(ask, right, _without_rows([[a, b], [a + 3 * k, b], [a, b + 3 * k], [a - k, b - k], [a + 2 * k, b + 2 * k]], right), why)
+
+
+def _prp_products(rng: Rng) -> Made:
+    m = _some_table(rng, 3, 2, 4)
+    u, v = _flipped(m)
+    right = [[_dot_of(u, u), _dot_of(u, v)], [_dot_of(u, v), _dot_of(v, v)]]
+    why = f"The entries are the dot products of the columns: {right[0][0]}, {right[0][1]} and {right[1][1]}."
+    ask = f"What's {_f('A^T A')} for {_f(f'A = {_grid_tex(m)}')}?"
+    return _tables(ask, right, [[[right[0][0], 0], [0, right[1][1]]], [right[1], right[0]], [[right[0][0], -right[0][1]], [-right[0][1], right[1][1]]], [[sum(u), right[0][1]], [right[0][1], sum(v)]]], why)
+
+
+def _prp_goal(rng: Rng) -> Made:
+    m, b = _some_table(rng, 3, 2, 4), _some_row(rng, 3, 5)
+    u, v = _flipped(m)
+    right = [_dot_of(u, b), _dot_of(v, b)]
+    ask = f"What's {_f(f'A^T{chr(92)}vec{{b}}')} for {_f(f'A = {_grid_tex(m)}')} and {_f(f'{chr(92)}vec{{b}} = {_places(b)}')}?"
+    wrong = [right[::-1], [-p for p in right], [_dot_of(m[0], b[:2]), _dot_of(m[1], b[:2])], [sum(u), sum(v)]]
+    return _vector(ask, right, _without_rows(wrong, right), f"It's the dot product of each column with {_f(f'{chr(92)}vec{{b}}')}.")
+
+
+def _prp_line(rng: Rng) -> Made:
+    c, m, s = rng.int(-6, 6), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3)
+    heights = [c + s, c + m - 2 * s, c + 2 * m + s]
+    right, total, mixed = [c, m], sum(heights), heights[1] + 2 * heights[2]
+    one, two, three = (_f(_places([x, y])) for x, y in enumerate(heights))
+    why = f"The normal equations are {_f(f'3c + 3m = {total}')} and {_f(f'3c + 5m = {mixed}')}."
+    ask = f"You fit a line {_f('y = c + mx')} to {one}, {two} and {three} by least squares. What's {_f('(c, m)')}?"
+    return _vector(ask, right, _without_rows([right[::-1], [heights[0], heights[1] - heights[0]], [heights[0], m], [c, m + s]], right), why)
+
+
+def _prp_gaps(rng: Rng) -> Made:
+    c, m, gaps = rng.int(-5, 5), _nonzero(rng, -4, 4), [rng.int(-3, 3) for _ in range(4)]
+    if not any(gaps):
+        gaps[0] = 1
+    points = ", ".join(_f(_places([x, c + m * x + g])) for x, g in enumerate(gaps))
+    right = _dot_of(gaps, gaps)
+    line = f"y = {'-' if m < 0 else ''}{_in_front(abs(m))}x{_tail(c, '')}"
+    why = f"The gaps are {gaps[0]}, {gaps[1]}, {gaps[2]} and {gaps[3]}. Square each one and add."
+    ask = f"The line is {_f(line)}, and the points are {points}. What do the squares of the four gaps add up to?"
+    return _length(ask, right, _without((sum(map(abs, gaps)), abs(sum(gaps)), right + 2, right * 2, sum(gaps) ** 2), right), why)
+
+
+def _prp_origin(rng: Rng) -> Made:
+    xs, n = (list(v) for v in rng.pick((((1, 2, 2), (2, 1, -2)), ((1, 2, 3), (1, 1, -1)), ((1, 1, 2), (1, 1, -1)), ((1, 2, 3), (3, 0, -1)), ((1, 3, 4), (1, 1, -1)), ((1, 2, 4), (2, 1, -1)))))
+    right, s = _nonzero(rng, -5, 5), _nonzero(rng, -3, 3)
+    ys = _mixed(right, xs, s, n)
+    top, size = _dot_of(xs, ys), _dot_of(xs, xs)
+    one, two, three = (_f(_places(p)) for p in zip(xs, ys))
+    why = f"There's only one column, {_f(_places(xs))}, so it's one shadow: {_f(f'{_over(top, size)} = {right}')}."
+    ask = f"Which slope {_f('m')} is the best one by least squares for a line {_f('y = mx')} through the origin and the points {one}, {two} and {three}?"
+    return _length(ask, right, _without((top, -right, ys[0], right + s, right - s), right), why)
+
+
+def _prp_projector(rng: Rng) -> Made:
+    a, b = v = list(rng.pick(SHORT_WAYS))
+    size = a * a + b * b
+    right = [[a * a, a * b], [a * b, b * b]]
+    ask = f"The matrix that drops everything onto the line along {_f(_places(v))} is {_f(_over(1, size))} times a matrix of whole numbers. Which one?"
+    wrong = [[[b * b, -a * b], [-a * b, a * a]], [[a * a, 0], [0, b * b]], [[a, b], [a, b]], [[a * a, -a * b], [-a * b, b * b]]]
+    return _tables(ask, right, wrong, f"It's the column {_f(_places(v))} times the same numbers as a row, and {size} is the square of the length.")
+
+
+def _prp_complement(rng: Rng) -> Made:
+    n, r = rng.int(5, 12), rng.int(1, 4)
+    right = n - r
+    ask = f"A projection matrix has {n} rows, and its diagonal adds up to {r}. What's the dimension of the space that it sends to zero?"
+    return _length(ask, right, _without((r, n, right + 1, right - 1, n + r), right), f"The sum of the diagonal is the dimension of the space where everything lands. The rest is lost: {_f(f'{n} - {r} = {right}')}.")
+
+
+def _prp_shortest(rng: Rng) -> Made:
+    v, t = _some_row(rng, 3, 3), _nonzero(rng, -4, 4)
+    v[0] = abs(v[0])
+    size, right = _dot_of(v, v), _mixed(t, v, 0, v)
+    shown = f"{_in_front(v[0])}x{_tail(v[1], 'y')}{_tail(v[2], 'z')} = {t * size}"
+    why = f"It's a multiple of the row {_f(_places(v))}, and {_f(f't {DOT} {size} = {t * size}')} gives {_f(f't = {t}')}."
+    wrong = [v, _mixed(-t, v, 0, v), [t * size, 0, 0], _mixed(t + 1, v, 0, v), _mixed(t - 1, v, 0, v)]
+    return _vector(f"What's the shortest solution {_f('(x, y, z)')} of {_f(shown)}?", right, _without_rows(wrong, right), why)
+
+
+def _prp_waste(rng: Rng) -> Made:
+    u, v, n = _corner(rng)
+    c, s = _some_row(rng, 2, 2), _nonzero(rng, -3, 3)
+    right = _mixed(c[0], u, c[1], v)
+    p = _mixed(1, right, s, n)
+    ask = f"{_f(_places(p))} solves a system, and {_f(_places(n))} spans the nullspace of its matrix. What's the shortest solution?"
+    why = f"Take away the part in the nullspace, the shadow {_f(_places(_mixed(s, n, 0, n)))}."
+    return _vector(ask, right, _without_rows([_mixed(1, right, -s, n), _mixed(s, n, 0, n), _mixed(1, right, 2 * s, n), _mixed(1, p, -1, n)], right), why)
+
+
+def _prp_flip(rng: Rng) -> Made:
+    v, n, _ = _corner(rng)
+    t, s = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    w, right = _mixed(t, v, s, n), _mixed(-t, v, s, n)
+    why = f"The shadow on {_f(_places(v))} is {_f(_places(_mixed(t, v, 0, v)))}. Take it away twice."
+    ask = f"{_f(_places(v))} sticks straight out of a mirror through the origin. Where does the mirror send {_f(_places(w))}?"
+    return _vector(ask, right, _without_rows([_mixed(0, v, s, n), _mixed(-1, right, 0, v), _mixed(-1, w, 0, v), _mixed(-2 * t, v, s, n)], right), why)
+
+
+def _prp_aim(rng: Rng) -> Made:
+    *a, h = rng.pick(EVEN_LENGTHS)
+    a = [rng.pick((-1, 1)) * p for p in a]
+    right = [a[0] - h, *a[1:]]
+    goal = [h] + [0] * (len(a) - 1)
+    why = f"The mirror keeps the length, so the goal is {_f(_places(goal))}. The way from there to {_f(_places(a))} sticks straight out of the mirror."
+    ask = f"A mirror sends {_f(_places(a))} onto the positive x-axis. Take the vector less its goal. What do you get?"
+    return _vector(ask, right, _without_rows([goal, [a[0] + h, *a[1:]], [0, *a[1:]], [a[0] - 1, *a[1:]]], right), why)
+
+
+def _prp_functions(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    right = -a
+    shown = f"{'-' if a < 0 else ''}{abs(3 * a)}x^2{_tail(b, 'x')} + k"
+    why = f"The part with {_f('x')} cancels. From {_f('-1')} to 1, the integral of {_f(f'{3 * a}x^2')} is {2 * a}, and that of {_f('k')} is {_f('2k')}."
+    ask = f"The dot product of two functions is the integral of their product from {_f('-1')} to 1. For which {_f('k')} is {_f(shown)} perpendicular to the function 1?"
+    return _length(ask, right, _without((a, -3 * a, b, -b, 2 * a), right), why)
+
+
+def _prp_waves(rng: Rng) -> Made:
+    a, b, c, d = _some_row(rng, 4, 6)
+    m, n, k = rng.pick(((1, 2, 3), (2, 3, 5), (3, 1, 4), (2, 5, 1), (4, 2, 3)))
+    wave = lambda speed: f"{chr(92)}sin {_in_front(speed)}x"  # noqa: E731
+    lead = lambda v: "-" if v == -1 else _in_front(v)  # noqa: E731
+    f, g = f"{lead(a)}{wave(m)}{_tail(b, wave(n))}", f"{lead(c)}{wave(k)}{_tail(d, wave(m))}"
+    right = a * d
+    why = f"Different waves are perpendicular. Only {_f(wave(m))} is in both, and its dot product with itself is {_f(PI)}: {_f(f'{a} {DOT} {_signed(d)} = {right}')}."
+    ask = f"The dot product of two functions is the integral of their product from {_f(f'-{PI}')} to {_f(PI)}. For {_f(f)} and {_f(g)}, it's a number times {_f(PI)}. Which number?"
+    return _length(ask, right, _without((a * c + b * d, a * c, b * d, 0, a + d, -right), right), why)
+
+
+#: Four dots in a row: how bright they are, left against right, and the neighbors.
+FOUR_DOTS = ((1, 1, 1, 1), (1, 1, -1, -1), (1, -1, 0, 0), (0, 0, 1, -1))
+FOUR_DOTS_BASIS = f"{', '.join(_f(_places(v)) for v in FOUR_DOTS[:3])} and {_f(_places(FOUR_DOTS[3]))}"
+
+
+def _dots_of(c: list[int]) -> list[int]:
+    return [c[0] + c[1] + c[2], c[0] + c[1] - c[2], c[0] - c[1] + c[3], c[0] - c[1] - c[3]]
+
+
+def _prp_blocks(rng: Rng) -> Made:
+    right = [rng.int(4, 9), *(rng.int(-2, 2) for _ in range(3))]
+    a, b, c, d = dots = _dots_of(right)
+    ask = f"A row of four dots has the brightness {_f(_places(dots))}. What are its coordinates in the basis {FOUR_DOTS_BASIS}?"
+    why = f"The first one is the mean, {right[0]}. The second one is {_f(f'{_over(a + b - c - d, 4)} = {right[1]}')}, and the others are half of the differences {_f(f'{a} - {_signed(b)}')} and {_f(f'{c} - {_signed(d)}')}."
+    wrong = [[a + b + c + d, a + b - c - d, a - b, c - d], [right[0], 2 * right[1], a - b, c - d], [right[0], *right[:0:-1]], [right[0], -right[1], right[2], right[3]]]
+    return _vector(ask, right, _without_rows(wrong, right), why)
+
+
+def _prp_dots(rng: Rng) -> Made:
+    c = [rng.int(4, 9), *(_nonzero(rng, -2, 2) for _ in range(3))]
+    right = _dots_of(c)
+    ask = f"The coordinates of four dots are {_f(_places(c))} in the basis {FOUR_DOTS_BASIS}. How bright are the dots?"
+    why = f"The two on the left have the mean {c[0] + c[1]}, and the two on the right {c[0] - c[1]}. The last two numbers say how far each dot is from there."
+    left, side = c[0] + c[1], c[0] - c[1]
+    return _vector(ask, right, _without_rows([[left, left, side, side], right[::-1], [right[1], right[0], right[3], right[2]], c], right), why)
+
+
+def _prp_error(rng: Rng) -> Made:
+    c = [rng.int(5, 9), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)]
+    right = 2 * (c[2] ** 2 + c[3] ** 2)
+    ask = f"The coordinates of four dots are {_f(_places(c))} in the basis {FOUR_DOTS_BASIS}. You leave out the last two coordinates. What's the square of the length of the gap?"
+    why = f"With right angles, the error is what you leave out: {_f(f'{_signed(c[2])}^2 {DOT} 2 + {_signed(c[3])}^2 {DOT} 2 = {right}')}."
+    return _length(ask, right, _without((c[2] ** 2 + c[3] ** 2, 2 * right, abs(c[2]) + abs(c[3]), 4 * c[1] ** 2, right + 4 * c[1] ** 2), right), why)
+
+
+def _prp_towers(rng: Rng) -> Made:
+    s = rng.pick((10, 12, 20))
+    x, y = right = [rng.int(1, 9), rng.int(1, 9)]
+    d, e, g = x * x + y * y, (s - x) ** 2 + y * y, x * x + (s - y) ** 2
+    ask = f"Towers stand at {_f('(0, 0)')}, {_f(f'({s}, 0)')} and {_f(f'(0, {s})')}. The **squares** of your distances to them are {d}, {e} and {g}. Where are you?"
+    why = f"Take the first equation away from the others: {_f(f'-{2 * s}x + {s * s} = {e - d}')} and {_f(f'-{2 * s}y + {s * s} = {g - d}')}."
+    return _vector(ask, right, _without_rows([[y, x], [s - x, s - y], [x, s - y], [s - x, y]], right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -7380,6 +7780,43 @@ KINDS: dict[str, Kind] = {
     "bas-magic": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_magic),
     "bas-heal": Kind("spaces-and-bases", "Functions, squares and codes", "advanced", _bas_heal),
     "bas-thin": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_thin),
+    "prp-angle": Kind("lengths-and-right-angles", "Shadows and nearest points", "entry", _prp_angle),
+    "prp-coords": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_coords),
+    "prp-one": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_one),
+    "prp-long": Kind("lengths-and-right-angles", "Shadows and nearest points", "entry", _prp_long),
+    "prp-nearest": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_nearest),
+    "prp-nearest-space": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_nearest_space),
+    "prp-distance": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_distance),
+    "prp-beside": Kind("lengths-and-right-angles", "Shadows and nearest points", "advanced", _prp_beside),
+    "prp-plane": Kind("lengths-and-right-angles", "Shadows and nearest points", "intermediate", _prp_plane),
+    "prp-from-plane": Kind("lengths-and-right-angles", "Shadows and nearest points", "advanced", _prp_from_plane),
+    "prp-left": Kind("lengths-and-right-angles", "Straight bases", "intermediate", _prp_left),
+    "prp-third": Kind("lengths-and-right-angles", "Straight bases", "advanced", _prp_third),
+    "prp-missing": Kind("lengths-and-right-angles", "Straight bases", "entry", _prp_missing),
+    "prp-undo": Kind("lengths-and-right-angles", "Straight bases", "entry", _prp_undo),
+    "prp-keeps": Kind("lengths-and-right-angles", "Straight bases", "entry", _prp_keeps),
+    "prp-triangle": Kind("lengths-and-right-angles", "Straight bases", "advanced", _prp_triangle),
+    "prp-solve": Kind("lengths-and-right-angles", "Straight bases", "intermediate", _prp_solve),
+    "prp-volume": Kind("lengths-and-right-angles", "Straight bases", "entry", _prp_volume),
+    "prp-mean": Kind("lengths-and-right-angles", "The best answer", "entry", _prp_mean),
+    "prp-scale": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_scale),
+    "prp-products": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_products),
+    "prp-goal": Kind("lengths-and-right-angles", "The best answer", "entry", _prp_goal),
+    "prp-line": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_line),
+    "prp-gaps": Kind("lengths-and-right-angles", "The best answer", "entry", _prp_gaps),
+    "prp-origin": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_origin),
+    "prp-shortest": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_shortest),
+    "prp-waste": Kind("lengths-and-right-angles", "The best answer", "advanced", _prp_waste),
+    "prp-towers": Kind("lengths-and-right-angles", "The best answer", "intermediate", _prp_towers),
+    "prp-projector": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_projector),
+    "prp-complement": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "entry", _prp_complement),
+    "prp-flip": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_flip),
+    "prp-aim": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "entry", _prp_aim),
+    "prp-functions": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "advanced", _prp_functions),
+    "prp-waves": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_waves),
+    "prp-blocks": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_blocks),
+    "prp-dots": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "entry", _prp_dots),
+    "prp-error": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_error),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

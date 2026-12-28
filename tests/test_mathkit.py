@@ -95,6 +95,10 @@ FACTS = [
     ("nullspace([[1, 2, 1, 4], [1, 2, 2, 7]])", "[[-2, 1, 0, 0], [-1, 0, -3, 1]]"), ("nullspace([[1, 2], [3, 4]])", "[]"), ("nullity([[1, 2, 3], [2, 4, 6]])", "2"), ("colspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 3], [0, 1, 1]]"),
     ("rowspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 0], [0, 0, 1]]"), ("basis([1, 2], [2, 4], [0, 1])", "[[1, 2], [0, 1]]"), ("coords([5, 8], [[1, 1], [1, -1]])", "[13/2, -3/2]"), ("coords([1, 0, 1], [[1, 0, 0], [0, 1, 0]])", "none"), ("inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])", "[[5, 0], [0, 2]]"),
     ("cr([[1, 2, 3], [2, 4, 6]])", "[[[1], [2]], [[1, 2, 3]]]"), ("interpolate([1, 2], [2, 5], [3, 10])", "x^2 + 1"), ("interpolate([0, 1], [1, 2], [2, 3])", "x + 1"),
+    ("straighten([1, 1, 0], [2, 0, 1], [4, 0, -1])", "[[1, 1, 0], [1, -1, 1], [1, -1, -2]]"), ("straighten([1, 2], [3, 6])", "[[1, 2]]"), ("orthonormal([3, 4], [1, 0])", "[[3/5, 4/5], [4/5, -3/5]]"), ("perp([1, 0, 2], [0, 1, -3])", "[[-2, 3, 1]]"), ("perp([1, 0], [0, 1])", "[]"),
+    ("onto([4, 0, -1], [[1, 1, 0], [1, -1, 1]])", "[3, 1, 1]"), ("onto([1, 0], [[1, 0], [1, 1]])", "[1, 0]"), ("projector([1, 2])", "[[1/5, 2/5], [2/5, 4/5]]"), ("flip([1, -2])", "[[3/5, 4/5], [4/5, -3/5]]"), ("qr([[4, 11], [3, 2]])", "[[[4/5, 3/5], [3/5, -4/5]], [[5, 10], [0, 5]]]"),
+    ("leastsquares([[1, 0], [1, 1], [1, 2]], [1, 0, 5])", "[0, 2]"), ("shortest([[1, 2, 2]], [9])", "[1, 2, 2]"), ("shortest([[1, 2], [2, 4]], [1, 1])", "[3/25, 6/25]"), ("polyfit(1, [0, 2], [1, 2], [2, 5])", "3x/2 + 3/2"), ("polyfit(2, [-2, 4], [-1, -1], [0, 1], [1, 5], [2, 6])", "x^2 + x + 1"),
+    ("polyfit(0, [1, 4], [2, 6])", "5"),
     ("det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])", "6"), ("det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])", "-1"),
     ("combine([2, -1], [[1, 2], [3, 0]])", "[-1, 4]"), ("weights([8, 9], [[2, 1], [1, 3]])", "[3, 2]"), ("weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]])", "none"), ("independent([1, 2, 3], [4, 5, 6], [7, 8, 9])", "false"), ("independent([1, 2])", "true"),
     ("relation([3, 8, 0], [0, 0, 2], [1, 0, 2], [0, 2, 1])", "[1, 5, -3, -4]"), ("relation([1, 0], [0, 1])", "none"), ("cosine([1, 2, 2], [2, 1, 2])", "8/9"), ("rank([[1, 2], [2, 4]])", "1"),
@@ -274,6 +278,28 @@ def test_bases_come_with_steps_and_a_reason():
     for line, note in {"nullspace([[1, 2], [3, 4]])": "Only the zero vector is sent to zero.", "colspace([[0, 0]])": "Only the zero vector can come out.", "rowspace([[0, 0]])": "All rows are zero.", "basis([1, 2], [2, 4], [0, 1])": "You can leave out vector 2.",
                        "basis([1, 2], [0, 1])": "All of them are needed.", "cr([[1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [3, 6, 9, 12, 15]])": "That's 8 numbers instead of 15.", "coords([4, 7], [[2, 1], [-1, 2]])": "These numbers belong to the basis vectors, in the same order.",
                        "interpolate([0, 1], [1, 2], [2, 3])": "3 points would allow the degree 2, but a lower one is enough here.", "nullity([[1, 2]])": "", "inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])": ""}.items():
+        found = run(line)
+        assert found.steps and found.note == note, line
+
+
+@pytest.mark.parametrize("line", ["straighten([1, 2], [1, 2, 3])", "orthonormal([a, 1])", "perp([1, 2], [1])", "onto([1, 2, 3], [[1, 1]])", "onto([1, 2], [1, 2])", "projector([0, 0])", "flip([0, 0])", "qr([[1, 2], [2, 4]])", "qr([1, 2])",
+                                  "leastsquares([[1, 2], [2, 4]], [1, 1])", "leastsquares([[1, 0], [0, 1]], [1, 2, 3])", "shortest([[a, 1]], [2])", "polyfit(2, [0, 1], [1, 2])", "polyfit(1/2, [0, 1])", "polyfit(1, [a, 1], [2, 3])", "polyfit(1, [1, 2, 3], [4, 5, 6])"])
+def test_what_right_angles_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith(".")
+
+
+def test_a_short_tool_name_without_a_bracket_is_letters():
+    """Before 2.64.0, ``lu`` and ``cr`` couldn't be used as a product of two letters."""
+    assert run("pq + qr - q*r").text == "p*q" and run("2lu/l").text == "2u" and run("cr = 6, r = 2").text and run("lux/(l*u)").text == "x"
+    assert run("qr([[3, 1], [4, 3]])").text.startswith("[[[") and run("lu ([[5]])").text == "[[[1]], [[5]]]"
+
+
+def test_right_angles_come_with_steps_and_a_reason():
+    for line, note in {"straighten([1, 2], [3, 6])": "1 vector left out, because of the others.", "straighten([0, 0])": "They're all zero, so their span is only the zero vector.", "perp([1, 0], [0, 1])": "Only the zero vector is perpendicular to all of them.",
+                       "onto([4, 0, -1], [[1, 1, 0], [1, -1, 1]])": "The distance is sqrt(6).", "onto([4, 2], [[2, 1]])": "The vector is in the span already.", "leastsquares([[1, 0], [1, 1], [1, 2]], [1, 0, 5])": "There's no exact answer. The best one is off by sqrt(6).",
+                       "leastsquares([[1, 2], [3, 4]], [5, 6])": "This answer is exact.", "polyfit(1, [0, 2], [1, 2], [2, 5])": "The squares of the gaps add up to 3/2.", "qr([[3, 1], [4, 3]])": "Q times R is the matrix.", "projector([1, 2])": "", "flip([1, 1, 1])": "", "orthonormal([3, 4])": ""}.items():
         found = run(line)
         assert found.steps and found.note == note, line
 
@@ -1639,6 +1665,140 @@ def check_basis(kind: str, q: dict, asked: dict) -> None:
     check_span(kind, q, asked, basis_answer)
 
 
+def perpendicular_answer(kind: str, prompt: str):
+    """The answer to a question about right angles: the point is found by trying, with nothing but the dot product, and the best answer by comparing."""
+    from .texmath import Grid, value
+    grids = [value(m) for m in re.findall(r"\\begin\{bmatrix\}[^k]*?\\end\{bmatrix\}", prompt)]
+    rows = [tuple(map(int, m.split(", "))) for m in re.findall(r"\((-?\d+(?:, -?\d+)+)\)", prompt)]
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"(?<![\w.^])-?\d+(?!\w|\.\d)", re.sub(r"\$`.*?`\$", "", prompt))]
+    dot = lambda u, v: sum(a * b for a, b in zip(u, v, strict=True))  # noqa: E731
+    mix = lambda c, vs: tuple(dot(c, column) for column in zip(*vs))  # noqa: E731
+    less = lambda u, v, t=1: tuple(a - t * b for a, b in zip(u, v, strict=True))  # noqa: E731
+    tried = lambda good, most=200: next(k for k in range(-most, most + 1) if good(k))  # noqa: E731
+    units = lambda size: [tuple(int(i == j) for i in range(size)) for j in range(size)]  # noqa: E731
+    long = lambda v: dot(v, v)  # the square of the length  # noqa: E731
+
+    def weights(goal, vs, most=9) -> tuple:
+        return next(c for c in itertools.product(range(-most, most + 1), repeat=len(vs)) if mix(c, vs) == goal)
+
+    def nearest(w, *vs) -> tuple:
+        """The point of the span from where the way to ``w`` is perpendicular to every direction."""
+        return next(p for c in itertools.product(range(-9, 10), repeat=len(vs)) if not any(dot(less(w, p := mix(c, vs)), v) for v in vs))
+
+    def best(gaps, *ranges) -> tuple:
+        return min(itertools.product(*ranges), key=lambda c: long(gaps(*c)))
+
+    def under(f, low: float, high: float) -> float:
+        steps = 2000
+        h = (high - low) / steps
+        return h / 3 * sum((1 if k in (0, steps) else 4 if k % 2 else 2) * f(low + k * h) for k in range(steps + 1))
+
+    if kind == "prp-angle":
+        return tried(lambda k: dot(value(parts[1], {"k": k}), value(parts[2])) == 0)
+    if kind == "prp-coords":
+        return weights(rows[0], rows[1:])
+    if kind == "prp-one":
+        return weights(rows[3], rows[:3], 4)[("first", "second", "third").index(re.search(r"\*\*(\w+)\*\*", prompt)[1])]
+    if kind == "prp-long":
+        return math.hypot(*value(parts[-1], dict(zip(("u>", "v>", "w>"), units(3)))))
+    if kind == "prp-nearest":
+        return nearest(rows[1], rows[0])
+    if kind == "prp-nearest-space":
+        return nearest(rows[0], rows[1])
+    if kind == "prp-distance":
+        w, a = rows
+        return abs(w[0] * a[1] - w[1] * a[0]) / math.hypot(*a)
+    if kind == "prp-beside":
+        start, a, w = rows
+        return mix((1, 1), (start, nearest(less(w, start), a)))
+    if kind == "prp-plane":
+        return nearest(rows[2], *rows[:2])
+    if kind == "prp-from-plane":
+        height = lambda v: round(value(parts[0].split("=")[0], dict(zip("xyz", v))))  # noqa: E731
+        out = tuple(height(e) for e in units(3))
+        return next(p for s in range(-9, 10) if height(p := less(rows[0], out, s)) == 0)
+    if kind == "prp-left":
+        u, w = rows
+        return next(p for t in range(-9, 10) if dot(p := less(w, u, t), u) == 0)
+    if kind == "prp-third":
+        (a, b, c), (d, e, f), w = rows
+        out = b * f - c * e, c * d - a * f, a * e - b * d
+        return tuple(Fraction(dot(w, out), long(out)) * x for x in out)
+    if kind == "prp-missing":
+        def keeps(k: int) -> bool:
+            p, q = zip(*value(parts[1], {"k": k}))
+            return max(abs(dot(p, q)), abs(long(p) - 1), abs(long(q) - 1)) < 1e-9
+        return tried(keeps, 20)
+    if kind == "prp-undo":
+        m, h = value(parts[0]).inverse(), int(re.search(r"\d\}\{(\d+)", parts[1])[1])
+        return Grid(tuple(h * x for x in r) for r in m)
+    if kind == "prp-keeps":  # with a machine that swaps the places and a few signs
+        q = [(-v[-1], *v[:-1]) for v in rows]
+        return math.hypot(*q[0]) if len(q) == 1 else dot(*q)
+    if kind == "prp-triangle":  # Q is gone in A^T A = R^T R
+        u, v = zip(*grids[0])
+        a = math.sqrt(long(u))
+        return Grid(((a, dot(u, v) / a), (0, math.sqrt(long(v) - (dot(u, v) / a) ** 2))))
+    if kind == "prp-solve":
+        return next(c for c in itertools.product(range(-6, 7), repeat=2) if tuple(x for x, in grids[0].times(c)) == rows[0])
+    if kind == "prp-volume":
+        return grids[0].det()
+    if kind == "prp-mean":
+        return best(lambda x: tuple(v - x for v in n[:4]), range(200))[0]
+    if kind == "prp-scale":
+        a, b, c = n
+        return best(lambda x, y: (a - x, b - y, c - x - y), range(a - 9, a + 10), range(b - 9, b + 10))
+    if kind == "prp-products":
+        return Grid(zip(*grids[0])).times(grids[0])
+    if kind == "prp-goal":
+        return tuple(sum(row[j] * b for row, b in zip(grids[0], rows[0])) for j in (0, 1))
+    if kind == "prp-line":
+        return best(lambda c, m: tuple(y - c - m * x for x, y in rows), range(-12, 13), range(-12, 13))
+    if kind == "prp-gaps":
+        return long([y - value(parts[0].split("=")[1], {"x": x}) for x, y in rows])
+    if kind == "prp-origin":
+        return best(lambda m: tuple(y - m * x for x, y in rows), range(-20, 21))[0]
+    if kind == "prp-shortest":
+        left, right = parts[1].split("=")
+        a, b, c = (round(value(left, dict(zip("xyz", e)))) for e in units(3))
+        ways = (((int(right) - b * y - c * z) / a, y, z) for y in range(-12, 13) for z in range(-12, 13))
+        return min(ways, key=long)
+    if kind == "prp-waste":
+        return next(p for t in range(-9, 10) if dot(p := less(rows[0], rows[1], t), rows[1]) == 0)
+    if kind == "prp-towers":
+        towers = value(parts[0]), value(parts[1]), value(parts[2])
+        return next(p for p in itertools.product(range(25), repeat=2) if [long(less(p, t)) for t in towers] == n)
+    if kind == "prp-projector":
+        a, size = rows[0], long(rows[0])
+        return Grid(tuple(Fraction(dot(e, a), size) * x * size for x in a) for e in units(2))
+    if kind == "prp-complement":
+        high, r = n
+        return ([1] * r + [0] * (high - r)).count(0)
+    if kind == "prp-flip":  # as long as before, and the way there goes along the arrow
+        v, w = rows
+        return next(p for t in range(-9, 10) if t and long(p := less(w, v, t)) == long(w))
+    if kind == "prp-aim":
+        return rows[0][0] - math.hypot(*rows[0]), *rows[0][1:]
+    if kind == "prp-functions":
+        return tried(lambda k: abs(under(lambda x: value(parts[2], {"x": x, "k": k}), -1, 1)) < 1e-9, 20)
+    if kind == "prp-waves":  # 60 places around the circle are enough for these waves
+        f, g = parts[2:4]
+        places = [2 * math.pi * k / 60 for k in range(60)]
+        return round(sum(value(f, {"x": x}) * value(g, {"x": x}) for x in places) / 30, 9)
+    if kind == "prp-blocks":
+        return next(c for c in itertools.product(range(4, 10), *[range(-2, 3)] * 3) if mix(c, rows[1:]) == rows[0])
+    if kind == "prp-dots":
+        return mix(rows[0], rows[1:])
+    if kind == "prp-error":
+        return long(less(mix(rows[0], rows[1:]), mix(rows[0][:2], rows[1:3])))
+    raise AssertionError(f"nothing checks {kind} yet")
+
+
+def check_perpendicular(kind: str, q: dict, asked: dict) -> None:
+    check_span(kind, q, asked, perpendicular_answer)
+
+
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
     """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
     ask, tex = prompt.split("\n\n")
@@ -2197,6 +2357,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("bas-"):
             check_basis(kind, q, asked)
+            continue
+        if kind.startswith("prp-"):
+            check_perpendicular(kind, q, asked)
             continue
         if kind.startswith("cor-"):
             check_chance(kind, q, connection_answer)

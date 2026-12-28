@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.64.0] - 2026-12-28
+
+### Added
+
+- **Linear algebra, unit 4: lengths and right angles.** 16 lessons, LA48 to LA63: streets at right angles, the nearest point, a shadow on the floor, straighten them up, machines that keep lengths, straight times triangle, no exact answer, the best line, any curve you like, the shadow machine, the shortest answer, one mirror for a column, functions at right angles, a sound in pieces, a picture in blocks, and where are you.
+- **Lengths and right angles**, a deck of 70 questions with typed answers, 64 more questions in the linear algebra lesson quiz, and 17 achievements.
+- **Endless lengths and right angles**: thirty-seven kinds of questions with new numbers on every run, on the site and with `sparkquill generate lengths-and-right-angles`.
+- **New math tools for right angles**, all with steps: `onto` finds the nearest point of a span, `perp` finds everything that's perpendicular, `straighten` gives a basis right angles, `projector` and `flip` build the matrices of shadows and mirrors, `qr` takes a matrix apart, `leastsquares` finds the best answer to a system without an exact one, `shortest` finds the shortest of many answers, and `polyfit` fits a line or a curve to points.
+
+### Changed
+
+- `orthonormal` shows its steps, and takes the vectors one by one or as a list.
+
+### Fixed
+
+- `lu`, `cr` and `qr` without a bracket are products of letters again, so `pq + qr` works in the math tools and in typed answers.
+
 ## [2.63.0] - 2026-12-28
 
 ### Added
@@ -2967,7 +2984,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...HEAD
+[2.64.0]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/EthicSyber/sparkquill/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/EthicSyber/sparkquill/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/EthicSyber/sparkquill/compare/v2.60.1...v2.61.0

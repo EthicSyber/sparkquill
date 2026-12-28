@@ -26,6 +26,7 @@ import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
 import * as hy from './hypotheses.js';
+import * as pp from './perpendicular.js';
 import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
@@ -2092,7 +2093,16 @@ const RUN = {
   unit: (a) => explained(vec.unit(a)),
   angle: (a, b) => explained(vec.between(a, b)),
   proj: (a, b) => explained(vec.shadow(a, b)),
-  orthonormal: (m) => mx.orthonormal(mx.check(m)),
+  onto: (v, vs) => explained(pp.onto(v, vs)),
+  perp: (...vs) => explained(pp.perp(several(vs))),
+  straighten: (...vs) => explained(pp.straighten(several(vs))),
+  orthonormal: (...vs) => explained(pp.orthonormal(several(vs))),
+  projector: (...vs) => explained(pp.projector(several(vs))),
+  flip: (v) => explained(pp.flip(v)),
+  qr: (m) => explained(pp.qr(m)),
+  leastsquares: (m, v) => explained(pp.leastSquares(m, v)),
+  shortest: (m, v) => explained(pp.shortest(m, v)),
+  polyfit: (n, ...points) => explained(pp.polyfit(n, several(points))),
   summary: listed(da.summary),
   mean: listed(da.mean, data),
   median: listed(da.median),

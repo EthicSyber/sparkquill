@@ -15,25 +15,26 @@ from typing import Any, Callable
 from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
 from . import algebra as al
 from . import bases as bs
-from . import conics
-from . import data as da
 from . import calculus as ca
 from . import chance as pr
+from . import conics
 from . import connections as cn
+from . import data as da
 from . import derivatives as de
 from . import diffeq as dq
 from . import distributions as di
-from . import hypotheses as hy
-from . import samples as sa
 from . import endless as en
-from . import shape as sh
+from . import hypotheses as hy
 from . import integrals as it
-from . import measures as me
 from . import limits as li
 from . import machines as mc
 from . import matrix as mx
+from . import measures as me
 from . import numbers as nt
+from . import perpendicular as pp
+from . import samples as sa
 from . import series as se
+from . import shape as sh
 from . import space as sp
 from . import spans as sn
 from . import systems as sy
@@ -1927,8 +1928,24 @@ def t_proj(a, b):
     return Answer(*vec.shadow(a, b))
 
 
-def t_orthonormal(m):
-    return mx.orthonormal(mx.check(m))
+def t_orthonormal(*vs):
+    return Answer(*pp.orthonormal(_several(vs)))
+
+
+def t_straighten(*vs):
+    return Answer(*pp.straighten(_several(vs)))
+
+
+def t_perp(*vs):
+    return Answer(*pp.perp(_several(vs)))
+
+
+def t_projector(*vs):
+    return Answer(*pp.projector(_several(vs)))
+
+
+def t_polyfit(n, *points):
+    return Answer(*pp.polyfit(n, _several(points)))
 
 
 def _listed(tool, check=None):
@@ -2589,7 +2606,16 @@ TOOLS = (
     _t(5, "angle(a, b)", "The angle between two vectors, in radians.", "angle([1, 0], [1, 1])", t_angle, 2),
     _t(5, "cosine(a, b)", "How alike two directions are, from -1 to 1, in any number of dimensions.", "cosine([1, 2, 3, 4], [2, 4, 6, 9])", lambda a, b: Answer(*sn.alike(a, b)), 2),
     _t(5, "proj(a, b)", "The part of a that points along b.", "proj([3, 4], [1, 0])", t_proj, 2),
-    _t(5, "orthonormal(vectors)", "Perpendicular unit vectors that span the same space.", "orthonormal([[1, 1], [1, 0]])", t_orthonormal, 1),
+    _t(5, "onto(vector, vectors)", "The nearest point to a vector in the span of others.", "onto([1, 2, 6], [[1, 1, 0], [0, 1, 1]])", lambda v, vs: Answer(*pp.onto(v, vs)), 2),
+    _t(5, "perp(vector, ...)", "Everything that's perpendicular to all of them.", "perp([1, 1, 0], [0, 1, 1])", t_perp, 1, 11),
+    _t(5, "straighten(vector, ...)", "A basis with right angles that spans the same, without roots.", "straighten([1, 1, 0], [0, 1, 1])", t_straighten, 1, 11),
+    _t(5, "orthonormal(vector, ...)", "Perpendicular unit vectors that span the same space.", "orthonormal([1, 1], [1, 0])", t_orthonormal, 1, 11),
+    _t(5, "projector(vector, ...)", "The matrix that drops everything straight onto a span.", "projector([1, 0, 1], [0, 1, 0])", t_projector, 1, 11),
+    _t(5, "flip(vector)", "The matrix that mirrors in the plane perpendicular to a vector.", "flip([1, 1, 1])", lambda v: Answer(*pp.flip(v)), 1),
+    _t(5, "qr(matrix)", "A matrix as perpendicular columns of length 1, times a triangle.", "qr([[3, 1], [4, 3]])", lambda m: Answer(*pp.qr(m)), 1),
+    _t(5, "leastsquares(matrix, vector)", "The best answer to a system that may have no exact one.", "leastsquares([[1, 0], [1, 1], [1, 2]], [1, 2, 4])", lambda m, v: Answer(*pp.least_squares(m, v)), 2),
+    _t(5, "shortest(matrix, vector)", "The shortest of all the best answers.", "shortest([[1, 2, 2]], [9])", lambda m, v: Answer(*pp.shortest(m, v)), 2),
+    _t(5, "polyfit(degree, point, ...)", "The polynomial that comes closest to the points.", "polyfit(1, [0, 1], [1, 2], [2, 4])", t_polyfit, 2, 12),
     _t(6, "summary(values)", "Everything about a list on one page.", "summary(4, 8, 15, 16, 23, 42)", _listed(da.summary), 1, 200),
     _t(6, "mean(values)", "The average.", "mean(4, 8, 15, 16, 23, 42)", _listed(da.mean, _data), 1, 200),
     _t(6, "median(values)", "The middle value.", "median(4, 8, 15, 16, 23, 42)", _listed(da.median), 1, 200),

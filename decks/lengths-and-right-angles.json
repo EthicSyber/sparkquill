@@ -1,0 +1,844 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "lengths-and-right-angles",
+  "title": "Lengths and right angles",
+  "description": "Nearest points and best answers: right angles, projections, straight bases, machines that keep lengths, QR, least squares, best lines and curves, the shortest solution, mirrors, functions and waves as vectors, pictures in blocks, and finding your place with distances. You type every answer, and it's compared as math.",
+  "tags": [
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "right-test",
+      "type": "command",
+      "prompt": "Are $`(4, -1, 2)`$ and $`(1, 2, -1)`$ orthogonal? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Right angles",
+      "difficulty": "entry",
+      "explanation": "$`4 - 2 - 2 = 0`$"
+    },
+    {
+      "id": "right-find",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(k, 5)`$ and $`(10, -4)`$ orthogonal?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Right angles",
+      "difficulty": "entry",
+      "explanation": "$`10k - 20 = 0`$"
+    },
+    {
+      "id": "right-coords",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(1, 8)`$ in the basis $`(1, 2)`$ and $`(-2, 1)`$? Use dot products.",
+      "accept": [
+        "(17/5, 6/5)"
+      ],
+      "match": "math",
+      "category": "Right angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{17}{5}`$ and $`\\frac{6}{5}`$"
+    },
+    {
+      "id": "right-one",
+      "type": "command",
+      "prompt": "$`(1, 2, 2)`$, $`(2, 1, -2)`$ and $`(2, -2, 1)`$ are orthogonal. What's the **last** coordinate of $`(5, 1, 10)`$ in this basis?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Right angles",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{10 - 2 + 10}{9} = 2`$"
+    },
+    {
+      "id": "right-long",
+      "type": "command",
+      "prompt": "$`\\vec{u}`$ and $`\\vec{v}`$ are orthonormal. How long is $`8\\vec{u} - 15\\vec{v}`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Right angles",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{64 + 225}`$"
+    },
+    {
+      "id": "right-free",
+      "type": "command",
+      "prompt": "Four orthogonal vectors, none of them zero, live in a space with the dimension 3. Is that possible? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Right angles",
+      "difficulty": "intermediate",
+      "explanation": "They'd be independent, and there's only room for three."
+    },
+    {
+      "id": "near-line",
+      "type": "command",
+      "prompt": "Which point on the line through the origin along $`(3, 1)`$ is nearest to $`(5, 5)`$?",
+      "accept": [
+        "(6, 2)"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{20}{10} \\cdot (3, 1)`$"
+    },
+    {
+      "id": "near-space",
+      "type": "command",
+      "prompt": "Which point on the line through the origin along $`(1, 2, 1)`$ is nearest to $`(3, 4, 1)`$?",
+      "accept": [
+        "(2, 4, 2)"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12}{6} \\cdot (1, 2, 1)`$"
+    },
+    {
+      "id": "near-far",
+      "type": "command",
+      "prompt": "How far is $`(7, 1)`$ from the line through the origin along $`(4, -3)`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "intermediate",
+      "explanation": "The nearest point is $`(4, -3)`$, and $`(3, 4)`$ is left."
+    },
+    {
+      "id": "near-beside",
+      "type": "command",
+      "prompt": "Which point on the line through $`(1, 3)`$ along $`(1, -1)`$ is nearest to $`(6, 4)`$?",
+      "accept": [
+        "(3, 1)"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "advanced",
+      "explanation": "Slide to the origin: $`(5, 1)`$. Its shadow is $`(2, -2)`$."
+    },
+    {
+      "id": "near-plane",
+      "type": "command",
+      "prompt": "Which point in the span of $`(1, 0, 0)`$ and $`(0, 3, 4)`$ is nearest to $`(7, 5, 15)`$?",
+      "accept": [
+        "(7, 9, 12)"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{15 + 60}{25} = 3`$"
+    },
+    {
+      "id": "near-floor",
+      "type": "command",
+      "prompt": "Which point of the plane $`x + 2y + 2z = 0`$ is nearest to $`(4, 5, 2)`$?",
+      "accept": [
+        "(2, 1, -2)"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "intermediate",
+      "explanation": "Take away the shadow on $`(1, 2, 2)`$, which is $`(2, 4, 4)`$."
+    },
+    {
+      "id": "near-height",
+      "type": "command",
+      "prompt": "How far is $`(4, 5, 2)`$ from the plane $`x + 2y + 2z = 0`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "intermediate",
+      "explanation": "It's the length of the shadow $`(2, 4, 4)`$ on $`(1, 2, 2)`$."
+    },
+    {
+      "id": "near-rest",
+      "type": "command",
+      "prompt": "A subspace of $`\\mathbb{R}^9`$ has the dimension 4. What's the dimension of its orthogonal complement?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The nearest point",
+      "difficulty": "entry",
+      "explanation": "$`4 + 5 = 9`$"
+    },
+    {
+      "id": "bend-two",
+      "type": "command",
+      "prompt": "You straighten $`(1, 3)`$ and $`(6, 8)`$. What's left of the second vector?",
+      "accept": [
+        "(3, -1)"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "entry",
+      "explanation": "The shadow is $`\\frac{30}{10} \\cdot (1, 3) = (3, 9)`$."
+    },
+    {
+      "id": "bend-space",
+      "type": "command",
+      "prompt": "You straighten $`(2, 0, 1)`$ and $`(3, 4, 4)`$. What's left of the second vector?",
+      "accept": [
+        "(-1, 4, 2)"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "intermediate",
+      "explanation": "The shadow is $`2 \\cdot (2, 0, 1)`$."
+    },
+    {
+      "id": "bend-three",
+      "type": "command",
+      "prompt": "You straighten $`(1, 0, 1)`$, $`(1, 2, 3)`$ and $`(3, 4, 1)`$, in this order. What does the third one become?",
+      "accept": [
+        "(2, 2, -2)"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "advanced",
+      "explanation": "The second one becomes $`(-1, 2, 1)`$. Take away 2 times the first one and this one once."
+    },
+    {
+      "id": "bend-same",
+      "type": "command",
+      "prompt": "You straighten $`(2, -1)`$ and $`(-8, 4)`$. What's left of the second vector?",
+      "accept": [
+        "(0, 0)"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "intermediate",
+      "explanation": "It's $`-4`$ times the first one."
+    },
+    {
+      "id": "bend-count",
+      "type": "command",
+      "prompt": "You straighten 7 vectors, and 3 times nothing is left. What's the dimension of their span?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "intermediate",
+      "explanation": "The ones that are left are a basis."
+    },
+    {
+      "id": "bend-unit",
+      "type": "command",
+      "prompt": "Divide $`(6, -2, 3)`$ by its length.",
+      "accept": [
+        "(6/7, -2/7, 3/7)"
+      ],
+      "match": "math",
+      "category": "Straighten",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{36 + 4 + 9} = 7`$"
+    },
+    {
+      "id": "keep-swap",
+      "type": "command",
+      "prompt": "Does $`\\begin{bmatrix}0 & -1 \\\\ -1 & 0\\end{bmatrix}`$ keep all lengths? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Machines that keep lengths",
+      "difficulty": "entry",
+      "explanation": "Its columns have the length 1 and are perpendicular."
+    },
+    {
+      "id": "keep-ones",
+      "type": "command",
+      "prompt": "Does $`\\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}`$ keep all lengths? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Machines that keep lengths",
+      "difficulty": "entry",
+      "explanation": "The columns are perpendicular, but they have the length $`\\sqrt{2}`$."
+    },
+    {
+      "id": "keep-long",
+      "type": "command",
+      "prompt": "$`Q`$ is square, and its columns are orthonormal. How long is $`Q\\vec{x}`$ for $`\\vec{x} = (6, 2, -3)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Machines that keep lengths",
+      "difficulty": "entry",
+      "explanation": "It keeps lengths."
+    },
+    {
+      "id": "keep-missing",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\frac{1}{17} \\begin{bmatrix}8 & k \\\\ 15 & 8\\end{bmatrix}`$ keep all lengths?",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Machines that keep lengths",
+      "difficulty": "intermediate",
+      "explanation": "$`8k + 120 = 0`$"
+    },
+    {
+      "id": "keep-back",
+      "type": "command",
+      "prompt": "What's the inverse of $`\\begin{bmatrix}0.8 & 0.6 \\\\ -0.6 & 0.8\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[0.8, -0.6], [0.6, 0.8]]"
+      ],
+      "match": "math",
+      "category": "Machines that keep lengths",
+      "difficulty": "entry",
+      "explanation": "It's the transpose."
+    },
+    {
+      "id": "keep-det",
+      "type": "command",
+      "prompt": "A mirror and a turn are done in a row. What's the determinant of the result?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Machines that keep lengths",
+      "difficulty": "intermediate",
+      "explanation": "$`-1 \\cdot 1`$"
+    },
+    {
+      "id": "qr-first",
+      "type": "command",
+      "prompt": "$`A = \\begin{bmatrix}5 & 1 \\\\ 12 & 2\\end{bmatrix} = QR`$, with positive numbers on the diagonal of $`R`$. What's the top left number of $`R`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Straight times triangle",
+      "difficulty": "entry",
+      "explanation": "It's the length of the first column."
+    },
+    {
+      "id": "qr-find",
+      "type": "command",
+      "prompt": "$`A = \\begin{bmatrix}3 & 7 \\\\ 4 & 1\\end{bmatrix} = QR`$, with positive numbers on the diagonal of $`R`$. What's $`R`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[5, 5], [0, 5]]"
+      ],
+      "match": "math",
+      "category": "Straight times triangle",
+      "difficulty": "advanced",
+      "explanation": "The second column has the dot product 5 with $`(\\frac{3}{5}, \\frac{4}{5})`$, and $`(4, -3)`$ is left."
+    },
+    {
+      "id": "qr-solve",
+      "type": "command",
+      "prompt": "$`R = \\begin{bmatrix}2 & 3 \\\\ 0 & 4\\end{bmatrix}`$ and $`Q^T \\vec{b} = (1, 12)`$. What's the solution of $`QR\\vec{x} = \\vec{b}`$?",
+      "accept": [
+        "(-4, 3)"
+      ],
+      "match": "math",
+      "category": "Straight times triangle",
+      "difficulty": "intermediate",
+      "explanation": "$`4x_2 = 12`$, and then $`2x_1 + 9 = 1`$"
+    },
+    {
+      "id": "qr-size",
+      "type": "command",
+      "prompt": "$`A`$ has 200 rows and 6 independent columns. $`A = QR`$ with orthonormal columns in $`Q`$. How many numbers does $`R`$ have, zeros included?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Straight times triangle",
+      "difficulty": "intermediate",
+      "explanation": "It's 6 × 6."
+    },
+    {
+      "id": "qr-volume",
+      "type": "command",
+      "prompt": "$`A = QR`$ is 3 × 3, and the diagonal of $`R`$ holds 4, 2 and 5. How large is the volume of the box that the columns of $`A`$ span?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Straight times triangle",
+      "difficulty": "entry",
+      "explanation": "$`Q`$ keeps the volume."
+    },
+    {
+      "id": "least-mean",
+      "type": "command",
+      "prompt": "You weigh the same stone three times: 81 g, 84 g and 87 g. What's the best answer by least squares, in grams?",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "entry",
+      "explanation": "It's the mean."
+    },
+    {
+      "id": "least-scale",
+      "type": "command",
+      "prompt": "Two letters weigh 12 g and 30 g, and together 48 g. What are the best two weights by least squares?",
+      "accept": [
+        "(14, 32)"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "intermediate",
+      "explanation": "There are 6 g too much, so 2 g for each measurement."
+    },
+    {
+      "id": "least-left",
+      "type": "command",
+      "prompt": "What's $`A^T A`$ for $`A = \\begin{bmatrix}1 & 1 \\\\ 1 & 2 \\\\ 1 & 4\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[3, 7], [7, 21]]"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "intermediate",
+      "explanation": "The entries are the dot products of the columns."
+    },
+    {
+      "id": "least-right",
+      "type": "command",
+      "prompt": "What's $`A^T \\vec{b}`$ for $`A = \\begin{bmatrix}1 & 1 \\\\ 1 & 2 \\\\ 1 & 4\\end{bmatrix}`$ and $`\\vec{b} = (3, 0, 2)`$?",
+      "accept": [
+        "(5, 11)"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "entry",
+      "explanation": "$`3 + 0 + 2`$ and $`3 + 0 + 8`$"
+    },
+    {
+      "id": "least-size",
+      "type": "command",
+      "prompt": "A system has 1000 equations and 7 letters. How many rows does $`A^T A`$ have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "entry",
+      "explanation": "It's 7 × 7."
+    },
+    {
+      "id": "least-squares",
+      "type": "command",
+      "prompt": "$`\\vec{b} = (4, 1, 6)`$, and the best $`A\\vec{x}`$ is $`(3, 3, 5)`$. What do the squares of the gaps add up to?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Least squares",
+      "difficulty": "intermediate",
+      "explanation": "The gaps are 1, $`-2`$ and 1."
+    },
+    {
+      "id": "fit-line",
+      "type": "command",
+      "prompt": "Fit $`y = c + mx`$ to $`(0, 1)`$, $`(1, 5)`$ and $`(2, 3)`$ by least squares. What's $`(c, m)`$?",
+      "accept": [
+        "(2, 1)"
+      ],
+      "match": "math",
+      "category": "Lines and curves",
+      "difficulty": "intermediate",
+      "explanation": "$`3c + 3m = 9`$ and $`3c + 5m = 11`$"
+    },
+    {
+      "id": "fit-origin",
+      "type": "command",
+      "prompt": "The line $`y = mx`$ goes through the origin. What's the best $`m`$ for $`(1, 1)`$, $`(2, 5)`$ and $`(3, 8)`$?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Lines and curves",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1 + 10 + 24}{14}`$"
+    },
+    {
+      "id": "fit-means",
+      "type": "command",
+      "prompt": "The mean of all $`x`$ is 6, the mean of all $`y`$ is 20, and the best line has the slope 3. What's its height at $`x = 0`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lines and curves",
+      "difficulty": "entry",
+      "explanation": "The best line goes through the point of the means."
+    },
+    {
+      "id": "fit-sum",
+      "type": "command",
+      "prompt": "You fit $`y = c + mx`$ to 10 points by least squares. What do the ten gaps add up to?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Lines and curves",
+      "difficulty": "entry",
+      "explanation": "They're perpendicular to the column of ones."
+    },
+    {
+      "id": "fit-row",
+      "type": "command",
+      "prompt": "You fit $`y = a + bx + cx^2`$ to some points. What's the row of the matrix for the point $`(-2, 9)`$? Write $`(\\ldots, \\ldots, \\ldots)`$.",
+      "accept": [
+        "(1, -2, 4)"
+      ],
+      "match": "math",
+      "category": "Lines and curves",
+      "difficulty": "entry",
+      "explanation": "$`1`$, $`x`$ and $`x^2`$. The height is on the right side."
+    },
+    {
+      "id": "fit-wave",
+      "type": "command",
+      "prompt": "Can you find the best $`a`$ and $`b`$ in $`y = a \\cos x + b \\sin x`$ directly with least squares? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Lines and curves",
+      "difficulty": "intermediate",
+      "explanation": "$`a`$ and $`b`$ only stand in front of known columns."
+    },
+    {
+      "id": "fit-inside",
+      "type": "command",
+      "prompt": "Can you find the best $`a`$ in $`y = e^{ax}`$ directly with least squares? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Lines and curves",
+      "difficulty": "intermediate",
+      "explanation": "$`a`$ is in the exponent. The logarithm helps: $`\\ln y = ax`$."
+    },
+    {
+      "id": "drop-line",
+      "type": "command",
+      "prompt": "Which matrix drops everything onto the line along $`(1, -1)`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1/2, -1/2], [-1/2, 1/2]]"
+      ],
+      "match": "math",
+      "category": "Shadow machines",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2}`$ times the column $`(1, -1)`$ times its row"
+    },
+    {
+      "id": "drop-is",
+      "type": "command",
+      "prompt": "Is $`\\begin{bmatrix}0 & 0 \\\\ 1 & 1\\end{bmatrix}`$ a projection straight onto a line? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Shadow machines",
+      "difficulty": "intermediate",
+      "explanation": "Its square is itself, but it isn't symmetric."
+    },
+    {
+      "id": "drop-again",
+      "type": "command",
+      "prompt": "$`P`$ is a projection matrix, and $`P\\vec{b} = (3, -1, 4)`$. What's $`P^5\\vec{b}`$?",
+      "accept": [
+        "(3, -1, 4)"
+      ],
+      "match": "math",
+      "category": "Shadow machines",
+      "difficulty": "entry",
+      "explanation": "After the first time, nothing changes."
+    },
+    {
+      "id": "drop-other",
+      "type": "command",
+      "prompt": "$`P`$ is a projection matrix, $`\\vec{b} = (5, 2)`$ and $`P\\vec{b} = (4, -2)`$. What's $`(I - P)\\vec{b}`$?",
+      "accept": [
+        "(1, 4)"
+      ],
+      "match": "math",
+      "category": "Shadow machines",
+      "difficulty": "entry",
+      "explanation": "It's what's left."
+    },
+    {
+      "id": "drop-trace",
+      "type": "command",
+      "prompt": "The diagonal of a projection matrix holds 0.5, 0.75, 0.75 and 1. What's the dimension of the space where everything lands?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Shadow machines",
+      "difficulty": "intermediate",
+      "explanation": "It's the sum of the diagonal."
+    },
+    {
+      "id": "drop-mean",
+      "type": "command",
+      "prompt": "All entries of a 4 × 4 matrix are $`\\frac{1}{4}`$. What does it make of $`(1, 2, 6, 7)`$?",
+      "accept": [
+        "(4, 4, 4, 4)"
+      ],
+      "match": "math",
+      "category": "Shadow machines",
+      "difficulty": "intermediate",
+      "explanation": "Each number becomes the mean."
+    },
+    {
+      "id": "short-two",
+      "type": "command",
+      "prompt": "What's the shortest solution $`(x, y)`$ of $`2x + y = 10`$?",
+      "accept": [
+        "(4, 2)"
+      ],
+      "match": "math",
+      "category": "The shortest answer",
+      "difficulty": "entry",
+      "explanation": "$`t \\cdot (2, 1)`$ with $`5t = 10`$"
+    },
+    {
+      "id": "short-three",
+      "type": "command",
+      "prompt": "What's the shortest solution $`(x, y, z)`$ of $`x - 2y + 2z = 27`$?",
+      "accept": [
+        "(3, -6, 6)"
+      ],
+      "match": "math",
+      "category": "The shortest answer",
+      "difficulty": "intermediate",
+      "explanation": "$`9t = 27`$"
+    },
+    {
+      "id": "short-lost",
+      "type": "command",
+      "prompt": "$`(4, 1)`$ solves a system, and $`(1, 1)`$ spans the nullspace. What's the shortest solution?",
+      "accept": [
+        "(3/2, -3/2)"
+      ],
+      "match": "math",
+      "category": "The shortest answer",
+      "difficulty": "intermediate",
+      "explanation": "Take away the shadow on $`(1, 1)`$."
+    },
+    {
+      "id": "short-both",
+      "type": "command",
+      "prompt": "What's the shortest solution $`(x, y, z)`$ of $`x + y = 5`$ and $`y + z = 4`$?",
+      "accept": [
+        "(2, 3, 1)"
+      ],
+      "match": "math",
+      "category": "The shortest answer",
+      "difficulty": "advanced",
+      "explanation": "A mix of the rows: 2 times the first one and 1 time the second one"
+    },
+    {
+      "id": "flip-matrix",
+      "type": "command",
+      "prompt": "Which matrix belongs to the mirror that $`(2, 1)`$ sticks straight out of? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[-3/5, -4/5], [-4/5, 3/5]]"
+      ],
+      "match": "math",
+      "category": "Mirrors",
+      "difficulty": "intermediate",
+      "explanation": "$`I`$ less $`\\frac{2}{5}`$ times the column $`(2, 1)`$ times its row"
+    },
+    {
+      "id": "flip-send",
+      "type": "command",
+      "prompt": "$`(1, 1, 1)`$ sticks straight out of a mirror through the origin. Where does the mirror send $`(4, 1, 1)`$?",
+      "accept": [
+        "(0, -3, -3)"
+      ],
+      "match": "math",
+      "category": "Mirrors",
+      "difficulty": "intermediate",
+      "explanation": "The shadow is $`(2, 2, 2)`$. Take it away twice."
+    },
+    {
+      "id": "flip-goal",
+      "type": "command",
+      "prompt": "A mirror sends $`(4, 4, 7)`$ onto the positive x-axis. Where does it land?",
+      "accept": [
+        "(9, 0, 0)"
+      ],
+      "match": "math",
+      "category": "Mirrors",
+      "difficulty": "entry",
+      "explanation": "It keeps the length."
+    },
+    {
+      "id": "flip-arrow",
+      "type": "command",
+      "prompt": "A mirror sends $`(8, 15)`$ to $`(17, 0)`$. Which arrow sticks out of it? Take $`(8, 15)`$ less its image.",
+      "accept": [
+        "(-9, 15)"
+      ],
+      "match": "math",
+      "category": "Mirrors",
+      "difficulty": "intermediate",
+      "explanation": "The mirror is halfway between the two."
+    },
+    {
+      "id": "func-dot",
+      "type": "command",
+      "prompt": "The dot product of two functions is the integral of their product from $`-1`$ to 1. What's the dot product of $`x`$ and $`3x`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_{-1}^{1} 3x^2 \\, dx`$"
+    },
+    {
+      "id": "func-odd",
+      "type": "command",
+      "prompt": "With the integral from $`-1`$ to 1 as the dot product, are $`x^2`$ and $`x^3`$ perpendicular? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "Their product $`x^5`$ cancels itself."
+    },
+    {
+      "id": "func-find",
+      "type": "command",
+      "prompt": "With the integral from $`-1`$ to 1 as the dot product, for which $`k`$ is $`6x^2 + k`$ perpendicular to 1?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "advanced",
+      "explanation": "$`4 + 2k = 0`$"
+    },
+    {
+      "id": "func-wave",
+      "type": "command",
+      "prompt": "The amount of $`\\sin 4x`$ in $`7 \\sin x + 3 \\sin 4x - \\sin 6x`$ is a shadow. How large is it?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "intermediate",
+      "explanation": "The other waves are perpendicular to it."
+    },
+    {
+      "id": "func-none",
+      "type": "command",
+      "prompt": "With the integral from $`-\\pi`$ to $`\\pi`$ as the dot product, what's the dot product of $`\\cos 2x`$ and $`\\cos 5x`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Functions",
+      "difficulty": "entry",
+      "explanation": "Different waves are perpendicular."
+    },
+    {
+      "id": "block-read",
+      "type": "command",
+      "prompt": "In a row of four dots, the basis is $`(1, 1, 1, 1)`$, $`(1, 1, -1, -1)`$, $`(1, -1, 0, 0)`$ and $`(0, 0, 1, -1)`$. What are the coordinates of $`(12, 8, 5, 3)`$?",
+      "accept": [
+        "(7, 3, 2, 1)"
+      ],
+      "match": "math",
+      "category": "Pictures in blocks",
+      "difficulty": "intermediate",
+      "explanation": "The mean is 7. Left and right are 10 and 4."
+    },
+    {
+      "id": "block-write",
+      "type": "command",
+      "prompt": "In a row of four dots, the basis is $`(1, 1, 1, 1)`$, $`(1, 1, -1, -1)`$, $`(1, -1, 0, 0)`$ and $`(0, 0, 1, -1)`$. Which dots have the coordinates $`(6, 1, 0, 2)`$?",
+      "accept": [
+        "(7, 7, 7, 3)"
+      ],
+      "match": "math",
+      "category": "Pictures in blocks",
+      "difficulty": "entry",
+      "explanation": "Left 7 and 7, right $`5 + 2`$ and $`5 - 2`$"
+    },
+    {
+      "id": "block-error",
+      "type": "command",
+      "prompt": "In a row of four dots, the basis is $`(1, 1, 1, 1)`$, $`(1, 1, -1, -1)`$, $`(1, -1, 0, 0)`$ and $`(0, 0, 1, -1)`$. The coordinates are $`(9, 2, 1, 3)`$, and you leave out the 1. What's the square of the length of the gap?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Pictures in blocks",
+      "difficulty": "intermediate",
+      "explanation": "$`1^2 \\cdot 2`$, because the square of the length of $`(1, -1, 0, 0)`$ is 2"
+    },
+    {
+      "id": "block-size",
+      "type": "command",
+      "prompt": "A picture is cut into blocks of 8 × 8 dots. What's the dimension of the space of all blocks?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Pictures in blocks",
+      "difficulty": "entry",
+      "explanation": "Each dot is one number."
+    },
+    {
+      "id": "where-exact",
+      "type": "command",
+      "prompt": "Towers stand at $`(0, 0)`$, $`(10, 0)`$ and $`(0, 10)`$. The squares of your distances to them are 53, 73 and 13. Where are you?",
+      "accept": [
+        "(4, 7)"
+      ],
+      "match": "math",
+      "category": "Where are you?",
+      "difficulty": "intermediate",
+      "explanation": "$`-20x + 100 = 20`$ and $`-20y + 100 = -40`$"
+    },
+    {
+      "id": "where-count",
+      "type": "command",
+      "prompt": "Your phone knows its distance to 9 satellites. You take the first equation away from the others. How many linear equations do you get?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Where are you?",
+      "difficulty": "entry",
+      "explanation": "The first one is used up."
+    },
+    {
+      "id": "where-best",
+      "type": "command",
+      "prompt": "You get $`x = 4`$, $`y = 9`$ and $`x + y = 10`$. What's the best place by least squares?",
+      "accept": [
+        "(3, 8)"
+      ],
+      "match": "math",
+      "category": "Where are you?",
+      "difficulty": "advanced",
+      "explanation": "There are 3 too few, so 1 for each measurement."
+    }
+  ]
+}

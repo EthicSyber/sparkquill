@@ -223,17 +223,3 @@ def norm(a: list[Expr]) -> Expr:
     if any(has(v, "#i") for v in a):
         return power(tidy(add(*(power(fn("abs", v), num(2)) for v in a))), HALF)
     return power(dot(a, a), HALF)
-
-
-def orthonormal(vs: list[list[Expr]]) -> list[list[Expr]]:
-    """Gram and Schmidt's method."""
-    out: list[list[Expr]] = []
-    for v in vs:
-        w = list(v)
-        for u in out:
-            c = dot(v, u)
-            w = [tidy(sub(a, mul(c, b))) for a, b in zip(w, u)]
-        size = norm(w)
-        if not is_zero(size):
-            out.append([tidy(mul(a, power(size, MINUS))) for a in w])
-    return out

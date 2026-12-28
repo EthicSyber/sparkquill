@@ -95,4 +95,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless spaces and bases',
     about: 'What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.',
   },
+  {
+    id: 'lengths-and-right-angles',
+    title: 'Endless lengths and right angles',
+    about: 'Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.',
+  },
 ]);

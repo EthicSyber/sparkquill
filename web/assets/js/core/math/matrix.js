@@ -206,18 +206,3 @@ export function norm(a) {
   if (a.some((v) => has(v, '#i'))) return power(tidy(add(...a.map((v) => power(fn('abs', v), num(2))))), HALF);
   return power(dot(a, a), HALF);
 }
-
-/** Gram and Schmidt's method. */
-export function orthonormal(vs) {
-  const out = [];
-  for (const v of vs) {
-    let w = v;
-    for (const u of out) {
-      const c = dot(v, u);
-      w = w.map((a, i) => tidy(sub(a, mul(c, u[i]))));
-    }
-    const size = norm(w);
-    if (!isZero(size)) out.push(w.map((a) => tidy(mul(a, power(size, MINUS)))));
-  }
-  return out;
-}

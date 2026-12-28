@@ -8820,6 +8820,481 @@ function basRankOne(rng) {
   return length(`For which ${f('k')} does ${f(gridTex(m))} have the rank 1?`, right, without([-right, c, k, c + k, k * a + k * b], right), why);
 }
 
+/** Three directions in space that are perpendicular to each other. */
+// prettier-ignore
+const SQUARE_CORNERS = [
+  [[1, 1, 0], [1, -1, 1], [1, -1, -2]], [[1, 1, 1], [1, -1, 0], [1, 1, -2]], [[2, 1, 2], [1, 2, -2], [2, -2, -1]], [[1, 0, 1], [0, 1, 0], [1, 0, -1]],
+  [[1, 2, -1], [1, 0, 1], [1, -1, -1]], [[2, 1, 0], [1, -2, 1], [1, -2, -5]],
+];
+/** Vectors whose length comes out even, with their length at the end. */
+// prettier-ignore
+const EVEN_LENGTHS = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [1, 2, 2, 3], [2, 1, 2, 3], [2, 3, 6, 7], [6, 2, 3, 7], [1, 4, 8, 9], [4, 4, 7, 9]];
+/** Directions in the plane with short numbers. */
+// prettier-ignore
+const SHORT_WAYS = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [2, 3], [3, 2], [1, -1], [2, -1], [1, -2], [3, -1]];
+
+/** Three perpendicular directions, in any of three orders. */
+function cornerOf(rng) {
+  const [k, vs] = [rng.int(0, 2), rng.pick(SQUARE_CORNERS)];
+  return [...vs.slice(k), ...vs.slice(0, k)];
+}
+/** The direction that's perpendicular to one in the plane. */
+const acrossFrom = (v) => [-v[1], v[0]];
+
+function prpAngle(rng) {
+  const [u, v, s] = [someRow(rng, 2, 6), someRow(rng, 2, 6), rng.pick([-1, 1])];
+  const rest = dotOf(u, v);
+  const right = -s * rest;
+  const why = `The dot product has to be 0: ${f(`${s < 0 ? '-' : ''}k${tailTerm(rest, '')} = 0`)}.`;
+  const ask = `For which ${f('k')} are ${f(vecOf(['k', ...u]))} and ${f(vecOf([s, ...v]))} orthogonal?`;
+  return length(ask, right, without([-right, u[0] * v[1] + u[1] * v[0], right + s, u[0] + v[0], u[0] * v[0]], right), why);
+}
+
+function prpCoords(rng) {
+  const u = rng.pick(SHORT_WAYS);
+  const [v, right] = [acrossFrom(u), someRow(rng, 2, 5)];
+  const [goal, size] = [mixed(right[0], u, right[1], v), dotOf(u, u)];
+  const [one, two] = [u, v].map((w, k) => f(`${over(dotOf(goal, w), size)} = ${right[k]}`));
+  const why = `The two are perpendicular, so each coordinate is a dot product: ${one} and ${two}.`;
+  const near = [[right[1], right[0]], [dotOf(goal, u), dotOf(goal, v)], [right[0], -right[1]], goal];
+  return vector(`What are the coordinates of ${f(vecOf(goal))} in the basis ${f(vecOf(u))} and ${f(vecOf(v))}?`, right, withoutRows(near, right), why);
+}
+
+function prpOne(rng) {
+  const [vs, c, which] = [cornerOf(rng), someRow(rng, 3, 4), rng.int(0, 2)];
+  const goal = mixed(1, mixed(c[0], vs[0], c[1], vs[1]), c[2], vs[2]);
+  const [right, top, size] = [c[which], dotOf(goal, vs[which]), dotOf(vs[which], vs[which])];
+  const place = ['first', 'second', 'third'][which];
+  const [one, two, three] = vs.map((v) => f(vecOf(v)));
+  const ask = `${one}, ${two} and ${three} are orthogonal. What's the **${place}** coordinate of ${f(vecOf(goal))} in this basis?`;
+  const why = `You only need this one vector. The dot products are ${top} and ${size}: ${f(`${over(top, size)} = ${right}`)}.`;
+  return length(ask, right, without([top, -right, c[(which + 1) % 3], c[(which + 2) % 3], size], right), why);
+}
+
+function prpLong(rng) {
+  const picked = rng.pick(EVEN_LENGTHS);
+  const [v, right] = [picked.slice(0, -1), picked.at(-1)];
+  const signs = v.slice(1).map(() => rng.pick([-1, 1]));
+  const arrows = ['u', 'v', 'w'].slice(0, v.length).map((name) => `\\vec{${name}}`);
+  const rest = signs.map((s, k) => ` ${s < 0 ? '-' : '+'} ${inFront(v[k + 1])}${arrows[k + 1]}`).join('');
+  const names = arrows.map(f);
+  const squares = v.map((k) => `${k}^2`).join(' + ');
+  const ask = `${names.slice(0, -1).join(', ')} and ${names.at(-1)} are orthonormal. How long is ${f(`${inFront(v[0])}${arrows[0]}${rest}`)}?`;
+  const why = `Right angles and the length 1, so Pythagoras is enough: ${f(`${ROOT}{${squares}} = ${right}`)}.`;
+  return length(ask, right, without([totalOf(v), right * right, right + 1, Math.max(...v), right - 1], right), why);
+}
+
+function prpNearest(rng) {
+  const [a, t, s] = [rng.pick(SHORT_WAYS), nonzero(rng, -4, 4), nonzero(rng, -3, 3)];
+  const n = acrossFrom(a);
+  const [w, right, size, left] = [mixed(t, a, s, n), times(t, a), dotOf(a, a), times(s, n)];
+  const shadow = f(`${over(t * size, size)} ${DOT} ${vecOf(a)} = ${vecOf(right)}`);
+  const why = `It's the shadow: ${shadow}. What's left, ${f(vecOf(left))}, is perpendicular to the line.`;
+  const ask = `Which point on the line through the origin along ${f(vecOf(a))} is nearest to ${f(vecOf(w))}?`;
+  return vector(ask, right, withoutRows([left, times(t + 1, a), times(t - 1, a), mixed(t, a, -s, n)], right), why);
+}
+
+function prpNearestSpace(rng) {
+  const [a, n] = cornerOf(rng);
+  const [t, s] = [nonzero(rng, -4, 4), nonzero(rng, -3, 3)];
+  const [w, right, size] = [mixed(t, a, s, n), times(t, a), dotOf(a, a)];
+  const why = `The dot products are ${t * size} and ${size}, so it's ${t} times ${f(vecOf(a))}.`;
+  const ask = `What's the shadow of ${f(vecOf(w))} on the line through the origin along ${f(vecOf(a))}?`;
+  return vector(ask, right, withoutRows([times(s, n), times(t + 1, a), times(-t, a), mixed(t, a, -s, n)], right), why);
+}
+
+function prpDistance(rng) {
+  const [p, q, h] = rng.pick(EVEN_LENGTHS.slice(0, 5));
+  const a = rng.int(0, 1) ? [p, q] : [q, -p];
+  const [t, s] = [nonzero(rng, -2, 2), nonzero(rng, -3, 3)];
+  const n = acrossFrom(a);
+  const [w, right] = [mixed(t, a, s, n), abs(s) * h];
+  const why = `The nearest point is ${f(vecOf(times(t, a)))}, and what's left is ${f(vecOf(times(s, n)))} with the length ${right}.`;
+  const ask = `How far is ${f(vecOf(w))} from the line through the origin along ${f(vecOf(a))}?`;
+  return length(ask, right, without([abs(t) * h, h, right * h, abs(s), right + h], right), why);
+}
+
+function prpBeside(rng) {
+  const [a, start, t, s] = [rng.pick(SHORT_WAYS), someRow(rng, 2, 5), nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  const n = acrossFrom(a);
+  const [moved, shade] = [mixed(t, a, s, n), times(t, a)];
+  const [w, right] = [mixed(1, start, 1, moved), mixed(1, start, 1, shade)];
+  const slide = `Slide the line to the origin: ${f(vecOf(w))} becomes ${f(vecOf(moved))}, its shadow is ${f(vecOf(shade))}, and then slide back.`;
+  const ask = `Which point on the line through ${f(vecOf(start))} along ${f(vecOf(a))} is nearest to ${f(vecOf(w))}?`;
+  return vector(ask, right, withoutRows([shade, mixed(1, start, t + 1, a), mixed(1, start, -t, a), mixed(1, start, s, n)], right), slide);
+}
+
+function prpPlane(rng) {
+  const [u, v, n] = cornerOf(rng);
+  const [c, s] = [someRow(rng, 2, 3), nonzero(rng, -3, 3)];
+  const right = mixed(c[0], u, c[1], v);
+  const w = mixed(1, right, s, n);
+  const [one, two] = [f(vecOf(u)), f(vecOf(v))];
+  const sum = f(`${c[0]} ${DOT} ${vecOf(u)} ${plusPart(c[1], vecOf(v))} = ${vecOf(right)}`);
+  const near = [times(c[0], u), times(c[1], v), times(s, n), mixed(1, right, -s, n)];
+  const ask = `Which point in the span of ${one} and ${two} is nearest to ${f(vecOf(w))}?`;
+  return vector(ask, right, withoutRows(near, right), `${one} and ${two} are perpendicular, so add the two shadows: ${sum}.`);
+}
+
+function prpFromPlane(rng) {
+  let [u, v, n] = cornerOf(rng);
+  if (n[0] < 0) n = times(-1, n);
+  const [c, s] = [someRow(rng, 2, 2), nonzero(rng, -3, 3)];
+  const right = mixed(c[0], u, c[1], v);
+  const w = mixed(1, right, s, n);
+  let shown = n[0] ? `${inFront(n[0])}x` : '';
+  for (const [k, name] of [
+    [n[1], 'y'],
+    [n[2], 'z'],
+  ])
+    // prettier-ignore
+    if (k) shown += shown ? tailTerm(k, name) : `${k < 0 ? '-' : ''}${inFront(abs(k))}${name}`;
+  const why = `${f(vecOf(n))} is perpendicular to the plane. The shadow on it is ${f(vecOf(times(s, n)))}, so take that away.`;
+  const near = [times(s, n), mixed(1, right, 2 * s, n), mixed(1, right, -s, n), times(-1, right)];
+  return vector(`Which point of the plane ${f(`${shown} = 0`)} is nearest to ${f(vecOf(w))}?`, right, withoutRows(near, right), why);
+}
+
+function prpLeft(rng) {
+  const [u, n] = cornerOf(rng);
+  const [t, s] = [nonzero(rng, -3, 3), nonzero(rng, -2, 2)];
+  const [w, right, size] = [mixed(t, u, s, n), times(s, n), dotOf(u, u)];
+  const shadow = f(`${over(t * size, size)} ${DOT} ${vecOf(u)} = ${vecOf(times(t, u))}`);
+  const ask = `You straighten ${f(vecOf(u))} and ${f(vecOf(w))}, in this order. What's left of the second vector?`;
+  const near = [times(t, u), mixed(1, w, -1, u), mixed(1, w, t, u), times(-1, right)];
+  return vector(ask, right, withoutRows(near, right), `The shadow is ${shadow}. Take it away from ${f(vecOf(w))}.`);
+}
+
+function prpThird(rng) {
+  const [u, v, n] = cornerOf(rng);
+  const [k, c, s] = [rng.pick([-1, 1, 2]), someRow(rng, 2, 2), nonzero(rng, -2, 2)];
+  const [second, right] = [mixed(1, v, k, u), times(s, n)];
+  const w = mixed(1, mixed(c[0], u, c[1], v), s, n);
+  const [one, two] = [f(`${c[0]} ${DOT} ${vecOf(u)}`), f(`${c[1]} ${DOT} ${vecOf(v)}`)];
+  const why = `The second one becomes ${f(vecOf(v))}. From the third one, take away ${one} and ${two}.`;
+  const start = `You straighten ${f(vecOf(u))}, ${f(vecOf(second))} and ${f(vecOf(w))}, in this order, without changing any lengths to 1.`;
+  const near = [v, mixed(1, w, -c[0], u), mixed(1, w, -c[1], v), times(-1, right)];
+  return vector(`${start} What does the **third** one become?`, right, withoutRows(near, right), why);
+}
+
+/** A turn or a mirror with fractions: the numbers above, and the number below. */
+function wholeOver(rng) {
+  const [p, up, h] = rng.pick(EVEN_LENGTHS.slice(0, 5));
+  const [q, s] = [up * rng.pick([-1, 1]), rng.pick([-1, 1])];
+  return [
+    [
+      [p, -s * q],
+      [q, s * p],
+    ],
+    h,
+  ];
+}
+
+function prpMissing(rng) {
+  const [m, h] = wholeOver(rng);
+  const right = m[0][1];
+  const why = `The columns have to be perpendicular: ${f(`${m[0][0]}k${tailTerm(m[1][0] * m[1][1], '')} = 0`)}.`;
+  const ask = `For which ${f('k')} does ${f(`${over(1, h)} ${gridTex([[m[0][0], 'k'], m[1]])}`)} keep all lengths?`;
+  return length(ask, right, without([-right, m[0][0], m[1][1], -m[0][0], h], right), why);
+}
+
+function prpUndo(rng) {
+  const [m, h] = wholeOver(rng);
+  const right = flipped(m);
+  const near = [
+    m,
+    scaled(right, -1),
+    [m[1], m[0]],
+    [
+      [m[1][1], m[0][1]],
+      [m[1][0], m[0][0]],
+    ],
+  ];
+  const ask = `The inverse of ${f(`${over(1, h)} ${gridTex(m)}`)} is ${f(over(1, h))} times a matrix. Which one?`;
+  return tables(ask, right, near, 'The columns are orthonormal, so the transpose is the inverse: swap rows and columns.');
+}
+
+function prpKeeps(rng) {
+  const picked = rng.pick(EVEN_LENGTHS);
+  const h = picked.at(-1);
+  const v = picked.slice(0, -1).map((p) => rng.pick([-1, 1]) * p);
+  const start = `${f('Q')} has orthonormal columns and as many rows.`;
+  if (rng.int(0, 1)) {
+    const near = [h * h, totalOf(v.map(abs)), h + 1, 1, 0];
+    return length(`${start} How long is ${f(`Q ${vecOf(v)}`)}?`, h, without(near, h), `It keeps lengths: ${f(`${ROOT}{${dotOf(v, v)}} = ${h}`)}.`);
+  }
+  const w = someRow(rng, v.length, 5);
+  const right = dotOf(v, w);
+  const ask = `${start} What's the dot product of ${f(`Q ${vecOf(v)}`)} and ${f(`Q ${vecOf(w)}`)}?`;
+  return length(ask, right, without([0, -right, right + h, h, 1], right), `It keeps dot products, so work it out without ${f('Q')}: ${right}.`);
+}
+
+function prpTriangle(rng) {
+  const [p, q, h] = rng.pick(EVEN_LENGTHS.slice(0, 2));
+  const [a, b, c] = [rng.int(1, 3), nonzero(rng, -3, 3), rng.int(1, 3)];
+  // prettier-ignore
+  const [m, right] = [[[p * a, p * b - q * c], [q * a, q * b + p * c]], [[h * a, h * b], [0, h * c]]];
+  // prettier-ignore
+  const near = [[[h * a, 0], [h * b, h * c]], [[p, -q], [q, p]], [[h * a, h * b], [0, 1]], [[a, b], [0, c]]];
+  const second = `The second one has the dot product ${h * b} with the first direction, and what's left of it has the length ${h * c}.`;
+  const start = `Write ${f(gridTex(m))} as ${f('QR')}, with orthonormal columns in ${f('Q')} and positive numbers on the diagonal of the triangle ${f('R')}.`;
+  return tables(`${start} What's ${f('R')}?`, right, near, `The first column has the length ${h * a}. ${second}`);
+}
+
+function prpSolve(rng) {
+  const [a, b, c, right] = [rng.int(1, 5), nonzero(rng, -5, 5), rng.int(2, 5), someRow(rng, 2, 6)];
+  const [x, y] = right;
+  const goal = [a * x + b * y, c * y];
+  // prettier-ignore
+  const start = `${f('A = QR')} with ${f(`R = ${gridTex([[a, b], [0, c]])}`)} and ${f(`Q^T\\vec{b} = ${vecOf(goal)}`)}.`;
+  const first = f(`${inFront(a)}x_1${tailTerm(b * y, '')} = ${goal[0]}`);
+  const why = `Solve ${f('R\\vec{x} = Q^T\\vec{b}')} from the bottom up: ${f(`${c}x_2 = ${goal[1]}`)} gives ${y}, and then ${first} gives ${x}.`;
+  const near = [[y, x], goal, [goal[0] - y, y], [-x, y]]; // prettier-ignore
+  return vector(`${start} What's the solution of ${f('A\\vec{x} = \\vec{b}')}?`, right, withoutRows(near, right), why);
+}
+
+function prpVolume(rng) {
+  const [a, b, c] = [rng.int(2, 7), rng.int(2, 7), rng.int(2, 7)];
+  const [p, q, r] = someRow(rng, 3, 6);
+  const right = a * b * c;
+  // prettier-ignore
+  const triangle = gridTex([[a, p, q], [0, b, r], [0, 0, c]]);
+  const ask = `${f('A = QR')}, and ${f(`R = ${triangle}`)}. What's the volume of the box that the columns of ${f('A')} span?`;
+  const product = f(`${a} ${DOT} ${b} ${DOT} ${c} = ${right}`);
+  const why = `${f('Q')} keeps every volume, so only the diagonal of the triangle counts: ${product}.`;
+  return length(ask, right, without([a + b + c, right + p, a * b, b * c, right * 2], right), why);
+}
+
+function prpMean(rng) {
+  const [right, gaps] = [rng.int(20, 90), someRow(rng, 3, 6)];
+  const values = [...gaps.map((g) => right + g), right - totalOf(gaps)];
+  const sorted = [...values].sort((p, q) => p - q);
+  const why = `The best answer is the mean: ${f(`${over(totalOf(values), 4)} = ${right}`)}.`;
+  const start = `You measure the same length four times: ${values.slice(0, 3).join(', ')} and ${values[3]} mm.`;
+  const ask = `${start} Which ${f('x')} makes the sum of the squares of the four gaps as small as possible?`;
+  return length(ask, right, without([sorted[1], sorted[2], sorted[3], sorted[0], right - 1], right), why);
+}
+
+function prpScale(rng) {
+  const [a, b, k] = [rng.int(10, 60), rng.int(10, 60), nonzero(rng, -3, 3)];
+  const [c, right] = [a + b + 3 * k, [a + k, b + k]];
+  const word = k > 0 ? 'too much' : 'too little';
+  const systems = `Or solve ${f(`2x + y = ${a + c}`)} and ${f(`x + 2y = ${b + c}`)}.`;
+  const why = `Together, it's ${3 * abs(k)} g ${word}. That's shared by three measurements, ${abs(k)} g for each. ${systems}`;
+  const start = `A letter weighs ${a} g, another one ${b} g, and both together ${c} g. That can't be right.`;
+  const near = [
+    [a, b],
+    [a + 3 * k, b],
+    [a, b + 3 * k],
+    [a - k, b - k],
+    [a + 2 * k, b + 2 * k],
+  ];
+  return vector(`${start} What are the best two weights by least squares?`, right, withoutRows(near, right), why);
+}
+
+function prpProducts(rng) {
+  const m = someTable(rng, 3, 2, 4);
+  const [u, v] = flipped(m);
+  const [p, q, r] = [dotOf(u, u), dotOf(u, v), dotOf(v, v)];
+  // prettier-ignore
+  const near = [[[p, 0], [0, r]], [[q, r], [p, q]], [[p, -q], [-q, r]], [[totalOf(u), q], [q, totalOf(v)]]];
+  const why = `The entries are the dot products of the columns: ${p}, ${q} and ${r}.`;
+  // prettier-ignore
+  return tables(`What's ${f('A^T A')} for ${f(`A = ${gridTex(m)}`)}?`, [[p, q], [q, r]], near, why);
+}
+
+function prpGoal(rng) {
+  const [m, b] = [someTable(rng, 3, 2, 4), someRow(rng, 3, 5)];
+  const [u, v] = flipped(m);
+  const right = [dotOf(u, b), dotOf(v, b)];
+  const ask = `What's ${f('A^T\\vec{b}')} for ${f(`A = ${gridTex(m)}`)} and ${f(`\\vec{b} = ${vecOf(b)}`)}?`;
+  const near = [[right[1], right[0]], times(-1, right), [0, 1].map((k) => m[k][0] * b[0] + m[k][1] * b[1]), [totalOf(u), totalOf(v)]];
+  return vector(ask, right, withoutRows(near, right), `It's the dot product of each column with ${f('\\vec{b}')}.`);
+}
+
+function prpLine(rng) {
+  const [c, m, s] = [rng.int(-6, 6), nonzero(rng, -5, 5), nonzero(rng, -3, 3)];
+  const heights = [c + s, c + m - 2 * s, c + 2 * m + s];
+  const [one, two, three] = heights.map((y, x) => f(vecOf([x, y])));
+  const [first, second] = [f(`3c + 3m = ${totalOf(heights)}`), f(`3c + 5m = ${heights[1] + 2 * heights[2]}`)];
+  const ask = `You fit a line ${f('y = c + mx')} to ${one}, ${two} and ${three} by least squares. What's ${f('(c, m)')}?`;
+  const near = [
+    [m, c],
+    [heights[0], heights[1] - heights[0]],
+    [heights[0], m],
+    [c, m + s],
+  ];
+  return vector(ask, [c, m], withoutRows(near, [c, m]), `The normal equations are ${first} and ${second}.`);
+}
+
+function prpGaps(rng) {
+  const [c, m, gaps] = [rng.int(-5, 5), nonzero(rng, -4, 4), [0, 0, 0, 0].map(() => rng.int(-3, 3))];
+  if (gaps.every((g) => g === 0)) gaps[0] = 1;
+  const points = gaps.map((g, x) => f(vecOf([x, c + m * x + g]))).join(', ');
+  const [right, sum] = [dotOf(gaps, gaps), totalOf(gaps)];
+  const line = f(`y = ${m < 0 ? '-' : ''}${inFront(abs(m))}x${tailTerm(c, '')}`);
+  const why = `The gaps are ${gaps.slice(0, 3).join(', ')} and ${gaps[3]}. Square each one and add.`;
+  const ask = `The line is ${line}, and the points are ${points}. What do the squares of the four gaps add up to?`;
+  return length(ask, right, without([totalOf(gaps.map(abs)), abs(sum), right + 2, right * 2, sum ** 2], right), why);
+}
+
+function prpOrigin(rng) {
+  // prettier-ignore
+  const [xs, n] = rng.pick([
+    [[1, 2, 2], [2, 1, -2]], [[1, 2, 3], [1, 1, -1]], [[1, 1, 2], [1, 1, -1]], [[1, 2, 3], [3, 0, -1]], [[1, 3, 4], [1, 1, -1]], [[1, 2, 4], [2, 1, -1]],
+  ]);
+  const [right, s] = [nonzero(rng, -5, 5), nonzero(rng, -3, 3)];
+  const ys = mixed(right, xs, s, n);
+  const [top, size] = [dotOf(xs, ys), dotOf(xs, xs)];
+  const [one, two, three] = xs.map((x, k) => f(vecOf([x, ys[k]])));
+  const why = `There's only one column, ${f(vecOf(xs))}, so it's one shadow: ${f(`${over(top, size)} = ${right}`)}.`;
+  const line = `for a line ${f('y = mx')} through the origin and the points ${one}, ${two} and ${three}`;
+  const ask = `Which slope ${f('m')} is the best one by least squares ${line}?`;
+  return length(ask, right, without([top, -right, ys[0], right + s, right - s], right), why);
+}
+
+function prpProjector(rng) {
+  const [a, b] = rng.pick(SHORT_WAYS);
+  const size = a * a + b * b;
+  // prettier-ignore
+  const right = [[a * a, a * b], [a * b, b * b]];
+  // prettier-ignore
+  const near = [[[b * b, -a * b], [-a * b, a * a]], [[a * a, 0], [0, b * b]], [[a, b], [a, b]], [[a * a, -a * b], [-a * b, b * b]]];
+  const ask = `The matrix that drops everything onto the line along ${f(vecOf([a, b]))} is ${f(over(1, size))} times a matrix of whole numbers. Which one?`;
+  const why = `It's the column ${f(vecOf([a, b]))} times the same numbers as a row, and ${size} is the square of the length.`;
+  return tables(ask, right, near, why);
+}
+
+function prpComplement(rng) {
+  const [n, r] = [rng.int(5, 12), rng.int(1, 4)];
+  const right = n - r;
+  const ask = `A projection matrix has ${n} rows, and its diagonal adds up to ${r}. What's the dimension of the space that it sends to zero?`;
+  const why = `The sum of the diagonal is the dimension of the space where everything lands. The rest is lost: ${f(`${n} - ${r} = ${right}`)}.`;
+  return length(ask, right, without([r, n, right + 1, right - 1, n + r], right), why);
+}
+
+function prpShortest(rng) {
+  const [v, t] = [someRow(rng, 3, 3), nonzero(rng, -4, 4)];
+  v[0] = abs(v[0]);
+  const [size, right] = [dotOf(v, v), times(t, v)];
+  const shown = f(`${inFront(v[0])}x${tailTerm(v[1], 'y')}${tailTerm(v[2], 'z')} = ${t * size}`);
+  const why = `It's a multiple of the row ${f(vecOf(v))}, and ${f(`t ${DOT} ${size} = ${t * size}`)} gives ${f(`t = ${t}`)}.`;
+  const near = [v, times(-t, v), [t * size, 0, 0], times(t + 1, v), times(t - 1, v)];
+  return vector(`What's the shortest solution ${f('(x, y, z)')} of ${shown}?`, right, withoutRows(near, right), why);
+}
+
+function prpWaste(rng) {
+  const [u, v, n] = cornerOf(rng);
+  const [c, s] = [someRow(rng, 2, 2), nonzero(rng, -3, 3)];
+  const right = mixed(c[0], u, c[1], v);
+  const p = mixed(1, right, s, n);
+  const start = `${f(vecOf(p))} solves a system, and ${f(vecOf(n))} spans the nullspace of its matrix.`;
+  const near = [mixed(1, right, -s, n), times(s, n), mixed(1, right, 2 * s, n), mixed(1, p, -1, n)];
+  const why = `Take away the part in the nullspace, the shadow ${f(vecOf(times(s, n)))}.`;
+  return vector(`${start} What's the shortest solution?`, right, withoutRows(near, right), why);
+}
+
+function prpFlip(rng) {
+  const [v, n] = cornerOf(rng);
+  const [t, s] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  const [w, right] = [mixed(t, v, s, n), mixed(-t, v, s, n)];
+  const why = `The shadow on ${f(vecOf(v))} is ${f(vecOf(times(t, v)))}. Take it away twice.`;
+  const ask = `${f(vecOf(v))} sticks straight out of a mirror through the origin. Where does the mirror send ${f(vecOf(w))}?`;
+  return vector(ask, right, withoutRows([times(s, n), times(-1, right), times(-1, w), mixed(-2 * t, v, s, n)], right), why);
+}
+
+function prpAim(rng) {
+  const picked = rng.pick(EVEN_LENGTHS);
+  const h = picked.at(-1);
+  const [first, ...rest] = picked.slice(0, -1).map((p) => rng.pick([-1, 1]) * p);
+  const [a, right, goal] = [f(vecOf([first, ...rest])), [first - h, ...rest], [h, ...rest.map(() => 0)]];
+  const why = `The mirror keeps the length, so the goal is ${f(vecOf(goal))}. The way from there to ${a} sticks straight out of the mirror.`;
+  const ask = `A mirror sends ${a} onto the positive x-axis. Take the vector less its goal. What do you get?`;
+  return vector(ask, right, withoutRows([goal, [first + h, ...rest], [0, ...rest], [first - 1, ...rest]], right), why);
+}
+
+function prpFunctions(rng) {
+  const [a, b] = [nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const right = -a;
+  const shown = `${3 * a}x^2`;
+  const why = `The part with ${f('x')} cancels. From ${f('-1')} to 1, the integral of ${f(shown)} is ${2 * a}, and that of ${f('k')} is ${f('2k')}.`;
+  const start = `The dot product of two functions is the integral of their product from ${f('-1')} to 1.`;
+  const ask = `${start} For which ${f('k')} is ${f(`${shown}${tailTerm(b, 'x')} + k`)} perpendicular to the function 1?`;
+  return length(ask, right, without([a, -3 * a, b, -b, 2 * a], right), why);
+}
+
+function prpWaves(rng) {
+  const [a, b, c, d] = someRow(rng, 4, 6);
+  // prettier-ignore
+  const [m, n, k] = rng.pick([[1, 2, 3], [2, 3, 5], [3, 1, 4], [2, 5, 1], [4, 2, 3]]);
+  const wave = (speed) => `\\sin ${inFront(speed)}x`;
+  const lead = (v) => (v === -1 ? '-' : inFront(v));
+  const [one, two] = [f(`${lead(a)}${wave(m)}${tailTerm(b, wave(n))}`), f(`${lead(c)}${wave(k)}${tailTerm(d, wave(m))}`)];
+  const right = a * d;
+  const product = f(`${a} ${DOT} ${inBrackets(d)} = ${right}`);
+  const why = `Different waves are perpendicular. Only ${f(wave(m))} is in both, and its dot product with itself is ${f(PI)}: ${product}.`;
+  const start = `The dot product of two functions is the integral of their product from ${f(`-${PI}`)} to ${f(PI)}.`;
+  const ask = `${start} For ${one} and ${two}, it's a number times ${f(PI)}. Which number?`;
+  return length(ask, right, without([a * c + b * d, a * c, b * d, 0, a + d, -right], right), why);
+}
+
+/** Four dots in a row: how bright they are, left against right, and the neighbors. */
+const FOUR_DOTS = `${f('(1, 1, 1, 1)')}, ${f('(1, 1, -1, -1)')}, ${f('(1, -1, 0, 0)')} and ${f('(0, 0, 1, -1)')}`;
+const dotsOf = ([a, b, c, d]) => [a + b + c, a + b - c, a - b + d, a - b - d];
+
+function prpBlocks(rng) {
+  const right = [rng.int(4, 9), rng.int(-2, 2), rng.int(-2, 2), rng.int(-2, 2)];
+  const [mean, half, left, side] = right;
+  const [a, b, c, d] = dotsOf(right);
+  const ask = `A row of four dots has the brightness ${f(vecOf([a, b, c, d]))}. What are its coordinates in the basis ${FOUR_DOTS}?`;
+  const second = f(`${over(a + b - c - d, 4)} = ${half}`);
+  const others = `${f(`${a} - ${inBrackets(b)}`)} and ${f(`${c} - ${inBrackets(d)}`)}`;
+  const why = `The first one is the mean, ${mean}. The second one is ${second}, and the others are half of the differences ${others}.`;
+  const near = [
+    [a + b + c + d, a + b - c - d, a - b, c - d],
+    [mean, 2 * half, a - b, c - d],
+    [mean, side, left, half],
+    [mean, -half, left, side],
+  ];
+  return vector(ask, right, withoutRows(near, right), why);
+}
+
+function prpDots(rng) {
+  const c = [rng.int(4, 9), nonzero(rng, -2, 2), nonzero(rng, -2, 2), nonzero(rng, -2, 2)];
+  const right = dotsOf(c);
+  const [left, side] = [c[0] + c[1], c[0] - c[1]];
+  const ask = `The coordinates of four dots are ${f(vecOf(c))} in the basis ${FOUR_DOTS}. How bright are the dots?`;
+  const means = `The two on the left have the mean ${left}, and the two on the right ${side}.`;
+  const near = [[left, left, side, side], [...right].reverse(), [right[1], right[0], right[3], right[2]], c];
+  return vector(ask, right, withoutRows(near, right), `${means} The last two numbers say how far each dot is from there.`);
+}
+
+function prpError(rng) {
+  const c = [rng.int(5, 9), nonzero(rng, -4, 4), nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  const [, side, p, q] = c;
+  const right = 2 * (p * p + q * q);
+  const start = `The coordinates of four dots are ${f(vecOf(c))} in the basis ${FOUR_DOTS}. You leave out the last two coordinates.`;
+  const sum = f(`${inBrackets(p)}^2 ${DOT} 2 + ${inBrackets(q)}^2 ${DOT} 2 = ${right}`);
+  const near = [p * p + q * q, 2 * right, abs(p) + abs(q), 4 * side * side, right + 4 * side * side];
+  const ask = `${start} What's the square of the length of the gap?`;
+  return length(ask, right, without(near, right), `With right angles, the error is what you leave out: ${sum}.`);
+}
+
+function prpTowers(rng) {
+  const s = rng.pick([10, 12, 20]);
+  const [x, y] = [rng.int(1, 9), rng.int(1, 9)];
+  const [d, e, g] = [x * x + y * y, (s - x) ** 2 + y * y, x * x + (s - y) ** 2];
+  const places = `${f('(0, 0)')}, ${f(`(${s}, 0)`)} and ${f(`(0, ${s})`)}`;
+  const ask = `Towers stand at ${places}. The **squares** of your distances to them are ${d}, ${e} and ${g}. Where are you?`;
+  const [one, two] = [f(`-${2 * s}x + ${s * s} = ${e - d}`), f(`-${2 * s}y + ${s * s} = ${g - d}`)];
+  const near = [
+    [y, x],
+    [s - x, s - y],
+    [x, s - y],
+    [s - x, y],
+  ];
+  return vector(ask, [x, y], withoutRows(near, [x, y]), `Take the first equation away from the others: ${one} and ${two}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -9676,6 +10151,43 @@ export const KINDS = Object.freeze({
   'bas-magic': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basMagic),
   'bas-heal': kind('spaces-and-bases', 'Functions, squares and codes', 'advanced', basHeal),
   'bas-thin': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basThin),
+  'prp-angle': kind('lengths-and-right-angles', 'Shadows and nearest points', 'entry', prpAngle),
+  'prp-coords': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpCoords),
+  'prp-one': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpOne),
+  'prp-long': kind('lengths-and-right-angles', 'Shadows and nearest points', 'entry', prpLong),
+  'prp-nearest': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpNearest),
+  'prp-nearest-space': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpNearestSpace),
+  'prp-distance': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpDistance),
+  'prp-beside': kind('lengths-and-right-angles', 'Shadows and nearest points', 'advanced', prpBeside),
+  'prp-plane': kind('lengths-and-right-angles', 'Shadows and nearest points', 'intermediate', prpPlane),
+  'prp-from-plane': kind('lengths-and-right-angles', 'Shadows and nearest points', 'advanced', prpFromPlane),
+  'prp-left': kind('lengths-and-right-angles', 'Straight bases', 'intermediate', prpLeft),
+  'prp-third': kind('lengths-and-right-angles', 'Straight bases', 'advanced', prpThird),
+  'prp-missing': kind('lengths-and-right-angles', 'Straight bases', 'entry', prpMissing),
+  'prp-undo': kind('lengths-and-right-angles', 'Straight bases', 'entry', prpUndo),
+  'prp-keeps': kind('lengths-and-right-angles', 'Straight bases', 'entry', prpKeeps),
+  'prp-triangle': kind('lengths-and-right-angles', 'Straight bases', 'advanced', prpTriangle),
+  'prp-solve': kind('lengths-and-right-angles', 'Straight bases', 'intermediate', prpSolve),
+  'prp-volume': kind('lengths-and-right-angles', 'Straight bases', 'entry', prpVolume),
+  'prp-mean': kind('lengths-and-right-angles', 'The best answer', 'entry', prpMean),
+  'prp-scale': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpScale),
+  'prp-products': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpProducts),
+  'prp-goal': kind('lengths-and-right-angles', 'The best answer', 'entry', prpGoal),
+  'prp-line': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpLine),
+  'prp-gaps': kind('lengths-and-right-angles', 'The best answer', 'entry', prpGaps),
+  'prp-origin': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpOrigin),
+  'prp-shortest': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpShortest),
+  'prp-waste': kind('lengths-and-right-angles', 'The best answer', 'advanced', prpWaste),
+  'prp-towers': kind('lengths-and-right-angles', 'The best answer', 'intermediate', prpTowers),
+  'prp-projector': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpProjector),
+  'prp-complement': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'entry', prpComplement),
+  'prp-flip': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpFlip),
+  'prp-aim': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'entry', prpAim),
+  'prp-functions': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'advanced', prpFunctions),
+  'prp-waves': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpWaves),
+  'prp-blocks': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpBlocks),
+  'prp-dots': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'entry', prpDots),
+  'prp-error': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpError),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

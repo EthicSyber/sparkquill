@@ -5001,6 +5001,1670 @@
       "answer": "A",
       "category": "LA47: Fewer numbers, same table",
       "explanation": "The full table has nearly a low rank, so a few known numbers fix the rest."
+    },
+    {
+      "id": "la48-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"orthogonal\" mean for vectors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They all have the length 1"
+        },
+        {
+          "id": "B",
+          "text": "They're perpendicular to each other"
+        },
+        {
+          "id": "C",
+          "text": "They point in opposite directions"
+        },
+        {
+          "id": "D",
+          "text": "They add up to the zero vector"
+        }
+      ],
+      "answer": "B",
+      "category": "LA48: Streets at right angles",
+      "explanation": "The dot product of any two of them is 0. If they also have the length 1, they're orthonormal."
+    },
+    {
+      "id": "la48-q2",
+      "type": "multiple-choice",
+      "prompt": "The basis is orthogonal. How do you get one coordinate of $`\\vec{w}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\vec{w} \\cdot \\vec{u} + \\vec{u} \\cdot \\vec{u}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\dfrac{\\vec{w} \\cdot \\vec{u}}{\\vec{u} \\cdot \\vec{u}}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\dfrac{\\vec{u} \\cdot \\vec{u}}{\\vec{w} \\cdot \\vec{u}}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\vec{w} - \\vec{u}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA48: Streets at right angles",
+      "explanation": "All the other parts disappear in the dot product with $`\\vec{u}`$."
+    },
+    {
+      "id": "la48-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the short formula fail for the basis $`(1, 0)`$ and $`(1, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one contains a zero"
+        },
+        {
+          "id": "B",
+          "text": "The two aren't perpendicular"
+        },
+        {
+          "id": "C",
+          "text": "The two depend on each other"
+        },
+        {
+          "id": "D",
+          "text": "Its numbers are too small"
+        }
+      ],
+      "answer": "B",
+      "category": "LA48: Streets at right angles",
+      "explanation": "Their shadows overlap, so something is counted twice."
+    },
+    {
+      "id": "la48-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you know about orthogonal vectors, none of them zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're independent"
+        },
+        {
+          "id": "B",
+          "text": "They have the same length"
+        },
+        {
+          "id": "C",
+          "text": "There are exactly two of them"
+        },
+        {
+          "id": "D",
+          "text": "Their sum is zero"
+        }
+      ],
+      "answer": "A",
+      "category": "LA48: Streets at right angles",
+      "explanation": "The dot product with each one shows that its weight has to be 0."
+    },
+    {
+      "id": "la49-q1",
+      "type": "multiple-choice",
+      "prompt": "What's left after you've dropped a point onto a line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A vector along the line"
+        },
+        {
+          "id": "B",
+          "text": "Always the zero vector"
+        },
+        {
+          "id": "C",
+          "text": "A vector perpendicular to the line"
+        },
+        {
+          "id": "D",
+          "text": "A vector with the length 1"
+        }
+      ],
+      "answer": "C",
+      "category": "LA49: The nearest point",
+      "explanation": "That's what makes the way the shortest one."
+    },
+    {
+      "id": "la49-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is every other point on the line farther away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line bends away from the point"
+        },
+        {
+          "id": "B",
+          "text": "The numbers in it are always larger"
+        },
+        {
+          "id": "C",
+          "text": "It's at the end of the long side of a right triangle"
+        },
+        {
+          "id": "D",
+          "text": "The angle at the point is always too small"
+        }
+      ],
+      "answer": "C",
+      "category": "LA49: The nearest point",
+      "explanation": "By Pythagoras, the long side is longer than the way to the shadow."
+    },
+    {
+      "id": "la49-q3",
+      "type": "multiple-choice",
+      "prompt": "The line misses the origin. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Slide a point of the line to the origin"
+        },
+        {
+          "id": "B",
+          "text": "Turn the line until it's flat"
+        },
+        {
+          "id": "C",
+          "text": "Divide all the numbers by two"
+        },
+        {
+          "id": "D",
+          "text": "Look for another line"
+        }
+      ],
+      "answer": "A",
+      "category": "LA49: The nearest point",
+      "explanation": "Then find the shadow, and slide back."
+    },
+    {
+      "id": "la49-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you divide by in the formula for the shadow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square of the length"
+        },
+        {
+          "id": "B",
+          "text": "The length"
+        },
+        {
+          "id": "C",
+          "text": "Twice the length"
+        },
+        {
+          "id": "D",
+          "text": "The number of components"
+        }
+      ],
+      "answer": "A",
+      "category": "LA49: The nearest point",
+      "explanation": "$`\\vec{a} \\cdot \\vec{a}`$ is the length times itself."
+    },
+    {
+      "id": "la50-q1",
+      "type": "multiple-choice",
+      "prompt": "When may you add the shadows on two directions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both of them have the length 1"
+        },
+        {
+          "id": "B",
+          "text": "When the directions are perpendicular"
+        },
+        {
+          "id": "C",
+          "text": "When the plane goes through the origin"
+        },
+        {
+          "id": "D",
+          "text": "Always, in any order you like"
+        }
+      ],
+      "answer": "B",
+      "category": "LA50: A shadow on the floor",
+      "explanation": "Otherwise, you count the part that they share twice."
+    },
+    {
+      "id": "la50-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a vector split at a subspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Into a part in it and a perpendicular part"
+        },
+        {
+          "id": "B",
+          "text": "Into two parts with the same length"
+        },
+        {
+          "id": "C",
+          "text": "Into as many parts as it has components"
+        },
+        {
+          "id": "D",
+          "text": "Into a positive and a negative part"
+        }
+      ],
+      "answer": "A",
+      "category": "LA50: A shadow on the floor",
+      "explanation": "And there's only one way to do that."
+    },
+    {
+      "id": "la50-q3",
+      "type": "multiple-choice",
+      "prompt": "A plane in space: what's the dimension of its orthogonal complement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "A",
+      "category": "LA50: A shadow on the floor",
+      "explanation": "There's only one direction that's perpendicular to a plane."
+    },
+    {
+      "id": "la50-q4",
+      "type": "multiple-choice",
+      "prompt": "You know the equation of a plane. What's the quickest way to the nearest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take away the shadow on the perpendicular direction"
+        },
+        {
+          "id": "B",
+          "text": "Find two directions in it and solve a system"
+        },
+        {
+          "id": "C",
+          "text": "Try points of the plane until you're close"
+        },
+        {
+          "id": "D",
+          "text": "Set the largest of the three letters to 0"
+        }
+      ],
+      "answer": "A",
+      "category": "LA50: A shadow on the floor",
+      "explanation": "The numbers in the equation are this direction, and one shadow is less work than two."
+    },
+    {
+      "id": "la51-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you take away from each vector when you straighten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its length, so that only 1 is left"
+        },
+        {
+          "id": "B",
+          "text": "Its shadows on the straight ones before it"
+        },
+        {
+          "id": "C",
+          "text": "Its shadows on all the vectors that follow"
+        },
+        {
+          "id": "D",
+          "text": "The vector right before it, as it is"
+        }
+      ],
+      "answer": "B",
+      "category": "LA51: Straighten them up",
+      "explanation": "What's left is new, and it's perpendicular to everything before."
+    },
+    {
+      "id": "la51-q2",
+      "type": "multiple-choice",
+      "prompt": "Nothing is left of a vector. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It depends on the ones before it"
+        },
+        {
+          "id": "B",
+          "text": "You've made a mistake"
+        },
+        {
+          "id": "C",
+          "text": "It's perpendicular to the others"
+        },
+        {
+          "id": "D",
+          "text": "It was the longest one"
+        }
+      ],
+      "answer": "A",
+      "category": "LA51: Straighten them up",
+      "explanation": "It's its own shadow. Throw it away."
+    },
+    {
+      "id": "la51-q3",
+      "type": "multiple-choice",
+      "prompt": "What stays the same when you straighten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lengths"
+        },
+        {
+          "id": "B",
+          "text": "The span"
+        },
+        {
+          "id": "C",
+          "text": "The angles"
+        },
+        {
+          "id": "D",
+          "text": "The last vector"
+        }
+      ],
+      "answer": "B",
+      "category": "LA51: Straighten them up",
+      "explanation": "You only add multiples of vectors to others."
+    },
+    {
+      "id": "la51-q4",
+      "type": "multiple-choice",
+      "prompt": "When is it best to divide by the lengths?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the end"
+        },
+        {
+          "id": "B",
+          "text": "Before the first step"
+        },
+        {
+          "id": "C",
+          "text": "After each dot product"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "answer": "A",
+      "category": "LA51: Straighten them up",
+      "explanation": "That's where the roots come in, so keep the numbers simple until then."
+    },
+    {
+      "id": "la52-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the columns of a matrix that keeps lengths look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're all the same"
+        },
+        {
+          "id": "B",
+          "text": "They add up to the zero vector"
+        },
+        {
+          "id": "C",
+          "text": "They only hold zeros and ones"
+        },
+        {
+          "id": "D",
+          "text": "They're perpendicular and have the length 1"
+        }
+      ],
+      "answer": "D",
+      "category": "LA52: Machines that keep lengths",
+      "explanation": "They're the images of the unit vectors."
+    },
+    {
+      "id": "la52-q2",
+      "type": "multiple-choice",
+      "prompt": "$`Q`$ is an orthogonal matrix. What's its inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-Q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Q^T`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2Q`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA52: Machines that keep lengths",
+      "explanation": "$`Q^T Q = I`$, because the entries are the dot products of the columns."
+    },
+    {
+      "id": "la52-q3",
+      "type": "multiple-choice",
+      "prompt": "Which determinants can such a matrix have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 0"
+        },
+        {
+          "id": "B",
+          "text": "Any number"
+        },
+        {
+          "id": "C",
+          "text": "1 and $`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "Only 1"
+        }
+      ],
+      "answer": "C",
+      "category": "LA52: Machines that keep lengths",
+      "explanation": "With 1, it's a turn, and with $`-1`$, there's a mirror in it."
+    },
+    {
+      "id": "la52-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do programs like orthogonal matrices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They need no memory at all"
+        },
+        {
+          "id": "B",
+          "text": "They never make an error larger"
+        },
+        {
+          "id": "C",
+          "text": "They contain only whole numbers"
+        },
+        {
+          "id": "D",
+          "text": "They make vectors shorter"
+        }
+      ],
+      "answer": "B",
+      "category": "LA52: Machines that keep lengths",
+      "explanation": "A turned error is as long as before."
+    },
+    {
+      "id": "la53-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the triangle in $`A = QR`$ hold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angles between the old columns"
+        },
+        {
+          "id": "B",
+          "text": "The weights that mix the old columns from the new ones"
+        },
+        {
+          "id": "C",
+          "text": "The numbers that are too small to matter"
+        },
+        {
+          "id": "D",
+          "text": "The order in which you've swapped the rows"
+        }
+      ],
+      "answer": "B",
+      "category": "LA53: Straight times triangle",
+      "explanation": "Each column of $`R`$ is the recipe for one column of $`A`$."
+    },
+    {
+      "id": "la53-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`R`$ a triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its other numbers are too small to write down"
+        },
+        {
+          "id": "B",
+          "text": "$`Q`$ has zeros in the same places"
+        },
+        {
+          "id": "C",
+          "text": "Every matrix with an inverse is a triangle"
+        },
+        {
+          "id": "D",
+          "text": "Each column needs only the directions built so far"
+        }
+      ],
+      "answer": "D",
+      "category": "LA53: Straight times triangle",
+      "explanation": "The first column needs one direction, the second one two, and so on."
+    },
+    {
+      "id": "la53-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you solve $`A\\vec{x} = \\vec{b}`$ with $`A = QR`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve $`R\\vec{x} = Q^T\\vec{b}`$ from the bottom up"
+        },
+        {
+          "id": "B",
+          "text": "Solve $`Q\\vec{x} = R^T\\vec{b}`$ from the top down"
+        },
+        {
+          "id": "C",
+          "text": "Work out $`RQ\\vec{b}`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide $`\\vec{b}`$ by the diagonal of $`R`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA53: Straight times triangle",
+      "explanation": "$`Q^T`$ undoes $`Q`$, and the triangle is easy."
+    },
+    {
+      "id": "la53-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you see on the diagonal of $`R`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The lengths of the straightened columns"
+        },
+        {
+          "id": "B",
+          "text": "The lengths of the rows of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "The angles between the columns"
+        },
+        {
+          "id": "D",
+          "text": "Only ones"
+        }
+      ],
+      "answer": "A",
+      "category": "LA53: Straight times triangle",
+      "explanation": "Multiply them, and you get the volume of the box."
+    },
+    {
+      "id": "la54-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the normal equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A^T\\vec{x} = \\vec{b}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`A\\vec{x} = A^T\\vec{b}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`AA\\vec{x} = A\\vec{b}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`A^T A\\vec{x} = A^T\\vec{b}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA54: No exact answer",
+      "explanation": "They say that the gap is perpendicular to every column."
+    },
+    {
+      "id": "la54-q2",
+      "type": "multiple-choice",
+      "prompt": "What does least squares make as small as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of the squares of the gaps"
+        },
+        {
+          "id": "B",
+          "text": "The number of gaps"
+        },
+        {
+          "id": "C",
+          "text": "The largest of the numbers in $`\\vec{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "The number of equations"
+        }
+      ],
+      "answer": "A",
+      "category": "LA54: No exact answer",
+      "explanation": "That's the square of the length of the gap vector."
+    },
+    {
+      "id": "la54-q3",
+      "type": "multiple-choice",
+      "prompt": "You measure the same thing several times. What's the best answer by least squares?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean"
+        },
+        {
+          "id": "B",
+          "text": "The largest value"
+        },
+        {
+          "id": "C",
+          "text": "The first value"
+        },
+        {
+          "id": "D",
+          "text": "The value in the middle"
+        }
+      ],
+      "answer": "A",
+      "category": "LA54: No exact answer",
+      "explanation": "One column of ones: $`A^T A`$ counts the values, and $`A^T\\vec{b}`$ adds them."
+    },
+    {
+      "id": "la54-q4",
+      "type": "multiple-choice",
+      "prompt": "When is there exactly one best answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the columns are independent"
+        },
+        {
+          "id": "B",
+          "text": "When there are more columns than rows"
+        },
+        {
+          "id": "C",
+          "text": "When all the gaps are 0"
+        },
+        {
+          "id": "D",
+          "text": "When $`\\vec{b}`$ is the zero vector"
+        }
+      ],
+      "answer": "A",
+      "category": "LA54: No exact answer",
+      "explanation": "Then $`A^T A`$ has an inverse."
+    },
+    {
+      "id": "la55-q1",
+      "type": "multiple-choice",
+      "prompt": "You fit $`y = c + mx`$. What are the columns of the matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`x`$ and the $`y`$ of the points"
+        },
+        {
+          "id": "B",
+          "text": "The gaps, and the slopes"
+        },
+        {
+          "id": "C",
+          "text": "Ones, and the $`x`$ of the points"
+        },
+        {
+          "id": "D",
+          "text": "The first and the last point"
+        }
+      ],
+      "answer": "C",
+      "category": "LA55: The best line",
+      "explanation": "The heights are on the right side."
+    },
+    {
+      "id": "la55-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do the gaps of the best line add up to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line goes through half of the points"
+        },
+        {
+          "id": "B",
+          "text": "They're perpendicular to the column of ones"
+        },
+        {
+          "id": "C",
+          "text": "All of them are 0"
+        },
+        {
+          "id": "D",
+          "text": "The heights add up to 0"
+        }
+      ],
+      "answer": "B",
+      "category": "LA55: The best line",
+      "explanation": "The dot product with ones is just the sum."
+    },
+    {
+      "id": "la55-q3",
+      "type": "multiple-choice",
+      "prompt": "10,000 points and a line. How large is $`A^T A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10,000 × 10,000"
+        },
+        {
+          "id": "B",
+          "text": "10,000 × 2"
+        },
+        {
+          "id": "C",
+          "text": "1 × 1"
+        },
+        {
+          "id": "D",
+          "text": "2 × 2"
+        }
+      ],
+      "answer": "D",
+      "category": "LA55: The best line",
+      "explanation": "There are only two letters, $`c`$ and $`m`$."
+    },
+    {
+      "id": "la55-q4",
+      "type": "multiple-choice",
+      "prompt": "Where's the right angle in \"the best line\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between the line and the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "Between each gap and the line"
+        },
+        {
+          "id": "C",
+          "text": "In a space with one dimension per point"
+        },
+        {
+          "id": "D",
+          "text": "Between the first and the last point"
+        }
+      ],
+      "answer": "C",
+      "category": "LA55: The best line",
+      "explanation": "All heights together are one vector, and it's dropped onto a plane there."
+    },
+    {
+      "id": "la56-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can linear algebra find a parabola?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every parabola is nearly straight"
+        },
+        {
+          "id": "B",
+          "text": "The squares of the numbers cancel"
+        },
+        {
+          "id": "C",
+          "text": "The letters you look for are only stretched and added"
+        },
+        {
+          "id": "D",
+          "text": "A parabola has only one lowest point"
+        }
+      ],
+      "answer": "C",
+      "category": "LA56: Any curve you like",
+      "explanation": "$`x^2`$ is just a column of known numbers."
+    },
+    {
+      "id": "la56-q2",
+      "type": "multiple-choice",
+      "prompt": "Which model can you fit directly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y = \\sin(ax)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y = a^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`y = a + b \\sin x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt{x + a}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA56: Any curve you like",
+      "explanation": "Here, $`a`$ and $`b`$ stand in front of known columns."
+    },
+    {
+      "id": "la56-q3",
+      "type": "multiple-choice",
+      "prompt": "Your curve hits every point exactly. Why is that not always good news?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its numbers are always too large"
+        },
+        {
+          "id": "B",
+          "text": "It follows the errors in the points, too"
+        },
+        {
+          "id": "C",
+          "text": "It can't be drawn any more"
+        },
+        {
+          "id": "D",
+          "text": "The normal equations are wrong then"
+        }
+      ],
+      "answer": "B",
+      "category": "LA56: Any curve you like",
+      "explanation": "Between the points, it can swing wildly."
+    },
+    {
+      "id": "la56-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you test if a further column helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count the columns, and take an even number"
+        },
+        {
+          "id": "B",
+          "text": "Look if all the gaps get smaller"
+        },
+        {
+          "id": "C",
+          "text": "Make the first gap as small as possible"
+        },
+        {
+          "id": "D",
+          "text": "Hide some points, and predict them"
+        }
+      ],
+      "answer": "D",
+      "category": "LA56: Any curve you like",
+      "explanation": "The gaps at the known points always shrink. The hidden ones tell the truth."
+    },
+    {
+      "id": "la57-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the two marks of a projection matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P^2 = P`$ and $`P^T = P`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P^2 = I`$ and $`P^T = P`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P^2 = 0`$ and $`P^T = I`$"
+        },
+        {
+          "id": "D",
+          "text": "$`P^2 = 2P`$ and $`P^T = -P`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA57: The shadow machine",
+      "explanation": "Twice is the same as once, and the drop goes straight down."
+    },
+    {
+      "id": "la57-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`I - P`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives what's left after the drop"
+        },
+        {
+          "id": "B",
+          "text": "It undoes the drop"
+        },
+        {
+          "id": "C",
+          "text": "It drops everything twice"
+        },
+        {
+          "id": "D",
+          "text": "It mirrors everything"
+        }
+      ],
+      "answer": "A",
+      "category": "LA57: The shadow machine",
+      "explanation": "It's a projection, too, onto the complement."
+    },
+    {
+      "id": "la57-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the mean of a list, seen with vectors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of the list"
+        },
+        {
+          "id": "B",
+          "text": "A vector perpendicular to the list"
+        },
+        {
+          "id": "C",
+          "text": "A shadow on $`(1, 1, \\ldots, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "The longest part of the list"
+        }
+      ],
+      "answer": "C",
+      "category": "LA57: The shadow machine",
+      "explanation": "It's the nearest vector whose numbers are all equal."
+    },
+    {
+      "id": "la57-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the sum of the diagonal of a projection matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always 0"
+        },
+        {
+          "id": "B",
+          "text": "The number of rows"
+        },
+        {
+          "id": "C",
+          "text": "The length of the longest column"
+        },
+        {
+          "id": "D",
+          "text": "The dimension of the space where things land"
+        }
+      ],
+      "answer": "D",
+      "category": "LA57: The shadow machine",
+      "explanation": "In a good basis, the diagonal holds only ones and zeros."
+    },
+    {
+      "id": "la58-q1",
+      "type": "multiple-choice",
+      "prompt": "Where's the shortest solution of a system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the nullspace"
+        },
+        {
+          "id": "B",
+          "text": "In the row space"
+        },
+        {
+          "id": "C",
+          "text": "At the origin"
+        },
+        {
+          "id": "D",
+          "text": "On one of the axes"
+        }
+      ],
+      "answer": "B",
+      "category": "LA58: The shortest answer",
+      "explanation": "A part in the nullspace only makes it longer."
+    },
+    {
+      "id": "la58-q2",
+      "type": "multiple-choice",
+      "prompt": "Many solutions are right. How do they differ from each other?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By vectors in the nullspace"
+        },
+        {
+          "id": "B",
+          "text": "By vectors in the row space"
+        },
+        {
+          "id": "C",
+          "text": "By a number in front"
+        },
+        {
+          "id": "D",
+          "text": "By the order of their numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "LA58: The shortest answer",
+      "explanation": "The machine doesn't see these."
+    },
+    {
+      "id": "la58-q3",
+      "type": "multiple-choice",
+      "prompt": "One equation: $`3x + 4y = 25`$. What's the shortest solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 6.25)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 2.5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA58: The shortest answer",
+      "explanation": "It's a multiple of the row $`(3, 4)`$, and $`9 + 16 = 25`$."
+    },
+    {
+      "id": "la58-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the pseudoinverse find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inverse of a random matrix"
+        },
+        {
+          "id": "B",
+          "text": "The answer with the most zeros"
+        },
+        {
+          "id": "C",
+          "text": "A solution that's nearly right"
+        },
+        {
+          "id": "D",
+          "text": "The shortest of the best answers"
+        }
+      ],
+      "answer": "D",
+      "category": "LA58: The shortest answer",
+      "explanation": "First the smallest gap, then the shortest vector. That's always exactly one."
+    },
+    {
+      "id": "la59-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you mirror a vector with the arrow that sticks out of the mirror?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take its shadow on the arrow away twice"
+        },
+        {
+          "id": "B",
+          "text": "Take its shadow on the arrow away once"
+        },
+        {
+          "id": "C",
+          "text": "Turn it by the angle of the arrow"
+        },
+        {
+          "id": "D",
+          "text": "Add the arrow to it"
+        }
+      ],
+      "answer": "A",
+      "category": "LA59: One mirror for a column",
+      "explanation": "Once brings you to the mirror, and twice behind it."
+    },
+    {
+      "id": "la59-q2",
+      "type": "multiple-choice",
+      "prompt": "Which arrow belongs to the mirror that sends $`\\vec{a}`$ to $`\\vec{b}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\vec{a} - \\vec{b}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\vec{a} + \\vec{b}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\vec{a}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\vec{a} \\cdot \\vec{b}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA59: One mirror for a column",
+      "explanation": "The mirror stands halfway, and the way from one to the other goes straight through it."
+    },
+    {
+      "id": "la59-q3",
+      "type": "multiple-choice",
+      "prompt": "What can one mirror do for a matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clear a whole column below its first number"
+        },
+        {
+          "id": "B",
+          "text": "Swap all its rows with its columns"
+        },
+        {
+          "id": "C",
+          "text": "Turn it into the identity at once"
+        },
+        {
+          "id": "D",
+          "text": "Make all of its numbers positive"
+        }
+      ],
+      "answer": "A",
+      "category": "LA59: One mirror for a column",
+      "explanation": "It sends the column onto the first axis."
+    },
+    {
+      "id": "la59-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do programs like mirrors better than straightening?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They need no multiplications"
+        },
+        {
+          "id": "B",
+          "text": "The numbers stay whole"
+        },
+        {
+          "id": "C",
+          "text": "They work without a matrix"
+        },
+        {
+          "id": "D",
+          "text": "Rounding errors can't grow"
+        }
+      ],
+      "answer": "D",
+      "category": "LA59: One mirror for a column",
+      "explanation": "A mirror keeps every length, even that of an error."
+    },
+    {
+      "id": "la60-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the dot product of two functions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product of their slopes"
+        },
+        {
+          "id": "B",
+          "text": "The integral of their product"
+        },
+        {
+          "id": "C",
+          "text": "The point where they cross"
+        },
+        {
+          "id": "D",
+          "text": "The sum of their highest points"
+        }
+      ],
+      "answer": "B",
+      "category": "LA60: Functions at right angles",
+      "explanation": "It's the sum over endlessly many places."
+    },
+    {
+      "id": "la60-q2",
+      "type": "multiple-choice",
+      "prompt": "When are two functions perpendicular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When their graphs cross at a right angle"
+        },
+        {
+          "id": "B",
+          "text": "When the integral of their product is 0"
+        },
+        {
+          "id": "C",
+          "text": "When one is the derivative of the other"
+        },
+        {
+          "id": "D",
+          "text": "When they never have the same value"
+        }
+      ],
+      "answer": "B",
+      "category": "LA60: Functions at right angles",
+      "explanation": "It depends on the range, too."
+    },
+    {
+      "id": "la60-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the nearest line differ from the tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's perfect at one point"
+        },
+        {
+          "id": "B",
+          "text": "It's good on the whole range"
+        },
+        {
+          "id": "C",
+          "text": "It has no slope"
+        },
+        {
+          "id": "D",
+          "text": "It never touches the curve"
+        }
+      ],
+      "answer": "B",
+      "category": "LA60: Functions at right angles",
+      "explanation": "The tangent only knows one point. The projection looks at everything."
+    },
+    {
+      "id": "la60-q4",
+      "type": "multiple-choice",
+      "prompt": "What are the Legendre polynomials?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The powers of $`x`$, added up"
+        },
+        {
+          "id": "B",
+          "text": "The powers of $`x`$, straightened"
+        },
+        {
+          "id": "C",
+          "text": "Polynomials without zeros"
+        },
+        {
+          "id": "D",
+          "text": "The derivatives of $`e^x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA60: Functions at right angles",
+      "explanation": "Take $`1, x, x^2, \\ldots`$ and remove the shadows, one after the other."
+    },
+    {
+      "id": "la61-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can you find the amount of one wave alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All waves have the same speed"
+        },
+        {
+          "id": "B",
+          "text": "Every sound has only one wave"
+        },
+        {
+          "id": "C",
+          "text": "The other waves are too quiet"
+        },
+        {
+          "id": "D",
+          "text": "The waves are perpendicular to each other"
+        }
+      ],
+      "answer": "D",
+      "category": "LA61: A sound in pieces",
+      "explanation": "In the dot product, everything else disappears."
+    },
+    {
+      "id": "la61-q2",
+      "type": "multiple-choice",
+      "prompt": "You add one more wave to your mix. What happens to the other numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They all get smaller"
+        },
+        {
+          "id": "B",
+          "text": "They have to be found again"
+        },
+        {
+          "id": "C",
+          "text": "They change their signs"
+        },
+        {
+          "id": "D",
+          "text": "They stay as they are"
+        }
+      ],
+      "answer": "D",
+      "category": "LA61: A sound in pieces",
+      "explanation": "In a basis with right angles, each coordinate stands for itself."
+    },
+    {
+      "id": "la61-q3",
+      "type": "multiple-choice",
+      "prompt": "Which waves are in the square wave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the ones with even speeds"
+        },
+        {
+          "id": "B",
+          "text": "All of them, equally strong"
+        },
+        {
+          "id": "C",
+          "text": "Only a single one"
+        },
+        {
+          "id": "D",
+          "text": "Only the ones with odd speeds"
+        }
+      ],
+      "answer": "D",
+      "category": "LA61: A sound in pieces",
+      "explanation": "A whole number of full waves cancels itself in each half."
+    },
+    {
+      "id": "la61-q4",
+      "type": "multiple-choice",
+      "prompt": "What does your ear send to your brain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shape of the wave"
+        },
+        {
+          "id": "B",
+          "text": "How strong each tone is"
+        },
+        {
+          "id": "C",
+          "text": "A single number for the pitch"
+        },
+        {
+          "id": "D",
+          "text": "The mean of all tones"
+        }
+      ],
+      "answer": "B",
+      "category": "LA61: A sound in pieces",
+      "explanation": "Different places in the inner ear react to different speeds."
+    },
+    {
+      "id": "la62-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a photo get smaller in another basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The dots get smaller"
+        },
+        {
+          "id": "B",
+          "text": "Most of the coordinates are nearly 0"
+        },
+        {
+          "id": "C",
+          "text": "There are fewer basis vectors"
+        },
+        {
+          "id": "D",
+          "text": "The numbers are all the same"
+        }
+      ],
+      "answer": "B",
+      "category": "LA62: A picture in blocks",
+      "explanation": "Neighbors are alike, so the differences are small."
+    },
+    {
+      "id": "la62-q2",
+      "type": "multiple-choice",
+      "prompt": "The basis has right angles, and you leave a coordinate out. How large is the error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as large as the part you've left out"
+        },
+        {
+          "id": "B",
+          "text": "Exactly the part that you've left out"
+        },
+        {
+          "id": "C",
+          "text": "You can't say before you mix again"
+        },
+        {
+          "id": "D",
+          "text": "As large as the largest coordinate"
+        }
+      ],
+      "answer": "B",
+      "category": "LA62: A picture in blocks",
+      "explanation": "That's Pythagoras."
+    },
+    {
+      "id": "la62-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does a photo file lose something?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the picture is cut into blocks"
+        },
+        {
+          "id": "B",
+          "text": "When the basis is changed"
+        },
+        {
+          "id": "C",
+          "text": "When the zeros are stored"
+        },
+        {
+          "id": "D",
+          "text": "When the coordinates are rounded"
+        }
+      ],
+      "answer": "D",
+      "category": "LA62: A picture in blocks",
+      "explanation": "A change of basis can always be undone."
+    },
+    {
+      "id": "la62-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`(1, 1, -1, -1)`$ measure in a row of four dots?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How bright the whole row is"
+        },
+        {
+          "id": "B",
+          "text": "The first dot against the second"
+        },
+        {
+          "id": "C",
+          "text": "The left half against the right half"
+        },
+        {
+          "id": "D",
+          "text": "The largest of the four numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "LA62: A picture in blocks",
+      "explanation": "Add the left ones, and take the right ones away."
+    },
+    {
+      "id": "la63-q1",
+      "type": "multiple-choice",
+      "prompt": "How do the squares disappear from the equations of the circles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the root of each equation"
+        },
+        {
+          "id": "B",
+          "text": "Take one equation away from the others"
+        },
+        {
+          "id": "C",
+          "text": "Set one of the letters to 0"
+        },
+        {
+          "id": "D",
+          "text": "Multiply all the equations"
+        }
+      ],
+      "answer": "B",
+      "category": "LA63: Where are you?",
+      "explanation": "$`x^2 + y^2`$ is the same in all of them."
+    },
+    {
+      "id": "la63-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a phone need at least four satellites?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One satellite is always broken"
+        },
+        {
+          "id": "B",
+          "text": "The Earth has four sides"
+        },
+        {
+          "id": "C",
+          "text": "Three circles never meet"
+        },
+        {
+          "id": "D",
+          "text": "The error of its clock is a fourth letter"
+        }
+      ],
+      "answer": "D",
+      "category": "LA63: Where are you?",
+      "explanation": "Three letters for the place, and one for the time."
+    },
+    {
+      "id": "la63-q3",
+      "type": "multiple-choice",
+      "prompt": "Your phone sees ten satellites. What does it do with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses all of them, with least squares"
+        },
+        {
+          "id": "B",
+          "text": "It takes four, and ignores the others"
+        },
+        {
+          "id": "C",
+          "text": "It waits until only four are left"
+        },
+        {
+          "id": "D",
+          "text": "It takes the mean of their places"
+        }
+      ],
+      "answer": "A",
+      "category": "LA63: Where are you?",
+      "explanation": "More measurements make the errors smaller."
+    },
+    {
+      "id": "la63-q4",
+      "type": "multiple-choice",
+      "prompt": "All towers stand in one line. What's the problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You could be on either side of it"
+        },
+        {
+          "id": "B",
+          "text": "The distances are all the same"
+        },
+        {
+          "id": "C",
+          "text": "The circles never meet at all"
+        },
+        {
+          "id": "D",
+          "text": "There are too many equations"
+        }
+      ],
+      "answer": "A",
+      "category": "LA63: Where are you?",
+      "explanation": "The columns depend on each other, so there isn't just one answer."
     }
   ]
 }

@@ -14,8 +14,8 @@ import { dotTree, lengthOf, lengthTree } from './vectors.js';
 
 const HOW = 'Write the vectors in one more pair of brackets: independent([[1, 2], [3, 4]]).';
 
-const say = (e) => toText(treeOf(e));
-const row = (v) => ['group', '[', ']', ...v.map(treeOf)];
+export const say = (e) => toText(treeOf(e));
+export const row = (v) => ['group', '[', ']', ...v.map(treeOf)];
 export const table = (m) => ['group', '[', ']', ...m.map(row)];
 export const count = (n, thing) => (n === 1 ? `${n} ${thing}` : `${n} ${thing}s`);
 

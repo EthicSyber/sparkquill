@@ -152,8 +152,8 @@ class _Parser:
                 self.toks.append(("op", m.group(4), pos, space))
             pos = m.end()
 
-    def _name(self, word: str) -> tuple[str, str] | None:
-        if word in self.names:
+    def _name(self, word: str, called: bool = False) -> tuple[str, str] | None:
+        if word in self.names and (called or len(word) != 2):   # qr and lu are tools in front of a bracket, and letters elsewhere
             return ("fn", word)
         low = word.lower()
         low = ALIASES.get(low, low)
@@ -168,13 +168,14 @@ class _Parser:
         return None
 
     def _word(self, word: str, sub: str, pos: int, space: bool) -> None:
-        whole = self._name(word) if not sub else None
+        after = self.text[pos:].lstrip(" ")[len(word) + len(sub):].lstrip(" ")
+        called = after[:1] == "("
+        whole = self._name(word, called) if not sub else None
         if whole:
             self.toks.append((*whole, pos, space))
             return
-        after = self.text[pos:].lstrip(" ")[len(word) + len(sub):].lstrip(" ")
         root = 4 < len(word) < 7 and word[-4:] in ("sqrt", "cbrt")   # isqrt(3) is i*sqrt(3)
-        if self.names and len(word) > 2 and not root and after[:1] == "(" and not sub and not any(self._name(word[:n]) for n in range(len(word), 1, -1)):
+        if self.names and len(word) > 2 and not root and called and not sub and not any(self._name(word[:n]) for n in range(len(word), 1, -1)):
             raise MathSyntaxError(f'There is no function called "{word}".', details={"position": pos},
                                   hint="Look it up in the list of tools, or put * between letters that are multiplied.")
         i = 0
