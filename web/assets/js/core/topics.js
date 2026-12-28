@@ -37,6 +37,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless negative numbers',
     about: 'Numbers below zero: comparing, distances, all four operations, powers, long calculations, and questions about cold nights and bank accounts.',
   },
+  {
+    id: 'ratios-and-percentages',
+    title: 'Endless ratios and percentages',
+    about: 'Ratios, sharing, prices for one, maps, percentages of all kinds, discounts, tips, interest, and what the news make of them.',
+  },
   { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
   {
     id: 'equations',

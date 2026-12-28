@@ -172,6 +172,96 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "ratio",
+    "call": "ratio(a, b, ...)",
+    "topic": "Arithmetic",
+    "about": "A ratio with the smallest whole numbers.",
+    "example": "ratio(12, 18)",
+    "least": 2,
+    "most": 8
+  },
+  {
+    "name": "share",
+    "call": "share(amount, a, b, ...)",
+    "topic": "Arithmetic",
+    "about": "An amount that is shared in a ratio.",
+    "example": "share(60, 2, 3)",
+    "least": 3,
+    "most": 9
+  },
+  {
+    "name": "ruleofthree",
+    "call": "ruleofthree(a, x, b)",
+    "topic": "Arithmetic",
+    "about": "If a costs x, what does b cost?",
+    "example": "ruleofthree(3, 7.50, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "tradeoff",
+    "call": "tradeoff(a, x, b)",
+    "topic": "Arithmetic",
+    "about": "If a people need x days, how many do b people need?",
+    "example": "tradeoff(4, 6, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "percent",
+    "call": "percent(part, whole)",
+    "topic": "Arithmetic",
+    "about": "How many percent one number is of another, or a number as a percentage.",
+    "example": "percent(12, 80)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "percentof",
+    "call": "percentof(percent, whole)",
+    "topic": "Arithmetic",
+    "about": "So many percent of a number. You can also type 15% of 80.",
+    "example": "percentof(15, 80)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "hundred",
+    "call": "hundred(percent, part)",
+    "topic": "Arithmetic",
+    "about": "The whole behind a percentage: 15% of what is 12?",
+    "example": "hundred(15, 12)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "percentchange",
+    "call": "percentchange(old, new)",
+    "topic": "Arithmetic",
+    "about": "How many percent something has grown or shrunk.",
+    "example": "percentchange(80, 92)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "afterpercent",
+    "call": "afterpercent(start, change, ...)",
+    "topic": "Arithmetic",
+    "about": "A number after changes by percent, one after the other.",
+    "example": "afterpercent(80, 20, -20)",
+    "least": 2,
+    "most": 13
+  },
+  {
+    "name": "interest",
+    "call": "interest(money, percent, years)",
+    "topic": "Arithmetic",
+    "about": "Money with interest on the interest, year by year.",
+    "example": "interest(1000, 3, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "bysteps",
     "call": "bysteps(calculation)",
     "topic": "Arithmetic",

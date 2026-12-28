@@ -14445,6 +14445,620 @@ function negHourly(rng) {
   return signedIs(ask, -step, [step, end, -step - 1, -hours, 1 - step], why);
 }
 
+const SCALES = [25000, 50000, 100000, 200000, 300000];
+/** A change in percent, and the one that takes it back. */
+const UNDO = [
+  [25, -20],
+  [-50, 100],
+  [-20, 25],
+  [-60, 150],
+  [-75, 300],
+  [100, -50],
+  [300, -75],
+  [-80, 400],
+  [-90, 900],
+];
+const percentText = (n) => f(`${n}\\%`);
+
+/** A question with whole percents as its answer. Typed with or without the sign, it counts. */
+function percentIs(ask, n, wrong, why) {
+  const right = percentText(n);
+  return {
+    prompt: ask,
+    right,
+    accept: [`${n}%`, String(n)],
+    match: 'math',
+    wrong: without(wrong.map(percentText), right),
+    more: [1, -1, 5, 2, 10].map((k) => percentText(n + k)),
+    why,
+  };
+}
+
+/** A question with a ratio as its answer. */
+function ratioIs(ask, a, b, wrong, why) {
+  const right = f(`${a} : ${b}`);
+  const accept = [`${a}:${b}`, `${a} : ${b}`, `${a}: ${b}`, `${a} to ${b}`, `${a}/${b}`];
+  return {
+    prompt: ask,
+    right,
+    accept,
+    wrong: without(
+      wrong.map(([x, y]) => f(`${x} : ${y}`)),
+      right,
+    ),
+    more: [1, 2, 3, 4].map((k) => f(`${a} : ${b + k}`)),
+    why,
+  };
+}
+
+/** Two different numbers that have no common divisor. */
+function twoInRatio(rng, most = 9) {
+  const [a, b] = [rng.int(1, most), rng.int(1, most)];
+  return a !== b && gcd(a, b) === 1 ? [a, b] : twoInRatio(rng, most);
+}
+
+function pctShortest(rng) {
+  const [[a, b], k] = [twoInRatio(rng), rng.int(2, 12)];
+  return ratioIs(
+    `Write the ratio ${f(`${a * k} : ${b * k}`)} as short as possible.`,
+    a,
+    b,
+    [
+      [b, a],
+      [a + 1, b],
+      [a, b + 1],
+    ],
+    `Divide both by ${k}.`,
+  );
+}
+
+function pctTidy(rng) {
+  const [[a, b], k] = [twoInRatio(rng), rng.int(1, 8)];
+  const ask = `Write the ratio ${f(`${decimal(a * k, 1)} : ${decimal(b * k, 1)}`)} with whole numbers, as short as possible.`;
+  const then = k > 1 ? `Then divide both by ${k}.` : "That's as short as possible.";
+  return ratioIs(
+    ask,
+    a,
+    b,
+    [
+      [b, a],
+      [a, 10 * b],
+      [10 * a, b],
+    ],
+    `Multiply both by 10: ${f(`${a * k} : ${b * k}`)}. ${then}`,
+  );
+}
+
+function pctPiece(rng) {
+  const [a, b] = twoInRatio(rng);
+  const [one, two] = rng.shuffled(['red', 'blue', 'green', 'yellow']);
+  const ask = `In a bag, the ratio of ${one} to ${two} marbles is ${f(`${a} : ${b}`)}, and there are no others. Which part of the marbles is ${one}?`;
+  return part(
+    ask,
+    a,
+    a + b,
+    [
+      [a, b],
+      [b, a + b],
+      [1, a],
+    ],
+    `There are ${f(`${a} + ${b} = ${a + b}`)} parts altogether.`,
+  );
+}
+
+function pctSame(rng) {
+  const [[a, b], k] = [twoInRatio(rng, 7), rng.int(2, 6)];
+  const rows = [
+    [a + k, b + k],
+    [b * k, a * k],
+    [a * k + 1, b * k],
+    [a * k, b * k + 1],
+    [a * k + 2, b * k + 1],
+  ].filter(([x, y]) => x * b !== y * a);
+  return {
+    prompt: `Which ratio is the same as ${f(`${a} : ${b}`)}?`,
+    right: f(`${a * k} : ${b * k}`),
+    wrong: rows.map(([x, y]) => f(`${x} : ${y}`)),
+    why: `Both numbers were multiplied by ${k}.`,
+  };
+}
+
+function pctMissing(rng) {
+  const [[a, b], k] = [twoInRatio(rng), rng.int(2, 9)];
+  const isFirst = rng.int(0, 1);
+  const ask = isFirst ? `\\square : ${b * k}` : `${a * k} : \\square`;
+  const [known, right, other] = isFirst ? [b, a * k, b * k] : [a, b * k, a * k];
+  const why = `From ${known} to ${other} is times ${k}, so do the same with the other number.`;
+  return signedIs(`Which number is missing? ${f(`${a} : ${b} = ${ask}`)}`, right, [right + k, abs(right - k), div(right, k) + other - known, other], why);
+}
+
+function pctUnits(rng) {
+  const picked = rng.pick([
+    ['m', 'cm', 100],
+    ['kg', 'g', 1000],
+    ['km', 'm', 1000],
+    ['euros', 'cents', 100],
+  ]);
+  const [name, small, many] = picked;
+  const [n, whole] = [div(rng.int(1, 19) * many, 20), rng.int(1, 4)];
+  const g = gcd(n, whole * many);
+  const [a, b] = [n / g, (whole * many) / g];
+  const big = name === 'euros' && whole === 1 ? 'euro' : name;
+  const why = `Use the same unit first: ${n} ${small} to ${whole * many} ${small}.`;
+  return ratioIs(
+    `Write the ratio of ${n} ${small} to ${whole} ${big} with whole numbers, as short as possible.`,
+    a,
+    b,
+    [
+      [b, a],
+      [n, whole],
+      [a, b + a],
+    ],
+    why,
+  );
+}
+
+function pctShare(rng) {
+  const [[a, b], one] = [twoInRatio(rng, 7), rng.int(2, 12)];
+  const total = (a + b) * one;
+  const why = `There are ${a + b} parts, and one part is ${f(`${total} \\div ${a + b} = ${one}`)}. Mia gets ${a} of them.`;
+  return signedIs(
+    `Mia and Ben share ${total} euros in the ratio ${f(`${a} : ${b}`)}. How many euros does Mia get?`,
+    a * one,
+    [b * one, div(total, 2), one, a * one + one],
+    why,
+  );
+}
+
+function pctOther(rng) {
+  const [[a, b], one] = [twoInRatio(rng), rng.int(2, 15)];
+  const are = (n) => (n === 1 ? 'is' : 'are');
+  const why = `${a} part${plural(a)} ${are(a)} ${a * one} euros, so one part is ${one} euros, and ${b} part${plural(b)} ${are(b)} ${b * one}.`;
+  const ask = `Two friends share a prize in the ratio ${f(`${a} : ${b}`)}. The first one gets ${a * one} euros. How many euros does the second one get?`;
+  return signedIs(ask, b * one, [(a + b) * one, a * one + b - a, one, b * one + one], why);
+}
+
+function pctGap(rng) {
+  const [[a, b], one] = [twoInRatio(rng, 8), rng.int(2, 12)];
+  const [more, less] = a > b ? [a, b] : [b, a];
+  if (more - less < 2) return pctGap(rng);
+  const all = a + b;
+  const ask = `Two sisters share stickers in the ratio ${f(`${more} : ${less}`)}. The older one gets ${(more - less) * one} more than the younger one. How many stickers are there altogether?`;
+  return signedIs(
+    ask,
+    all * one,
+    [more * one, all * (more - less), all * one + one, less * one],
+    `The difference is ${more - less} parts, so one part is ${one}. Altogether, there are ${all} parts.`,
+  );
+}
+
+function pctThree(rng) {
+  const [a, b, c] = rng
+    .shuffled(range(1, 7))
+    .slice(0, 3)
+    .sort((x, y) => x - y);
+  const one = rng.int(2, 12);
+  const ask = `Share ${(a + b + c) * one} in the ratio ${f(`${a} : ${b} : ${c}`)}. What's the largest share?`;
+  return signedIs(ask, c * one, [b * one, a * one, one, (c + 1) * one], `There are ${a + b + c} parts, and one part is ${one}.`);
+}
+
+function pctOne(rng) {
+  const [n, cents] = [rng.int(3, 9), 5 * rng.int(5, 90)];
+  const ware = rng.pick(['pens', 'eggs', 'rolls', 'tickets', 'candles']);
+  const why = `Divide by ${n}: ${f(`${money(n * cents)} \\div ${n} = ${money(cents)}`)}.`;
+  return decimalIs(
+    `${n} ${ware} cost ${money(n * cents)} euros. How many euros does one cost?`,
+    cents,
+    2,
+    [
+      [cents + 10, 2],
+      [cents, 1],
+      [cents - 5, 2],
+      [cents, 3],
+    ],
+    why,
+  );
+}
+
+function pctSpeed(rng) {
+  const [hours, pace] = [rng.int(2, 6), rng.int(8, 26) * 5];
+  const ask = `A train goes ${hours * pace} km in ${hours} hours. How many kilometers per hour is that, on average?`;
+  return signedIs(ask, pace, [pace + 5, pace - 5, pace * 2, hours * pace - hours], `Per hour means for one hour, so divide by ${hours}.`);
+}
+
+function pctCheaper(rng) {
+  const [[n, m], p, q] = [rng.shuffled([2, 3, 4, 5, 6, 8, 10]), rng.int(11, 80), rng.int(11, 80)];
+  if (p === q || n * p === m * q) return pctCheaper(rng);
+  const [low, high] = p < q ? [p, q] : [q, p];
+  const ask = `${n} rolls cost ${money(n * p)} euros in one shop, and ${m} rolls cost ${money(m * q)} euros in another. How many euros does one roll cost where it's cheaper?`;
+  return decimalIs(
+    ask,
+    low,
+    2,
+    [
+      [high, 2],
+      [low, 1],
+      [low + 3, 2],
+      [low - 2, 2],
+    ],
+    `One roll costs ${money(p)} euros in the first shop, and ${money(q)} in the second.`,
+  );
+}
+
+function pctSeven(rng) {
+  const [a, b, price] = [rng.int(2, 9), rng.int(2, 12), rng.int(3, 15)];
+  if (a === b) return pctSeven(rng);
+  const why = `One costs ${f(`${a * price} \\div ${a} = ${price}`)} euros, and ${b} cost ${f(`${b} \\times ${price}`)}.`;
+  return signedIs(
+    `${a} pizzas cost ${a * price} euros. How many euros do ${b} pizzas cost?`,
+    b * price,
+    [a * price + b - a, b * price + price, a * price * b, abs(b - a) * price],
+    why,
+  );
+}
+
+function pctRecipe(rng) {
+  const [per, a, b] = [5 * rng.int(1, 6), 4 * rng.int(2, 6), 4 * rng.int(2, 12)];
+  if (a === b) return pctRecipe(rng);
+  const grams = (n) => (n * per) / 2;
+  const why = `One cookie needs ${f(decimal(per * 5, 1))} g, or go over 4 cookies with ${2 * per} g.`;
+  return signedIs(
+    `${grams(a)} g of flour make ${a} cookies. How many grams do you need for ${b} cookies?`,
+    grams(b),
+    [abs(grams(a) + b - a), b * per, grams(b + 4), grams(b - 4)],
+    why,
+  );
+}
+
+function pctFewer(rng) {
+  const work = rng.pick([12, 18, 20, 24, 30, 36, 40, 48, 60]);
+  const [a, b] = rng.shuffled(range(2, 12).filter((n) => work % n === 0));
+  const [days, right] = [work / a, work / b];
+  const near = days + a - b;
+  const why = `The work stays the same: ${f(`${a} \\times ${days} = ${work}`)} days for one painter. Then divide by ${b}.`;
+  return signedIs(
+    `${a} painters need ${days} day${plural(days)} for a school. How many days do ${b} painters need?`,
+    right,
+    [right + 1, right + 2, near > 0 ? near : 3 * right, right + 3],
+    why,
+  );
+}
+
+function pctFaster(rng) {
+  const way = rng.pick([120, 240, 360, 480, 600]);
+  const [a, b] = rng.shuffled([40, 60, 80, 100, 120].filter((v) => way % v === 0));
+  const [before, right] = [way / a, way / b];
+  const ask = `At ${a} km per hour, a trip takes ${before} hour${plural(before)}. How many hours does it take at ${b} km per hour?`;
+  return signedIs(
+    ask,
+    right,
+    [right + 1, right + 2, right + 3, 2 * right],
+    `The way stays the same: ${f(`${a} \\times ${before} = ${way}`)} km. Then divide by ${b}.`,
+  );
+}
+
+function pctOutside(rng) {
+  const [scale, cm] = [rng.pick(SCALES), rng.int(2, 12)];
+  const n = (cm * scale) / 1000;
+  const ask = `The scale of a map is ${f(`1 : ${scale}`)}. A path is ${cm} cm long on the map. How many kilometers is it really?`;
+  return decimalIs(
+    ask,
+    n,
+    2,
+    [
+      [n, 1],
+      [n, 3],
+      [n + scale / 1000, 2],
+      [2 * n, 2],
+    ],
+    `1 cm is ${f(String(scale))} cm outside, so ${scale / 100} m or ${decimal(scale / 1000, 2)} km.`,
+  );
+}
+
+function pctPaper(rng) {
+  const [scale, cm] = [rng.pick(SCALES), rng.int(2, 12)];
+  const km = decimal((cm * scale) / 1000, 2);
+  const ask = `The scale of a map is ${f(`1 : ${scale}`)}. A lake is ${km} km long. How many centimeters is that on the map?`;
+  return signedIs(ask, cm, [cm + 1, 10 * cm, 2 * cm, cm + 2], `1 cm on the map is ${decimal(scale / 1000, 2)} km, so divide ${km} by that.`);
+}
+
+function pctHundred(rng) {
+  const low = rng.pick([4, 5, 10, 20, 25, 50]);
+  const [top, k] = [rng.int(1, low - 1), 100 / low];
+  const why = `100 is ${k} times ${low}, so it's ${f(`${k} \\times ${top} = ${k * top}`)} out of 100.`;
+  return percentIs(`How many percent are ${top} out of ${low}?`, top * k, [top, 100 - top * k, top * k + k, low - top], why);
+}
+
+function pctPoint(rng) {
+  const n = rng.pick([rng.int(1, 9), rng.int(11, 99), rng.int(101, 250)]);
+  return decimalIs(
+    `Write ${n}% as a decimal.`,
+    n,
+    2,
+    [
+      [n, 1],
+      [n, 3],
+      [n, 0],
+      [n + 1, 2],
+    ],
+    'Percent means hundredths, so the point moves two places to the left.',
+  );
+}
+
+function pctBack(rng) {
+  const n = rng.pick([rng.int(1, 9), 10 * rng.int(1, 9), rng.int(11, 250)]);
+  return percentIs(
+    `Write ${f(decimal(n, 2))} as a percentage.`,
+    n,
+    [10 * n, n + 10, n + 1, n + 100],
+    'Multiply by 100, so the point moves two places to the right.',
+  );
+}
+
+function pctFraction(rng) {
+  const n = rng.pick([2, 4, 5, 8, 12, 15, 16, 24, 28, 30, 35, 36, 40, 45, 48, 55, 60, 64, 65, 70, 72, 80, 84, 85, 90, 95]);
+  const g = gcd(n, 100);
+  const [top, low] = [n / g, 100 / g];
+  return part(
+    `Write ${n}% as a fraction, as short as possible.`,
+    top,
+    low,
+    [
+      [1, n],
+      [n, 10],
+      [low - top, low],
+      [top + 1, low],
+    ],
+    `It's ${f(over(n, 100))}, and both can be divided by ${g}.`,
+  );
+}
+
+function pctLeft(rng) {
+  const [a, b] = [rng.int(11, 48), rng.int(11, 48)];
+  const ask = `${a}% of the cars in a street are black, ${b}% are white, and the rest has other colors. What percentage has other colors?`;
+  return percentIs(ask, 100 - a - b, [a + b, 100 - a, 100 - b, 110 - a - b], `Everything is 100%: ${f(`100 - ${a} - ${b}`)}.`);
+}
+
+function pctLargest(rng) {
+  const n = 5 * rng.int(3, 17);
+  const g = gcd(n, 100);
+  const shown = rng.shuffled([n, n + 2, n - 3, n - 1]).map((k, i) => {
+    if (k === n) return [k, over(n / g, 100 / g)];
+    return [k, i % 2 ? `${k}\\%` : decimal(k, 2)];
+  });
+  const [right, wrong] = [shown.find(([k]) => k === n + 2), shown.filter(([k]) => k !== n + 2)];
+  return {
+    prompt: 'Which of these numbers is the largest?',
+    right: f(right[1]),
+    wrong: wrong.map(([, tex]) => f(tex)),
+    why: `Write all of them in percent. The largest one is ${n + 2}%.`,
+  };
+}
+
+function pctOf(rng) {
+  const [p, whole] = [5 * rng.int(1, 19), 20 * rng.int(2, 25)];
+  const n = (p * whole) / 100;
+  const one = decimal(whole, 2);
+  return signedIs(
+    `How much is ${p}% of ${whole}?`,
+    n,
+    [whole - n, 10 * n, n + whole / 20, abs(whole - p)],
+    `1% is ${f(one)}, so ${p}% are ${f(`${p} \\times ${one} = ${n}`)}.`,
+  );
+}
+
+function pctTurned(rng) {
+  const [whole, k] = rng.pick([
+    [25, 4],
+    [50, 2],
+  ]);
+  const n = rng.int(3, 24);
+  const p = n * k;
+  if (p === whole || p === 100) return pctTurned(rng);
+  return signedIs(
+    `How much is ${p}% of ${whole}?`,
+    n,
+    [2 * n, p, n + 1, n + 5],
+    `Turn it around: ${whole}% of ${p} is ${k === 4 ? 'a quarter' : 'half'} of ${p}.`,
+  );
+}
+
+function pctTip(rng) {
+  const [euros, p] = [2 * rng.int(8, 45), rng.pick([5, 10, 15, 20])];
+  const n = euros * (100 + p);
+  const ask = `A meal costs ${euros} euros, and you add a tip of ${p}%. How many euros do you pay altogether?`;
+  return decimalIs(
+    ask,
+    n,
+    2,
+    [
+      [euros * p, 2],
+      [euros * 100 + p * 100, 2],
+      [euros * (100 - p), 2],
+      [n + 100, 2],
+    ],
+    `The tip is ${f(decimal(euros * p, 2))} euros.`,
+  );
+}
+
+function pctSmall(rng) {
+  const [p, hundreds] = [rng.int(1, 9), rng.int(2, 20)];
+  const [whole, n] = [100 * hundreds, p * hundreds];
+  return signedIs(
+    `${p}% of the ${whole} students of a school are ill today. How many are that?`,
+    n,
+    [10 * n, div(whole, p), n + hundreds, whole - n],
+    `1% is ${hundreds}, and ${p}% are ${p} times as many.`,
+  );
+}
+
+function pctWhich(rng) {
+  const whole = rng.pick([20, 25, 40, 50, 60, 80, 200, 300]);
+  const p = 5 * rng.int(1, 19);
+  if ((p * whole) % 100) return pctWhich(rng);
+  const got = (p * whole) / 100;
+  return percentIs(
+    `You got ${got} of ${whole} points. How many percent is that?`,
+    p,
+    [got, 100 - p, p + 5, whole - got],
+    `Divide the part by the whole: ${f(`${got} \\div ${whole} = ${decimal(p, 2)}`)}.`,
+  );
+}
+
+function pctGroup(rng) {
+  const whole = rng.pick([20, 25, 40, 50]);
+  const a = rng.int(2, whole - 2);
+  if ((a * 100) % whole || 2 * a === whole) return pctGroup(rng);
+  const p = (a * 100) / whole;
+  const why = `The whole is ${f(`${a} + ${whole - a} = ${whole}`)} marbles. ${f(`${a} \\div ${whole} = ${decimal(p, 2)}`)}.`;
+  return percentIs(`There are ${a} red and ${whole - a} blue marbles in a bag. What percentage is red?`, p, [100 - p, a, p + 4, p + 10], why);
+}
+
+function pctWhole(rng) {
+  const [p, one] = [rng.pick([2, 3, 4, 5, 15, 20, 30, 40, 60, 75, 80, 120]), rng.int(1, 9)];
+  const got = p * one;
+  return signedIs(
+    `${p}% of a number is ${got}. What's the number?`,
+    100 * one,
+    [10 * one, got + p, 100 * one + 100, got * 10],
+    `1% is ${f(`${got} \\div ${p} = ${one}`)}, and the whole is 100%.`,
+  );
+}
+
+function pctBefore(rng) {
+  const [p, k] = [rng.pick([10, 20, 25, 30, 40, 50, 60, 75]), rng.int(1, 12)];
+  const old = 20 * k;
+  if ((old * p) % 100) return pctBefore(rng);
+  const now = (old * (100 - p)) / 100;
+  const why = `${now} euros are what's left: ${100 - p}% of the old price. ${f(`${now} \\div ${decimal(100 - p, 2)} = ${old}`)}.`;
+  return signedIs(
+    `After ${p}% off, a jacket costs ${now} euros. How many euros did it cost before?`,
+    old,
+    [now + div(now * p, 100), now + p, old + 10, old - 5],
+    why,
+  );
+}
+
+/** A percentage as a decimal, also below zero. */
+const dot = (p) => `${p < 0 ? '-' : ''}${decimal(abs(p), 2)}`;
+
+function pctChange(rng) {
+  const [old, p] = [20 * rng.int(1, 20), 5 * rng.int(-15, 20)];
+  if (!p || (abs(p) === 5 && old % 40)) return pctChange(rng);
+  const change = (old * p) / 100;
+  const why = `The change is ${f(String(change))}. Compare it with the old number: ${f(`${change} \\div ${old} = ${dot(p)}`)}.`;
+  return percentIs(`How many percent is the change from ${old} to ${old + change}? Write a minus if it gets less.`, p, [-p, change, p + 5, p - 10], why);
+}
+
+function pctMore(rng) {
+  const [n, p, up] = [20 * rng.int(2, 30), 5 * rng.int(1, 12), rng.int(0, 1)];
+  const change = (n * p) / 100;
+  const [right, turned, near, left, word] = up ? [n + change, n - change, n + p, 100 + p, 'more'] : [n - change, n + change, abs(n - p), 100 - p, 'less'];
+  return signedIs(
+    `What's ${p}% ${word} than ${n}?`,
+    right,
+    [turned, near, change, right + 10],
+    `${p}% ${word} leaves ${left}%, so multiply by ${f(decimal(left, 2))}.`,
+  );
+}
+
+function pctFactor(rng) {
+  const [p, up] = [rng.pick([rng.int(1, 9), 5 * rng.int(2, 18)]), rng.int(0, 1)];
+  const n = up ? 100 + p : 100 - p;
+  const ask = `A price goes ${up ? 'up' : 'down'} by ${p}%. Which number do you multiply it by, to get the new price?`;
+  return decimalIs(ask, n, 2, [[p, 2], [200 - n, 2], up ? [100 + 10 * p, 2] : [p, 1], [100 + p, 1]], `The old price is 100%, and the new one is ${n}%.`);
+}
+
+function pctRow(rng) {
+  const [n, p, q] = [100 * rng.int(1, 9), 10 * rng.int(1, 5), 10 * rng.int(1, 5)];
+  const middle = (n * (100 + p)) / 100;
+  const right = (middle * (100 - q)) / 100;
+  const why = `First ${f(`${n} \\times ${decimal(100 + p, 2)} = ${middle}`)}, then ${f(`${middle} \\times ${decimal(100 - q, 2)} = ${right}`)}.`;
+  const ask = `A price of ${n} euros goes up by ${p}%, and then down by ${q}%. How many euros is it now?`;
+  return signedIs(ask, right, [(n * (100 + p - q)) / 100, middle, (n * (100 - q)) / 100, right + 10], why);
+}
+
+function pctTogether(rng) {
+  const change = () => 10 * rng.int(1, 6) * rng.pick([1, -1]);
+  const [p, q] = [change(), change()];
+  const left = ((100 + p) * (100 + q)) / 100;
+  if (left === 100) return pctTogether(rng);
+  const way = (v) => `${v > 0 ? 'up' : 'down'} by ${abs(v)}%`;
+  const ask = `A price goes ${way(p)}, and then ${way(q)}. How many percent is that altogether? Write a minus if it's less than before.`;
+  const why = `${f(`${decimal(100 + p, 2)} \\times ${decimal(100 + q, 2)} = ${decimal(left, 2)}`)}, so it's ${left}% of the old price.`;
+  return percentIs(ask, left - 100, [p + q, 100 - left, left, left - 90], why);
+}
+
+function pctUndo(rng) {
+  const [[p, back], euros] = [rng.pick(UNDO), 100 * rng.int(1, 9)];
+  const now = (euros * (100 + p)) / 100;
+  const [way, home] = p > 0 ? ['up', 'down'] : ['down', 'up'];
+  const [size, right] = [abs(p), abs(back)];
+  const ask = `A price goes ${way} by ${size}%, from ${euros} to ${now} euros. By how many percent does it have to go ${home}, to be back where it was?`;
+  return percentIs(
+    ask,
+    right,
+    [size, right + 10, size < 100 ? 100 - size : 100, right * 2],
+    `Now ${now} euros are the 100%, and the change is ${abs(euros - now)} euros.`,
+  );
+}
+
+function pctYear(rng) {
+  const [hundreds, p] = [rng.int(2, 40), rng.int(1, 6)];
+  const [euros, n] = [100 * hundreds, hundreds * p];
+  const ask = `You save ${euros} euros at ${p}% interest a year. How many euros of interest do you get after one year?`;
+  return signedIs(ask, n, [10 * n, euros + n, n + hundreds, 12 * n], `1% is ${hundreds} euros.`);
+}
+
+function pctSecond(rng) {
+  const [euros, p] = [400 * rng.int(1, 10), rng.pick([5, 10, 20])];
+  const one = (euros * (100 + p)) / 100;
+  const n = (one * (100 + p)) / 100;
+  const ask = `You save ${euros} euros at ${p}% a year, with interest on the interest. How many euros do you have after 2 years?`;
+  return signedIs(
+    ask,
+    n,
+    [euros + 2 * (one - euros), one, n + 10, euros + n],
+    `After one year, it's ${one} euros. The second year brings ${p}% of that: ${n - one} euros.`,
+  );
+}
+
+function pctRate(rng) {
+  const [hundreds, p] = [rng.int(2, 30), rng.int(1, 8)];
+  const [euros, n] = [100 * hundreds, hundreds * p];
+  return percentIs(
+    `After one year, you get ${n} euros of interest for ${euros} euros. How many percent is that?`,
+    p,
+    [n, 10 * p, p + 1, p + 2],
+    f(`${n} \\div ${euros} = ${decimal(p, 2)}`),
+  );
+}
+
+function pctPoints(rng) {
+  const [a, more] = [10 * rng.int(1, 5), rng.int(1, 5)];
+  const b = a + 2 * more;
+  const ask = `A party had ${a}% of the votes, and now it has ${b}%. How many percentage points more is that?`;
+  return signedIs(ask, 2 * more, [(200 * more) % a ? 2 * more + 3 : (200 * more) / a, a + b, b, more], 'For percentage points, just subtract.');
+}
+
+function pctRare(rng) {
+  const [n, many] = [noZeroEnd(rng, 1, 60), rng.pick([1000, 10000])];
+  const right = decimal(n, many === 1000 ? 1 : 2);
+  const show = (text) => f(`${text}\\%`);
+  return {
+    prompt: `${n} in ${many} people have a rare blood type. How many percent is that?`,
+    right: show(right),
+    accept: [`${right}%`, right],
+    match: 'math',
+    wrong: without(
+      [0, 1, 2, 3].map((k) => show(decimal(n, k))),
+      show(right),
+    ),
+    more: [],
+    why: `1% of ${many} is ${many / 100}, so divide ${n} by ${many / 100}.`,
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -15707,6 +16321,50 @@ export const KINDS = Object.freeze({
   'neg-dive': kind('negative-numbers', 'Stories with a minus', 'entry', negDive),
   'neg-points': kind('negative-numbers', 'Stories with a minus', 'intermediate', negPoints),
   'neg-hourly': kind('negative-numbers', 'Stories with a minus', 'intermediate', negHourly),
+  'pct-shortest': kind('ratios-and-percentages', 'Ratios', 'entry', pctShortest),
+  'pct-tidy': kind('ratios-and-percentages', 'Ratios', 'intermediate', pctTidy),
+  'pct-piece': kind('ratios-and-percentages', 'Ratios', 'intermediate', pctPiece),
+  'pct-same': kind('ratios-and-percentages', 'Ratios', 'entry', pctSame, false),
+  'pct-missing': kind('ratios-and-percentages', 'Ratios', 'entry', pctMissing),
+  'pct-units': kind('ratios-and-percentages', 'Ratios', 'intermediate', pctUnits),
+  'pct-share': kind('ratios-and-percentages', 'Sharing', 'entry', pctShare),
+  'pct-other': kind('ratios-and-percentages', 'Sharing', 'intermediate', pctOther),
+  'pct-gap': kind('ratios-and-percentages', 'Sharing', 'advanced', pctGap),
+  'pct-three': kind('ratios-and-percentages', 'Sharing', 'intermediate', pctThree),
+  'pct-one': kind('ratios-and-percentages', 'For one and for many', 'entry', pctOne),
+  'pct-speed': kind('ratios-and-percentages', 'For one and for many', 'entry', pctSpeed),
+  'pct-cheaper': kind('ratios-and-percentages', 'For one and for many', 'intermediate', pctCheaper),
+  'pct-seven': kind('ratios-and-percentages', 'For one and for many', 'entry', pctSeven),
+  'pct-recipe': kind('ratios-and-percentages', 'For one and for many', 'intermediate', pctRecipe),
+  'pct-fewer': kind('ratios-and-percentages', 'For one and for many', 'intermediate', pctFewer),
+  'pct-faster': kind('ratios-and-percentages', 'For one and for many', 'intermediate', pctFaster),
+  'pct-outside': kind('ratios-and-percentages', 'Maps', 'intermediate', pctOutside),
+  'pct-paper': kind('ratios-and-percentages', 'Maps', 'intermediate', pctPaper),
+  'pct-hundred': kind('ratios-and-percentages', 'Out of a hundred', 'entry', pctHundred),
+  'pct-point': kind('ratios-and-percentages', 'Out of a hundred', 'entry', pctPoint),
+  'pct-back': kind('ratios-and-percentages', 'Out of a hundred', 'entry', pctBack),
+  'pct-fraction': kind('ratios-and-percentages', 'Out of a hundred', 'intermediate', pctFraction),
+  'pct-left': kind('ratios-and-percentages', 'Out of a hundred', 'entry', pctLeft),
+  'pct-largest': kind('ratios-and-percentages', 'Out of a hundred', 'intermediate', pctLargest, false),
+  'pct-of': kind('ratios-and-percentages', 'Percent of a number', 'entry', pctOf),
+  'pct-turned': kind('ratios-and-percentages', 'Percent of a number', 'intermediate', pctTurned),
+  'pct-tip': kind('ratios-and-percentages', 'Percent of a number', 'intermediate', pctTip),
+  'pct-small': kind('ratios-and-percentages', 'Percent of a number', 'entry', pctSmall),
+  'pct-which': kind('ratios-and-percentages', 'Which percent, which whole', 'entry', pctWhich),
+  'pct-group': kind('ratios-and-percentages', 'Which percent, which whole', 'intermediate', pctGroup),
+  'pct-whole': kind('ratios-and-percentages', 'Which percent, which whole', 'intermediate', pctWhole),
+  'pct-before': kind('ratios-and-percentages', 'Which percent, which whole', 'advanced', pctBefore),
+  'pct-change': kind('ratios-and-percentages', 'Up and down', 'intermediate', pctChange),
+  'pct-more': kind('ratios-and-percentages', 'Up and down', 'entry', pctMore),
+  'pct-factor': kind('ratios-and-percentages', 'Up and down', 'intermediate', pctFactor),
+  'pct-row': kind('ratios-and-percentages', 'Up and down', 'intermediate', pctRow),
+  'pct-together': kind('ratios-and-percentages', 'Up and down', 'advanced', pctTogether),
+  'pct-undo': kind('ratios-and-percentages', 'Up and down', 'advanced', pctUndo),
+  'pct-year': kind('ratios-and-percentages', 'Interest and news', 'entry', pctYear),
+  'pct-second': kind('ratios-and-percentages', 'Interest and news', 'advanced', pctSecond),
+  'pct-rate': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctRate),
+  'pct-points': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctPoints),
+  'pct-rare': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctRare),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

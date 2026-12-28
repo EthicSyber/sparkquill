@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.76.0] - 2026-12-28
+
+### Added
+
+- **Arithmetic, unit 5: ratios and percentages.** 16 lessons, AR64 to AR79: for every two, there are three, the same mix, share it by parts, what does one cost, twice as much, twice the price, more hands, less time, a world on paper, out of a hundred, three ways to write it, percent of a number, how many percent, back to the whole, up and down, one after the other, interest on interest, and percentages in the news. **With this unit, the arithmetic track is complete**: 80 lessons, from the ten digits to the door of algebra.
+- **Ratios and percentages**, a deck of 59 questions with typed answers, 64 more questions in the arithmetic lesson quiz, and 16 achievements, one of them for the whole track.
+- **Endless ratios and percentages**: 44 kinds of questions with new numbers on every run, on the site and with `sparkquill generate ratios-and-percentages`.
+- **Math tools for ratios and percentages**, all with steps: `ratio` and `share`, `ruleofthree` and `tradeoff`, `percent`, `percentof` and `hundred` for the three questions, `percentchange`, `afterpercent` for changes in a row, and `interest` with a table for every year.
+- **The math tools read a line as people say it**: `15% of 80`, `3/4 of 60`, `200 - 15% of 200` and `12 : 18`.
+
+### Changed
+
+- A mixed number in percent is written without brackets: 33 1/3%.
+
 ## [2.75.0] - 2026-12-28
 
 ### Added
@@ -3122,7 +3136,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.75.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.76.0...HEAD
+[2.76.0]: https://github.com/EthicSyber/sparkquill/compare/v2.75.0...v2.76.0
 [2.75.0]: https://github.com/EthicSyber/sparkquill/compare/v2.74.0...v2.75.0
 [2.74.0]: https://github.com/EthicSyber/sparkquill/compare/v2.73.0...v2.74.0
 [2.73.0]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...v2.73.0

@@ -4,7 +4,7 @@ summary: "Everything that comes before algebra, from the first digit on: whole n
 project: change, recipes, distances and discounts, worked out by hand and checked
 school: Mathematics
 order: 99
-decks: [four-operations, fractions, decimals, negative-numbers]
+decks: [four-operations, fractions, decimals, negative-numbers, ratios-and-percentages]
 quiz: arithmetic-quiz
 tags: [arithmetic]
 ---
@@ -24,9 +24,9 @@ Take a pen and paper. Most of this can be done in your head, but your head works
 
 Before you calculate, guess. After you've calculated, compare. That one habit finds more mistakes than anything else.
 
-The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. For decimals, `todecimal` keeps dividing after the point, and `tofraction` goes the way back. Below zero, there are `walk`, `gather`, `signs`, `opposite` and `howfar`. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
+The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. For decimals, `todecimal` keeps dividing after the point, and `tofraction` goes the way back. Below zero, there are `walk`, `gather`, `signs`, `opposite` and `howfar`. For ratios and percentages, there are `ratio`, `share`, `ruleofthree`, `tradeoff`, `percent`, `percentchange`, `afterpercent` and `interest`, and you can simply type `15% of 80`. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
 
-After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations), [Endless fractions](/decks/generate:fractions), [Endless decimals](/decks/generate:decimals) and [Endless negative numbers](/decks/generate:negative-numbers) have new numbers on every run. In the decks [The four operations](/decks/four-operations), [Fractions](/decks/fractions), [Decimals](/decks/decimals) and [Negative numbers](/decks/negative-numbers), you type your answers.
+After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations), [Endless fractions](/decks/generate:fractions), [Endless decimals](/decks/generate:decimals), [Endless negative numbers](/decks/generate:negative-numbers) and [Endless ratios and percentages](/decks/generate:ratios-and-percentages) have new numbers on every run. In the decks [The four operations](/decks/four-operations), [Fractions](/decks/fractions), [Decimals](/decks/decimals), [Negative numbers](/decks/negative-numbers) and [Ratios and percentages](/decks/ratios-and-percentages), you type your answers.
 
 ## The path
 
@@ -113,3 +113,28 @@ After each lesson, take its quiz. [Endless four operations](/decks/generate:four
 | AR61 | The old order stays, one step per line |
 | AR62 | The sign first, then the fraction |
 | AR63 | Decide what 0 is and which way is plus |
+
+### Unit 5: Ratios and percentages
+
+| Lesson | The new idea |
+|---|---|
+| AR64 | A ratio says how amounts go together, not how many there are |
+| AR65 | Multiply or divide both, and the mix stays the same |
+| AR66 | Count the parts, find one part, multiply |
+| AR67 | To compare, find the price for one |
+| AR68 | Go down to one, and back up |
+| AR69 | If more means less, something else stays the same |
+| AR70 | A map is a ratio with a very large second number |
+| AR71 | Percent means out of a hundred |
+| AR72 | Percentages, decimals and fractions are the same numbers |
+| AR73 | Of means times, and the two numbers may be swapped |
+| AR74 | Part divided by whole |
+| AR75 | First ask what the 100% are |
+| AR76 | The old number is the 100%, and a change is one multiplication |
+| AR77 | Percentages in a row are multiplied, not added |
+| AR78 | The interest earns interest, too |
+| AR79 | Points and percent aren't the same |
+
+### Where to go from here
+
+That's the whole track, and it's all the arithmetic you need. The next step is [Algebra from the ground up](/tracks/algebra): you already know how to keep a calculation in order, and now some of the numbers get a letter. If you'd rather look at shapes first, [Geometry](/tracks/geometry) begins with lines and angles. And if you like percentages, the first unit of [Statistics and probability](/tracks/statistics) needs little more than what you know now.

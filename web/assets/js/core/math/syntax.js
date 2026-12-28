@@ -582,7 +582,7 @@ export function toText(t) {
     case 'pow':
       return `${wrap(a, 10)}^${wrap(b, 10)}`;
     case 'pct':
-      return `${wrap(a, 10)}%`;
+      return `${a[0] === 'mixed' ? toText(a) : wrap(a, 10)}%`;
     case 'deg':
       return `${wrap(a, 10)}°`;
     case 'call':
@@ -710,7 +710,7 @@ export function toTex(t) {
       return `${texWrap(a, named ? 11 : 10)}^{${toTex(b)}}`;
     }
     case 'pct':
-      return `${texWrap(a, 10)}\\%`;
+      return `${a[0] === 'mixed' ? toTex(a) : texWrap(a, 10)}\\%`;
     case 'deg':
       return `${texWrap(a, 10)}^{\\circ}`;
     case 'call':

@@ -44,6 +44,7 @@ import * as sy from './systems.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
+import * as ra from './ratios.js';
 import * as sg from './signs.js';
 import * as te from './tenths.js';
 import * as wh from './wholes.js';
@@ -1778,6 +1779,16 @@ const partTool =
   (...vs) =>
     explained(work(...vs.map(exact)));
 
+/** A tool for fractions that takes 15 and 15% for the same thing. */
+const percentTool = (work) => {
+  const bare = (t) => {
+    if (t[0] === 'div' && t[2][0] === 'pct') return ['div', t[1], t[2][1]]; // 3/8% is 3/8 of a percent here
+    if (t[0] === 'neg') return ['neg', bare(t[1])];
+    return t[0] === 'pct' ? t[1] : t;
+  };
+  return (...ts) => explained(work(...ts.map((t) => exact(numberOf(bare(t))))));
+};
+
 /** What a calculation comes to, with every step if its numbers are whole or fractions. */
 function byHand(t, found, least = 2) {
   const whole = sg.oneStep(t) ?? co.inOrder(t);
@@ -2179,6 +2190,16 @@ const RUN = {
   signs: (t) => explained(sg.signs(t)),
   opposite: (t) => explained(sg.opposite(t)),
   howfar: (a, b) => explained(sg.howFar(a, b)),
+  ratio: partTool(ra.ratio),
+  share: partTool(ra.share),
+  ruleofthree: partTool(ra.ruleOfThree),
+  tradeoff: partTool(ra.tradeOff),
+  percent: partTool(ra.percent),
+  percentof: percentTool(ra.percentOf),
+  hundred: percentTool(ra.hundred),
+  percentchange: partTool(ra.percentChange),
+  afterpercent: percentTool(ra.afterPercent),
+  interest: percentTool(ra.interest),
   bysteps: byStepsTool,
   simplify: shorten,
   decimal: (e, digits = num(10)) => {
@@ -2596,6 +2617,10 @@ const TAKES_TREES = new Set([
   'signs',
   'opposite',
   'howfar',
+  'percentof',
+  'hundred',
+  'afterpercent',
+  'interest',
 ]);
 
 function call(t) {
@@ -2781,11 +2806,28 @@ function workWithFunctions({ typed, asked, t, last }) {
   return result(typed, a);
 }
 
+/** Lines as people say them: `15% of 80`, `3/4 of 60` and `12 : 18`. */
+const SAID = [
+  [/^\s*([\d.]+(?: +\d+\/\d+)?) *% +of +([\d.]+)\s*$/, 'percentof'],
+  [/^\s*((?:\d+ +)?\d+\/\d+) +of +([\d.]+)\s*$/, 'partof'],
+];
+
+/** A line as people say it, written with a tool. */
+export function asSaid(text) {
+  for (const [shape, tool] of SAID) {
+    const found = shape.exec(text);
+    if (found) return `${tool}(${found[1]}, ${found[2]})`;
+  }
+  if (text.includes(':') && /^[\d\s.:/]+$/.test(text)) return `ratio(${text.split(':').join(', ')})`;
+  return text.replace(/% +of +/g, '%*');
+}
+
 /**
  * Work out one line: a tool, an equation to solve, or an expression to simplify.
  * A line can define functions first: `f(x) = 2x + 1, f(3)`.
  */
-export function run(text) {
+export function run(line) {
+  const text = typeof line === 'string' ? asSaid(line) : line;
   const found = withFunctions(text);
   if (found) return workWithFunctions(found);
   const t = parse(text, NAMES, { lists: LISTS });

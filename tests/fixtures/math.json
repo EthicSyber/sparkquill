@@ -558,6 +558,285 @@
       }
     },
     {
+      "line": "ratio(12, 18)",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(12, 18\\right)",
+        "text": "2 : 3",
+        "tex": "\\text{2 : 3}",
+        "steps": [
+          {
+            "say": "Divide both by 6: 2 : 3."
+          }
+        ],
+        "note": "For every 2 of the first, there are 3 of the second. The first is 2/5 of everything."
+      }
+    },
+    {
+      "line": "share(60, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{share}\\left(60, 2, 3\\right)",
+        "text": "[24, 36]",
+        "tex": "\\left[24, 36\\right]",
+        "steps": [
+          {
+            "say": "Count the parts: 5.",
+            "text": "2 + 3 = 5",
+            "tex": "2 + 3 = 5"
+          },
+          {
+            "say": "One part:",
+            "text": "60/5 = 12",
+            "tex": "\\frac{60}{5} = 12"
+          },
+          {
+            "say": "Give everyone their parts."
+          }
+        ],
+        "table": {
+          "head": [
+            "share",
+            "parts",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "24"
+            ],
+            [
+              "2",
+              "3",
+              "36"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ruleofthree(3, 7.50, 5)",
+      "result": {
+        "typed": "\\operatorname{ruleofthree}\\left(3, 7.50, 5\\right)",
+        "text": "12.5",
+        "tex": "12.5",
+        "steps": [
+          {
+            "say": "For 3, it's 7.5. Divide by 3 to find it for 1.",
+            "text": "7.5/3 = 2.5",
+            "tex": "\\frac{7.5}{3} = 2.5"
+          },
+          {
+            "say": "Multiply by 5 to find it for 5.",
+            "text": "5*2.5 = 12.5",
+            "tex": "5 \\cdot 2.5 = 12.5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tradeoff(4, 6, 3)",
+      "result": {
+        "typed": "\\operatorname{tradeoff}\\left(4, 6, 3\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Multiply, because this amount always stays the same.",
+            "text": "4*6 = 24",
+            "tex": "4 \\cdot 6 = 24"
+          },
+          {
+            "say": "Divide it by 3.",
+            "text": "24/3 = 8",
+            "tex": "\\frac{24}{3} = 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percent(12, 80)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(12, 80\\right)",
+        "text": "15%",
+        "tex": "15\\%",
+        "steps": [
+          {
+            "say": "Divide the part by the whole.",
+            "text": "12/80 = 0.15",
+            "tex": "\\frac{12}{80} = 0.15"
+          },
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100*0.15 = 15",
+            "tex": "100 \\cdot 0.15 = 15"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentof(15, 80)",
+      "result": {
+        "typed": "\\operatorname{percentof}\\left(15, 80\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "1% is a hundredth.",
+            "text": "80/100 = 0.8",
+            "tex": "\\frac{80}{100} = 0.8"
+          },
+          {
+            "say": "15% is 15 times as much.",
+            "text": "15*0.8 = 12",
+            "tex": "15 \\cdot 0.8 = 12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hundred(15, 12)",
+      "result": {
+        "typed": "\\operatorname{hundred}\\left(15, 12\\right)",
+        "text": "80",
+        "tex": "80",
+        "steps": [
+          {
+            "say": "15% is 12. Divide by 15 to find 1%.",
+            "text": "12/15 = 0.8",
+            "tex": "\\frac{12}{15} = 0.8"
+          },
+          {
+            "say": "The whole is 100%.",
+            "text": "100*0.8 = 80",
+            "tex": "100 \\cdot 0.8 = 80"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentchange(80, 92)",
+      "result": {
+        "typed": "\\operatorname{percentchange}\\left(80, 92\\right)",
+        "text": "15%",
+        "tex": "15\\%",
+        "steps": [
+          {
+            "say": "It has grown by 12.",
+            "text": "92 - 80 = 12",
+            "tex": "92 - 80 = 12"
+          },
+          {
+            "say": "Compare that with the old number, 80.",
+            "text": "12/80 = 0.15",
+            "tex": "\\frac{12}{80} = 0.15"
+          },
+          {
+            "say": "Write it as a percentage.",
+            "text": "15%",
+            "tex": "15\\%"
+          }
+        ]
+      }
+    },
+    {
+      "line": "afterpercent(80, 20, -20)",
+      "result": {
+        "typed": "\\operatorname{afterpercent}\\left(80, 20, -20\\right)",
+        "text": "76.8",
+        "tex": "76.8",
+        "steps": [
+          {
+            "say": "20% more leaves 120%, so multiply by 1.2.",
+            "text": "80*1.2 = 96",
+            "tex": "80 \\cdot 1.2 = 96"
+          },
+          {
+            "say": "20% less leaves 80%, so multiply by 0.8.",
+            "text": "96*0.8 = 76.8",
+            "tex": "96 \\cdot 0.8 = 76.8"
+          }
+        ],
+        "note": "Altogether, it's 4% less than at the start.",
+        "table": {
+          "head": [
+            "change",
+            "times",
+            "then"
+          ],
+          "rows": [
+            [
+              "+20%",
+              "1.2",
+              "96"
+            ],
+            [
+              "-20%",
+              "0.8",
+              "76.8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "interest(1000, 3, 5)",
+      "result": {
+        "typed": "\\operatorname{interest}\\left(1000, 3, 5\\right)",
+        "text": "1159.27",
+        "tex": "1159.27",
+        "steps": [
+          {
+            "say": "Every year leaves 103%, so multiply by 1.03."
+          },
+          {
+            "say": "Do that 5 times, and round to cents at the end: 1159.27.",
+            "text": "1000*1.03^5",
+            "tex": "1000 \\cdot 1.03^{5}"
+          }
+        ],
+        "note": "Without interest on the interest, it would be 1150.00.",
+        "table": {
+          "head": [
+            "year",
+            "money",
+            "interest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1000.00",
+              ""
+            ],
+            [
+              "1",
+              "1030.00",
+              "30.00"
+            ],
+            [
+              "2",
+              "1060.90",
+              "30.90"
+            ],
+            [
+              "3",
+              "1092.73",
+              "31.83"
+            ],
+            [
+              "4",
+              "1125.51",
+              "32.78"
+            ],
+            [
+              "5",
+              "1159.27",
+              "33.76"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "bysteps(20 - 2*(1 + 3)^2/4)",
       "result": {
         "typed": "\\operatorname{bysteps}\\left(20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4}\\right)",
@@ -14319,6 +14598,939 @@
             "say": "The dots, the lines and the degrees fit, but none of the ways to give out the names works."
           }
         ]
+      }
+    },
+    {
+      "line": "ratio(12, 18)",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(12, 18\\right)",
+        "text": "2 : 3",
+        "tex": "\\text{2 : 3}",
+        "steps": [
+          {
+            "say": "Divide both by 6: 2 : 3."
+          }
+        ],
+        "note": "For every 2 of the first, there are 3 of the second. The first is 2/5 of everything."
+      }
+    },
+    {
+      "line": "ratio(3, 7)",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(3, 7\\right)",
+        "text": "3 : 7",
+        "tex": "\\text{3 : 7}",
+        "steps": [
+          {
+            "say": "No whole number above 1 divides both, so it's as short as possible."
+          }
+        ],
+        "note": "For every 3 of the first, there are 7 of the second. The first is 3/10 of everything."
+      }
+    },
+    {
+      "line": "ratio(0.5, 2, 1.25)",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(0.5, 2, 1.25\\right)",
+        "text": "2 : 8 : 5",
+        "tex": "\\text{2 : 8 : 5}",
+        "steps": [
+          {
+            "say": "Multiply all of them by 4, so that only whole numbers are left: 2 : 8 : 5."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ratio(1/2, 3/4)",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(\\frac{1}{2}, \\frac{3}{4}\\right)",
+        "text": "2 : 3",
+        "tex": "\\text{2 : 3}",
+        "steps": [
+          {
+            "say": "Multiply both by 4, so that only whole numbers are left: 2 : 3."
+          }
+        ],
+        "note": "For every 2 of the first, there are 3 of the second. The first is 2/5 of everything."
+      }
+    },
+    {
+      "line": "ratio(1, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The numbers of a ratio are above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "12 : 18",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(12, 18\\right)",
+        "text": "2 : 3",
+        "tex": "\\text{2 : 3}",
+        "steps": [
+          {
+            "say": "Divide both by 6: 2 : 3."
+          }
+        ],
+        "note": "For every 2 of the first, there are 3 of the second. The first is 2/5 of everything."
+      }
+    },
+    {
+      "line": "1.5:2",
+      "result": {
+        "typed": "\\operatorname{ratio}\\left(1.5, 2\\right)",
+        "text": "3 : 4",
+        "tex": "\\text{3 : 4}",
+        "steps": [
+          {
+            "say": "Multiply both by 2, so that only whole numbers are left: 3 : 4."
+          }
+        ],
+        "note": "For every 3 of the first, there are 4 of the second. The first is 3/7 of everything."
+      }
+    },
+    {
+      "line": "15% of 80",
+      "result": {
+        "typed": "\\operatorname{percentof}\\left(15, 80\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "1% is a hundredth.",
+            "text": "80/100 = 0.8",
+            "tex": "\\frac{80}{100} = 0.8"
+          },
+          {
+            "say": "15% is 15 times as much.",
+            "text": "15*0.8 = 12",
+            "tex": "15 \\cdot 0.8 = 12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "33 1/3 % of 60",
+      "result": {
+        "typed": "\\operatorname{percentof}\\left(33\\,\\frac{1}{3}, 60\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "1% is a hundredth.",
+            "text": "60/100 = 0.6",
+            "tex": "\\frac{60}{100} = 0.6"
+          },
+          {
+            "say": "33 1/3% is 33 1/3 times as much.",
+            "text": "(100/3)*0.6 = 20",
+            "tex": "\\frac{100}{3} \\cdot 0.6 = 20"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3/4 of 60",
+      "result": {
+        "typed": "\\operatorname{partof}\\left(\\frac{3}{4}, 60\\right)",
+        "text": "45",
+        "tex": "45",
+        "steps": [
+          {
+            "say": "Divide by 4. That's one part of 4.",
+            "text": "60/4 = 15",
+            "tex": "\\frac{60}{4} = 15"
+          },
+          {
+            "say": "Take 3 of these parts.",
+            "text": "3*15 = 45",
+            "tex": "3 \\cdot 15 = 45"
+          }
+        ]
+      }
+    },
+    {
+      "line": "200 - 15% of 200",
+      "result": {
+        "typed": "200 - 15\\% \\cdot 200",
+        "text": "170",
+        "tex": "170"
+      }
+    },
+    {
+      "line": "share(60, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{share}\\left(60, 2, 3\\right)",
+        "text": "[24, 36]",
+        "tex": "\\left[24, 36\\right]",
+        "steps": [
+          {
+            "say": "Count the parts: 5.",
+            "text": "2 + 3 = 5",
+            "tex": "2 + 3 = 5"
+          },
+          {
+            "say": "One part:",
+            "text": "60/5 = 12",
+            "tex": "\\frac{60}{5} = 12"
+          },
+          {
+            "say": "Give everyone their parts."
+          }
+        ],
+        "table": {
+          "head": [
+            "share",
+            "parts",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "24"
+            ],
+            [
+              "2",
+              "3",
+              "36"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "share(100, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{share}\\left(100, 1, 2\\right)",
+        "text": "[100/3, 200/3]",
+        "tex": "\\left[\\frac{100}{3}, \\frac{200}{3}\\right]",
+        "steps": [
+          {
+            "say": "Count the parts: 3.",
+            "text": "1 + 2 = 3",
+            "tex": "1 + 2 = 3"
+          },
+          {
+            "say": "One part:",
+            "text": "100/3",
+            "tex": "\\frac{100}{3}"
+          },
+          {
+            "say": "Give everyone their parts."
+          }
+        ],
+        "table": {
+          "head": [
+            "share",
+            "parts",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "33 1/3"
+            ],
+            [
+              "2",
+              "2",
+              "66 2/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "share(90, 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{share}\\left(90, 1, 1, 4\\right)",
+        "text": "[15, 15, 60]",
+        "tex": "\\left[15, 15, 60\\right]",
+        "steps": [
+          {
+            "say": "Count the parts: 6.",
+            "text": "1 + 1 + 4 = 6",
+            "tex": "1 + 1 + 4 = 6"
+          },
+          {
+            "say": "One part:",
+            "text": "90/6 = 15",
+            "tex": "\\frac{90}{6} = 15"
+          },
+          {
+            "say": "Give everyone their parts."
+          }
+        ],
+        "table": {
+          "head": [
+            "share",
+            "parts",
+            "amount"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "15"
+            ],
+            [
+              "2",
+              "1",
+              "15"
+            ],
+            [
+              "3",
+              "4",
+              "60"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "share(0, 1, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can only share an amount above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "ruleofthree(3, 7.50, 5)",
+      "result": {
+        "typed": "\\operatorname{ruleofthree}\\left(3, 7.50, 5\\right)",
+        "text": "12.5",
+        "tex": "12.5",
+        "steps": [
+          {
+            "say": "For 3, it's 7.5. Divide by 3 to find it for 1.",
+            "text": "7.5/3 = 2.5",
+            "tex": "\\frac{7.5}{3} = 2.5"
+          },
+          {
+            "say": "Multiply by 5 to find it for 5.",
+            "text": "5*2.5 = 12.5",
+            "tex": "5 \\cdot 2.5 = 12.5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "ruleofthree(3, 10, 6)",
+      "result": {
+        "typed": "\\operatorname{ruleofthree}\\left(3, 10, 6\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "For 3, it's 10. Divide by 3 to find it for 1.",
+            "text": "10/3",
+            "tex": "\\frac{10}{3}"
+          },
+          {
+            "say": "Multiply by 6 to find it for 6.",
+            "text": "6(10/3) = 20",
+            "tex": "6 \\cdot \\frac{10}{3} = 20"
+          }
+        ]
+      }
+    },
+    {
+      "line": "ruleofthree(1, 4, 1)",
+      "result": {
+        "typed": "\\operatorname{ruleofthree}\\left(1, 4, 1\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "For 1, it's 4."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tradeoff(4, 6, 3)",
+      "result": {
+        "typed": "\\operatorname{tradeoff}\\left(4, 6, 3\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Multiply, because this amount always stays the same.",
+            "text": "4*6 = 24",
+            "tex": "4 \\cdot 6 = 24"
+          },
+          {
+            "say": "Divide it by 3.",
+            "text": "24/3 = 8",
+            "tex": "\\frac{24}{3} = 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tradeoff(3, 5, 7)",
+      "result": {
+        "typed": "\\operatorname{tradeoff}\\left(3, 5, 7\\right)",
+        "text": "15/7",
+        "tex": "\\frac{15}{7}",
+        "steps": [
+          {
+            "say": "Multiply, because this amount always stays the same.",
+            "text": "3*5 = 15",
+            "tex": "3 \\cdot 5 = 15"
+          },
+          {
+            "say": "Divide it by 7.",
+            "text": "15/7",
+            "tex": "\\frac{15}{7}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percent(12, 80)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(12, 80\\right)",
+        "text": "15%",
+        "tex": "15\\%",
+        "steps": [
+          {
+            "say": "Divide the part by the whole.",
+            "text": "12/80 = 0.15",
+            "tex": "\\frac{12}{80} = 0.15"
+          },
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100*0.15 = 15",
+            "tex": "100 \\cdot 0.15 = 15"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percent(1, 3)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(1, 3\\right)",
+        "text": "33 1/3%",
+        "tex": "33\\,\\frac{1}{3}\\%",
+        "steps": [
+          {
+            "say": "Divide the part by the whole.",
+            "text": "1/3",
+            "tex": "\\frac{1}{3}"
+          },
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100(1/3) = 100/3",
+            "tex": "100 \\cdot \\frac{1}{3} = \\frac{100}{3}"
+          }
+        ],
+        "note": "That's about 33.33%."
+      }
+    },
+    {
+      "line": "percent(3/8)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(\\frac{3}{8}\\right)",
+        "text": "37.5%",
+        "tex": "37.5\\%",
+        "steps": [
+          {
+            "say": "As a decimal, it's 0.375."
+          },
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100*0.375 = 37.5",
+            "tex": "100 \\cdot 0.375 = 37.5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percent(5/4)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(\\frac{5}{4}\\right)",
+        "text": "125%",
+        "tex": "125\\%",
+        "steps": [
+          {
+            "say": "As a decimal, it's 1.25."
+          },
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100*1.25 = 125",
+            "tex": "100 \\cdot 1.25 = 125"
+          }
+        ],
+        "note": "More than 100% is more than the whole."
+      }
+    },
+    {
+      "line": "percent(1/300)",
+      "result": {
+        "typed": "\\operatorname{percent}\\left(\\frac{1}{300}\\right)",
+        "text": "(1/3)%",
+        "tex": "\\left(\\frac{1}{3}\\right)\\%",
+        "steps": [
+          {
+            "say": "Percent means hundredths, so take it 100 times.",
+            "text": "100(1/300) = 1/3",
+            "tex": "100 \\cdot \\frac{1}{300} = \\frac{1}{3}"
+          }
+        ],
+        "note": "That's about 0.33%."
+      }
+    },
+    {
+      "line": "percent(-1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works with numbers from 0 up.",
+        "hint": "percentchange(80, 60) finds a change, also a negative one."
+      }
+    },
+    {
+      "line": "percent(3, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The whole has to be above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "percentof(15%, 80)",
+      "result": {
+        "typed": "\\operatorname{percentof}\\left(15\\%, 80\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "1% is a hundredth.",
+            "text": "80/100 = 0.8",
+            "tex": "\\frac{80}{100} = 0.8"
+          },
+          {
+            "say": "15% is 15 times as much.",
+            "text": "15*0.8 = 12",
+            "tex": "15 \\cdot 0.8 = 12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentof(1, 7)",
+      "result": {
+        "typed": "\\operatorname{percentof}\\left(1, 7\\right)",
+        "text": "0.07",
+        "tex": "0.07",
+        "steps": [
+          {
+            "say": "1% is a hundredth.",
+            "text": "7/100 = 0.07",
+            "tex": "\\frac{7}{100} = 0.07"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentof(-5, 80)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works with numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "hundred(15, 12)",
+      "result": {
+        "typed": "\\operatorname{hundred}\\left(15, 12\\right)",
+        "text": "80",
+        "tex": "80",
+        "steps": [
+          {
+            "say": "15% is 12. Divide by 15 to find 1%.",
+            "text": "12/15 = 0.8",
+            "tex": "\\frac{12}{15} = 0.8"
+          },
+          {
+            "say": "The whole is 100%.",
+            "text": "100*0.8 = 80",
+            "tex": "100 \\cdot 0.8 = 80"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hundred(15%, 12)",
+      "result": {
+        "typed": "\\operatorname{hundred}\\left(15\\%, 12\\right)",
+        "text": "80",
+        "tex": "80",
+        "steps": [
+          {
+            "say": "15% is 12. Divide by 15 to find 1%.",
+            "text": "12/15 = 0.8",
+            "tex": "\\frac{12}{15} = 0.8"
+          },
+          {
+            "say": "The whole is 100%.",
+            "text": "100*0.8 = 80",
+            "tex": "100 \\cdot 0.8 = 80"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hundred(1, 3)",
+      "result": {
+        "typed": "\\operatorname{hundred}\\left(1, 3\\right)",
+        "text": "300",
+        "tex": "300",
+        "steps": [
+          {
+            "say": "1% is 3."
+          },
+          {
+            "say": "The whole is 100%.",
+            "text": "100*3 = 300",
+            "tex": "100 \\cdot 3 = 300"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hundred(30, 1)",
+      "result": {
+        "typed": "\\operatorname{hundred}\\left(30, 1\\right)",
+        "text": "10/3",
+        "tex": "\\frac{10}{3}",
+        "steps": [
+          {
+            "say": "30% is 1. Divide by 30 to find 1%.",
+            "text": "1/30",
+            "tex": "\\frac{1}{30}"
+          },
+          {
+            "say": "The whole is 100%.",
+            "text": "100(1/30) = 10/3",
+            "tex": "100 \\cdot \\frac{1}{30} = \\frac{10}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentchange(80, 92)",
+      "result": {
+        "typed": "\\operatorname{percentchange}\\left(80, 92\\right)",
+        "text": "15%",
+        "tex": "15\\%",
+        "steps": [
+          {
+            "say": "It has grown by 12.",
+            "text": "92 - 80 = 12",
+            "tex": "92 - 80 = 12"
+          },
+          {
+            "say": "Compare that with the old number, 80.",
+            "text": "12/80 = 0.15",
+            "tex": "\\frac{12}{80} = 0.15"
+          },
+          {
+            "say": "Write it as a percentage.",
+            "text": "15%",
+            "tex": "15\\%"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentchange(90, 60)",
+      "result": {
+        "typed": "\\operatorname{percentchange}\\left(90, 60\\right)",
+        "text": "-33 1/3%",
+        "tex": "-33\\,\\frac{1}{3}\\%",
+        "steps": [
+          {
+            "say": "It has shrunk by 30.",
+            "text": "90 - 60 = 30",
+            "tex": "90 - 60 = 30"
+          },
+          {
+            "say": "Compare that with the old number, 90.",
+            "text": "30/90 = 1/3",
+            "tex": "\\frac{30}{90} = \\frac{1}{3}"
+          },
+          {
+            "say": "Write it as a percentage, with a minus because it got less.",
+            "text": "-33 1/3%",
+            "tex": "-33\\,\\frac{1}{3}\\%"
+          }
+        ],
+        "note": "That's about 33.33%."
+      }
+    },
+    {
+      "line": "percentchange(5, 0)",
+      "result": {
+        "typed": "\\operatorname{percentchange}\\left(5, 0\\right)",
+        "text": "-100%",
+        "tex": "-100\\%",
+        "steps": [
+          {
+            "say": "It has shrunk by 5.",
+            "text": "5 - 0 = 5",
+            "tex": "5 - 0 = 5"
+          },
+          {
+            "say": "Compare that with the old number, 5.",
+            "text": "5/5 = 1",
+            "tex": "\\frac{5}{5} = 1"
+          },
+          {
+            "say": "Write it as a percentage, with a minus because it got less.",
+            "text": "-100%",
+            "tex": "-100\\%"
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentchange(5, 5)",
+      "result": {
+        "typed": "\\operatorname{percentchange}\\left(5, 5\\right)",
+        "text": "0%",
+        "tex": "0\\%",
+        "steps": [
+          {
+            "say": "Nothing has changed."
+          }
+        ]
+      }
+    },
+    {
+      "line": "percentchange(0, 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The old number has to be above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "afterpercent(80, 20, -20)",
+      "result": {
+        "typed": "\\operatorname{afterpercent}\\left(80, 20, -20\\right)",
+        "text": "76.8",
+        "tex": "76.8",
+        "steps": [
+          {
+            "say": "20% more leaves 120%, so multiply by 1.2.",
+            "text": "80*1.2 = 96",
+            "tex": "80 \\cdot 1.2 = 96"
+          },
+          {
+            "say": "20% less leaves 80%, so multiply by 0.8.",
+            "text": "96*0.8 = 76.8",
+            "tex": "96 \\cdot 0.8 = 76.8"
+          }
+        ],
+        "note": "Altogether, it's 4% less than at the start.",
+        "table": {
+          "head": [
+            "change",
+            "times",
+            "then"
+          ],
+          "rows": [
+            [
+              "+20%",
+              "1.2",
+              "96"
+            ],
+            [
+              "-20%",
+              "0.8",
+              "76.8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "afterpercent(80, 25, -20)",
+      "result": {
+        "typed": "\\operatorname{afterpercent}\\left(80, 25, -20\\right)",
+        "text": "80",
+        "tex": "80",
+        "steps": [
+          {
+            "say": "25% more leaves 125%, so multiply by 1.25.",
+            "text": "80*1.25 = 100",
+            "tex": "80 \\cdot 1.25 = 100"
+          },
+          {
+            "say": "20% less leaves 80%, so multiply by 0.8.",
+            "text": "100*0.8 = 80",
+            "tex": "100 \\cdot 0.8 = 80"
+          }
+        ],
+        "note": "In the end, it's exactly as much as at the start.",
+        "table": {
+          "head": [
+            "change",
+            "times",
+            "then"
+          ],
+          "rows": [
+            [
+              "+25%",
+              "1.25",
+              "100"
+            ],
+            [
+              "-20%",
+              "0.8",
+              "80"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "afterpercent(80, 33 1/3)",
+      "result": {
+        "typed": "\\operatorname{afterpercent}\\left(80, 33\\,\\frac{1}{3}\\right)",
+        "text": "320/3",
+        "tex": "\\frac{320}{3}",
+        "steps": [
+          {
+            "say": "33 1/3% more leaves 133 1/3%, so multiply by 1 1/3.",
+            "text": "80(4/3) = 320/3",
+            "tex": "80 \\cdot \\frac{4}{3} = \\frac{320}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "afterpercent(80, -120)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Nothing can shrink by more than 100%.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "interest(1000, 3, 5)",
+      "result": {
+        "typed": "\\operatorname{interest}\\left(1000, 3, 5\\right)",
+        "text": "1159.27",
+        "tex": "1159.27",
+        "steps": [
+          {
+            "say": "Every year leaves 103%, so multiply by 1.03."
+          },
+          {
+            "say": "Do that 5 times, and round to cents at the end: 1159.27.",
+            "text": "1000*1.03^5",
+            "tex": "1000 \\cdot 1.03^{5}"
+          }
+        ],
+        "note": "Without interest on the interest, it would be 1150.00.",
+        "table": {
+          "head": [
+            "year",
+            "money",
+            "interest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1000.00",
+              ""
+            ],
+            [
+              "1",
+              "1030.00",
+              "30.00"
+            ],
+            [
+              "2",
+              "1060.90",
+              "30.90"
+            ],
+            [
+              "3",
+              "1092.73",
+              "31.83"
+            ],
+            [
+              "4",
+              "1125.51",
+              "32.78"
+            ],
+            [
+              "5",
+              "1159.27",
+              "33.76"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "interest(1000, 3.5%, 1)",
+      "result": {
+        "typed": "\\operatorname{interest}\\left(1000, 3.5\\%, 1\\right)",
+        "text": "1035.00",
+        "tex": "1035.00",
+        "steps": [
+          {
+            "say": "Every year leaves 103.5%, so multiply by 1.035."
+          },
+          {
+            "say": "Round to cents: 1035.00.",
+            "text": "1000*1.035",
+            "tex": "1000 \\cdot 1.035"
+          }
+        ],
+        "table": {
+          "head": [
+            "year",
+            "money",
+            "interest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1000.00",
+              ""
+            ],
+            [
+              "1",
+              "1035.00",
+              "35.00"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "interest(100, 5, 1.5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The number of years is a whole number from 1 to 60.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "interest(100, 101, 2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This works with up to 100% and less than 10,000,000,000.",
+        "hint": "Try smaller numbers."
       }
     },
     {

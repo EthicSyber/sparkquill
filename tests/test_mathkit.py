@@ -2442,6 +2442,117 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_percent(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about ratios and percentages: everything is worked out again from the prompt alone."""
+    F = Fraction
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    plain = prompt.replace("$`", "").replace("`$", "")
+    n = [F(v) for v in re.findall(r"-?\d+(?:\.\d+)?", plain)]
+
+    def worth(tex: str) -> Fraction:
+        if ":" in tex:
+            return F(*map(int, tex.split(":")))
+        if found := re.fullmatch(r"\\frac\{(\d+)\}\{(\d+)\}", tex):
+            return F(int(found[1]), int(found[2]))
+        return F(tex.removesuffix(r"\%")) / (100 if tex.endswith("%") else 1)
+
+    values = {k: worth(v) for k, v in choices.items()}
+    right = values[q["answer"]]
+    if kind == "pct-same":
+        assert [k for k, v in values.items() if v == worth(plain.split("same as ")[1].rstrip("?"))] == [q["answer"]], prompt
+        return
+    assert len(set(values.values())) == 4 or ":" in choices[q["answer"]] and list(values.values()).count(right) == 1, prompt
+    if kind == "pct-largest":
+        assert right == max(values.values()), prompt
+        return
+    if ":" in choices[q["answer"]]:
+        a, b = map(int, choices[q["answer"]].split(":"))
+        assert math.gcd(a, b) == 1, prompt
+    up = lambda p: 1 + p / 100
+
+    def solve() -> Fraction:
+        if kind in ("pct-shortest", "pct-tidy"):
+            return n[0] / n[1]
+        if kind == "pct-units":
+            size = {"m": 100, "cm": 1, "g": 1, "kg": 1000, "km": 1000, "euro": 100, "euros": 100, "cents": 1}
+            small, big = re.search(r"of \d+ (\w+) to \d+ (\w+)", plain).groups()
+            return n[0] * (1 if small == "m" else size[small]) / (n[1] * size[big])
+        if kind == "pct-piece":
+            return n[0] / (n[0] + n[1])
+        if kind == "pct-missing":
+            x, y, z = n
+            return z * x / y if plain.split("= ")[1].startswith("\\square") else z * y / x
+        if kind == "pct-share":
+            return n[0] * n[1] / (n[1] + n[2])
+        if kind == "pct-other":
+            return n[2] * n[1] / n[0]
+        if kind == "pct-gap":
+            return n[2] / (n[0] - n[1]) * (n[0] + n[1])
+        if kind == "pct-three":
+            return n[0] * max(n[1:]) / sum(n[1:])
+        if kind == "pct-one":
+            return n[1] / n[0]
+        if kind == "pct-speed":
+            return n[0] / n[1]
+        if kind == "pct-cheaper":
+            return min(n[1] / n[0], n[3] / n[2])
+        if kind == "pct-seven":
+            return n[1] / n[0] * n[2]
+        if kind == "pct-recipe":
+            return n[0] / n[1] * n[2]
+        if kind in ("pct-fewer", "pct-faster"):
+            return n[0] * n[1] / n[2]
+        if kind == "pct-outside":
+            return n[1] * n[2] / 100000
+        if kind == "pct-paper":
+            return n[2] * 100000 / n[1]
+        if kind == "pct-hundred" or kind == "pct-which":
+            return n[0] / n[1]
+        if kind in ("pct-point", "pct-fraction"):
+            return n[0] / 100
+        if kind == "pct-back":
+            return n[0]
+        if kind == "pct-left":
+            return 1 - n[0] / 100 - n[1] / 100
+        if kind in ("pct-of", "pct-turned", "pct-small"):
+            return n[0] * n[1] / 100
+        if kind == "pct-tip":
+            return n[0] * up(n[1])
+        if kind == "pct-group":
+            return n[0] / (n[0] + n[1])
+        if kind == "pct-whole":
+            return n[1] / n[0] * 100
+        if kind == "pct-before":
+            return n[1] / up(-n[0])
+        if kind == "pct-change":
+            return n[1] / n[0] - 1
+        if kind == "pct-more":
+            return n[1] * up(n[0] if "more" in prompt else -n[0])
+        if kind == "pct-factor":
+            return up(n[0] if "goes up" in prompt else -n[0])
+        if kind == "pct-row":
+            return n[0] * up(n[1]) * up(-n[2])
+        if kind == "pct-together":
+            one, two = (int(p) * (1 if way == "up" else -1) for way, p in re.findall(r"(up|down) by (\d+)%", plain))
+            return up(F(one)) * up(F(two)) - 1
+        if kind == "pct-undo":
+            assert n[2] == n[1] * up(n[0] if "goes up" in prompt else -n[0])
+            return abs(n[1] / n[2] - 1)
+        if kind == "pct-year":
+            return n[0] * n[1] / 100
+        if kind == "pct-second":
+            return n[0] * up(n[1]) ** 2
+        if kind == "pct-rate":
+            return n[0] / n[1]
+        if kind == "pct-points":
+            return n[1] - n[0]
+        assert kind == "pct-rare", kind
+        return n[0] / n[1]
+
+    typed = asked["accept"][0]
+    assert right == solve() and worth(typed.replace("%", r"\%") if "/" not in typed else r"\frac{{{}}}{{{}}}".format(*typed.split("/"))) == right, prompt
+
+
 def check_negative(kind: str, q: dict, asked: dict | None) -> None:
     """A question about negative numbers: everything is worked out again from the prompt alone."""
     F = Fraction
@@ -3744,6 +3855,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("neg-"):
             check_negative(kind, q, asked)
+            continue
+        if kind.startswith("pct-"):
+            check_percent(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

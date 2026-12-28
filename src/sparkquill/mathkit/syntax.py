@@ -546,7 +546,7 @@ def to_text(t) -> str:
     if kind == "pow":
         return f"{_wrap(t[1], 10)}^{_wrap(t[2], 10)}"
     if kind == "pct":
-        return _wrap(t[1], 10) + "%"
+        return (to_text(t[1]) if t[1][0] == "mixed" else _wrap(t[1], 10)) + "%"
     if kind == "deg":
         return _wrap(t[1], 10) + "\u00b0"
     if kind == "call":
@@ -652,7 +652,7 @@ def to_tex(t) -> str:
             return rf"\{t[1][1]}^{{{t[2][1]}}}\left({to_tex(t[1][2])}\right)"
         return f"{_tex_wrap(t[1], 11 if t[1][0] == 'call' and t[1][1] in _TEX_FN else 10)}^{{{to_tex(t[2])}}}"
     if kind == "pct":
-        return _tex_wrap(t[1], 10) + r"\%"
+        return (to_tex(t[1]) if t[1][0] == "mixed" else _tex_wrap(t[1], 10)) + r"\%"
     if kind == "deg":
         return _tex_wrap(t[1], 10) + r"^{\circ}"
     if kind == "call":

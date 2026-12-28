@@ -292,7 +292,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Arithmetic, unit 2: fractions** (v2.73.0): 16 lessons, from cutting a cookie to stories about a part of the rest, a deck with typed answers, endless practice, and five math tools that show every step
 - ✅ **Arithmetic, unit 3: decimals** (v2.74.0): 16 lessons, from the first tenth to prices and speed, a deck with typed answers, endless practice, and math tools that keep dividing after the point
 - ✅ **Arithmetic, unit 4: negative numbers** (v2.75.0): 16 lessons, from the first step below zero to minus times minus and long calculations, a deck with typed answers, endless practice, and math tools that explain every sign
-- ⬜ **Arithmetic, unit 5**: ratios and percentages
+- ✅ **Arithmetic, unit 5: ratios and percentages** (v2.76.0): 16 lessons, from a recipe for orange paint to interest on interest and the percentages in the news, a deck with typed answers, endless practice, and ten math tools. The track is complete
 - ✅ **Algebra, unit 2: lines and systems** (v2.20.0): 10 lessons, from points on a plane to two unknowns in words, and a deck with typed answers
 - ✅ **Algebra, unit 3: inequalities** (v2.21.0): 8 lessons, from the four signs to systems of inequalities, with absolute values and number lines, and a deck with typed answers
 - ✅ **Algebra, unit 4: powers and roots** (v2.22.0): 9 lessons, from what a power is to growth and decay, and a deck with typed answers

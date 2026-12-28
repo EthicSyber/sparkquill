@@ -38,7 +38,7 @@ from . import machines as mc
 from . import matrix as mx
 from . import measures as me
 from . import numbers as nt
-from . import parts as pt, signs as sg, tenths as te
+from . import parts as pt, ratios as ra, signs as sg, tenths as te
 from . import perpendicular as pp
 from . import samples as sa
 from . import series as se
@@ -2229,6 +2229,15 @@ def _parts(work: Callable):
     return lambda *vs: Answer(*work(*map(_exact, vs)))
 
 
+def _percents(work: Callable):
+    """A tool for fractions that takes 15 and 15% for the same thing."""
+    def bare(t):
+        if t[0] == "div" and t[2][0] == "pct":   # 3/8% is 3/8 of a percent here
+            return ("div", t[1], t[2][1])
+        return ("neg", bare(t[1])) if t[0] == "neg" else t[1] if t[0] == "pct" else t
+    return lambda *ts: Answer(*work(*(_exact(_number(bare(t))) for t in ts)))
+
+
 def _by_hand(t, found: Answer, least: int = 2) -> Answer:
     """What a calculation comes to, with every step if its numbers are whole or fractions."""
     steps, note = sg.one_step(t) or co.in_order(t), ""
@@ -2753,6 +2762,16 @@ TOOLS = (
     _t(13, "signs(product)", "The sign of a product, by counting the minus signs.", "signs((-2)*3*(-4))", lambda t: Answer(*sg.signs(t)), 1),
     _t(13, "opposite(number)", "The number just as far on the other side of zero.", "opposite(-5)", lambda t: Answer(*sg.opposite(t)), 1),
     _t(13, "howfar(a, b)", "How far two numbers are apart on the number line.", "howfar(-7, 12)", lambda a, b: Answer(*sg.how_far(a, b)), 2),
+    _t(13, "ratio(a, b, ...)", "A ratio with the smallest whole numbers.", "ratio(12, 18)", _parts(ra.ratio), 2, 8),
+    _t(13, "share(amount, a, b, ...)", "An amount that is shared in a ratio.", "share(60, 2, 3)", _parts(ra.share), 3, 9),
+    _t(13, "ruleofthree(a, x, b)", "If a costs x, what does b cost?", "ruleofthree(3, 7.50, 5)", _parts(ra.rule_of_three), 3),
+    _t(13, "tradeoff(a, x, b)", "If a people need x days, how many do b people need?", "tradeoff(4, 6, 3)", _parts(ra.trade_off), 3),
+    _t(13, "percent(part, whole)", "How many percent one number is of another, or a number as a percentage.", "percent(12, 80)", _parts(ra.percent), 1, 2),
+    _t(13, "percentof(percent, whole)", "So many percent of a number. You can also type 15% of 80.", "percentof(15, 80)", _percents(ra.percent_of), 2),
+    _t(13, "hundred(percent, part)", "The whole behind a percentage: 15% of what is 12?", "hundred(15, 12)", _percents(ra.hundred), 2),
+    _t(13, "percentchange(old, new)", "How many percent something has grown or shrunk.", "percentchange(80, 92)", _parts(ra.percent_change), 2),
+    _t(13, "afterpercent(start, change, ...)", "A number after changes by percent, one after the other.", "afterpercent(80, 20, -20)", _percents(ra.after_percent), 2, 13),
+    _t(13, "interest(money, percent, years)", "Money with interest on the interest, year by year.", "interest(1000, 3, 5)", _percents(ra.interest), 3),
     _t(13, "bysteps(calculation)", "One operation at a time, in the right order.", "bysteps(20 - 2*(1 + 3)^2/4)", t_bysteps, 1),
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
@@ -3144,7 +3163,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar"):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar", "percentof", "hundred", "afterpercent", "interest"):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])
@@ -3291,10 +3310,27 @@ def _with_functions(text: str) -> Result | None:
     return Result(("seq", *typed, asked), a.value, steps, a.note, a.table)
 
 
+#: Lines as people say them: ``15% of 80``, ``3/4 of 60`` and ``12 : 18``.
+_SAID = ((re.compile(r"\s*([\d.]+(?: +\d+/\d+)?) *% +of +([\d.]+)\s*"), "percentof({}, {})"), (re.compile(r"\s*((?:\d+ +)?\d+/\d+) +of +([\d.]+)\s*"), "partof({}, {})"))
+_COLONS = re.compile(r"[\d\s.:/]+")
+
+
+def _as_said(text: str) -> str:
+    """A line as people say it, written with a tool."""
+    for shape, tool in _SAID:
+        if found := shape.fullmatch(text):
+            return tool.format(*found.groups())
+    if ":" in text and _COLONS.fullmatch(text):
+        return f"ratio({', '.join(text.split(':'))})"
+    return re.sub(r"% +of +", "%*", text)
+
+
 def run(text: str) -> Result:
     """Work out one line: a tool, an equation to solve, or an expression to simplify. A line can define functions first: ``f(x) = 2x + 1, f(3)``."""
-    if isinstance(text, str) and (found := _with_functions(text)):
-        return found
+    if isinstance(text, str):
+        text = _as_said(text)
+        if found := _with_functions(text):
+            return found
     t = parse(text, NAMES, lists=LISTS)
     _TRIES[0] = 0
     a = _work(t)

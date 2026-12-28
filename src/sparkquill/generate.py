@@ -53,6 +53,7 @@ TOPICS = (
     Topic("fractions", "Endless fractions", "Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.", "math"),
     Topic("decimals", "Endless decimals", "Decimals from the ground up: places, comparing, rounding, fractions and decimals, all four operations, units, and questions about prices and speed.", "math"),
     Topic("negative-numbers", "Endless negative numbers", "Numbers below zero: comparing, distances, all four operations, powers, long calculations, and questions about cold nights and bank accounts.", "math"),
+    Topic("ratios-and-percentages", "Endless ratios and percentages", "Ratios, sharing, prices for one, maps, percentages of all kinds, discounts, tips, interest, and what the news make of them.", "math"),
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
@@ -10886,6 +10887,337 @@ def _neg_hourly(rng: Rng) -> Made:
     return _signed_is(f"In {hours} hours, the temperature in a freezer falls from {start} to {_f(str(end))} degrees, by the same amount every hour. What's the change in one hour?", -step, [step, end, -step - 1, -hours, 1 - step], f"The change is {_f(f'{end} - {start} = {end - start}')} degrees, and {_f(f'{_signed(end - start)} {OVER} {hours} = -{step}')}.")
 
 
+SCALES = (25000, 50000, 100000, 200000, 300000)
+#: A change in percent, and the one that takes it back.
+UNDO = ((25, -20), (-50, 100), (-20, 25), (-60, 150), (-75, 300), (100, -50), (300, -75), (-80, 400), (-90, 900))
+
+
+def _percent_is(ask: str, n: int, wrong: Iterable[int], why: str) -> Made:
+    """A question with whole percents as its answer. Typed with or without the sign, it counts."""
+    right = _f(f"{n}\\%")
+    return {"prompt": ask, "right": right, "accept": [f"{n}%", str(n)], "match": "math", "wrong": _without((_f(f"{w}\\%") for w in wrong), right),
+            "more": [_f(f"{n + k}\\%") for k in (1, -1, 5, 2, 10)], "why": why}
+
+
+def _ratio_is(ask: str, a: int, b: int, wrong: Iterable[tuple[int, int]], why: str) -> Made:
+    """A question with a ratio as its answer."""
+    right = _f(f"{a} : {b}")
+    return {"prompt": ask, "right": right, "accept": [f"{a}:{b}", f"{a} : {b}", f"{a}: {b}", f"{a} to {b}", f"{a}/{b}"], "wrong": _without((_f(f"{x} : {y}") for x, y in wrong), right),
+            "more": [_f(f"{a} : {b + k}") for k in (1, 2, 3, 4)], "why": why}
+
+
+def _two_in_ratio(rng: Rng, most: int = 9) -> tuple[int, int]:
+    """Two different numbers that have no common divisor."""
+    a, b = rng.int(1, most), rng.int(1, most)
+    return (a, b) if a != b and math.gcd(a, b) == 1 else _two_in_ratio(rng, most)
+
+
+def _pct_shortest(rng: Rng) -> Made:
+    (a, b), k = _two_in_ratio(rng), rng.int(2, 12)
+    return _ratio_is(f"Write the ratio {_f(f'{a * k} : {b * k}')} as short as possible.", a, b, [(b, a), (a + 1, b), (a, b + 1)], f"Divide both by {k}.")
+
+
+def _pct_tidy(rng: Rng) -> Made:
+    (a, b), k = _two_in_ratio(rng), rng.int(1, 8)
+    ask = f"Write the ratio {_f(f'{_decimal(a * k, 1)} : {_decimal(b * k, 1)}')} with whole numbers, as short as possible."
+    return _ratio_is(ask, a, b, [(b, a), (a, 10 * b), (10 * a, b)], f"Multiply both by 10: {_f(f'{a * k} : {b * k}')}. " + (f"Then divide both by {k}." if k > 1 else "That's as short as possible."))
+
+
+def _pct_piece(rng: Rng) -> Made:
+    a, b = _two_in_ratio(rng)
+    one, two = rng.shuffled(("red", "blue", "green", "yellow"))[:2]
+    return _part(f"In a bag, the ratio of {one} to {two} marbles is {_f(f'{a} : {b}')}, and there are no others. Which part of the marbles is {one}?", a, a + b, [(a, b), (b, a + b), (1, a)], f"There are {_f(f'{a} + {b} = {a + b}')} parts altogether.")
+
+
+def _pct_same(rng: Rng) -> Made:
+    (a, b), k = _two_in_ratio(rng, 7), rng.int(2, 6)
+    rows = [(x, y) for x, y in ((a + k, b + k), (b * k, a * k), (a * k + 1, b * k), (a * k, b * k + 1), (a * k + 2, b * k + 1)) if x * b != y * a]
+    return {"prompt": f"Which ratio is the same as {_f(f'{a} : {b}')}?", "right": _f(f"{a * k} : {b * k}"), "wrong": [_f(f"{x} : {y}") for x, y in rows], "why": f"Both numbers were multiplied by {k}."}
+
+
+def _pct_missing(rng: Rng) -> Made:
+    (a, b), k = _two_in_ratio(rng), rng.int(2, 9)
+    first = rng.int(0, 1)
+    ask = f"\\square : {b * k}" if first else f"{a * k} : \\square"
+    known, right, other = (b, a * k, b * k) if first else (a, b * k, a * k)
+    return _signed_is(f"Which number is missing? {_f(f'{a} : {b} = {ask}')}", right, [right + k, abs(right - k), right // k + other - known, other], f"From {known} to {other} is times {k}, so do the same with the other number.")
+
+
+def _pct_units(rng: Rng) -> Made:
+    big, small, many = rng.pick((("m", "cm", 100), ("kg", "g", 1000), ("km", "m", 1000), ("euros", "cents", 100)))
+    n, whole = rng.int(1, 19) * many // 20, rng.int(1, 4)
+    a, b = _lowest(n, whole * many)
+    if big == "euros" and whole == 1:
+        big = "euro"
+    return _ratio_is(f"Write the ratio of {n} {small} to {whole} {big} with whole numbers, as short as possible.", a, b, [(b, a), (n, whole), (a, b + a)], f"Use the same unit first: {n} {small} to {whole * many} {small}.")
+
+
+def _pct_share(rng: Rng) -> Made:
+    (a, b), one = _two_in_ratio(rng, 7), rng.int(2, 12)
+    total = (a + b) * one
+    return _signed_is(f"Mia and Ben share {total} euros in the ratio {_f(f'{a} : {b}')}. How many euros does Mia get?", a * one, [b * one, total // 2, one, a * one + one], f"There are {a + b} parts, and one part is {_f(f'{total} {OVER} {a + b} = {one}')}. Mia gets {a} of them.")
+
+
+def _pct_other(rng: Rng) -> Made:
+    (a, b), one = _two_in_ratio(rng), rng.int(2, 15)
+    return _signed_is(f"Two friends share a prize in the ratio {_f(f'{a} : {b}')}. The first one gets {a * one} euros. How many euros does the second one get?", b * one, [(a + b) * one, a * one + b - a, one, b * one + one], f"{a} part{'' if a == 1 else 's'} {'is' if a == 1 else 'are'} {a * one} euros, so one part is {one} euros, and {b} part{'' if b == 1 else 's'} {'is' if b == 1 else 'are'} {b * one}.")
+
+
+def _pct_gap(rng: Rng) -> Made:
+    (a, b), one = _two_in_ratio(rng, 8), rng.int(2, 12)
+    more, less = max(a, b), min(a, b)
+    if more - less < 2:
+        return _pct_gap(rng)
+    return _signed_is(f"Two sisters share stickers in the ratio {_f(f'{more} : {less}')}. The older one gets {(more - less) * one} more than the younger one. How many stickers are there altogether?", (a + b) * one, [more * one, (a + b) * (more - less), (a + b) * one + one, less * one], f"The difference is {more - less} parts, so one part is {one}. Altogether, there are {a + b} parts.")
+
+
+def _pct_three(rng: Rng) -> Made:
+    a, b, c = sorted(rng.shuffled(range(1, 8))[:3])
+    one = rng.int(2, 12)
+    return _signed_is(f"Share {(a + b + c) * one} in the ratio {_f(f'{a} : {b} : {c}')}. What's the largest share?", c * one, [b * one, a * one, one, (c + 1) * one], f"There are {a + b + c} parts, and one part is {one}.")
+
+
+def _pct_one(rng: Rng) -> Made:
+    n, cents = rng.int(3, 9), 5 * rng.int(5, 90)
+    ware = rng.pick(("pens", "eggs", "rolls", "tickets", "candles"))
+    return _decimal_is(f"{n} {ware} cost {_money(n * cents)} euros. How many euros does one cost?", cents, 2, [(cents + 10, 2), (cents, 1), (cents - 5, 2), (cents, 3)], f"Divide by {n}: {_f(f'{_money(n * cents)} {OVER} {n} = {_money(cents)}')}.")
+
+
+def _pct_speed(rng: Rng) -> Made:
+    hours, pace = rng.int(2, 6), rng.int(8, 26) * 5
+    return _signed_is(f"A train goes {hours * pace} km in {hours} hours. How many kilometers per hour is that, on average?", pace, [pace + 5, pace - 5, pace * 2, hours * pace - hours], f"Per hour means for one hour, so divide by {hours}.")
+
+
+def _pct_cheaper(rng: Rng) -> Made:
+    (n, m), p, q = rng.shuffled((2, 3, 4, 5, 6, 8, 10))[:2], rng.int(11, 80), rng.int(11, 80)
+    if p == q or n * p == m * q:
+        return _pct_cheaper(rng)
+    low = min(p, q)
+    return _decimal_is(f"{n} rolls cost {_money(n * p)} euros in one shop, and {m} rolls cost {_money(m * q)} euros in another. How many euros does one roll cost where it's cheaper?", low, 2, [(max(p, q), 2), (low, 1), (low + 3, 2), (low - 2, 2)], f"One roll costs {_money(p)} euros in the first shop, and {_money(q)} in the second.")
+
+
+def _pct_seven(rng: Rng) -> Made:
+    a, b, price = rng.int(2, 9), rng.int(2, 12), rng.int(3, 15)
+    if a == b:
+        return _pct_seven(rng)
+    return _signed_is(f"{a} pizzas cost {a * price} euros. How many euros do {b} pizzas cost?", b * price, [a * price + b - a, b * price + price, a * price * b, (b - a) * price if b > a else (a - b) * price], f"One costs {_f(f'{a * price} {OVER} {a} = {price}')} euros, and {b} cost {_f(f'{b} {TIMES} {price}')}.")
+
+
+def _pct_recipe(rng: Rng) -> Made:
+    per, a, b = 5 * rng.int(1, 6), 4 * rng.int(2, 6), 4 * rng.int(2, 12)
+    if a == b:
+        return _pct_recipe(rng)
+    half = _decimal(per * 10 // 2, 1)
+    return _signed_is(f"{a * per // 2} g of flour make {a} cookies. How many grams do you need for {b} cookies?", b * per // 2, [abs(a * per // 2 + b - a), b * per, (b + 4) * per // 2, (b - 4) * per // 2], f"One cookie needs {_f(half)} g, or go over 4 cookies with {2 * per} g.")
+
+
+def _pct_fewer(rng: Rng) -> Made:
+    work = rng.pick((12, 18, 20, 24, 30, 36, 40, 48, 60))
+    fits = [n for n in range(2, 13) if work % n == 0]
+    a, b = rng.shuffled(fits)[:2]
+    right = work // b
+    return _signed_is(f"{a} painters need {work // a} day{'' if work == a else 's'} for a school. How many days do {b} painters need?", right, [right + 1, right + 2, work // a + a - b if work // a + a - b > 0 else 3 * right, right + 3], f"The work stays the same: {_f(f'{a} {TIMES} {work // a} = {work}')} days for one painter. Then divide by {b}.")
+
+
+def _pct_faster(rng: Rng) -> Made:
+    way = rng.pick((120, 240, 360, 480, 600))
+    a, b = rng.shuffled([v for v in (40, 60, 80, 100, 120) if way % v == 0])[:2]
+    right = way // b
+    return _signed_is(f"At {a} km per hour, a trip takes {way // a} hours. How many hours does it take at {b} km per hour?".replace(" 1 hours", " 1 hour"), right, [right + 1, right + 2, right + 3, 2 * right], f"The way stays the same: {_f(f'{a} {TIMES} {way // a} = {way}')} km. Then divide by {b}.")
+
+
+def _pct_outside(rng: Rng) -> Made:
+    scale, cm = rng.pick(SCALES), rng.int(2, 12)
+    n = cm * scale // 1000
+    return _decimal_is(f"The scale of a map is {_f(f'1 : {scale}')}. A path is {cm} cm long on the map. How many kilometers is it really?", n, 2, [(n, 1), (n, 3), (n + scale // 1000, 2), (2 * n, 2)], f"1 cm is {_f(str(scale))} cm outside, so {scale // 100} m or {_decimal(scale // 1000, 2)} km.")
+
+
+def _pct_paper(rng: Rng) -> Made:
+    scale, cm = rng.pick(SCALES), rng.int(2, 12)
+    km = _decimal(cm * scale // 1000, 2)
+    return _signed_is(f"The scale of a map is {_f(f'1 : {scale}')}. A lake is {km} km long. How many centimeters is that on the map?", cm, [cm + 1, 10 * cm, 2 * cm, cm + 2], f"1 cm on the map is {_decimal(scale // 1000, 2)} km, so divide {km} by that.")
+
+
+def _pct_hundred(rng: Rng) -> Made:
+    low = rng.pick((4, 5, 10, 20, 25, 50))
+    top, k = rng.int(1, low - 1), 100 // low
+    return _percent_is(f"How many percent are {top} out of {low}?", top * k, [top, 100 - top * k, top * k + k, low - top], f"100 is {k} times {low}, so it's {_f(f'{k} {TIMES} {top} = {k * top}')} out of 100.")
+
+
+def _pct_point(rng: Rng) -> Made:
+    n = rng.pick((rng.int(1, 9), rng.int(11, 99), rng.int(101, 250)))
+    return _decimal_is(f"Write {n}% as a decimal.", n, 2, [(n, 1), (n, 3), (n, 0), (n + 1, 2)], "Percent means hundredths, so the point moves two places to the left.")
+
+
+def _pct_back(rng: Rng) -> Made:
+    n = rng.pick((rng.int(1, 9), 10 * rng.int(1, 9), rng.int(11, 250)))
+    return _percent_is(f"Write {_f(_decimal(n, 2))} as a percentage.", n, [10 * n, n + 10, n + 1, n + 100], "Multiply by 100, so the point moves two places to the right.")
+
+
+def _pct_fraction(rng: Rng) -> Made:
+    n = rng.pick((2, 4, 5, 8, 12, 15, 16, 24, 28, 30, 35, 36, 40, 45, 48, 55, 60, 64, 65, 70, 72, 80, 84, 85, 90, 95))
+    top, low = _lowest(n, 100)
+    return _part(f"Write {n}% as a fraction, as short as possible.", top, low, [(1, n), (n, 10), (low - top, low), (top + 1, low)], f"It's {_f(_over(n, 100))}, and both can be divided by {100 // low}.")
+
+
+def _pct_left(rng: Rng) -> Made:
+    a, b = rng.int(11, 48), rng.int(11, 48)
+    return _percent_is(f"{a}% of the cars in a street are black, {b}% are white, and the rest has other colors. What percentage has other colors?", 100 - a - b, [a + b, 100 - a, 100 - b, 110 - a - b], f"Everything is 100%: {_f(f'100 - {a} - {b}')}.")
+
+
+def _pct_largest(rng: Rng) -> Made:
+    base = rng.int(3, 17)
+    a, b, c, d = rng.shuffled((5 * base, 5 * base + 2, 5 * base - 3, 5 * base - 1))
+    top, low = _lowest(5 * base, 100)
+    told = {5 * base: f"\\frac{{{top}}}{{{low}}}"}
+    shown = [(n, told.get(n) or (f"{n}\\%" if i % 2 else _decimal(n, 2))) for i, n in enumerate((a, b, c, d))]
+    best = max(a, b, c, d)
+    return {"prompt": "Which of these numbers is the largest?", "right": _f(dict(shown)[best]), "wrong": [_f(tex) for n, tex in shown if n != best], "why": f"Write all of them in percent. The largest one is {best}%."}
+
+
+def _pct_of(rng: Rng) -> Made:
+    p, whole = 5 * rng.int(1, 19), 20 * rng.int(2, 25)
+    n = p * whole // 100
+    return _signed_is(f"How much is {p}% of {whole}?", n, [whole - n, 10 * n, n + whole // 20, abs(whole - p)], f"1% is {_f(_decimal(whole, 2))}, so {p}% are {_f(f'{p} {TIMES} {_decimal(whole, 2)} = {n}')}.")
+
+
+def _pct_turned(rng: Rng) -> Made:
+    whole, k = rng.pick(((25, 4), (50, 2)))
+    n = rng.int(3, 24)
+    p = n * k
+    if p == whole or p == 100:
+        return _pct_turned(rng)
+    return _signed_is(f"How much is {p}% of {whole}?", n, [2 * n, p, n + 1, n + 5], f"Turn it around: {whole}% of {p} is {'a quarter' if k == 4 else 'half'} of {p}.")
+
+
+def _pct_tip(rng: Rng) -> Made:
+    euros, p = 2 * rng.int(8, 45), rng.pick((5, 10, 15, 20))
+    n = euros * (100 + p)
+    return _decimal_is(f"A meal costs {euros} euros, and you add a tip of {p}%. How many euros do you pay altogether?", n, 2, [(euros * p, 2), (euros * 100 + p * 100, 2), (euros * (100 - p), 2), (n + 100, 2)], f"The tip is {_f(_decimal(euros * p, 2))} euros.")
+
+
+def _pct_small(rng: Rng) -> Made:
+    p, whole = rng.int(1, 9), 100 * rng.int(2, 20)
+    n = p * whole // 100
+    return _signed_is(f"{p}% of the {whole} students of a school are ill today. How many are that?", n, [10 * n, whole // p, n + whole // 100, whole - n], f"1% is {whole // 100}, and {p}% are {p} times as many.")
+
+
+def _pct_which(rng: Rng) -> Made:
+    whole = rng.pick((20, 25, 40, 50, 60, 80, 200, 300))
+    p = 5 * rng.int(1, 19)
+    if p * whole % 100:
+        return _pct_which(rng)
+    part = p * whole // 100
+    return _percent_is(f"You got {part} of {whole} points. How many percent is that?", p, [part, 100 - p, p + 5, whole - part], f"Divide the part by the whole: {_f(f'{part} {OVER} {whole} = {_decimal(p, 2)}')}.")
+
+
+def _pct_group(rng: Rng) -> Made:
+    whole = rng.pick((20, 25, 40, 50))
+    a = rng.int(2, whole - 2)
+    if a * 100 % whole or 2 * a == whole:
+        return _pct_group(rng)
+    p = a * 100 // whole
+    return _percent_is(f"There are {a} red and {whole - a} blue marbles in a bag. What percentage is red?", p, [100 - p, a, p + 4, p + 10], f"The whole is {_f(f'{a} + {whole - a} = {whole}')} marbles. {_f(f'{a} {OVER} {whole} = {_decimal(p, 2)}')}.")
+
+
+def _pct_whole(rng: Rng) -> Made:
+    p, one = rng.pick((2, 3, 4, 5, 15, 20, 30, 40, 60, 75, 80, 120)), rng.int(1, 9)
+    return _signed_is(f"{p}% of a number is {p * one}. What's the number?", 100 * one, [10 * one, p * one + p, 100 * one + 100, p * one * 10 if p != 10 else 1], f"1% is {_f(f'{p * one} {OVER} {p} = {one}')}, and the whole is 100%.")
+
+
+def _pct_before(rng: Rng) -> Made:
+    p, k = rng.pick((10, 20, 25, 30, 40, 50, 60, 75)), rng.int(1, 12)
+    old = 20 * k
+    if old * p % 100:
+        return _pct_before(rng)
+    new = old * (100 - p) // 100
+    return _signed_is(f"After {p}% off, a jacket costs {new} euros. How many euros did it cost before?", old, [new + new * p // 100, new + p, old + 10, old - 5], f"{new} euros are what's left: {100 - p}% of the old price. {_f(f'{new} {OVER} {_decimal(100 - p, 2)} = {old}')}.")
+
+
+def _pct_change(rng: Rng) -> Made:
+    old, p = 20 * rng.int(1, 20), 5 * rng.int(-15, 20)
+    if not p or abs(p) == 5 and old % 40:
+        return _pct_change(rng)
+    new = old + old * p // 100
+    return _percent_is(f"How many percent is the change from {old} to {new}? Write a minus if it gets less.", p, [-p, new - old, p + 5, p - 10], f"The change is {_f(str(new - old))}. Compare it with the old number: {_f(f'{new - old} {OVER} {old} = {_dot(p)}')}.")
+
+
+def _dot(p: int) -> str:
+    """A percentage as a decimal, also below zero."""
+    return ("-" if p < 0 else "") + _decimal(abs(p), 2)
+
+
+def _pct_more(rng: Rng) -> Made:
+    n, p, up = 20 * rng.int(2, 30), 5 * rng.int(1, 12), rng.int(0, 1)
+    change = n * p // 100
+    right = n + change if up else n - change
+    word = "more" if up else "less"
+    return _signed_is(f"What's {p}% {word} than {n}?", right, [n - change if up else n + change, n + p if up else abs(n - p), change, right + 10], f"{p}% {word} leaves {100 + p if up else 100 - p}%, so multiply by {_f(_decimal(100 + p if up else 100 - p, 2))}.")
+
+
+def _pct_factor(rng: Rng) -> Made:
+    p, up = rng.pick((rng.int(1, 9), 5 * rng.int(2, 18))), rng.int(0, 1)
+    n = 100 + p if up else 100 - p
+    return _decimal_is(f"A price goes {'up' if up else 'down'} by {p}%. Which number do you multiply it by, to get the new price?", n, 2, [(p, 2), (200 - n, 2), (100 + 10 * p, 2) if up else (p, 1), (100 + p, 1)], f"The old price is 100%, and the new one is {n}%.")
+
+
+def _pct_row(rng: Rng) -> Made:
+    n, p, q = 100 * rng.int(1, 9), 10 * rng.int(1, 5), 10 * rng.int(1, 5)
+    middle = n * (100 + p) // 100
+    right = middle * (100 - q) // 100
+    return _signed_is(f"A price of {n} euros goes up by {p}%, and then down by {q}%. How many euros is it now?", right, [n * (100 + p - q) // 100, middle, n * (100 - q) // 100, right + 10], f"First {_f(f'{n} {TIMES} {_decimal(100 + p, 2)} = {middle}')}, then {_f(f'{middle} {TIMES} {_decimal(100 - q, 2)} = {right}')}.")
+
+
+def _pct_together(rng: Rng) -> Made:
+    p, q = (10 * rng.int(1, 6) * rng.pick((1, -1)) for _ in range(2))
+    left = (100 + p) * (100 + q) // 100
+    if left == 100:
+        return _pct_together(rng)
+    first, then = (f"{'up' if v > 0 else 'down'} by {abs(v)}%" for v in (p, q))
+    return _percent_is(f"A price goes {first}, and then {then}. How many percent is that altogether? Write a minus if it's less than before.", left - 100, [p + q, 100 - left, left, left - 90], f"{_f(f'{_decimal(100 + p, 2)} {TIMES} {_decimal(100 + q, 2)} = {_decimal(left, 2)}')}, so it's {left}% of the old price.")
+
+
+def _pct_undo(rng: Rng) -> Made:
+    (p, back), euros = rng.pick(UNDO), 100 * rng.int(1, 9)
+    now = euros * (100 + p) // 100
+    way, home = ("up", "down") if p > 0 else ("down", "up")
+    return _percent_is(f"A price goes {way} by {abs(p)}%, from {euros} to {now} euros. By how many percent does it have to go {home}, to be back where it was?", abs(back), [abs(p), abs(back) + 10, 100 - abs(p) if abs(p) < 100 else 100, abs(back) * 2], f"Now {now} euros are the 100%, and the change is {abs(euros - now)} euros.")
+
+
+def _pct_year(rng: Rng) -> Made:
+    euros, p = 100 * rng.int(2, 40), rng.int(1, 6)
+    n = euros * p // 100
+    return _signed_is(f"You save {euros} euros at {p}% interest a year. How many euros of interest do you get after one year?", n, [10 * n, euros + n, n + euros // 100, 12 * n], f"1% is {euros // 100} euros.")
+
+
+def _pct_second(rng: Rng) -> Made:
+    euros, p = 400 * rng.int(1, 10), rng.pick((5, 10, 20))
+    one = euros * (100 + p) // 100
+    n = one * (100 + p) // 100
+    return _signed_is(f"You save {euros} euros at {p}% a year, with interest on the interest. How many euros do you have after 2 years?", n, [euros + 2 * (one - euros), one, n + 10, euros + n], f"After one year, it's {one} euros. The second year brings {p}% of that: {n - one} euros.")
+
+
+def _pct_rate(rng: Rng) -> Made:
+    euros, p = 100 * rng.int(2, 30), rng.int(1, 8)
+    n = euros * p // 100
+    return _percent_is(f"After one year, you get {n} euros of interest for {euros} euros. How many percent is that?", p, [n, 10 * p, p + 1, p + 2], f"{_f(f'{n} {OVER} {euros} = {_decimal(p, 2)}')}")
+
+
+def _pct_points(rng: Rng) -> Made:
+    a, more = 10 * rng.int(1, 5), rng.int(1, 5)
+    b = a + 2 * more
+    return _signed_is(f"A party had {a}% of the votes, and now it has {b}%. How many percentage points more is that?", 2 * more, [200 * more // a if 200 * more % a == 0 else 2 * more + 3, a + b, b, more], "For percentage points, just subtract.")
+
+
+def _pct_rare(rng: Rng) -> Made:
+    n, many = _no_zero_end(rng, 1, 60), rng.pick((1000, 10000))
+    places = 1 if many == 1000 else 2
+    right = _decimal(n, places)
+    wrong = [_f(f"{_decimal(n, k)}\\%") for k in (0, 1, 2, 3)]
+    return {"prompt": f"{n} in {many} people have a rare blood type. How many percent is that?", "right": _f(f"{right}\\%"), "accept": [f"{right}%", right], "match": "math", "wrong": _without(wrong, _f(f"{right}\\%")),
+            "more": [], "why": f"1% of {many} is {many // 100}, so divide {n} by {many // 100}."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -12064,6 +12396,50 @@ KINDS: dict[str, Kind] = {
     "neg-dive": Kind("negative-numbers", "Stories with a minus", "entry", _neg_dive),
     "neg-points": Kind("negative-numbers", "Stories with a minus", "intermediate", _neg_points),
     "neg-hourly": Kind("negative-numbers", "Stories with a minus", "intermediate", _neg_hourly),
+    "pct-shortest": Kind("ratios-and-percentages", "Ratios", "entry", _pct_shortest),
+    "pct-tidy": Kind("ratios-and-percentages", "Ratios", "intermediate", _pct_tidy),
+    "pct-piece": Kind("ratios-and-percentages", "Ratios", "intermediate", _pct_piece),
+    "pct-same": Kind("ratios-and-percentages", "Ratios", "entry", _pct_same, typed=False),
+    "pct-missing": Kind("ratios-and-percentages", "Ratios", "entry", _pct_missing),
+    "pct-units": Kind("ratios-and-percentages", "Ratios", "intermediate", _pct_units),
+    "pct-share": Kind("ratios-and-percentages", "Sharing", "entry", _pct_share),
+    "pct-other": Kind("ratios-and-percentages", "Sharing", "intermediate", _pct_other),
+    "pct-gap": Kind("ratios-and-percentages", "Sharing", "advanced", _pct_gap),
+    "pct-three": Kind("ratios-and-percentages", "Sharing", "intermediate", _pct_three),
+    "pct-one": Kind("ratios-and-percentages", "For one and for many", "entry", _pct_one),
+    "pct-speed": Kind("ratios-and-percentages", "For one and for many", "entry", _pct_speed),
+    "pct-cheaper": Kind("ratios-and-percentages", "For one and for many", "intermediate", _pct_cheaper),
+    "pct-seven": Kind("ratios-and-percentages", "For one and for many", "entry", _pct_seven),
+    "pct-recipe": Kind("ratios-and-percentages", "For one and for many", "intermediate", _pct_recipe),
+    "pct-fewer": Kind("ratios-and-percentages", "For one and for many", "intermediate", _pct_fewer),
+    "pct-faster": Kind("ratios-and-percentages", "For one and for many", "intermediate", _pct_faster),
+    "pct-outside": Kind("ratios-and-percentages", "Maps", "intermediate", _pct_outside),
+    "pct-paper": Kind("ratios-and-percentages", "Maps", "intermediate", _pct_paper),
+    "pct-hundred": Kind("ratios-and-percentages", "Out of a hundred", "entry", _pct_hundred),
+    "pct-point": Kind("ratios-and-percentages", "Out of a hundred", "entry", _pct_point),
+    "pct-back": Kind("ratios-and-percentages", "Out of a hundred", "entry", _pct_back),
+    "pct-fraction": Kind("ratios-and-percentages", "Out of a hundred", "intermediate", _pct_fraction),
+    "pct-left": Kind("ratios-and-percentages", "Out of a hundred", "entry", _pct_left),
+    "pct-largest": Kind("ratios-and-percentages", "Out of a hundred", "intermediate", _pct_largest, typed=False),
+    "pct-of": Kind("ratios-and-percentages", "Percent of a number", "entry", _pct_of),
+    "pct-turned": Kind("ratios-and-percentages", "Percent of a number", "intermediate", _pct_turned),
+    "pct-tip": Kind("ratios-and-percentages", "Percent of a number", "intermediate", _pct_tip),
+    "pct-small": Kind("ratios-and-percentages", "Percent of a number", "entry", _pct_small),
+    "pct-which": Kind("ratios-and-percentages", "Which percent, which whole", "entry", _pct_which),
+    "pct-group": Kind("ratios-and-percentages", "Which percent, which whole", "intermediate", _pct_group),
+    "pct-whole": Kind("ratios-and-percentages", "Which percent, which whole", "intermediate", _pct_whole),
+    "pct-before": Kind("ratios-and-percentages", "Which percent, which whole", "advanced", _pct_before),
+    "pct-change": Kind("ratios-and-percentages", "Up and down", "intermediate", _pct_change),
+    "pct-more": Kind("ratios-and-percentages", "Up and down", "entry", _pct_more),
+    "pct-factor": Kind("ratios-and-percentages", "Up and down", "intermediate", _pct_factor),
+    "pct-row": Kind("ratios-and-percentages", "Up and down", "intermediate", _pct_row),
+    "pct-together": Kind("ratios-and-percentages", "Up and down", "advanced", _pct_together),
+    "pct-undo": Kind("ratios-and-percentages", "Up and down", "advanced", _pct_undo),
+    "pct-year": Kind("ratios-and-percentages", "Interest and news", "entry", _pct_year),
+    "pct-second": Kind("ratios-and-percentages", "Interest and news", "advanced", _pct_second),
+    "pct-rate": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_rate),
+    "pct-points": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_points),
+    "pct-rare": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_rare),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

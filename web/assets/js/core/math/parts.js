@@ -27,7 +27,7 @@ const small = (...ns) => ns.every((n) => absBig(n) < LIMIT);
 const plural = (n) => (n === 1n ? '' : 's');
 
 /** 7/4 as 1 3/4. */
-function asMixed(v) {
+export function asMixed(v) {
   const a = absBig(v.n);
   const [whole, top] = [a / v.d, a % v.d];
   let t = ['mixed', String(whole), String(top), String(v.d)];

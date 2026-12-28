@@ -1,0 +1,751 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "ratios-and-percentages",
+  "title": "Ratios and Percentages",
+  "description": "Ratios and sharing, prices for one, proportional or not, maps, percentages in every direction, discounts, interest, and percentage points. You type every answer.",
+  "tags": [
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "ratio-short",
+      "type": "command",
+      "prompt": "Write the ratio $`45 : 60`$ as short as possible, with a colon.",
+      "accept": [
+        "3:4",
+        "3 : 4",
+        "3: 4",
+        "3 to 4",
+        "3/4"
+      ],
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "Divide both by 15."
+    },
+    {
+      "id": "ratio-point",
+      "type": "command",
+      "prompt": "Write the ratio $`1.5 : 0.6`$ with whole numbers, as short as possible.",
+      "accept": [
+        "5:2",
+        "5 : 2",
+        "5: 2",
+        "5 to 2",
+        "5/2"
+      ],
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "First $`15 : 6`$, then divide both by 3."
+    },
+    {
+      "id": "ratio-parts",
+      "type": "command",
+      "prompt": "Write the ratio $`\\frac{2}{3} : \\frac{1}{6}`$ with whole numbers, as short as possible.",
+      "accept": [
+        "4:1",
+        "4 : 1",
+        "4: 1",
+        "4 to 1",
+        "4/1"
+      ],
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "Multiply both by 6: $`4 : 1`$."
+    },
+    {
+      "id": "ratio-units",
+      "type": "command",
+      "prompt": "Write the ratio of 45 minutes to 2 hours with whole numbers, as short as possible.",
+      "accept": [
+        "3:8",
+        "3 : 8",
+        "3: 8",
+        "3 to 8",
+        "3/8"
+      ],
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "45 minutes to 120 minutes, both divided by 15."
+    },
+    {
+      "id": "ratio-piece",
+      "type": "command",
+      "prompt": "Oil to vinegar is $`3 : 1`$. Which fraction of the dressing is oil?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "4 parts altogether, and 3 of them are oil."
+    },
+    {
+      "id": "ratio-rest",
+      "type": "command",
+      "prompt": "Four ninths of the guests are children. What's the ratio of children to adults?",
+      "accept": [
+        "4:5",
+        "4 : 5",
+        "4: 5",
+        "4 to 5",
+        "4/5"
+      ],
+      "category": "Ratios",
+      "difficulty": "intermediate",
+      "explanation": "4 of 9 parts are children, so 5 are adults."
+    },
+    {
+      "id": "ratio-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`5 : 8 = \\square : 56`$",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "From 8 to 56 is times 7."
+    },
+    {
+      "id": "ratio-juice",
+      "type": "command",
+      "prompt": "Juice to water is $`2 : 7`$. You have 6 liters of juice. How many liters of water do you need?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Ratios",
+      "difficulty": "entry",
+      "explanation": "3 times as much of both."
+    },
+    {
+      "id": "share-first",
+      "type": "command",
+      "prompt": "Share 84 euros in the ratio $`5 : 7`$. How many euros is the first share?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Sharing",
+      "difficulty": "entry",
+      "explanation": "12 parts, and one part is 7 euros."
+    },
+    {
+      "id": "share-three",
+      "type": "command",
+      "prompt": "Share 150 in the ratio $`2 : 3 : 5`$. What's the middle share?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Sharing",
+      "difficulty": "intermediate",
+      "explanation": "10 parts, and one part is 15."
+    },
+    {
+      "id": "share-other",
+      "type": "command",
+      "prompt": "Two people share money $`4 : 9`$. The first one gets 36 euros. How many euros does the second one get?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Sharing",
+      "difficulty": "intermediate",
+      "explanation": "One part is 9 euros."
+    },
+    {
+      "id": "share-gap",
+      "type": "command",
+      "prompt": "Two brothers share marbles $`7 : 3`$. One of them gets 28 more than the other. How many marbles are there altogether?",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Sharing",
+      "difficulty": "advanced",
+      "explanation": "The difference is 4 parts, so one part is 7."
+    },
+    {
+      "id": "share-mix",
+      "type": "command",
+      "prompt": "Concrete is cement, sand and gravel in the ratio $`1 : 2 : 3`$. How many kilograms of sand are in 90 kg of it?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Sharing",
+      "difficulty": "intermediate",
+      "explanation": "2 of 6 parts, and one part is 15 kg."
+    },
+    {
+      "id": "one-price",
+      "type": "command",
+      "prompt": "8 rolls cost 3.60 euros. How many euros does one roll cost?",
+      "accept": [
+        "0.45"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "entry",
+      "explanation": "$`3.60 \\div 8`$"
+    },
+    {
+      "id": "one-kilo",
+      "type": "command",
+      "prompt": "0.4 kg of cheese cost 6 euros. How many euros does 1 kg cost?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\div 0.4 = 60 \\div 4`$"
+    },
+    {
+      "id": "one-speed",
+      "type": "command",
+      "prompt": "A cyclist rides 54 km in 3 hours. How many kilometers per hour is that, on average?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "entry",
+      "explanation": "$`54 \\div 3`$"
+    },
+    {
+      "id": "one-half-hour",
+      "type": "command",
+      "prompt": "A runner needs half an hour for 6 km. How many kilometers per hour is that?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "In a whole hour, it's twice as far."
+    },
+    {
+      "id": "many-fabric",
+      "type": "command",
+      "prompt": "4 m of rope cost 10 euros. How many euros do 14 m cost?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "entry",
+      "explanation": "One meter costs 2.50 euros."
+    },
+    {
+      "id": "many-fuel",
+      "type": "command",
+      "prompt": "A car needs 5.5 liters for 100 km. How many liters does it need for 360 km?",
+      "accept": [
+        "19.8"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "$`3.6 \\times 5.5`$"
+    },
+    {
+      "id": "many-thirds",
+      "type": "command",
+      "prompt": "9 pencils cost 6 euros. How many euros do 15 pencils cost?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "3 pencils cost 2 euros, and 15 are 5 times as many."
+    },
+    {
+      "id": "fewer-pumps",
+      "type": "command",
+      "prompt": "5 pumps empty a tank in 12 hours. How many hours do 6 pumps need?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "The work is $`5 \\times 12 = 60`$ hours for one pump."
+    },
+    {
+      "id": "fewer-bus",
+      "type": "command",
+      "prompt": "A bus costs 18 euros each for 20 people. How many euros is it each, if 24 people come along?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "intermediate",
+      "explanation": "The bus costs 360 euros altogether."
+    },
+    {
+      "id": "fee-first",
+      "type": "command",
+      "prompt": "A boat costs 15 euros to rent, and then 8 euros for each hour. How many euros do you pay for 3 hours?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "For one and for many",
+      "difficulty": "advanced",
+      "explanation": "$`15 + 3 \\times 8`$. The 15 euros are paid only once."
+    },
+    {
+      "id": "map-out",
+      "type": "command",
+      "prompt": "The scale is $`1 : 200`$. A wall is 4 cm long on the plan. How many meters is it really?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Maps",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 200 = 800`$ cm"
+    },
+    {
+      "id": "map-km",
+      "type": "command",
+      "prompt": "The scale of a map is $`1 : 75000`$. How many kilometers are 6 cm on the map?",
+      "accept": [
+        "4.5"
+      ],
+      "match": "math",
+      "category": "Maps",
+      "difficulty": "intermediate",
+      "explanation": "1 cm is 750 m."
+    },
+    {
+      "id": "map-paper",
+      "type": "command",
+      "prompt": "A river is 24 km long. How many centimeters is that on a map with $`1 : 400000`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Maps",
+      "difficulty": "intermediate",
+      "explanation": "1 cm on the map is 4 km."
+    },
+    {
+      "id": "map-large",
+      "type": "command",
+      "prompt": "A wing of a fly is drawn $`8 : 1`$ and is 56 mm long in the picture. How many millimeters is the real wing long?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Maps",
+      "difficulty": "intermediate",
+      "explanation": "The picture is 8 times as large."
+    },
+    {
+      "id": "pct-out",
+      "type": "command",
+      "prompt": "How many percent are 19 out of 25?",
+      "accept": [
+        "76%",
+        "76"
+      ],
+      "match": "math",
+      "category": "Percent as a number",
+      "difficulty": "entry",
+      "explanation": "4 times as many out of 100."
+    },
+    {
+      "id": "pct-decimal",
+      "type": "command",
+      "prompt": "Write 8% as a decimal.",
+      "accept": [
+        "0.08",
+        ".08"
+      ],
+      "category": "Percent as a number",
+      "difficulty": "entry",
+      "explanation": "8 hundredths."
+    },
+    {
+      "id": "pct-tiny",
+      "type": "command",
+      "prompt": "Write 0.6% as a decimal.",
+      "accept": [
+        "0.006",
+        ".006"
+      ],
+      "category": "Percent as a number",
+      "difficulty": "intermediate",
+      "explanation": "The point moves two places to the left."
+    },
+    {
+      "id": "pct-from",
+      "type": "command",
+      "prompt": "Write 1.35 as a percentage.",
+      "accept": [
+        "135%",
+        "135"
+      ],
+      "match": "math",
+      "category": "Percent as a number",
+      "difficulty": "entry",
+      "explanation": "The point moves two places to the right."
+    },
+    {
+      "id": "pct-eighth",
+      "type": "command",
+      "prompt": "Write $`\\frac{5}{16}`$ as a percentage.",
+      "accept": [
+        "31.25%",
+        "31.25"
+      ],
+      "match": "math",
+      "category": "Percent as a number",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\div 16 = 0.3125`$"
+    },
+    {
+      "id": "pct-fraction",
+      "type": "command",
+      "prompt": "Write 85% as a fraction, as short as possible.",
+      "accept": [
+        "17/20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Percent as a number",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{85}{100}`$, divided by 5."
+    },
+    {
+      "id": "pct-third",
+      "type": "command",
+      "prompt": "Write $`66\\frac{2}{3}\\%`$ as a fraction, as short as possible.",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Percent as a number",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{200}{3}`$ hundredths."
+    },
+    {
+      "id": "part-of",
+      "type": "command",
+      "prompt": "How much is 35% of 60?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "entry",
+      "explanation": "10% is 6, so 30% is 18, and 5% is 3."
+    },
+    {
+      "id": "part-turned",
+      "type": "command",
+      "prompt": "How much is 44% of 25?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "intermediate",
+      "explanation": "Turned around: a quarter of 44."
+    },
+    {
+      "id": "part-over",
+      "type": "command",
+      "prompt": "How much is 130% of 70?",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "entry",
+      "explanation": "70, and 30% of it more, 21."
+    },
+    {
+      "id": "part-half",
+      "type": "command",
+      "prompt": "How much is 2.5% of 480?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "intermediate",
+      "explanation": "10% is 48, and it's a quarter of that."
+    },
+    {
+      "id": "which-test",
+      "type": "command",
+      "prompt": "You got 42 of 60 points. How many percent is that?",
+      "accept": [
+        "70%",
+        "70"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "entry",
+      "explanation": "7 of 10."
+    },
+    {
+      "id": "which-group",
+      "type": "command",
+      "prompt": "A drawer has 9 black and 36 white socks. What percentage is black?",
+      "accept": [
+        "20%",
+        "20"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "intermediate",
+      "explanation": "9 of 45 is a fifth."
+    },
+    {
+      "id": "which-saved",
+      "type": "command",
+      "prompt": "A jacket cost 140 euros and now costs 91 euros. How many percent is the discount?",
+      "accept": [
+        "35%",
+        "35"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "intermediate",
+      "explanation": "49 of 140 euros."
+    },
+    {
+      "id": "whole-votes",
+      "type": "command",
+      "prompt": "12% of a number is 30. What's the number?",
+      "accept": [
+        "250"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "entry",
+      "explanation": "1% is 2.5."
+    },
+    {
+      "id": "whole-before",
+      "type": "command",
+      "prompt": "After 35% off, a lamp costs 52 euros. How many euros did it cost before?",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "advanced",
+      "explanation": "52 euros are 65%, so $`52 \\div 0.65`$."
+    },
+    {
+      "id": "whole-tax",
+      "type": "command",
+      "prompt": "With 19% tax, a table costs 357 euros. How many euros does it cost without the tax?",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Part, whole and percentage",
+      "difficulty": "advanced",
+      "explanation": "357 euros are 119%, so $`357 \\div 1.19`$."
+    },
+    {
+      "id": "change-up",
+      "type": "command",
+      "prompt": "A price goes from 25 to 32 euros. By how many percent does it go up?",
+      "accept": [
+        "28%",
+        "28"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "entry",
+      "explanation": "$`7 \\div 25 = 0.28`$"
+    },
+    {
+      "id": "change-down",
+      "type": "command",
+      "prompt": "The number of bees falls from 800 to 680. By how many percent does it fall?",
+      "accept": [
+        "15%",
+        "15"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "intermediate",
+      "explanation": "$`120 \\div 800 = 0.15`$"
+    },
+    {
+      "id": "change-new",
+      "type": "command",
+      "prompt": "A salary of 2500 euros goes up by 3%. How many euros is it then?",
+      "accept": [
+        "2575"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "entry",
+      "explanation": "$`2500 \\times 1.03`$"
+    },
+    {
+      "id": "change-factor",
+      "type": "command",
+      "prompt": "Which number do you multiply by for 12.5% less?",
+      "accept": [
+        "0.875",
+        ".875"
+      ],
+      "category": "Up and down",
+      "difficulty": "intermediate",
+      "explanation": "87.5% are left."
+    },
+    {
+      "id": "change-three",
+      "type": "command",
+      "prompt": "What's 300% more than 20?",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "intermediate",
+      "explanation": "The old 20, and three times 20 more."
+    },
+    {
+      "id": "row-two",
+      "type": "command",
+      "prompt": "A price of 400 euros goes up by 25%, and then down by 10%. How many euros is it then?",
+      "accept": [
+        "450"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "intermediate",
+      "explanation": "$`400 \\times 1.25 = 500`$, and then $`500 \\times 0.9`$."
+    },
+    {
+      "id": "row-together",
+      "type": "command",
+      "prompt": "\"30% off, and another 10% off on top!\" How many percent off is that altogether?",
+      "accept": [
+        "37%",
+        "37"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "advanced",
+      "explanation": "$`0.7 \\times 0.9 = 0.63`$, so 63% are left."
+    },
+    {
+      "id": "row-undo",
+      "type": "command",
+      "prompt": "A share loses 60%. By how many percent does it have to rise, to be back where it was?",
+      "accept": [
+        "150%",
+        "150"
+      ],
+      "match": "math",
+      "category": "Up and down",
+      "difficulty": "advanced",
+      "explanation": "From 40 to 100 is 60 more, and $`60 \\div 40 = 1.5`$."
+    },
+    {
+      "id": "interest-one",
+      "type": "command",
+      "prompt": "How many euros of interest do you get for 1500 euros after one year, at 4%?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "entry",
+      "explanation": "1% is 15 euros."
+    },
+    {
+      "id": "interest-two",
+      "type": "command",
+      "prompt": "You save 1000 euros at 5% a year, with interest on the interest. How many euros do you have after 2 years?",
+      "accept": [
+        "1102.5"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "intermediate",
+      "explanation": "1050 euros after one year, and then 52.50 more."
+    },
+    {
+      "id": "interest-double",
+      "type": "command",
+      "prompt": "An amount doubles every 9 years. How many times as much is it after 36 years?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "intermediate",
+      "explanation": "It doubles 4 times: $`2^4`$."
+    },
+    {
+      "id": "interest-rate",
+      "type": "command",
+      "prompt": "You borrow 800 euros and pay back 860 euros after one year. How many percent of interest is that?",
+      "accept": [
+        "7.5%",
+        "7.5"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "intermediate",
+      "explanation": "$`60 \\div 800 = 0.075`$"
+    },
+    {
+      "id": "news-points",
+      "type": "command",
+      "prompt": "The share of cyclists in a town rises from 12% to 18%. How many percentage points is that?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "intermediate",
+      "explanation": "For points, subtract."
+    },
+    {
+      "id": "news-percent",
+      "type": "command",
+      "prompt": "The share of cyclists rises from 12% to 18%. By how many percent does it grow?",
+      "accept": [
+        "50%",
+        "50"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "advanced",
+      "explanation": "$`6 \\div 12`$: half as much again."
+    },
+    {
+      "id": "news-average",
+      "type": "command",
+      "prompt": "In a group of 20 people, 80% can swim, and in a group of 60 people, 40%. How many percent of all of them can swim?",
+      "accept": [
+        "50%",
+        "50"
+      ],
+      "match": "math",
+      "category": "Interest and news",
+      "difficulty": "advanced",
+      "explanation": "16 and 24 are 40 of 80 people."
+    }
+  ]
+}

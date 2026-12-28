@@ -12,7 +12,7 @@ import { mathPad, showReading } from '../ui/mathpad.js';
 import { MathError } from '../core/errors.js';
 import { TOOLS } from '../core/math/catalog.js';
 import { graphOf } from '../core/math/plot.js';
-import { LISTS, NAMES, run } from '../core/math/tools.js';
+import { LISTS, NAMES, asSaid, run } from '../core/math/tools.js';
 
 const MAX_RESULTS = 30;
 const MAX_LINE = 500;
@@ -122,12 +122,12 @@ boot(() => {
   }
   const fill = (text) => {
     input.value = text;
-    showReading(reading, text, NAMES, { lists: LISTS });
+    showReading(reading, asSaid(text), NAMES, { lists: LISTS });
   };
 
   input.addEventListener('input', () => {
     mount(problem);
-    showReading(reading, input.value, NAMES, { lists: LISTS });
+    showReading(reading, asSaid(input.value), NAMES, { lists: LISTS });
   });
   const form = h(
     'form',
