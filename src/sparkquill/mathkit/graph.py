@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve, and ``chisquare 3`` the chi-squared one. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``scatter (1, 2) (2, 4)`` draws pairs of numbers as dots, ``fit (1, 2) (2, 4) (3, 5)`` the line that fits them best, and ``gaps 2x to (1, 2) (2, 5)`` how far they are above or below a line. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve, and ``chisquare 3`` the chi-squared one. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``scatter (1, 2) (2, 4)`` draws pairs of numbers as dots, ``fit (1, 2) (2, 4) (3, 5)`` the line that fits them best, and ``gaps 2x to (1, 2) (2, 5)`` how far they are above or below a line. ``lattice (2, 1) (-1, 1)`` draws the grid that two arrows make. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -361,6 +361,11 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         return {"kind": "slopes", "value": r.expr(rest, ("x", "y")), "label": label}
     if word in _SPREADS:
         return _spread(r, word, rest, label)
+    if word == "lattice":
+        ps = [r.point(p) for p in _operands(rest.strip(" "))]
+        if len(ps) != 2:
+            raise MathSyntaxError("lattice needs two arrows, with a space between them: lattice (2, 1) (-1, 1).")
+        return {"kind": word, "points": ps, "label": ""}
     if word in _CLOUDS:
         return _cloud(r, word, rest, label)
     if word in _SAMPLES:

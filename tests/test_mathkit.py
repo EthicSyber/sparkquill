@@ -6,6 +6,7 @@ import math
 import re
 import statistics
 import time
+from collections import Counter
 from fractions import Fraction
 
 import pytest
@@ -89,6 +90,8 @@ FACTS = [
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
     ("norminv(1/2, 170, 8)", "170"),
+    ("combine([2, -1], [[1, 2], [3, 0]])", "[-1, 4]"), ("weights([8, 9], [[2, 1], [1, 3]])", "[3, 2]"), ("weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]])", "none"), ("independent([1, 2, 3], [4, 5, 6], [7, 8, 9])", "false"), ("independent([1, 2])", "true"),
+    ("relation([3, 8, 0], [0, 0, 2], [1, 0, 2], [0, 2, 1])", "[1, 5, -3, -4]"), ("relation([1, 0], [0, 1])", "none"), ("cosine([1, 2, 2], [2, 1, 2])", "8/9"), ("rank([[1, 2], [2, 4]])", "1"),
     ("linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "y = 3x/5 + 11/5"), ("cov([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/2"), ("rsquared([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "3/5"), ("spearman([1, 2, 3], [5, 9, 100])", "1"), ("slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5])", "0.124027"),
     ("binomtest(16, 20, 1/2)", "0.011818"), ("ztest(496, 500, 12, 36)", "0.0455"), ("fisher(4, 0, 0, 4)", "1/35"), ("shuffle([5, 9, 8], [4, 6, 2])", "1/5"), ("chisqtable([[30, 20], [15, 35]])", "0.002569"), ("testsize(2, 6, 0.8)", "71"),
     ("meanerror(8, 16)", "2"), ("properror(1/2, 100)", "1/20"), ("meansize(1, 4)", "62"), ("propsize(3/100)", "1068"), ("recapture(100, 80, 16)", "500"), ("tanks(60, 4)", "74"), ("zinterval(498, 4, 25)", "[496.432, 499.568]"),
@@ -218,6 +221,25 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["combine([1], [[1, 2], [3, 4]])", "combine([1, 2], [[1, 2], [3]])", "combine(1, 2)", "weights([1, 2], [[1, 2, 3]])", "weights([a, 1], [[1, 2]])", "independent(1, 2)", "independent([a, 1], [1, 2])", "relation([1, 2], [3])", "cosine([1, 0], [0, 0])",
+                                  "cosine([1, 2], [1, 2, 3])", f"independent([{', '.join('1' * 12)}])"])
+def test_what_vectors_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith(".")
+
+
+def test_mixes_come_with_steps_and_a_reason():
+    assert run("weights([5, 1, 7], [[1, 1, 2], [1, -1, 0]])").steps[-1][0] == "Row 3 says 0 = 1, and that is never true."
+    assert "endlessly many" in run("weights([3, 3], [[1, 1], [2, 2]])").note
+    assert run("independent([1, 1], [0, 0])").note == "Vector 2 is the zero vector." and run("independent([1, 1], [2, 2])").note == "Vector 2 is a mix of the ones before it."
+    assert "vector 3 is 2 times vector 1 plus 3 times vector 2." in run("relation([1, 0], [0, 1], [2, 3])").steps[-2][0]
+    assert "other relations" in run("relation([1, 2], [2, 4], [3, 6])").note
+    assert run("relation([1/2, 1/3], [3/2, 1])").text == "[3, -1]" and run("relation([[1, 2], [2, 4]])").text == "[2, -1]"
+    for line in ("combine([2, -1], [[1, 2], [3, 0]])", "cosine([1, 2], [3, 4])", "rank([[1, 2], [3, 5]])"):
+        assert len(run(line).steps) >= 2, line
 
 
 @pytest.mark.parametrize("line", ["linreg([1, 1], [2, 3])", "linreg([1], [2])", "corr([1, 2], [3, 3])", "cov([1, 2], [1])", "predict([1, 2], [3, 4], x)", "spearman([1, 1], [2, 3])", "slopetest([1, 2], [2, 3])", "slopetest([1, 2, 3], [2, 3, 4])", "slopeinterval([1, 2, 3], [2, 3, 5], 2)",
@@ -1258,6 +1280,109 @@ def hypothesis_answer(kind: str, prompt: str) -> Fraction | float:
     return next(k for k in range(1, 100_000) if n[0] * n[0] * k >= 9 * n[1] * n[1])
 
 
+def span_answer(kind: str, prompt: str):
+    """The answer to a question about mixing vectors: by trying all small numbers, by measuring, or by following the picture."""
+    from .texmath import is_near, value
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    rows = [tuple(map(int, m.split(", "))) for m in re.findall(r"\((-?\d+(?:, -?\d+)+)\)", prompt)]
+    n = [int(v) for v in re.findall(r"(?<![\w^])-?\d+", re.sub(r"\([^()]*\)|\$`.*?`\$", "", prompt))]
+    small = range(-9, 10)
+    if kind == "lin-mix":
+        return value(parts[0])
+    if kind == "lin-solve":
+        return next(x for x in itertools.product(small, repeat=2) if is_near(value(parts[0].split("=")[0], {"x>": x}), rows[1]))
+    if kind == "lin-way":
+        a, b = rows
+        assert len(a) == 3
+        return tuple(next(d for d in range(-20, 21) if p + d == q) for p, q in zip(a, b))
+    if kind == "lin-parallel":
+        (a, b), u = map(int, re.search(r"\((-?\d+), (-?\d+), k\)", prompt).groups()), rows[0]
+        assert a * u[1] == b * u[0]
+        return next(k for k in range(-99, 100) if k * u[0] == a * u[2])  # no cross product left
+    if kind == "lin-mean":
+        return tuple(statistics.mean(c) for c in zip(*rows))
+    if kind in ("lin-weights", "lin-relation"):
+        u, v, goal = rows
+        found = [(a, b) for a in small for b in small if all(a * p + b * q == g for p, q, g in zip(u, v, goal))]
+        assert len(found) == 1, prompt
+        return found[0]
+    if kind == "lin-stairs":
+        one, two, three, goal = rows
+        return next(w for w in itertools.product(range(-5, 6), repeat=3) if all(sum(c * v[i] for c, v in zip(w, (one, two, three))) == goal[i] for i in range(3)))
+    if kind == "lin-packs":
+        return sum([rows[0][1]] * n[0] + [rows[1][1]] * n[1])
+    if kind == "lin-react":
+        atoms = lambda m: Counter({a: int(k or 1) for a, k in re.findall(r"([A-Z][a-z]?)(\d*)", m)})  # noqa: E731
+        plain = [re.sub(r"\\text|[{}_]", "", p) for p in parts]
+        wanted, given, line = plain
+        sides = [[m.strip() for m in side.split("+")] for side in line.split(r"\to")]
+        names = [*sides[0], *sides[1]]
+        counts = next(c for total in range(3, 40) for c in itertools.product(range(1, 9), repeat=len(names)) if sum(c) == total and all(
+            sum(k * atoms(m)[a] * (1 if i < len(sides[0]) else -1) for i, (k, m) in enumerate(zip(c, names))) == 0 for a in {a for m in names for a in atoms(m)}))
+        return Fraction(n[0] * counts[names.index(wanted)], counts[names.index(given)])
+    if kind == "lin-dimension":
+        (a, b, c), pairs = rows, itertools.combinations(rows, 2)
+        across = lambda u, v: (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])  # noqa: E731
+        return 3 if sum(p * q for p, q in zip(across(a, b), c)) else 2 if any(any(across(*p)) for p in pairs) else 1
+    if kind == "lin-inside":
+        a, b = map(int, re.search(r"\((-?\d+), (-?\d+), k\)", prompt).groups())
+        u, v = rows
+        return next(k for k in range(-99, 100) if [a * p + b * q for p, q in zip(u, v)] == [a, b, k])
+    if kind == "lin-free":
+        return len(range(n[1], n[0]))
+    if kind == "lin-most":
+        return sorted(n)[0]
+    if kind == "lin-norm":
+        return math.dist(rows[0], (0,) * 4)
+    if kind == "lin-distance":
+        return math.dist(*rows)
+    if kind == "lin-dot":
+        return value(parts[0])
+    if kind == "lin-perpendicular":
+        *u, v = (tuple(m.split(", ")) for m in re.findall(r"\(([^()]*)\)", prompt))
+        return next(k for k in range(-99, 100) if sum((k if p == "k" else int(p)) * int(q) for p, q in zip(u[0], v)) == 0)
+    if kind == "lin-cosine":
+        u, v = rows
+        a, b, c = math.hypot(*u), math.hypot(*v), math.dist(u, v)  # the law of cosines
+        return (a * a + b * b - c * c) / (2 * a * b)
+    if kind == "lin-limits":
+        p, q = n
+        angles = [math.radians(d) for d in range(181)]
+        sizes = [p * q * math.cos(w) for w in angles] if "dot product" in prompt else [math.sqrt(max(0.0, p * p + q * q + 2 * p * q * math.cos(w))) for w in angles]
+        return min(sizes) if re.search("smallest|least", prompt) else max(sizes)
+    if kind == "lin-sphere":
+        size, line = int(parts[0].split("=")[1]), parts[1]
+        u = [int(re.search(rf"(\d*){x}", line)[1] or 1) for x in "xyz"]
+        at = [p * math.sqrt(size) / math.hypot(*u) for p in u]  # the point where the plane touches
+        assert math.isclose(math.hypot(*at) ** 2, size)
+        return sum(p * q for p, q in zip(u, at))
+    if kind == "lin-part":
+        t = value(parts[2])
+        return tuple((1 - t) * p + t * q for p, q in zip(*rows))
+    if kind == "lin-center":  # two thirds of the way from a corner to the middle of the other side
+        a, b, c = rows
+        return tuple(p + 2 / 3 * ((q + r) / 2 - p) for p, q, r in zip(a, b, c))
+    if kind == "lin-curve":  # three times halfway, as de Casteljau did it
+        half = lambda p, q: tuple((x + y) / 2 for x, y in zip(p, q))  # noqa: E731
+        a, b, c = rows
+        return half(half(a, b), half(b, c))
+    if kind == "lin-flow":
+        return next(x for x in range(2000) if n[0] + n[1] == n[2] + x)
+    if kind == "lin-family":
+        t = int(parts[1].split("=")[1])
+        return value(parts[0], {"t": t})
+    raise AssertionError(f"no way to check {kind}")
+
+
+def check_span(kind: str, q: dict, asked: dict) -> None:
+    from .texmath import is_near, value
+    right = span_answer(kind, q["prompt"])
+    sizes = {c["id"]: value(c["text"].strip("$`")) for c in q["choices"]}
+    assert [k for k, v in sizes.items() if is_near(v, right)] == [q["answer"]], (q, right)
+    assert not any(is_near(v, w) for v, w in itertools.combinations(sizes.values(), 2)), q
+    assert is_near(value(re.sub(r"(-?\d+)/(\d+)", r"\\frac{\1}{\2}", asked["accept"][0])), right), (asked, right)
+
+
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
     """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
     ask, tex = prompt.split("\n\n")
@@ -1807,6 +1932,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("lin-"):
+            check_span(kind, q, asked)
             continue
         if kind.startswith("cor-"):
             check_chance(kind, q, connection_answer)

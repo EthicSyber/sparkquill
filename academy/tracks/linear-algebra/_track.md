@@ -1,0 +1,53 @@
+---
+title: "Linear algebra from the ground up"
+summary: "Lists of numbers that you can add and stretch, and machines that turn one list into another. From the first arrow to the math behind search engines, 3D games and artificial intelligence."
+project: recipes, traffic, movie tastes, and pictures that move
+school: Mathematics
+order: 107
+decks: [vectors-and-combinations]
+quiz: linear-algebra-quiz
+tags: [linear-algebra]
+---
+## How this track works
+
+Linear algebra knows only two moves: add, and stretch. It's surprising how far you get with them. A color, a recipe, the traffic in a town and a text can all be written as lists of numbers, and then the same few ideas work for all of them.
+
+As before, each lesson has one new idea and uses only what came before it. Most of it can be seen in the plane, where a list of two numbers is an arrow. Look at the picture first, and then at the numbers. After that, the same thing works in 100 dimensions, even though nobody can draw them.
+
+## What you need
+
+- **[Algebra from the ground up](/tracks/algebra)**: solving two equations with two letters.
+- From [Trigonometry](/tracks/trigonometry), arrows and the dot product, and from [Precalculus](/tracks/precalculus), systems as tables. Lessons that use them link to the place, and repeat the most important things.
+
+You don't need calculus.
+
+## How to use it
+
+Do the practice problems on paper. The numbers are small on purpose, so that you see what's going on. Once you've eliminated a few tables by hand, let a machine do it.
+
+The [math tools](/math) show every step. Write a vector in square brackets, such as `[1, 2, 3]`. Then `combine` mixes vectors, `weights` finds out how to mix a goal, `independent` tests if each of them brings something new, and `relation` finds a mix that gives zero. `norm`, `dist`, `dot`, `cosine` and `angle` measure. Press "Draw the graph" to see vectors with two numbers as arrows, with the grid that they make.
+
+After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations) has new numbers on every run. In the [Vectors and combinations](/decks/vectors-and-combinations) deck you type your answers.
+
+## The path
+
+### Unit 1: Vectors and their combinations
+
+| Lesson | The new idea |
+|---|---|
+| LA0 | In a list, every place has a meaning |
+| LA1 | Add place by place, and stretch every place |
+| LA2 | From A to B is B minus A |
+| LA3 | Give each vector a number, and add |
+| LA4 | Looking for the weights means solving a system |
+| LA5 | A system is also a question about its columns |
+| LA6 | The span is everything that you can reach |
+| LA7 | "0 = something else" means out of reach |
+| LA8 | A vector that is a mix of the others can go |
+| LA9 | A leading number in every column means independent |
+| LA10 | A balanced reaction is a mix that gives zero |
+| LA11 | Pythagoras works in every dimension |
+| LA12 | Compare directions, not lengths |
+| LA13 | A dot product is never larger than both lengths multiplied |
+| LA14 | Weights that add up to 1 stay between the points |
+| LA15 | One solution, plus every mix that gives zero |

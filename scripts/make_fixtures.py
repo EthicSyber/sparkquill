@@ -1256,6 +1256,9 @@ chisqfit([8, 12, 9, 11, 6, 14]) | chisqfit([315, 108, 101, 32], [9, 3, 3, 1]) | 
 linreg([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | linreg([1, 1], [2, 3]) | linreg([1, 2, 3], [3, 2, 1]) | cov([1, 2, 3], [3, 2, 1.5]) | corr([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | corr([1, 2], [3, 3]) | rsquared([1, 2, 3], [2, 4, 5]) | residuals([1, 2, 3], [2, 4, 6.5]) | predict([1, 2, 3, 4, 5], [2, 4, 5, 4, 5], 3.5) | predict([1, 2], [3, 4], x)
 spearman([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopetest([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopetest([1, 2, 3], [2, 3, 4]) | slopetest([1, 2], [2, 3]) | slopeinterval([1, 2, 3, 4, 5], [2, 4, 5, 4, 5]) | slopeinterval([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 0.9) | forecast([16, 18, 20, 22, 24, 26, 28, 30], [34, 38, 50, 49, 61, 65, 77, 82], 25) | forecast([1, 2, 3], [2, 3, 5], 1, 95)
 expreg([0, 1, 2, 3], [5, 8, 11, 17]) | expreg([1, 2], [0, 2]) | powreg([1, 2, 4, 8], [3, 8, 25, 70]) | powreg([-1, 2], [1, 2]) | corr([1, 2], [1, 2, 3])
+combine([2, -1], [[1, 2], [3, 0]]) | combine([a, b], [[1, 2, 0], [3, 0, 1]]) | combine([1], [[1, 2], [3, 4]]) | combine([1, 2], [[1, 2], [3]]) | weights([7, 4], [[1, 2], [3, 0]]) | weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]]) | weights([3, 3], [[1, 1], [2, 2], [1, 0]]) | weights([a, 1], [[1, 2]]) | weights([1, 2], [[1, 2, 3]])
+independent([1, 2, 3], [4, 5, 6], [7, 8, 9]) | independent([[1, 0], [2, 0.5]]) | independent([0, 0], [1, 1]) | independent([1, 2]) | independent([[1, 2]]) | independent([a, 1], [1, 2]) | relation([2, 0], [0, 2], [-2, -1]) | relation([sqrt(2), 2], [1, sqrt(2)]) | relation([1, 2], [2, 4], [3, 6]) | relation([1, 0], [0, 1]) | relation([0, 0], [1, 1])
+cosine([1, 2, 3, 4], [2, 4, 6, 9]) | cosine([1, 0], [0, 0]) | cosine([1, 2], [1, 2, 3]) | cosine([a, 1], [1, 0]) | cosine([1, 1], [-2, -2]) | rank([[1, 2], [2, 4]]) | rank([[0, 0]])
 """
 
 #: (typed, right, form, tolerance)
@@ -1324,6 +1327,7 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: A grid of two arrows.\nx: -6..6\ny: -4..4\nslider a = 2 (-2..2)\ndrag V = (-1, 1)\nlattice (a, 1) V\nvector (0, 0) V", "alt: x\nlattice (1, 2)", "alt: x\nlattice (1, 2) (q, 1)",
     "alt: Pairs.\nx: 0..6\ny: 0..8\nslider m = 1 (0..3)\ndrag P = (4, 3)\nscatter (1, 2) (2, 4) P\nfit (1, 2) (2, 4) P \"r\"\ngaps m*x + 1 to (1, 2) (2, 4) P \"sum of squares\"\ndashed segment (1, 2) P",
     "alt: x\nscatter", "alt: x\nfit (1, 2)", "alt: x\ngaps 2x + 1", "alt: x\ngaps q*x to (1, 2)", "alt: x\ngaps 2x to ", "alt: x\nscatter " + "(1, 2) " * 61,
     "alt: Chi-squared.\nx: -1..20\ny: 0..0.5\nslider n = 3 (1..10)\nchisquare n from 7.81 to 60 \"right\"", "alt: x\nchisquare 0", "alt: x\nchisquare 3, 4",

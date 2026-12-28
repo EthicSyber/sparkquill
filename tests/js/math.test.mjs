@@ -93,6 +93,11 @@ test('the graph of a line on the math page can be drawn', () => {
     "P' = P*(1 - P/10), P(0) = 1",
     "rests(y' = y*(3 - y))",
     "euler(y' = x + y, y(0) = 1, 1, 4)",
+    'combine([2, -1], [[1, 2], [3, 0]])',
+    'weights([7, 4], [[1, 2], [3, 0]])',
+    'weights([1, 2], [[1, 1]])',
+    'independent([1, 2], [2, 4])',
+    'cosine([1, 2], [-3, 1])',
   ]) {
     assert.equal(graphProblem(graphOf(line)), null, line);
   }
@@ -104,6 +109,8 @@ test('the graph of a line on the math page can be drawn', () => {
     'gcd(4, 6)',
     '{1, 2}',
     '[1, 2]',
+    'dot([1, 2, 3], [4, 5, 6])',
+    'combine([a, 1], [[1, 2], [3, 0]])',
     'p and q',
     'x < x',
     '1 < 2',

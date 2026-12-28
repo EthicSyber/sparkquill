@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "linear-algebra-quiz",
+  "title": "Linear algebra from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Linear algebra from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "la00-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a list of numbers a vector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the numbers in it have to be different from each other"
+        },
+        {
+          "id": "B",
+          "text": "It has exactly two or three numbers, never more"
+        },
+        {
+          "id": "C",
+          "text": "The order is fixed, and every place stands for something"
+        },
+        {
+          "id": "D",
+          "text": "The numbers go from the smallest to the largest"
+        }
+      ],
+      "answer": "C",
+      "category": "LA0: A list with a meaning",
+      "explanation": "Swap two numbers of a color, and it's another color."
+    },
+    {
+      "id": "la00-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the dimension of a vector tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How long its arrow is"
+        },
+        {
+          "id": "B",
+          "text": "How many components it has"
+        },
+        {
+          "id": "C",
+          "text": "How large its largest number is"
+        },
+        {
+          "id": "D",
+          "text": "How many of its numbers aren't 0"
+        }
+      ],
+      "answer": "B",
+      "category": "LA0: A list with a meaning",
+      "explanation": "$`(4, 0, 0)`$ has the dimension 3, zeros included."
+    },
+    {
+      "id": "la00-q3",
+      "type": "multiple-choice",
+      "prompt": "When are two vectors equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If they have the same numbers in any order"
+        },
+        {
+          "id": "B",
+          "text": "If they have the same length"
+        },
+        {
+          "id": "C",
+          "text": "If they agree in every single place"
+        },
+        {
+          "id": "D",
+          "text": "If their components have the same sum"
+        }
+      ],
+      "answer": "C",
+      "category": "LA0: A list with a meaning",
+      "explanation": "One equation between vectors is one equation for each place."
+    },
+    {
+      "id": "la00-q4",
+      "type": "multiple-choice",
+      "prompt": "Are $`(1, 2)`$ and $`(1, 2, 0)`$ equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, a zero at the end changes nothing"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because both have the same length"
+        },
+        {
+          "id": "C",
+          "text": "Only if you draw them on the same paper"
+        },
+        {
+          "id": "D",
+          "text": "No, one has two places and the other has three"
+        }
+      ],
+      "answer": "D",
+      "category": "LA0: A list with a meaning",
+      "explanation": "One lies in the plane and the other in space. You can't even add them."
+    },
+    {
+      "id": "la01-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you add two vectors with 100 components?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You add all 200 numbers together"
+        },
+        {
+          "id": "B",
+          "text": "Place by place, so 100 small sums"
+        },
+        {
+          "id": "C",
+          "text": "You put one list behind the other"
+        },
+        {
+          "id": "D",
+          "text": "You can't, because nobody can draw them"
+        }
+      ],
+      "answer": "B",
+      "category": "LA1: Add and stretch",
+      "explanation": "Coffees to coffees, and teas to teas."
+    },
+    {
+      "id": "la01-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`3 \\cdot (2, 0, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(6, 0, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(5, 3, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, 0, -3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 3, -3)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA1: Add and stretch",
+      "explanation": "Every place gets multiplied, and 3 times 0 stays 0."
+    },
+    {
+      "id": "la01-q3",
+      "type": "multiple-choice",
+      "prompt": "Which two moves is everything in linear algebra made of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Squaring numbers and taking roots"
+        },
+        {
+          "id": "B",
+          "text": "Adding vectors and stretching them"
+        },
+        {
+          "id": "C",
+          "text": "Drawing arrows and measuring angles"
+        },
+        {
+          "id": "D",
+          "text": "Multiplying and dividing two vectors"
+        }
+      ],
+      "answer": "B",
+      "category": "LA1: Add and stretch",
+      "explanation": "You subtract by adding $`-1`$ times a vector, so you don't need a third one."
+    },
+    {
+      "id": "la01-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}`$ hold for vectors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In every place there are just plain numbers"
+        },
+        {
+          "id": "B",
+          "text": "It only holds for vectors in the plane"
+        },
+        {
+          "id": "C",
+          "text": "Somebody has checked it for many vectors"
+        },
+        {
+          "id": "D",
+          "text": "Both of them have the same length"
+        }
+      ],
+      "answer": "A",
+      "category": "LA1: Add and stretch",
+      "explanation": "For numbers, you've known the rule for a long time, and every place uses it on its own."
+    },
+    {
+      "id": "la02-q1",
+      "type": "multiple-choice",
+      "prompt": "Which vector leads from $`A`$ to $`B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`A - B`$"
+        },
+        {
+          "id": "B",
+          "text": "$`B - A`$"
+        },
+        {
+          "id": "C",
+          "text": "$`A + B`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}(A + B)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA2: Arrows again",
+      "explanation": "The end minus the start."
+    },
+    {
+      "id": "la02-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the arrow of $`\\vec{u} - \\vec{v}`$ run in the picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the tip of $`\\vec{v}`$ to the tip of $`\\vec{u}`$"
+        },
+        {
+          "id": "B",
+          "text": "From the tip of $`\\vec{u}`$ to the tip of $`\\vec{v}`$"
+        },
+        {
+          "id": "C",
+          "text": "From the origin to the middle between the tips"
+        },
+        {
+          "id": "D",
+          "text": "Along the long diagonal of the parallelogram"
+        }
+      ],
+      "answer": "A",
+      "category": "LA2: Arrows again",
+      "explanation": "$`\\vec{v}`$ plus this arrow gives $`\\vec{u}`$."
+    },
+    {
+      "id": "la02-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you see that $`(2, 4, 6)`$ and $`(3, 6, 9)`$ are parallel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both have three places that aren't 0"
+        },
+        {
+          "id": "B",
+          "text": "Every place gets multiplied by the same number, 1.5"
+        },
+        {
+          "id": "C",
+          "text": "The numbers grow in both of them"
+        },
+        {
+          "id": "D",
+          "text": "In every place, the difference is the same"
+        }
+      ],
+      "answer": "B",
+      "category": "LA2: Arrows again",
+      "explanation": "Parallel means that one is a multiple of the other."
+    },
+    {
+      "id": "la02-q4",
+      "type": "multiple-choice",
+      "prompt": "What do all the multiples of one arrow make together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle around the origin"
+        },
+        {
+          "id": "B",
+          "text": "The whole plane"
+        },
+        {
+          "id": "C",
+          "text": "A whole line through the origin"
+        },
+        {
+          "id": "D",
+          "text": "A line that may miss the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "LA2: Arrows again",
+      "explanation": "With the number 0, you're at the origin, and negative numbers go the other way."
+    },
+    {
+      "id": "la03-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a linear combination?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A product of two or more vectors"
+        },
+        {
+          "id": "B",
+          "text": "A sum of vectors, each with a number in front"
+        },
+        {
+          "id": "C",
+          "text": "A list of vectors with the same length"
+        },
+        {
+          "id": "D",
+          "text": "A straight line that connects two vectors"
+        }
+      ],
+      "answer": "B",
+      "category": "LA3: Mix it",
+      "explanation": "Stretch and add, and nothing else."
+    },
+    {
+      "id": "la03-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these isn't a linear combination of $`\\vec{u}`$ and $`\\vec{v}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\vec{u} - \\vec{v}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0\\vec{u} + 0\\vec{v}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}\\vec{u} + 7\\vec{v}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\vec{u} \\cdot \\vec{v}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA3: Mix it",
+      "explanation": "The dot product multiplies two vectors, and its result isn't even a vector. Zeros and fractions are fine as weights."
+    },
+    {
+      "id": "la03-q3",
+      "type": "multiple-choice",
+      "prompt": "What do whole weights mean in the tilted grid of two arrows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You stay between the two arrows"
+        },
+        {
+          "id": "B",
+          "text": "You stay on one of the arrows"
+        },
+        {
+          "id": "C",
+          "text": "You land on a whole number of the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "You stand at a crossing of the grid"
+        }
+      ],
+      "answer": "D",
+      "category": "LA3: Mix it",
+      "explanation": "Two boxes along one arrow and three along the other always end at a crossing."
+    },
+    {
+      "id": "la03-q4",
+      "type": "multiple-choice",
+      "prompt": "With which weights do you mix $`(7, -2)`$ from $`(1, 0)`$ and $`(0, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 and 1"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$ and 7"
+        },
+        {
+          "id": "C",
+          "text": "7 and $`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "5 and 0"
+        }
+      ],
+      "answer": "C",
+      "category": "LA3: Mix it",
+      "explanation": "For the unit vectors of the axes, the weights are the components."
+    },
+    {
+      "id": "la04-q1",
+      "type": "multiple-choice",
+      "prompt": "You look for the weights in $`a\\vec{u} + b\\vec{v} = \\vec{w}`$. What kind of problem is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A system with one equation for each place"
+        },
+        {
+          "id": "B",
+          "text": "One quadratic equation with two solutions"
+        },
+        {
+          "id": "C",
+          "text": "A right triangle with one side missing"
+        },
+        {
+          "id": "D",
+          "text": "One equation for each of the weights"
+        }
+      ],
+      "answer": "A",
+      "category": "LA4: Find the right mix",
+      "explanation": "And every vector gives one letter."
+    },
+    {
+      "id": "la04-q2",
+      "type": "multiple-choice",
+      "prompt": "Where do the vectors go in the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Into the rows, with the goal in the last one"
+        },
+        {
+          "id": "B",
+          "text": "Into the rows, with the weights in front"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't matter, as long as they all fit"
+        },
+        {
+          "id": "D",
+          "text": "Into the columns, with the goal in the last one"
+        }
+      ],
+      "answer": "D",
+      "category": "LA4: Find the right mix",
+      "explanation": "One letter belongs to one vector, and one letter is one column."
+    },
+    {
+      "id": "la04-q3",
+      "type": "multiple-choice",
+      "prompt": "4 vectors with 6 components each. How many equations and letters do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6 equations and 4 letters"
+        },
+        {
+          "id": "B",
+          "text": "4 equations and 6 letters"
+        },
+        {
+          "id": "C",
+          "text": "24 equations and 1 letter"
+        },
+        {
+          "id": "D",
+          "text": "6 equations and 6 letters"
+        }
+      ],
+      "answer": "A",
+      "category": "LA4: Find the right mix",
+      "explanation": "Each place is an equation, and each vector has one weight."
+    },
+    {
+      "id": "la04-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you see the weights in the tilted grid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Read the numbers of the goal on both axes"
+        },
+        {
+          "id": "B",
+          "text": "Measure how long the way to the goal is"
+        },
+        {
+          "id": "C",
+          "text": "Count all the crossings in the grid"
+        },
+        {
+          "id": "D",
+          "text": "Count the boxes along each arrow up to the goal"
+        }
+      ],
+      "answer": "D",
+      "category": "LA4: Find the right mix",
+      "explanation": "3 boxes along the first one and 2 along the second one are the weights 3 and 2."
+    },
+    {
+      "id": "la05-q1",
+      "type": "multiple-choice",
+      "prompt": "Two equations with x and y. What is a row, as a picture?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow from the origin"
+        },
+        {
+          "id": "B",
+          "text": "A line in the plane"
+        },
+        {
+          "id": "C",
+          "text": "A single point"
+        },
+        {
+          "id": "D",
+          "text": "One box of a grid"
+        }
+      ],
+      "answer": "B",
+      "category": "LA5: Two pictures of one system",
+      "explanation": "The solution is where the lines of both rows cross."
+    },
+    {
+      "id": "la05-q2",
+      "type": "multiple-choice",
+      "prompt": "And what is the column that belongs to x?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow that you take x times"
+        },
+        {
+          "id": "B",
+          "text": "A line that crosses the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "The height of the solution"
+        },
+        {
+          "id": "D",
+          "text": "The point where both lines cross"
+        }
+      ],
+      "answer": "A",
+      "category": "LA5: Two pictures of one system",
+      "explanation": "The question is then how much of each arrow you need."
+    },
+    {
+      "id": "la05-q3",
+      "type": "multiple-choice",
+      "prompt": "When do two arrows reach every goal in the plane, each in exactly one way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they're equally long"
+        },
+        {
+          "id": "B",
+          "text": "When they're perpendicular, and only then"
+        },
+        {
+          "id": "C",
+          "text": "When they aren't parallel"
+        },
+        {
+          "id": "D",
+          "text": "When both have whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "LA5: Two pictures of one system",
+      "explanation": "Then their grid covers the whole plane. A right angle isn't needed."
+    },
+    {
+      "id": "la05-q4",
+      "type": "multiple-choice",
+      "prompt": "The solution is $`(3, 2)`$. What does it mean in the picture with the arrows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 steps along the first arrow, and 2 along the second"
+        },
+        {
+          "id": "B",
+          "text": "The goal is at the point $`(3, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "The arrows cross each other at $`(3, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "The arrows are 3 and 2 long"
+        }
+      ],
+      "answer": "A",
+      "category": "LA5: Two pictures of one system",
+      "explanation": "In the picture with the lines, it's a point. Here, it's a number of steps."
+    },
+    {
+      "id": "la06-q1",
+      "type": "multiple-choice",
+      "prompt": "What is the span of some vectors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distance between the first and the last"
+        },
+        {
+          "id": "B",
+          "text": "The longest vector among them"
+        },
+        {
+          "id": "C",
+          "text": "The space between two of the arrows"
+        },
+        {
+          "id": "D",
+          "text": "The set of all their linear combinations"
+        }
+      ],
+      "answer": "D",
+      "category": "LA6: Everything you can reach",
+      "explanation": "It's everything that you can reach with any weights."
+    },
+    {
+      "id": "la06-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the origin in every span?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can choose 0 for all the weights"
+        },
+        {
+          "id": "B",
+          "text": "Every vector goes through the origin twice"
+        },
+        {
+          "id": "C",
+          "text": "The vectors always add up to zero"
+        },
+        {
+          "id": "D",
+          "text": "It's only in there if one of them is $`\\vec{0}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA6: Everything you can reach",
+      "explanation": "A mix with only zeros is always allowed."
+    },
+    {
+      "id": "la06-q3",
+      "type": "multiple-choice",
+      "prompt": "Two vectors in space. What can't their span be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A plane"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "All of space"
+        },
+        {
+          "id": "D",
+          "text": "Only the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "LA6: Everything you can reach",
+      "explanation": "Two weights give at most two dimensions. With parallel vectors it's a line, and with two zero vectors just the origin."
+    },
+    {
+      "id": "la06-q4",
+      "type": "multiple-choice",
+      "prompt": "When does one more vector make the span larger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, because there's one more"
+        },
+        {
+          "id": "B",
+          "text": "When it isn't a mix of the others yet"
+        },
+        {
+          "id": "C",
+          "text": "When it's longer than the others"
+        },
+        {
+          "id": "D",
+          "text": "When it has only positive components"
+        }
+      ],
+      "answer": "B",
+      "category": "LA6: Everything you can reach",
+      "explanation": "If it lies in the span already, it brings nothing new."
+    },
+    {
+      "id": "la07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which row tells you that the goal is out of reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0, 0 \\mid 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0, 0 \\mid 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0, 4 \\mid 0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4, 0 \\mid 4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA7: In or out?",
+      "explanation": "It says that 0 = 4, and that's never true."
+    },
+    {
+      "id": "la07-q2",
+      "type": "multiple-choice",
+      "prompt": "A row is full of zeros. What does it tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because 0 = 0 is always true"
+        },
+        {
+          "id": "B",
+          "text": "The goal can't be reached"
+        },
+        {
+          "id": "C",
+          "text": "The vectors have only zeros in them"
+        },
+        {
+          "id": "D",
+          "text": "All the weights have to be 0"
+        }
+      ],
+      "answer": "A",
+      "category": "LA7: In or out?",
+      "explanation": "Only zeros on the left with something else on the right are bad."
+    },
+    {
+      "id": "la07-q3",
+      "type": "multiple-choice",
+      "prompt": "A span has the equation $`z = x + y`$. Which point isn't in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 4, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 0, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -3, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, 2, 5)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA7: In or out?",
+      "explanation": "$`2 + 2`$ is 4, and not 5."
+    },
+    {
+      "id": "la07-q4",
+      "type": "multiple-choice",
+      "prompt": "There are two different ways to mix a goal. Is it in the span?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, there has to be exactly one way"
+        },
+        {
+          "id": "B",
+          "text": "Yes, one way is enough, and two are fine"
+        },
+        {
+          "id": "C",
+          "text": "Only if both ways have whole weights"
+        },
+        {
+          "id": "D",
+          "text": "Only if the vectors are independent"
+        }
+      ],
+      "answer": "B",
+      "category": "LA7: In or out?",
+      "explanation": "In or out only asks if there's a way at all."
+    },
+    {
+      "id": "la08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that vectors are dependent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each of them is a mix of all the others"
+        },
+        {
+          "id": "B",
+          "text": "At least one of them is a mix of the others"
+        },
+        {
+          "id": "C",
+          "text": "They're all parallel to each other"
+        },
+        {
+          "id": "D",
+          "text": "They have the same number of components"
+        }
+      ],
+      "answer": "B",
+      "category": "LA8: One too many",
+      "explanation": "One is enough. It can go, and the span stays the same."
+    },
+    {
+      "id": "la08-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these vectors are dependent, without any calculation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 5)`$, $`(2, 3)`$ and $`(4, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 5)`$ and $`(2, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 0, 0)`$ and $`(0, 1, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 7)`$ alone"
+        }
+      ],
+      "answer": "A",
+      "category": "LA8: One too many",
+      "explanation": "Three vectors in the plane are always one too many."
+    },
+    {
+      "id": "la08-q3",
+      "type": "multiple-choice",
+      "prompt": "No two of three vectors in space are parallel. Are the three independent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not always, they can lie in one plane"
+        },
+        {
+          "id": "B",
+          "text": "Yes, it's enough to compare them in pairs"
+        },
+        {
+          "id": "C",
+          "text": "No, three vectors in space never are"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if all three are equally long"
+        }
+      ],
+      "answer": "A",
+      "category": "LA8: One too many",
+      "explanation": "$`(1, 0, 0)`$, $`(0, 1, 0)`$ and $`(1, 1, 0)`$ aren't parallel, and still dependent."
+    },
+    {
+      "id": "la08-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you know about a system whose columns are independent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never has more than one solution"
+        },
+        {
+          "id": "B",
+          "text": "It always has a solution"
+        },
+        {
+          "id": "C",
+          "text": "It has as many solutions as columns"
+        },
+        {
+          "id": "D",
+          "text": "Its right side has to be zero"
+        }
+      ],
+      "answer": "A",
+      "category": "LA8: One too many",
+      "explanation": "Two solutions would differ by a mix that gives zero, and there's none."
+    },
+    {
+      "id": "la09-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question does the test for independence ask?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Do zeros as weights give the zero vector?"
+        },
+        {
+          "id": "B",
+          "text": "Is one of the vectors the zero vector?"
+        },
+        {
+          "id": "C",
+          "text": "Do only zeros as weights give the zero vector?"
+        },
+        {
+          "id": "D",
+          "text": "Do the vectors add up to the zero vector?"
+        }
+      ],
+      "answer": "C",
+      "category": "LA9: Only zeros?",
+      "explanation": "Zeros always work. The question is if anything else does, too."
+    },
+    {
+      "id": "la09-q2",
+      "type": "multiple-choice",
+      "prompt": "After you've eliminated, one column has no leading number. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The vectors are dependent"
+        },
+        {
+          "id": "B",
+          "text": "The vectors are independent"
+        },
+        {
+          "id": "C",
+          "text": "You've made a mistake on the way"
+        },
+        {
+          "id": "D",
+          "text": "The span is only the origin"
+        }
+      ],
+      "answer": "A",
+      "category": "LA9: Only zeros?",
+      "explanation": "Its letter is free, so you can choose it as 1 and find a relation."
+    },
+    {
+      "id": "la09-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the rank count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many of the vectors bring something new"
+        },
+        {
+          "id": "B",
+          "text": "How many numbers there are in the table"
+        },
+        {
+          "id": "C",
+          "text": "How many rows are full of zeros"
+        },
+        {
+          "id": "D",
+          "text": "How many weights you can choose freely"
+        }
+      ],
+      "answer": "A",
+      "category": "LA9: Only zeros?",
+      "explanation": "It's the number of leading numbers, and the dimension of the span."
+    },
+    {
+      "id": "la09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are 5 vectors with 4 components always dependent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 is an odd number, so one stays alone"
+        },
+        {
+          "id": "B",
+          "text": "Two of them have to be parallel"
+        },
+        {
+          "id": "C",
+          "text": "4 rows have at most 4 leading numbers"
+        },
+        {
+          "id": "D",
+          "text": "One of them has to be the zero vector"
+        }
+      ],
+      "answer": "C",
+      "category": "LA9: Only zeros?",
+      "explanation": "So at least one of the 5 columns stays without one."
+    },
+    {
+      "id": "la10-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the places of the vector that belongs to a molecule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How heavy each of its atoms is"
+        },
+        {
+          "id": "B",
+          "text": "How many molecules you need"
+        },
+        {
+          "id": "C",
+          "text": "How many atoms of each kind it has"
+        },
+        {
+          "id": "D",
+          "text": "The order in which the atoms are linked"
+        }
+      ],
+      "answer": "C",
+      "category": "LA10: Balance a reaction",
+      "explanation": "Water is $`(0, 2, 1)`$ in the order carbon, hydrogen, oxygen."
+    },
+    {
+      "id": "la10-q2",
+      "type": "multiple-choice",
+      "prompt": "Why must there be a free letter if a reaction works?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can always burn twice as much"
+        },
+        {
+          "id": "B",
+          "text": "The atoms can choose their partners"
+        },
+        {
+          "id": "C",
+          "text": "One kind of atom disappears on the way"
+        },
+        {
+          "id": "D",
+          "text": "Nobody knows the exact temperature"
+        }
+      ],
+      "answer": "A",
+      "category": "LA10: Balance a reaction",
+      "explanation": "All multiples of a solution are solutions, too."
+    },
+    {
+      "id": "la10-q3",
+      "type": "multiple-choice",
+      "prompt": "You find $`(1, 3.5, 2, 3)`$. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Round 3.5 up to 4"
+        },
+        {
+          "id": "B",
+          "text": "Leave the half molecule out"
+        },
+        {
+          "id": "C",
+          "text": "Change a small number in one molecule"
+        },
+        {
+          "id": "D",
+          "text": "Multiply all four numbers by 2"
+        }
+      ],
+      "answer": "D",
+      "category": "LA10: Balance a reaction",
+      "explanation": "Half a molecule doesn't exist, and $`(2, 7, 4, 6)`$ has the same proportions."
+    },
+    {
+      "id": "la10-q4",
+      "type": "multiple-choice",
+      "prompt": "A relation between molecules has a negative number. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "This molecule is on the other side of the arrow"
+        },
+        {
+          "id": "B",
+          "text": "The reaction can't happen"
+        },
+        {
+          "id": "C",
+          "text": "This molecule isn't needed"
+        },
+        {
+          "id": "D",
+          "text": "You have to start again"
+        }
+      ],
+      "answer": "A",
+      "category": "LA10: Balance a reaction",
+      "explanation": "Plus goes in, and minus comes out."
+    },
+    {
+      "id": "la11-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get the length of a vector with 50 components?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add them all, and divide by 50"
+        },
+        {
+          "id": "B",
+          "text": "Take the largest of the components"
+        },
+        {
+          "id": "C",
+          "text": "Square them all, add, and take the root"
+        },
+        {
+          "id": "D",
+          "text": "Add them all, and square the sum"
+        }
+      ],
+      "answer": "C",
+      "category": "LA11: How far apart?",
+      "explanation": "It's Pythagoras, once for each new direction."
+    },
+    {
+      "id": "la11-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the distance between the tips of $`\\vec{u}`$ and $`\\vec{v}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of $`\\vec{u}`$ minus the length of $`\\vec{v}`$"
+        },
+        {
+          "id": "B",
+          "text": "The length of $`\\vec{u} + \\vec{v}`$"
+        },
+        {
+          "id": "C",
+          "text": "The length of $`\\vec{u} - \\vec{v}`$"
+        },
+        {
+          "id": "D",
+          "text": "The dot product $`\\vec{u} \\cdot \\vec{v}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA11: How far apart?",
+      "explanation": "The difference leads from one tip to the other."
+    },
+    {
+      "id": "la11-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you turn a vector into a unit vector with the same direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Subtract its own length from each place"
+        },
+        {
+          "id": "B",
+          "text": "Replace its largest component with 1"
+        },
+        {
+          "id": "C",
+          "text": "Divide it by its own length"
+        },
+        {
+          "id": "D",
+          "text": "Multiply it by its own length"
+        }
+      ],
+      "answer": "C",
+      "category": "LA11: How far apart?",
+      "explanation": "Then its length is 1, and only the size has changed."
+    },
+    {
+      "id": "la11-q4",
+      "type": "multiple-choice",
+      "prompt": "You compare people by age in years and income in dollars. What goes wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The age alone decides who is close"
+        },
+        {
+          "id": "B",
+          "text": "The income alone decides who is close"
+        },
+        {
+          "id": "C",
+          "text": "You can't square dollars"
+        },
+        {
+          "id": "D",
+          "text": "All the distances are the same"
+        }
+      ],
+      "answer": "B",
+      "category": "LA11: How far apart?",
+      "explanation": "A difference of 1000 dollars swallows one of 40 years. So bring both on the same scale first."
+    },
+    {
+      "id": "la12-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a cosine similarity of 0 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The vectors are equal"
+        },
+        {
+          "id": "B",
+          "text": "The vectors point in opposite directions"
+        },
+        {
+          "id": "C",
+          "text": "One of the vectors is twice as long"
+        },
+        {
+          "id": "D",
+          "text": "The vectors are perpendicular"
+        }
+      ],
+      "answer": "D",
+      "category": "LA12: How alike?",
+      "explanation": "1 is the same direction, and $`-1`$ the opposite one."
+    },
+    {
+      "id": "la12-q2",
+      "type": "multiple-choice",
+      "prompt": "Text C is text A, copied ten times. What's their cosine similarity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "0.1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "LA12: How alike?",
+      "explanation": "All the word counts are ten times as large, so the direction is the same."
+    },
+    {
+      "id": "la12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a search engine compare angles and not distances?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A long and a short text can have the same topic"
+        },
+        {
+          "id": "B",
+          "text": "Angles are always whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "Distances don't exist in many dimensions"
+        },
+        {
+          "id": "D",
+          "text": "Angles take less space on the screen"
+        }
+      ],
+      "answer": "A",
+      "category": "LA12: How alike?",
+      "explanation": "The length of the arrow only says how long the text is."
+    },
+    {
+      "id": "la12-q4",
+      "type": "multiple-choice",
+      "prompt": "You subtract its mean from each of two lists, and take the cosine similarity. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their covariance"
+        },
+        {
+          "id": "B",
+          "text": "The slope of the best line"
+        },
+        {
+          "id": "C",
+          "text": "Always exactly 0"
+        },
+        {
+          "id": "D",
+          "text": "Their correlation"
+        }
+      ],
+      "answer": "D",
+      "category": "LA12: How alike?",
+      "explanation": "A correlation is the cosine of an angle."
+    },
+    {
+      "id": "la13-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the Cauchy-Schwarz inequality say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A dot product is always larger than both lengths"
+        },
+        {
+          "id": "B",
+          "text": "The sum of two vectors is always longer than each of them"
+        },
+        {
+          "id": "C",
+          "text": "Two vectors are perpendicular if they're equally long"
+        },
+        {
+          "id": "D",
+          "text": "A dot product is at most the product of both lengths"
+        }
+      ],
+      "answer": "D",
+      "category": "LA13: Never more than",
+      "explanation": "Its size, without the sign, never gets past that."
+    },
+    {
+      "id": "la13-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the dot product of two vectors as large as it can get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they're perpendicular"
+        },
+        {
+          "id": "B",
+          "text": "When they're equally long"
+        },
+        {
+          "id": "C",
+          "text": "When they point in opposite directions"
+        },
+        {
+          "id": "D",
+          "text": "When they point in the same direction"
+        }
+      ],
+      "answer": "D",
+      "category": "LA13: Never more than",
+      "explanation": "Then the cosine is 1. In opposite directions, it's as small as it can get."
+    },
+    {
+      "id": "la13-q3",
+      "type": "multiple-choice",
+      "prompt": "Which simple fact starts the proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of all angles in a triangle is 180°"
+        },
+        {
+          "id": "B",
+          "text": "The square root of 2 isn't a fraction"
+        },
+        {
+          "id": "C",
+          "text": "The square of a distance is never negative"
+        },
+        {
+          "id": "D",
+          "text": "Every vector has at least two components"
+        }
+      ],
+      "answer": "C",
+      "category": "LA13: Never more than",
+      "explanation": "Multiply $`|\\vec{a} - \\vec{b}|^2`$ out, and the rule is there."
+    },
+    {
+      "id": "la13-q4",
+      "type": "multiple-choice",
+      "prompt": "$`|\\vec{u}| = 5`$ and $`|\\vec{v}| = 2`$. How long can $`\\vec{u} + \\vec{v}`$ be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly 7"
+        },
+        {
+          "id": "B",
+          "text": "Between 3 and 7"
+        },
+        {
+          "id": "C",
+          "text": "Between 5 and 7"
+        },
+        {
+          "id": "D",
+          "text": "Between 0 and 10"
+        }
+      ],
+      "answer": "B",
+      "category": "LA13: Never more than",
+      "explanation": "Opposite directions give 3, and the same direction gives 7."
+    },
+    {
+      "id": "la14-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you know about $`aA + bB`$ if $`a + b = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the middle between $`A`$ and $`B`$"
+        },
+        {
+          "id": "B",
+          "text": "It lies on a circle around $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "It lies on the line through $`A`$ and $`B`$"
+        },
+        {
+          "id": "D",
+          "text": "It always lies between $`A`$ and $`B`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA14: Between the points",
+      "explanation": "It's only between them if neither weight is negative."
+    },
+    {
+      "id": "la14-q2",
+      "type": "multiple-choice",
+      "prompt": "Where is $`0.2A + 0.8B`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between them, closer to $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "Beyond $`B`$"
+        },
+        {
+          "id": "C",
+          "text": "Beyond $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "Between them, closer to $`B`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA14: Between the points",
+      "explanation": "The larger weight pulls more. It's 80% of the way from $`A`$ to $`B`$."
+    },
+    {
+      "id": "la14-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a game see from three weights that a click has missed the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The weights don't add up to 1"
+        },
+        {
+          "id": "B",
+          "text": "One of the weights is negative"
+        },
+        {
+          "id": "C",
+          "text": "One of the weights is 0"
+        },
+        {
+          "id": "D",
+          "text": "All three weights are the same"
+        }
+      ],
+      "answer": "B",
+      "category": "LA14: Between the points",
+      "explanation": "They always add up to 1. A weight of 0 is a point on an edge."
+    },
+    {
+      "id": "la14-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of its three points does a Bézier curve usually not go through?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one, where it starts"
+        },
+        {
+          "id": "B",
+          "text": "The last one, where it ends"
+        },
+        {
+          "id": "C",
+          "text": "None, it goes through all three"
+        },
+        {
+          "id": "D",
+          "text": "The middle one, which only pulls it"
+        }
+      ],
+      "answer": "D",
+      "category": "LA14: Between the points",
+      "explanation": "It starts toward the middle point, and then turns away to the last one."
+    },
+    {
+      "id": "la15-q1",
+      "type": "multiple-choice",
+      "prompt": "What does each corner of the block tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What comes in goes out again"
+        },
+        {
+          "id": "B",
+          "text": "All four streets have the same number of cars"
+        },
+        {
+          "id": "C",
+          "text": "The streets have to be equally long"
+        },
+        {
+          "id": "D",
+          "text": "Half of the cars turn, and half go straight on"
+        }
+      ],
+      "answer": "A",
+      "category": "LA15: Traffic that adds up",
+      "explanation": "Cars don't disappear, so each corner gives one equation."
+    },
+    {
+      "id": "la15-q2",
+      "type": "multiple-choice",
+      "prompt": "What do all solutions of a system look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the multiples of one solution"
+        },
+        {
+          "id": "B",
+          "text": "Only whole numbers, and none below zero"
+        },
+        {
+          "id": "C",
+          "text": "One solution, plus every mix that gives zero"
+        },
+        {
+          "id": "D",
+          "text": "A line that always goes through the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "LA15: Traffic that adds up",
+      "explanation": "Multiples of a solution would hit a multiple of the goal."
+    },
+    {
+      "id": "la15-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`(1, 1, 1, 1)`$ mean in the town?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A car that keeps driving around the block"
+        },
+        {
+          "id": "B",
+          "text": "One car waits at each of the corners"
+        },
+        {
+          "id": "C",
+          "text": "One more car per hour comes in at $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "Every street has exactly one car"
+        }
+      ],
+      "answer": "A",
+      "category": "LA15: Traffic that adds up",
+      "explanation": "It changes no count at any corner, so you can add it as often as you like."
+    },
+    {
+      "id": "la15-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is one more sensor enough in the town?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three streets are always empty"
+        },
+        {
+          "id": "B",
+          "text": "The four streets have the same number"
+        },
+        {
+          "id": "C",
+          "text": "Only one letter is free"
+        },
+        {
+          "id": "D",
+          "text": "A sensor counts all four corners"
+        }
+      ],
+      "answer": "C",
+      "category": "LA15: Traffic that adds up",
+      "explanation": "As soon as you know one of the four numbers, the equations give you the others."
+    }
+  ]
+}

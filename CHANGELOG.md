@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.61.0] - 2026-12-28
+
+### Added
+
+- **Linear algebra from the ground up**, a new track, with unit 1: vectors and their combinations. 16 lessons, LA0 to LA15: a list where every place has a meaning, add and stretch, arrows, linear combinations, finding the weights, a system seen by rows and by columns, everything you can reach, in or out of a span, one vector too many, the test with only zeros, balancing chemical reactions, length and distance in any dimension, how alike two lists are, the inequalities of Cauchy-Schwarz and of the triangle, points between points with Bézier curves, and traffic that adds up.
+- **Vectors and combinations**, a deck of 71 questions with typed answers, the linear algebra lesson quiz with 64 questions, and 17 achievements.
+- **Endless vector combinations**: twenty-six kinds of questions with new numbers on every run, on the site and with `sparkquill generate vector-combinations`.
+- **New math tools for vectors**, all with steps: `combine` mixes them, `weights` finds out how to mix a goal, `independent` tests if each brings something new, `relation` finds a mix that gives zero, and `cosine` compares directions.
+- **The grid of two arrows in graphs**: `lattice (2, 1) (-1, 1)`. With points that you drag, it follows them, and it shrinks to a line when both arrows are parallel. The math page draws it for `combine`, `weights`, `independent` and `relation`.
+
+### Changed
+
+- `rank` shows its steps now.
+
 ## [2.60.1] - 2026-12-28
 
 ### Fixed
@@ -2926,7 +2940,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.60.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.61.0...HEAD
+[2.61.0]: https://github.com/EthicSyber/sparkquill/compare/v2.60.1...v2.61.0
 [2.60.1]: https://github.com/EthicSyber/sparkquill/compare/v2.60.0...v2.60.1
 [2.60.0]: https://github.com/EthicSyber/sparkquill/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...v2.59.0

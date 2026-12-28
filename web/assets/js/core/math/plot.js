@@ -8,6 +8,7 @@ import { graphProblem } from './graph.js';
 import { chi2Inverse, normalInverse, tInverse } from './numbers.js';
 import { heights as heightsOf } from './spread.js';
 import { bestLine, growth, powerLaw } from './connections.js';
+import { weights } from './spans.js';
 import { toText } from './syntax.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
@@ -22,6 +23,8 @@ const DRAWN = new Set(
 const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr outliers percentile var stdev pvar pstdev'.split(' '));
 /** Tools for two lists that belong together. */
 const OF_PAIRS = new Set('linreg corr cov rsquared residuals predict spearman slopetest slopeinterval forecast expreg powreg'.split(' '));
+/** Tools for a few vectors. In the plane, they are arrows. */
+const OF_ARROWS = new Set(['combine', 'weights', 'independent', 'relation', 'cosine', 'dot', 'angle']);
 /** Tools about chance with a picture of their own. */
 const OF_CHANCE = new Set(['dice', 'expected', 'expvar', 'expsd', 'tries']);
 /** Tools about a distribution: which one, and which part of it gets filled. */
@@ -259,6 +262,49 @@ function pairsOf(t) {
   ].join('\n');
 }
 
+const exact = (g) => g.slice(3).map((v) => (v[0] === 'group' ? exact(v) : fromTree(v)));
+const places = (g) => g.slice(3).map((v) => (v[0] === 'group' ? places(v) : Number(evalf(fromTree(v)).toPrecision(8))));
+
+/** Arrows from (0, 0). A mix gets its way from tip to tip, and two arrows in different directions their grid. */
+function arrowsOf(t) {
+  const [, name, ...given] = t;
+  if (!given.every((g) => g[0] === 'group' && g[1] === '[')) return null;
+  const lists = given.map(places);
+  const isMix = name === 'combine' || name === 'weights';
+  const vs = isMix ? lists[1] : Array.isArray(lists[0][0]) ? lists[0] : lists;
+  const arrow = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite);
+  if (!vs.length || vs.length > 6 || !vs.every(arrow)) return null;
+  let steps = [];
+  if (isMix) {
+    const mixed = name === 'combine' ? lists[0] : weights(...given.map(exact))[0];
+    if (mixed[0] === 'word') steps = [lists[0]];
+    else {
+      const cs = mixed.map((c) => (typeof c === 'number' ? c : evalf(c)));
+      steps = vs.reduce((way, [x, y], i) => [...way, [way.at(-1)[0] + cs[i] * x, way.at(-1)[1] + cs[i] * y]], [[0, 0]]);
+    }
+  }
+  const all = [[0, 0], ...vs, ...steps];
+  const span = (i) => {
+    const [low, high] = [Math.min(...all.map((p) => p[i])), Math.max(...all.map((p) => p[i]))];
+    return [low, high];
+  };
+  const room = Math.max(...[0, 1].map((i) => span(i)[1] - span(i)[0])) * 0.15;
+  const at = ([x, y]) => `(${Number(x.toPrecision(8))}, ${Number(y.toPrecision(8))})`;
+  const range = (i) => `${(span(i)[0] - room).toPrecision(5)}..${(span(i)[1] + room).toPrecision(5)}`;
+  const way = steps.slice(1).flatMap((p, i) => (at(p) === at(steps[i]) ? [] : [`dashed segment ${at(steps[i])} ${at(p)}`]));
+  const end = steps.length && at(steps.at(-1)) !== at([0, 0]) ? [`vector (0, 0) ${at(steps.at(-1))} "${name === 'combine' ? 'mix' : 'goal'}"`] : [];
+  return [
+    `alt: ${vs.length === 1 ? 'An arrow' : `${vs.length} arrows`} from (0, 0)${isMix ? ', and the way to their mix' : ''}.`,
+    'size: equal',
+    `x: ${range(0)}`,
+    `y: ${range(1)}`,
+    ...(vs.length === 2 && vs[0][0] * vs[1][1] !== vs[0][1] * vs[1][0] ? [`lattice ${vs.map(at).join(' ')}`] : []),
+    ...way,
+    ...vs.filter((v) => at(v) !== at([0, 0])).map((v) => `vector (0, 0) ${at(v)}`),
+    ...end,
+  ].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
@@ -266,6 +312,7 @@ export function graphOf(text) {
     if (hasMarks(t)) return slopesOf(t);
     if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
     if (t[0] === 'call' && OF_PAIRS.has(t[1])) return drawable(pairsOf(t));
+    if (t[0] === 'call' && OF_ARROWS.has(t[1])) return drawable(arrowsOf(t));
     if (t[0] === 'call' && OF_CHANCE.has(t[1])) return chanceOf(t);
     if (t[0] === 'call' && (t[1] === 'expcdf' || Object.hasOwn(OF_SPREADS, t[1]))) return drawable(spreadOf(t));
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;

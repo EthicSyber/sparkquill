@@ -27,6 +27,7 @@ import * as hy from './hypotheses.js';
 import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
+import * as sn from './spans.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -1619,6 +1620,9 @@ function eigenTool(m) {
   );
 }
 
+/** Vectors one after the other, or in one more pair of brackets. */
+const several = (vs) => (vs.length === 1 && isGrid(vs[0]) ? vs[0] : vs);
+
 /** The value, unless it is zero. */
 // --- statistics -------------------------------------------------------------
 
@@ -2054,7 +2058,12 @@ const RUN = {
     const [done, , steps] = mx.rref(m);
     return new Answer(done, { steps: steps.map(([s, g]) => [s, tree(g)]) });
   },
-  rank: (m) => BigInt(mx.rref(m)[1].length),
+  rank: (m) => explained(sn.rank(m)),
+  combine: (numbersOf, vs) => explained(sn.combine(numbersOf, vs)),
+  weights: (goal, vs) => explained(sn.weights(goal, vs)),
+  independent: (...vs) => explained(sn.independent(several(vs))),
+  relation: (...vs) => explained(sn.relation(several(vs))),
+  cosine: (a, b) => explained(sn.alike(a, b)),
   nullspace: (m) => {
     const found = mx.nullspace(m);
     return new Answer(found, { note: found.length ? '' : 'Only the zero vector is sent to zero.' });

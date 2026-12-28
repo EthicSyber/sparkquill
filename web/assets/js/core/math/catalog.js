@@ -1216,6 +1216,42 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "combine",
+    "call": "combine(numbers, vectors)",
+    "topic": "Linear algebra",
+    "about": "A mix of vectors: each one times its number, and then all added.",
+    "example": "combine([2, -1], [[1, 2], [3, 0]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "weights",
+    "call": "weights(goal, vectors)",
+    "topic": "Linear algebra",
+    "about": "The numbers that mix the goal from the vectors, if there are any.",
+    "example": "weights([7, 4], [[1, 2], [3, 0]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "independent",
+    "call": "independent(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "Whether each vector brings in something new.",
+    "example": "independent([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+    "least": 1,
+    "most": 11
+  },
+  {
+    "name": "relation",
+    "call": "relation(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "Numbers that mix the zero vector, if the vectors depend on each other.",
+    "example": "relation([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+    "least": 1,
+    "most": 11
+  },
+  {
     "name": "dot",
     "call": "dot(a, b)",
     "topic": "Linear algebra",
@@ -1257,6 +1293,15 @@ export const TOOLS = [
     "topic": "Linear algebra",
     "about": "The angle between two vectors, in radians.",
     "example": "angle([1, 0], [1, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cosine",
+    "call": "cosine(a, b)",
+    "topic": "Linear algebra",
+    "about": "How alike two directions are, from -1 to 1, in any number of dimensions.",
+    "example": "cosine([1, 2, 3, 4], [2, 4, 6, 9])",
     "least": 2,
     "most": 2
   },

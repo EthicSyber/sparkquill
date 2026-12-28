@@ -397,6 +397,11 @@ function item(r, line) {
   }
   if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
   if (Object.hasOwn(SPREADS, word)) return spread(r, word, rest, label);
+  if (word === 'lattice') {
+    const points = operands(strip(rest)).map((p) => r.point(p));
+    if (points.length !== 2) throw wrong('lattice needs two arrows, with a space between them: lattice (2, 1) (-1, 1).');
+    return { kind: word, points, label: '' };
+  }
   if (Object.hasOwn(CLOUDS, word)) return cloud(r, word, rest, label);
   if (Object.hasOwn(SAMPLES, word)) return samples(r, word, rest, label);
   if (word === 'tries') {

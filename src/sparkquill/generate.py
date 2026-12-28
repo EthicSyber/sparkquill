@@ -74,6 +74,7 @@ TOPICS = (
     Topic("samples", "Endless samples", "Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.", "math"),
     Topic("tests", "Endless tests", "Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.", "math"),
     Topic("connections", "Endless connections", "Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.", "math"),
+    Topic("vector-combinations", "Endless vector combinations", "Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.", "math"),
 )
 
 
@@ -5735,6 +5736,298 @@ def _cor_growth(rng: Rng) -> Made:
     return _whole("You fitted growth by a factor. What does the curve predict?", _said(f"\\hat{{y}} = {a} {DOT} {b}^x", f"x = {x}"), a * power, _without([a * b * x, (a * b) ** x if x < 4 else a * b, power, a + power, a * b ** (x - 1)], a * power), why)
 
 
+def _places(v) -> str:
+    """A vector with any number of components: ``(1, -2, 3)``."""
+    return f"({', '.join(map(str, v))})"
+
+
+def _vector(ask: str, right: list[int], wrong: list[list[int]], why: str) -> Made:
+    """A question whose answer is a vector."""
+    first, last = right[0], right[-1]
+    more = [[*right[:-1], last + 1], [first + 1, *right[1:]], [*right[:-1], last + 2], [first - 1, *right[1:]]]
+    return {"prompt": f"{ask} Answer as {_places('abcd'[:len(right)])}.", "right": _f(_places(right)), "accept": [_places(right)], "match": "math",
+            "wrong": [_f(_places(v)) for v in wrong], "more": [_f(_places(v)) for v in more], "why": why}
+
+
+def _some_row(rng: Rng, size: int, most: int) -> list[int]:
+    return [_nonzero(rng, -most, most) for _ in range(size)]
+
+
+def _mixed(c: int, u: list[int], d: int, v: list[int]) -> list[int]:
+    return [c * p + d * q for p, q in zip(u, v)]
+
+
+def _plus(k: int, tex: str) -> str:
+    """A part further along in a mix: ``+ 3 \\cdot (1, 2)`` or ``- (1, 2)``."""
+    return f"{'-' if k < 0 else '+'} {'' if abs(k) == 1 else f'{abs(k)} {DOT} '}{tex}"
+
+
+def _lin_mix(rng: Rng) -> Made:
+    u, v, c, d = _some_row(rng, 3, 6), _some_row(rng, 3, 6), rng.int(2, 5), _nonzero(rng, -4, 4)
+    first, second = [c * p for p in u], [d * q for q in v]
+    why = f"Stretch both, and add place by place: {_f(f'{_places(first)} + {_places(second)}')}."
+    return _vector(f"What is {_f(f'{c} {DOT} {_places(u)} {_plus(d, _places(v))}')}?", _mixed(c, u, d, v), [_mixed(c, u, -d, v), _mixed(c, u, 1, v), _mixed(c, u, c, v)], why)
+
+
+def _lin_solve(rng: Rng) -> Made:
+    x, u, k = _some_row(rng, 2, 6), _some_row(rng, 2, 9), rng.int(2, 6)
+    goal = _mixed(k, x, 1, u)
+    left = [k * p for p in x]
+    why = f"Take {_f(_places(u))} away on both sides: {_f(f'{k}{chr(92)}vec{{x}} = {_places(left)}')}. Then divide by {k}."
+    return _vector(f"Solve {_f(f'{k}{chr(92)}vec{{x}} + {_places(u)} = {_places(goal)}')}.", x, [left, _mixed(1, goal, -1, u), [-p for p in x], _mixed(1, x, 1, u)], why)
+
+
+def _lin_way(rng: Rng) -> Made:
+    a, b = _some_row(rng, 3, 9), _some_row(rng, 3, 9)
+    steps = ", \\; ".join(f"{q} - {_signed(p)} = {q - p}" for p, q in zip(a, b))
+    return _vector(f"Which vector leads from {_f(_places(a))} to {_f(_places(b))}?", _mixed(1, b, -1, a), [_mixed(1, a, -1, b), _mixed(1, a, 1, b), b], f"The end minus the start: {_f(steps)}.")
+
+
+def _lin_parallel(rng: Rng) -> Made:
+    u, c = _some_row(rng, 3, 7), rng.pick((-4, -3, -2, 2, 3, 4, 5))
+    a, b, right = (c * p for p in u)
+    why = f"Everything has to be multiplied by the same number. From {u[0]} to {a}, that's {c}, so {_f(f'k = {c} {DOT} {_signed(u[2])} = {right}')}."
+    return _length(f"For which {_f('k')} is {_f(f'({a}, {b}, k)')} parallel to {_f(_places(u))}?", right, _without((-right, u[2], u[2] + a - u[0], 2 * right, c), right), why)
+
+
+def _lin_mean(rng: Rng) -> Made:
+    u, half = _some_row(rng, 3, 9), _some_row(rng, 3, 6)
+    v = _mixed(1, u, 2, half)
+    total = _mixed(1, u, 1, v)
+    return _vector(f"What's the mean of {_f(_places(u))} and {_f(_places(v))}?", _mixed(1, u, 1, half), [total, half, [2 * p for p in half], v], f"Add both, and take half of {_f(_places(total))}.")
+
+
+def _lin_weights(rng: Rng) -> Made:
+    u, v = _some_row(rng, 2, 5), _some_row(rng, 2, 5)
+    if u[0] * v[1] == u[1] * v[0]:
+        v[1] = v[1] - 1 if v[1] > 1 else v[1] + 1 if v[1] < -1 else 2 * v[1]
+    a, b = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    goal = _mixed(a, u, b, v)
+    ask = f"Find the weights: {_f(f'a {DOT} {_places(u)} + b {DOT} {_places(v)} = {_places(goal)}')}."
+    why = f"Each place gives one equation. Check it: {_f(f'{a} {DOT} {_places(u)} {_plus(b, _places(v))} = {_places(goal)}')}."
+    return _vector(ask, [a, b], _without_rows([[b, a], [-a, b], [a, -b], [-a, -b]], [a, b]), why)
+
+
+def _without_rows(rows: list[list[int]], right: list[int]) -> list[list[int]]:
+    """The different vectors that aren't the right one."""
+    return [r for i, r in enumerate(rows) if r != right and r not in rows[:i]]
+
+
+def _lin_stairs(rng: Rng) -> Made:
+    p, q, r = (rng.int(1, 4) for _ in range(3))
+    a, b, c = (_nonzero(rng, -5, 5) for _ in range(3))
+    goal = [a + b * p + c * q, b + c * r, c]
+    first, second, third = [1, 0, 0], [p, 1, 0], [q, r, 1]
+    ask = f"Find the weights: {_f(f'a {DOT} {_places(first)} + b {DOT} {_places(second)} + c {DOT} {_places(third)} = {_places(goal)}')}."
+    why = f"Start at the last place: {_f(f'c = {c}')}. Then the middle one says {_f(f'b + {r} {DOT} {_signed(c)} = {goal[1]}')}, so {_f(f'b = {b}')}, and the first one gives {_f('a')}."
+    return _vector(ask, [a, b, c], _without_rows([goal, [c, b, a], [goal[0], b, c], [a, goal[1], c]], [a, b, c]), why)
+
+
+#: Two things that you can have several of, what each of them has two kinds of, and the words for these.
+PACKS = (("oat bars", "shakes", "grams of carbohydrates", "grams of protein"), ("bags", "boxes", "large screws", "small screws"), ("small bouquets", "large bouquets", "roses", "tulips"), ("vans", "trucks", "tables", "chairs"))
+
+
+def _lin_packs(rng: Rng) -> Made:
+    one, two, first, second = rng.pick(PACKS)
+    a, b, c, d = (rng.int(2, 12) for _ in range(4))
+    m, n = rng.int(2, 6), rng.int(2, 6)
+    right = m * b + n * d
+    ask = f"There are {m} {one} and {n} {two}. Each of the {one} has {_f(_places([a, b]))}, and each of the {two} has {_f(_places([c, d]))}. The places stand for {first} and {second}. How many {second} are there in total?"
+    return _length(ask, right, _without((m * a + n * c, b + d, (m + n) * (b + d), m * c + n * d), right), f"Only the second places count: {_f(f'{m} {DOT} {b} + {n} {DOT} {d} = {right}')}.")
+
+
+#: Reactions: what goes in, what comes out, and the smallest whole numbers.
+REACTIONS = ((("H_2", "O_2"), ("H_2O",), (2, 1, 2)), (("N_2", "H_2"), ("NH_3",), (1, 3, 2)), (("CH_4", "O_2"), ("CO_2", "H_2O"), (1, 2, 1, 2)), (("C_3H_8", "O_2"), ("CO_2", "H_2O"), (1, 5, 3, 4)),
+             (("C_2H_6", "O_2"), ("CO_2", "H_2O"), (2, 7, 4, 6)), (("Fe", "O_2"), ("Fe_2O_3",), (4, 3, 2)), (("Al", "Cl_2"), ("AlCl_3",), (2, 3, 2)), (("C_2H_4", "O_2"), ("CO_2", "H_2O"), (1, 3, 2, 2)),
+             (("P", "O_2"), ("P_2O_5",), (4, 5, 2)), (("Na", "Cl_2"), ("NaCl",), (2, 1, 2)))
+
+
+def _molecule(name: str) -> str:
+    """A molecule with upright letters."""
+    return re.sub(r"([A-Za-z]+)", r"\\text{\1}", name)
+
+
+def _lin_react(rng: Rng) -> Made:
+    taken, made, counts = rng.pick(REACTIONS)
+    k, names = rng.int(2, 9), [*taken, *made]
+    i = rng.int(0, len(names) - 1)
+    j = (i + rng.int(1, len(names) - 1)) % len(names)
+    right = counts[j] * k
+    said = f"{' + '.join(map(_molecule, taken))} \\to {' + '.join(map(_molecule, made))}"
+    full = " + ".join(f"{_in_front(n)}{_molecule(m)}" for n, m in zip(counts, taken)) + " \\to " + " + ".join(f"{_in_front(n)}{_molecule(m)}" for n, m in zip(counts[len(taken):], made))
+    ask = f"Balance the reaction. How many {_f(_molecule(names[j]))} belong to {counts[i] * k} {_f(_molecule(names[i]))}?"
+    return _whole(ask, said, right, _without([counts[i] * k, counts[j], k, 2 * right, right * counts[i]], right), f"The same atoms on both sides: {_f(full)}. Here, there's {k} times as much of everything.")
+
+
+def _lin_dimension(rng: Rng) -> Made:
+    size = rng.int(1, 3)
+    u, k, m = _some_row(rng, 3, 5), rng.pick((-3, -2, 2, 3)), rng.pick((-1, 4, 5))
+    if size == 1:
+        rows, why = [u, [k * p for p in u], [m * p for p in u]], f"All of them are multiples of {_f(_places(u))}, so they span only a line."
+    elif size == 2:
+        v = [u[0], u[1] + rng.int(1, 4), u[2]]
+        c, d = rng.int(1, 3), rng.pick((-2, -1, 1, 2))
+        w = _mixed(c, u, d, v)
+        rows, why = [u, v, w], f"The third one is a mix of the others: {_f(f'{_places(w)} = {c} {DOT} {_places(u)} {_plus(d, _places(v))}')}. So they span a plane."
+    else:
+        a, b, c = _some_row(rng, 3, 5)
+        rows, why = [[a, 0, 0], [u[0], b, 0], [u[1], u[2], c]], "Each of them reaches a place that the ones before it leave at 0, so they span all of space."
+    rows = rng.shuffled(rows)
+    ask = "What's the dimension of the span of these vectors? A line has 1, a plane has 2, and all of space has 3."
+    return {"prompt": f"{ask}\n\n{_f(_said(*map(_places, rows)))}", "right": _f(str(size)), "accept": [str(size)], "match": "math", "wrong": [_f(str(n)) for n in range(4) if n != size], "why": why}
+
+
+def _lin_inside(rng: Rng) -> Made:
+    p, q, a, b = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    right = a * p + b * q
+    why = f"The first two places give the weights, {a} and {b}. So {_f(f'k = {a} {DOT} {_signed(p)} + {_signed(b)} {DOT} {_signed(q)} = {right}')}."
+    return _length(f"For which {_f('k')} is {_f(f'({a}, {b}, k)')} in the span of {_f(_places([1, 0, p]))} and {_f(_places([0, 1, q]))}?", right, _without((a * q + b * p, a * p - b * q, p + q, -right, a + b), right), why)
+
+
+def _lin_relation(rng: Rng) -> Made:
+    u, v, a, b = _some_row(rng, 3, 4), _some_row(rng, 3, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    if u[0] * v[1] == u[1] * v[0]:
+        v[1] = -v[1]
+    w = _mixed(a, u, b, v)
+    ask = f"Find the weights: {_f(f'a {DOT} {_places(u)} + b {DOT} {_places(v)} = {_places(w)}')}."
+    why = f"Two of the places give {_f('a')} and {_f('b')}, and the third one is a check: {_f(f'{a} {DOT} {_signed(u[2])} + {_signed(b)} {DOT} {_signed(v[2])} = {w[2]}')}."
+    return _vector(ask, [a, b], _without_rows([[b, a], [-a, b], [a, -b], [-a, -b]], [a, b]), why)
+
+
+def _lin_free(rng: Rng) -> Made:
+    n, r = rng.int(4, 12), rng.int(1, 9)
+    r = min(r, n - 1)
+    right = n - r
+    why = f"Each letter belongs to a column. {n} columns, less {r} with a leading number: {_f(f'{n} - {r} = {right}')}."
+    return _length(f"A system has {n} letters and a solution. After you've eliminated, the number of columns with a leading number is {r}. How many letters are free?", right, _without((r, n, n + r, 0), right), why)
+
+
+def _lin_most(rng: Rng) -> Made:
+    n, d = rng.int(2, 12), rng.int(2, 12)
+    right = min(n, d)
+    why = f"There can't be more of them than vectors, and not more than places. The smaller number is {right}."
+    return _length(f"You get {n} vectors with {d} components each, and don't know which ones. At most how many of them can be independent?", right, _without((max(n, d), n + d, abs(n - d), n * d, right - 1), right), why)
+
+
+#: Four whole numbers whose squares add up to a square, and its root.
+FOURS = ((1, 2, 2, 4, 5), (1, 1, 1, 1, 2), (1, 1, 3, 5, 6), (1, 3, 3, 9, 10), (2, 4, 5, 6, 9), (1, 1, 7, 7, 10), (2, 2, 4, 5, 7), (1, 4, 4, 4, 7), (0, 2, 3, 6, 7), (1, 2, 4, 10, 11), (1, 5, 5, 7, 10), (3, 3, 3, 3, 6), (2, 2, 3, 8, 9), (0, 1, 4, 8, 9), (0, 2, 6, 9, 11))
+
+
+def _four_places(rng: Rng) -> tuple[list[int], int]:
+    """A vector with four places and a whole length."""
+    *v, size = rng.pick(FOURS)
+    return [p if rng.int(0, 1) else -p for p in rng.shuffled(v)], size
+
+
+def _sum_of_squares(v: list[int]) -> str:
+    return " + ".join(f"{abs(p)}^2" for p in v)
+
+
+def _lin_norm(rng: Rng) -> Made:
+    v, size = _four_places(rng)
+    return _length(f"How long is the vector {_f(_places(v))}?", size, _without((sum(map(abs, v)), size * size, max(map(abs, v)), abs(sum(v))), size), f"{_f(f'{ROOT}{{{_sum_of_squares(v)}}} = {ROOT}{{{size * size}}} = {size}')}")
+
+
+def _lin_distance(rng: Rng) -> Made:
+    (v, size), a = _four_places(rng), _some_row(rng, 4, 6)
+    b = _mixed(1, a, 1, v)
+    why = f"The difference is {_f(_places(v))}, and its length is {_f(f'{ROOT}{{{size * size}}} = {size}')}."
+    return _length(f"How far apart are {_f(_places(a))} and {_f(_places(b))}?", size, _without((sum(map(abs, v)), size * size, max(map(abs, v)), 2 * size), size), why)
+
+
+def _lin_dot(rng: Rng) -> Made:
+    u, v = _some_row(rng, 4, 7), _some_row(rng, 4, 7)
+    parts = [p * q for p, q in zip(u, v)]
+    right = sum(parts)
+    return _whole("Work out the dot product.", f"{_places(u)} {DOT} {_places(v)}", right, _without([sum(map(abs, parts)), -right, sum(u) + sum(v), sum(u) * sum(v), parts[0] + parts[1] - parts[2] - parts[3]], right), f"Multiply what belongs together, and add: {_f(' + '.join(map(_signed, parts)) + f' = {right}')}.")
+
+
+def _lin_perpendicular(rng: Rng) -> Made:
+    u, v, last, right = _some_row(rng, 2, 6), _some_row(rng, 2, 6), rng.pick((-1, 1)), rng.int(-9, 9)
+    other = rng.pick((-1, 1))
+    third = -other * (u[0] * v[0] + u[1] * v[1] + last * right)
+    known = u[0] * v[0] + u[1] * v[1] + third * other
+    first, second = f"({u[0]}, {u[1]}, {third}, k)", _places([*v, other, last])
+    why = f"The dot product has to be 0. The first three places give {known}, so {_f(f'{known} {chr(43) if last > 0 else chr(45)} k = 0')}."
+    return _length(f"For which {_f('k')} are {_f(first)} and {_f(second)} perpendicular?", right, _without((-right, known, -known, 0, right + third), right), why)
+
+
+def _lin_cosine(rng: Rng) -> Made:
+    (u, p), (v, q) = _four_places(rng), _four_places(rng)
+    dot = sum(a * b for a, b in zip(u, v))
+    if dot == 0:
+        v = u
+        dot, q = p * p, p
+        v, dot = [-a for a in v], -dot
+    top = dot
+    right = _frac(top, p * q)
+    wrong = _without([_frac(-top, p * q), _frac(top, p + q), _frac(top, p * p * q), _frac(p * q, top), _frac(top + 1, p * q), _frac(top - 1, p * q)], right)
+    accept = f"{top}/{p * q}"
+    return {"prompt": f"What's the cosine similarity of these two vectors? Give an exact fraction.\n\n{_f(_said(_places(u), _places(v)))}", "right": _f(right), "accept": [accept], "match": "math", "wrong": [_f(w) for w in wrong],
+            "why": f"The dot product is {top}, and the lengths are {p} and {q}: {_f(_over(top, f'{p} {DOT} {q}'))}."}
+
+
+def _lin_limits(rng: Rng) -> Made:
+    p, q, which = rng.int(2, 12), rng.int(2, 12), rng.int(0, 3)
+    if p == q:
+        q += 1
+    big, small = max(p, q), min(p, q)
+    ask, right, why = (
+        ("What's the largest value that their dot product can have?", p * q, f"It's largest if both point in the same direction: {_f(f'{p} {DOT} {q}')}."),
+        ("What's the smallest value that their dot product can have?", -p * q, "It's smallest if they point in opposite directions. Then the cosine is -1."),
+        ("How long can their sum be at most?", p + q, f"It's longest if both point in the same direction: {_f(f'{p} + {q}')}."),
+        ("How long is their sum at least?", big - small, f"It's shortest if they point in opposite directions: {_f(f'{big} - {small}')}."),
+    )[which]
+    return _length(f"Two vectors have the lengths {p} and {q}. {ask}", right, _without((p * q, -p * q, p + q, big - small, 0), right), why)
+
+
+def _lin_sphere(rng: Rng) -> Made:
+    a, b, c, size = rng.pick(((1, 2, 2, 3), (2, 3, 6, 7), (1, 4, 8, 9), (4, 4, 7, 9), (2, 6, 9, 11), (2, 1, 2, 3), (6, 2, 3, 7), (8, 1, 4, 9)))
+    r = rng.int(2, 9)
+    why = f"It's the dot product of {_f(_places([a, b, c]))}, with the length {size}, and a vector of the length {r}. So it's at most {_f(f'{size} {DOT} {r}')}."
+    return _length(f"A point lies on the sphere {_f(f'x^2 + y^2 + z^2 = {r * r}')}. How large can {_f(f'{_in_front(a)}x + {_in_front(b)}y + {_in_front(c)}z')} get?", size * r, _without(((a + b + c) * r, size * r * r, size, size * size * r, a + b + c), size * r), why)
+
+
+def _lin_part(rng: Rng) -> Made:
+    d = rng.pick((2, 3, 4, 5))
+    n = rng.int(1, d - 1)
+    a, step = _some_row(rng, 2, 7), _some_row(rng, 2, 4)
+    b, right = _mixed(1, a, d, step), _mixed(1, a, n, step)
+    way = [d * p for p in step]
+    why = f"The whole way is {_f(_places(way))}, so go {_f(_places([n * p for p in step]))} from the start."
+    return _vector(f"You go from {_f(_places(a))} to {_f(_places(b))} in a straight line. Where are you after {_f(_over(n, d))} of the way?", right, _without_rows([[n * p for p in step], _mixed(1, b, -n, step), _mixed(1, a, 1, way), _mixed(1, a, -n, step)], right), why)
+
+
+def _lin_center(rng: Rng) -> Made:
+    a, b, m = _some_row(rng, 2, 7), _some_row(rng, 2, 7), _some_row(rng, 2, 5)
+    c = [3 * p - q - r for p, q, r in zip(m, a, b)]
+    total = [3 * p for p in m]
+    return _vector(f"Where's the balance point of the triangle with the corners {_f(_places(a))}, {_f(_places(b))} and {_f(_places(c))}?", m, _without_rows([total, _mixed(1, a, 1, b), _mixed(1, b, 1, c), c], m), f"Add all three corners, and take a third of {_f(_places(total))}.")
+
+
+def _lin_curve(rng: Rng) -> Made:
+    a, b = [rng.int(-4, 4), rng.int(-4, 4)], [rng.int(-6, 6), rng.int(-6, 6)]
+    right = [rng.int(-4, 4), rng.int(-4, 4)]
+    c = [4 * m - p - 2 * q for m, p, q in zip(right, a, b)]
+    why = f"There, the weights are {_f(_frac(1, 4))}, {_f(_frac(1, 2))} and {_f(_frac(1, 4))}. So add {_f(_places(a))}, {_f(_places([2 * q for q in b]))} and {_f(_places(c))}, and divide by 4."
+    return _vector(f"A Bézier curve has the points {_f(f'A = {_places(a)}')}, {_f(f'B = {_places(b)}')} and {_f(f'C = {_places(c)}')}. Where is it at {_f(f't = {_frac(1, 2)}')}?", right, _without_rows([b, _mixed(1, a, 1, c), [4 * m for m in right], [-m for m in right]], right), why)
+
+
+def _lin_flow(rng: Rng) -> Made:
+    a, b = 5 * rng.int(6, 60), 5 * rng.int(6, 60)
+    c = 5 * rng.int(1, (a + b) // 5 - 1)
+    right = a + b - c
+    why = f"What comes in goes out: {_f(f'{a} + {b} - {c} = {right}')}."
+    return _length(f"At a crossing, {a} and {b} cars per hour come in. There are two ways out, and {c} cars take the first one. How many take the second one?", right, _without((a + b + c, abs(a - b) + c, a + b, abs(a + c - b), c), right), why)
+
+
+def _lin_family(rng: Rng) -> Made:
+    one, move, t = _some_row(rng, 3, 6), _some_row(rng, 3, 4), rng.pick((-3, -2, 2, 3, 4))
+    right = _mixed(1, one, t, move)
+    why = f"Put the number in for {_f('t')}: {_f(f'{_places(one)} {_plus(t, _places(move))} = {_places(right)}')}."
+    return _vector(f"All solutions of a system are {_f(f'{_places(one)} + t {DOT} {_places(move)}')}. Which one belongs to {_f(f't = {t}')}?", right, _without_rows([_mixed(1, one, 1, move), _mixed(t, one, 1, move), _mixed(1, one, -t, move), _mixed(0, one, t, move)], right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -6423,6 +6716,32 @@ KINDS: dict[str, Kind] = {
     "cor-free": Kind("connections", "Luck and forecasts", "entry", _cor_free),
     "cor-error": Kind("connections", "Luck and forecasts", "intermediate", _cor_error),
     "cor-net": Kind("connections", "Luck and forecasts", "entry", _cor_net),
+    "lin-mix": Kind("vector-combinations", "Add and stretch", "entry", _lin_mix),
+    "lin-solve": Kind("vector-combinations", "Add and stretch", "intermediate", _lin_solve),
+    "lin-way": Kind("vector-combinations", "Add and stretch", "entry", _lin_way),
+    "lin-parallel": Kind("vector-combinations", "Add and stretch", "entry", _lin_parallel),
+    "lin-mean": Kind("vector-combinations", "Add and stretch", "entry", _lin_mean),
+    "lin-weights": Kind("vector-combinations", "Weights", "intermediate", _lin_weights),
+    "lin-stairs": Kind("vector-combinations", "Weights", "intermediate", _lin_stairs),
+    "lin-packs": Kind("vector-combinations", "Weights", "entry", _lin_packs),
+    "lin-react": Kind("vector-combinations", "Weights", "intermediate", _lin_react),
+    "lin-relation": Kind("vector-combinations", "Weights", "advanced", _lin_relation),
+    "lin-dimension": Kind("vector-combinations", "Span and independence", "intermediate", _lin_dimension),
+    "lin-inside": Kind("vector-combinations", "Span and independence", "intermediate", _lin_inside),
+    "lin-free": Kind("vector-combinations", "Span and independence", "entry", _lin_free),
+    "lin-most": Kind("vector-combinations", "Span and independence", "entry", _lin_most),
+    "lin-norm": Kind("vector-combinations", "Length and direction", "entry", _lin_norm),
+    "lin-distance": Kind("vector-combinations", "Length and direction", "intermediate", _lin_distance),
+    "lin-dot": Kind("vector-combinations", "Length and direction", "entry", _lin_dot),
+    "lin-perpendicular": Kind("vector-combinations", "Length and direction", "intermediate", _lin_perpendicular),
+    "lin-cosine": Kind("vector-combinations", "Length and direction", "intermediate", _lin_cosine),
+    "lin-limits": Kind("vector-combinations", "Length and direction", "entry", _lin_limits),
+    "lin-sphere": Kind("vector-combinations", "Length and direction", "intermediate", _lin_sphere),
+    "lin-part": Kind("vector-combinations", "Points and flows", "intermediate", _lin_part),
+    "lin-center": Kind("vector-combinations", "Points and flows", "entry", _lin_center),
+    "lin-curve": Kind("vector-combinations", "Points and flows", "intermediate", _lin_curve),
+    "lin-flow": Kind("vector-combinations", "Points and flows", "entry", _lin_flow),
+    "lin-family": Kind("vector-combinations", "Points and flows", "entry", _lin_family),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

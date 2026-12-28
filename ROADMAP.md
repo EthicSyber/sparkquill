@@ -331,7 +331,12 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Statistics and probability, unit 5: tests** (v2.59.0): 16 lessons, from a lady tasting tea to choosing the right test, a deck with typed answers, endless practice, the chi-squared curve in graphs, and eleven new math tools
 - ✅ **Statistics and probability, unit 6: connections** (v2.60.0): 16 lessons, from the first scatter plot to forecasts and causes, a deck with typed answers, endless practice, clouds of points with their best line in graphs, and ten new math tools. The track is complete
 - ⬜ **Calculus with several variables**
-- ⬜ **Linear algebra, discrete math and number theory**
+- ✅ **Linear algebra, unit 1: vectors and their combinations** (v2.61.0): 16 lessons, from a list with a meaning to all solutions of a system, a deck with typed answers, endless practice, the grid of two arrows in graphs, and five new math tools
+- ⬜ **Linear algebra, unit 2**: matrices as machines
+- ⬜ **Linear algebra, unit 3**: spaces and bases
+- ⬜ **Linear algebra, unit 4**: lengths and right angles
+- ⬜ **Linear algebra, unit 5**: eigenvalues, and what they're good for
+- ⬜ **Discrete math and number theory**
 - ⬜ **Beyond**: real analysis, abstract algebra, topology and numerical methods
 - 💭 A site of its own for mathematics, built on SparkQuill
 

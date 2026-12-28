@@ -33,6 +33,7 @@ from . import matrix as mx
 from . import numbers as nt
 from . import series as se
 from . import space as sp
+from . import spans as sn
 from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
@@ -1854,7 +1855,20 @@ def t_apart(e):
 
 
 def t_rank(m):
-    return len(mx.rref(m)[1])
+    return Answer(*sn.rank(m))
+
+
+def _several(vs) -> list:
+    """Vectors one after the other, or in one more pair of brackets."""
+    return vs[0] if len(vs) == 1 and isinstance(vs[0], list) and vs[0] and isinstance(vs[0][0], list) else list(vs)
+
+
+def t_relation(*vs):
+    return Answer(*sn.relation(_several(vs)))
+
+
+def t_independent(*vs):
+    return Answer(*sn.independent(_several(vs)))
 
 
 def t_nullspace(m):
@@ -2543,11 +2557,16 @@ TOOLS = (
     _t(5, "charpoly(matrix)", "The characteristic polynomial.", "charpoly([[2, 1], [1, 2]])", t_charpoly, 1),
     _t(5, "trace(matrix)", "The diagonal added up.", "trace([[1, 2], [3, 4]])", t_trace, 1),
     _t(5, "identity(size)", "The identity matrix.", "identity(3)", t_identity, 1),
+    _t(5, "combine(numbers, vectors)", "A mix of vectors: each one times its number, and then all added.", "combine([2, -1], [[1, 2], [3, 0]])", lambda c, vs: Answer(*sn.combine(c, vs)), 2),
+    _t(5, "weights(goal, vectors)", "The numbers that mix the goal from the vectors, if there are any.", "weights([7, 4], [[1, 2], [3, 0]])", lambda goal, vs: Answer(*sn.weights(goal, vs)), 2),
+    _t(5, "independent(vector, ...)", "Whether each vector brings in something new.", "independent([1, 2, 3], [4, 5, 6], [7, 8, 9])", t_independent, 1, 11),
+    _t(5, "relation(vector, ...)", "Numbers that mix the zero vector, if the vectors depend on each other.", "relation([1, 2, 3], [4, 5, 6], [7, 8, 9])", t_relation, 1, 11),
     _t(5, "dot(a, b)", "The dot product.", "dot([1, 2, 3], [4, 5, 6])", t_dot, 2),
     _t(5, "cross(a, b)", "The cross product.", "cross([1, 0, 0], [0, 1, 0])", t_cross, 2),
     _t(5, "norm(vector)", "The length of a vector.", "norm([3, 4])", t_norm, 1),
     _t(5, "unit(vector)", "The same direction with length 1.", "unit([3, 4])", t_unit, 1),
     _t(5, "angle(a, b)", "The angle between two vectors, in radians.", "angle([1, 0], [1, 1])", t_angle, 2),
+    _t(5, "cosine(a, b)", "How alike two directions are, from -1 to 1, in any number of dimensions.", "cosine([1, 2, 3, 4], [2, 4, 6, 9])", lambda a, b: Answer(*sn.alike(a, b)), 2),
     _t(5, "proj(a, b)", "The part of a that points along b.", "proj([3, 4], [1, 0])", t_proj, 2),
     _t(5, "orthonormal(vectors)", "Perpendicular unit vectors that span the same space.", "orthonormal([[1, 1], [1, 0]])", t_orthonormal, 1),
     _t(6, "summary(values)", "Everything about a list on one page.", "summary(4, 8, 15, 16, 23, 42)", _listed(da.summary), 1, 200),

@@ -7722,6 +7722,361 @@ function corGrowth(rng) {
   return whole('You fitted growth by a factor. What does the curve predict?', said(`\\hat{y} = ${a} ${DOT} ${b}^x`, `x = ${x}`), right, near, why);
 }
 
+/** A vector with any number of components: `(1, -2, 3)`. */
+const vecOf = (v) => `(${v.join(', ')})`;
+
+/** A question whose answer is a vector. */
+function vector(ask, right, wrong, why) {
+  const [start, end] = [right.slice(0, -1), right.slice(1)];
+  const near = [
+    [...start, right.at(-1) + 1],
+    [right[0] + 1, ...end],
+    [...start, right.at(-1) + 2],
+    [right[0] - 1, ...end],
+  ];
+  const tex = (v) => f(vecOf(v));
+  const prompt = `${ask} Answer as ${vecOf([...'abcd'].slice(0, right.length))}.`;
+  return { prompt, right: tex(right), accept: [vecOf(right)], match: 'math', wrong: wrong.map(tex), more: near.map(tex), why };
+}
+
+const someRow = (rng, size, most) => Array.from({ length: size }, () => nonzero(rng, -most, most));
+const mixed = (c, u, d, v) => u.map((p, i) => c * p + d * v[i]);
+const times = (k, v) => v.map((p) => k * p);
+const sameRow = (a, b) => vecOf(a) === vecOf(b);
+/** The different vectors that aren't the right one. */
+const withoutRows = (rows, right) => rows.filter((r, i) => !sameRow(r, right) && !rows.slice(0, i).some((q) => sameRow(q, r)));
+/** A part further along in a mix: `+ 3 \cdot (1, 2)` or `- (1, 2)`. */
+const plusPart = (k, tex) => `${k < 0 ? '-' : '+'} ${abs(k) === 1 ? '' : `${abs(k)} ${DOT} `}${tex}`;
+
+function linMix(rng) {
+  const [u, v, c, d] = [someRow(rng, 3, 6), someRow(rng, 3, 6), rng.int(2, 5), nonzero(rng, -4, 4)];
+  const why = `Stretch both, and add place by place: ${f(`${vecOf(times(c, u))} + ${vecOf(times(d, v))}`)}.`;
+  const near = [mixed(c, u, -d, v), mixed(c, u, 1, v), mixed(c, u, c, v)];
+  return vector(`What is ${f(`${c} ${DOT} ${vecOf(u)} ${plusPart(d, vecOf(v))}`)}?`, mixed(c, u, d, v), near, why);
+}
+
+function linSolve(rng) {
+  const [x, u, k] = [someRow(rng, 2, 6), someRow(rng, 2, 9), rng.int(2, 6)];
+  const goal = mixed(k, x, 1, u);
+  const left = times(k, x);
+  const why = `Take ${f(vecOf(u))} away on both sides: ${f(`${k}\\vec{x} = ${vecOf(left)}`)}. Then divide by ${k}.`;
+  const near = [left, mixed(1, goal, -1, u), times(-1, x), mixed(1, x, 1, u)];
+  return vector(`Solve ${f(`${k}\\vec{x} + ${vecOf(u)} = ${vecOf(goal)}`)}.`, x, near, why);
+}
+
+function linWay(rng) {
+  const [a, b] = [someRow(rng, 3, 9), someRow(rng, 3, 9)];
+  const steps = a.map((p, i) => `${b[i]} - ${inBrackets(p)} = ${b[i] - p}`).join(', \\; ');
+  const near = [mixed(1, a, -1, b), mixed(1, a, 1, b), b];
+  return vector(`Which vector leads from ${f(vecOf(a))} to ${f(vecOf(b))}?`, mixed(1, b, -1, a), near, `The end minus the start: ${f(steps)}.`);
+}
+
+function linParallel(rng) {
+  const [u, c] = [someRow(rng, 3, 7), rng.pick([-4, -3, -2, 2, 3, 4, 5])];
+  const [a, b, right] = times(c, u);
+  const why = `Everything has to be multiplied by the same number. From ${u[0]} to ${a}, that's ${c}, so ${f(`k = ${c} ${DOT} ${inBrackets(u[2])} = ${right}`)}.`;
+  const near = without([-right, u[2], u[2] + a - u[0], 2 * right, c], right);
+  return length(`For which ${f('k')} is ${f(`(${a}, ${b}, k)`)} parallel to ${f(vecOf(u))}?`, right, near, why);
+}
+
+function linMean(rng) {
+  const [u, half] = [someRow(rng, 3, 9), someRow(rng, 3, 6)];
+  const v = mixed(1, u, 2, half);
+  const total = mixed(1, u, 1, v);
+  const why = `Add both, and take half of ${f(vecOf(total))}.`;
+  return vector(`What's the mean of ${f(vecOf(u))} and ${f(vecOf(v))}?`, mixed(1, u, 1, half), [total, half, times(2, half), v], why);
+}
+
+function linWeights(rng) {
+  const [u, v] = [someRow(rng, 2, 5), someRow(rng, 2, 5)];
+  if (u[0] * v[1] === u[1] * v[0]) v[1] = v[1] > 1 ? v[1] - 1 : v[1] < -1 ? v[1] + 1 : 2 * v[1];
+  const [a, b] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  return findWeights(u, v, a, b, (goal) => {
+    return `Each place gives one equation. Check it: ${f(`${a} ${DOT} ${vecOf(u)} ${plusPart(b, vecOf(v))} = ${vecOf(goal)}`)}.`;
+  });
+}
+
+function findWeights(u, v, a, b, why) {
+  const goal = mixed(a, u, b, v);
+  const ask = `Find the weights: ${f(`a ${DOT} ${vecOf(u)} + b ${DOT} ${vecOf(v)} = ${vecOf(goal)}`)}.`;
+  const near = [
+    [b, a],
+    [-a, b],
+    [a, -b],
+    [-a, -b],
+  ];
+  return vector(ask, [a, b], withoutRows(near, [a, b]), why(goal));
+}
+
+function linStairs(rng) {
+  const [p, q, r] = [1, 2, 3].map(() => rng.int(1, 4));
+  const [a, b, c] = someRow(rng, 3, 5);
+  const goal = [a + b * p + c * q, b + c * r, c];
+  const tex = `a ${DOT} (1, 0, 0) + b ${DOT} (${p}, 1, 0) + c ${DOT} (${q}, ${r}, 1) = ${vecOf(goal)}`;
+  const middle = f(`b + ${r} ${DOT} ${inBrackets(c)} = ${goal[1]}`);
+  const why = `Start at the last place: ${f(`c = ${c}`)}. Then the middle one says ${middle}, so ${f(`b = ${b}`)}, and the first one gives ${f('a')}.`;
+  const near = [goal, [c, b, a], [goal[0], b, c], [a, goal[1], c]];
+  return vector(`Find the weights: ${f(tex)}.`, [a, b, c], withoutRows(near, [a, b, c]), why);
+}
+
+/** Two things that you can have several of, and what each of them has two kinds of. */
+const PACKS = [
+  ['oat bars', 'shakes', 'grams of carbohydrates', 'grams of protein'],
+  ['bags', 'boxes', 'large screws', 'small screws'],
+  ['small bouquets', 'large bouquets', 'roses', 'tulips'],
+  ['vans', 'trucks', 'tables', 'chairs'],
+];
+
+function linPacks(rng) {
+  const [one, two, first, second] = rng.pick(PACKS);
+  const [a, b, c, d] = [1, 2, 3, 4].map(() => rng.int(2, 12));
+  const [m, n] = [rng.int(2, 6), rng.int(2, 6)];
+  const right = m * b + n * d;
+  const ask =
+    `There are ${m} ${one} and ${n} ${two}. Each of the ${one} has ${f(vecOf([a, b]))}, and each of the ${two} has ${f(vecOf([c, d]))}. ` +
+    `The places stand for ${first} and ${second}. How many ${second} are there in total?`;
+  const near = without([m * a + n * c, b + d, (m + n) * (b + d), m * c + n * d], right);
+  return length(ask, right, near, `Only the second places count: ${f(`${m} ${DOT} ${b} + ${n} ${DOT} ${d} = ${right}`)}.`);
+}
+
+/** Reactions: what goes in, what comes out, and the smallest whole numbers. */
+// prettier-ignore
+const REACTIONS = [
+  [['H_2', 'O_2'], ['H_2O'], [2, 1, 2]],
+  [['N_2', 'H_2'], ['NH_3'], [1, 3, 2]],
+  [['CH_4', 'O_2'], ['CO_2', 'H_2O'], [1, 2, 1, 2]],
+  [['C_3H_8', 'O_2'], ['CO_2', 'H_2O'], [1, 5, 3, 4]],
+  [['C_2H_6', 'O_2'], ['CO_2', 'H_2O'], [2, 7, 4, 6]],
+  [['Fe', 'O_2'], ['Fe_2O_3'], [4, 3, 2]],
+  [['Al', 'Cl_2'], ['AlCl_3'], [2, 3, 2]],
+  [['C_2H_4', 'O_2'], ['CO_2', 'H_2O'], [1, 3, 2, 2]],
+  [['P', 'O_2'], ['P_2O_5'], [4, 5, 2]],
+  [['Na', 'Cl_2'], ['NaCl'], [2, 1, 2]],
+];
+
+/** A molecule with upright letters. */
+const molecule = (name) => name.replace(/([A-Za-z]+)/g, '\\text{$1}');
+
+function linReact(rng) {
+  const [taken, made, counts] = rng.pick(REACTIONS);
+  const [k, names] = [rng.int(2, 9), [...taken, ...made]];
+  const i = rng.int(0, names.length - 1);
+  const j = (i + rng.int(1, names.length - 1)) % names.length;
+  const right = counts[j] * k;
+  const said = [taken, made].map((side) => side.map(molecule).join(' + ')).join(' \\to ');
+  const parts = names.map((m, n) => `${inFront(counts[n])}${molecule(m)}`);
+  const full = `${parts.slice(0, taken.length).join(' + ')} \\to ${parts.slice(taken.length).join(' + ')}`;
+  const ask = `Balance the reaction. How many ${f(molecule(names[j]))} belong to ${counts[i] * k} ${f(molecule(names[i]))}?`;
+  const near = without([counts[i] * k, counts[j], k, 2 * right, right * counts[i]], right);
+  return whole(ask, said, right, near, `The same atoms on both sides: ${f(full)}. Here, there's ${k} times as much of everything.`);
+}
+
+function linDimension(rng) {
+  const size = rng.int(1, 3);
+  const [u, k, m] = [someRow(rng, 3, 5), rng.pick([-3, -2, 2, 3]), rng.pick([-1, 4, 5])];
+  let [rows, why] = [[u, times(k, u), times(m, u)], `All of them are multiples of ${f(vecOf(u))}, so they span only a line.`];
+  if (size === 2) {
+    const v = [u[0], u[1] + rng.int(1, 4), u[2]];
+    const [c, d] = [rng.int(1, 3), rng.pick([-2, -1, 1, 2])];
+    const w = mixed(c, u, d, v);
+    rows = [u, v, w];
+    why = `The third one is a mix of the others: ${f(`${vecOf(w)} = ${c} ${DOT} ${vecOf(u)} ${plusPart(d, vecOf(v))}`)}. So they span a plane.`;
+  } else if (size === 3) {
+    const [a, b, c] = someRow(rng, 3, 5);
+    rows = [
+      [a, 0, 0],
+      [u[0], b, 0],
+      [u[1], u[2], c],
+    ];
+    why = 'Each of them reaches a place that the ones before it leave at 0, so they span all of space.';
+  }
+  rows = rng.shuffled(rows);
+  const ask = "What's the dimension of the span of these vectors? A line has 1, a plane has 2, and all of space has 3.";
+  const wrong = [0, 1, 2, 3].filter((n) => n !== size).map((n) => f(String(n)));
+  return { prompt: `${ask}\n\n${f(said(...rows.map(vecOf)))}`, right: f(String(size)), accept: [String(size)], match: 'math', wrong, why };
+}
+
+function linInside(rng) {
+  const [p, q, a, b] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), nonzero(rng, -7, 7), nonzero(rng, -7, 7)];
+  const right = a * p + b * q;
+  const sum = f(`k = ${a} ${DOT} ${inBrackets(p)} + ${inBrackets(b)} ${DOT} ${inBrackets(q)} = ${right}`);
+  const ask = `For which ${f('k')} is ${f(`(${a}, ${b}, k)`)} in the span of ${f(`(1, 0, ${p})`)} and ${f(`(0, 1, ${q})`)}?`;
+  const near = without([a * q + b * p, a * p - b * q, p + q, -right, a + b], right);
+  return length(ask, right, near, `The first two places give the weights, ${a} and ${b}. So ${sum}.`);
+}
+
+function linRelation(rng) {
+  const [u, v, a, b] = [someRow(rng, 3, 4), someRow(rng, 3, 4), nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  if (u[0] * v[1] === u[1] * v[0]) v[1] = -v[1];
+  return findWeights(u, v, a, b, (w) => {
+    const check = f(`${a} ${DOT} ${inBrackets(u[2])} + ${inBrackets(b)} ${DOT} ${inBrackets(v[2])} = ${w[2]}`);
+    return `Two of the places give ${f('a')} and ${f('b')}, and the third one is a check: ${check}.`;
+  });
+}
+
+function linFree(rng) {
+  const n = rng.int(4, 12);
+  const r = Math.min(rng.int(1, 9), n - 1);
+  const right = n - r;
+  const why = `Each letter belongs to a column. ${n} columns, less ${r} with a leading number: ${f(`${n} - ${r} = ${right}`)}.`;
+  const ask = `A system has ${n} letters and a solution. After you've eliminated, the number of columns with a leading number is ${r}. How many letters are free?`;
+  return length(ask, right, without([r, n, n + r, 0], right), why);
+}
+
+function linMost(rng) {
+  const [n, d] = [rng.int(2, 12), rng.int(2, 12)];
+  const right = Math.min(n, d);
+  const why = `There can't be more of them than vectors, and not more than places. The smaller number is ${right}.`;
+  const ask = `You get ${n} vectors with ${d} components each, and don't know which ones. At most how many of them can be independent?`;
+  return length(ask, right, without([Math.max(n, d), n + d, abs(n - d), n * d, right - 1], right), why);
+}
+
+/** Four whole numbers whose squares add up to a square, and its root. */
+// prettier-ignore
+const FOURS = [
+  [1, 2, 2, 4, 5], [1, 1, 1, 1, 2], [1, 1, 3, 5, 6], [1, 3, 3, 9, 10], [2, 4, 5, 6, 9], [1, 1, 7, 7, 10], [2, 2, 4, 5, 7], [1, 4, 4, 4, 7],
+  [0, 2, 3, 6, 7], [1, 2, 4, 10, 11], [1, 5, 5, 7, 10], [3, 3, 3, 3, 6], [2, 2, 3, 8, 9], [0, 1, 4, 8, 9], [0, 2, 6, 9, 11],
+];
+
+const sumOf = (v) => v.reduce((a, b) => a + b, 0);
+
+/** A vector with four places and a whole length. */
+function fourPlaces(rng) {
+  const four = rng.pick(FOURS);
+  return [rng.shuffled(four.slice(0, 4)).map((p) => (rng.int(0, 1) || p === 0 ? p : -p)), four[4]];
+}
+
+function linNorm(rng) {
+  const [v, size] = fourPlaces(rng);
+  const sizes = v.map(abs);
+  const near = without([sumOf(sizes), size * size, Math.max(...sizes), abs(sumOf(v))], size);
+  const squares = sizes.map((p) => `${p}^2`).join(' + ');
+  return length(`How long is the vector ${f(vecOf(v))}?`, size, near, f(`${ROOT}{${squares}} = ${ROOT}{${size * size}} = ${size}`));
+}
+
+function linDistance(rng) {
+  const [v, size] = fourPlaces(rng);
+  const a = someRow(rng, 4, 6);
+  const sizes = v.map(abs);
+  const why = `The difference is ${f(vecOf(v))}, and its length is ${f(`${ROOT}{${size * size}} = ${size}`)}.`;
+  const near = without([sumOf(sizes), size * size, Math.max(...sizes), 2 * size], size);
+  return length(`How far apart are ${f(vecOf(a))} and ${f(vecOf(mixed(1, a, 1, v)))}?`, size, near, why);
+}
+
+function linDot(rng) {
+  const [u, v] = [someRow(rng, 4, 7), someRow(rng, 4, 7)];
+  const parts = u.map((p, i) => p * v[i]);
+  const right = sumOf(parts);
+  const near = [sumOf(parts.map(abs)), -right, sumOf(u) + sumOf(v), sumOf(u) * sumOf(v), parts[0] + parts[1] - parts[2] - parts[3]];
+  const why = `Multiply what belongs together, and add: ${f(`${parts.map(inBrackets).join(' + ')} = ${right}`)}.`;
+  return whole('Work out the dot product.', `${vecOf(u)} ${DOT} ${vecOf(v)}`, right, without(near, right), why);
+}
+
+function linPerpendicular(rng) {
+  const [u, v, last, right, other] = [someRow(rng, 2, 6), someRow(rng, 2, 6), rng.pick([-1, 1]), rng.int(-9, 9), rng.pick([-1, 1])];
+  const start = u[0] * v[0] + u[1] * v[1];
+  const third = -other * (start + last * right) || 0;
+  const known = start + third * other;
+  const ask = `For which ${f('k')} are ${f(`(${u[0]}, ${u[1]}, ${third}, k)`)} and ${f(vecOf([...v, other, last]))} perpendicular?`;
+  const why = `The dot product has to be 0. The first three places give ${known}, so ${f(`${known} ${last > 0 ? '+' : '-'} k = 0`)}.`;
+  const near = [-right, known, -known, 0, right + third].map((n) => n || 0);
+  return length(ask, right, without(near, right), why);
+}
+
+function linCosine(rng) {
+  const [u, p] = fourPlaces(rng);
+  let [v, q] = fourPlaces(rng);
+  let top = sumOf(u.map((a, i) => a * v[i]));
+  if (top === 0) [v, q, top] = [u.map((a) => -a || 0), p, -p * p];
+  const right = frac(top, p * q);
+  const near = [frac(-top, p * q), frac(top, p + q), frac(top, p * p * q), frac(p * q, top), frac(top + 1, p * q), frac(top - 1, p * q)];
+  return {
+    prompt: `What's the cosine similarity of these two vectors? Give an exact fraction.\n\n${f(said(vecOf(u), vecOf(v)))}`,
+    right: f(right),
+    accept: [`${top}/${p * q}`],
+    match: 'math',
+    wrong: without(near, right).map(f),
+    why: `The dot product is ${top}, and the lengths are ${p} and ${q}: ${f(over(top, `${p} ${DOT} ${q}`))}.`,
+  };
+}
+
+function linLimits(rng) {
+  const p = rng.int(2, 12);
+  let q = rng.int(2, 12);
+  const which = rng.int(0, 3);
+  if (p === q) q += 1;
+  const [big, small] = [Math.max(p, q), Math.min(p, q)];
+  const [ask, right, why] = [
+    ["What's the largest value that their dot product can have?", p * q, `It's largest if both point in the same direction: ${f(`${p} ${DOT} ${q}`)}.`],
+    ["What's the smallest value that their dot product can have?", -p * q, "It's smallest if they point in opposite directions. Then the cosine is -1."],
+    ['How long can their sum be at most?', p + q, `It's longest if both point in the same direction: ${f(`${p} + ${q}`)}.`],
+    ['How long is their sum at least?', big - small, `It's shortest if they point in opposite directions: ${f(`${big} - ${small}`)}.`],
+  ][which];
+  const near = without([p * q, -p * q, p + q, big - small, 0], right);
+  return length(`Two vectors have the lengths ${p} and ${q}. ${ask}`, right, near, why);
+}
+
+/** Three whole numbers with a whole length. */
+// prettier-ignore
+const TRIOS = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [2, 1, 2, 3], [6, 2, 3, 7], [8, 1, 4, 9]];
+
+function linSphere(rng) {
+  const [a, b, c, size] = rng.pick(TRIOS);
+  const r = rng.int(2, 9);
+  const right = size * r;
+  const why = `It's the dot product of ${f(vecOf([a, b, c]))}, with the length ${size}, and a vector of the length ${r}. So it's at most ${f(`${size} ${DOT} ${r}`)}.`;
+  const what = f(`${inFront(a)}x + ${inFront(b)}y + ${inFront(c)}z`);
+  const near = without([(a + b + c) * r, right * r, size, size * right, a + b + c], right);
+  return length(`A point lies on the sphere ${f(`x^2 + y^2 + z^2 = ${r * r}`)}. How large can ${what} get?`, right, near, why);
+}
+
+function linPart(rng) {
+  const d = rng.pick([2, 3, 4, 5]);
+  const n = rng.int(1, d - 1);
+  const [a, step] = [someRow(rng, 2, 7), someRow(rng, 2, 4)];
+  const [b, right, gone] = [mixed(1, a, d, step), mixed(1, a, n, step), times(n, step)];
+  const why = `The whole way is ${f(vecOf(times(d, step)))}, so go ${f(vecOf(gone))} from the start.`;
+  const ask = `You go from ${f(vecOf(a))} to ${f(vecOf(b))} in a straight line. Where are you after ${f(over(n, d))} of the way?`;
+  return vector(ask, right, withoutRows([gone, mixed(1, b, -n, step), b, mixed(1, a, -n, step)], right), why);
+}
+
+function linCenter(rng) {
+  const [a, b, m] = [someRow(rng, 2, 7), someRow(rng, 2, 7), someRow(rng, 2, 5)];
+  const c = m.map((p, i) => 3 * p - a[i] - b[i]);
+  const all = times(3, m);
+  const ask = `Where's the balance point of the triangle with the corners ${f(vecOf(a))}, ${f(vecOf(b))} and ${f(vecOf(c))}?`;
+  const near = withoutRows([all, mixed(1, a, 1, b), mixed(1, b, 1, c), c], m);
+  return vector(ask, m, near, `Add all three corners, and take a third of ${f(vecOf(all))}.`);
+}
+
+function linCurve(rng) {
+  const two = (most) => [rng.int(-most, most), rng.int(-most, most)];
+  const [a, b, right] = [two(4), two(6), two(4)];
+  const c = right.map((m, i) => 4 * m - a[i] - 2 * b[i]);
+  const [quarter, half] = [f(frac(1, 4)), f(frac(1, 2))];
+  const why = `There, the weights are ${quarter}, ${half} and ${quarter}. So add ${f(vecOf(a))}, ${f(vecOf(times(2, b)))} and ${f(vecOf(c))}, and divide by 4.`;
+  const ask = `A Bézier curve has the points ${f(`A = ${vecOf(a)}`)}, ${f(`B = ${vecOf(b)}`)} and ${f(`C = ${vecOf(c)}`)}. Where is it at ${f(`t = ${frac(1, 2)}`)}?`;
+  return vector(ask, right, withoutRows([b, mixed(1, a, 1, c), times(4, right), right.map((m) => -m || 0)], right), why);
+}
+
+function linFlow(rng) {
+  const [a, b] = [5 * rng.int(6, 60), 5 * rng.int(6, 60)];
+  const c = 5 * rng.int(1, (a + b) / 5 - 1);
+  const right = a + b - c;
+  const ask = `At a crossing, ${a} and ${b} cars per hour come in. There are two ways out, and ${c} cars take the first one. How many take the second one?`;
+  const near = without([a + b + c, abs(a - b) + c, a + b, abs(a + c - b), c], right);
+  return length(ask, right, near, `What comes in goes out: ${f(`${a} + ${b} - ${c} = ${right}`)}.`);
+}
+
+function linFamily(rng) {
+  const [one, move, t] = [someRow(rng, 3, 6), someRow(rng, 3, 4), rng.pick([-3, -2, 2, 3, 4])];
+  const right = mixed(1, one, t, move);
+  const why = `Put the number in for ${f('t')}: ${f(`${vecOf(one)} ${plusPart(t, vecOf(move))} = ${vecOf(right)}`)}.`;
+  const ask = `All solutions of a system are ${f(`${vecOf(one)} + t ${DOT} ${vecOf(move)}`)}. Which one belongs to ${f(`t = ${t}`)}?`;
+  const near = [mixed(1, one, 1, move), mixed(t, one, 1, move), mixed(1, one, -t, move), times(t, move)];
+  return vector(ask, right, withoutRows(near, right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -8494,6 +8849,32 @@ export const KINDS = Object.freeze({
   'cor-free': kind('connections', 'Luck and forecasts', 'entry', corFree),
   'cor-error': kind('connections', 'Luck and forecasts', 'intermediate', corError),
   'cor-net': kind('connections', 'Luck and forecasts', 'entry', corNet),
+  'lin-mix': kind('vector-combinations', 'Add and stretch', 'entry', linMix),
+  'lin-solve': kind('vector-combinations', 'Add and stretch', 'intermediate', linSolve),
+  'lin-way': kind('vector-combinations', 'Add and stretch', 'entry', linWay),
+  'lin-parallel': kind('vector-combinations', 'Add and stretch', 'entry', linParallel),
+  'lin-mean': kind('vector-combinations', 'Add and stretch', 'entry', linMean),
+  'lin-weights': kind('vector-combinations', 'Weights', 'intermediate', linWeights),
+  'lin-stairs': kind('vector-combinations', 'Weights', 'intermediate', linStairs),
+  'lin-packs': kind('vector-combinations', 'Weights', 'entry', linPacks),
+  'lin-react': kind('vector-combinations', 'Weights', 'intermediate', linReact),
+  'lin-relation': kind('vector-combinations', 'Weights', 'advanced', linRelation),
+  'lin-dimension': kind('vector-combinations', 'Span and independence', 'intermediate', linDimension),
+  'lin-inside': kind('vector-combinations', 'Span and independence', 'intermediate', linInside),
+  'lin-free': kind('vector-combinations', 'Span and independence', 'entry', linFree),
+  'lin-most': kind('vector-combinations', 'Span and independence', 'entry', linMost),
+  'lin-norm': kind('vector-combinations', 'Length and direction', 'entry', linNorm),
+  'lin-distance': kind('vector-combinations', 'Length and direction', 'intermediate', linDistance),
+  'lin-dot': kind('vector-combinations', 'Length and direction', 'entry', linDot),
+  'lin-perpendicular': kind('vector-combinations', 'Length and direction', 'intermediate', linPerpendicular),
+  'lin-cosine': kind('vector-combinations', 'Length and direction', 'intermediate', linCosine),
+  'lin-limits': kind('vector-combinations', 'Length and direction', 'entry', linLimits),
+  'lin-sphere': kind('vector-combinations', 'Length and direction', 'intermediate', linSphere),
+  'lin-part': kind('vector-combinations', 'Points and flows', 'intermediate', linPart),
+  'lin-center': kind('vector-combinations', 'Points and flows', 'entry', linCenter),
+  'lin-curve': kind('vector-combinations', 'Points and flows', 'intermediate', linCurve),
+  'lin-flow': kind('vector-combinations', 'Points and flows', 'entry', linFlow),
+  'lin-family': kind('vector-combinations', 'Points and flows', 'entry', linFamily),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

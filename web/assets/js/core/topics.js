@@ -80,4 +80,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless connections',
     about: 'Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.',
   },
+  {
+    id: 'vector-combinations',
+    title: 'Endless vector combinations',
+    about: 'Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.',
+  },
 ]);

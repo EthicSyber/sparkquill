@@ -8,7 +8,7 @@ import { factorPoly, numberTree, polyOf, simplify, solve } from './algebra.js';
 import { Expr, HALF, MINUS, ONE, ZERO, add, decimal, evalf, expand, fn, fromTree, has, isZero, letters, mul, neg, num, power, sub,
   sym } from './expr.js';
 
-const MAX_SIZE = 12;
+export const MAX_SIZE = 12;
 
 export function check(m, square = false) {
   if (!Array.isArray(m) || !m.length || !m.every((r) => Array.isArray(r) && r.length)) {

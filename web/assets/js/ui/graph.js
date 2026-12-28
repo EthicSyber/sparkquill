@@ -21,6 +21,8 @@ const LINE_UNIT = 55;
 const DOT = 5.5;
 /** Far outside every drawing, and still a number that browsers can draw. */
 const FAR = 5000;
+/** More lines than this of one grid would only be a gray patch. */
+const MAX_LATTICE = 120;
 const SERIES = 5;
 
 let made = 0;
@@ -545,6 +547,32 @@ class Drawing {
     if (!allFinite(...points)) return;
     this.between(item, points);
     this.stroke(item, arrowHead(this.scale, ...points));
+  }
+
+  /** The grid that two arrows make: a line through every place that whole numbers of them reach. */
+  lattice(item) {
+    const [u, v] = item.points.map((p) => this.of(p));
+    if (!allFinite(u, v)) return;
+    const { scale } = this;
+    const area = u[0] * v[1] - u[1] * v[0];
+    if (Math.abs(area) < 1e-9) {
+      const along = Math.hypot(...u) > 1e-9 ? u : v;
+      if (Math.hypot(...along) > 1e-9) this.stroke(item, path(scale, stretch(scale, [0, 0], along)), 'graph__lattice');
+      return;
+    }
+    const corners = scale.x.flatMap((x) => scale.y.map((y) => [x, y]));
+    // how often u and v are needed for each corner says which lines can be seen
+    const lines = (step, along, needed) => {
+      const [low, high] = [Math.ceil(Math.min(...needed)), Math.floor(Math.max(...needed))];
+      if (high - low > MAX_LATTICE) return '';
+      return Array.from({ length: high - low + 1 }, (_, k) => {
+        const from = step.map((c) => c * (low + k));
+        return path(scale, stretch(scale, from, [from[0] + along[0], from[1] + along[1]]));
+      }).join('');
+    };
+    const ofU = corners.map(([x, y]) => (x * v[1] - y * v[0]) / area);
+    const ofV = corners.map(([x, y]) => (u[0] * y - u[1] * x) / area);
+    this.stroke(item, lines(u, v, ofU) + lines(v, u, ofV), 'graph__lattice');
   }
 
   polygon(item) {

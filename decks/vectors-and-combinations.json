@@ -1,0 +1,860 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "vectors-and-combinations",
+  "title": "Vectors and combinations",
+  "description": "Add, stretch and mix: lists of numbers, arrows, linear combinations, what they can reach, independence, chemical reactions, lengths, directions, limits, and points between points. You type every answer, and it's compared as math.",
+  "tags": [
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "list-photo",
+      "type": "command",
+      "prompt": "A photo is 20 dots wide and 50 dots high, and each dot has three numbers for its color. Which dimension does the vector of the photo have?",
+      "accept": [
+        "3000"
+      ],
+      "match": "math",
+      "category": "Lists with a meaning",
+      "difficulty": "entry",
+      "explanation": "$`20 \\cdot 50 \\cdot 3`$"
+    },
+    {
+      "id": "list-equal",
+      "type": "command",
+      "prompt": "$`(4, 2x, 7) = (4, 10, 7)`$. What's $`x`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Lists with a meaning",
+      "difficulty": "entry",
+      "explanation": "The places have to be equal one by one: $`2x = 10`$"
+    },
+    {
+      "id": "list-two",
+      "type": "command",
+      "prompt": "$`(t^2, t + 1) = (16, -3)`$. What's $`t`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Lists with a meaning",
+      "difficulty": "intermediate",
+      "explanation": "4 fits only the first place, and $`-4`$ fits both."
+    },
+    {
+      "id": "list-order",
+      "type": "command",
+      "prompt": "A vector lists (apples, pears, plums). You buy 6 plums and 2 apples. Write the vector.",
+      "accept": [
+        "(2, 0, 6)"
+      ],
+      "match": "math",
+      "category": "Lists with a meaning",
+      "difficulty": "entry",
+      "explanation": "The order is fixed, and there are no pears."
+    },
+    {
+      "id": "add-sum",
+      "type": "command",
+      "prompt": "$`(3, -1, 4) + (2, 6, -9)`$",
+      "accept": [
+        "(5, 5, -5)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "entry",
+      "explanation": "Place by place."
+    },
+    {
+      "id": "add-less",
+      "type": "command",
+      "prompt": "$`(1, 0, 5, 2) - (4, -3, 5, 0)`$",
+      "accept": [
+        "(-3, 3, 0, 2)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "entry",
+      "explanation": "Place by place: $`0 - (-3) = 3`$"
+    },
+    {
+      "id": "add-stretch",
+      "type": "command",
+      "prompt": "$`-2 \\cdot (3, 0, -5)`$",
+      "accept": [
+        "(-6, 0, 10)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "entry",
+      "explanation": "Every place gets multiplied."
+    },
+    {
+      "id": "add-mean",
+      "type": "command",
+      "prompt": "What's the mean of $`(1, 5, 0)`$, $`(4, 1, 3)`$ and $`(1, 3, 9)`$?",
+      "accept": [
+        "(2, 3, 4)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "intermediate",
+      "explanation": "The sum is $`(6, 9, 12)`$, and a third of it is the mean."
+    },
+    {
+      "id": "add-solve",
+      "type": "command",
+      "prompt": "$`4\\vec{x} + (3, -2) = (11, 10)`$. What's $`\\vec{x}`$?",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\vec{x} = (8, 12)`$"
+    },
+    {
+      "id": "add-recipe",
+      "type": "command",
+      "prompt": "A recipe for 4 people is $`(300, 2, 10)`$. Write the one for 6 people.",
+      "accept": [
+        "(450, 3, 15)"
+      ],
+      "match": "math",
+      "category": "Add and stretch",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6}{4} = 1.5`$, so everything gets multiplied by 1.5."
+    },
+    {
+      "id": "arrow-way",
+      "type": "command",
+      "prompt": "Which vector leads from $`(5, -2)`$ to $`(1, 6)`$?",
+      "accept": [
+        "(-4, 8)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "The end minus the start."
+    },
+    {
+      "id": "arrow-start",
+      "type": "command",
+      "prompt": "You went $`(3, -4, 1)`$ and ended at $`(2, 2, 2)`$. Where did you start?",
+      "accept": [
+        "(-1, 6, 1)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "The end minus the move."
+    },
+    {
+      "id": "arrow-corner",
+      "type": "command",
+      "prompt": "Three corners of a parallelogram are $`(1, 1)`$, $`(6, 2)`$ and $`(3, 5)`$. The fourth one lies opposite of $`(1, 1)`$. Where is it?",
+      "accept": [
+        "(8, 6)"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "intermediate",
+      "explanation": "From $`(1, 1)`$, go $`(5, 1)`$ and $`(2, 4)`$."
+    },
+    {
+      "id": "arrow-parallel",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(4, 10)`$ and $`(6, k)`$ parallel?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "From 4 to 6 it's times 1.5, and $`10 \\cdot 1.5 = 15`$."
+    },
+    {
+      "id": "arrow-check",
+      "type": "command",
+      "prompt": "Are $`(2, -3, 4)`$ and $`(-4, 6, -8)`$ parallel? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Arrows",
+      "difficulty": "entry",
+      "explanation": "The second one is $`-2`$ times the first one."
+    },
+    {
+      "id": "mix-two",
+      "type": "command",
+      "prompt": "$`\\vec{u} = (2, 1)`$ and $`\\vec{v} = (-1, 4)`$. What's $`3\\vec{u} + 2\\vec{v}`$?",
+      "accept": [
+        "(4, 11)"
+      ],
+      "match": "math",
+      "category": "Mixes",
+      "difficulty": "entry",
+      "explanation": "$`(6, 3) + (-2, 8)`$"
+    },
+    {
+      "id": "mix-minus",
+      "type": "command",
+      "prompt": "$`\\vec{u} = (2, 1, 0)`$ and $`\\vec{v} = (1, 1, 5)`$. What's $`\\vec{u} - 3\\vec{v}`$?",
+      "accept": [
+        "(-1, -2, -15)"
+      ],
+      "match": "math",
+      "category": "Mixes",
+      "difficulty": "entry",
+      "explanation": "$`(2, 1, 0) - (3, 3, 15)`$"
+    },
+    {
+      "id": "mix-three",
+      "type": "command",
+      "prompt": "$`2 \\cdot (1, 0, 1) - (0, 3, 1) + 4 \\cdot (1, 1, 0)`$",
+      "accept": [
+        "(6, 1, 1)"
+      ],
+      "match": "math",
+      "category": "Mixes",
+      "difficulty": "intermediate",
+      "explanation": "$`(2, 0, 2) - (0, 3, 1) + (4, 4, 0)`$"
+    },
+    {
+      "id": "mix-bars",
+      "type": "command",
+      "prompt": "A bar has 20 g of carbohydrates and 10 g of protein, and a shake has 10 g and 30 g. How many grams of protein do 2 bars and 4 shakes have?",
+      "accept": [
+        "140"
+      ],
+      "match": "math",
+      "category": "Mixes",
+      "difficulty": "entry",
+      "explanation": "Only the second places count: $`2 \\cdot 10 + 4 \\cdot 30`$"
+    },
+    {
+      "id": "mix-unit",
+      "type": "command",
+      "prompt": "$`(8, -3, 5) = a \\cdot (1, 0, 0) + b \\cdot (0, 1, 0) + c \\cdot (0, 0, 1)`$. What's $`b`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Mixes",
+      "difficulty": "entry",
+      "explanation": "The weights of the unit vectors are simply the components."
+    },
+    {
+      "id": "mix-grid",
+      "type": "command",
+      "prompt": "The picture shows the grid of two arrows. Which place do you reach with 2 boxes along u and 1 box back along v?",
+      "accept": [
+        "(5, 0)"
+      ],
+      "match": "math",
+      "graph": "alt: Two arrows, u to (2, 1) and v to (-1, 2), and the tilted grid that they make.\nsize: equal\nx: -6..7\ny: -4..6\nxstep: 1\nystep: 1\nlattice (2, 1) (-1, 2)\nvector (0, 0) (2, 1) \"u\"\nvector (0, 0) (-1, 2) \"v\"",
+      "category": "Mixes",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot (2, 1) - (-1, 2)`$"
+    },
+    {
+      "id": "find-easy",
+      "type": "command",
+      "prompt": "$`a \\cdot (1, 0) + b \\cdot (2, 1) = (7, 3)`$. Write $`(a, b)`$.",
+      "accept": [
+        "(1, 3)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "entry",
+      "explanation": "The second place says $`b = 3`$, so $`a = 7 - 6`$."
+    },
+    {
+      "id": "find-two",
+      "type": "command",
+      "prompt": "$`a \\cdot (2, 1) + b \\cdot (1, 3) = (9, 7)`$. Write $`(a, b)`$.",
+      "accept": [
+        "(4, 1)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "intermediate",
+      "explanation": "$`2a + b = 9`$ and $`a + 3b = 7`$"
+    },
+    {
+      "id": "find-minus",
+      "type": "command",
+      "prompt": "$`a \\cdot (3, 2) + b \\cdot (4, 3) = (2, 1)`$. Write $`(a, b)`$.",
+      "accept": [
+        "(2, -1)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "intermediate",
+      "explanation": "$`3a + 4b = 2`$ and $`2a + 3b = 1`$"
+    },
+    {
+      "id": "find-metal",
+      "type": "command",
+      "prompt": "Metal A is 80% copper and 20% zinc, and metal B is 50% copper and 50% zinc. You want 34 kg of copper and 16 kg of zinc. How many kilograms of each do you need? Write $`(a, b)`$.",
+      "accept": [
+        "(30, 20)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "intermediate",
+      "explanation": "$`0.8a + 0.5b = 34`$ and $`0.2a + 0.5b = 16`$. Subtract them: $`0.6a = 18`$"
+    },
+    {
+      "id": "find-three",
+      "type": "command",
+      "prompt": "$`a \\cdot (1, 1, 0) + b \\cdot (0, 1, 1) + c \\cdot (1, 0, 1) = (3, 5, 6)`$. Write $`(a, b, c)`$.",
+      "accept": [
+        "(1, 4, 2)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "advanced",
+      "explanation": "All three equations together say $`a + b + c = 7`$. Then take each one away from it."
+    },
+    {
+      "id": "find-size",
+      "type": "command",
+      "prompt": "You want to mix a goal with 6 components from 4 vectors. How many equations and how many letters do you get? Write (equations, letters).",
+      "accept": [
+        "(6, 4)"
+      ],
+      "match": "math",
+      "category": "Find the weights",
+      "difficulty": "entry",
+      "explanation": "Each place gives one equation, and each vector one letter."
+    },
+    {
+      "id": "col-arrow",
+      "type": "command",
+      "prompt": "$`3x + 2y = 7`$ and $`x - 5y = 8`$. Which arrow belongs to $`y`$?",
+      "accept": [
+        "(2, -5)"
+      ],
+      "match": "math",
+      "category": "Rows and columns",
+      "difficulty": "entry",
+      "explanation": "Read the numbers in front of $`y`$ from top to bottom."
+    },
+    {
+      "id": "col-goal",
+      "type": "command",
+      "prompt": "$`3x + 2y = 7`$ and $`x - 5y = 8`$. Which place is the goal of the arrows?",
+      "accept": [
+        "(7, 8)"
+      ],
+      "match": "math",
+      "category": "Rows and columns",
+      "difficulty": "entry",
+      "explanation": "The right sides, from top to bottom."
+    },
+    {
+      "id": "col-reach",
+      "type": "command",
+      "prompt": "The arrows are $`(1, 3)`$ and $`(2, 6)`$. For which $`k`$ can they reach $`(5, k)`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Rows and columns",
+      "difficulty": "intermediate",
+      "explanation": "They're parallel, so all their mixes have a second number that's 3 times the first one."
+    },
+    {
+      "id": "col-none",
+      "type": "command",
+      "prompt": "The arrows are $`(1, 3)`$ and $`(2, 6)`$, and the goal is $`(4, 11)`$. How many solutions does the system have?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Rows and columns",
+      "difficulty": "intermediate",
+      "explanation": "$`(4, 11)`$ isn't on the line of the two arrows."
+    },
+    {
+      "id": "span-line",
+      "type": "command",
+      "prompt": "Which dimension does the span of $`(1, -2, 3)`$ and $`(-3, 6, -9)`$ have?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "What you can reach",
+      "difficulty": "entry",
+      "explanation": "The second one is $`-3`$ times the first one, so it's only a line."
+    },
+    {
+      "id": "span-plane",
+      "type": "command",
+      "prompt": "Which dimension does the span of $`(1, 0, 1)`$, $`(0, 1, 1)`$ and $`(1, 2, 3)`$ have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "What you can reach",
+      "difficulty": "intermediate",
+      "explanation": "The third one is the first one plus twice the second one."
+    },
+    {
+      "id": "span-all",
+      "type": "command",
+      "prompt": "Which dimension does the span of $`(1, 0, 1)`$, $`(0, 1, 1)`$ and $`(1, 2, 4)`$ have?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What you can reach",
+      "difficulty": "intermediate",
+      "explanation": "With the weights 1 and 2, the first two give $`(1, 2, 3)`$. So the third one sticks out of their plane."
+    },
+    {
+      "id": "span-in",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(2, 5, k)`$ in the span of $`(1, 0, 4)`$ and $`(0, 1, -1)`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What you can reach",
+      "difficulty": "intermediate",
+      "explanation": "The weights have to be 2 and 5: $`2 \\cdot 4 - 5`$"
+    },
+    {
+      "id": "span-origin",
+      "type": "command",
+      "prompt": "Is $`(0, 0)`$ in the span of $`(5, 2)`$? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "What you can reach",
+      "difficulty": "entry",
+      "explanation": "0 times any vector is the zero vector, so the origin is in every span."
+    },
+    {
+      "id": "span-check",
+      "type": "command",
+      "prompt": "Is $`(4, 1, 6)`$ in the span of $`(1, 1, 2)`$ and $`(1, 0, 1)`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "What you can reach",
+      "difficulty": "intermediate",
+      "explanation": "The second place needs the weight 1, and then the first one needs 3. But that makes $`2 + 3 = 5`$ at the end, and not 6."
+    },
+    {
+      "id": "dep-three",
+      "type": "command",
+      "prompt": "Are $`(1, 7)`$, $`(3, 2)`$ and $`(5, 5)`$ independent? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "One too many",
+      "difficulty": "entry",
+      "explanation": "Three vectors in the plane are always one too many."
+    },
+    {
+      "id": "dep-space",
+      "type": "command",
+      "prompt": "Are $`(1, 1, 0)`$, $`(0, 1, 1)`$ and $`(1, 0, 1)`$ independent? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "One too many",
+      "difficulty": "intermediate",
+      "explanation": "Only zeros give $`\\vec{0}`$: the places say $`a = -c`$, $`a = -b`$ and $`b = -c`$."
+    },
+    {
+      "id": "dep-k",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(3, k)`$ and $`(9, 12)`$ dependent?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "One too many",
+      "difficulty": "entry",
+      "explanation": "They have to be parallel, and $`(9, 12)`$ is 3 times $`(3, 4)`$."
+    },
+    {
+      "id": "dep-weight",
+      "type": "command",
+      "prompt": "$`2\\vec{u} - \\vec{v} + 5\\vec{w} = \\vec{0}`$. You write $`\\vec{v}`$ as a mix of the other two. Which weight does $`\\vec{w}`$ get?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "One too many",
+      "difficulty": "intermediate",
+      "explanation": "$`\\vec{v} = 2\\vec{u} + 5\\vec{w}`$"
+    },
+    {
+      "id": "dep-relation",
+      "type": "command",
+      "prompt": "$`a \\cdot (1, 2) + b \\cdot (3, 1) + c \\cdot (9, 8) = \\vec{0}`$ with $`c = -1`$. Write $`(a, b, c)`$.",
+      "accept": [
+        "(3, 2, -1)"
+      ],
+      "match": "math",
+      "category": "One too many",
+      "difficulty": "advanced",
+      "explanation": "The first two have to give $`(9, 8)`$: $`a + 3b = 9`$ and $`2a + b = 8`$"
+    },
+    {
+      "id": "dep-most",
+      "type": "command",
+      "prompt": "At most how many independent vectors can there be in $`\\mathbb{R}^{12}`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "One too many",
+      "difficulty": "entry",
+      "explanation": "A table with 12 rows has at most 12 leading numbers."
+    },
+    {
+      "id": "dep-free",
+      "type": "command",
+      "prompt": "You have 9 vectors with 4 components each. At least how many columns have no leading number after you eliminate?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "One too many",
+      "difficulty": "intermediate",
+      "explanation": "At most 4 columns have one, because there are only 4 rows."
+    },
+    {
+      "id": "react-water",
+      "type": "command",
+      "prompt": "Write ethanol, $`\\text{C}_2\\text{H}_6\\text{O}`$, as a vector in the order (carbon, hydrogen, oxygen).",
+      "accept": [
+        "(2, 6, 1)"
+      ],
+      "match": "math",
+      "category": "Reactions",
+      "difficulty": "entry",
+      "explanation": "No small number means one atom."
+    },
+    {
+      "id": "react-sodium",
+      "type": "command",
+      "prompt": "Balance $`\\text{Na} + \\text{Cl}_2 \\to \\text{NaCl}`$ with the smallest whole numbers. Write three numbers, such as (1, 1, 1).",
+      "accept": [
+        "(2, 1, 2)"
+      ],
+      "match": "math",
+      "category": "Reactions",
+      "difficulty": "intermediate",
+      "explanation": "Two chlorine atoms need two sodium atoms."
+    },
+    {
+      "id": "react-acetylene",
+      "type": "command",
+      "prompt": "Balance $`\\text{C}_2\\text{H}_2 + \\text{O}_2 \\to \\text{CO}_2 + \\text{H}_2\\text{O}`$ with the smallest whole numbers. Write four numbers, such as (1, 1, 1, 1).",
+      "accept": [
+        "(2, 5, 4, 2)"
+      ],
+      "match": "math",
+      "category": "Reactions",
+      "difficulty": "advanced",
+      "explanation": "With 1 acetylene, it's 2 carbon dioxide and 1 water, so 5 oxygen atoms and 2.5 molecules. Double everything."
+    },
+    {
+      "id": "react-scale",
+      "type": "command",
+      "prompt": "A balanced reaction has the numbers $`(1, 5, 3, 4)`$. You put 6 of the first molecule in. How many of the last one do you get?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Reactions",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 4`$"
+    },
+    {
+      "id": "long-four",
+      "type": "command",
+      "prompt": "How long is $`(1, 3, 3, 9)`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{1 + 9 + 9 + 81}`$"
+    },
+    {
+      "id": "long-five",
+      "type": "command",
+      "prompt": "How long is $`(2, 2, 2, 2, 3)`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{4 \\cdot 4 + 9}`$"
+    },
+    {
+      "id": "long-far",
+      "type": "command",
+      "prompt": "How far apart are $`(3, 0, 2, 5)`$ and $`(1, 1, 0, 1)`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "entry",
+      "explanation": "The difference is $`(2, -1, 2, 4)`$: $`\\sqrt{4 + 1 + 4 + 16}`$"
+    },
+    {
+      "id": "long-stretch",
+      "type": "command",
+      "prompt": "$`|\\vec{u}| = 7`$. How long is $`-3\\vec{u}`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "entry",
+      "explanation": "A length has no sign: $`3 \\cdot 7`$"
+    },
+    {
+      "id": "long-cube",
+      "type": "command",
+      "prompt": "How long is the diagonal of a cube with the side 2 in 9 dimensions?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{9 \\cdot 2^2}`$"
+    },
+    {
+      "id": "long-unit",
+      "type": "command",
+      "prompt": "Which unit vector has the direction of $`(6, 8)`$?",
+      "accept": [
+        "(3/5, 4/5)"
+      ],
+      "match": "math",
+      "category": "Lengths and distances",
+      "difficulty": "intermediate",
+      "explanation": "The length is 10, so divide both places by 10."
+    },
+    {
+      "id": "dir-dot",
+      "type": "command",
+      "prompt": "$`(1, 4, 0, -2) \\cdot (5, 2, 9, 3)`$",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "entry",
+      "explanation": "$`5 + 8 + 0 - 6`$"
+    },
+    {
+      "id": "dir-bill",
+      "type": "command",
+      "prompt": "You buy $`(2, 5, 1)`$ of three things that cost $`(6, 3, 12)`$ dollars each. What do you pay?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "entry",
+      "explanation": "It's a dot product: $`12 + 15 + 12`$"
+    },
+    {
+      "id": "dir-right",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(2, k, 1)`$ and $`(3, 4, -14)`$ perpendicular?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "intermediate",
+      "explanation": "$`6 + 4k - 14 = 0`$"
+    },
+    {
+      "id": "dir-cos",
+      "type": "command",
+      "prompt": "What's the cosine similarity of $`(1, 2, 2)`$ and $`(2, 2, 1)`$?",
+      "accept": [
+        "8/9"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "intermediate",
+      "explanation": "The dot product is 8, and both are 3 long."
+    },
+    {
+      "id": "dir-same",
+      "type": "command",
+      "prompt": "What's the cosine similarity of $`(1, 5, 2)`$ and $`(3, 15, 6)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "entry",
+      "explanation": "The second one is 3 times the first one, so both have the same direction."
+    },
+    {
+      "id": "dir-angle",
+      "type": "command",
+      "prompt": "How many degrees is the angle between $`(1, 1, 0, 0)`$ and $`(1, 0, 1, 0)`$?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Directions",
+      "difficulty": "advanced",
+      "explanation": "The cosine is $`\\frac{1}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{1}{2}`$."
+    },
+    {
+      "id": "limit-dot",
+      "type": "command",
+      "prompt": "$`|\\vec{u}| = 6`$ and $`|\\vec{v}| = 5`$. What's the smallest value that $`\\vec{u} \\cdot \\vec{v}`$ can have?",
+      "accept": [
+        "-30"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "If they point in opposite directions, it's $`-6 \\cdot 5`$."
+    },
+    {
+      "id": "limit-sum",
+      "type": "command",
+      "prompt": "$`|\\vec{u}| = 6`$ and $`|\\vec{v}| = 5`$. How long is $`\\vec{u} + \\vec{v}`$ at least?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "If they point in opposite directions, only the difference of the lengths is left."
+    },
+    {
+      "id": "limit-circle",
+      "type": "command",
+      "prompt": "A point lies on the circle $`x^2 + y^2 = 1`$. How large can $`8x + 15y`$ get?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "It's a dot product with a vector of the length 1, so it's at most $`\\sqrt{8^2 + 15^2}`$."
+    },
+    {
+      "id": "limit-squares",
+      "type": "command",
+      "prompt": "Five numbers add up to 15. What's the smallest possible sum of their squares?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "advanced",
+      "explanation": "It's smallest if all of them are the same: $`5 \\cdot 3^2`$"
+    },
+    {
+      "id": "part-third",
+      "type": "command",
+      "prompt": "You go from $`(2, 1)`$ to $`(11, 7)`$, but only a third of the way. Where are you?",
+      "accept": [
+        "(5, 3)"
+      ],
+      "match": "math",
+      "category": "Between the points",
+      "difficulty": "entry",
+      "explanation": "The whole way is $`(9, 6)`$, and a third of it is $`(3, 2)`$."
+    },
+    {
+      "id": "part-center",
+      "type": "command",
+      "prompt": "Where's the balance point of the triangle with the corners $`(1, 0)`$, $`(7, 2)`$ and $`(4, 7)`$?",
+      "accept": [
+        "(4, 3)"
+      ],
+      "match": "math",
+      "category": "Between the points",
+      "difficulty": "intermediate",
+      "explanation": "Add the corners and take a third: $`\\frac{1}{3} \\cdot (12, 9)`$"
+    },
+    {
+      "id": "part-rest",
+      "type": "command",
+      "prompt": "A point in a triangle has the weights $`0.25`$ and $`0.6`$ for two of the corners. What's the weight of the third one?",
+      "accept": [
+        "0.15"
+      ],
+      "match": "math",
+      "category": "Between the points",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.25 - 0.6`$"
+    },
+    {
+      "id": "part-curve",
+      "type": "command",
+      "prompt": "Find the point at $`t = \\frac{1}{2}`$ on the Bézier curve for $`A = (0, 2)`$, $`B = (6, 10)`$ and $`C = (4, 2)`$.",
+      "accept": [
+        "(4, 6)"
+      ],
+      "match": "math",
+      "category": "Between the points",
+      "difficulty": "advanced",
+      "explanation": "The weights are $`\\frac{1}{4}`$, $`\\frac{1}{2}`$ and $`\\frac{1}{4}`$: $`(0 + 3 + 1, 0.5 + 5 + 0.5)`$"
+    },
+    {
+      "id": "all-third",
+      "type": "command",
+      "prompt": "All solutions of a system are $`(2, 0, 5) + t \\cdot (1, 3, -1)`$. Which one belongs to $`t = 2`$?",
+      "accept": [
+        "(4, 6, 3)"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "entry",
+      "explanation": "$`(2, 0, 5) + (2, 6, -2)`$"
+    },
+    {
+      "id": "all-zero",
+      "type": "command",
+      "prompt": "Two solutions of a system are $`(6, 1, 4)`$ and $`(2, 2, 1)`$. Subtract the second from the first. Which mix that gives zero do you get?",
+      "accept": [
+        "(4, -1, 3)"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "intermediate",
+      "explanation": "Both hit the same goal, so their difference gives $`\\vec{0}`$."
+    },
+    {
+      "id": "all-corner",
+      "type": "command",
+      "prompt": "At a corner, 120 and 75 cars come in, and 90 and $`x`$ go out. What's $`x`$?",
+      "accept": [
+        "105"
+      ],
+      "match": "math",
+      "category": "All solutions",
+      "difficulty": "entry",
+      "explanation": "What comes in goes out: $`195 - 90`$"
+    }
+  ]
+}

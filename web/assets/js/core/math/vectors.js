@@ -43,12 +43,12 @@ function ordinal(n) {
 const joined = (kind, trees) => (trees.length > 1 ? [kind, ...trees] : trees[0]);
 const isReal = (...vs) => !vs.some((v) => v.some((e) => has(e, '#i')));
 
-function lengthTree(a) {
+export function lengthTree(a) {
   const squares = a.map((v) => ['pow', treeOf(v), ['num', '2']]);
   return ['call', 'sqrt', joined('add', squares)];
 }
 
-function lengthOf(a) {
+export function lengthOf(a) {
   const size = simplify(mx.norm(a));
   if (isZero(size)) throw new MathDomainError(NO_DIRECTION);
   return size;
@@ -67,7 +67,7 @@ export function unit(given) {
   return [a.map((v) => simplify(div(v, size))), isReal(a) ? [first, [`Divide each part by ${say(size)}.`, null]] : [], '', null];
 }
 
-const dotTree = (a, b) =>
+export const dotTree = (a, b) =>
   joined(
     'add',
     a.map((x, i) => ['mul', treeOf(x), treeOf(b[i])]),

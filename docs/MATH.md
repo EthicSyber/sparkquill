@@ -170,6 +170,7 @@ show "Slope" = m
 | `fit (1, 2) (2, 4) A "r"` | The line that fits these points best. With a label, the correlation is shown below the graph |
 | `gaps 2x + 1 to (1, 2) (2, 6) A "sum"` | A stroke from each point straight up or down to the line. With a label, the sum of the squares of these gaps is shown below the graph |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
+| `lattice (2, 1) (-1, 1)` | The grid that two arrows from the origin make, with a line for each whole step. Parallel arrows make a single line. The arrows can be points to drag |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
 | `angle A B C` | The mark of the angle at B: an arc, or a small square for a right angle. `angle 2 A B C` has two arcs |
@@ -233,7 +234,7 @@ The last one lists every tool, by subject:
 - **Numbers and algebra**: fractions, roots, factoring, equations, functions, absolute values, inequalities such as `-3 <= 2x + 1 < 7` and `x < 1 or x > 4`, systems
 - **Geometry and trigonometry**: distances, lines, triangles, polygons, complex numbers
 - **Calculus**: derivatives, integrals, limits, series, differential equations
-- **Linear algebra**: determinants, inverses, eigenvalues, vectors
+- **Linear algebra**: determinants, inverses, eigenvalues, vectors and their mixes
 - **Statistics and probability**: averages, spread, regression, distributions
 - **Number theory, logic, sets and abstract algebra**
 
@@ -295,6 +296,8 @@ A sum without an end can have an exact value: `sum(1/n^2, n, 1, inf)` is `pi^2/6
 `taylor(cos(x), 0, 4)` builds the Taylor polynomial at 0 with the degree 4 from a table of derivatives, and `taylorerror(sin(x), 0, 5, 1)` says how far it is off at 1, and how far it can be. `powerseries(x*e^(-x^2))` writes a function as a sum without an end, and `powerseries(ln(x), 1)` does it around 1.
 
 An equation with `y'` or `y''` in it is a differential equation, and you can simply type it: `y' = 2x*y` gives every solution, with the constant C, and `y' = 2x*y, y(0) = 3` the one through that point. Equations with two derivatives need two facts: `y'' + 4y = 0, y(0) = 1, y'(0) = 2`. You can write `dy/dx` instead of `y'`, and use other letters, as in `P' = 0.4P*(1 - P/500), P(0) = 50`. `issolution(y = 5/x, x*y' + y = 0)` puts a function in and compares both sides. `rests(y' = y*(3 - y))` finds the places where nothing changes, and says which are stable. `euler(y' = x + y, y(0) = 1, 1, 4)` goes to x = 1 in 4 steps and shows the table, and `ode(x + y, (0, 1), 1)` does it with the better method of Runge and Kutta. That works for equations without a formula, too.
+
+`combine([2, -1], [[1, 2], [3, 0]])` mixes vectors: first the numbers, then a list of the vectors. `weights([7, 4], [[1, 2], [3, 0]])` goes the other way and finds the numbers for a goal, or says why there are none. `independent([1, 2, 3], [4, 5, 6], [7, 8, 9])` tests if each vector brings something new, and `relation` finds the numbers that mix the zero vector. `norm`, `dist`, `dot` and `angle` work with any number of components, and `cosine([1, 1, 0], [3, 2, 0])` compares directions. For vectors with two numbers, the math page draws the arrows.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 
