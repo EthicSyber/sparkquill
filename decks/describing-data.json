@@ -1,0 +1,828 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "describing-data",
+  "title": "Describing data",
+  "description": "Shares, means, medians, weights, growth, quartiles, outliers, standard deviation and z-scores. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "share-decimal",
+      "type": "command",
+      "prompt": "18 of 40 people say yes. Which share is that, as a decimal number?",
+      "accept": [
+        "0.45"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{18}{40}`$"
+    },
+    {
+      "id": "share-percent",
+      "type": "command",
+      "prompt": "In a survey, 63 of 300 people have a dog. What percentage is that?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{63}{300} = \\frac{21}{100}`$"
+    },
+    {
+      "id": "share-back",
+      "type": "command",
+      "prompt": "35% of 240 students come by bike. How many are that?",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "entry",
+      "explanation": "$`0.35 \\cdot 240`$"
+    },
+    {
+      "id": "share-whole",
+      "type": "command",
+      "prompt": "12 students in a class wear glasses. That's 40% of the class. How many students are there?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "intermediate",
+      "explanation": "$`12 : 0.4`$"
+    },
+    {
+      "id": "share-points",
+      "type": "command",
+      "prompt": "A share goes up from 25% to 40%. By how many percentage points does it go up?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "entry",
+      "explanation": "Points are the plain difference: $`40 - 25`$"
+    },
+    {
+      "id": "share-growth",
+      "type": "command",
+      "prompt": "A share goes up from 25% to 40%. By how many percent does it grow?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{15}{25} = 0.6`$. The whole is the share before."
+    },
+    {
+      "id": "share-of-share",
+      "type": "command",
+      "prompt": "60% of the members of a club are adults, and 25% of the adults play chess. What percentage of all members are adults who play chess?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "intermediate",
+      "explanation": "$`0.6 \\cdot 0.25 = 0.15`$"
+    },
+    {
+      "id": "group-count",
+      "type": "command",
+      "prompt": "Groups are 10 wide and start at 0: 0 to under 10, 10 to under 20, and so on. How many of the values 4, 9, 10, 13, 18, 20, 21, 35 are in the group from 10 to under 20?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Counting and shares",
+      "difficulty": "entry",
+      "explanation": "10, 13 and 18. The value 20 belongs to the next group."
+    },
+    {
+      "id": "mean-five",
+      "type": "command",
+      "prompt": "What's the mean of 8, 3, 12, 6 and 11?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "entry",
+      "explanation": "$`40 : 5`$"
+    },
+    {
+      "id": "mean-negative",
+      "type": "command",
+      "prompt": "What's the mean of -6, 4, -1 and 9?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "entry",
+      "explanation": "The total is 6, and there are 4 values."
+    },
+    {
+      "id": "mean-fraction",
+      "type": "command",
+      "prompt": "What's the mean of $`\\frac{1}{2}`$, $`\\frac{1}{3}`$ and $`\\frac{2}{3}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "The total is $`\\frac{3}{2}`$, and a third of that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "mean-total",
+      "type": "command",
+      "prompt": "35 guests spend 14 dollars on average. How many dollars do they spend all together?",
+      "accept": [
+        "490"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "entry",
+      "explanation": "Total = mean · how many"
+    },
+    {
+      "id": "mean-missing",
+      "type": "command",
+      "prompt": "The mean of 7, 12, 10 and x is 11. What's x?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 11 = 44`$, and $`44 - 29 = 15`$"
+    },
+    {
+      "id": "mean-next",
+      "type": "command",
+      "prompt": "After six games, you have 18 points on average. How many points do you need in the seventh game for an average of 20?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 20 - 6 \\cdot 18 = 140 - 108`$"
+    },
+    {
+      "id": "mean-leaves",
+      "type": "command",
+      "prompt": "Five people are 30 years old on average. One of them, who is 46, leaves. What's the mean age of the others?",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "$`150 - 46 = 104`$, shared by 4"
+    },
+    {
+      "id": "mean-distances",
+      "type": "command",
+      "prompt": "Four values have the mean 20. Three of them are 3 below, 1 below and 6 above the mean. What's the fourth value?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "The distances add up to 0: $`-3 - 1 + 6 = 2`$, so the last one is $`-2`$."
+    },
+    {
+      "id": "mean-letters",
+      "type": "command",
+      "prompt": "What's the mean of $`a`$, $`a + 4`$ and $`a + 11`$, if $`a = 6`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "$`a + 5`$, because the extra $`4 + 11 = 15`$ is shared by three."
+    },
+    {
+      "id": "mean-table",
+      "type": "command",
+      "prompt": "In 10 games, a team scored 0 goals three times, 1 goal four times, 2 goals twice and 4 goals once. What's the mean?",
+      "accept": [
+        "1.2"
+      ],
+      "match": "math",
+      "category": "Mean",
+      "difficulty": "intermediate",
+      "explanation": "$`0 \\cdot 3 + 1 \\cdot 4 + 2 \\cdot 2 + 4 \\cdot 1 = 12`$ goals in 10 games"
+    },
+    {
+      "id": "median-odd",
+      "type": "command",
+      "prompt": "What's the median of 14, 3, 9, 27, 5?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "entry",
+      "explanation": "In order: 3, 5, 9, 14, 27"
+    },
+    {
+      "id": "median-even",
+      "type": "command",
+      "prompt": "What's the median of 11, 2, 8, 5, 17, 6?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "entry",
+      "explanation": "In order: 2, 5, 6, 8, 11, 17. Halfway between 6 and 8."
+    },
+    {
+      "id": "median-half",
+      "type": "command",
+      "prompt": "What's the median of 40, 22, 31, 36, 19, 25?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "intermediate",
+      "explanation": "In order, 25 and 31 are in the middle."
+    },
+    {
+      "id": "median-place",
+      "type": "command",
+      "prompt": "A list has 45 values, in order. Which one is the median? Type its place in the list.",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{45 + 1}{2}`$: 22 are before it, and 22 are after it."
+    },
+    {
+      "id": "median-change",
+      "type": "command",
+      "prompt": "The median of 9 different values is 34. The largest value gets 100 larger. What's the median now?",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "intermediate",
+      "explanation": "The largest stays the largest, so the middle doesn't move."
+    },
+    {
+      "id": "median-table",
+      "type": "command",
+      "prompt": "In 10 games, a team scored 0 goals three times, 1 goal four times, 2 goals twice and 4 goals once. What's the median?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "intermediate",
+      "explanation": "The 5th and the 6th value are both 1."
+    },
+    {
+      "id": "mode-list",
+      "type": "command",
+      "prompt": "What's the mode of 4, 7, 7, 2, 4, 9, 7, 1?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "entry",
+      "explanation": "It comes three times."
+    },
+    {
+      "id": "median-x",
+      "type": "command",
+      "prompt": "The numbers 3, 8, x, 15 and 20 are in order, and the mean is equal to the median. What's x?",
+      "accept": [
+        "11.5"
+      ],
+      "match": "math",
+      "category": "Median and mode",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{46 + x}{5} = x`$, so $`46 = 4x`$."
+    },
+    {
+      "id": "weights-grade",
+      "type": "command",
+      "prompt": "An exam counts 60% and the homework 40%. You have 70 points in the exam and 95 for the homework. What's your grade?",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "entry",
+      "explanation": "$`42 + 38`$"
+    },
+    {
+      "id": "weights-price",
+      "type": "command",
+      "prompt": "You buy 3 kilograms for 4 dollars a kilogram and 5 kilograms for 2 dollars a kilogram. How many dollars did a kilogram cost on average?",
+      "accept": [
+        "2.75"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12 + 10}{8}`$"
+    },
+    {
+      "id": "weights-groups",
+      "type": "command",
+      "prompt": "12 people are 25 years old on average, and 28 other people are 45 on average. What's the mean age of all 40?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{300 + 1260}{40}`$"
+    },
+    {
+      "id": "weights-unknown",
+      "type": "command",
+      "prompt": "A group with the mean 60 and a group with the mean 80 have the mean 75 together. The first group has 10 people. How many are in the second one?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "advanced",
+      "explanation": "The mean is three times as close to 80, so the second group is three times as large."
+    },
+    {
+      "id": "growth-loss",
+      "type": "command",
+      "prompt": "You have 200 dollars. They grow by 25% and then shrink by 25%. How many dollars do you have?",
+      "accept": [
+        "187.5"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "entry",
+      "explanation": "$`200 \\cdot 1.25 \\cdot 0.75`$"
+    },
+    {
+      "id": "growth-factor",
+      "type": "command",
+      "prompt": "Something grows by the factor 2 in the first year and by the factor 8 in the second. What's the mean factor for a year?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{2 \\cdot 8}`$, because $`4 \\cdot 4 = 16`$, too."
+    },
+    {
+      "id": "growth-percent",
+      "type": "command",
+      "prompt": "A price grows by 60% in one year, and it shrinks by 10% in the next. By how many percent a year does it grow on average?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{1.6 \\cdot 0.9} = \\sqrt{1.44} = 1.2`$"
+    },
+    {
+      "id": "growth-three",
+      "type": "command",
+      "prompt": "What's the geometric mean of 4, 6 and 9?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 6 \\cdot 9 = 216 = 6^3`$"
+    },
+    {
+      "id": "speed-back",
+      "type": "command",
+      "prompt": "You walk somewhere at 6 kilometers per hour and the same way back at 3. How many kilometers per hour do you walk on average?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "intermediate",
+      "explanation": "For 6 kilometers each way, that's 1 hour and 2 hours. $`12 : 3 = 4`$"
+    },
+    {
+      "id": "speed-time",
+      "type": "command",
+      "prompt": "You drive for one hour at 90 kilometers per hour and for one hour at 50. What's your average speed?",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "entry",
+      "explanation": "The times are equal, so the plain mean is right: 140 kilometers in 2 hours."
+    },
+    {
+      "id": "speed-need",
+      "type": "command",
+      "prompt": "You drive 60 kilometers at 40 kilometers per hour. How fast must you drive the same way back for an average of 48?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Weighted means, growth and speed",
+      "difficulty": "advanced",
+      "explanation": "$`120 : 48 = 2.5`$ hours in all, and 1.5 of them are gone. $`60 : 1 = 60`$"
+    },
+    {
+      "id": "range-negative",
+      "type": "command",
+      "prompt": "What's the range of 7, -5, 12, 0, -9 and 3?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "$`12 - (-9)`$"
+    },
+    {
+      "id": "quartile-first",
+      "type": "command",
+      "prompt": "What's the first quartile of 2, 5, 6, 9, 12, 13, 18, 20?",
+      "accept": [
+        "5.5"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "The lower half is 2, 5, 6, 9."
+    },
+    {
+      "id": "quartile-third",
+      "type": "command",
+      "prompt": "What's the third quartile of 1, 4, 5, 8, 11, 17, 19?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "Without the median 8, the upper half is 11, 17, 19."
+    },
+    {
+      "id": "iqr-even",
+      "type": "command",
+      "prompt": "What's the interquartile range of 10, 12, 15, 21, 22, 30?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "intermediate",
+      "explanation": "$`Q_1 = 12`$ and $`Q_3 = 22`$"
+    },
+    {
+      "id": "iqr-mixed",
+      "type": "command",
+      "prompt": "What's the interquartile range of 8, 1, 15, 6, 3, 11, 20, 9, 5?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "intermediate",
+      "explanation": "In order: 1, 3, 5, 6, 8, 9, 11, 15, 20. $`Q_1 = 4`$ and $`Q_3 = 13`$"
+    },
+    {
+      "id": "percentile-rank",
+      "type": "command",
+      "prompt": "What's the 70th percentile of 11, 14, 15, 19, 22, 26, 31, 38? Use the value in the list that reaches it first.",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "intermediate",
+      "explanation": "70% of 8 is 5.6, so it's the 6th value."
+    },
+    {
+      "id": "fence-upper",
+      "type": "command",
+      "prompt": "The quartiles are 20 and 28. Above which value does a point count as an outlier?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "$`28 + 1.5 \\cdot 8`$"
+    },
+    {
+      "id": "fence-lower",
+      "type": "command",
+      "prompt": "The quartiles are 50 and 70. Below which value does a point count as an outlier?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "$`50 - 1.5 \\cdot 20`$"
+    },
+    {
+      "id": "outlier-which",
+      "type": "command",
+      "prompt": "One value of 21, 24, 25, 26, 27, 29, 30, 44 is an outlier. Which one?",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "intermediate",
+      "explanation": "$`Q_1 = 24.5`$ and $`Q_3 = 29.5`$, so the upper fence is at 37."
+    },
+    {
+      "id": "box-quarter",
+      "type": "command",
+      "prompt": "A box plot of 80 values has a box from 12 to 30. About how many values are below 12?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "entry",
+      "explanation": "A quarter of them, however long the whisker is."
+    },
+    {
+      "id": "box-missing",
+      "type": "command",
+      "prompt": "A box is 6 long, and the upper fence is at 50. Where is the first quartile?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Quarters and outliers",
+      "difficulty": "advanced",
+      "explanation": "$`Q_3 = 50 - 9 = 41`$, and the box starts 6 before that."
+    },
+    {
+      "id": "variance-all",
+      "type": "command",
+      "prompt": "What's the variance of 3, 7, 8, 14? These are all the values there are.",
+      "accept": [
+        "15.5"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "The mean is 8. $`\\frac{25 + 1 + 0 + 36}{4}`$"
+    },
+    {
+      "id": "sd-all",
+      "type": "command",
+      "prompt": "What's the standard deviation of 1, 3, 9, 11? These are all the values there are.",
+      "accept": [
+        "sqrt(17)"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "The mean is 6. $`\\sqrt{\\frac{25 + 9 + 9 + 25}{4}}`$"
+    },
+    {
+      "id": "sd-whole",
+      "type": "command",
+      "prompt": "What's the standard deviation of 10, 10, 16, 22, 22, 16, 13, 19? These are all the values there are.",
+      "accept": [
+        "sqrt(20.25)"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "intermediate",
+      "explanation": "The mean is 16, and the squares add up to 162. $`\\sqrt{\\frac{162}{8}} = 4.5`$"
+    },
+    {
+      "id": "sd-same",
+      "type": "command",
+      "prompt": "What's the standard deviation of 7, 7, 7 and 7?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "No value is away from the mean."
+    },
+    {
+      "id": "variance-sample",
+      "type": "command",
+      "prompt": "A sample is 5, 9, 10, 12. What's its variance? It's a fraction.",
+      "accept": [
+        "26/3"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "The mean is 9. The squares add up to 26, and you divide by 3."
+    },
+    {
+      "id": "sd-sample",
+      "type": "command",
+      "prompt": "A sample is 4, 8, 12. What's its standard deviation?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{\\frac{16 + 0 + 16}{2}}`$"
+    },
+    {
+      "id": "sample-convert",
+      "type": "command",
+      "prompt": "The squared distances of a sample add up to 90, and its variance is 10. How many values does it have?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "advanced",
+      "explanation": "$`90 : 10 = 9`$, and that's $`n - 1`$."
+    },
+    {
+      "id": "sample-free",
+      "type": "command",
+      "prompt": "You know the mean of 25 values. How many of the distances from it are free to choose?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "They add up to 0, so the last one is settled."
+    },
+    {
+      "id": "variance-from-sd",
+      "type": "command",
+      "prompt": "The standard deviation is 7 centimeters. How many square centimeters is the variance?",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Variance and standard deviation",
+      "difficulty": "entry",
+      "explanation": "It's the square of the standard deviation."
+    },
+    {
+      "id": "move-sd",
+      "type": "command",
+      "prompt": "The standard deviation of some test results is 6. Everybody gets 10 more points. What's the standard deviation now?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "Moving a list doesn't change its distances."
+    },
+    {
+      "id": "stretch-mean",
+      "type": "command",
+      "prompt": "The mean is 12. Every value $`x`$ becomes $`3x - 5`$. What's the new mean?",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 12 - 5`$"
+    },
+    {
+      "id": "stretch-sd",
+      "type": "command",
+      "prompt": "The standard deviation is 4. Every value $`x`$ becomes $`-2x + 9`$. What's the new standard deviation?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "$`\\left\\vert{-2}\\right\\vert \\cdot 4`$. A spread is never negative."
+    },
+    {
+      "id": "stretch-variance",
+      "type": "command",
+      "prompt": "The variance is 5. Every value gets multiplied by 3. What's the new variance?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "intermediate",
+      "explanation": "A variance grows with the square: $`9 \\cdot 5`$"
+    },
+    {
+      "id": "stretch-fahrenheit",
+      "type": "command",
+      "prompt": "The standard deviation of a list of temperatures is 5°C. Fahrenheit is $`1.8C + 32`$. What's the standard deviation in °F?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "intermediate",
+      "explanation": "Only the 1.8 counts, and not the 32."
+    },
+    {
+      "id": "z-above",
+      "type": "command",
+      "prompt": "The mean is 64 and the standard deviation is 8. What's the z-score of 84?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{20}{8}`$"
+    },
+    {
+      "id": "z-below",
+      "type": "command",
+      "prompt": "The mean is 100 and the standard deviation is 15. What's the z-score of 88?",
+      "accept": [
+        "-0.8"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{-12}{15}`$"
+    },
+    {
+      "id": "z-back",
+      "type": "command",
+      "prompt": "The mean is 30 and the standard deviation is 4. Which value has the z-score $`-1.5`$?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "entry",
+      "explanation": "$`30 - 1.5 \\cdot 4`$"
+    },
+    {
+      "id": "z-sd",
+      "type": "command",
+      "prompt": "A value of 95 has the z-score 2.5, and the mean is 80. What's the standard deviation?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "intermediate",
+      "explanation": "15 points are 2.5 standard deviations."
+    },
+    {
+      "id": "z-chebyshev",
+      "type": "command",
+      "prompt": "At least which share of any list is within 4 standard deviations of the mean? Type a fraction.",
+      "accept": [
+        "15/16"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "advanced",
+      "explanation": "Chebyshev: $`1 - \\frac{1}{4^2}`$"
+    },
+    {
+      "id": "z-list",
+      "type": "command",
+      "prompt": "You turn a whole list into z-scores. What's the mean of the z-scores?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Move, stretch and compare",
+      "difficulty": "intermediate",
+      "explanation": "You take away the mean, so it lands at 0. The standard deviation becomes 1."
+    }
+  ]
+}

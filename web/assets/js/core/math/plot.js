@@ -3,7 +3,7 @@ import { MathError } from '../errors.js';
 import { hasMarks, pictured } from './diffeq.js';
 import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
-import { NAMES, solutionsOf, withFunctions } from './tools.js';
+import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
 
 /** Tools whose first value is worth a graph. */
@@ -12,6 +12,8 @@ const DRAWN = new Set(
     ' ',
   ),
 );
+/** Tools for one list of numbers. The picture shows the numbers. */
+const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr outliers percentile var stdev pvar pstdev'.split(' '));
 const REACH = 10;
 
 /** The heights to show: where most of the graph is, and always 0. */
@@ -81,11 +83,47 @@ function slopesOf(t) {
   ].join('\n');
 }
 
+/** Dots and a box for a list of numbers, or a histogram for groups. */
+function listOf(t) {
+  const [, name, first, ...more] = t;
+  const isGroup = first?.[0] === 'group';
+  const trees = isGroup ? first.slice(3) : [first, ...more];
+  if (trees.length < 2) return null;
+  const values = trees.map((v) => evalf(fromTree(v))).sort((a, b) => a - b);
+  const [low, high] = [values[0], values.at(-1)];
+  if (high - low <= 0 || Math.max(-low, high) > 1e5) return null;
+  const shown = values.map((v) => Number(v.toPrecision(8)));
+  const room = (high - low) * 0.08;
+  const ends = [low - room, high + room].map((v) => Number(v.toPrecision(4)));
+  const words = `${values.length} numbers from ${shown[0]} to ${shown.at(-1)}`;
+  if (name === 'bins') {
+    const width = evalf(fromTree(more[0]));
+    const groups = values.map((v) => Math.floor(v / width + 1e-9));
+    const most = Math.max(...groups.map((k) => groups.filter((g) => g === k).length));
+    return [
+      `alt: A histogram of ${words}, in groups ${Number(width.toPrecision(8))} wide.`,
+      `x: ${groups[0] * width - width / 2}..${(groups.at(-1) + 1.5) * width}`,
+      `y: ${-0.12 * most}..${most * 1.15}`,
+      ...(most <= 10 ? ['ystep: 1'] : []),
+      `histogram ${shown.join(', ')} by ${width}`,
+    ].join('\n');
+  }
+  const most = Math.max(...shown.map((v) => shown.filter((w) => w === v).length));
+  return [
+    `alt: ${words[0].toUpperCase()}${words.slice(1)} as dots on a number line, with their box plot above.`,
+    `number line: ${ends[0]}..${ends[1]}`,
+    `y: -0.8..${Number((1.2 + most * 0.23).toFixed(2))}`,
+    `dots ${shown.join(', ')}`,
+    `boxplot ${shown.join(', ')} at ${Number((0.6 + most * 0.23).toFixed(2))}`,
+  ].join('\n');
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
-    let t = withFunctions(text)?.t ?? parse(text, NAMES);
+    let t = withFunctions(text)?.t ?? parse(text, NAMES, { lists: LISTS });
     if (hasMarks(t)) return slopesOf(t);
+    if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
     if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];

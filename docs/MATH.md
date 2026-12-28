@@ -154,6 +154,10 @@ show "Slope" = m
 | `hollow point (2, 1)` | A point that doesn't belong to the graph, such as the end of a piece |
 | `slopes x - y` | A slope field: a short stroke at many places, here for y' = x - y |
 | `follow x - y from (0, 1)`, `follow x - y from A` | The solution of y' = x - y through a point. With a point you can drag, the curve moves along |
+| `dots 3, 4, 4, 7` | One dot for each value, stacked over a number line |
+| `boxplot 3, 4, 4, 7, 9 at 1 "name"` | A box plot at a height, here 1. Outliers get dots of their own |
+| `histogram 3, 4, 4, 7 by 2` | Bars that count how many values are in each group, here with groups of 2 |
+| `bars 12, 7, 4 "bus, bike, walk"` | A bar chart with a word below each bar |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `polygon A B C` | A shape with 3 to 12 corners |
 | `ray A B` | From A through B and on without end |
@@ -177,6 +181,28 @@ mark -1 <= x < 3
 alt: A number line. The part from -1 to 3 is marked, with a filled end at -1 and a hollow end at 3.
 number line: -5..5
 mark -1 <= x < 3
+```
+
+Data, with a value you can move. In a formula, `mean(...)`, `median(...)` and `pstdev(...)` take a list. `y: -0.8..1.6` makes room above a number line:
+
+```text
+alt: Five dots on a number line. The last one can be moved, and the mean moves with it.
+number line: 0..12
+y: -0.8..1.6
+drag A = (9, 0) step 1
+dots 2, 3, 5, 6, A_x
+show "mean" = mean(2, 3, 5, 6, A_x)
+show "median" = median(2, 3, 5, 6, A_x)
+```
+
+```graph
+alt: Five dots on a number line. The last one can be moved, and the mean moves with it.
+number line: 0..12
+y: -0.8..1.6
+drag A = (9, 0) step 1
+dots 2, 3, 5, 6, A_x
+show "mean" = mean(2, 3, 5, 6, A_x)
+show "median" = median(2, 3, 5, 6, A_x)
 ```
 
 Put a label in quotes at the end of any line that draws something. A line that starts with `#` is a note to yourself. One graph can have 40 lines, 6 sliders and 3,000 characters.
@@ -258,6 +284,8 @@ A sum without an end can have an exact value: `sum(1/n^2, n, 1, inf)` is `pi^2/6
 `taylor(cos(x), 0, 4)` builds the Taylor polynomial at 0 with the degree 4 from a table of derivatives, and `taylorerror(sin(x), 0, 5, 1)` says how far it is off at 1, and how far it can be. `powerseries(x*e^(-x^2))` writes a function as a sum without an end, and `powerseries(ln(x), 1)` does it around 1.
 
 An equation with `y'` or `y''` in it is a differential equation, and you can simply type it: `y' = 2x*y` gives every solution, with the constant C, and `y' = 2x*y, y(0) = 3` the one through that point. Equations with two derivatives need two facts: `y'' + 4y = 0, y(0) = 1, y'(0) = 2`. You can write `dy/dx` instead of `y'`, and use other letters, as in `P' = 0.4P*(1 - P/500), P(0) = 50`. `issolution(y = 5/x, x*y' + y = 0)` puts a function in and compares both sides. `rests(y' = y*(3 - y))` finds the places where nothing changes, and says which are stable. `euler(y' = x + y, y(0) = 1, 1, 4)` goes to x = 1 in 4 steps and shows the table, and `ode(x + y, (0, 1), 1)` does it with the better method of Runge and Kutta. That works for equations without a formula, too.
+
+`summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 
 For a function you've defined, `f'(2)` is its slope at 2, and `f''(x)` its second derivative: `f(x) = x^3; f'(2)`.
 

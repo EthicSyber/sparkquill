@@ -11,6 +11,7 @@ import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxE
 import * as al from './algebra.js';
 import * as ca from './calculus.js';
 import { conic, fromFocus } from './conics.js';
+import * as da from './data.js';
 import * as de from './derivatives.js';
 import * as dq from './diffeq.js';
 import * as en from './endless.js';
@@ -1617,36 +1618,29 @@ function eigenTool(m) {
 /** The value, unless it is zero. */
 // --- statistics -------------------------------------------------------------
 
-const sorted = (vs) => sortBy(numbers(vs), (v) => evalf(v));
+/** A tool for one list of numbers. */
+const listed =
+  (tool, check = numbers) =>
+  (...vs) =>
+    explained(tool(check(vs)));
 
-function middle(vs) {
-  const k = Math.floor(vs.length / 2);
-  return vs.length % 2 ? vs[k] : simplify(div(add(vs[k - 1], vs[k]), TWO));
-}
+/** A tool that picks values out of a list, or finds none. */
+const picked =
+  (tool) =>
+  (...vs) => {
+    const [found, ...rest] = tool(numbers(vs));
+    return explained([found ? SetOf.of(found) : ['word', 'none'], ...rest]);
+  };
 
-function mode(...args) {
-  const count = new Map();
-  const vs = sorted(args);
-  for (const v of vs) count.set(v.key, [(count.get(v.key)?.[0] || 0) + 1, v]);
-  const most = Math.max(...[...count.values()].map((c) => c[0]));
-  if (most === 1 && vs.length > 1) return new Answer(['word', 'none'], { note: 'Every value comes once, so there is no mode.' });
-  return SetOf.of([...count.values()].filter((c) => c[0] === most).map((c) => c[1]));
-}
+const spread =
+  (isSample, isRoot) =>
+  (...vs) =>
+    explained(da.spread(data(vs), isSample, isRoot));
 
-function spread(args, sample) {
-  const vs = data(args);
-  if (vs.length < (sample ? 2 : 1)) throw new MathShapeError('A sample needs at least two values.');
-  const m = mean(vs);
-  return simplify(div(add(...vs.map((v) => power(sub(v, m), TWO))), num(sample ? vs.length - 1 : vs.length)));
-}
-
-function quartiles(...args) {
-  const vs = sorted(args);
-  if (vs.length < 2) throw new MathShapeError('Quartiles need at least two values.');
-  const half = Math.floor(vs.length / 2);
-  return new Answer([vs[0], middle(vs.slice(0, half)), middle(vs), middle(vs.slice(-half)), vs.at(-1)], {
-    note: 'The lowest value, the first quartile, the median, the third quartile and the highest value.',
-  });
+function weightedMean(vs, ws) {
+  [vs, ws] = [data([vs]), data([ws])];
+  mx.sameLength(vs, ws);
+  return explained(da.weighted(vs, ws));
 }
 
 /** Both means, and the sums of squares and products around them. */
@@ -2051,18 +2045,25 @@ const RUN = {
   angle: (a, b) => explained(vec.between(a, b)),
   proj: (a, b) => explained(vec.shadow(a, b)),
   orthonormal: (m) => mx.orthonormal(mx.check(m)),
-  mean: (...vs) => mean(data(vs)),
-  median: (...vs) => middle(sorted(vs)),
-  mode,
-  range: (...vs) => {
-    const s = sorted(vs);
-    return simplify(sub(s.at(-1), s[0]));
-  },
-  quartiles,
-  var: (...vs) => spread(vs, true),
-  stdev: (...vs) => simplify(power(spread(vs, true), HALF)),
-  pvar: (...vs) => spread(vs, false),
-  pstdev: (...vs) => simplify(power(spread(vs, false), HALF)),
+  summary: listed(da.summary),
+  mean: listed(da.mean, data),
+  median: listed(da.median),
+  mode: picked(da.mostOften),
+  wmean: weightedMean,
+  geomean: listed(da.geometric),
+  harmean: listed(da.harmonic),
+  freq: listed(da.frequencies),
+  bins: (vs, width) => explained(da.bins(numbers([vs]), expression(width))),
+  range: listed(da.reach),
+  quartiles: listed(da.quartiles),
+  iqr: listed(da.boxLength),
+  outliers: picked(da.outliers),
+  percentile: (vs, p) => explained(da.percentile(numbers([vs]), expression(p))),
+  var: spread(true, false),
+  stdev: spread(true, true),
+  pvar: spread(false, false),
+  pstdev: spread(false, true),
+  zscore: (x, m, sd) => explained(da.score(expression(x), expression(m), expression(sd))),
   linreg: regression,
   corr: correlation,
   comb: (n, k) => nt.combinations(int(n), int(k)),

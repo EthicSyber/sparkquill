@@ -68,6 +68,7 @@ TOPICS = (
     Topic("integration", "Endless integration", "By parts, waves, fractions, areas without end, volumes, lengths, work and balance.", "math"),
     Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
+    Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
 )
 
 
@@ -4395,6 +4396,259 @@ def _deq_rhythm(rng: Rng) -> Made:
     return _fraction_answer(f"One solution is {_f(tried)}. What is K?", _second(0, w * w, f"{_in_front(h)}{_turned('cos', m)}"), h, d, [(-h, d), (h, w * w + m * m), (h, w - m), (h, w * w), (h, m * m)], why)
 
 
+SHAPES = ("Skewed to the right", "Skewed to the left", "About symmetric", "It has two peaks")
+#: Distances from the mean that add up to 0. The variance of the whole group is a whole number, then its root is one, and then the variance of a sample is.
+_EVEN = ((-3, -1, 1, 3), (-2, 0, 0, 2), (-4, -2, 2, 4), (-1, -1, 1, 1), (-5, -1, 1, 5), (-2, -1, 0, 1, 2), (-3, -3, 0, 0, 3, 3), (-2, -2, 1, 3, 0, 0))
+_ROOTED = ((-3, -1, -1, -1, 0, 0, 2, 4), (-1, -1, -1, -1, 4), (-4, 1, 1, 1, 1), (-7, -1, 1, 7), (-1, -1, 1, 1), (-5, -5, 5, 5), (-2, -2, 2, 2))
+_SAMPLES = ((-3, 0, 3), (-1, 0, 1), (-3, 0, 0, 3), (-2, -2, 1, 3), (-3, -1, 2, 2), (-2, -2, 0, 2, 2), (-1, -1, -1, -1, 4), (-4, 1, 1, 1, 1))
+_SPEED_PAIRS = ((60, 40, 48), (30, 60, 40), (20, 30, 24), (10, 15, 12), (3, 6, 4), (12, 4, 6), (40, 10, 16), (90, 45, 60), (80, 20, 32), (100, 25, 40), (6, 2, 3), (15, 30, 20), (12, 6, 8), (70, 30, 42))
+
+
+def _row(vs: Iterable[int]) -> str:
+    return ", ".join(map(str, vs))
+
+
+def _parts(n: int, bottom: int) -> str:
+    """``n`` halves (or tenths) as a decimal."""
+    whole, rest = divmod(abs(n), bottom)
+    return f"{'-' if n < 0 else ''}{whole}{f'.{rest * 10 // bottom}' if rest else ''}"
+
+
+def _in_parts(ask: str, tex: str, right: int, bottom: int, wrong: list[int], why: str) -> Made:
+    """A question whose answer may end in .5, or in tenths. The numbers count halves or tenths."""
+    near = _without([*wrong, right + bottom, right - 1, right + 1, right + 2 * bottom], right)
+    return _math(ask, tex, _parts(right, bottom), _parts(right, bottom), [_parts(w, bottom) for w in near], why)
+
+
+def _twice_middle(vs: list[int]) -> int:
+    """Two times the median, which is always whole."""
+    vs, n = sorted(vs), len(vs)
+    return vs[(n - 1) // 2] + vs[n // 2]
+
+
+def _some(rng: Rng, count: int, low: int, high: int) -> list[int]:
+    return [rng.int(low, high) for _ in range(count)]
+
+
+def _dat_mean(rng: Rng) -> Made:
+    n = rng.int(4, 6)
+    vs = _some(rng, n, 1, 20)
+    vs[-1] += -sum(vs) % n
+    total = sum(vs)
+    m = total // n
+    why = f"The total is {_f(str(total))}. Share it equally: {_f(f'{total} : {n} = {m}')}."
+    return _whole("What's the mean?", _row(vs), m, _without([total // (n - 1), _twice_middle(vs) // 2, max(vs) - min(vs), total], m), why)
+
+
+def _dat_missing(rng: Rng) -> Made:
+    n, m = rng.int(4, 6), rng.int(16, 40)
+    vs = [m + rng.int(-3, 3) for _ in range(n - 1)]
+    x = n * m - sum(vs)
+    why = f"All {n} together must be {_f(f'{n} {DOT} {m} = {n * m}')}. The others make {_f(str(sum(vs)))}, so {_f(f'{n * m} - {sum(vs)} = {x}')} is missing."
+    return _whole(f"The mean of these numbers is {m}. What's x?", f"{_row(vs)}, x", x, _without([m, 2 * m - x, abs(sum(vs) - (n - 1) * m)], x), why)
+
+
+def _dat_next(rng: Rng) -> Made:
+    k, a, up = rng.int(3, 5), rng.int(60, 80), rng.int(1, 3)
+    b = a + up
+    x = (k + 1) * b - k * a
+    why = f"You need {_f(f'{k + 1} {DOT} {b} = {(k + 1) * b}')} points in all, and you have {_f(f'{k} {DOT} {a} = {k * a}')}."
+    return _whole(f"Your mean after {k} tests is {a}. How many points do you need in the next one for a mean of {b}?", f"\\bar{{x}} = {a} \\to {b}", x, _without([b, 2 * b - a, b + k, a + k], x), why)
+
+
+def _dat_join(rng: Rng) -> Made:
+    a, t, m = rng.int(1, 4), rng.pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]), rng.int(40, 70)
+    b = a % 4 + 1
+    p, q, u, v = 10 * a, 10 * b, m + b * t, m - a * t
+    why = f"Go back to the totals: {_f(f'{p} {DOT} {u} + {q} {DOT} {v} = {p * u + q * v}')}. Divide that by all {p + q} people."
+    return _whole(f"One group has {p} people with the first mean, and another has {q} people with the second. What's the mean of all together?", f"\\bar{{x}}_1 = {u}, \\quad \\bar{{x}}_2 = {v}", m, _without([(u + v) // 2, u, v, 2 * m - (u + v) // 2], m), why)
+
+
+def _dat_median(rng: Rng) -> Made:
+    n = rng.int(5, 8)
+    vs = _some(rng, n, 1, 30)
+    right = _twice_middle(vs)
+    order = f"In order, it's {_f(_row(sorted(vs)))}."
+    why = f"{order} The {'one' if n % 2 else 'two'} in the middle: {_f(_parts(right, 2))}{'' if n % 2 else ', halfway between them'}."
+    return _in_parts("What's the median?", _row(vs), right, 2, [vs[(n - 1) // 2] + vs[n // 2], 2 * (sum(vs) // n), min(vs) + max(vs)], why)
+
+
+def _dat_mode(rng: Rng) -> Made:
+    v = rng.int(2, 20)
+    w = v + rng.pick([-2, -1, 1, 2, 3])
+    vs = rng.shuffled([v, v, v, w, w, v + 5, v + 7, w + 9])
+    return _whole("What's the mode?", _row(vs), v, _without([3, w, max(vs), len(vs)], v), f"{_f(str(v))} comes three times, more often than any other value.")
+
+
+def _dat_range(rng: Rng) -> Made:
+    vs = _some(rng, rng.int(5, 7), -12, 25)
+    if min(vs) == max(vs):
+        vs[0] += 3
+    low, high = min(vs), max(vs)
+    size = high - low
+    return _whole("What's the range?", _row(vs), size, _without([high, high + low, abs(vs[-1] - vs[0]), len(vs)], size), f"The highest value minus the lowest: {_f(f'{high} - {_signed(low)} = {size}')}.")
+
+
+def _halves(vs: list[int]) -> tuple[int, int]:
+    """Two times both quartiles of a list in order. The median of an odd list belongs to neither half."""
+    half = len(vs) // 2
+    return _twice_middle(vs[:half]), _twice_middle(vs[-half:])
+
+
+def _dat_quartile(rng: Rng) -> Made:
+    n, is_third = rng.int(6, 11), rng.int(0, 1)
+    vs = sorted(_some(rng, n, 1, 40))
+    low, high = _halves(vs)
+    right, other = (high, low) if is_third else (low, high)
+    half = vs[-(n // 2):] if is_third else vs[: n // 2]
+    why = f"{'Leave the median out. ' if n % 2 else ''}The {'upper' if is_third else 'lower'} half is {_f(_row(half))}, and its middle is {_f(_parts(right, 2))}."
+    return _in_parts(f"What's the {'third' if is_third else 'first'} quartile?", _row(vs), right, 2, [_twice_middle(vs), other, 2 * vs[-1 if is_third else 0]], why)
+
+
+def _dat_iqr(rng: Rng) -> Made:
+    vs = sorted(_some(rng, rng.int(6, 11), 1, 40))
+    low, high = _halves(vs)
+    why = f"{_f(f'Q_1 = {_parts(low, 2)}')} and {_f(f'Q_3 = {_parts(high, 2)}')}. The IQR is the distance between them."
+    return _in_parts("What's the interquartile range?", _row(vs), high - low, 2, [2 * (vs[-1] - vs[0]), high + low, _twice_middle(vs)], why)
+
+
+def _dat_fence(rng: Rng) -> Made:
+    low, k, is_upper = rng.int(10, 60), rng.int(1, 10), rng.int(0, 1)
+    high = low + 2 * k
+    right = high + 3 * k if is_upper else low - 3 * k
+    why = f"The box is {_f(str(2 * k))} long, and 1.5 times that is {_f(str(3 * k))}. Go that far {'up from the third' if is_upper else 'down from the first'} quartile."
+    return _whole(f"Where is the {'upper' if is_upper else 'lower'} fence for outliers?", f"Q_1 = {low}, \\quad Q_3 = {high}", right, _without([high + 2 * k if is_upper else low - 2 * k, low + 3 * k if is_upper else high - 3 * k, 3 * k], right), why)
+
+
+def _dat_stranger(rng: Rng) -> Made:
+    b, s, far = rng.int(30, 60), rng.int(1, 3), rng.int(0, 1)
+    vs = [b + s * d for d in (0, 1, 1, 2, 3, 3, 4)]
+    x = b + s * rng.int(12, 18) if far else b - s * rng.int(8, 9)
+    vs = [*vs, x] if far else [x, *vs]
+    low, high = _halves(vs)
+    gap = f"{3 * (high - low) / 4:g}"
+    why = f"The box goes from {_f(_parts(low, 2))} to {_f(_parts(high, 2))}, so 1.5 box lengths are {_f(gap)}. {_f(str(x))} is further away than that."
+    return _math("One of these values is an outlier. Which one?", _row(vs), str(x), str(x), [str(v) for v in (vs[0] if far else vs[-1], vs[-2] if far else vs[1], vs[3])], why)
+
+
+def _dat_share(rng: Rng) -> Made:
+    of = rng.pick([20, 25, 40, 50, 200, 500])
+    p = 5 * rng.int(1, 19) if of in (20, 40) else 4 * rng.int(1, 24)
+    n = of * p // 100
+    return _whole(f"{n} of {of} people say yes. What percentage is that?", _tall(str(n), str(of)), p, _without([n, 100 - p, of // n, of - n], p), f"{_f(f'{_tall(str(n), str(of))} = {_tall(str(p), str(100))}')}")
+
+
+def _dat_grow(rng: Rng) -> Made:
+    a, r = rng.pick([20, 40, 50, 60]), rng.pick([10, 20, 30, 50])
+    b = a + a * r // 100
+    why = f"It goes up by {b - a} percentage points. Compared with the {_f(str(a))} before, that's {_f(f'{_tall(str(b - a), str(a))} = {_tall(str(r), str(100))}')}."
+    return _whole("A share goes up like this, in percent. By how many percent does it grow?", f"{a} \\to {b}", r, _without([b - a, b, 100 - r], r), why)
+
+
+def _dat_table(rng: Rng) -> Made:
+    first = rng.int(0, 3)
+    a, b = rng.int(2, 4), rng.int(2, 4)
+    counts = [a, b, 10 - a - b]
+    vs = [first, first + rng.int(1, 2), first + rng.int(3, 5)]
+    total = sum(v * c for v, c in zip(vs, counts))
+    parts = " + ".join(f"{v} {DOT} {c}" for v, c in zip(vs, counts))
+    why = f"{_f(f'{parts} = {total}')}, for 10 people. So the mean is {_f(_parts(total, 10))}."
+    ask = f"10 people count their pets. {counts[0]} of them say {vs[0]}, {counts[1]} say {vs[1]}, and {counts[2]} say {vs[2]}. What's the mean?"
+    return _in_parts(ask, "\\bar{x} = \\; ?", total, 10, [10 * vs[1], 10 * sum(vs) // 3, 10 * total // 3], why)
+
+
+def _spread_out(rng: Rng, patterns: tuple, most: int = 3) -> tuple[list[int], int]:
+    """A list with distances from its mean out of a pattern, and the sum of their squares."""
+    p, s = rng.pick(patterns), rng.int(1, most)
+    m = rng.int(8 * s, 8 * s + 30)
+    return rng.shuffled([m + s * d for d in p]), s * s * sum(d * d for d in p)
+
+
+def _squares(vs: list[int], total: int) -> str:
+    return f"The mean is {_f(str(sum(vs) // len(vs)))}, and the squared distances from it add up to {_f(str(total))}."
+
+
+def _dat_variance(rng: Rng) -> Made:
+    vs, total = _spread_out(rng, _EVEN, 2)
+    n = len(vs)
+    right = 2 * total // n
+    return _in_parts("These are all the values there are. What's the variance?", _row(vs), right, 2, [2 * total, 2 * total // (n - 1), 2 * (max(vs) - min(vs))], f"{_squares(vs, total)} Divide by {n}: {_f(_parts(right, 2))}.")
+
+
+def _dat_sd(rng: Rng) -> Made:
+    vs, total = _spread_out(rng, _ROOTED)
+    n = len(vs)
+    v = total // n
+    s = math.isqrt(v)
+    return _whole("These are all the values there are. What's the standard deviation?", _row(vs), s, _without([v, max(vs) - min(vs), sum(vs) // n, total], s), f"{_squares(vs, total)} {_f(f'{total} : {n} = {v}')}, and the root is {_f(str(s))}.")
+
+
+def _dat_sample(rng: Rng) -> Made:
+    vs, total = _spread_out(rng, _SAMPLES)
+    n = len(vs)
+    v = total // (n - 1)
+    return _whole("This is a sample. What's its variance?", _row(vs), v, _without([total // n, total, sum(vs) // n], v), f"{_squares(vs, total)} For a sample, divide by one less than {n}: {_f(f'{total} : {n - 1} = {v}')}.")
+
+
+def _dat_move(rng: Rng) -> Made:
+    m, s, a, b, is_mean = rng.int(5, 30), rng.int(2, 9), rng.pick([-3, -2, 2, 3, 4, 5]), _nonzero(rng, -9, 9), rng.int(0, 1)
+    right = a * m + b if is_mean else abs(a) * s
+    given = f"\\bar{{x}} = {m}, \\quad s = {s}, \\quad y = {_poly(a, b)}"
+    why = "The mean moves along with the values: put it into the formula." if is_mean else f"The spread only gets stretched, by {_f(str(abs(a)))}. Adding a number doesn't change it."
+    return _whole(f"Every value x becomes y. What's the new {'mean' if is_mean else 'standard deviation'}?", given, right, _without([a * m, m + b, a * m - b] if is_mean else [abs(a) * s + b, s, a * a * s], right), why)
+
+
+def _dat_z(rng: Rng) -> Made:
+    m, s, z = rng.int(20, 90), 2 * rng.int(1, 8), _nonzero(rng, -6, 6)
+    x = m + z * s // 2
+    why = f"{_f(str(x))} is {_f(str(abs(x - m)))} {'above' if z > 0 else 'below'} the mean, and one standard deviation is {_f(str(s))}."
+    return _in_parts("What's the z-score of x?", f"\\mu = {m}, \\quad \\sigma = {s}, \\quad x = {x}", z, 2, [-z, 2 * (x - m), 2 * z], why)
+
+
+def _dat_zback(rng: Rng) -> Made:
+    m, s, z = rng.int(30, 90), 2 * rng.int(1, 8), _nonzero(rng, -6, 6)
+    x = m + z * s // 2
+    size = _parts(z, 2)
+    front = f"({size})" if z < 0 else size
+    why = f"{_f(f'x = {m} + {front} {DOT} {s} = {x}')}"
+    return _whole("Which value has this z-score?", f"\\mu = {m}, \\quad \\sigma = {s}, \\quad z = {size}", x, _without([2 * m - x, m + s, m + z, s * z], x), why)
+
+
+def _dat_geo(rng: Rng) -> Made:
+    p, k = rng.int(1, 5), rng.int(1, 4)
+    q = p + rng.int(1, 4)
+    a, b, right = k * p * p, k * q * q, k * p * q
+    if rng.int(0, 1):
+        a, b = b, a
+    why = f"Growth multiplies: {_f(f'{a} {DOT} {b} = {a * b}')}. The same factor twice gives that, so take the root."
+    return _whole("Something grows by the first factor, and then by the second. What's the mean factor?", f"{a}, \\quad {b}", right, _without([(a + b) // 2, a * b, a + b, abs(a - b)], right), why)
+
+
+def _dat_speed(rng: Rng) -> Made:
+    a, b, right = rng.pick(_SPEED_PAIRS)
+    way = a * b // math.gcd(a, b)
+    hours = way // a + way // b
+    why = f"Take a way of {way} kilometers. You need {_f(f'{way // a} + {way // b} = {hours}')} hours for {_f(str(2 * way))} kilometers there and back."
+    return _whole("You go somewhere at the first speed and the same way back at the second, in kilometers per hour. What's your average speed?", f"{a}, \\quad {b}", right, _without([(a + b) // 2, min(a, b), abs(a - b)], right), why)
+
+
+def _dat_shape(rng: Rng) -> Made:
+    m, kind = rng.int(30, 90), rng.int(0, 2)
+    gap = rng.int(8, 20)
+    mean = m + (gap, -gap, 0)[kind]
+    said = ("The mean is larger than the median. A long tail of large values pulls it to the right.", "The mean is smaller than the median. A long tail of small values pulls it to the left.", "Nothing pulls the mean to one side, so the two halves balance.")[kind]
+    given = f"\\text{{mean}} = {mean}, \\quad \\text{{median}} = {m}"
+    return {"prompt": f"A list has one peak, and you know these two numbers. What's its shape most likely?\n\n{_f(given)}", "right": SHAPES[kind], "wrong": [s for s in SHAPES if s != SHAPES[kind]], "why": said}
+
+
+def _dat_change(rng: Rng) -> Made:
+    n, k, is_mean = rng.pick([5, 7, 8, 10, 20]), rng.int(2, 9), rng.int(0, 1)
+    d = n * k
+    right = k if is_mean else 0
+    why = f"The total grows by {d}, and {n} values share it: {_f(f'{d} : {n} = {k}')}." if is_mean else "The largest value stays the largest, so the middle of the list doesn't notice."
+    return _whole(f"The largest of {n} different values gets {d} larger. By how much does the {'mean' if is_mean else 'median'} change?", f"n = {n}, \\quad +{d}", right, _without([d, 0 if is_mean else k, n], right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -4948,6 +5202,30 @@ KINDS: dict[str, Kind] = {
     "deq-push": Kind("differential-equations", "Two derivatives", "intermediate", _deq_push),
     "deq-line": Kind("differential-equations", "Two derivatives", "intermediate", _deq_line),
     "deq-rhythm": Kind("differential-equations", "Two derivatives", "entry", _deq_rhythm),
+    "dat-share": Kind("data", "Counting and shares", "entry", _dat_share),
+    "dat-grow": Kind("data", "Counting and shares", "intermediate", _dat_grow),
+    "dat-table": Kind("data", "Counting and shares", "intermediate", _dat_table),
+    "dat-mean": Kind("data", "The middle", "entry", _dat_mean),
+    "dat-missing": Kind("data", "The middle", "entry", _dat_missing),
+    "dat-next": Kind("data", "The middle", "intermediate", _dat_next),
+    "dat-join": Kind("data", "The middle", "intermediate", _dat_join),
+    "dat-median": Kind("data", "The middle", "entry", _dat_median),
+    "dat-mode": Kind("data", "The middle", "entry", _dat_mode),
+    "dat-shape": Kind("data", "The middle", "entry", _dat_shape, typed=False),
+    "dat-change": Kind("data", "The middle", "entry", _dat_change),
+    "dat-geo": Kind("data", "The middle", "intermediate", _dat_geo),
+    "dat-speed": Kind("data", "The middle", "intermediate", _dat_speed),
+    "dat-range": Kind("data", "Quarters and strangers", "entry", _dat_range),
+    "dat-quartile": Kind("data", "Quarters and strangers", "intermediate", _dat_quartile),
+    "dat-iqr": Kind("data", "Quarters and strangers", "intermediate", _dat_iqr),
+    "dat-fence": Kind("data", "Quarters and strangers", "intermediate", _dat_fence),
+    "dat-stranger": Kind("data", "Quarters and strangers", "entry", _dat_stranger),
+    "dat-variance": Kind("data", "Spread and z-scores", "intermediate", _dat_variance),
+    "dat-sd": Kind("data", "Spread and z-scores", "intermediate", _dat_sd),
+    "dat-sample": Kind("data", "Spread and z-scores", "intermediate", _dat_sample),
+    "dat-move": Kind("data", "Spread and z-scores", "intermediate", _dat_move),
+    "dat-z": Kind("data", "Spread and z-scores", "entry", _dat_z),
+    "dat-zback": Kind("data", "Spread and z-scores", "entry", _dat_zback),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

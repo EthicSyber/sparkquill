@@ -1235,6 +1235,11 @@ y' = 2y, y(0) = 3 | y' = 2x*y | dy/dx = -x/y, y(0) = 5 | y' = y^2, y(0) = 1 | y'
 y'' - y' - 6y = 0, y(0) = 1, y'(0) = 8 | y'' - 4y' + 4y = 0 | y'' + 2y' + 5y = 0 | y'' + 4y = 4cos(2x), y(0) = 0, y'(0) = 0 | y'' + 3y' + 2y = 4x | y'' - y = 6e^x | y'' + y = 1/cos(x) | x^2*y'' - 2y = 0 | d^2y/dx^2 = 6x | y'' = x*y
 dsolve(y' = 3x^2) | issolution(y = 5/x, x*y' + y = 0) | issolution(y = x^2, y' = 2y) | issolution(y = sin(x), y'' + y = 0) | rests(y' = y*(3 - y)) | rests(y' = y^2) | rests(y' = y^2 + 1) | rests(y' = x*y) | rests(P' = P*(1 - P/10) - 8/5)
 euler(y' = x + y, y(0) = 1, 1, 4) | euler(y' = -10y, y(0) = 1, 1, 4) | euler(y' = y, 1, 3) | f(x) = x^3; f'(2) | g(t) = sin(2t); g''(t) | f(x) = x^2; f'(x) + f(x)
+summary(12, 14, 15, 15, 17, 18, 21, 40) | summary(5) | summary(1/2, 1/3) | freq(3, 5, 3, 4, 5, 3) | freq(1/2, 0.5, -1) | bins([1, 2, 6, 7, 12], 5) | bins([-3, 0, 4.5], 2) | bins([1, 2], 0) | bins([1, 1000000], 1)
+mean(2, 3, 5, 6, 9) | mean(1/2, 1/3, 2/3) | mean(a, a + 4) | mean(7) | median(11, 2, 8, 5, 17, 6) | median(14, 3, 9) | mode(2, 3, 3, 5, 5) | mode(1, 2) | quartiles(1, 3, 4, 7, 9, 10, 15) | quartiles(3) | range(7, -5, 12)
+wmean([90, 80, 70], [20, 30, 50]) | wmean([1, 2], [1]) | wmean([1, 2], [0, 0]) | wmean([1, 2], [-1, 2]) | geomean(2, 8) | geomean(1.1, 1.2, 1.65) | geomean(1, -2) | harmean(60, 40) | harmean(1, 0)
+iqr(10, 12, 15, 21, 22, 30) | outliers(12, 14, 15, 15, 17, 18, 21, 40) | outliers(1, 2, 3, 4) | percentile([11, 14, 15, 19, 22, 26, 31, 38], 70) | percentile([1, 2], 101) | zscore(82, 70, 8) | zscore(1, 2, 0)
+pvar(3, 7, 8, 14) | pstdev(2, 4, 4, 4, 5, 5, 7, 9) | var(5, 9, 10, 12) | stdev(4, 8, 12) | stdev(0, 6) | stdev(4) | pstdev(1, 2, 3)
 """
 
 #: (typed, right, form, tolerance)
@@ -1303,6 +1308,9 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: A list.\nnumber line: 0..12\ny: -0.8..2.6\ndrag A = (9, 0) step 1\nslider s = 1 (0..2)\ndots 2, 3 + s, 3, 6, A_x\nboxplot 2, 3, 3, 6, A_x at 1.4 \"name\"\nshow \"mean\" = mean(2, 3, 5, A_x)\nshow \"median\" = median(2, 3, 5, A_x)\nshow \"spread\" = pstdev(2, 3, 5, A_x)",
+    "alt: Groups.\nx: 0..20\ny: -1..5\nslider w = 5 (1..10 step 1)\nhistogram 1, 2, 6, 7, 12 by w",
+    "alt: Bars.\nx: 0..4\ny: -2..14\nbars 12, 7, 4 \"bus, bike, walk\"", "alt: x\nbars 1, 2 \"one\"", "alt: x\nhistogram 1, 2", "alt: x\ndots", "alt: x\nboxplot 1, 2 at z",
     "alt: Slopes and a path.\nx: -3..3\ny: -3..3\ndrag A = (0, 1)\nslider k = 1 (0..2)\nslopes k*x - y\nfollow k*x - y from A \"path\"\ndashed follow x - y from (0, -1)",
     "alt: x\nslopes x - z", "alt: x\nfollow x - y", "alt: x\nfollow x - y from 3",
     "alt: Polar curves.\ngrid: polar\nx: -3..3\ny: -3..3\nslider a = 1 (0..2)\nr = 1 + a*cos(t) \"heart\"\nr = t/2 for t in 0..3pi\ndashed r = 1/2\nr = 3cos(2t) for 0..pi",

@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.55.0] - 2026-12-28
+
+### Added
+
+- **Statistics and probability from the ground up**, a new track. **Unit 1, data**, has 16 lessons, ST0 to ST15: questions with many answers, counting and shares, the shape of a list, the mean, the median and the mode, which middle to choose, weights, speeds and growth, quartiles, box plots and outliers, the standard deviation, why a sample is divided by one less, moving and stretching a list, z-scores, pictures that mislead, and one list from start to finish.
+- **Describing data**, a deck of 68 questions with typed answers, a lesson quiz with 64 questions, and 17 achievements.
+- **Endless data**: twenty-four kinds of questions with new numbers on every run, on the site and with `sparkquill generate data`.
+- **New math tools for data**: `summary` puts everything about a list on one page, `freq` and `bins` count, `wmean`, `geomean` and `harmean` are averages for weights, growth and speed, `iqr` and `outliers` use the quartiles, `percentile` finds a place in the line, and `zscore` says how unusual a value is.
+- `mean`, `median`, `quartiles`, `range`, `var`, `stdev`, `pvar` and `pstdev` show their steps.
+- **Data in graphs**: `dots`, `boxplot`, `histogram` and `bars` draw a list, and `mean`, `median` and `pstdev` can be used in a formula, so the balance point moves when you drag a value. The math page draws dots and a box plot, or a histogram, for a list you type.
+
 ## [2.54.0] - 2026-12-27
 
 ### Added
@@ -2845,7 +2856,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.54.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.55.0...HEAD
+[2.55.0]: https://github.com/EthicSyber/sparkquill/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/EthicSyber/sparkquill/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/EthicSyber/sparkquill/compare/v2.52.0...v2.53.0
 [2.52.0]: https://github.com/EthicSyber/sparkquill/compare/v2.51.0...v2.52.0

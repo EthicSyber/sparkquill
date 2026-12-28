@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -22,13 +22,16 @@ import re
 from typing import Any
 
 from ..errors import GraphError, MathError, MathSyntaxError
-from .expr import HALF, PI, Expr, add, div, evalf, fn, from_tree, letters, mul, num, power, sub, sym
+from .expr import HALF, PI, Expr, add, div, evalf, fn, from_tree, letters, mul, neg, num, power, sub, sym
 from .syntax import parse
 
 MAX_GRAPH = 3000
 MAX_LINES = 40
 MAX_SLIDERS = 6
 HELPERS = ("dist", "angle", "area")
+MEASURES = ("mean", "median", "pstdev")   # of a list of numbers
+MAX_VALUES = 200
+MAX_BARS = 12
 _NAME = re.compile(r"^[A-Z][0-9]?$")
 _SLIDER = re.compile(r"^([a-z])[ ]*=[ ]*(.+?)[ ]*\((.+?)\.\.(.+?)(?:[ ]+step[ ]+(.+?))?\)$")
 _NAMED = re.compile(r"^([A-Z][0-9]?)[ ]*=[ ]*(\(.*\))$")
@@ -41,6 +44,7 @@ _KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number lin
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
 _FROM = re.compile(r"^(.+)[ ]+from[ ]+(.+)$")
 _DASHED = ("segment", "line", "ray", "curve", "r", "follow")   # what `dashed` can stand in front of
+_LISTS = ("dots", "boxplot", "histogram", "bars")
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
 
 
@@ -50,7 +54,7 @@ class _Reader:
         self.sliders: list[dict[str, Any]] = []
 
     def expr(self, text: str, more: tuple[str, ...] = ()) -> Expr:
-        e = from_tree(self._plain(parse(text, HELPERS)))
+        e = from_tree(self._plain(parse(text, HELPERS + MEASURES, lists=MEASURES)))
         known = {*more, *(s["name"] for s in self.sliders), *(f"{p}_{c}" for p in self.points for c in "xy")}
         for name in letters(e):
             if name not in known:
@@ -65,7 +69,15 @@ class _Reader:
                     raise MathSyntaxError(f"{t[1]} needs the names of points.")
                 ps.append((sym(a[1] + "_x"), sym(a[1] + "_y")))
             return ("value", _measure(t[1], ps))
+        if t[0] == "call" and t[1] in MEASURES:
+            return ("value", _of_list(t[1], [from_tree(self._plain(a)) for a in t[2:]]))
         return tuple(self._plain(x) if isinstance(x, tuple) else x for x in t)
+
+    def values(self, text: str, most: int = MAX_VALUES) -> list[Expr]:
+        out = [self.expr(p) for p in split_top(text)]
+        if len(out) > most:
+            raise MathSyntaxError(f"At most {most} numbers fit here.")
+        return out
 
     def number(self, text: str) -> float:
         e = from_tree(parse(text))
@@ -114,6 +126,36 @@ def _measure(name: str, ps: list) -> Expr:
     return mul(num(180), power(PI, num(-1)), fn("acos", div(add(mul(a, c), mul(b, d)), size)))
 
 
+def _of_list(name: str, vs: list[Expr]) -> Expr:
+    if not vs:
+        raise MathSyntaxError(f"{name} needs a list of numbers.")
+    if name == "median":
+        return _median(vs)
+    m = div(add(*vs), num(len(vs)))
+    return m if name == "mean" else power(div(add(*(power(sub(v, m), num(2)) for v in vs)), num(len(vs))), HALF)
+
+
+def _median(vs: list[Expr]) -> Expr:
+    """The middle of a list in which one value can move: it goes along with it, but only from one neighbor to the other."""
+    moving = [v for v in vs if letters(v)]
+    still = sorted((v for v in vs if not letters(v)), key=evalf)
+    if len(moving) > 1:
+        raise MathSyntaxError("In a median, only one of the values can move.")
+    if not moving:
+        half = len(still) // 2
+        return still[half] if len(still) % 2 else div(add(still[half - 1], still[half]), num(2))
+    if not still:
+        return moving[0]
+    def held(low: Expr, high: Expr) -> Expr:
+        return mul(HALF, add(fn("abs", sub(moving[0], low)), neg(fn("abs", sub(moving[0], high))), low, high))
+    half = len(still) // 2
+    if len(still) % 2 == 0:
+        return held(still[half - 1], still[half])
+    if len(still) == 1:
+        return div(add(moving[0], still[0]), num(2))
+    return mul(HALF, add(still[half], held(still[half - 1], still[half + 1])))
+
+
 def split_top(text: str) -> list[str]:
     """``text`` at the commas that are outside every bracket."""
     out, cur, depth = [], "", 0
@@ -139,6 +181,31 @@ def _operands(text: str) -> list[str]:
         depth += (ch == "(") - (ch == ")")
         cur += ch
     return [*out, cur] if cur else out
+
+
+def _list_item(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
+    """Something drawn from a list of numbers."""
+    if word == "dots":
+        return {"kind": "dots", "values": r.values(rest), "label": label}
+    if word == "boxplot":
+        text, at, height = rest.partition(" at ")
+        values = r.values(text)
+        if len(values) < 2:
+            raise MathSyntaxError("A box plot needs at least two numbers.")
+        return {"kind": "boxplot", "values": values, "height": r.number(height) if at else 1.0, "label": label}
+    if word == "histogram":
+        text, by, width = rest.partition(" by ")
+        if not by:
+            raise MathSyntaxError("A histogram needs a width for its groups: histogram 3, 4, 4, 9 by 2.")
+        values, size = r.values(text), r.expr(width)
+        if not letters(size) and (evalf(size) <= 0 or any(not letters(v) and abs(evalf(v)) / evalf(size) > 1e6 for v in values)):
+            raise MathSyntaxError("The width of a group must be above zero, and not too small.")
+        return {"kind": "histogram", "values": values, "width": size, "label": label}
+    values = r.values(rest, MAX_BARS)
+    names = [n.strip(" ") for n in label.split(",")] if label else [""] * len(values)
+    if len(names) != len(values):
+        raise MathSyntaxError('Bars need one name for each number: bars 5, 3 "red, blue".')
+    return {"kind": "bars", "values": values, "names": names, "label": ""}
 
 
 def _part(r: _Reader, text: str) -> dict[str, Any]:
@@ -211,6 +278,8 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         return {"kind": word, "name": name, "at": at, "label": label, **({"step": step} if step else {})}
     if word == "mark":
         return {"kind": "mark", "parts": [_part(r, p) for p in rest.split(" or ")], "label": label}
+    if word in _LISTS:
+        return _list_item(r, word, rest, label)
     if word in _SHAPES:
         parts = _operands(rest)
         count = int(parts.pop(0)) if word in _MARKS and parts and parts[0] in ("1", "2", "3") else 1

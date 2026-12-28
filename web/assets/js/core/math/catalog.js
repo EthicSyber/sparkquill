@@ -1279,6 +1279,15 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "summary",
+    "call": "summary(values)",
+    "topic": "Statistics and probability",
+    "about": "Everything about a list on one page.",
+    "example": "summary(4, 8, 15, 16, 23, 42)",
+    "least": 1,
+    "most": 200
+  },
+  {
     "name": "mean",
     "call": "mean(values)",
     "topic": "Statistics and probability",
@@ -1306,6 +1315,51 @@ export const TOOLS = [
     "most": 200
   },
   {
+    "name": "wmean",
+    "call": "wmean(values, weights)",
+    "topic": "Statistics and probability",
+    "about": "An average where some values count more than others.",
+    "example": "wmean([90, 80, 70], [3, 2, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "geomean",
+    "call": "geomean(values)",
+    "topic": "Statistics and probability",
+    "about": "The average factor, for things that multiply.",
+    "example": "geomean(1.5, 0.96)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "harmean",
+    "call": "harmean(values)",
+    "topic": "Statistics and probability",
+    "about": "The average speed over stretches of the same length.",
+    "example": "harmean(60, 40)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "freq",
+    "call": "freq(values)",
+    "topic": "Statistics and probability",
+    "about": "How often each value comes, as a table.",
+    "example": "freq(3, 5, 3, 4, 5, 3)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "bins",
+    "call": "bins(values, width)",
+    "topic": "Statistics and probability",
+    "about": "How many values fall into each group of this width.",
+    "example": "bins([3, 8, 12, 17, 4], 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "range",
     "call": "range(values)",
     "topic": "Statistics and probability",
@@ -1322,6 +1376,33 @@ export const TOOLS = [
     "example": "quartiles(1, 3, 5, 7, 9, 11)",
     "least": 1,
     "most": 200
+  },
+  {
+    "name": "iqr",
+    "call": "iqr(values)",
+    "topic": "Statistics and probability",
+    "about": "The third quartile minus the first.",
+    "example": "iqr(1, 3, 5, 7, 9, 11)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "outliers",
+    "call": "outliers(values)",
+    "topic": "Statistics and probability",
+    "about": "Values that stand far apart from the rest.",
+    "example": "outliers(12, 14, 15, 15, 17, 40)",
+    "least": 1,
+    "most": 200
+  },
+  {
+    "name": "percentile",
+    "call": "percentile(values, percent)",
+    "topic": "Statistics and probability",
+    "about": "The value with at least this share of the list at or below it.",
+    "example": "percentile([12, 15, 19, 30, 41], 80)",
+    "least": 2,
+    "most": 2
   },
   {
     "name": "var",
@@ -1358,6 +1439,15 @@ export const TOOLS = [
     "example": "pstdev(2, 4, 4, 4, 5, 5, 7, 9)",
     "least": 1,
     "most": 200
+  },
+  {
+    "name": "zscore",
+    "call": "zscore(value, mean, sd)",
+    "topic": "Statistics and probability",
+    "about": "How many standard deviations a value is from the mean.",
+    "example": "zscore(82, 70, 8)",
+    "least": 3,
+    "most": 3
   },
   {
     "name": "linreg",

@@ -62,4 +62,5 @@ export const TOPICS = Object.freeze([
     title: 'Endless differential equations',
     about: 'Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.',
   },
+  { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
 ]);

@@ -14,7 +14,9 @@ import { h, mount } from './dom.js';
 const NS = 'http://www.w3.org/2000/svg';
 const MIN_HEIGHT = 240;
 const MAX_HEIGHT = 460;
-const LINE_HEIGHT = 110;
+/** On a number line, one step up is this many pixels. */
+const LINE_UNIT = 55;
+const DOT = 5.5;
 /** Far outside every drawing, and still a number that browsers can draw. */
 const FAR = 5000;
 const SERIES = 5;
@@ -78,7 +80,7 @@ function prepare(graph) {
   let series = 0;
   return graph.items.map((item) => {
     const out = { ...item };
-    for (const key of ['at', 'value', 'span', 'radius', 'points']) if (item[key]) out[key] = go(item[key]);
+    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width']) if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
     const isPlain = ['slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
@@ -94,7 +96,7 @@ function prepare(graph) {
 function makeScale(graph, width) {
   let { x, y } = graph;
   let height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, width * 0.7));
-  if (graph.line) height = LINE_HEIGHT;
+  if (graph.line) height = LINE_UNIT * (y[1] - y[0]);
   else if (graph.equal) {
     height = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, (width * (y[1] - y[0])) / (x[1] - x[0])));
     // The same scale both ways: show more of the axis that has room to spare.
@@ -596,6 +598,86 @@ class Drawing {
     return (Math.max(low, scale.x[0]) + Math.min(high, scale.x[1])) / 2;
   }
 
+  /** The numbers of a list, in order. */
+  listOf(item) {
+    return item.values
+      .map((f) => f(this.env))
+      .filter(Number.isFinite)
+      .sort((a, b) => a - b);
+  }
+
+  /** A dot for every number, stacked where numbers are the same. On a number line the dots touch, elsewhere each is one step higher. */
+  dots(item) {
+    const { scale, graph } = this;
+    let height = 0;
+    const all = this.listOf(item);
+    all.forEach((v, i) => {
+      height = i && Math.abs(v - all[i - 1]) < 1e-9 ? height + 1 : 1;
+      const y = graph.line ? scale.py(0) - DOT * (2.3 * height - 0.6) : scale.py(height);
+      this.back.append(s('circle', { class: `graph__end viz-c${item.series}`, cx: scale.px(v).toFixed(2), cy: y.toFixed(2), r: DOT }));
+    });
+    if (all.length) this.words(item.label, scale.px(all[0]), scale.py(graph.line ? 0.6 : 1));
+  }
+
+  /** The box holds the middle half. The lines reach the last values within 1.5 box lengths, and the rest are dots. */
+  boxplot(item) {
+    const { scale } = this;
+    const all = this.listOf(item);
+    if (all.length < 2) return;
+    const middle = (vs) => (vs[Math.floor((vs.length - 1) / 2)] + vs[Math.floor(vs.length / 2)]) / 2;
+    const half = Math.floor(all.length / 2);
+    const [low, center, high] = [middle(all.slice(0, half)), middle(all), middle(all.slice(-half))];
+    const far = 1.5 * (high - low) + 1e-9;
+    const near = all.filter((v) => v >= low - far && v <= high + far);
+    const y = item.height;
+    const size = 13 / Math.abs(scale.py(0) - scale.py(1));
+    const box = `${path(scale, [[low, y - size], [low, y + size], [high, y + size], [high, y - size]])}Z`; // prettier-ignore
+    const strokes = [
+      [[near[0], y], [low, y]],
+      [[high, y], [near.at(-1), y]],
+      [[center, y - size], [center, y + size]],
+      ...[near[0], near.at(-1)].map((v) => [[v, y - size / 2], [v, y + size / 2]]),
+    ]; // prettier-ignore
+    this.fill(item, box);
+    this.stroke(item, box + strokes.map((p) => path(scale, p)).join(''));
+    for (const v of all) {
+      if (v < near[0] || v > near.at(-1)) this.back.append(s('circle', { class: `graph__end viz-c${item.series}`, cx: scale.px(v), cy: scale.py(y), r: 4 }));
+    }
+    this.words(item.label, scale.px(near[0]) - 9, scale.py(y + size) + 3);
+  }
+
+  column(item, from, to, height) {
+    const d = `${path(this.scale, [[from, 0], [from, height], [to, height], [to, 0]])}Z`; // prettier-ignore
+    this.fill(item, d);
+    this.stroke(item, d);
+  }
+
+  /** How many numbers fall into each group. One on a border belongs to the group above it. */
+  histogram(item) {
+    const count = new Map();
+    const width = item.width(this.env);
+    if (!(width > 1e-6)) return;
+    for (const v of this.listOf(item)) {
+      const k = Math.floor(v / width + 1e-9);
+      count.set(k, (count.get(k) ?? 0) + 1);
+    }
+    for (const [k, n] of count) this.column(item, k * width, (k + 1) * width, n);
+    const first = Math.min(...count.keys());
+    if (count.size) this.words(item.label, this.scale.px(first * width), this.scale.py(count.get(first)));
+  }
+
+  /** A bar at 1, 2, 3 and so on, with its height on top and its name below. */
+  bars(item) {
+    const { scale } = this;
+    item.values.forEach((f, i) => {
+      const height = f(this.env);
+      if (!Number.isFinite(height)) return;
+      this.column(item, i + 0.65, i + 1.35, height);
+      this.front.append(centered(pretty(height), scale.px(i + 1), scale.py(height) - 11));
+      this.front.append(centered(item.names[i], scale.px(i + 1), scale.py(0) + 14));
+    });
+  }
+
   text(item) {
     const at = this.of(item.at);
     if (allFinite(at))
@@ -650,7 +732,8 @@ class Drawing {
     const zeroY = scale.py(0);
     const labelY = Math.min(height - 5, Math.max(13, zeroY + 14));
     const labelX = Math.min(width - 5, Math.max(28, zeroX - 5));
-    for (const { at, label } of ticks(scale.x, width, graph.xstep)) {
+    const isNamed = this.items.some((i) => i.kind === 'bars'); // bars have names in place of numbers
+    for (const { at, label } of isNamed ? [] : ticks(scale.x, width, graph.xstep)) {
       const x = scale.px(at);
       out.append(s('path', { class: at === 0 ? 'graph__axis' : 'graph__grid', d: `M${x.toFixed(2)},0V${height}` }));
       if (at !== 0 && label && x > 12 && x < width - 12) out.append(s('text', { class: 'graph__tick', x, y: labelY, 'text-anchor': 'middle' }, label));
@@ -737,6 +820,7 @@ export function graphView(text) {
   /** Move a point to the nearest place on its steps, inside the drawing. */
   function put(d, to) {
     state.places[d.name] = to.map((v, i) => {
+      if (i && graph.line) return state.places[d.name][1]; // a number line has only one direction
       const axis = i ? 'y' : 'x';
       const step = stepOf(d, axis);
       const [low, high] = graph[axis];

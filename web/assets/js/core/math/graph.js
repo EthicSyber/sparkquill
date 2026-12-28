@@ -5,13 +5,19 @@
  */
 import { GraphError, MathError, MathSyntaxError } from '../errors.js';
 import { onlyThese } from './algebra.js';
-import { Expr, HALF, PI, add, div, evalf, fn, fromTree, letters, mul, num, power, sub, sym } from './expr.js';
+import { Expr, HALF, PI, add, div, evalf, fn, fromTree, letters, mul, neg, num, power, sub, sym } from './expr.js';
 import { parse } from './syntax.js';
 
 const MAX_GRAPH = 3000;
 const MAX_LINES = 40;
 const MAX_SLIDERS = 6;
 const HELPERS = new Set(['dist', 'angle', 'area']);
+/** What can be measured of a list of numbers. */
+const MEASURES = new Set(['mean', 'median', 'pstdev']);
+const NAMES = new Set([...HELPERS, ...MEASURES]);
+const LISTS = ['dots', 'boxplot', 'histogram', 'bars'];
+const MAX_VALUES = 200;
+const MAX_BARS = 12;
 const NAME = /^[A-Z][0-9]?$/;
 const SLIDER = /^([a-z]) *= *(.+?) *\((.+?)\.\.(.+?)(?: +step +(.+?))?\)$/s;
 const NAMED = /^([A-Z][0-9]?) *= *(\(.*\))$/s;
@@ -44,19 +50,26 @@ class Reader {
   }
 
   expr(text, more = []) {
-    const e = fromTree(this.plain(parse(text, HELPERS)));
+    const e = fromTree(this.plain(parse(text, NAMES, { lists: MEASURES })));
     const known = new Set([...more, ...this.sliders.map((s) => s.name), ...this.points.flatMap((p) => [`${p}_x`, `${p}_y`])]);
     for (const name of letters(e)) if (!known.has(name)) throw wrong(`"${name}" is not known here.`);
     return e;
   }
 
   plain(t) {
+    if (t[0] === 'call' && MEASURES.has(t[1])) return ['value', ofList(t[1], t.slice(2).map((a) => fromTree(this.plain(a))))]; // prettier-ignore
     if (t[0] !== 'call' || !HELPERS.has(t[1])) return t.map((x) => (Array.isArray(x) ? this.plain(x) : x));
     const ps = t.slice(2).map((a) => {
       if (a[0] !== 'sym' || !this.points.includes(a[1])) throw wrong(`${t[1]} needs the names of points.`);
       return [sym(`${a[1]}_x`), sym(`${a[1]}_y`)];
     });
     return ['value', measure(t[1], ps)];
+  }
+
+  values(text, most = MAX_VALUES) {
+    const out = splitTop(text).map((p) => this.expr(p));
+    if (out.length > most) throw wrong(`At most ${most} numbers fit here.`);
+    return out;
   }
 
   number(text) {
@@ -107,6 +120,28 @@ function measure(name, ps) {
   const [u, v] = [gap(ps[1], ps[0]), gap(ps[1], ps[2])];
   const cos = div(add(mul(u[0], v[0]), mul(u[1], v[1])), mul(size(u), size(v)));
   return mul(num(180), power(PI, num(-1)), fn('acos', cos));
+}
+
+function ofList(name, vs) {
+  if (!vs.length) throw wrong(`${name} needs a list of numbers.`);
+  if (name === 'median') return median(vs);
+  const m = div(add(...vs), num(vs.length));
+  return name === 'mean' ? m : power(div(add(...vs.map((v) => power(sub(v, m), num(2)))), num(vs.length)), HALF);
+}
+
+/** The middle of a list in which one value can move: it goes along with it, but only from one neighbor to the other. */
+function median(vs) {
+  const moving = vs.filter((v) => letters(v).length);
+  const still = vs.filter((v) => !letters(v).length).sort((a, b) => evalf(a) - evalf(b));
+  if (moving.length > 1) throw wrong('In a median, only one of the values can move.');
+  const half = Math.floor(still.length / 2);
+  if (!moving.length) return still.length % 2 ? still[half] : div(add(still[half - 1], still[half]), num(2));
+  const [v] = moving;
+  if (!still.length) return v;
+  const held = (low, high) => mul(HALF, add(fn('abs', sub(v, low)), neg(fn('abs', sub(v, high))), low, high));
+  if (still.length % 2 === 0) return held(still[half - 1], still[half]);
+  if (still.length === 1) return div(add(v, still[0]), num(2));
+  return mul(HALF, add(still[half], held(still[half - 1], still[half + 1])));
 }
 
 /** `text` at the commas that are outside every bracket. */
@@ -224,6 +259,32 @@ function markPart(r, text) {
   return out;
 }
 
+/** Something drawn from a list of numbers. */
+function listItem(r, word, rest, label) {
+  if (word === 'dots') return { kind: 'dots', values: r.values(rest), label };
+  if (word === 'boxplot') {
+    const [text, at, height] = partition(rest, ' at ');
+    const values = r.values(text);
+    if (values.length < 2) throw wrong('A box plot needs at least two numbers.');
+    return { kind: 'boxplot', values, height: at ? r.number(height) : 1, label };
+  }
+  if (word === 'histogram') {
+    const [text, by, end] = partition(rest, ' by ');
+    if (!by) throw wrong('A histogram needs a width for its groups: histogram 3, 4, 4, 9 by 2.');
+    const values = r.values(text);
+    const width = r.expr(end);
+    const size = letters(width).length ? 1 : evalf(width);
+    if (size <= 0 || (!letters(width).length && values.some((v) => !letters(v).length && Math.abs(evalf(v)) / size > 1e6))) {
+      throw wrong('The width of a group must be above zero, and not too small.');
+    }
+    return { kind: 'histogram', values, width, label };
+  }
+  const values = r.values(rest, MAX_BARS);
+  const names = label ? label.split(',').map(strip) : values.map(() => '');
+  if (names.length !== values.length) throw wrong('Bars need one name for each number: bars 5, 3 "red, blue".');
+  return { kind: 'bars', values, names, label: '' };
+}
+
 function item(r, line) {
   let label = '';
   const named = LABEL.exec(line);
@@ -244,6 +305,7 @@ function item(r, line) {
   if (word === 'slider') return slider(r, rest);
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
   if (word === 'mark') return { kind: 'mark', parts: rest.split(' or ').map((p) => markPart(r, p)), label };
+  if (LISTS.includes(word)) return listItem(r, word, rest, label);
   if (Object.hasOwn(SHAPES, word)) {
     const parts = operands(rest);
     const count = MARKS.has(word) && ['1', '2', '3'].includes(parts[0]) ? Number(parts.shift()) : 1;

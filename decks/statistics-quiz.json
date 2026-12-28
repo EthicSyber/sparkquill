@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "statistics-quiz",
+  "title": "Statistics and probability from the ground up: lesson quiz",
+  "description": "One short quiz per written lesson of the Statistics and probability from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "st00-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these is a statistical question?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many hours does a day have?"
+        },
+        {
+          "id": "B",
+          "text": "How many players are in a football team?"
+        },
+        {
+          "id": "C",
+          "text": "How long do people in this town sleep?"
+        },
+        {
+          "id": "D",
+          "text": "What's the capital of Kenya?"
+        }
+      ],
+      "answer": "C",
+      "category": "ST0: Questions with many answers",
+      "explanation": "It has many answers, and none of them is *the* answer."
+    },
+    {
+      "id": "st00-q2",
+      "type": "multiple-choice",
+      "prompt": "Which variable is categorical, although it's written with digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of rooms"
+        },
+        {
+          "id": "B",
+          "text": "The age in years"
+        },
+        {
+          "id": "C",
+          "text": "The weight in kilograms"
+        },
+        {
+          "id": "D",
+          "text": "The zip code"
+        }
+      ],
+      "answer": "D",
+      "category": "ST0: Questions with many answers",
+      "explanation": "It's a name for a place. Adding two zip codes makes no sense."
+    },
+    {
+      "id": "st00-q3",
+      "type": "multiple-choice",
+      "prompt": "A factory tests 50 of the 20,000 lamps it made this week. What are the 50 lamps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The population"
+        },
+        {
+          "id": "B",
+          "text": "The variable"
+        },
+        {
+          "id": "C",
+          "text": "The sample"
+        },
+        {
+          "id": "D",
+          "text": "The frequency"
+        }
+      ],
+      "answer": "C",
+      "category": "ST0: Questions with many answers",
+      "explanation": "The population is all 20,000 lamps. You can't burn them all."
+    },
+    {
+      "id": "st00-q4",
+      "type": "multiple-choice",
+      "prompt": "Which variable do you count, instead of measuring it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height of a tree"
+        },
+        {
+          "id": "B",
+          "text": "The time for a race"
+        },
+        {
+          "id": "C",
+          "text": "The number of siblings"
+        },
+        {
+          "id": "D",
+          "text": "The temperature at noon"
+        }
+      ],
+      "answer": "C",
+      "category": "ST0: Questions with many answers",
+      "explanation": "It jumps from one whole number to the next. The others can be anything in between."
+    },
+    {
+      "id": "st01-q1",
+      "type": "multiple-choice",
+      "prompt": "In school A, 60 of 400 students sing in the choir, and in school B it's 45 of 150. Where is singing more common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In A, because 60 is more than 45"
+        },
+        {
+          "id": "B",
+          "text": "In A, because it has more students"
+        },
+        {
+          "id": "C",
+          "text": "In B, because 30% is more than 15%"
+        },
+        {
+          "id": "D",
+          "text": "It's the same in both of them"
+        }
+      ],
+      "answer": "C",
+      "category": "ST1: Count and compare",
+      "explanation": "To compare groups of different sizes, compare shares."
+    },
+    {
+      "id": "st01-q2",
+      "type": "multiple-choice",
+      "prompt": "What do all relative frequencies of a table add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of answers"
+        },
+        {
+          "id": "B",
+          "text": "The number of groups"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the data"
+        }
+      ],
+      "answer": "C",
+      "category": "ST1: Count and compare",
+      "explanation": "Together they are the whole, so 1 or 100%. Rounding may move it a little."
+    },
+    {
+      "id": "st01-q3",
+      "type": "multiple-choice",
+      "prompt": "A tax goes up from 10% to 12%. Which sentence is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes up by 20 percentage points, and by 2 percent"
+        },
+        {
+          "id": "B",
+          "text": "It goes up by 2 percentage points, and by 20 percent"
+        },
+        {
+          "id": "C",
+          "text": "It goes up by 2 percent, and that's all there is to say"
+        },
+        {
+          "id": "D",
+          "text": "It goes up by 12 percentage points, and by 10 percent"
+        }
+      ],
+      "answer": "B",
+      "category": "ST1: Count and compare",
+      "explanation": "$`12 - 10 = 2`$ points, and $`\\frac{2}{10} = 20\\%`$ of what it was before."
+    },
+    {
+      "id": "st01-q4",
+      "type": "multiple-choice",
+      "prompt": "Why don't the bars of a bar chart touch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers between them are missing in the data"
+        },
+        {
+          "id": "B",
+          "text": "The groups are separate, and their order is up to you"
+        },
+        {
+          "id": "C",
+          "text": "The bars would be too hard to count otherwise"
+        },
+        {
+          "id": "D",
+          "text": "Each gap stands for the answers that were left out"
+        }
+      ],
+      "answer": "B",
+      "category": "ST1: Count and compare",
+      "explanation": "Bus, bike and car don't follow each other. In a histogram, the groups do."
+    },
+    {
+      "id": "st02-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a histogram and a bar chart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A histogram shows groups of numbers that follow each other"
+        },
+        {
+          "id": "B",
+          "text": "A histogram shows shares, and a bar chart shows how often"
+        },
+        {
+          "id": "C",
+          "text": "A histogram can only be used for whole numbers"
+        },
+        {
+          "id": "D",
+          "text": "A bar chart is always in order from high to low"
+        }
+      ],
+      "answer": "A",
+      "category": "ST2: The shape of a list",
+      "explanation": "That's why its bars touch and can't change places."
+    },
+    {
+      "id": "st02-q2",
+      "type": "multiple-choice",
+      "prompt": "Most people in a town earn a little, and a few earn very much. What's the shape of the incomes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Skewed to the left"
+        },
+        {
+          "id": "B",
+          "text": "Skewed to the right"
+        },
+        {
+          "id": "C",
+          "text": "Symmetric"
+        },
+        {
+          "id": "D",
+          "text": "Two peaks of the same height"
+        }
+      ],
+      "answer": "B",
+      "category": "ST2: The shape of a list",
+      "explanation": "The name follows the tail, and the tail is where the large incomes are."
+    },
+    {
+      "id": "st02-q3",
+      "type": "multiple-choice",
+      "prompt": "Groups go from 0 to under 5, 5 to under 10, and so on. Where does the value 5 belong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Into the group from 0 to under 5"
+        },
+        {
+          "id": "B",
+          "text": "Into both groups"
+        },
+        {
+          "id": "C",
+          "text": "Into neither of them"
+        },
+        {
+          "id": "D",
+          "text": "Into the group from 5 to under 10"
+        }
+      ],
+      "answer": "D",
+      "category": "ST2: The shape of a list",
+      "explanation": "\"Under 5\" leaves it out of the first group."
+    },
+    {
+      "id": "st02-q4",
+      "type": "multiple-choice",
+      "prompt": "A list of heights has two peaks. What should you think of first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean must be in the taller peak"
+        },
+        {
+          "id": "B",
+          "text": "Somebody measured everything twice"
+        },
+        {
+          "id": "C",
+          "text": "The groups of the histogram are too narrow"
+        },
+        {
+          "id": "D",
+          "text": "Two groups may be mixed in it"
+        }
+      ],
+      "answer": "D",
+      "category": "ST2: The shape of a list",
+      "explanation": "Children and parents, for example. Look at each group for itself."
+    },
+    {
+      "id": "st03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the mean of a list tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which value comes more often than all the others"
+        },
+        {
+          "id": "B",
+          "text": "Which value half of the others are below"
+        },
+        {
+          "id": "C",
+          "text": "How far the values are away from each other"
+        },
+        {
+          "id": "D",
+          "text": "How much each one gets if you share the total equally"
+        }
+      ],
+      "answer": "D",
+      "category": "ST3: Equal shares",
+      "explanation": "Total divided by how many."
+    },
+    {
+      "id": "st03-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the distances of all values from the mean add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "The range"
+        },
+        {
+          "id": "D",
+          "text": "It's different for each list"
+        }
+      ],
+      "answer": "B",
+      "category": "ST3: Equal shares",
+      "explanation": "The mean is the point of balance. What's missing on the left is there on the right."
+    },
+    {
+      "id": "st03-q3",
+      "type": "multiple-choice",
+      "prompt": "A value in a list of 10 gets 30 larger. What happens to the mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets 3 larger"
+        },
+        {
+          "id": "B",
+          "text": "It gets 30 larger"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It gets 10 larger"
+        }
+      ],
+      "answer": "A",
+      "category": "ST3: Equal shares",
+      "explanation": "All ten share the change."
+    },
+    {
+      "id": "st03-q4",
+      "type": "multiple-choice",
+      "prompt": "The mean number of people in a household is 2.3. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The total number of people is 2.3 times the number of households"
+        },
+        {
+          "id": "B",
+          "text": "Most of the households have two or three people in them"
+        },
+        {
+          "id": "C",
+          "text": "Half of the households have more than 2.3 people in them"
+        },
+        {
+          "id": "D",
+          "text": "Somebody made a mistake, because there's no 0.3 of a person"
+        }
+      ],
+      "answer": "A",
+      "category": "ST3: Equal shares",
+      "explanation": "A mean is a share, so it doesn't have to be a value from the list."
+    },
+    {
+      "id": "st04-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you have to do before you look for the median?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add up all the values"
+        },
+        {
+          "id": "B",
+          "text": "Take out the outliers"
+        },
+        {
+          "id": "C",
+          "text": "Take out what comes twice"
+        },
+        {
+          "id": "D",
+          "text": "Put the list in order"
+        }
+      ],
+      "answer": "D",
+      "category": "ST4: The one in the middle",
+      "explanation": "The value in the middle of an unsorted row means nothing."
+    },
+    {
+      "id": "st04-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the median of 8 values in order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the point halfway between the 4th and the 5th"
+        },
+        {
+          "id": "B",
+          "text": "Take the 4th, because it's half of 8"
+        },
+        {
+          "id": "C",
+          "text": "Take the 5th, because it's the larger one"
+        },
+        {
+          "id": "D",
+          "text": "Take the point halfway between the 1st and the 8th"
+        }
+      ],
+      "answer": "A",
+      "category": "ST4: The one in the middle",
+      "explanation": "With an even number of values, there are two in the middle."
+    },
+    {
+      "id": "st04-q3",
+      "type": "multiple-choice",
+      "prompt": "A billionaire moves into a small village. What happens to the incomes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean jumps up, and the median hardly moves"
+        },
+        {
+          "id": "B",
+          "text": "The median jumps up, and the mean hardly moves"
+        },
+        {
+          "id": "C",
+          "text": "Both of them jump up by about the same amount"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them moves, because it's only one person"
+        }
+      ],
+      "answer": "A",
+      "category": "ST4: The one in the middle",
+      "explanation": "The median only cares about the order. That makes it resistant."
+    },
+    {
+      "id": "st04-q4",
+      "type": "multiple-choice",
+      "prompt": "Which kind of middle can you find for favorite colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean"
+        },
+        {
+          "id": "B",
+          "text": "The median"
+        },
+        {
+          "id": "C",
+          "text": "The mode"
+        },
+        {
+          "id": "D",
+          "text": "The mean and the median"
+        }
+      ],
+      "answer": "C",
+      "category": "ST4: The one in the middle",
+      "explanation": "You can't add colors or put them in order. You can only count them."
+    },
+    {
+      "id": "st05-q1",
+      "type": "multiple-choice",
+      "prompt": "The mean price of a house in a town is much higher than the median. What does that suggest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most houses are very expensive"
+        },
+        {
+          "id": "B",
+          "text": "A few houses are very cheap"
+        },
+        {
+          "id": "C",
+          "text": "The prices are symmetric"
+        },
+        {
+          "id": "D",
+          "text": "A few houses are very expensive"
+        }
+      ],
+      "answer": "D",
+      "category": "ST5: Which middle?",
+      "explanation": "The mean moves toward the long tail."
+    },
+    {
+      "id": "st05-q2",
+      "type": "multiple-choice",
+      "prompt": "A shop knows the mean of what its 300 customers spend. What can it work out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How much it takes in all together"
+        },
+        {
+          "id": "B",
+          "text": "What a typical customer spends"
+        },
+        {
+          "id": "C",
+          "text": "How many customers spend less than the mean"
+        },
+        {
+          "id": "D",
+          "text": "What the customer in the middle spends"
+        }
+      ],
+      "answer": "A",
+      "category": "ST5: Which middle?",
+      "explanation": "Mean times how many is the total. With the median, that doesn't work."
+    },
+    {
+      "id": "st05-q3",
+      "type": "multiple-choice",
+      "prompt": "Can most people in a town earn less than the average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it's always exactly half of them"
+        },
+        {
+          "id": "B",
+          "text": "No, that's against the meaning of average"
+        },
+        {
+          "id": "C",
+          "text": "Yes, but only if somebody earns nothing"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if a few people earn very much"
+        }
+      ],
+      "answer": "D",
+      "category": "ST5: Which middle?",
+      "explanation": "The median has half of the people below it. The mean doesn't have to."
+    },
+    {
+      "id": "st05-q4",
+      "type": "multiple-choice",
+      "prompt": "In a table, 7 families have 2 children, and no other number comes as often. What's the mode?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3.5"
+        }
+      ],
+      "answer": "C",
+      "category": "ST5: Which middle?",
+      "explanation": "The mode is the value, and not how often it comes."
+    },
+    {
+      "id": "st06-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a weighted mean divided by?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of the values"
+        },
+        {
+          "id": "B",
+          "text": "The total of the weights"
+        },
+        {
+          "id": "C",
+          "text": "The largest weight"
+        },
+        {
+          "id": "D",
+          "text": "The total of the values"
+        }
+      ],
+      "answer": "B",
+      "category": "ST6: Some count more",
+      "explanation": "If the weights are percentages that add up to 100%, that's 1."
+    },
+    {
+      "id": "st06-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the mean of two class means the mean of all students?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, because both are means"
+        },
+        {
+          "id": "B",
+          "text": "When both classes have the same median"
+        },
+        {
+          "id": "C",
+          "text": "When neither class has an outlier"
+        },
+        {
+          "id": "D",
+          "text": "When both classes have the same size"
+        }
+      ],
+      "answer": "D",
+      "category": "ST6: Some count more",
+      "explanation": "Otherwise the larger class has to count more."
+    },
+    {
+      "id": "st06-q3",
+      "type": "multiple-choice",
+      "prompt": "You mix 5 liters at 20°C with 1 liter at 80°C. Where is the mean temperature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Closer to 20°C than to 80°C"
+        },
+        {
+          "id": "B",
+          "text": "Exactly halfway, at 50°C"
+        },
+        {
+          "id": "C",
+          "text": "Closer to 80°C than to 20°C"
+        },
+        {
+          "id": "D",
+          "text": "Above 80°C"
+        }
+      ],
+      "answer": "A",
+      "category": "ST6: Some count more",
+      "explanation": "$`\\frac{5 \\cdot 20 + 80}{6} = 30`$. There's five times as much of the cold water."
+    },
+    {
+      "id": "st06-q4",
+      "type": "multiple-choice",
+      "prompt": "Treatment A is better for easy cases and better for hard cases. How can B look better for all cases together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone must have made a mistake when adding them up"
+        },
+        {
+          "id": "B",
+          "text": "A was used for more people than B in both groups"
+        },
+        {
+          "id": "C",
+          "text": "A got mostly the hard cases, and B mostly the easy ones"
+        },
+        {
+          "id": "D",
+          "text": "B works better for people who are in neither group"
+        }
+      ],
+      "answer": "C",
+      "category": "ST6: Some count more",
+      "explanation": "That's Simpson's paradox. The groups have different weights for A and for B."
+    },
+    {
+      "id": "st07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which average fits growth over several years?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The plain mean of the percentages"
+        },
+        {
+          "id": "B",
+          "text": "The geometric mean of the factors"
+        },
+        {
+          "id": "C",
+          "text": "The harmonic mean of the percentages"
+        },
+        {
+          "id": "D",
+          "text": "The median of the factors"
+        }
+      ],
+      "answer": "B",
+      "category": "ST7: Speeds and growth",
+      "explanation": "Growth multiplies, so the product has to stay the same."
+    },
+    {
+      "id": "st07-q2",
+      "type": "multiple-choice",
+      "prompt": "A price goes up by 20% and then down by 20%. Where does it end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4% below the start"
+        },
+        {
+          "id": "B",
+          "text": "Exactly at the start"
+        },
+        {
+          "id": "C",
+          "text": "2% below the start"
+        },
+        {
+          "id": "D",
+          "text": "4% above the start"
+        }
+      ],
+      "answer": "A",
+      "category": "ST7: Speeds and growth",
+      "explanation": "$`1.2 \\cdot 0.8 = 0.96`$"
+    },
+    {
+      "id": "st07-q3",
+      "type": "multiple-choice",
+      "prompt": "You go there at 30 and back at 60 kilometers per hour. Why isn't the average speed 45?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You spend more time at the slow speed"
+        },
+        {
+          "id": "B",
+          "text": "You spend more time at the fast speed"
+        },
+        {
+          "id": "C",
+          "text": "The way back is always shorter"
+        },
+        {
+          "id": "D",
+          "text": "You have to stop in between"
+        }
+      ],
+      "answer": "A",
+      "category": "ST7: Speeds and growth",
+      "explanation": "It's 40. If you drove both speeds for the same *time*, it would be 45."
+    },
+    {
+      "id": "st07-q4",
+      "type": "multiple-choice",
+      "prompt": "Which question leads to the right kind of average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What has to stay the same if every value is the average?"
+        },
+        {
+          "id": "B",
+          "text": "Which of the averages gives the largest result?"
+        },
+        {
+          "id": "C",
+          "text": "Are there more than ten values in the list?"
+        },
+        {
+          "id": "D",
+          "text": "Is the list in order, from the lowest to the highest?"
+        }
+      ],
+      "answer": "A",
+      "category": "ST7: Speeds and growth",
+      "explanation": "The total, the product, or the time: that tells you which one to take."
+    },
+    {
+      "id": "st08-q1",
+      "type": "multiple-choice",
+      "prompt": "How much of a list lies between the first and the third quartile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About a quarter of the values"
+        },
+        {
+          "id": "B",
+          "text": "About three quarters of the values"
+        },
+        {
+          "id": "C",
+          "text": "About half of the values"
+        },
+        {
+          "id": "D",
+          "text": "All values except the outliers"
+        }
+      ],
+      "answer": "C",
+      "category": "ST8: Four quarters",
+      "explanation": "It's the two quarters in the middle."
+    },
+    {
+      "id": "st08-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the range a weak measure of the spread?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes when you put the list in order"
+        },
+        {
+          "id": "B",
+          "text": "It only looks at the two most extreme values"
+        },
+        {
+          "id": "C",
+          "text": "It can be negative if the values are"
+        },
+        {
+          "id": "D",
+          "text": "It's always larger than the median"
+        }
+      ],
+      "answer": "B",
+      "category": "ST8: Four quarters",
+      "explanation": "One outlier is enough to spoil it. The IQR doesn't mind."
+    },
+    {
+      "id": "st08-q3",
+      "type": "multiple-choice",
+      "prompt": "A baby is at the 30th percentile for weight. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has 30% of the weight that's healthy for its age"
+        },
+        {
+          "id": "B",
+          "text": "It weighs 30% less than the average baby of that age"
+        },
+        {
+          "id": "C",
+          "text": "About 30% of babies of that age weigh as much or less"
+        },
+        {
+          "id": "D",
+          "text": "About 30% of babies of that age weigh more than it does"
+        }
+      ],
+      "answer": "C",
+      "category": "ST8: Four quarters",
+      "explanation": "A percentile is a place in the line, not a part of a size."
+    },
+    {
+      "id": "st08-q4",
+      "type": "multiple-choice",
+      "prompt": "Your friend gets a slightly different first quartile from a spreadsheet. What's the reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's more than one rule for quartiles"
+        },
+        {
+          "id": "B",
+          "text": "A quartile is only a guess, so it changes"
+        },
+        {
+          "id": "C",
+          "text": "The spreadsheet doesn't put the list in order"
+        },
+        {
+          "id": "D",
+          "text": "One of you must have used the mean"
+        }
+      ],
+      "answer": "A",
+      "category": "ST8: Four quarters",
+      "explanation": "Say which rule you use. For long lists, it hardly matters."
+    },
+    {
+      "id": "st09-q1",
+      "type": "multiple-choice",
+      "prompt": "In a box plot, the right part of the box is longer than the left part. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The values there are further apart"
+        },
+        {
+          "id": "B",
+          "text": "There are more values there"
+        },
+        {
+          "id": "C",
+          "text": "The values there are more exact"
+        },
+        {
+          "id": "D",
+          "text": "There are outliers there"
+        }
+      ],
+      "answer": "A",
+      "category": "ST9: Boxes and strangers",
+      "explanation": "Each part holds a quarter of the values, whether it's long or short."
+    },
+    {
+      "id": "st09-q2",
+      "type": "multiple-choice",
+      "prompt": "When does the usual rule call a value an outlier?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's more than 1.5 box lengths away from the box"
+        },
+        {
+          "id": "B",
+          "text": "When it's more than 1.5 box lengths away from the mean"
+        },
+        {
+          "id": "C",
+          "text": "When it's more than twice as large as the median"
+        },
+        {
+          "id": "D",
+          "text": "When it's the lowest or the highest value of the list"
+        }
+      ],
+      "answer": "A",
+      "category": "ST9: Boxes and strangers",
+      "explanation": "The two borders are called fences."
+    },
+    {
+      "id": "st09-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the whisker end if there's an outlier on that side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the fence itself"
+        },
+        {
+          "id": "B",
+          "text": "At the outlier"
+        },
+        {
+          "id": "C",
+          "text": "At the quartile"
+        },
+        {
+          "id": "D",
+          "text": "At the last value inside the fence"
+        }
+      ],
+      "answer": "D",
+      "category": "ST9: Boxes and strangers",
+      "explanation": "The outlier gets a dot of its own."
+    },
+    {
+      "id": "st09-q4",
+      "type": "multiple-choice",
+      "prompt": "You find an outlier in your data. What do you do first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Delete it, since it spoils the mean"
+        },
+        {
+          "id": "B",
+          "text": "Replace it with the median"
+        },
+        {
+          "id": "C",
+          "text": "Find out how it came about"
+        },
+        {
+          "id": "D",
+          "text": "Leave it, and don't mention it"
+        }
+      ],
+      "answer": "C",
+      "category": "ST9: Boxes and strangers",
+      "explanation": "It can be a mistake, something that doesn't belong, or the most important value of all."
+    },
+    {
+      "id": "st10-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you square the distances from the mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Without that, they'd add up to 0"
+        },
+        {
+          "id": "B",
+          "text": "So that the unit gets easier to read"
+        },
+        {
+          "id": "C",
+          "text": "So that outliers count less"
+        },
+        {
+          "id": "D",
+          "text": "Because the mean is a square, too"
+        }
+      ],
+      "answer": "A",
+      "category": "ST10: The usual distance",
+      "explanation": "The minus signs have to go before you can take an average."
+    },
+    {
+      "id": "st10-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a standard deviation of 0 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean is 0"
+        },
+        {
+          "id": "B",
+          "text": "The list is symmetric"
+        },
+        {
+          "id": "C",
+          "text": "There are no outliers"
+        },
+        {
+          "id": "D",
+          "text": "All values are the same"
+        }
+      ],
+      "answer": "D",
+      "category": "ST10: The usual distance",
+      "explanation": "No value is any distance away from the mean."
+    },
+    {
+      "id": "st10-q3",
+      "type": "multiple-choice",
+      "prompt": "People need 20 minutes for a test, with a standard deviation of 3 minutes. What's the unit of the variance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Minutes"
+        },
+        {
+          "id": "B",
+          "text": "Minutes per person"
+        },
+        {
+          "id": "C",
+          "text": "Square minutes"
+        },
+        {
+          "id": "D",
+          "text": "It has no unit"
+        }
+      ],
+      "answer": "C",
+      "category": "ST10: The usual distance",
+      "explanation": "That's the reason why you take the root at the end."
+    },
+    {
+      "id": "st10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which list has the largest standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 5, 5, 9"
+        },
+        {
+          "id": "B",
+          "text": "4, 5, 5, 6"
+        },
+        {
+          "id": "C",
+          "text": "101, 102, 103, 104"
+        },
+        {
+          "id": "D",
+          "text": "1, 1, 9, 9"
+        }
+      ],
+      "answer": "D",
+      "category": "ST10: The usual distance",
+      "explanation": "All of its values are far from the mean, 5. How large the numbers are doesn't matter."
+    },
+    {
+      "id": "st11-q1",
+      "type": "multiple-choice",
+      "prompt": "When do you divide by $`n - 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the data are everybody you care about"
+        },
+        {
+          "id": "B",
+          "text": "When the data are a sample from a larger group"
+        },
+        {
+          "id": "C",
+          "text": "When there's an odd number of values"
+        },
+        {
+          "id": "D",
+          "text": "When you look for the mean of a sample"
+        }
+      ],
+      "answer": "B",
+      "category": "ST11: One less",
+      "explanation": "For a whole population, it's $`N`$. And the mean is always divided by the number of values."
+    },
+    {
+      "id": "st11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why would dividing by $`n`$ be too small on average for a sample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sample always leaves out the largest value of the population"
+        },
+        {
+          "id": "B",
+          "text": "The mean of a sample is always smaller than the real mean"
+        },
+        {
+          "id": "C",
+          "text": "The values are closer to their own mean than to the real one"
+        },
+        {
+          "id": "D",
+          "text": "The squares of small numbers get rounded down"
+        }
+      ],
+      "answer": "C",
+      "category": "ST11: One less",
+      "explanation": "The mean of the sample sits right in the middle of your values."
+    },
+    {
+      "id": "st11-q3",
+      "type": "multiple-choice",
+      "prompt": "For which sample does it matter least whether you divide by $`n`$ or by $`n - 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with 2 values"
+        },
+        {
+          "id": "B",
+          "text": "One with 8 values"
+        },
+        {
+          "id": "C",
+          "text": "One with 1000 values"
+        },
+        {
+          "id": "D",
+          "text": "It matters the same for all of them"
+        }
+      ],
+      "answer": "C",
+      "category": "ST11: One less",
+      "explanation": "999 and 1000 are nearly the same."
+    },
+    {
+      "id": "st11-q4",
+      "type": "multiple-choice",
+      "prompt": "A sample has 12 values. How many degrees of freedom do the distances from its mean have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "13"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "ST11: One less",
+      "explanation": "They add up to 0, so the last one is settled by the others."
+    },
+    {
+      "id": "st12-q1",
+      "type": "multiple-choice",
+      "prompt": "Every price goes up by 2 dollars. What stays the same?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The standard deviation"
+        },
+        {
+          "id": "B",
+          "text": "The mean"
+        },
+        {
+          "id": "C",
+          "text": "The median"
+        },
+        {
+          "id": "D",
+          "text": "The first quartile"
+        }
+      ],
+      "answer": "A",
+      "category": "ST12: Move and stretch",
+      "explanation": "The whole list moves, and the distances in it don't change."
+    },
+    {
+      "id": "st12-q2",
+      "type": "multiple-choice",
+      "prompt": "Every value gets multiplied by $`-3`$. What happens to the standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets $`-3`$ times as large"
+        },
+        {
+          "id": "B",
+          "text": "It gets 3 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It gets 9 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "B",
+      "category": "ST12: Move and stretch",
+      "explanation": "A mirrored list is spread just as wide, so only the size of the factor counts."
+    },
+    {
+      "id": "st12-q3",
+      "type": "multiple-choice",
+      "prompt": "You change lengths from meters to centimeters. What happens to the variance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets 100 times as large"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It gets 10 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It gets 10,000 times as large"
+        }
+      ],
+      "answer": "D",
+      "category": "ST12: Move and stretch",
+      "explanation": "Each distance gets 100 times as long, and its square $`100^2`$ times as large."
+    },
+    {
+      "id": "st12-q4",
+      "type": "multiple-choice",
+      "prompt": "It's 4°C warmer today than yesterday. How many degrees Fahrenheit is that, with $`F = 1.8C + 32`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7.2"
+        },
+        {
+          "id": "B",
+          "text": "39.2"
+        },
+        {
+          "id": "C",
+          "text": "36"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "ST12: Move and stretch",
+      "explanation": "A difference only gets stretched. The 32 cancels."
+    },
+    {
+      "id": "st13-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a z-score of $`-2`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value is 2 units smaller than the mean"
+        },
+        {
+          "id": "B",
+          "text": "The value is half as large as the mean"
+        },
+        {
+          "id": "C",
+          "text": "The value is two standard deviations below the mean"
+        },
+        {
+          "id": "D",
+          "text": "The value is negative, and so it's an outlier"
+        }
+      ],
+      "answer": "C",
+      "category": "ST13: How unusual is that?",
+      "explanation": "The z-score uses the standard deviation as a ruler."
+    },
+    {
+      "id": "st13-q2",
+      "type": "multiple-choice",
+      "prompt": "Ben is 1.5 standard deviations above the mean in a test, and Chen is 6 points above it. Who did better in that test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You need the standard deviation to say that"
+        },
+        {
+          "id": "B",
+          "text": "Ben, because 1.5 is a z-score"
+        },
+        {
+          "id": "C",
+          "text": "Chen, because 6 is more than 1.5"
+        },
+        {
+          "id": "D",
+          "text": "Both are equally far above the mean"
+        }
+      ],
+      "answer": "A",
+      "category": "ST13: How unusual is that?",
+      "explanation": "If it's 4, both are the same. Below 4, Chen is ahead, and above 4, it's Ben."
+    },
+    {
+      "id": "st13-q3",
+      "type": "multiple-choice",
+      "prompt": "You turn a whole list into z-scores. What do the new list's mean and standard deviation look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean is 1, and the standard deviation is 0"
+        },
+        {
+          "id": "B",
+          "text": "The mean is 0, and the standard deviation is 1"
+        },
+        {
+          "id": "C",
+          "text": "Both of them are 0, whatever the list was"
+        },
+        {
+          "id": "D",
+          "text": "Both stay the same as in the old list"
+        }
+      ],
+      "answer": "B",
+      "category": "ST13: How unusual is that?",
+      "explanation": "You move the list by its mean and shrink it by its standard deviation."
+    },
+    {
+      "id": "st13-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Chebyshev's inequality promise for every list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly 95% of the values are within 2 standard deviations"
+        },
+        {
+          "id": "B",
+          "text": "At most 75% of the values are within 2 standard deviations"
+        },
+        {
+          "id": "C",
+          "text": "At least 75% of the values are within 2 standard deviations"
+        },
+        {
+          "id": "D",
+          "text": "No value is more than 3 standard deviations from the mean"
+        }
+      ],
+      "answer": "C",
+      "category": "ST13: How unusual is that?",
+      "explanation": "$`1 - \\frac{1}{2^2}`$. For many lists it's a lot more, but this holds for all of them."
+    },
+    {
+      "id": "st14-q1",
+      "type": "multiple-choice",
+      "prompt": "Why should the axis of a bar chart start at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Negative numbers couldn't be shown otherwise"
+        },
+        {
+          "id": "B",
+          "text": "The bars would touch each other otherwise"
+        },
+        {
+          "id": "C",
+          "text": "It's needed to work out the mean"
+        },
+        {
+          "id": "D",
+          "text": "People compare the lengths of the bars"
+        }
+      ],
+      "answer": "D",
+      "category": "ST14: Pictures that mislead",
+      "explanation": "With a cut axis, a small difference looks huge."
+    },
+    {
+      "id": "st14-q2",
+      "type": "multiple-choice",
+      "prompt": "A picture of a house is drawn twice as wide and twice as high, to show twice as many houses. How many times as large does it look?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "4 times"
+        },
+        {
+          "id": "C",
+          "text": "3 times"
+        },
+        {
+          "id": "D",
+          "text": "8 times"
+        }
+      ],
+      "answer": "B",
+      "category": "ST14: Pictures that mislead",
+      "explanation": "The area grows in both directions at once."
+    },
+    {
+      "id": "st14-q3",
+      "type": "multiple-choice",
+      "prompt": "\"These ten founders never finished school. So school doesn't matter.\" What's missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean age of the ten founders"
+        },
+        {
+          "id": "B",
+          "text": "The standard deviation of their incomes"
+        },
+        {
+          "id": "C",
+          "text": "The ones who left school and didn't succeed"
+        },
+        {
+          "id": "D",
+          "text": "The founders in other countries"
+        }
+      ],
+      "answer": "C",
+      "category": "ST14: Pictures that mislead",
+      "explanation": "You only see the ones who made it. That's survivorship bias."
+    },
+    {
+      "id": "st14-q4",
+      "type": "multiple-choice",
+      "prompt": "\"This food doubles your risk.\" What do you ask first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which middle did they use?"
+        },
+        {
+          "id": "B",
+          "text": "How large was the risk before?"
+        },
+        {
+          "id": "C",
+          "text": "Where does the axis start?"
+        },
+        {
+          "id": "D",
+          "text": "How many kinds of food are there?"
+        }
+      ],
+      "answer": "B",
+      "category": "ST14: Pictures that mislead",
+      "explanation": "Twice as much as almost nothing is still almost nothing."
+    },
+    {
+      "id": "st15-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do first with a new list of numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Draw a picture of it"
+        },
+        {
+          "id": "B",
+          "text": "Work out the standard deviation"
+        },
+        {
+          "id": "C",
+          "text": "Delete the outliers"
+        },
+        {
+          "id": "D",
+          "text": "Turn it into z-scores"
+        }
+      ],
+      "answer": "A",
+      "category": "ST15: The whole story",
+      "explanation": "Anscombe's four sets have the same numbers, and look completely different."
+    },
+    {
+      "id": "st15-q2",
+      "type": "multiple-choice",
+      "prompt": "Which two numbers belong together for a skewed list with outliers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mean and standard deviation"
+        },
+        {
+          "id": "B",
+          "text": "Median and IQR"
+        },
+        {
+          "id": "C",
+          "text": "Median and standard deviation"
+        },
+        {
+          "id": "D",
+          "text": "Mean and IQR"
+        }
+      ],
+      "answer": "B",
+      "category": "ST15: The whole story",
+      "explanation": "Both are resistant. A few wild values don't change them much."
+    },
+    {
+      "id": "st15-q3",
+      "type": "multiple-choice",
+      "prompt": "Two bus lines are both 5 minutes late on average. What else do you need to know if you have to catch a train?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How much the delays are spread out"
+        },
+        {
+          "id": "B",
+          "text": "How many people take each of the lines"
+        },
+        {
+          "id": "C",
+          "text": "Which of the lines is the older one"
+        },
+        {
+          "id": "D",
+          "text": "Nothing else, because they're equally good"
+        }
+      ],
+      "answer": "A",
+      "category": "ST15: The whole story",
+      "explanation": "A line that's always 5 minutes late is easier to plan with than one that's sometimes 30 minutes late."
+    },
+    {
+      "id": "st15-q4",
+      "type": "multiple-choice",
+      "prompt": "A list is symmetric and has no outliers. How do you describe it best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the mean and the standard deviation"
+        },
+        {
+          "id": "B",
+          "text": "With the mode and the range"
+        },
+        {
+          "id": "C",
+          "text": "With the median and nothing else"
+        },
+        {
+          "id": "D",
+          "text": "With the highest and the lowest value"
+        }
+      ],
+      "answer": "A",
+      "category": "ST15: The whole story",
+      "explanation": "They use every value, and nothing pulls them to one side."
+    }
+  ]
+}

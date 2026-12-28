@@ -3,6 +3,7 @@ import cmath
 import json
 import math
 import re
+import statistics
 import time
 
 import pytest
@@ -10,7 +11,7 @@ import pytest
 from sparkquill.cli import run as cli
 from sparkquill.engine import QuizSession
 from sparkquill.errors import ErrorCode, GraphError, MathDomainError, MathError, MathUnsolvedError, QuizStateError, SparkQuillError
-from sparkquill.generate import DOORS, KINDS, SERIES_ENDS, TOPICS, build_question, generate_deck
+from sparkquill.generate import DOORS, KINDS, SERIES_ENDS, SHAPES as DATA_SHAPES, TOPICS, build_question, generate_deck
 from sparkquill.matching import FORM_NOTES, QUESTION_MODES, judge
 from sparkquill.mathkit import FORMS, TOOLS, check_answer, expr, run, same_value, to_plain
 from sparkquill.mathkit.answer import answer_problem
@@ -82,6 +83,9 @@ FACTS = [
     ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
     ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
+    ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
+    ("wmean([90, 80, 70], [20, 30, 50])", "77"), ("geomean(2, 8)", "4"), ("harmean(60, 40)", "48"), ("percentile([11, 14, 15, 19, 22, 26, 31, 38], 70)", "26"), ("zscore(82, 70, 8)", "3/2"),
+    ("pvar(3, 7, 8, 14)", "31/2"), ("pstdev(2, 4, 4, 4, 5, 5, 7, 9)", "2"), ("var(5, 9, 10, 12)", "26/3"), ("stdev(4, 8, 12)", "4"),
     ("y' = 2y, y(0) = 3", "y = 3e^(2x)"), ("dy/dx = -x/y, y(0) = 5", "y = sqrt(25 - x^2)"), ("y' = y^2, y(0) = 1", "y = 1/(1 - x)"), ("y' + y = x, y(0) = 0", "y = x - 1 + e^(-x)"), ("x*y' + y = x^2, y(1) = 2", "y = x^2/3 + 5/(3x)"),
     ("P' = 0.4P*(1 - P/500), P(0) = 50", "P = 500/(1 + 9e^(-2t/5))"), ("y'' - y' - 6y = 0, y(0) = 1, y'(0) = 8", "y = 2e^(3x) - e^(-2x)"), ("y'' + 9y = 0, y(0) = 2, y'(0) = 3", "y = 2cos(3x) + sin(3x)"), ("y'' + 4y = 4cos(2x), y(0) = 0, y'(0) = 0", "y = x*sin(2x)"),
     ("issolution(y = 5/x, x*y' + y = 0)", "true"), ("issolution(y = x^2, y' = 2y)", "false"), ("euler(y' = x + y, y(0) = 1, 1, 4)", "2.8828125"), ("f(x) = x^3; f'(2)", "12"),
@@ -205,6 +209,20 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["stdev(4)", "zscore(1, 2, 0)", "wmean([1, 2], [1])", "wmean([1, 2], [0, 0])", "wmean([1, 2], [-1, 2])", "geomean(1, -2)", "harmean(1, 0)", "percentile([1, 2], 101)", "bins([1, 2], 0)", "bins([1, 1000000], 1)"])
+def test_what_a_list_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_a_list_shows_its_steps():
+    said = run("pstdev(2, 4, 4, 4, 5, 5, 7, 9)").steps
+    assert len(said) >= 3 and run("pstdev(2, 4, 4, 4, 5, 5, 7, 9)").to_dict()["table"]["rows"]
+    assert "order" in run("median(9, 2, 7)").steps[0][0].lower()
+    assert run("outliers(12, 14, 15, 15, 17, 18, 21, 40)").text == "{40}"
 
 
 @pytest.mark.parametrize("line,words", [("y' = sin(x*y)", "can't solve this equation"), ("y''' = y", "not with higher derivatives"), ("y(0) = 3, y' = y", "The equation comes first"), ("rests(y' = x*y)", "can't rest"), ("diff(y')", "can't read a derivative such as y'"),
@@ -866,6 +884,71 @@ def measure_answer(kind: str, prompt: str) -> str:
     return run(f"polararea({rules[0]}, {ends})").text
 
 
+def quarters(values: list[int]) -> tuple[float, float]:
+    """The first and the third quartile, without the median of an odd list."""
+    values, half = sorted(values), len(values) // 2
+    return statistics.median(values[:half]), statistics.median(values[-half:])
+
+
+def data_answer(kind: str, prompt: str) -> float | str:
+    """The answer to a question about data, worked out with Python's own statistics."""
+    said, given = prompt.split("$`", 1)[0], re.findall(r"\$`(.+?)`\$", prompt)[-1]
+    n = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", re.sub(r"_\d", "", given))]
+    words = [int(v) for v in re.findall(r"\d+", said)]
+    simple = {"dat-mean": statistics.mean, "dat-median": statistics.median, "dat-mode": statistics.mode, "dat-variance": statistics.pvariance, "dat-sd": statistics.pstdev, "dat-sample": statistics.variance,
+              "dat-geo": statistics.geometric_mean, "dat-speed": statistics.harmonic_mean, "dat-range": lambda v: max(v) - min(v)}
+    if kind in simple:
+        return simple[kind](n)
+    if kind == "dat-missing":
+        return words[0] * (len(n) + 1) - sum(n)
+    if kind == "dat-next":
+        return words[2] * (words[0] + 1) - words[0] * words[1]
+    if kind == "dat-join":
+        return statistics.mean([n[0]] * words[0] + [n[1]] * words[1])
+    if kind in ("dat-quartile", "dat-iqr"):
+        low, high = quarters(n)
+        return high - low if kind == "dat-iqr" else high if "third" in said else low
+    if kind == "dat-fence":
+        return n[1] + 1.5 * (n[1] - n[0]) if "upper" in said else n[0] - 1.5 * (n[1] - n[0])
+    if kind == "dat-stranger":
+        low, high = quarters(n)
+        (far,) = (v for v in n if not low - 1.5 * (high - low) <= v <= high + 1.5 * (high - low))
+        return far
+    if kind == "dat-share":
+        return 100 * words[0] / words[1]
+    if kind == "dat-grow":
+        return 100 * (n[1] / n[0] - 1)
+    if kind == "dat-table":
+        _, a, first, b, second, c, third = words
+        assert a + b + c == 10
+        return statistics.mean([first] * a + [second] * b + [third] * c)
+    if kind == "dat-move":  # a list with this mean and this spread, moved value by value
+        mean, spread = n[:2]
+        rule = given.split("y = ")[1]
+        moved = [float(run(f"subs({rule}, x = {v:g})").text) for v in (mean - spread, mean + spread)]
+        return statistics.mean(moved) if "mean" in said else statistics.pstdev(moved)
+    if kind == "dat-z":
+        return float(run(f"decimal(zscore({n[2]:g}, {n[0]:g}, {n[1]:g}))").text)
+    if kind == "dat-zback":
+        return n[0] + n[1] * n[2]
+    if kind == "dat-change":
+        before = [float(v) for v in range(words[0])]
+        after = [*before[:-1], before[-1] + words[1]]
+        middle = statistics.mean if "the mean" in said else statistics.median
+        return middle(after) - middle(before)
+    assert kind == "dat-shape", kind
+    return DATA_SHAPES[0 if n[0] > n[1] else 1 if n[0] < n[1] else 2]
+
+
+def check_data(kind: str, q: dict) -> None:
+    solved = data_answer(kind, q["prompt"])
+    for c in q["choices"]:
+        text = c["text"].strip("$`")
+        same = text == solved if isinstance(solved, str) else abs(float(text) - solved) < 1e-9
+        assert same == (c["id"] == q["answer"]), (q["prompt"], solved, c)
+    assert len({c["text"] for c in q["choices"]}) == 4, q
+
+
 def in_words(tex: str) -> str:
     """A formula from a question about change, as somebody types it."""
     tex = re.sub(r"\^\{([^{}]+)\}", r"^(\1)", tex.replace("\\left", "").replace("\\right", "").replace("\\,", ""))
@@ -1260,6 +1343,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("dat-"):
+            check_data(kind, q)
             continue
         if kind.startswith("deq-"):
             check_change(kind, q, asked)

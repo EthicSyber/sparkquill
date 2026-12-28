@@ -6104,6 +6104,318 @@ function deqRhythm(rng) {
   return fractionOf(`One solution is ${f(`y = K ${wave}`)}. What is K?`, second(0, w * w, `${inFront(h)}${wave}`), h, d, wrong, why);
 }
 
+export const SHAPES = ['Skewed to the right', 'Skewed to the left', 'About symmetric', 'It has two peaks'];
+/** Distances from the mean that add up to 0. The variance of the whole group is a whole number, then its root is one, and then the variance of a sample is. */
+const EVEN = [
+  [-3, -1, 1, 3],
+  [-2, 0, 0, 2],
+  [-4, -2, 2, 4],
+  [-1, -1, 1, 1],
+  [-5, -1, 1, 5],
+  [-2, -1, 0, 1, 2],
+  [-3, -3, 0, 0, 3, 3],
+  [-2, -2, 1, 3, 0, 0],
+];
+const ROOTED = [
+  [-3, -1, -1, -1, 0, 0, 2, 4],
+  [-1, -1, -1, -1, 4],
+  [-4, 1, 1, 1, 1],
+  [-7, -1, 1, 7],
+  [-1, -1, 1, 1],
+  [-5, -5, 5, 5],
+  [-2, -2, 2, 2],
+];
+const SAMPLES = [
+  [-3, 0, 3],
+  [-1, 0, 1],
+  [-3, 0, 0, 3],
+  [-2, -2, 1, 3],
+  [-3, -1, 2, 2],
+  [-2, -2, 0, 2, 2],
+  [-1, -1, -1, -1, 4],
+  [-4, 1, 1, 1, 1],
+];
+// prettier-ignore
+const SPEED_PAIRS = [[60, 40, 48], [30, 60, 40], [20, 30, 24], [10, 15, 12], [3, 6, 4], [12, 4, 6], [40, 10, 16], [90, 45, 60], [80, 20, 32], [100, 25, 40], [6, 2, 3], [15, 30, 20], [12, 6, 8], [70, 30, 42]];
+
+const rowOf = (vs) => vs.join(', ');
+const totalOf = (vs) => vs.reduce((a, b) => a + b, 0);
+const upward = (vs) => [...vs].sort((a, b) => a - b);
+
+/** `n` halves (or tenths) as a decimal. */
+function parts(n, bottom) {
+  const rest = abs(n) % bottom;
+  return `${n < 0 ? '-' : ''}${div(abs(n), bottom)}${rest ? `.${div(rest * 10, bottom)}` : ''}`;
+}
+
+/** A question whose answer may end in .5, or in tenths. The numbers count halves or tenths. */
+function inParts(ask, tex, right, bottom, wrong, why) {
+  const near = without([...wrong, right + bottom, right - 1, right + 1, right + 2 * bottom], right);
+  const text = (n) => parts(n, bottom);
+  return math(ask, tex, text(right), text(right), near.map(text), why);
+}
+
+/** Two times the median, which is always whole. */
+function twiceMiddle(list) {
+  const vs = upward(list);
+  return vs[div(vs.length - 1, 2)] + vs[div(vs.length, 2)];
+}
+
+const some = (rng, count, low, high) => Array.from({ length: count }, () => rng.int(low, high));
+
+function datMean(rng) {
+  const n = rng.int(4, 6);
+  const vs = some(rng, n, 1, 20);
+  vs[n - 1] += mod(-totalOf(vs), n);
+  const total = totalOf(vs);
+  const m = total / n;
+  const why = `The total is ${f(total)}. Share it equally: ${f(`${total} : ${n} = ${m}`)}.`;
+  const wrong = [div(total, n - 1), div(twiceMiddle(vs), 2), Math.max(...vs) - Math.min(...vs), total];
+  return whole("What's the mean?", rowOf(vs), m, without(wrong, m), why);
+}
+
+function datMissing(rng) {
+  const [n, m] = [rng.int(4, 6), rng.int(16, 40)];
+  const vs = Array.from({ length: n - 1 }, () => m + rng.int(-3, 3));
+  const had = totalOf(vs);
+  const x = n * m - had;
+  const start = `All ${n} together must be ${f(`${n} ${DOT} ${m} = ${n * m}`)}.`;
+  const why = `${start} The others make ${f(had)}, so ${f(`${n * m} - ${had} = ${x}`)} is missing.`;
+  return whole(`The mean of these numbers is ${m}. What's x?`, `${rowOf(vs)}, x`, x, without([m, 2 * m - x, abs(had - (n - 1) * m)], x), why);
+}
+
+function datNext(rng) {
+  const [k, a, up] = [rng.int(3, 5), rng.int(60, 80), rng.int(1, 3)];
+  const b = a + up;
+  const x = (k + 1) * b - k * a;
+  const why = `You need ${f(`${k + 1} ${DOT} ${b} = ${(k + 1) * b}`)} points in all, and you have ${f(`${k} ${DOT} ${a} = ${k * a}`)}.`;
+  const ask = `Your mean after ${k} tests is ${a}. How many points do you need in the next one for a mean of ${b}?`;
+  return whole(ask, `\\bar{x} = ${a} \\to ${b}`, x, without([b, 2 * b - a, b + k, a + k], x), why);
+}
+
+function datJoin(rng) {
+  const [a, t, m] = [rng.int(1, 4), rng.pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]), rng.int(40, 70)];
+  const b = (a % 4) + 1;
+  const [p, q, u, v] = [10 * a, 10 * b, m + b * t, m - a * t];
+  const why = `Go back to the totals: ${f(`${p} ${DOT} ${u} + ${q} ${DOT} ${v} = ${p * u + q * v}`)}. Divide that by all ${p + q} people.`;
+  const ask = `One group has ${p} people with the first mean, and another has ${q} people with the second. What's the mean of all together?`;
+  const middle = div(u + v, 2);
+  return whole(ask, `\\bar{x}_1 = ${u}, \\quad \\bar{x}_2 = ${v}`, m, without([middle, u, v, 2 * m - middle], m), why);
+}
+
+function datMedian(rng) {
+  const n = rng.int(5, 8);
+  const vs = some(rng, n, 1, 30);
+  const right = twiceMiddle(vs);
+  const isOdd = n % 2 === 1;
+  const place = `The ${isOdd ? 'one' : 'two'} in the middle: ${f(parts(right, 2))}${isOdd ? '' : ', halfway between them'}.`;
+  const wrong = [vs[div(n - 1, 2)] + vs[div(n, 2)], 2 * div(totalOf(vs), n), Math.min(...vs) + Math.max(...vs)];
+  return inParts("What's the median?", rowOf(vs), right, 2, wrong, `In order, it's ${f(rowOf(upward(vs)))}. ${place}`);
+}
+
+function datMode(rng) {
+  const v = rng.int(2, 20);
+  const w = v + rng.pick([-2, -1, 1, 2, 3]);
+  const vs = rng.shuffled([v, v, v, w, w, v + 5, v + 7, w + 9]);
+  const why = `${f(v)} comes three times, more often than any other value.`;
+  return whole("What's the mode?", rowOf(vs), v, without([3, w, Math.max(...vs), vs.length], v), why);
+}
+
+function datRange(rng) {
+  const vs = some(rng, rng.int(5, 7), -12, 25);
+  if (Math.min(...vs) === Math.max(...vs)) vs[0] += 3;
+  const [low, high] = [Math.min(...vs), Math.max(...vs)];
+  const size = high - low;
+  const why = `The highest value minus the lowest: ${f(`${high} - ${inBrackets(low)} = ${size}`)}.`;
+  return whole("What's the range?", rowOf(vs), size, without([high, high + low, abs(vs.at(-1) - vs[0]), vs.length], size), why);
+}
+
+/** Two times both quartiles of a list in order. The median of an odd list belongs to neither half. */
+function halves(vs) {
+  const half = div(vs.length, 2);
+  return [twiceMiddle(vs.slice(0, half)), twiceMiddle(vs.slice(-half))];
+}
+
+function datQuartile(rng) {
+  const [n, isThird] = [rng.int(6, 11), rng.int(0, 1)];
+  const vs = upward(some(rng, n, 1, 40));
+  const [low, high] = halves(vs);
+  const [right, other] = isThird ? [high, low] : [low, high];
+  const count = div(n, 2);
+  const half = isThird ? vs.slice(-count) : vs.slice(0, count);
+  const start = `${n % 2 ? 'Leave the median out. ' : ''}The ${isThird ? 'upper' : 'lower'} half is ${f(rowOf(half))}`;
+  const wrong = [twiceMiddle(vs), other, 2 * vs.at(isThird ? -1 : 0)];
+  return inParts(`What's the ${isThird ? 'third' : 'first'} quartile?`, rowOf(vs), right, 2, wrong, `${start}, and its middle is ${f(parts(right, 2))}.`);
+}
+
+function datIqr(rng) {
+  const vs = upward(some(rng, rng.int(6, 11), 1, 40));
+  const [low, high] = halves(vs);
+  const why = `${f(`Q_1 = ${parts(low, 2)}`)} and ${f(`Q_3 = ${parts(high, 2)}`)}. The IQR is the distance between them.`;
+  return inParts("What's the interquartile range?", rowOf(vs), high - low, 2, [2 * (vs.at(-1) - vs[0]), high + low, twiceMiddle(vs)], why);
+}
+
+function datFence(rng) {
+  const [low, k, isUpper] = [rng.int(10, 60), rng.int(1, 10), rng.int(0, 1)];
+  const high = low + 2 * k;
+  const right = isUpper ? high + 3 * k : low - 3 * k;
+  const go = `Go that far ${isUpper ? 'up from the third' : 'down from the first'} quartile.`;
+  const why = `The box is ${f(2 * k)} long, and 1.5 times that is ${f(3 * k)}. ${go}`;
+  const wrong = isUpper ? [high + 2 * k, low + 3 * k, 3 * k] : [low - 2 * k, high - 3 * k, 3 * k];
+  return whole(`Where is the ${isUpper ? 'upper' : 'lower'} fence for outliers?`, `Q_1 = ${low}, \\quad Q_3 = ${high}`, right, without(wrong, right), why);
+}
+
+function datStranger(rng) {
+  const [b, s, far] = [rng.int(30, 60), rng.int(1, 3), rng.int(0, 1)];
+  const near = [0, 1, 1, 2, 3, 3, 4].map((d) => b + s * d);
+  const x = far ? b + s * rng.int(12, 18) : b - s * rng.int(8, 9);
+  const vs = far ? [...near, x] : [x, ...near];
+  const [low, high] = halves(vs);
+  const why = `The box goes from ${f(parts(low, 2))} to ${f(parts(high, 2))}, so 1.5 box lengths are ${f((3 * (high - low)) / 4)}. ${f(x)} is further away than that.`;
+  const wrong = far ? [vs[0], vs.at(-2), vs[3]] : [vs.at(-1), vs[1], vs[3]];
+  return math('One of these values is an outlier. Which one?', rowOf(vs), String(x), String(x), wrong.map(String), why);
+}
+
+function datShare(rng) {
+  const of = rng.pick([20, 25, 40, 50, 200, 500]);
+  const p = of === 20 || of === 40 ? 5 * rng.int(1, 19) : 4 * rng.int(1, 24);
+  const n = (of * p) / 100;
+  const ask = `${n} of ${of} people say yes. What percentage is that?`;
+  return whole(ask, tall(n, of), p, without([n, 100 - p, div(of, n), of - n], p), `${f(`${tall(n, of)} = ${tall(p, 100)}`)}`);
+}
+
+function datGrow(rng) {
+  const [a, r] = [rng.pick([20, 40, 50, 60]), rng.pick([10, 20, 30, 50])];
+  const b = a + (a * r) / 100;
+  const start = `It goes up by ${b - a} percentage points.`;
+  const why = `${start} Compared with the ${f(a)} before, that's ${f(`${tall(b - a, a)} = ${tall(r, 100)}`)}.`;
+  return whole('A share goes up like this, in percent. By how many percent does it grow?', `${a} \\to ${b}`, r, without([b - a, b, 100 - r], r), why);
+}
+
+function datTable(rng) {
+  const first = rng.int(0, 3);
+  const [a, b] = [rng.int(2, 4), rng.int(2, 4)];
+  const counts = [a, b, 10 - a - b];
+  const vs = [first, first + rng.int(1, 2), first + rng.int(3, 5)];
+  const total = totalOf(vs.map((v, i) => v * counts[i]));
+  const sum = vs.map((v, i) => `${v} ${DOT} ${counts[i]}`).join(' + ');
+  const why = `${f(`${sum} = ${total}`)}, for 10 people. So the mean is ${f(parts(total, 10))}.`;
+  const said = `${counts[0]} of them say ${vs[0]}, ${counts[1]} say ${vs[1]}, and ${counts[2]} say ${vs[2]}.`;
+  const wrong = [10 * vs[1], div(10 * totalOf(vs), 3), div(10 * total, 3)];
+  return inParts(`10 people count their pets. ${said} What's the mean?`, '\\bar{x} = \\; ?', total, 10, wrong, why);
+}
+
+/** A list with distances from its mean out of a pattern, and the sum of their squares. */
+function spreadOut(rng, patterns, most = 3) {
+  const [p, s] = [rng.pick(patterns), rng.int(1, most)];
+  const m = rng.int(8 * s, 8 * s + 30);
+  return [rng.shuffled(p.map((d) => m + s * d)), s * s * totalOf(p.map((d) => d * d))];
+}
+
+const squaresOf = (vs, total) => `The mean is ${f(totalOf(vs) / vs.length)}, and the squared distances from it add up to ${f(total)}.`;
+
+function datVariance(rng) {
+  const [vs, total] = spreadOut(rng, EVEN, 2);
+  const n = vs.length;
+  const right = div(2 * total, n);
+  const wrong = [2 * total, div(2 * total, n - 1), 2 * (Math.max(...vs) - Math.min(...vs))];
+  const why = `${squaresOf(vs, total)} Divide by ${n}: ${f(parts(right, 2))}.`;
+  return inParts("These are all the values there are. What's the variance?", rowOf(vs), right, 2, wrong, why);
+}
+
+function datSd(rng) {
+  const [vs, total] = spreadOut(rng, ROOTED);
+  const n = vs.length;
+  const v = total / n;
+  const s = Math.round(Math.sqrt(v));
+  const why = `${squaresOf(vs, total)} ${f(`${total} : ${n} = ${v}`)}, and the root is ${f(s)}.`;
+  const wrong = [v, Math.max(...vs) - Math.min(...vs), totalOf(vs) / n, total];
+  return whole("These are all the values there are. What's the standard deviation?", rowOf(vs), s, without(wrong, s), why);
+}
+
+function datSample(rng) {
+  const [vs, total] = spreadOut(rng, SAMPLES);
+  const n = vs.length;
+  const v = total / (n - 1);
+  const why = `${squaresOf(vs, total)} For a sample, divide by one less than ${n}: ${f(`${total} : ${n - 1} = ${v}`)}.`;
+  return whole("This is a sample. What's its variance?", rowOf(vs), v, without([div(total, n), total, totalOf(vs) / n], v), why);
+}
+
+function datMove(rng) {
+  const [m, s, a, b, isMean] = [rng.int(5, 30), rng.int(2, 9), rng.pick([-3, -2, 2, 3, 4, 5]), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const right = isMean ? a * m + b : abs(a) * s;
+  const given = `\\bar{x} = ${m}, \\quad s = ${s}, \\quad y = ${poly([a, b])}`;
+  const why = isMean
+    ? 'The mean moves along with the values: put it into the formula.'
+    : `The spread only gets stretched, by ${f(abs(a))}. Adding a number doesn't change it.`;
+  const wrong = isMean ? [a * m, m + b, a * m - b] : [abs(a) * s + b, s, a * a * s];
+  return whole(`Every value x becomes y. What's the new ${isMean ? 'mean' : 'standard deviation'}?`, given, right, without(wrong, right), why);
+}
+
+function datZ(rng) {
+  const [m, s, z] = [rng.int(20, 90), 2 * rng.int(1, 8), nonzero(rng, -6, 6)];
+  const x = m + (z * s) / 2;
+  const why = `${f(x)} is ${f(abs(x - m))} ${z > 0 ? 'above' : 'below'} the mean, and one standard deviation is ${f(s)}.`;
+  return inParts("What's the z-score of x?", `\\mu = ${m}, \\quad \\sigma = ${s}, \\quad x = ${x}`, z, 2, [-z, 2 * (x - m), 2 * z], why);
+}
+
+function datZback(rng) {
+  const [m, s, z] = [rng.int(30, 90), 2 * rng.int(1, 8), nonzero(rng, -6, 6)];
+  const x = m + (z * s) / 2;
+  const size = parts(z, 2);
+  const why = `${f(`x = ${m} + ${z < 0 ? `(${size})` : size} ${DOT} ${s} = ${x}`)}`;
+  return whole('Which value has this z-score?', `\\mu = ${m}, \\quad \\sigma = ${s}, \\quad z = ${size}`, x, without([2 * m - x, m + s, m + z, s * z], x), why);
+}
+
+function datGeo(rng) {
+  const [p, k] = [rng.int(1, 5), rng.int(1, 4)];
+  const q = p + rng.int(1, 4);
+  let [a, b] = [k * p * p, k * q * q];
+  const right = k * p * q;
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const why = `Growth multiplies: ${f(`${a} ${DOT} ${b} = ${a * b}`)}. The same factor twice gives that, so take the root.`;
+  const ask = "Something grows by the first factor, and then by the second. What's the mean factor?";
+  return whole(ask, `${a}, \\quad ${b}`, right, without([div(a + b, 2), a * b, a + b, abs(a - b)], right), why);
+}
+
+function datSpeed(rng) {
+  const [a, b, right] = rng.pick(SPEED_PAIRS);
+  const way = (a * b) / gcd(a, b);
+  const start = `Take a way of ${way} kilometers.`;
+  const why = `${start} You need ${f(`${way / a} + ${way / b} = ${way / a + way / b}`)} hours for ${f(2 * way)} kilometers there and back.`;
+  const ask = "You go somewhere at the first speed and the same way back at the second, in kilometers per hour. What's your average speed?";
+  return whole(ask, `${a}, \\quad ${b}`, right, without([div(a + b, 2), Math.min(a, b), abs(a - b)], right), why);
+}
+
+const SHAPE_REASONS = [
+  'The mean is larger than the median. A long tail of large values pulls it to the right.',
+  'The mean is smaller than the median. A long tail of small values pulls it to the left.',
+  'Nothing pulls the mean to one side, so the two halves balance.',
+];
+
+function datShape(rng) {
+  const [m, kind] = [rng.int(30, 90), rng.int(0, 2)];
+  const gap = rng.int(8, 20);
+  const given = `\\text{mean} = ${m + [gap, -gap, 0][kind]}, \\quad \\text{median} = ${m}`;
+  return {
+    prompt: `A list has one peak, and you know these two numbers. What's its shape most likely?\n\n${f(given)}`,
+    right: SHAPES[kind],
+    wrong: SHAPES.filter((_, i) => i !== kind),
+    why: SHAPE_REASONS[kind],
+  };
+}
+
+function datChange(rng) {
+  const [n, k, isMean] = [rng.pick([5, 7, 8, 10, 20]), rng.int(2, 9), rng.int(0, 1)];
+  const d = n * k;
+  const right = isMean ? k : 0;
+  const why = isMean
+    ? `The total grows by ${d}, and ${n} values share it: ${f(`${d} : ${n} = ${k}`)}.`
+    : "The largest value stays the largest, so the middle of the list doesn't notice.";
+  const ask = `The largest of ${n} different values gets ${d} larger. By how much does the ${isMean ? 'mean' : 'median'} change?`;
+  return whole(ask, `n = ${n}, \\quad +${d}`, right, without([d, isMean ? 0 : k, n], right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -6741,6 +7053,30 @@ export const KINDS = Object.freeze({
   'deq-push': kind('differential-equations', 'Two derivatives', 'intermediate', deqPush),
   'deq-line': kind('differential-equations', 'Two derivatives', 'intermediate', deqLine),
   'deq-rhythm': kind('differential-equations', 'Two derivatives', 'entry', deqRhythm),
+  'dat-share': kind('data', 'Counting and shares', 'entry', datShare),
+  'dat-grow': kind('data', 'Counting and shares', 'intermediate', datGrow),
+  'dat-table': kind('data', 'Counting and shares', 'intermediate', datTable),
+  'dat-mean': kind('data', 'The middle', 'entry', datMean),
+  'dat-missing': kind('data', 'The middle', 'entry', datMissing),
+  'dat-next': kind('data', 'The middle', 'intermediate', datNext),
+  'dat-join': kind('data', 'The middle', 'intermediate', datJoin),
+  'dat-median': kind('data', 'The middle', 'entry', datMedian),
+  'dat-mode': kind('data', 'The middle', 'entry', datMode),
+  'dat-shape': kind('data', 'The middle', 'entry', datShape, false),
+  'dat-change': kind('data', 'The middle', 'entry', datChange),
+  'dat-geo': kind('data', 'The middle', 'intermediate', datGeo),
+  'dat-speed': kind('data', 'The middle', 'intermediate', datSpeed),
+  'dat-range': kind('data', 'Quarters and strangers', 'entry', datRange),
+  'dat-quartile': kind('data', 'Quarters and strangers', 'intermediate', datQuartile),
+  'dat-iqr': kind('data', 'Quarters and strangers', 'intermediate', datIqr),
+  'dat-fence': kind('data', 'Quarters and strangers', 'intermediate', datFence),
+  'dat-stranger': kind('data', 'Quarters and strangers', 'entry', datStranger),
+  'dat-variance': kind('data', 'Spread and z-scores', 'intermediate', datVariance),
+  'dat-sd': kind('data', 'Spread and z-scores', 'intermediate', datSd),
+  'dat-sample': kind('data', 'Spread and z-scores', 'intermediate', datSample),
+  'dat-move': kind('data', 'Spread and z-scores', 'intermediate', datMove),
+  'dat-z': kind('data', 'Spread and z-scores', 'entry', datZ),
+  'dat-zback': kind('data', 'Spread and z-scores', 'entry', datZback),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

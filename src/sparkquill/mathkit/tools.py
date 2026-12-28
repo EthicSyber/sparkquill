@@ -15,6 +15,7 @@ from typing import Any, Callable
 from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
 from . import algebra as al
 from . import conics
+from . import data as da
 from . import calculus as ca
 from . import derivatives as de
 from . import diffeq as dq
@@ -1905,70 +1906,39 @@ def t_orthonormal(m):
     return mx.orthonormal(mx.check(m))
 
 
-def t_mean(*vs):
-    return _mean(_data(vs))
+def _listed(tool, check=None):
+    """A tool for one list of numbers."""
+    return lambda *vs: Answer(*tool((check or _numbers)(vs)))
 
 
-def _sorted(vs: list[Expr]) -> list[Expr]:
-    return sorted(vs, key=lambda v: evalf(v))
+def _picked(tool):
+    """A tool that picks values out of a list, or finds none."""
+    def go(*vs):
+        found, steps, note, table = tool(_numbers(vs))
+        return Answer(SetOf.of(found) if found else ("word", "none"), steps, note, table)
+    return go
 
 
-def _middle(vs: list[Expr]) -> Expr:
-    n = len(vs)
-    return vs[n // 2] if n % 2 else simplify(div(add(vs[n // 2 - 1], vs[n // 2]), TWO))
+def _spread(is_sample: bool, is_root: bool):
+    return lambda *vs: Answer(*da.spread(_data(vs), is_sample, is_root))
 
 
-def t_median(*vs):
-    return _middle(_sorted(_numbers(vs)))
+def t_bins(vs, width):
+    return Answer(*da.bins(_numbers([vs]), _expr(width)))
 
 
-def t_mode(*vs):
-    vs = _sorted(_numbers(vs))
-    count: dict[str, list] = {}
-    for v in vs:
-        count.setdefault(v.key, [0, v])[0] += 1
-    most = max(c for c, _ in count.values())
-    if most == 1 and len(vs) > 1:
-        return Answer(("word", "none"), note="Every value comes once, so there is no mode.")
-    return SetOf.of(v for c, v in count.values() if c == most)
+def t_wmean(vs, ws):
+    vs, ws = _data([vs]), _data([ws])
+    mx.same_length(vs, ws)
+    return Answer(*da.weighted(vs, ws))
 
 
-def t_range(*vs):
-    vs = _sorted(_numbers(vs))
-    return simplify(sub(vs[-1], vs[0]))
+def t_zscore(x, m, sd):
+    return Answer(*da.score(_expr(x), _expr(m), _expr(sd)))
 
 
-def _spread(vs, sample: bool) -> Expr:
-    vs = _data(vs)
-    if len(vs) < (2 if sample else 1):
-        raise MathShapeError("A sample needs at least two values.")
-    m = _mean(vs)
-    return simplify(div(add(*(power(sub(v, m), TWO) for v in vs)), num(len(vs) - 1 if sample else len(vs))))
-
-
-def t_var(*vs):
-    return _spread(vs, True)
-
-
-def t_stdev(*vs):
-    return simplify(power(_spread(vs, True), HALF))
-
-
-def t_pvar(*vs):
-    return _spread(vs, False)
-
-
-def t_pstdev(*vs):
-    return simplify(power(_spread(vs, False), HALF))
-
-
-def t_quartiles(*vs):
-    vs = _sorted(_numbers(vs))
-    if len(vs) < 2:
-        raise MathShapeError("Quartiles need at least two values.")
-    half = len(vs) // 2
-    return Answer([vs[0], _middle(vs[:half]), _middle(vs), _middle(vs[-half:]), vs[-1]],
-                  note="The lowest value, the first quartile, the median, the third quartile and the highest value.")
+def t_percentile(vs, p):
+    return Answer(*da.percentile(_numbers([vs]), _expr(p)))
 
 
 def _pairs(xs, ys) -> tuple[list[Expr], list[Expr], Expr, Expr, Expr]:
@@ -2457,15 +2427,25 @@ TOOLS = (
     _t(5, "angle(a, b)", "The angle between two vectors, in radians.", "angle([1, 0], [1, 1])", t_angle, 2),
     _t(5, "proj(a, b)", "The part of a that points along b.", "proj([3, 4], [1, 0])", t_proj, 2),
     _t(5, "orthonormal(vectors)", "Perpendicular unit vectors that span the same space.", "orthonormal([[1, 1], [1, 0]])", t_orthonormal, 1),
-    _t(6, "mean(values)", "The average.", "mean(4, 8, 15, 16, 23, 42)", t_mean, 1, 200),
-    _t(6, "median(values)", "The middle value.", "median(4, 8, 15, 16, 23, 42)", t_median, 1, 200),
-    _t(6, "mode(values)", "The value that comes most often.", "mode(1, 2, 2, 3)", t_mode, 1, 200),
-    _t(6, "range(values)", "Highest minus lowest.", "range(4, 8, 15)", t_range, 1, 200),
-    _t(6, "quartiles(values)", "The five-number summary.", "quartiles(1, 3, 5, 7, 9, 11)", t_quartiles, 1, 200),
-    _t(6, "var(values)", "The variance of a sample (divided by n - 1).", "var(2, 4, 4, 4, 5, 5, 7, 9)", t_var, 1, 200),
-    _t(6, "stdev(values)", "The standard deviation of a sample.", "stdev(2, 4, 4, 4, 5, 5, 7, 9)", t_stdev, 1, 200),
-    _t(6, "pvar(values)", "The variance of everyone (divided by n).", "pvar(2, 4, 4, 4, 5, 5, 7, 9)", t_pvar, 1, 200),
-    _t(6, "pstdev(values)", "The standard deviation of everyone.", "pstdev(2, 4, 4, 4, 5, 5, 7, 9)", t_pstdev, 1, 200),
+    _t(6, "summary(values)", "Everything about a list on one page.", "summary(4, 8, 15, 16, 23, 42)", _listed(da.summary), 1, 200),
+    _t(6, "mean(values)", "The average.", "mean(4, 8, 15, 16, 23, 42)", _listed(da.mean, _data), 1, 200),
+    _t(6, "median(values)", "The middle value.", "median(4, 8, 15, 16, 23, 42)", _listed(da.median), 1, 200),
+    _t(6, "mode(values)", "The value that comes most often.", "mode(1, 2, 2, 3)", _picked(da.most_often), 1, 200),
+    _t(6, "wmean(values, weights)", "An average where some values count more than others.", "wmean([90, 80, 70], [3, 2, 1])", t_wmean, 2),
+    _t(6, "geomean(values)", "The average factor, for things that multiply.", "geomean(1.5, 0.96)", _listed(da.geometric), 1, 200),
+    _t(6, "harmean(values)", "The average speed over stretches of the same length.", "harmean(60, 40)", _listed(da.harmonic), 1, 200),
+    _t(6, "freq(values)", "How often each value comes, as a table.", "freq(3, 5, 3, 4, 5, 3)", _listed(da.frequencies), 1, 200),
+    _t(6, "bins(values, width)", "How many values fall into each group of this width.", "bins([3, 8, 12, 17, 4], 5)", t_bins, 2),
+    _t(6, "range(values)", "Highest minus lowest.", "range(4, 8, 15)", _listed(da.reach), 1, 200),
+    _t(6, "quartiles(values)", "The five-number summary.", "quartiles(1, 3, 5, 7, 9, 11)", _listed(da.quartiles), 1, 200),
+    _t(6, "iqr(values)", "The third quartile minus the first.", "iqr(1, 3, 5, 7, 9, 11)", _listed(da.box_length), 1, 200),
+    _t(6, "outliers(values)", "Values that stand far apart from the rest.", "outliers(12, 14, 15, 15, 17, 40)", _picked(da.outliers), 1, 200),
+    _t(6, "percentile(values, percent)", "The value with at least this share of the list at or below it.", "percentile([12, 15, 19, 30, 41], 80)", t_percentile, 2),
+    _t(6, "var(values)", "The variance of a sample (divided by n - 1).", "var(2, 4, 4, 4, 5, 5, 7, 9)", _spread(True, False), 1, 200),
+    _t(6, "stdev(values)", "The standard deviation of a sample.", "stdev(2, 4, 4, 4, 5, 5, 7, 9)", _spread(True, True), 1, 200),
+    _t(6, "pvar(values)", "The variance of everyone (divided by n).", "pvar(2, 4, 4, 4, 5, 5, 7, 9)", _spread(False, False), 1, 200),
+    _t(6, "pstdev(values)", "The standard deviation of everyone.", "pstdev(2, 4, 4, 4, 5, 5, 7, 9)", _spread(False, True), 1, 200),
+    _t(6, "zscore(value, mean, sd)", "How many standard deviations a value is from the mean.", "zscore(82, 70, 8)", t_zscore, 3),
     _t(6, "linreg(xs, ys)", "The line that fits best.", "linreg([1, 2, 3], [2, 4, 5])", t_linreg, 2),
     _t(6, "corr(xs, ys)", "How closely two lists follow a line, from -1 to 1.", "corr([1, 2, 3], [2, 4, 5])", t_corr, 2),
     _t(6, "comb(n, k)", "Ways to choose k of n when order doesn't matter.", "comb(52, 5)", t_comb, 2),
