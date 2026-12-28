@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.60.1] - 2026-12-28
+
+### Fixed
+
+- The tests for the lessons about connections run on Python 3.10 and 3.11, too. They used a way to work out Spearman's correlation that Python only has since 3.12, so the checks failed there and the site wasn't published. Lessons, decks and math tools are the same as in 2.60.0.
+
 ## [2.60.0] - 2026-12-28
 
 ### Added
@@ -2920,7 +2926,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.60.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.60.1...HEAD
+[2.60.1]: https://github.com/EthicSyber/sparkquill/compare/v2.60.0...v2.60.1
 [2.60.0]: https://github.com/EthicSyber/sparkquill/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...v2.58.0

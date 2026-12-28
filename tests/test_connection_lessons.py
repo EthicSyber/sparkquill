@@ -75,8 +75,14 @@ class Line:
 PLAYERS, STAND, CHILDREN = Line(HOURS, HITS), Line(WARM, SOLD), Line(AGES, TALL)
 
 
+def places(values) -> list[float]:
+    """The place of each value. Equal ones share the mean of theirs."""
+    ordered = sorted(values)
+    return [ordered.index(v) + (ordered.count(v) + 1) / 2 for v in values]
+
+
 def by_places(xs, ys) -> float:
-    return st.correlation(xs, ys, method="ranked")
+    return st.correlation(places(xs), places(ys))  # Python 3.10 and 3.11 don't know method="ranked"
 
 
 def products(xs, ys) -> F:

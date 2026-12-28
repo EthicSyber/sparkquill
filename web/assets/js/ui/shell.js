@@ -8,7 +8,7 @@ import { setUpOffline } from './offline.js';
 import { setUpShortcuts } from './shortcuts.js';
 import { setUpTheme } from './theme.js';
 
-export const VERSION = '2.60.0';
+export const VERSION = '2.60.1';
 
 let warnedStorage = false;
 
