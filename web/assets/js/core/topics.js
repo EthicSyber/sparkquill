@@ -135,4 +135,10 @@ export const TOPICS = Object.freeze([
     title: 'Endless whole numbers',
     about: 'Rests, bases, gcd and lcm, whole solutions, primes and divisors, check digits, inverses, two clocks at once, huge powers, Fermat and Euler.',
   },
+  {
+    id: 'encryption',
+    title: 'Endless encryption math',
+    about:
+      'Secret writing, XOR, prime tests, orders and logarithms, Diffie–Hellman, RSA, signatures, squares, splitting numbers, groups, curves and shared secrets.',
+  },
 ]);

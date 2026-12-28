@@ -940,6 +940,205 @@
           "whole-numbers-and-primes": 80
         }
       }
+    },
+    {
+      "id": "hail-caesar",
+      "name": "Hail, Caesar",
+      "tier": "foothold",
+      "about": "You read a secret message by counting its letters.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm80-shift-the-alphabet"
+        ]
+      }
+    },
+    {
+      "id": "coin-toss-key",
+      "name": "A key from coins",
+      "tier": "escalation",
+      "about": "You built the only lock that nobody can ever break.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm81-a-key-as-long-as-the-message"
+        ]
+      }
+    },
+    {
+      "id": "liars-found-out",
+      "name": "Liars found out",
+      "tier": "escalation",
+      "about": "You caught numbers that only pretend to be primes.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm82-is-it-really-a-prime"
+        ]
+      }
+    },
+    {
+      "id": "every-stop",
+      "name": "Every stop on the clock",
+      "tier": "escalation",
+      "about": "You found one number that reaches all the others.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm83-one-number-makes-them-all"
+        ]
+      }
+    },
+    {
+      "id": "one-way-street",
+      "name": "One-way street",
+      "tier": "escalation",
+      "about": "You met a function that's easy to do and hopeless to undo.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm84-easy-there-hard-back"
+        ]
+      }
+    },
+    {
+      "id": "secret-in-a-crowd",
+      "name": "A secret in a crowd",
+      "tier": "escalation",
+      "about": "You agreed on a key while everybody was listening.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm85-a-secret-in-public"
+        ]
+      }
+    },
+    {
+      "id": "open-padlock",
+      "name": "Open padlocks for everybody",
+      "tier": "escalation",
+      "about": "You made a lock that anyone can close and only you can open.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm86-the-lock-anyone-can-close"
+        ]
+      }
+    },
+    {
+      "id": "message-comes-home",
+      "name": "Safe home again",
+      "tier": "escalation",
+      "about": "You proved that every RSA message comes home.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm87-why-rsa-comes-back"
+        ]
+      }
+    },
+    {
+      "id": "signature-move",
+      "name": "Signature move",
+      "tier": "escalation",
+      "about": "You signed a number, and nobody can fake it.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm88-sign-here"
+        ]
+      }
+    },
+    {
+      "id": "coin-by-phone",
+      "name": "Heads or tails by phone",
+      "tier": "escalation",
+      "about": "You flipped a fair coin with somebody you can't see.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm89-numbers-with-a-root"
+        ]
+      }
+    },
+    {
+      "id": "two-runners",
+      "name": "Two runners, one prime",
+      "tier": "escalation",
+      "about": "You split a number with two runners on a hidden circle.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm90-split-it-if-you-can"
+        ]
+      }
+    },
+    {
+      "id": "four-rules",
+      "name": "Four rules for everything",
+      "tier": "escalation",
+      "about": "You saw that clocks, cards and squares play by the same rules.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm91-same-rules-other-things"
+        ]
+      }
+    },
+    {
+      "id": "byte-sized-field",
+      "name": "A byte-sized field",
+      "tier": "escalation",
+      "about": "You divided bytes by each other, and it came out even.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm92-a-field-with-256-numbers"
+        ]
+      }
+    },
+    {
+      "id": "third-point",
+      "name": "The third point",
+      "tier": "escalation",
+      "about": "You added two points on a curve with a ruler and a mirror.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm93-adding-points-on-a-curve"
+        ]
+      }
+    },
+    {
+      "id": "better-together",
+      "name": "Better together",
+      "tier": "escalation",
+      "about": "You split a secret so that it takes friends to open it.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm94-a-secret-in-pieces"
+        ]
+      }
+    },
+    {
+      "id": "trust-me-i-know",
+      "name": "Trust me, I know",
+      "tier": "escalation",
+      "about": "You proved that you know a secret, and told nobody.",
+      "needs": {
+        "lessons": [
+          "discrete-math/dm95-prove-it-without-telling"
+        ]
+      }
+    },
+    {
+      "id": "cipher-punk",
+      "name": "Under lock and prime",
+      "tier": "escalation",
+      "about": "You typed your way through a whole deck of locks and keys, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "math-behind-encryption": 80
+        }
+      }
+    },
+    {
+      "id": "unbroken-chain",
+      "name": "The unbroken chain",
+      "tier": "root",
+      "about": "You went from \"and\", \"or\" and \"not\" to the locks of the internet, and every step rests on the last one.",
+      "needs": {
+        "track": "discrete-math",
+        "quizzes": {
+          "discrete-math-quiz": 80
+        }
+      }
     }
   ]
 }

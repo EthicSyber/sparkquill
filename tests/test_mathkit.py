@@ -2442,6 +2442,122 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_encryption(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about the math behind encryption, checked by trying one number after the other."""
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    def common(a: int, b: int) -> int:
+        return max(d for d in range(1, a + b) if a % d == b % d == 0)
+
+    def splits(v: int) -> list[int]:
+        return [d for d in range(1, v + 1) if v % d == 0]
+
+    def first(fits, start: int = 0) -> int:
+        return next(x for x in range(start, 10_000) if fits(x))
+
+    def phi(v: int) -> int:
+        return sum(common(k, v) == 1 for k in range(1, v + 1))
+
+    def solve() -> int:
+        if kind == "enc-affine":
+            return (n[0] * n[3] + n[1]) % 26
+        if kind == "enc-back":
+            return first(lambda x: (n[0] * x + n[1]) % 26 == n[3])
+        if kind == "enc-keys":  # a key is good if no two letters become the same one
+            return sum(len({a * x % n[0] for x in range(n[0])}) == n[0] for a in range(n[0])) * n[0]
+        if kind in ("enc-xor", "enc-key"):
+            return first(lambda c: all((c >> k & 1) == ((n[0] >> k & 1) != (n[1] >> k & 1)) for k in range(8)))
+        if kind == "enc-odd":
+            return max(d for d in splits(n[0] - 1) if d % 2)
+        if kind == "enc-start":
+            return n[1] ** max(d for d in splits(n[0] - 1) if d % 2) % n[0]
+        if kind == "enc-order":
+            return first(lambda k: n[0] ** k % n[1] == 1, 1)
+        if kind == "enc-log":
+            return first(lambda x: n[0] ** x % n[2] == n[1])
+        if kind == "enc-send":
+            return n[1] ** n[2] % n[0]
+        if kind == "enc-agree":
+            return n[2] ** n[1] % n[0]
+        if kind == "enc-break":
+            p, g, one, two = n
+            return two ** first(lambda a: g ** a % p == one) % p
+        if kind == "enc-secret-size":
+            return phi(n[0] * n[1])
+        if kind == "enc-private":
+            return first(lambda d: n[2] * d % phi(n[0] * n[1]) == 1)
+        if kind in ("enc-lock", "enc-signed"):
+            return n[2] ** n[1] % n[0]
+        if kind == "enc-open":
+            return n[2] ** n[1] % n[0]
+        if kind == "enc-primes":
+            p, big = splits(n[0])[1:3]
+            assert p * big == n[0] and (p - 1) * (big - 1) == n[1], prompt
+            return big
+        if kind == "enc-hash":
+            return first(lambda k: 2 ** k * 2 ** k == 2 ** n[0])
+        if kind == "enc-root":
+            return first(lambda x: (x * x - n[1]) % n[2] == 0)
+        if kind == "enc-split":
+            return max(d for d in splits(n[0]) if d * d < n[0])
+        if kind == "enc-runners":
+            assert max(n[1:3]) < n[0], prompt
+            return common(abs(n[1] - n[2]), n[0])
+        if kind == "enc-group":
+            return len(splits(n[0]))
+        if kind == "enc-field":  # x^3 + x + 1 is 11, and its multiples stand for 0
+            def times(a: int, b: int) -> int:
+                out = 0
+                for k in range(4):
+                    out ^= (a << k) * (b >> k & 1)
+                return out
+            whole = times(*n[-2:])
+            return first(lambda r: any(times(11, k) == whole ^ r for k in range(8)))
+        if kind in ("enc-mirror", "enc-curve"):
+            curve = re.search(r"x\^3 \+ (\d*)x \+ (\d+) \\pmod(?:\{(\d+)\})", prompt)
+            a, b, p = int(curve[1] or 1), int(curve[2]), int(curve[3])
+            points = [(int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", prompt)]
+            assert all((y * y - x ** 3 - a * x - b) % p == 0 for x, y in points), prompt
+            if kind == "enc-mirror":
+                return first(lambda y: (y + points[0][1]) % p == 0)
+            (x1, y1), (x2, y2) = points  # the line through both points meets the curve in one more
+            m = first(lambda m: (m * (x2 - x1) - (y2 - y1)) % p == 0)
+            on = [x for x in range(p) if ((y1 + m * (x - x1)) ** 2 - x ** 3 - a * x - b) % p == 0]
+            third = [x for x in on if x not in (x1, x2)] or [x for x in on if (2 * x + x1 + x2 - x - m * m) % p == 0]
+            assert len(third) == 1, prompt
+            return third[0]
+        if kind == "enc-line":
+            i, y, j, z = n[-4:]
+            return first(lambda s: any(s + m * i == y and s + m * j == z for m in range(40)))
+        if kind == "enc-pieces":
+            p, i, y, j, z = n[1:6]
+            return first(lambda s: any((s + m * i - y) % p == (s + m * j - z) % p == 0 for m in range(p)))
+        assert kind == "enc-proof", kind
+        q_, x, r, c = n[:4]
+        return (r + c * x) % q_
+
+    if kind == "enc-shift":
+        letter = re.search(r"What does (\w) become", prompt)[1]
+        assert choices[q["answer"]] == (letters * 2)[letters.index(letter) + n[0]] and len(set(choices.values())) == 4
+        return
+    if kind == "enc-square":
+        assert [k for k, v in choices.items() if any((x * x - int(v)) % n[0] == 0 for x in range(n[0]))] == [q["answer"]], prompt
+        return
+    right = solve()
+    assert [k for k, v in choices.items() if int(v) == right] == [q["answer"]], (prompt, right)
+    for said in re.findall(r"\$`([^`]+)`\$", q["explanation"]):  # the calculations in the explanation are right, too
+        if said == "1 + 1 = 0":
+            continue
+        sides = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", said.replace(")(", ")*(")).replace(r"\cdot", "*").replace("^", "**").split(" = ")
+        values = [eval(side) for side in sides if re.fullmatch(r"[\d+*/(). -]+", side)]
+        assert not values or max(values) - min(values) < 1e-6, (prompt, said)
+    if asked:
+        for typed in [str(right), str(right + 1)]:
+            assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
+
+
 def check_sets(kind: str, q: dict, asked: dict | None) -> None:
     """A question about sets, functions or relations, checked with Python's own sets, or by going through all the cases."""
     from . import texsets as ts
@@ -3306,6 +3422,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("whl-"):
             check_whole_numbers(kind, q, asked)
+            continue
+        if kind.startswith("enc-"):
+            check_encryption(kind, q, asked)
             continue
         if kind.startswith("net-"):
             check_networks(kind, q, asked)

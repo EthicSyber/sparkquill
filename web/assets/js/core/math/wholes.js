@@ -1,7 +1,7 @@
 /**
  * Whole numbers step by step: divisors, primes, the numbers on a clock, and
  * check digits. Mirrors src/sparkquill/mathkit/wholes.py. The plain
- * calculations are in numbers.js. Every function that is exported gives back
+ * calculations are in numbers.js. The functions for the tools give back
  * [value, steps, note, table], and all numbers are BigInt.
  */
 import { MathDomainError, MathLimitError } from '../errors.js';
@@ -10,25 +10,25 @@ import { intRoot } from './expr.js';
 import * as nt from './numbers.js';
 import { absBig, bitLength, floorDiv, gcdBig, modBig } from './rational.js';
 
-const MAX_ROWS = 40; // longer tables and lists of steps are cut off
+export const MAX_ROWS = 40; // longer tables and lists of steps are cut off
 const MAX_LISTED = 60; // so many solutions or pairs are shown one by one
 const MAX_SIEVE = 5_000_000;
-const NO_SOLUTION = ['word', 'no solution'];
+export const NO_SOLUTION = ['word', 'no solution'];
 const ONE = ['num', '1'];
 
-const w = (n) => (n >= 0n ? ['num', String(n)] : ['neg', ['num', String(-n)]]);
+export const w = (n) => (n >= 0n ? ['num', String(n)] : ['neg', ['num', String(-n)]]);
 const upTo = (n, make) => Array.from({ length: n }, (_, i) => make(i));
 const total = (vs) => vs.reduce((a, b) => a + b, 0n);
 const product = (vs) => vs.reduce((a, b) => a * b, 1n);
 
-function times(...trees) {
+export function times(...trees) {
   const rest = trees.filter((t) => !(t[0] === 'num' && t[1] === '1'));
   if (!rest.length) return ONE;
   return rest.length === 1 ? rest[0] : ['mul', ...rest];
 }
 
 const powerTree = (p, k) => (k === 1 ? w(p) : ['pow', w(p), w(BigInt(k))]);
-const built = (parts) => times(...parts.map(([p, k]) => powerTree(p, k)));
+export const built = (parts) => times(...parts.map(([p, k]) => powerTree(p, k)));
 
 /** s * a + t * b */
 function mixed(a, s, b, t) {
@@ -37,7 +37,7 @@ function mixed(a, s, b, t) {
 }
 
 /** a = q * b + r */
-function withRest(a, b) {
+export function withRest(a, b) {
   const [q, r] = [floorDiv(a, b), modBig(a, b)];
   const part = ['mul', w(q), w(b)];
   return is(w(a), r ? ['add', part, w(r)] : part);

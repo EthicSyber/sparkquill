@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.71.0] - 2026-12-28
+
+### Added
+
+- **Discrete math, unit 6: the math behind encryption.** 16 lessons, DM80 to DM95: shift the alphabet, a key as long as the message, is it really a prime, one number makes them all, easy there, hard back, a secret in public, the lock anyone can close, why RSA comes back, sign here, numbers with a root, split it, if you can, same rules, other things, a field with 256 numbers, adding points on a curve, a secret in pieces, and prove it without telling. **With this unit, the discrete math track is complete**: 96 lessons.
+- **The math behind encryption**, a deck of 78 questions with typed answers, 64 more questions in the discrete math lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless encryption math**: 31 kinds of questions with new numbers on every run, on the site and with `sparkquill generate encryption`.
+- **New math tools for encryption**, all with steps: `xor` and `affine` lock a message, `fermattest` and `millerrabin` test for primes, `dlog` finds an exponent on a clock, `diffie` and `rsa` make keys, `legendre`, `sqrtmod` and `squarerests` find squares on a clock, `fermatsplit` and `rho` split a number, `curvepoints`, `curveadd` and `curvetimes` calculate on an elliptic curve, `fieldmul` multiplies bytes, and `secret` puts a shared secret together. They show every secret number, so they're for learning only.
+
 ## [2.70.0] - 2026-12-28
 
 ### Added
@@ -3057,7 +3066,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...HEAD
+[2.71.0]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...v2.71.0
 [2.70.0]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...v2.68.0

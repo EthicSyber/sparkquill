@@ -8329,6 +8329,1670 @@
       "answer": "A",
       "category": "DM79: Strangers to n",
       "explanation": "And nobody knows a quick way to split such a number."
+    },
+    {
+      "id": "dm80-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Kerckhoffs's principle say about a good cipher?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its method has to stay secret"
+        },
+        {
+          "id": "B",
+          "text": "It must use at least 26 keys"
+        },
+        {
+          "id": "C",
+          "text": "It should be changed every day"
+        },
+        {
+          "id": "D",
+          "text": "Only its key has to stay secret"
+        }
+      ],
+      "answer": "D",
+      "category": "DM80: Shift the alphabet",
+      "explanation": "If everybody may study the method and nobody breaks it, you can trust it."
+    },
+    {
+      "id": "dm80-q2",
+      "type": "multiple-choice",
+      "prompt": "For which $`a`$ can you undo $`ax + b`$ modulo 26?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it's coprime to 26"
+        },
+        {
+          "id": "B",
+          "text": "If it's smaller than 13"
+        },
+        {
+          "id": "C",
+          "text": "If it's an odd number"
+        },
+        {
+          "id": "D",
+          "text": "If it isn't equal to $`b`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM80: Shift the alphabet",
+      "explanation": "Only then does it have an inverse. 13 is odd, and it doesn't work."
+    },
+    {
+      "id": "dm80-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a table that swaps the 26 letters weak, although it has $`26!`$ keys?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A computer tries them all"
+        },
+        {
+          "id": "B",
+          "text": "The table is hard to write down"
+        },
+        {
+          "id": "C",
+          "text": "It keeps the letter frequencies"
+        },
+        {
+          "id": "D",
+          "text": "Two letters become the same"
+        }
+      ],
+      "answer": "C",
+      "category": "DM80: Shift the alphabet",
+      "explanation": "The most common letter is still the most common one, only with another name."
+    },
+    {
+      "id": "dm80-q4",
+      "type": "multiple-choice",
+      "prompt": "You shift by 9 letters, and then by 20. What did you gain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as many keys"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, it's one shift by 3"
+        },
+        {
+          "id": "C",
+          "text": "A code that can't be broken"
+        },
+        {
+          "id": "D",
+          "text": "A shift by 11 letters"
+        }
+      ],
+      "answer": "B",
+      "category": "DM80: Shift the alphabet",
+      "explanation": "$`9 + 20 = 29 \\equiv 3 \\pmod{26}`$"
+    },
+    {
+      "id": "dm81-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the same key open a message that was locked with XOR?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "XOR never changes a bit"
+        },
+        {
+          "id": "B",
+          "text": "The key is sent with it"
+        },
+        {
+          "id": "C",
+          "text": "All keys do the same"
+        },
+        {
+          "id": "D",
+          "text": "A second flip undoes the first"
+        }
+      ],
+      "answer": "D",
+      "category": "DM81: A key as long as the message",
+      "explanation": "$`k \\oplus k = 0`$, and 0 changes nothing."
+    },
+    {
+      "id": "dm81-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't a one-time pad be broken by trying all keys?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are too many bits to read"
+        },
+        {
+          "id": "B",
+          "text": "Every message comes up once"
+        },
+        {
+          "id": "C",
+          "text": "The keys are stored in a safe"
+        },
+        {
+          "id": "D",
+          "text": "The computer stops after a while"
+        }
+      ],
+      "answer": "B",
+      "category": "DM81: A key as long as the message",
+      "explanation": "Nothing tells you which one is right."
+    },
+    {
+      "id": "dm81-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens if you use a one-time pad twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The messages get lost"
+        },
+        {
+          "id": "B",
+          "text": "The lock gets twice as strong"
+        },
+        {
+          "id": "C",
+          "text": "The key drops out"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "C",
+      "category": "DM81: A key as long as the message",
+      "explanation": "XOR the two ciphertexts, and only the XOR of the messages is left."
+    },
+    {
+      "id": "dm81-q4",
+      "type": "multiple-choice",
+      "prompt": "Which protection does XOR alone **not** give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Against listeners"
+        },
+        {
+          "id": "B",
+          "text": "Against long messages"
+        },
+        {
+          "id": "C",
+          "text": "Against slow computers"
+        },
+        {
+          "id": "D",
+          "text": "Against changed bits"
+        }
+      ],
+      "answer": "D",
+      "category": "DM81: A key as long as the message",
+      "explanation": "If you flip a bit of the ciphertext, the same bit of the message flips."
+    },
+    {
+      "id": "dm82-q1",
+      "type": "multiple-choice",
+      "prompt": "What's special about 561?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the largest known prime"
+        },
+        {
+          "id": "B",
+          "text": "It fools Fermat's test every time"
+        },
+        {
+          "id": "C",
+          "text": "It has no square root"
+        },
+        {
+          "id": "D",
+          "text": "It's prime, but looks composite"
+        }
+      ],
+      "answer": "B",
+      "category": "DM82: Is it really a prime?",
+      "explanation": "It's a Carmichael number: $`561 = 3 \\cdot 11 \\cdot 17`$."
+    },
+    {
+      "id": "dm82-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers have the square 1 modulo an odd prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 1"
+        },
+        {
+          "id": "B",
+          "text": "Only 1 and $`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "All odd numbers"
+        },
+        {
+          "id": "D",
+          "text": "Four numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "DM82: Is it really a prime?",
+      "explanation": "The prime divides $`(x - 1)(x + 1)`$, so it divides one of the factors."
+    },
+    {
+      "id": "dm82-q3",
+      "type": "multiple-choice",
+      "prompt": "A number fails one Miller–Rabin test. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's prime, for sure"
+        },
+        {
+          "id": "B",
+          "text": "It's probably composite"
+        },
+        {
+          "id": "C",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "D",
+          "text": "It's composite, for sure"
+        }
+      ],
+      "answer": "D",
+      "category": "DM82: Is it really a prime?",
+      "explanation": "A prime passes with every number that you try."
+    },
+    {
+      "id": "dm82-q4",
+      "type": "multiple-choice",
+      "prompt": "How does your computer find a prime with 300 digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It tests random numbers"
+        },
+        {
+          "id": "B",
+          "text": "It looks it up in a list"
+        },
+        {
+          "id": "C",
+          "text": "It multiplies smaller primes"
+        },
+        {
+          "id": "D",
+          "text": "It runs a sieve up to there"
+        }
+      ],
+      "answer": "A",
+      "category": "DM82: Is it really a prime?",
+      "explanation": "About 1 in 345 odd numbers of that size is prime, so it doesn't take long."
+    },
+    {
+      "id": "dm83-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a primitive root modulo $`p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number whose powers reach all"
+        },
+        {
+          "id": "B",
+          "text": "The smallest prime below $`p`$"
+        },
+        {
+          "id": "C",
+          "text": "A number without a square root"
+        },
+        {
+          "id": "D",
+          "text": "A root of the equation $`x = p`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM83: One number makes them all",
+      "explanation": "All the numbers from 1 to $`p - 1`$ come up."
+    },
+    {
+      "id": "dm83-q2",
+      "type": "multiple-choice",
+      "prompt": "Which exponents do you test to see if $`g`$ is a primitive root modulo 23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All from 1 to 22"
+        },
+        {
+          "id": "B",
+          "text": "2, 3 and 5"
+        },
+        {
+          "id": "C",
+          "text": "Only 22"
+        },
+        {
+          "id": "D",
+          "text": "11 and 2"
+        }
+      ],
+      "answer": "D",
+      "category": "DM83: One number makes them all",
+      "explanation": "$`22 = 2 \\cdot 11`$, so an order that's too small divides 11 or 2."
+    },
+    {
+      "id": "dm83-q3",
+      "type": "multiple-choice",
+      "prompt": "You write numbers as powers of a primitive root. What becomes of multiplying them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiplying the exponents"
+        },
+        {
+          "id": "B",
+          "text": "Swapping the exponents"
+        },
+        {
+          "id": "C",
+          "text": "Adding the exponents"
+        },
+        {
+          "id": "D",
+          "text": "Dividing the exponents"
+        }
+      ],
+      "answer": "C",
+      "category": "DM83: One number makes them all",
+      "explanation": "Just as with logarithms, only on the clock of $`p - 1`$."
+    },
+    {
+      "id": "dm83-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these moduli has no primitive root?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "D",
+      "category": "DM83: One number makes them all",
+      "explanation": "The squares of 1, 3, 5 and 7 are all 1 modulo 8."
+    },
+    {
+      "id": "dm84-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a one-way function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no inverse"
+        },
+        {
+          "id": "B",
+          "text": "It works only once"
+        },
+        {
+          "id": "C",
+          "text": "It's never negative"
+        },
+        {
+          "id": "D",
+          "text": "Easy to do, hard to undo"
+        }
+      ],
+      "answer": "D",
+      "category": "DM84: Easy there, hard back",
+      "explanation": "Taking powers on a clock is the example of this lesson."
+    },
+    {
+      "id": "dm84-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a logarithm on a clock so hard?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The numbers are negative"
+        },
+        {
+          "id": "B",
+          "text": "There's never a solution"
+        },
+        {
+          "id": "C",
+          "text": "You can't see if you're close"
+        },
+        {
+          "id": "D",
+          "text": "The exponent isn't whole"
+        }
+      ],
+      "answer": "C",
+      "category": "DM84: Easy there, hard back",
+      "explanation": "The powers jump around without a pattern."
+    },
+    {
+      "id": "dm84-q3",
+      "type": "multiple-choice",
+      "prompt": "What does baby-step giant-step do with a million exponents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 20 steps"
+        },
+        {
+          "id": "B",
+          "text": "A million steps"
+        },
+        {
+          "id": "C",
+          "text": "500,000 steps"
+        },
+        {
+          "id": "D",
+          "text": "About 2,000 steps"
+        }
+      ],
+      "answer": "D",
+      "category": "DM84: Easy there, hard back",
+      "explanation": "About $`2 \\cdot \\sqrt{p}`$, and it has to keep a list."
+    },
+    {
+      "id": "dm84-q4",
+      "type": "multiple-choice",
+      "prompt": "Is it proved that discrete logarithms are hard to find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, by Euclid"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but only for 7 and 11"
+        },
+        {
+          "id": "C",
+          "text": "No, they're easy for everybody"
+        },
+        {
+          "id": "D",
+          "text": "No, only nobody knows a quick way"
+        }
+      ],
+      "answer": "D",
+      "category": "DM84: Easy there, hard back",
+      "explanation": "Many people have looked for one for 50 years."
+    },
+    {
+      "id": "dm85-q1",
+      "type": "multiple-choice",
+      "prompt": "Which numbers of a Diffie–Hellman key exchange are secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The prime $`p`$"
+        },
+        {
+          "id": "B",
+          "text": "Only the two exponents"
+        },
+        {
+          "id": "C",
+          "text": "The numbers that are sent"
+        },
+        {
+          "id": "D",
+          "text": "The primitive root $`g`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM85: A secret in public",
+      "explanation": "Everything else may be heard by everybody."
+    },
+    {
+      "id": "dm85-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do both sides get the same key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(g^a)^b = (g^b)^a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`g^a + g^b = g^{ab}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a = b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`g^a \\cdot g^b = g^{ab}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM85: A secret in public",
+      "explanation": "It doesn't matter which power you take first."
+    },
+    {
+      "id": "dm85-q3",
+      "type": "multiple-choice",
+      "prompt": "What can break a Diffie–Hellman exchange without any hard math?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Somebody who listens"
+        },
+        {
+          "id": "B",
+          "text": "A slow connection"
+        },
+        {
+          "id": "C",
+          "text": "A prime that's too large"
+        },
+        {
+          "id": "D",
+          "text": "Somebody in the middle"
+        }
+      ],
+      "answer": "D",
+      "category": "DM85: A secret in public",
+      "explanation": "They make one key with each side, and pass everything on."
+    },
+    {
+      "id": "dm85-q4",
+      "type": "multiple-choice",
+      "prompt": "What does forward secrecy mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Messages arrive sooner"
+        },
+        {
+          "id": "B",
+          "text": "Keys are never deleted"
+        },
+        {
+          "id": "C",
+          "text": "Old messages stay locked"
+        },
+        {
+          "id": "D",
+          "text": "The next key is known"
+        }
+      ],
+      "answer": "C",
+      "category": "DM85: A secret in public",
+      "explanation": "Each visit gets new secrets, and they're thrown away afterwards."
+    },
+    {
+      "id": "dm86-q1",
+      "type": "multiple-choice",
+      "prompt": "Which key do you need to lock a message for Ada with RSA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ada's private key"
+        },
+        {
+          "id": "B",
+          "text": "Your own private key"
+        },
+        {
+          "id": "C",
+          "text": "A key that you both share"
+        },
+        {
+          "id": "D",
+          "text": "Ada's public key"
+        }
+      ],
+      "answer": "D",
+      "category": "DM86: The lock anyone can close",
+      "explanation": "Everybody may have it, and only Ada can open the message."
+    },
+    {
+      "id": "dm86-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`d`$ in RSA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inverse of $`e`$ modulo $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "The inverse of $`e`$ modulo $`\\varphi(n)`$"
+        },
+        {
+          "id": "C",
+          "text": "The difference of the primes"
+        },
+        {
+          "id": "D",
+          "text": "The largest divisor of $`n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM86: The lock anyone can close",
+      "explanation": "The exponents live on the clock of $`\\varphi(n)`$."
+    },
+    {
+      "id": "dm86-q3",
+      "type": "multiple-choice",
+      "prompt": "What does RSA rest on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiplying is hard"
+        },
+        {
+          "id": "B",
+          "text": "Splitting a product is hard"
+        },
+        {
+          "id": "C",
+          "text": "Primes are rare"
+        },
+        {
+          "id": "D",
+          "text": "Nobody knows $`n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM86: The lock anyone can close",
+      "explanation": "Who can split $`n`$ can work out $`d`$."
+    },
+    {
+      "id": "dm86-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do programs lock only a key with RSA, and not the whole message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The message would get lost"
+        },
+        {
+          "id": "B",
+          "text": "It's forbidden for long texts"
+        },
+        {
+          "id": "C",
+          "text": "RSA works only with letters"
+        },
+        {
+          "id": "D",
+          "text": "RSA is slow and takes short messages"
+        }
+      ],
+      "answer": "D",
+      "category": "DM86: The lock anyone can close",
+      "explanation": "A fast cipher such as AES locks the long message with that key."
+    },
+    {
+      "id": "dm87-q1",
+      "type": "multiple-choice",
+      "prompt": "Which theorem makes RSA messages come back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pigeonhole principle"
+        },
+        {
+          "id": "B",
+          "text": "Goldbach's conjecture"
+        },
+        {
+          "id": "C",
+          "text": "Fermat's little theorem"
+        },
+        {
+          "id": "D",
+          "text": "The four color theorem"
+        }
+      ],
+      "answer": "C",
+      "category": "DM87: Why RSA comes back",
+      "explanation": "You use it for $`p`$ and for $`q`$, one at a time."
+    },
+    {
+      "id": "dm87-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you open an RSA message four times faster?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a larger $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "With the public key"
+        },
+        {
+          "id": "C",
+          "text": "On the clocks of $`p`$ and $`q`$"
+        },
+        {
+          "id": "D",
+          "text": "By trying all messages"
+        }
+      ],
+      "answer": "C",
+      "category": "DM87: Why RSA comes back",
+      "explanation": "Then the Chinese remainder theorem puts the two rests together."
+    },
+    {
+      "id": "dm87-q3",
+      "type": "multiple-choice",
+      "prompt": "Two RSA keys share a prime. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both get twice as strong"
+        },
+        {
+          "id": "B",
+          "text": "Only the smaller one breaks"
+        },
+        {
+          "id": "C",
+          "text": "The gcd breaks both"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, that's normal"
+        }
+      ],
+      "answer": "C",
+      "category": "DM87: Why RSA comes back",
+      "explanation": "Euclid's algorithm finds the shared prime in a moment."
+    },
+    {
+      "id": "dm87-q4",
+      "type": "multiple-choice",
+      "prompt": "What's padding for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes the primes larger"
+        },
+        {
+          "id": "B",
+          "text": "The same message looks different each time"
+        },
+        {
+          "id": "C",
+          "text": "It fills up the screen"
+        },
+        {
+          "id": "D",
+          "text": "It hides the public key"
+        }
+      ],
+      "answer": "B",
+      "category": "DM87: Why RSA comes back",
+      "explanation": "Without it, you could guess a message, lock it, and compare."
+    },
+    {
+      "id": "dm88-q1",
+      "type": "multiple-choice",
+      "prompt": "Which key makes an RSA signature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The signer's private key"
+        },
+        {
+          "id": "B",
+          "text": "The signer's public key"
+        },
+        {
+          "id": "C",
+          "text": "The reader's public key"
+        },
+        {
+          "id": "D",
+          "text": "A key for each letter"
+        }
+      ],
+      "answer": "A",
+      "category": "DM88: Sign here",
+      "explanation": "So everybody can check it with the public one, and nobody can fake it."
+    },
+    {
+      "id": "dm88-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you sign instead of a long message?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its first letter"
+        },
+        {
+          "id": "B",
+          "text": "Its length"
+        },
+        {
+          "id": "C",
+          "text": "Its hash"
+        },
+        {
+          "id": "D",
+          "text": "Its password"
+        }
+      ],
+      "answer": "C",
+      "category": "DM88: Sign here",
+      "explanation": "A short fingerprint that nobody can find a second message for."
+    },
+    {
+      "id": "dm88-q3",
+      "type": "multiple-choice",
+      "prompt": "A hash has 256 bits. About how many tries until two messages share one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2^{255}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^{128}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM88: Sign here",
+      "explanation": "By the birthday paradox, it's the root of $`2^{256}`$."
+    },
+    {
+      "id": "dm88-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the lock sign in the browser **not** tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That nobody can listen"
+        },
+        {
+          "id": "B",
+          "text": "That the address is the right one"
+        },
+        {
+          "id": "C",
+          "text": "That the people there are honest"
+        },
+        {
+          "id": "D",
+          "text": "That nothing was changed"
+        }
+      ],
+      "answer": "C",
+      "category": "DM88: Sign here",
+      "explanation": "A dishonest site can have a certificate, too."
+    },
+    {
+      "id": "dm89-q1",
+      "type": "multiple-choice",
+      "prompt": "How many of the numbers from 1 to $`p - 1`$ are squares modulo an odd prime $`p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of them"
+        },
+        {
+          "id": "B",
+          "text": "Only 1 and 4"
+        },
+        {
+          "id": "C",
+          "text": "A quarter of them"
+        },
+        {
+          "id": "D",
+          "text": "Half of them"
+        }
+      ],
+      "answer": "D",
+      "category": "DM89: Numbers with a root",
+      "explanation": "$`x`$ and $`-x`$ have the same square, and no other number has it."
+    },
+    {
+      "id": "dm89-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's criterion need to tell if $`a`$ is a square modulo $`p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of all squares"
+        },
+        {
+          "id": "B",
+          "text": "The primes of $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "The next larger prime"
+        },
+        {
+          "id": "D",
+          "text": "One power of $`a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM89: Numbers with a root",
+      "explanation": "$`a^{(p-1)/2}`$ is 1 for squares and $`-1`$ for the others."
+    },
+    {
+      "id": "dm89-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you get if you multiply two non-squares modulo a prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A non-square"
+        },
+        {
+          "id": "B",
+          "text": "Always 1"
+        },
+        {
+          "id": "C",
+          "text": "A square"
+        },
+        {
+          "id": "D",
+          "text": "Always 0"
+        }
+      ],
+      "answer": "C",
+      "category": "DM89: Numbers with a root",
+      "explanation": "It's like minus times minus."
+    },
+    {
+      "id": "dm89-q4",
+      "type": "multiple-choice",
+      "prompt": "You know two roots modulo $`n = pq`$ that aren't the same apart from the sign. What can you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Split $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "Find all primes"
+        },
+        {
+          "id": "C",
+          "text": "Double the key"
+        },
+        {
+          "id": "D",
+          "text": "Nothing with it"
+        }
+      ],
+      "answer": "A",
+      "category": "DM89: Numbers with a root",
+      "explanation": "The gcd of their difference and $`n`$ is one of the primes."
+    },
+    {
+      "id": "dm90-q1",
+      "type": "multiple-choice",
+      "prompt": "When is Fermat's method quick?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the number is even"
+        },
+        {
+          "id": "B",
+          "text": "If one factor is very small"
+        },
+        {
+          "id": "C",
+          "text": "If both factors are close together"
+        },
+        {
+          "id": "D",
+          "text": "If the number is a prime"
+        }
+      ],
+      "answer": "C",
+      "category": "DM90: Split it, if you can",
+      "explanation": "It starts at the root of $`n`$ and looks up from there."
+    },
+    {
+      "id": "dm90-q2",
+      "type": "multiple-choice",
+      "prompt": "What tells Pollard's method that the two runners met on a hidden clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A gcd above 1"
+        },
+        {
+          "id": "B",
+          "text": "A sum above $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Two equal digits"
+        },
+        {
+          "id": "D",
+          "text": "A runner at 0"
+        }
+      ],
+      "answer": "A",
+      "category": "DM90: Split it, if you can",
+      "explanation": "The hidden prime divides their difference."
+    },
+    {
+      "id": "dm90-q3",
+      "type": "multiple-choice",
+      "prompt": "Which size of RSA keys is the least you should take today?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "256 bits"
+        },
+        {
+          "id": "B",
+          "text": "2,048 bits"
+        },
+        {
+          "id": "C",
+          "text": "896 bits"
+        },
+        {
+          "id": "D",
+          "text": "64 bits"
+        }
+      ],
+      "answer": "B",
+      "category": "DM90: Split it, if you can",
+      "explanation": "In 2026, a number with 896 bits was split in public."
+    },
+    {
+      "id": "dm90-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do RSA keys get longer over the years?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Primes run out"
+        },
+        {
+          "id": "B",
+          "text": "The messages get longer"
+        },
+        {
+          "id": "C",
+          "text": "The methods get better"
+        },
+        {
+          "id": "D",
+          "text": "Old numbers wear out"
+        }
+      ],
+      "answer": "C",
+      "category": "DM90: Split it, if you can",
+      "explanation": "Nobody has proved that splitting is hard."
+    },
+    {
+      "id": "dm91-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rule isn't needed for a group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A neutral element"
+        },
+        {
+          "id": "B",
+          "text": "An inverse for each element"
+        },
+        {
+          "id": "C",
+          "text": "Brackets don't matter"
+        },
+        {
+          "id": "D",
+          "text": "$`a * b = b * a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM91: Same rules, other things",
+      "explanation": "If it's true as well, the group is called commutative."
+    },
+    {
+      "id": "dm91-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Lagrange's theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each group has a prime size"
+        },
+        {
+          "id": "B",
+          "text": "Each subgroup is the whole group"
+        },
+        {
+          "id": "C",
+          "text": "A subgroup's size divides the group's"
+        },
+        {
+          "id": "D",
+          "text": "A group has only one subgroup"
+        }
+      ],
+      "answer": "C",
+      "category": "DM91: Same rules, other things",
+      "explanation": "The subgroup and its shifted copies cut the group into equal pieces."
+    },
+    {
+      "id": "dm91-q3",
+      "type": "multiple-choice",
+      "prompt": "Which theorem falls out of Lagrange's theorem for the numbers 1 to $`p - 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Pythagorean theorem"
+        },
+        {
+          "id": "B",
+          "text": "The binomial theorem"
+        },
+        {
+          "id": "C",
+          "text": "The four color theorem"
+        },
+        {
+          "id": "D",
+          "text": "Fermat's little theorem"
+        }
+      ],
+      "answer": "D",
+      "category": "DM91: Same rules, other things",
+      "explanation": "The order of $`a`$ divides $`p - 1`$, so $`a^{p-1} \\equiv 1`$."
+    },
+    {
+      "id": "dm91-q4",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers 0 to 5 with multiplication modulo 6 a group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some have no inverse"
+        },
+        {
+          "id": "B",
+          "text": "There are too few"
+        },
+        {
+          "id": "C",
+          "text": "6 is too small"
+        },
+        {
+          "id": "D",
+          "text": "Brackets matter there"
+        }
+      ],
+      "answer": "A",
+      "category": "DM91: Same rules, other things",
+      "explanation": "0, 2, 3 and 4 have none."
+    },
+    {
+      "id": "dm92-q1",
+      "type": "multiple-choice",
+      "prompt": "What can you do in a field that you can't do on every clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add in any order"
+        },
+        {
+          "id": "B",
+          "text": "Divide by everything but 0"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by 1"
+        },
+        {
+          "id": "D",
+          "text": "Subtract larger numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "DM92: A field with 256 numbers",
+      "explanation": "On the clock with 256 places, 2 has no inverse."
+    },
+    {
+      "id": "dm92-q2",
+      "type": "multiple-choice",
+      "prompt": "For which sizes is there a field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For even numbers"
+        },
+        {
+          "id": "B",
+          "text": "For every number"
+        },
+        {
+          "id": "C",
+          "text": "Only for primes"
+        },
+        {
+          "id": "D",
+          "text": "For powers of primes"
+        }
+      ],
+      "answer": "D",
+      "category": "DM92: A field with 256 numbers",
+      "explanation": "$`256 = 2^8`$, so there's one for bytes."
+    },
+    {
+      "id": "dm92-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you add two numbers in the field with 256 elements?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As usual, with carrying"
+        },
+        {
+          "id": "B",
+          "text": "Modulo 256"
+        },
+        {
+          "id": "C",
+          "text": "With a table of sines"
+        },
+        {
+          "id": "D",
+          "text": "With an XOR"
+        }
+      ],
+      "answer": "D",
+      "category": "DM92: A field with 256 numbers",
+      "explanation": "The coefficients are on the clock with 2 places, so $`1 + 1 = 0`$."
+    },
+    {
+      "id": "dm92-q4",
+      "type": "multiple-choice",
+      "prompt": "What does AES do with each byte in the field with 256 elements?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes the square root"
+        },
+        {
+          "id": "B",
+          "text": "It takes the logarithm"
+        },
+        {
+          "id": "C",
+          "text": "It takes the inverse"
+        },
+        {
+          "id": "D",
+          "text": "It takes half of it"
+        }
+      ],
+      "answer": "C",
+      "category": "DM92: A field with 256 numbers",
+      "explanation": "That's the heart of its table for swapping bytes."
+    },
+    {
+      "id": "dm93-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you add two points on an elliptic curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add their coordinates"
+        },
+        {
+          "id": "B",
+          "text": "Take the point in the middle"
+        },
+        {
+          "id": "C",
+          "text": "Draw a line, then mirror"
+        },
+        {
+          "id": "D",
+          "text": "Multiply their heights"
+        }
+      ],
+      "answer": "C",
+      "category": "DM93: Adding points on a curve",
+      "explanation": "The line meets the curve in a third point, and its mirror image is the sum."
+    },
+    {
+      "id": "dm93-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the zero of the points on an elliptic curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The point at infinity"
+        },
+        {
+          "id": "B",
+          "text": "The point (0, 0)"
+        },
+        {
+          "id": "C",
+          "text": "The lowest point"
+        },
+        {
+          "id": "D",
+          "text": "The point (1, 1)"
+        }
+      ],
+      "answer": "A",
+      "category": "DM93: Adding points on a curve",
+      "explanation": "It's called $`O`$, and $`P + O = P`$."
+    },
+    {
+      "id": "dm93-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do people like elliptic curves for encryption?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They look nice"
+        },
+        {
+          "id": "B",
+          "text": "Short keys are enough"
+        },
+        {
+          "id": "C",
+          "text": "They need no primes"
+        },
+        {
+          "id": "D",
+          "text": "They can't be broken, by proof"
+        }
+      ],
+      "answer": "B",
+      "category": "DM93: Adding points on a curve",
+      "explanation": "256 bits are about as strong as 3,072 bits of RSA."
+    },
+    {
+      "id": "dm93-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do the formulas for adding points work on a prime clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The curve is smooth there"
+        },
+        {
+          "id": "B",
+          "text": "The clock has no zero"
+        },
+        {
+          "id": "C",
+          "text": "They only need plus, minus, times and divided by"
+        },
+        {
+          "id": "D",
+          "text": "The slope is always 1"
+        }
+      ],
+      "answer": "C",
+      "category": "DM93: Adding points on a curve",
+      "explanation": "So they work in every field."
+    },
+    {
+      "id": "dm94-q1",
+      "type": "multiple-choice",
+      "prompt": "Any 3 of 5 people should open a lock. What do you hide the secret in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "A circle"
+        },
+        {
+          "id": "D",
+          "text": "Five lines"
+        }
+      ],
+      "answer": "A",
+      "category": "DM94: A secret in pieces",
+      "explanation": "Three points fix a polynomial with a degree of at most 2."
+    },
+    {
+      "id": "dm94-q2",
+      "type": "multiple-choice",
+      "prompt": "You have one piece less than you need. What do you know about the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its last digit"
+        },
+        {
+          "id": "B",
+          "text": "Roughly how large it is"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "D",
+          "text": "Half of its bits"
+        }
+      ],
+      "answer": "C",
+      "category": "DM94: A secret in pieces",
+      "explanation": "For every secret, there's a polynomial that fits your pieces."
+    },
+    {
+      "id": "dm94-q3",
+      "type": "multiple-choice",
+      "prompt": "Where's the secret in Shamir's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the value at 0"
+        },
+        {
+          "id": "B",
+          "text": "It's the slope"
+        },
+        {
+          "id": "C",
+          "text": "It's the largest piece"
+        },
+        {
+          "id": "D",
+          "text": "It's the prime $`p`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM94: A secret in pieces",
+      "explanation": "So nobody may get the piece for $`x = 0`$."
+    },
+    {
+      "id": "dm94-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does Shamir's method use a prime clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that a piece gives nothing away"
+        },
+        {
+          "id": "B",
+          "text": "So that the pieces are shorter"
+        },
+        {
+          "id": "C",
+          "text": "So that everybody can listen"
+        },
+        {
+          "id": "D",
+          "text": "So that the line looks straight"
+        }
+      ],
+      "answer": "A",
+      "category": "DM94: A secret in pieces",
+      "explanation": "With ordinary numbers, a piece can show how large the secret can be."
+    },
+    {
+      "id": "dm95-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a zero-knowledge proof tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only that the claim is true"
+        },
+        {
+          "id": "B",
+          "text": "The whole secret"
+        },
+        {
+          "id": "C",
+          "text": "Half of the secret"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, not even that"
+        }
+      ],
+      "answer": "A",
+      "category": "DM95: Prove it without telling",
+      "explanation": "You could have made up the whole talk yourself."
+    },
+    {
+      "id": "dm95-q2",
+      "type": "multiple-choice",
+      "prompt": "What goes wrong if Ada uses the same random $`r`$ twice in Schnorr's proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Her answers get too long"
+        },
+        {
+          "id": "B",
+          "text": "The proof takes twice as long"
+        },
+        {
+          "id": "C",
+          "text": "Anybody can work out her secret"
+        },
+        {
+          "id": "D",
+          "text": "The prime $`p`$ changes"
+        }
+      ],
+      "answer": "C",
+      "category": "DM95: Prove it without telling",
+      "explanation": "Two answers with the same $`r`$ give an equation for $`x`$."
+    },
+    {
+      "id": "dm95-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Shor's method find quickly on a quantum computer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order of a number"
+        },
+        {
+          "id": "B",
+          "text": "The shortest way in a network"
+        },
+        {
+          "id": "C",
+          "text": "The largest prime"
+        },
+        {
+          "id": "D",
+          "text": "The hash of a message"
+        }
+      ],
+      "answer": "A",
+      "category": "DM95: Prove it without telling",
+      "explanation": "With the order, RSA, Diffie–Hellman and elliptic curves fall."
+    },
+    {
+      "id": "dm95-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the new locks such as ML-KEM rest on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equations with small mistakes in them"
+        },
+        {
+          "id": "B",
+          "text": "Larger primes"
+        },
+        {
+          "id": "C",
+          "text": "Longer passwords"
+        },
+        {
+          "id": "D",
+          "text": "Faster computers"
+        }
+      ],
+      "answer": "A",
+      "category": "DM95: Prove it without telling",
+      "explanation": "Without the mistakes, it would be plain elimination."
     }
   ]
 }

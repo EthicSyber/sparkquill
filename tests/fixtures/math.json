@@ -10483,6 +10483,654 @@
       }
     },
     {
+      "line": "xor(77, 42)",
+      "result": {
+        "typed": "\\operatorname{xor}\\left(77, 42\\right)",
+        "text": "103",
+        "tex": "103",
+        "steps": [
+          {
+            "say": "Write both numbers with binary digits, one below the other."
+          },
+          {
+            "say": "Compare them place by place. Two different digits give 1, and two equal ones give 0."
+          }
+        ],
+        "note": "The same again with 42 brings back 77.",
+        "table": {
+          "head": [
+            "Number",
+            "Binary"
+          ],
+          "rows": [
+            [
+              "77",
+              "1001101"
+            ],
+            [
+              "42",
+              "0101010"
+            ],
+            [
+              "103",
+              "1100111"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "affine(5, 8)",
+      "result": {
+        "typed": "\\operatorname{affine}\\left(5, 8\\right)",
+        "text": "21x + 14",
+        "tex": "21x + 14",
+        "steps": [
+          {
+            "say": "A is 0, B is 1, up to Z, which is 25. Only the rest for 26 counts."
+          },
+          {
+            "say": "21 undoes multiplying by 5, because 5*21 leaves the rest 1 for 26."
+          },
+          {
+            "say": "To go back, take away 8, and multiply by 21. That's 21x + 14."
+          }
+        ],
+        "note": "This is the rule that goes back, modulo 26.",
+        "table": {
+          "head": [
+            "Letter",
+            "Becomes"
+          ],
+          "rows": [
+            [
+              "A",
+              "I"
+            ],
+            [
+              "B",
+              "N"
+            ],
+            [
+              "C",
+              "S"
+            ],
+            [
+              "D",
+              "X"
+            ],
+            [
+              "E",
+              "C"
+            ],
+            [
+              "F",
+              "H"
+            ],
+            [
+              "G",
+              "M"
+            ],
+            [
+              "H",
+              "R"
+            ],
+            [
+              "I",
+              "W"
+            ],
+            [
+              "J",
+              "B"
+            ],
+            [
+              "K",
+              "G"
+            ],
+            [
+              "L",
+              "L"
+            ],
+            [
+              "M",
+              "Q"
+            ],
+            [
+              "N",
+              "V"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "P",
+              "F"
+            ],
+            [
+              "Q",
+              "K"
+            ],
+            [
+              "R",
+              "P"
+            ],
+            [
+              "S",
+              "U"
+            ],
+            [
+              "T",
+              "Z"
+            ],
+            [
+              "U",
+              "E"
+            ],
+            [
+              "V",
+              "J"
+            ],
+            [
+              "W",
+              "O"
+            ],
+            [
+              "X",
+              "T"
+            ],
+            [
+              "Y",
+              "Y"
+            ],
+            [
+              "Z",
+              "D"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fermattest(341, 3)",
+      "result": {
+        "typed": "\\operatorname{fermattest}\\left(341, 3\\right)",
+        "text": "composite",
+        "tex": "\\text{composite}",
+        "steps": [
+          {
+            "say": "If 341 is a prime, then 3^340 leaves the rest 1. That's Fermat's little theorem."
+          },
+          {
+            "say": "It leaves the rest 56."
+          }
+        ],
+        "note": "So 341 isn't a prime, although this doesn't show a divisor."
+      }
+    },
+    {
+      "line": "millerrabin(561, 2)",
+      "result": {
+        "typed": "\\operatorname{millerrabin}\\left(561, 2\\right)",
+        "text": "composite",
+        "tex": "\\text{composite}",
+        "steps": [
+          {
+            "say": "Take out the factors 2.",
+            "text": "560 = 2^4*35",
+            "tex": "560 = 2^{4} \\cdot 35"
+          },
+          {
+            "say": "Start with 2^35, and square the rest again and again."
+          },
+          {
+            "say": "67^2 leaves the rest 1, but 67 is neither 1 nor -1. For a prime, that can't happen."
+          }
+        ],
+        "note": "So 561 isn't a prime.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "35",
+              "263"
+            ],
+            [
+              "70",
+              "166"
+            ],
+            [
+              "140",
+              "67"
+            ],
+            [
+              "280",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dlog(3, 13, 17)",
+      "result": {
+        "typed": "\\operatorname{dlog}\\left(3, 13, 17\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Multiply by 3 again and again, and keep the rest for 17, until 13 comes up."
+          }
+        ],
+        "note": "It comes up again every 16 steps.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "9"
+            ],
+            [
+              "3",
+              "10"
+            ],
+            [
+              "4",
+              "13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diffie(5, 23, 6, 15)",
+      "result": {
+        "typed": "\\operatorname{diffie}\\left(5, 23, 6, 15\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Everybody may know 5 and 23. One person keeps 6 secret, the other one 15."
+          },
+          {
+            "say": "They send 5^6 and 5^15, but only the rests for 23: 8 and 19."
+          },
+          {
+            "say": "Each one takes what came to the power of their own secret: 19^6 and 8^15. Both leave the rest 2."
+          }
+        ],
+        "note": "It's 5^(6*15) for both of them.",
+        "table": {
+          "head": [
+            "Secret",
+            "Sends",
+            "Gets",
+            "Key"
+          ],
+          "rows": [
+            [
+              "6",
+              "8",
+              "19",
+              "2"
+            ],
+            [
+              "15",
+              "19",
+              "8",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rsa(61, 53, 17)",
+      "result": {
+        "typed": "\\operatorname{rsa}\\left(61, 53, 17\\right)",
+        "text": "[3233, 2753]",
+        "tex": "\\left[3233, 2753\\right]",
+        "steps": [
+          {
+            "say": "Multiply the primes. Everybody may know the result.",
+            "text": "3233 = 61*53",
+            "tex": "3233 = 61 \\cdot 53"
+          },
+          {
+            "say": "Count the numbers that are coprime to 3233: 60*52 = 3120. Keep it secret."
+          },
+          {
+            "say": "Find the number that undoes multiplying by 17, modulo 3120. It's 2753.",
+            "text": "46801 = 15*3120 + 1",
+            "tex": "46801 = 15 \\cdot 3120 + 1"
+          }
+        ],
+        "note": "Lock a message m with m^17 mod 3233, and open it with the power 2753."
+      }
+    },
+    {
+      "line": "legendre(5, 11)",
+      "result": {
+        "typed": "\\operatorname{legendre}\\left(5, 11\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Take 5 to the power of half of 10: 5^5 leaves the rest 1."
+          }
+        ],
+        "note": "So 5 is a square modulo 11."
+      }
+    },
+    {
+      "line": "sqrtmod(4, 15)",
+      "result": {
+        "typed": "\\operatorname{sqrtmod}\\left(4, 15\\right)",
+        "text": "{2, 7, 8, 13}",
+        "tex": "\\left\\{2, 7, 8, 13\\right\\}",
+        "steps": [
+          {
+            "say": "Try the numbers from 0 to 7. The other half has the same squares, because x and 15 - x are the same apart from the sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "squarerests(13)",
+      "result": {
+        "typed": "\\operatorname{squarerests}\\left(13\\right)",
+        "text": "{1, 3, 4, 9, 10, 12}",
+        "tex": "\\left\\{1, 3, 4, 9, 10, 12\\right\\}",
+        "steps": [
+          {
+            "say": "Square the numbers from 1 to 6, and keep the rests for 13. The other half only repeats them."
+          }
+        ],
+        "note": "6 of the 12 rests are squares."
+      }
+    },
+    {
+      "line": "fermatsplit(8051)",
+      "result": {
+        "typed": "\\operatorname{fermatsplit}\\left(8051\\right)",
+        "text": "[83, 97]",
+        "tex": "\\left[83, 97\\right]",
+        "steps": [
+          {
+            "say": "Look for a square that is 8051 more than another square. Start with the first one from 8051 up."
+          },
+          {
+            "say": "90^2 - 8051 = 49 is the square of 7.",
+            "text": "8051 = (90 - 7)(90 + 7)",
+            "tex": "8051 = \\left(90 - 7\\right) \\left(90 + 7\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "x^2 - 8051",
+            "Square?"
+          ],
+          "rows": [
+            [
+              "90",
+              "49",
+              "7^2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rho(8051)",
+      "result": {
+        "typed": "\\operatorname{rho}\\left(8051\\right)",
+        "text": "97",
+        "tex": "97",
+        "steps": [
+          {
+            "say": "Two runners start at 2. In each step, a number x becomes x^2 + 1, and only the rest for 8051 counts. The second one takes two steps at a time."
+          },
+          {
+            "say": "After each step, take the gcd of their difference and 8051. As soon as it's more than 1, it's a factor.",
+            "text": "8051 = 97*83",
+            "tex": "8051 = 97 \\cdot 83"
+          }
+        ],
+        "table": {
+          "head": [
+            "Slow",
+            "Fast",
+            "gcd"
+          ],
+          "rows": [
+            [
+              "5",
+              "26",
+              "1"
+            ],
+            [
+              "26",
+              "7474",
+              "1"
+            ],
+            [
+              "677",
+              "871",
+              "97"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "curvepoints(2, 3, 7)",
+      "result": {
+        "typed": "\\operatorname{curvepoints}\\left(2, 3, 7\\right)",
+        "text": "{(2, 1), (2, 6), (3, 1), (3, 6), (6, 0)}",
+        "tex": "\\left\\{\\left(2, 1\\right), \\left(2, 6\\right), \\left(3, 1\\right), \\left(3, 6\\right), \\left(6, 0\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "For each x from 0 to 6, take the rest of x^3 + 2x + 3 for 7, and look for every y with this square."
+          }
+        ],
+        "note": "With the point at infinity, there are 6."
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, (5, 1), (6, 3))",
+      "result": {
+        "typed": "\\operatorname{curveadd}\\left(2, 2, 17, \\left(5, 1\\right), \\left(6, 3\\right)\\right)",
+        "text": "[10, 6]",
+        "tex": "\\left[10, 6\\right]",
+        "steps": [
+          {
+            "say": "The slope of the line through both points is 2/1, modulo 17. 1 undoes 1, so the slope is 2."
+          },
+          {
+            "say": "x = 2^2 - 5 - 6, with the rest 10."
+          },
+          {
+            "say": "y = 2*(5 - 10) - 1, with the rest 6."
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvetimes(2, 2, 17, (5, 1), 9)",
+      "result": {
+        "typed": "\\operatorname{curvetimes}\\left(2, 2, 17, \\left(5, 1\\right), 9\\right)",
+        "text": "[7, 6]",
+        "tex": "\\left[7, 6\\right]",
+        "steps": [
+          {
+            "say": "Double the point again and again, and add up the ones you need: 9 = 8 + 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Times",
+            "Point"
+          ],
+          "rows": [
+            [
+              "1",
+              "(5, 1)"
+            ],
+            [
+              "2",
+              "(6, 3)"
+            ],
+            [
+              "3",
+              "(10, 6)"
+            ],
+            [
+              "4",
+              "(3, 1)"
+            ],
+            [
+              "5",
+              "(9, 16)"
+            ],
+            [
+              "6",
+              "(16, 13)"
+            ],
+            [
+              "7",
+              "(0, 6)"
+            ],
+            [
+              "8",
+              "(13, 7)"
+            ],
+            [
+              "9",
+              "(7, 6)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fieldmul(87, 131, 283)",
+      "result": {
+        "typed": "\\operatorname{fieldmul}\\left(87, 131, 283\\right)",
+        "text": "193",
+        "tex": "193",
+        "steps": [
+          {
+            "say": "Read the binary digits as polynomials: x^6 + x^4 + x^2 + x + 1 and x^7 + x + 1. The modulus is x^8 + x^4 + x^3 + x + 1."
+          },
+          {
+            "say": "Multiply the first one by x again and again. As soon as x^8 comes up, add the modulus, where 1 + 1 = 0."
+          },
+          {
+            "say": "Add the ones that the second one needs: x^7 + x^6 + 1."
+          }
+        ],
+        "note": "In binary, that's 11000001.",
+        "table": {
+          "head": [
+            "Times",
+            "Gives",
+            "Needed"
+          ],
+          "rows": [
+            [
+              "1",
+              "x^6 + x^4 + x^2 + x + 1",
+              "yes"
+            ],
+            [
+              "x",
+              "x^7 + x^5 + x^3 + x^2 + x",
+              "yes"
+            ],
+            [
+              "x^2",
+              "x^6 + x^2 + x + 1",
+              ""
+            ],
+            [
+              "x^3",
+              "x^7 + x^3 + x^2 + x",
+              ""
+            ],
+            [
+              "x^4",
+              "x^2 + x + 1",
+              ""
+            ],
+            [
+              "x^5",
+              "x^3 + x^2 + x",
+              ""
+            ],
+            [
+              "x^6",
+              "x^4 + x^3 + x^2",
+              ""
+            ],
+            [
+              "x^7",
+              "x^5 + x^4 + x^3",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "secret(17, (1, 8), (3, 10))",
+      "result": {
+        "typed": "\\operatorname{secret}\\left(17, \\left(1, 8\\right), \\left(3, 10\\right)\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "2 points fix one polynomial with a degree of at most 1. The secret is its value at 0."
+          },
+          {
+            "say": "Each piece gets a weight that depends only on the numbers of the pieces."
+          },
+          {
+            "say": "Multiply each piece by its weight, and add them up: 160. The rest for 17 is 7."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Piece",
+            "Weight"
+          ],
+          "rows": [
+            [
+              "1",
+              "8",
+              "10"
+            ],
+            [
+              "3",
+              "10",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "{1,{2},{},(1,2),a}",
       "result": {
         "typed": "\\left\\{1, \\left\\{2\\right\\}, \\left\\{\\right\\}, \\left(1, 2\\right), a\\right\\}",
@@ -13982,6 +14630,1416 @@
       "result": {
         "error": "SQ_MATH_DOMAIN",
         "message": "This needs a row of digits.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "xor(77, 42)",
+      "result": {
+        "typed": "\\operatorname{xor}\\left(77, 42\\right)",
+        "text": "103",
+        "tex": "103",
+        "steps": [
+          {
+            "say": "Write both numbers with binary digits, one below the other."
+          },
+          {
+            "say": "Compare them place by place. Two different digits give 1, and two equal ones give 0."
+          }
+        ],
+        "note": "The same again with 42 brings back 77.",
+        "table": {
+          "head": [
+            "Number",
+            "Binary"
+          ],
+          "rows": [
+            [
+              "77",
+              "1001101"
+            ],
+            [
+              "42",
+              "0101010"
+            ],
+            [
+              "103",
+              "1100111"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "xor(0, 0)",
+      "result": {
+        "typed": "\\operatorname{xor}\\left(0, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Write both numbers with binary digits, one below the other."
+          },
+          {
+            "say": "Compare them place by place. Two different digits give 1, and two equal ones give 0."
+          }
+        ],
+        "note": "The same again with 0 brings back 0.",
+        "table": {
+          "head": [
+            "Number",
+            "Binary"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "xor(-1, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The numbers have to be 0 or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "affine(5, 8)",
+      "result": {
+        "typed": "\\operatorname{affine}\\left(5, 8\\right)",
+        "text": "21x + 14",
+        "tex": "21x + 14",
+        "steps": [
+          {
+            "say": "A is 0, B is 1, up to Z, which is 25. Only the rest for 26 counts."
+          },
+          {
+            "say": "21 undoes multiplying by 5, because 5*21 leaves the rest 1 for 26."
+          },
+          {
+            "say": "To go back, take away 8, and multiply by 21. That's 21x + 14."
+          }
+        ],
+        "note": "This is the rule that goes back, modulo 26.",
+        "table": {
+          "head": [
+            "Letter",
+            "Becomes"
+          ],
+          "rows": [
+            [
+              "A",
+              "I"
+            ],
+            [
+              "B",
+              "N"
+            ],
+            [
+              "C",
+              "S"
+            ],
+            [
+              "D",
+              "X"
+            ],
+            [
+              "E",
+              "C"
+            ],
+            [
+              "F",
+              "H"
+            ],
+            [
+              "G",
+              "M"
+            ],
+            [
+              "H",
+              "R"
+            ],
+            [
+              "I",
+              "W"
+            ],
+            [
+              "J",
+              "B"
+            ],
+            [
+              "K",
+              "G"
+            ],
+            [
+              "L",
+              "L"
+            ],
+            [
+              "M",
+              "Q"
+            ],
+            [
+              "N",
+              "V"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "P",
+              "F"
+            ],
+            [
+              "Q",
+              "K"
+            ],
+            [
+              "R",
+              "P"
+            ],
+            [
+              "S",
+              "U"
+            ],
+            [
+              "T",
+              "Z"
+            ],
+            [
+              "U",
+              "E"
+            ],
+            [
+              "V",
+              "J"
+            ],
+            [
+              "W",
+              "O"
+            ],
+            [
+              "X",
+              "T"
+            ],
+            [
+              "Y",
+              "Y"
+            ],
+            [
+              "Z",
+              "D"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "affine(1, 0)",
+      "result": {
+        "typed": "\\operatorname{affine}\\left(1, 0\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "A is 0, B is 1, up to Z, which is 25. Only the rest for 26 counts."
+          },
+          {
+            "say": "1 undoes multiplying by 1, because 1*1 leaves the rest 1 for 26."
+          },
+          {
+            "say": "To go back, take away 0, and multiply by 1. That's 1x + 0."
+          }
+        ],
+        "note": "This is the rule that goes back, modulo 26.",
+        "table": {
+          "head": [
+            "Letter",
+            "Becomes"
+          ],
+          "rows": [
+            [
+              "A",
+              "A"
+            ],
+            [
+              "B",
+              "B"
+            ],
+            [
+              "C",
+              "C"
+            ],
+            [
+              "D",
+              "D"
+            ],
+            [
+              "E",
+              "E"
+            ],
+            [
+              "F",
+              "F"
+            ],
+            [
+              "G",
+              "G"
+            ],
+            [
+              "H",
+              "H"
+            ],
+            [
+              "I",
+              "I"
+            ],
+            [
+              "J",
+              "J"
+            ],
+            [
+              "K",
+              "K"
+            ],
+            [
+              "L",
+              "L"
+            ],
+            [
+              "M",
+              "M"
+            ],
+            [
+              "N",
+              "N"
+            ],
+            [
+              "O",
+              "O"
+            ],
+            [
+              "P",
+              "P"
+            ],
+            [
+              "Q",
+              "Q"
+            ],
+            [
+              "R",
+              "R"
+            ],
+            [
+              "S",
+              "S"
+            ],
+            [
+              "T",
+              "T"
+            ],
+            [
+              "U",
+              "U"
+            ],
+            [
+              "V",
+              "V"
+            ],
+            [
+              "W",
+              "W"
+            ],
+            [
+              "X",
+              "X"
+            ],
+            [
+              "Y",
+              "Y"
+            ],
+            [
+              "Z",
+              "Z"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "affine(13, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "13 has no inverse modulo 26: they share the factor 13.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fermattest(341, 3)",
+      "result": {
+        "typed": "\\operatorname{fermattest}\\left(341, 3\\right)",
+        "text": "composite",
+        "tex": "\\text{composite}",
+        "steps": [
+          {
+            "say": "If 341 is a prime, then 3^340 leaves the rest 1. That's Fermat's little theorem."
+          },
+          {
+            "say": "It leaves the rest 56."
+          }
+        ],
+        "note": "So 341 isn't a prime, although this doesn't show a divisor."
+      }
+    },
+    {
+      "line": "fermattest(341)",
+      "result": {
+        "typed": "\\operatorname{fermattest}\\left(341\\right)",
+        "text": "probably prime",
+        "tex": "\\text{probably prime}",
+        "steps": [
+          {
+            "say": "If 341 is a prime, then 2^340 leaves the rest 1. That's Fermat's little theorem."
+          },
+          {
+            "say": "It leaves the rest 1."
+          }
+        ],
+        "note": "Some composite numbers pass this test, too."
+      }
+    },
+    {
+      "line": "fermattest(10, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This tests odd numbers from 5 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "millerrabin(561, 2)",
+      "result": {
+        "typed": "\\operatorname{millerrabin}\\left(561, 2\\right)",
+        "text": "composite",
+        "tex": "\\text{composite}",
+        "steps": [
+          {
+            "say": "Take out the factors 2.",
+            "text": "560 = 2^4*35",
+            "tex": "560 = 2^{4} \\cdot 35"
+          },
+          {
+            "say": "Start with 2^35, and square the rest again and again."
+          },
+          {
+            "say": "67^2 leaves the rest 1, but 67 is neither 1 nor -1. For a prime, that can't happen."
+          }
+        ],
+        "note": "So 561 isn't a prime.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "35",
+              "263"
+            ],
+            [
+              "70",
+              "166"
+            ],
+            [
+              "140",
+              "67"
+            ],
+            [
+              "280",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "millerrabin(97, 5)",
+      "result": {
+        "typed": "\\operatorname{millerrabin}\\left(97, 5\\right)",
+        "text": "probably prime",
+        "tex": "\\text{probably prime}",
+        "steps": [
+          {
+            "say": "Take out the factors 2.",
+            "text": "96 = 2^5*3",
+            "tex": "96 = 2^{5} \\cdot 3"
+          },
+          {
+            "say": "Start with 5^3, and square the rest again and again."
+          },
+          {
+            "say": "The row comes to 96, and that is -1. That's how a prime behaves."
+          }
+        ],
+        "note": "A composite number passes for at most 1 in 4 choices of the second number.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "3",
+              "28"
+            ],
+            [
+              "6",
+              "8"
+            ],
+            [
+              "12",
+              "64"
+            ],
+            [
+              "24",
+              "22"
+            ],
+            [
+              "48",
+              "96"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "millerrabin(25, 7)",
+      "result": {
+        "typed": "\\operatorname{millerrabin}\\left(25, 7\\right)",
+        "text": "probably prime",
+        "tex": "\\text{probably prime}",
+        "steps": [
+          {
+            "say": "Take out the factors 2.",
+            "text": "24 = 2^3*3",
+            "tex": "24 = 2^{3} \\cdot 3"
+          },
+          {
+            "say": "Start with 7^3, and square the rest again and again."
+          },
+          {
+            "say": "The row comes to 24, and that is -1. That's how a prime behaves."
+          }
+        ],
+        "note": "A composite number passes for at most 1 in 4 choices of the second number.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "3",
+              "18"
+            ],
+            [
+              "6",
+              "24"
+            ],
+            [
+              "12",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "millerrabin(9, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Take a number from 2 to 7 for the test.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dlog(3, 13, 17)",
+      "result": {
+        "typed": "\\operatorname{dlog}\\left(3, 13, 17\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Multiply by 3 again and again, and keep the rest for 17, until 13 comes up."
+          }
+        ],
+        "note": "It comes up again every 16 steps.",
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "9"
+            ],
+            [
+              "3",
+              "10"
+            ],
+            [
+              "4",
+              "13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dlog(3, 2, 11)",
+      "result": {
+        "typed": "\\operatorname{dlog}\\left(3, 2, 11\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "The powers of 3 go around after 5 steps, and 2 isn't one of them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "dlog(2, 1, 7)",
+      "result": {
+        "typed": "\\operatorname{dlog}\\left(2, 1, 7\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Multiply by 2 again and again, and keep the rest for 7, until 1 comes up."
+          }
+        ],
+        "note": "It comes up again every 3 steps."
+      }
+    },
+    {
+      "line": "dlog(2, 1, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "2 never becomes 1 modulo 4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "diffie(5, 23, 6, 15)",
+      "result": {
+        "typed": "\\operatorname{diffie}\\left(5, 23, 6, 15\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Everybody may know 5 and 23. One person keeps 6 secret, the other one 15."
+          },
+          {
+            "say": "They send 5^6 and 5^15, but only the rests for 23: 8 and 19."
+          },
+          {
+            "say": "Each one takes what came to the power of their own secret: 19^6 and 8^15. Both leave the rest 2."
+          }
+        ],
+        "note": "It's 5^(6*15) for both of them.",
+        "table": {
+          "head": [
+            "Secret",
+            "Sends",
+            "Gets",
+            "Key"
+          ],
+          "rows": [
+            [
+              "6",
+              "8",
+              "19",
+              "2"
+            ],
+            [
+              "15",
+              "19",
+              "8",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diffie(5, 23, 0, 15)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The modulus must be 3 or more, and the secrets 1 or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rsa(61, 53, 17)",
+      "result": {
+        "typed": "\\operatorname{rsa}\\left(61, 53, 17\\right)",
+        "text": "[3233, 2753]",
+        "tex": "\\left[3233, 2753\\right]",
+        "steps": [
+          {
+            "say": "Multiply the primes. Everybody may know the result.",
+            "text": "3233 = 61*53",
+            "tex": "3233 = 61 \\cdot 53"
+          },
+          {
+            "say": "Count the numbers that are coprime to 3233: 60*52 = 3120. Keep it secret."
+          },
+          {
+            "say": "Find the number that undoes multiplying by 17, modulo 3120. It's 2753.",
+            "text": "46801 = 15*3120 + 1",
+            "tex": "46801 = 15 \\cdot 3120 + 1"
+          }
+        ],
+        "note": "Lock a message m with m^17 mod 3233, and open it with the power 2753."
+      }
+    },
+    {
+      "line": "rsa(5, 5, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Take two different primes.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rsa(5, 7, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The exponent has to be 2 or more, and coprime to 24.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "legendre(5, 11)",
+      "result": {
+        "typed": "\\operatorname{legendre}\\left(5, 11\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Take 5 to the power of half of 10: 5^5 leaves the rest 1."
+          }
+        ],
+        "note": "So 5 is a square modulo 11."
+      }
+    },
+    {
+      "line": "legendre(2, 11)",
+      "result": {
+        "typed": "\\operatorname{legendre}\\left(2, 11\\right)",
+        "text": "-1",
+        "tex": "-1",
+        "steps": [
+          {
+            "say": "Take 2 to the power of half of 10: 2^5 leaves the rest 10, and that is -1."
+          }
+        ],
+        "note": "So 2 is not a square modulo 11."
+      }
+    },
+    {
+      "line": "legendre(22, 11)",
+      "result": {
+        "typed": "\\operatorname{legendre}\\left(22, 11\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Take 22 to the power of half of 10: 22^5 leaves the rest 0."
+          }
+        ],
+        "note": "22 is a multiple of 11."
+      }
+    },
+    {
+      "line": "legendre(3, 15)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "15 isn't a prime.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "sqrtmod(4, 15)",
+      "result": {
+        "typed": "\\operatorname{sqrtmod}\\left(4, 15\\right)",
+        "text": "{2, 7, 8, 13}",
+        "tex": "\\left\\{2, 7, 8, 13\\right\\}",
+        "steps": [
+          {
+            "say": "Try the numbers from 0 to 7. The other half has the same squares, because x and 15 - x are the same apart from the sign."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sqrtmod(2, 5)",
+      "result": {
+        "typed": "\\operatorname{sqrtmod}\\left(2, 5\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "No square of a number from 0 to 2 leaves the rest 2 for 5, and the others only repeat these squares."
+          }
+        ]
+      }
+    },
+    {
+      "line": "squarerests(13)",
+      "result": {
+        "typed": "\\operatorname{squarerests}\\left(13\\right)",
+        "text": "{1, 3, 4, 9, 10, 12}",
+        "tex": "\\left\\{1, 3, 4, 9, 10, 12\\right\\}",
+        "steps": [
+          {
+            "say": "Square the numbers from 1 to 6, and keep the rests for 13. The other half only repeats them."
+          }
+        ],
+        "note": "6 of the 12 rests are squares."
+      }
+    },
+    {
+      "line": "squarerests(1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The modulus must be 2 or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fermatsplit(8051)",
+      "result": {
+        "typed": "\\operatorname{fermatsplit}\\left(8051\\right)",
+        "text": "[83, 97]",
+        "tex": "\\left[83, 97\\right]",
+        "steps": [
+          {
+            "say": "Look for a square that is 8051 more than another square. Start with the first one from 8051 up."
+          },
+          {
+            "say": "90^2 - 8051 = 49 is the square of 7.",
+            "text": "8051 = (90 - 7)(90 + 7)",
+            "tex": "8051 = \\left(90 - 7\\right) \\left(90 + 7\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "x^2 - 8051",
+            "Square?"
+          ],
+          "rows": [
+            [
+              "90",
+              "49",
+              "7^2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fermatsplit(7)",
+      "result": {
+        "typed": "\\operatorname{fermatsplit}\\left(7\\right)",
+        "text": "[1, 7]",
+        "tex": "\\left[1, 7\\right]",
+        "steps": [
+          {
+            "say": "Look for a square that is 7 more than another square. Start with the first one from 7 up."
+          },
+          {
+            "say": "4^2 - 7 = 9 is the square of 3.",
+            "text": "7 = (4 - 3)(4 + 3)",
+            "tex": "7 = \\left(4 - 3\\right) \\left(4 + 3\\right)"
+          }
+        ],
+        "note": "7 is a prime, so there's no better way.",
+        "table": {
+          "head": [
+            "x",
+            "x^2 - 7",
+            "Square?"
+          ],
+          "rows": [
+            [
+              "3",
+              "2",
+              "no square"
+            ],
+            [
+              "4",
+              "9",
+              "3^2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fermatsplit(8)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This splits odd numbers from 3 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rho(8051)",
+      "result": {
+        "typed": "\\operatorname{rho}\\left(8051\\right)",
+        "text": "97",
+        "tex": "97",
+        "steps": [
+          {
+            "say": "Two runners start at 2. In each step, a number x becomes x^2 + 1, and only the rest for 8051 counts. The second one takes two steps at a time."
+          },
+          {
+            "say": "After each step, take the gcd of their difference and 8051. As soon as it's more than 1, it's a factor.",
+            "text": "8051 = 97*83",
+            "tex": "8051 = 97 \\cdot 83"
+          }
+        ],
+        "table": {
+          "head": [
+            "Slow",
+            "Fast",
+            "gcd"
+          ],
+          "rows": [
+            [
+              "5",
+              "26",
+              "1"
+            ],
+            [
+              "26",
+              "7474",
+              "1"
+            ],
+            [
+              "677",
+              "871",
+              "97"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rho(8051, 3)",
+      "result": {
+        "typed": "\\operatorname{rho}\\left(8051, 3\\right)",
+        "text": "83",
+        "tex": "83",
+        "steps": [
+          {
+            "say": "Two runners start at 2. In each step, a number x becomes x^2 + 3, and only the rest for 8051 counts. The second one takes two steps at a time."
+          },
+          {
+            "say": "After each step, take the gcd of their difference and 8051. As soon as it's more than 1, it's a factor.",
+            "text": "8051 = 83*97",
+            "tex": "8051 = 83 \\cdot 97"
+          }
+        ],
+        "table": {
+          "head": [
+            "Slow",
+            "Fast",
+            "gcd"
+          ],
+          "rows": [
+            [
+              "7",
+              "52",
+              "1"
+            ],
+            [
+              "52",
+              "1442",
+              "1"
+            ],
+            [
+              "2707",
+              "778",
+              "1"
+            ],
+            [
+              "1442",
+              "3932",
+              "83"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rho(703)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Both runners meet without a factor. Try another number than 1 at the end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rho(97)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "97 is a prime, so it can't be split.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "curvepoints(2, 3, 7)",
+      "result": {
+        "typed": "\\operatorname{curvepoints}\\left(2, 3, 7\\right)",
+        "text": "{(2, 1), (2, 6), (3, 1), (3, 6), (6, 0)}",
+        "tex": "\\left\\{\\left(2, 1\\right), \\left(2, 6\\right), \\left(3, 1\\right), \\left(3, 6\\right), \\left(6, 0\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "For each x from 0 to 6, take the rest of x^3 + 2x + 3 for 7, and look for every y with this square."
+          }
+        ],
+        "note": "With the point at infinity, there are 6."
+      }
+    },
+    {
+      "line": "curvepoints(0, 0, 7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This curve has a corner or crosses itself, so points can't be added on it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, (5, 1), (6, 3))",
+      "result": {
+        "typed": "\\operatorname{curveadd}\\left(2, 2, 17, \\left(5, 1\\right), \\left(6, 3\\right)\\right)",
+        "text": "[10, 6]",
+        "tex": "\\left[10, 6\\right]",
+        "steps": [
+          {
+            "say": "The slope of the line through both points is 2/1, modulo 17. 1 undoes 1, so the slope is 2."
+          },
+          {
+            "say": "x = 2^2 - 5 - 6, with the rest 10."
+          },
+          {
+            "say": "y = 2*(5 - 10) - 1, with the rest 6."
+          }
+        ]
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, (5, 1), (5, 1))",
+      "result": {
+        "typed": "\\operatorname{curveadd}\\left(2, 2, 17, \\left(5, 1\\right), \\left(5, 1\\right)\\right)",
+        "text": "[6, 3]",
+        "tex": "\\left[6, 3\\right]",
+        "steps": [
+          {
+            "say": "It's the same point twice, so take the tangent. Its slope is (3x^2 + 2)/(2y), and that is 9/2, modulo 17. 9 undoes 2, so the slope is 13."
+          },
+          {
+            "say": "x = 13^2 - 5 - 5, with the rest 6."
+          },
+          {
+            "say": "y = 13*(5 - 6) - 1, with the rest 3."
+          }
+        ]
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, (5, 1), (5, 16))",
+      "result": {
+        "typed": "\\operatorname{curveadd}\\left(2, 2, 17, \\left(5, 1\\right), \\left(5, 16\\right)\\right)",
+        "text": "O",
+        "tex": "\\text{O}",
+        "steps": [
+          {
+            "say": "The two points lie right above each other, so the line through them meets the curve nowhere else."
+          }
+        ],
+        "note": "O is the point at infinity, the zero of this addition."
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, (5, 2), (6, 3))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "(5, 2) isn't on the curve.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "curveadd(2, 2, 17, 5, 6)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a vector.",
+        "hint": "Write one in brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "curvetimes(2, 2, 17, (5, 1), 9)",
+      "result": {
+        "typed": "\\operatorname{curvetimes}\\left(2, 2, 17, \\left(5, 1\\right), 9\\right)",
+        "text": "[7, 6]",
+        "tex": "\\left[7, 6\\right]",
+        "steps": [
+          {
+            "say": "Double the point again and again, and add up the ones you need: 9 = 8 + 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Times",
+            "Point"
+          ],
+          "rows": [
+            [
+              "1",
+              "(5, 1)"
+            ],
+            [
+              "2",
+              "(6, 3)"
+            ],
+            [
+              "3",
+              "(10, 6)"
+            ],
+            [
+              "4",
+              "(3, 1)"
+            ],
+            [
+              "5",
+              "(9, 16)"
+            ],
+            [
+              "6",
+              "(16, 13)"
+            ],
+            [
+              "7",
+              "(0, 6)"
+            ],
+            [
+              "8",
+              "(13, 7)"
+            ],
+            [
+              "9",
+              "(7, 6)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "curvetimes(2, 2, 17, (5, 1), 0)",
+      "result": {
+        "typed": "\\operatorname{curvetimes}\\left(2, 2, 17, \\left(5, 1\\right), 0\\right)",
+        "text": "O",
+        "tex": "\\text{O}",
+        "note": "O is the point at infinity, the zero of this addition."
+      }
+    },
+    {
+      "line": "curvetimes(2, 2, 17, (5, 1), 19)",
+      "result": {
+        "typed": "\\operatorname{curvetimes}\\left(2, 2, 17, \\left(5, 1\\right), 19\\right)",
+        "text": "O",
+        "tex": "\\text{O}",
+        "steps": [
+          {
+            "say": "Double the point again and again, and add up the ones you need: 19 = 16 + 2 + 1."
+          }
+        ],
+        "note": "O is the point at infinity, the zero of this addition.",
+        "table": {
+          "head": [
+            "Times",
+            "Point"
+          ],
+          "rows": [
+            [
+              "1",
+              "(5, 1)"
+            ],
+            [
+              "2",
+              "(6, 3)"
+            ],
+            [
+              "3",
+              "(10, 6)"
+            ],
+            [
+              "4",
+              "(3, 1)"
+            ],
+            [
+              "5",
+              "(9, 16)"
+            ],
+            [
+              "6",
+              "(16, 13)"
+            ],
+            [
+              "7",
+              "(0, 6)"
+            ],
+            [
+              "8",
+              "(13, 7)"
+            ],
+            [
+              "9",
+              "(7, 6)"
+            ],
+            [
+              "10",
+              "(7, 11)"
+            ],
+            [
+              "11",
+              "(13, 10)"
+            ],
+            [
+              "12",
+              "(0, 11)"
+            ],
+            [
+              "13",
+              "(16, 4)"
+            ],
+            [
+              "14",
+              "(9, 1)"
+            ],
+            [
+              "15",
+              "(3, 16)"
+            ],
+            [
+              "16",
+              "(10, 11)"
+            ],
+            [
+              "17",
+              "(6, 14)"
+            ],
+            [
+              "18",
+              "(5, 16)"
+            ],
+            [
+              "19",
+              "O"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fieldmul(87, 131, 283)",
+      "result": {
+        "typed": "\\operatorname{fieldmul}\\left(87, 131, 283\\right)",
+        "text": "193",
+        "tex": "193",
+        "steps": [
+          {
+            "say": "Read the binary digits as polynomials: x^6 + x^4 + x^2 + x + 1 and x^7 + x + 1. The modulus is x^8 + x^4 + x^3 + x + 1."
+          },
+          {
+            "say": "Multiply the first one by x again and again. As soon as x^8 comes up, add the modulus, where 1 + 1 = 0."
+          },
+          {
+            "say": "Add the ones that the second one needs: x^7 + x^6 + 1."
+          }
+        ],
+        "note": "In binary, that's 11000001.",
+        "table": {
+          "head": [
+            "Times",
+            "Gives",
+            "Needed"
+          ],
+          "rows": [
+            [
+              "1",
+              "x^6 + x^4 + x^2 + x + 1",
+              "yes"
+            ],
+            [
+              "x",
+              "x^7 + x^5 + x^3 + x^2 + x",
+              "yes"
+            ],
+            [
+              "x^2",
+              "x^6 + x^2 + x + 1",
+              ""
+            ],
+            [
+              "x^3",
+              "x^7 + x^3 + x^2 + x",
+              ""
+            ],
+            [
+              "x^4",
+              "x^2 + x + 1",
+              ""
+            ],
+            [
+              "x^5",
+              "x^3 + x^2 + x",
+              ""
+            ],
+            [
+              "x^6",
+              "x^4 + x^3 + x^2",
+              ""
+            ],
+            [
+              "x^7",
+              "x^5 + x^4 + x^3",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fieldmul(0, 3, 11)",
+      "result": {
+        "typed": "\\operatorname{fieldmul}\\left(0, 3, 11\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Read the binary digits as polynomials: 0 and x + 1. The modulus is x^3 + x + 1."
+          },
+          {
+            "say": "Multiply the first one by x again and again. As soon as x^3 comes up, add the modulus, where 1 + 1 = 0."
+          },
+          {
+            "say": "Add the ones that the second one needs: 0."
+          }
+        ],
+        "note": "In binary, that's 000.",
+        "table": {
+          "head": [
+            "Times",
+            "Gives",
+            "Needed"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "yes"
+            ],
+            [
+              "x",
+              "0",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fieldmul(9, 3, 11)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "With this modulus, the numbers go from 0 to 7.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "secret(17, (1, 8), (3, 10))",
+      "result": {
+        "typed": "\\operatorname{secret}\\left(17, \\left(1, 8\\right), \\left(3, 10\\right)\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "2 points fix one polynomial with a degree of at most 1. The secret is its value at 0."
+          },
+          {
+            "say": "Each piece gets a weight that depends only on the numbers of the pieces."
+          },
+          {
+            "say": "Multiply each piece by its weight, and add them up: 160. The rest for 17 is 7."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Piece",
+            "Weight"
+          ],
+          "rows": [
+            [
+              "1",
+              "8",
+              "10"
+            ],
+            [
+              "3",
+              "10",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "secret(17, (1, 8), (1, 10))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Each piece needs its own number, and none of them may be 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "secret(17, (0, 8), (1, 10))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Each piece needs its own number, and none of them may be 0.",
         "hint": ""
       }
     },

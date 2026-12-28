@@ -12197,6 +12197,358 @@ function whlPhi(rng) {
   );
 }
 
+const CODE_LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const SMALL_PRIMES = [7, 11, 13, 17, 19, 23];
+const RSA_PRIMES = [3, 5, 7, 11, 13];
+/** Primes for curves with numbers that are small enough to work with on paper. */
+const CURVE_PRIMES = [7, 11, 13, 17];
+
+const asDivision = (x, n) => `${quotient(x, n)} ${DOT} ${n} + ${x % n}`;
+const bitsOf = (v, size) => v.toString(2).padStart(size, '0');
+/** The rest of a power, with one multiplication after the other. */
+const powerMod = (a, k, n) => range(1, k).reduce((now) => (now * a) % n, 1);
+
+/** How to get the rest of a power, step by step. */
+const powerRest = (a, k, n) => `Multiply by ${a} again and again, and keep the rest for ${n}: ${cycle(a, n).slice(0, k).join(', ')}.`;
+
+function encShift(rng) {
+  const [x, k] = [rng.int(0, 25), rng.int(2, 24)];
+  const to = (x + k) % 26;
+  const right = CODE_LETTERS[to];
+  const wrong = [...new Set([x - k, to + 1, to - 1, to + 2].map((i) => CODE_LETTERS[modulo(i, 26)]))].filter((c) => c !== right);
+  const over = x + k > 25 ? `, and that's ${to} after Z` : '';
+  const why = `${CODE_LETTERS[x]} is number ${x}, if A is 0. ${f(`${x} + ${k} = ${x + k}`)}${over}. Number ${to} is ${right}.`;
+  return { prompt: `Every letter is shifted ${k} places on, and after Z comes A. What does ${CODE_LETTERS[x]} become?`, right, wrong, why };
+}
+
+const affineKey = (rng) => [rng.pick([3, 5, 7, 9, 11]), rng.int(1, 20)];
+const affineRule = (a, b) => `A letter with the number x becomes ${f(`(${a}x + ${b}) \\bmod 26`)}.`;
+
+function encAffine(rng) {
+  const [[a, b], x] = [affineKey(rng), rng.int(3, 25)];
+  const v = a * x + b;
+  if (v < 26) return encAffine(rng);
+  const right = v % 26;
+  const wrong = [(a * x) % 26, quotient(v, 26), right + 1, (x + b) % 26, 26 - right];
+  return restIs(`${affineRule(a, b)} Which number does ${x} become?`, right, wrong, f(`${a} ${DOT} ${x} + ${b} = ${v} = ${asDivision(v, 26)}`));
+}
+
+function encBack(rng) {
+  const [[a, b], x] = [affineKey(rng), rng.int(2, 25)];
+  const [y, undo] = [(a * x + b) % 26, undoes(a, 26)];
+  const t = modulo(y - b, 26);
+  const why = `Take away ${b}, so ${t} is left modulo 26. The inverse of ${a} is ${undo}, and ${f(`${undo} ${DOT} ${t} = ${undo * t} = ${asDivision(undo * t, 26)}`)}.`;
+  return restIs(`${affineRule(a, b)} Now it's ${y}. What was it before, from 0 to 25?`, x, [t, undo, (a * y) % 26, 26 - x, x + 1], why);
+}
+
+function encKeys(rng) {
+  const n = rng.int(20, 40);
+  const many = range(1, n - 1).filter((a) => gcd(a, n) === 1).length;
+  const ask = `An alphabet has ${n} letters. How many keys does ${f(`(ax + b) \\bmod ${n}`)} have, if every message must open again?`;
+  const why = `${many} of the numbers below ${n} are coprime to it, so they work as ${f('a')}. ${f('b')} can be anything: ${f(`${many} ${DOT} ${n} = ${many * n}`)}.`;
+  return restIs(ask, many * n, [n * n, many, (n - 1) * n, many * (n - 1), many + n], why);
+}
+
+function encXor(rng) {
+  const [a, b] = [rng.int(5, 31), rng.int(3, 31)];
+  const c = a ^ b;
+  if (a === b || c === a + b) return encXor(rng);
+  const size = digitsIn(Math.max(a, b), 2).length;
+  const why = `In binary, that's ${bitsOf(a, size)} and ${bitsOf(b, size)}. The places that differ give ${bitsOf(c, size)}.`;
+  return restIs(`What's the XOR of ${a} and ${b}?`, c, [a + b, a | b, a & b, Math.abs(a - b), c + 1], why);
+}
+
+function encKey(rng) {
+  const [m, k] = [rng.int(33, 63), rng.int(9, 63)];
+  const c = m ^ k;
+  if (c === 0 || c === m || k === m) return encKey(rng);
+  const why = `XOR the message and the result: ${bitsOf(m, 6)} and ${bitsOf(c, 6)} differ in the places of ${bitsOf(k, 6)}.`;
+  return restIs(`The message ${m} was locked with XOR, and ${c} came out. What was the key?`, k, [m + c, Math.abs(m - c), m | c, k + 1, k - 1], why);
+}
+
+function encOdd(rng) {
+  const [s, d] = [rng.int(2, 6), rng.pick([3, 5, 7, 9, 11, 13, 15])];
+  const even = 2 ** s * d;
+  const ask = `For the Miller–Rabin test of ${even + 1}, you write ${f(`${even} = 2^s ${DOT} d`)} with an odd ${f('d')}. What's ${f('d')}?`;
+  return restIs(ask, d, [2 * d, 4 * d, s, d + 2, even / 2], `Halve ${even} until it's odd: ${f(`${even} = 2^${s} ${DOT} ${d}`)}.`);
+}
+
+function encStart(rng) {
+  const [s, d, a] = [rng.int(2, 5), rng.pick([3, 5, 7]), rng.int(2, 5)];
+  const n = 2 ** s * d + 1;
+  const v = a ** d;
+  if (v < n || gcd(a, n) > 1) return encStart(rng);
+  const right = v % n;
+  const why = `${f(`${n - 1} = 2^${s} ${DOT} ${d}`)}, so it starts with the rest of ${f(`${a}^${d} = ${v} = ${asDivision(v, n)}`)}.`;
+  const wrong = [d, (right * right) % n, a ** 2 % n, n - right, right + 1];
+  return restIs(`What does the row of the Miller–Rabin test for ${n} with the number ${a} start with?`, right, wrong, why);
+}
+
+function encOrder(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const a = rng.int(2, p - 1);
+  const row = cycle(a, p);
+  const k = row.length;
+  const why = `The powers leave the rests ${row.join(', ')}. The order is the first exponent that gives 1.`;
+  return restIs(`What's the order of ${a} modulo ${p}?`, k, [p - 1, k + 1, 2 * k, p, k - 1, (p - 1) / 2], why);
+}
+
+/** A primitive root modulo p, one of the small ones. */
+const rootOf = (rng, p) =>
+  rng.pick(
+    range(2, p - 1)
+      .filter((g) => cycle(g, p).length === p - 1)
+      .slice(0, 3),
+  );
+
+function encLog(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const [g, x] = [rootOf(rng, p), rng.int(3, p - 2)];
+  const h = powerMod(g, x, p);
+  return restIs(`${f(sameRest(`${g}^x`, h, p))}. What's the smallest ${f('x')} from 0 up?`, x, [x + 1, x - 1, p - 1 - x, h, x + 2], powerRest(g, x, p));
+}
+
+function encSend(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const [g, a] = [rootOf(rng, p), rng.int(3, p - 2)];
+  const right = powerMod(g, a, p);
+  const ask = `In a Diffie–Hellman key exchange, ${f(`p = ${p}`)} and ${f(`g = ${g}`)}. Your secret is ${a}. Which number do you send?`;
+  return restIs(ask, right, [(g * a) % p, a, p - right, (right * g) % p, right + 1], powerRest(g, a, p));
+}
+
+function encAgree(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const [b, a] = [rng.int(2, p - 2), rng.int(3, 9)];
+  if (cycle(b, p).length < a) return encAgree(rng);
+  const right = powerMod(b, a, p);
+  const ask = `In a Diffie–Hellman key exchange modulo ${p}, your secret is ${a}, and you get the number ${b}. What's the key?`;
+  const wrong = [(a * b) % p, p - right, (right * b) % p, a, powerMod(a, b, p), right + 1];
+  return restIs(ask, right, wrong, `It's ${f(`${b}^${a}`)}. ${powerRest(b, a, p)}`);
+}
+
+function encBreak(rng) {
+  const p = rng.pick([7, 11, 13]);
+  const [g, a, b] = [rootOf(rng, p), rng.int(2, p - 2), rng.int(2, p - 2)];
+  const [one, two, right] = [a, b, a * b].map((k) => powerMod(g, k, p));
+  if (one === two || right === 1) return encBreak(rng);
+  const e = (a * b) % (p - 1);
+  const ask = `You listen to a Diffie–Hellman key exchange with ${f(`p = ${p}`)} and ${f(`g = ${g}`)}. One side sends ${one}, the other one ${two}. What's the key?`;
+  const found = `The powers of ${g} leave the rests ${cycle(g, p).join(', ')}. So the secrets are ${a} and ${b}.`;
+  const why = `${found} ${f(`${a} ${DOT} ${b} = ${a * b} = ${asDivision(a * b, p - 1)}`)}, and number ${e} in this row is ${right}.`;
+  return restIs(ask, right, [(one * two) % p, (one + two) % p, p - right, (a * b) % p, right + 1], why);
+}
+
+function twoPrimes(rng) {
+  const [i, j] = [rng.int(0, 4), rng.int(0, 4)];
+  const [p, q] = [RSA_PRIMES[Math.min(i, j)], RSA_PRIMES[Math.max(i, j)]];
+  return p < q && p * q > 20 ? [p, q] : twoPrimes(rng);
+}
+
+function encSecretSize(rng) {
+  const [p, q] = twoPrimes(rng);
+  const right = (p - 1) * (q - 1);
+  const ask = `An RSA key is made of the primes ${p} and ${q}. What's ${f('\\varphi(n)')}?`;
+  return restIs(ask, right, [p * q, p * q - 1, (p - 1) * q, p + q, right + 1], f(`${p - 1} ${DOT} ${q - 1} = ${right}`));
+}
+
+/** Two primes, the public exponent and the secret one. */
+function rsaKey(rng) {
+  const [p, q] = twoPrimes(rng);
+  const size = (p - 1) * (q - 1);
+  const e = rng.pick([3, 5, 7, 11].filter((k) => gcd(k, size) === 1 && k < size));
+  return [p, q, e, undoes(e, size)];
+}
+
+function encPrivate(rng) {
+  const [p, q, e, d] = rsaKey(rng);
+  const size = (p - 1) * (q - 1);
+  const ask = `An RSA key is made of the primes ${p} and ${q}, and ${f(`e = ${e}`)}. What's the secret ${f('d')}, from 1 to ${size - 1}?`;
+  const why = `${f(`\\varphi(n) = ${p - 1} ${DOT} ${q - 1} = ${size}`)}, and ${f(`${e} ${DOT} ${d} = ${e * d} = ${asDivision(e * d, size)}`)}.`;
+  return restIs(ask, d, [size - d, d + 2, size - e, d - 2, p * q - d], why);
+}
+
+function encLock(rng) {
+  const [p, q, e] = rsaKey(rng);
+  const [n, m] = [p * q, rng.int(2, 9)];
+  const v = m ** e;
+  if (v < n || e > 5 || [0, 1, m].includes(v % n)) return encLock(rng);
+  const right = v % n;
+  const wrong = [(m * e) % n, n - right, quotient(v, n), right + 1, right - 1];
+  return restIs(`An RSA key has ${f(`n = ${n}`)} and ${f(`e = ${e}`)}. Lock the message ${m}.`, right, wrong, f(`${m}^${e} = ${v} = ${asDivision(v, n)}`));
+}
+
+function encOpen(rng) {
+  const [p, q, e, d] = rsaKey(rng);
+  const [n, m] = [p * q, rng.int(2, 9)];
+  const v = m ** e;
+  const c = v % n;
+  if (e > 5 || v < n || c < 2 || c === m || m % p === 0) return encOpen(rng);
+  const check = `Check it with ${f(`e = ${e}`)}: ${f(`${m}^${e} = ${v} = ${asDivision(v, n)}`)}.`;
+  const why = `Work out ${f(`${c}^{${d}}`)} with squares, and keep the rest for ${n}. ${check}`;
+  return restIs(
+    `An RSA key has ${f(`n = ${n}`)} and the secret ${f(`d = ${d}`)}. Open the locked message ${c}.`,
+    m,
+    [(c * d) % n, n - m, m + 1, m + 3, d],
+    why,
+  );
+}
+
+function encPrimes(rng) {
+  const primes = range(5, 59).filter(isPrime);
+  const [p, q] = [rng.pick(primes), rng.pick(primes)];
+  if (p >= q) return encPrimes(rng);
+  const [n, size] = [p * q, (p - 1) * (q - 1)];
+  const ask = `An RSA key has ${f(`n = ${n}`)}, and you find out that ${f(`\\varphi(n) = ${size}`)}. What's the larger prime?`;
+  const why = `${f(`p + q = ${n} - ${size} + 1 = ${p + q}`)}, and the two primes with this sum and the product ${n} are ${p} and ${q}.`;
+  return restIs(ask, q, [p, q + 2, p + q, q - 2, q + 4], why);
+}
+
+function encSigned(rng) {
+  const [p, q, e] = rsaKey(rng);
+  const [n, s] = [p * q, rng.int(2, 12)];
+  const v = s ** e;
+  if (v < n || e > 5 || [0, 1, s].includes(v % n)) return encSigned(rng);
+  const right = v % n;
+  const ask = `The public RSA key is ${f(`n = ${n}`)} and ${f(`e = ${e}`)}. The signature is ${s}. Which message does it belong to?`;
+  return restIs(ask, right, [s, n - right, (s * e) % n, right + 1, right + 2], `Check it with the public key: ${f(`${s}^${e} = ${v} = ${asDivision(v, n)}`)}.`);
+}
+
+function encHash(rng) {
+  const bits = 8 * rng.int(2, 64);
+  const ask = `A hash has ${bits} bits. It takes about ${f('2^k')} tries to find two messages with the same hash. What's ${f('k')}?`;
+  const why = `By the birthday paradox, it's about the root of ${f(`2^{${bits}}`)}. That halves the exponent.`;
+  return restIs(ask, bits / 2, [bits, bits - 1, bits / 4, 2 * bits, bits / 2 + 1], why);
+}
+
+function encSquare(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const squares = [...new Set(range(1, p - 1).map((x) => (x * x) % p))].sort((a, b) => a - b);
+  const x = p > 7 ? rng.int(4, p - 1) : rng.int(3, 4);
+  const right = (x * x) % p;
+  const wrong = rng
+    .shuffled(range(2, p - 1).filter((a) => !squares.includes(a)))
+    .slice(0, 3)
+    .map(String);
+  if ([1, 4, 9, 16].includes(right)) return encSquare(rng);
+  const why = `${f(`${x}^2 = ${x * x} = ${asDivision(x * x, p)}`)}. The squares modulo ${p} are ${squares.join(', ')}.`;
+  return { prompt: `Which of these numbers is a square modulo ${p}?`, right: String(right), wrong, why };
+}
+
+function encRoot(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const x = rng.int(2, (p - 1) / 2);
+  if (x * x < p) return encRoot(rng);
+  const a = (x * x) % p;
+  const why = `${f(`${x}^2 = ${x * x} = ${asDivision(x * x, p)}`)}. The other solution is ${p - x}.`;
+  return restIs(`${f(sameRest('x^2', a, p))}. What's the smallest ${f('x')} from 0 up?`, x, [p - x, a, x + 1, x - 1, p - a], why);
+}
+
+function encSplit(rng) {
+  const [x, y] = [rng.int(8, 60), rng.int(1, 9)];
+  const n = x * x - y * y;
+  if (n % 2 === 0 || y > x - 5 || y * y >= 2 * x - 1) return encSplit(rng);
+  const [a, b] = [x - y, x + y];
+  const found = `The first square above ${n} is ${f(`${x}^2 = ${x * x}`)}, and ${f(`${x * x} - ${n} = ${y * y} = ${y}^2`)}.`;
+  const why = `${found} So it's ${f(`(${x} - ${y})(${x} + ${y}) = ${a} ${DOT} ${b}`)}.`;
+  return restIs(`Split ${n} with Fermat's method. What's the smaller of the two factors?`, a, [b, x, a - 2, a + 2, y], why);
+}
+
+function encRunners(rng) {
+  const primes = range(11, 59).filter(isPrime);
+  const [p, q, k] = [rng.pick(primes), rng.pick(primes), rng.int(2, 9)];
+  const n = p * q;
+  if (p === q || p * k >= n - 10 || k === q) return encRunners(rng);
+  const one = rng.int(2, n - p * k - 1);
+  const two = one + p * k;
+  const ask = `Pollard's method splits ${n}. The two runners are at ${one} and ${two}. Which prime divisor of ${n} does that show?`;
+  const why = `The difference is ${f(`${two} - ${one} = ${p * k} = ${k} ${DOT} ${p}`)}, and its gcd with ${n} is ${p}.`;
+  return restIs(ask, p, [q, p * k, k, p + 2, p - 2], why);
+}
+
+function encGroup(rng) {
+  const n = rng.int(6, 60);
+  const found = range(1, n).filter((d) => n % d === 0);
+  const right = found.length;
+  const ask = `A group has ${n} elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?`;
+  return restIs(ask, right, [n, right - 1, right + 1, right + 2, right - 2], `The size of a subgroup divides ${n}: ${found.join(', ')}.`);
+}
+
+/** The binary digits of a number as a polynomial. */
+const inPowers = (w) => ['x^4', 'x^3', 'x^2', 'x', '1'].filter((_, i) => (w >> (4 - i)) & 1).join(' + ');
+
+function encField(rng) {
+  const [a, b] = [rng.int(2, 7), rng.int(2, 7)];
+  const v = [0, 1, 2].reduce((sum, k) => sum ^ ((a << k) * ((b >> k) & 1)), 0);
+  if (v < 8) return encField(rng);
+  const right = [1, 0].reduce((left, k) => left ^ ((11 << k) * ((left >> (3 + k)) & 1)), v);
+  const names = [...new Set([a, b])].map((w) => `${w} is ${f(inPowers(w))}`).join(' and ');
+  const rule = f('x^3 = x + 1');
+  const ask = `In the field with 8 elements, a number stands for a polynomial, and ${rule}. What's ${a} times ${b}?`;
+  const why = `${names}. With ${f('1 + 1 = 0')}, the product is ${f(inPowers(v))}. Put in ${rule}, and ${f(inPowers(right))} is left. That's ${right}.`;
+  return restIs(ask, right, [a * b, v, a ^ b, (a * b) % 8, right + 1, right - 1], why);
+}
+
+function curveWithPoints(rng) {
+  const [p, a, b] = [rng.pick(CURVE_PRIMES), rng.int(1, 5), rng.int(1, 6)];
+  const all = range(0, p - 1);
+  const points = all.flatMap((x) => all.filter((y) => (y * y - x * x * x - a * x - b) % p === 0).map((y) => [x, y]));
+  return (4 * a * a * a + 27 * b * b) % p && points.length > 3 ? [p, a, b, points] : curveWithPoints(rng);
+}
+const onCurve = (a, b, p) => `On the curve ${f(sameRest('y^2', `x^3 + ${a > 1 ? a : ''}x + ${b}`, p))},`;
+
+function encMirror(rng) {
+  const [p, a, b, points] = curveWithPoints(rng);
+  const [x, y] = rng.pick(points);
+  if (y === 0) return encMirror(rng);
+  const ask = `${onCurve(a, b, p)} there's the point ${f(`P = (${x}, ${y})`)}. What's the second number of ${f('-P')}, from 0 to ${p - 1}?`;
+  return restIs(ask, p - y, [y, x, p - x, p - y + 1, p - y - 1], `It's the mirror image, so ${f(`-${y} \\equiv ${p - y}`)}.`);
+}
+
+function encCurve(rng) {
+  const [p, a, b, points] = curveWithPoints(rng);
+  const [[x1, y1], [x2, y2]] = [rng.pick(points), rng.pick(points)];
+  if (x1 >= x2) return encCurve(rng);
+  const m = modulo((y2 - y1) * undoes(x2 - x1, p), p);
+  const v = m * m - x1 - x2;
+  const x = modulo(v, p);
+  const ask = `${onCurve(a, b, p)} you add ${f(`(${x1}, ${y1})`)} and ${f(`(${x2}, ${y2})`)}. What's the first number of the result, from 0 to ${p - 1}?`;
+  const end = v === x ? '.' : `, and the rest is ${x}.`;
+  const why = `The slope is ${f(overText(y2 - y1, x2 - x1))}, and modulo ${p}, that's ${m}. ${f(`${m}^2 - ${x1} - ${x2} = ${v}`)}${end}`;
+  return restIs(ask, x, [(x1 + x2) % p, m, p - x, (m * m) % p, x + 1], why);
+}
+
+function encLine(rng) {
+  const [s, m] = [rng.int(2, 40), rng.int(2, 12)];
+  const [i, j] = [rng.int(1, 4), rng.int(2, 6)];
+  if (i >= j) return encLine(rng);
+  const [y, z] = [s + m * i, s + m * j];
+  const ask = `A secret is the height of a line at 0. The pieces are ${f(`(${i}, ${y})`)} and ${f(`(${j}, ${z})`)}. What's the secret?`;
+  const why = `The slope is ${f(`${overText(`${z} - ${y}`, `${j} - ${i}`)} = ${m}`)}, so the height at 0 is ${f(`${y} - ${m} ${DOT} ${i} = ${s}`)}.`;
+  return restIs(ask, s, [m, y - 1, s + m, s - m, s + 1], why);
+}
+
+function encPieces(rng) {
+  const p = rng.pick(SMALL_PRIMES);
+  const [s, m, j] = [rng.int(1, p - 1), rng.int(1, p - 1), rng.int(2, 4)];
+  const [y, z] = [(s + m) % p, (s + m * j) % p];
+  const clear = j === 2 && z - y === m;
+  const how = `The slope is ${f(overText(z - y, j - 1))}${clear ? '' : `, and that's ${m} modulo ${p}`}`;
+  const ask = `A secret is the value of a line at 0, modulo ${p}. The pieces are ${f(`(1, ${y})`)} and ${f(`(${j}, ${z})`)}. What's the secret, from 0 to ${p - 1}?`;
+  const end = y < m ? `, and the rest is ${s}.` : '.';
+  return restIs(ask, s, [m, p - s, y, (s + 1) % p, (y + m) % p], `${how}. So the secret is ${f(`${y} - ${m} = ${y - m}`)}${end}`);
+}
+
+function encProof(rng) {
+  const q = rng.pick(SMALL_PRIMES);
+  const [x, r, c] = [rng.int(2, q - 1), rng.int(1, q - 1), rng.int(2, q - 1)];
+  const v = r + c * x;
+  if (v < q) return encProof(rng);
+  const right = v % q;
+  const known = `In a proof without telling, the order is ${q}, the secret ${f(`x = ${x}`)}, and the random number ${f(`r = ${r}`)}.`;
+  const ask = `${known} The question is ${f(`c = ${c}`)}. What's the answer ${f('s = r + cx')}, from 0 to ${q - 1}?`;
+  return restIs(ask, right, [(c * x) % q, (r + x) % q, q - right, right + 1, (r + c) % q], f(`${r} + ${c} ${DOT} ${x} = ${v} = ${asDivision(v, q)}`));
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -13284,6 +13636,37 @@ export const KINDS = Object.freeze({
   'whl-check': kind('whole-numbers', 'Around the clock', 'intermediate', whlCheck),
   'whl-fermat': kind('whole-numbers', 'Around the clock', 'advanced', whlFermat),
   'whl-phi': kind('whole-numbers', 'Around the clock', 'intermediate', whlPhi),
+  'enc-shift': kind('encryption', 'Secret writing', 'entry', encShift, false),
+  'enc-affine': kind('encryption', 'Secret writing', 'entry', encAffine),
+  'enc-back': kind('encryption', 'Secret writing', 'intermediate', encBack),
+  'enc-keys': kind('encryption', 'Secret writing', 'intermediate', encKeys),
+  'enc-xor': kind('encryption', 'Secret writing', 'entry', encXor),
+  'enc-key': kind('encryption', 'Secret writing', 'intermediate', encKey),
+  'enc-odd': kind('encryption', 'Primes and powers', 'entry', encOdd),
+  'enc-start': kind('encryption', 'Primes and powers', 'intermediate', encStart),
+  'enc-order': kind('encryption', 'Primes and powers', 'entry', encOrder),
+  'enc-log': kind('encryption', 'Primes and powers', 'intermediate', encLog),
+  'enc-send': kind('encryption', 'Keys in public', 'entry', encSend),
+  'enc-agree': kind('encryption', 'Keys in public', 'intermediate', encAgree),
+  'enc-break': kind('encryption', 'Keys in public', 'advanced', encBreak),
+  'enc-secret-size': kind('encryption', 'RSA and signatures', 'entry', encSecretSize),
+  'enc-private': kind('encryption', 'RSA and signatures', 'intermediate', encPrivate),
+  'enc-lock': kind('encryption', 'RSA and signatures', 'entry', encLock),
+  'enc-open': kind('encryption', 'RSA and signatures', 'advanced', encOpen),
+  'enc-primes': kind('encryption', 'RSA and signatures', 'advanced', encPrimes),
+  'enc-signed': kind('encryption', 'RSA and signatures', 'intermediate', encSigned),
+  'enc-hash': kind('encryption', 'RSA and signatures', 'entry', encHash),
+  'enc-square': kind('encryption', 'Squares and splitting', 'intermediate', encSquare, false),
+  'enc-root': kind('encryption', 'Squares and splitting', 'intermediate', encRoot),
+  'enc-split': kind('encryption', 'Squares and splitting', 'intermediate', encSplit),
+  'enc-runners': kind('encryption', 'Squares and splitting', 'intermediate', encRunners),
+  'enc-group': kind('encryption', 'Groups, curves and pieces', 'entry', encGroup),
+  'enc-field': kind('encryption', 'Groups, curves and pieces', 'advanced', encField),
+  'enc-mirror': kind('encryption', 'Groups, curves and pieces', 'entry', encMirror),
+  'enc-curve': kind('encryption', 'Groups, curves and pieces', 'advanced', encCurve),
+  'enc-line': kind('encryption', 'Groups, curves and pieces', 'entry', encLine),
+  'enc-pieces': kind('encryption', 'Groups, curves and pieces', 'advanced', encPieces),
+  'enc-proof': kind('encryption', 'Groups, curves and pieces', 'intermediate', encProof),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

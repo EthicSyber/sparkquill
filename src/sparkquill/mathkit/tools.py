@@ -29,6 +29,7 @@ from . import endless as en
 from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
+from . import locks as lk
 from . import logic as lo
 from . import networks as ne
 from . import relations as links
@@ -2249,6 +2250,27 @@ def t_crt(rests, mods):
     return Answer(*wh.clocks(rests, mods))
 
 
+def t_affine(a, b):
+    (back, rest), *more = lk.affine(_int(a), _int(b))
+    return Answer(add(mul(num(back), sym("x")), num(rest)), *more)
+
+
+def _whole_point(v) -> tuple[int, int]:
+    """A point with two whole numbers."""
+    v = mx.vector(v)
+    if len(v) != 2:
+        raise MathShapeError("This needs points with two numbers each.", hint="Write (3, 6).")
+    return _int(v[0]), _int(v[1])
+
+
+def _on_curve(work: Callable, spots: int):
+    """A tool for a curve y^2 = x^3 + a x + b modulo p: three numbers, some points, and maybe more numbers."""
+    def tool(a, b, p, *more):
+        found, *rest = work(_int(a), _int(b), _int(p), *map(_whole_point, more[:spots]), *map(_int, more[spots:]))
+        return Answer([num(v) for v in found] if isinstance(found, list) else found, *rest)
+    return tool
+
+
 def t_primroot(n):
     return nt.primitive_root(_int(n))
 
@@ -2672,7 +2694,7 @@ class Tool:
 
 #: Subjects in the order people learn them.
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -3031,6 +3053,24 @@ TOOLS = (
     _t(11, "colors(network)", "The smallest number of colors, so that no line joins two equal ones.", "colors({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.colors), 1),
     _t(11, "planar(network)", "Whether it can be drawn without crossings.", "planar({(a, b), (b, c), (c, d), (d, a), (a, c)})", _drawn(ne.planar), 1),
     _t(11, "maxflow(network, start, end)", "As much as possible through one-way lines with limits.", "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)", t_maxflow, 3),
+    _t(12, "xor(a, b)", "The binary digits of two numbers, compared one by one.", "xor(77, 42)", _whole(lk.xor), 2),
+    _t(12, "affine(a, b)", "The alphabet after the rule a x + b, and the rule that goes back.", "affine(5, 8)", t_affine, 2),
+    _t(12, "fermattest(n, a)", "Fermat's test: whether n could be a prime. Without a, it takes 2.", "fermattest(341, 3)", _whole(lk.fermat_test), 1, 2),
+    _t(12, "millerrabin(n, a)", "The test of Miller and Rabin: whether n could be a prime. Without a, it takes 2.", "millerrabin(561, 2)", _whole(lk.miller_rabin), 1, 2),
+    _t(12, "dlog(g, h, n)", "The smallest x for which g^x leaves the rest h, divided by n.", "dlog(3, 13, 17)", _whole(lk.discrete_log), 3),
+    _t(12, "diffie(g, p, a, b)", "The key that two people agree on in public, with the secrets a and b (Diffie-Hellman).", "diffie(5, 23, 6, 15)", _whole(lk.diffie), 4),
+    _t(12, "rsa(p, q, e)", "The number n = p q and the secret exponent d.", "rsa(61, 53, 17)", _whole(lk.rsa, "list"), 3),
+    _t(12, "legendre(a, p)", "1 if a is a square modulo the prime p, -1 if it isn't.", "legendre(5, 11)", _whole(lk.legendre), 2),
+    _t(12, "sqrtmod(a, n)", "Every x with a square that leaves the rest a, divided by n.", "sqrtmod(4, 15)", _whole(lk.square_roots), 2),
+    _t(12, "squarerests(n)", "The rests that squares leave, divided by n.", "squarerests(13)", _whole(lk.square_rests), 1),
+    _t(12, "fermatsplit(n)", "An odd number split as a difference of two squares.", "fermatsplit(8051)", _whole(lk.fermat_split, "list"), 1),
+    _t(12, "rho(n, c)", "A factor of n, by Pollard's rho method with the rule x^2 + c. Without c, it takes 1.", "rho(8051)", _whole(lk.rho), 1, 2),
+    _t(12, "curvepoints(a, b, p)", "The points of the curve y^2 = x^3 + a x + b modulo p.", "curvepoints(2, 3, 7)", _whole(lk.curve_points), 3),
+    _t(12, "curveadd(a, b, p, point, point)", "Two points added on the curve y^2 = x^3 + a x + b modulo p.", "curveadd(2, 2, 17, (5, 1), (6, 3))", _on_curve(lk.curve_add, 2), 5),
+    _t(12, "curvetimes(a, b, p, point, k)", "A point added to itself k times on the curve y^2 = x^3 + a x + b modulo p.", "curvetimes(2, 2, 17, (5, 1), 9)", _on_curve(lk.curve_times, 1), 5),
+    _t(12, "fieldmul(a, b, m)", "Two rows of bits multiplied as polynomials, modulo a third one.", "fieldmul(87, 131, 283)", _whole(lk.field_times), 3),
+    _t(12, "secret(p, point, ...)", "The secret behind shared pieces: the polynomial through them modulo p, at 0.", "secret(17, (1, 8), (3, 10))",
+       lambda p, *points: Answer(*lk.shared_secret(_int(p), [_whole_point(v) for v in points])), 2, 12),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

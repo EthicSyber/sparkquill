@@ -4,7 +4,7 @@ summary: "The math of separate things: true and false, sets, counting, networks 
 project: puzzles, circuits, stamps, and proofs of your own
 school: Mathematics
 order: 108
-decks: [logic-and-proofs, sets-functions-relations, counting, graphs-and-networks, whole-numbers-and-primes]
+decks: [logic-and-proofs, sets-functions-relations, counting, graphs-and-networks, whole-numbers-and-primes, math-behind-encryption]
 quiz: discrete-math-quiz
 tags: [discrete-math]
 ---
@@ -36,7 +36,9 @@ A network is a set of lines, such as `{(a, b, 4), (b, c, 1)}`. `route` finds the
 
 For whole numbers, `gcd`, `bezout` and `primefactors` show every line of the work. `powmod`, `modinv`, `congruence` and `crt` calculate on a clock, and `timestable` draws one.
 
-After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets), [Endless counting](/decks/generate:counting), [Endless networks](/decks/generate:networks) and [Endless whole numbers](/decks/generate:whole-numbers) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations), [Counting](/decks/counting), [Graphs and networks](/decks/graphs-and-networks) and [Whole numbers and primes](/decks/whole-numbers-and-primes), you type your answers.
+For encryption, `diffie` and `rsa` make keys with small numbers, `millerrabin` tests for primes, `rho` splits a number, and `curveadd` adds points on a curve. They show every secret, so they're for learning only.
+
+After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets), [Endless counting](/decks/generate:counting), [Endless networks](/decks/generate:networks), [Endless whole numbers](/decks/generate:whole-numbers) and [Endless encryption math](/decks/generate:encryption) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations), [Counting](/decks/counting), [Graphs and networks](/decks/graphs-and-networks), [Whole numbers and primes](/decks/whole-numbers-and-primes) and [The math behind encryption](/decks/math-behind-encryption), you type your answers.
 
 ## The path
 
@@ -144,3 +146,28 @@ After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endle
 | DM77 | Square and multiply, and the rests go in circles |
 | DM78 | For a prime p, the power p - 1 always gives 1 |
 | DM79 | Count the coprime numbers, and you have the exponent |
+
+### Unit 6: The math behind encryption
+
+| Lesson | The new idea |
+|---|---|
+| DM80 | A cipher is a function, and only its key is secret |
+| DM81 | The same key used once is perfect, used twice it's gone |
+| DM82 | A prime has only two square roots of 1 |
+| DM83 | The powers of one number reach all the others |
+| DM84 | Finding the exponent is hard, taking the power is easy |
+| DM85 | It doesn't matter which power you take first |
+| DM86 | One key locks, another one opens |
+| DM87 | Fermat, once for each prime |
+| DM88 | Sign with the private key, check with the public one |
+| DM89 | Half of the numbers are squares |
+| DM90 | Two squares with the same rest split a number |
+| DM91 | Four rules, and one proof covers all groups |
+| DM92 | Bits are polynomials with 1 + 1 = 0 |
+| DM93 | A line through two points finds a third one |
+| DM94 | Two points fix a line, and one point tells nothing |
+| DM95 | You can prove that you know something and tell nothing else |
+
+### Where to go from here
+
+That's the whole track. Groups and fields go well with [Linear algebra](/tracks/linear-algebra), because matrices follow the same rules. Chances, hashes and birthdays are at home in [Statistics and probability](/tracks/statistics). And if you want to see the locks from the other side, try the security [labs](/labs/linux-hardening) or build something in the [Python projects](/tracks/python-projects).

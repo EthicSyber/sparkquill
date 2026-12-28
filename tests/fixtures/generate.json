@@ -132689,48 +132689,4865 @@
       "explanation": "$`68 = 2^2 \\cdot 17`$, so it's $`68 \\cdot \\frac{1}{2} \\cdot \\frac{16}{17}`$."
     },
     {
-      "id": "angle-letter-t-9e38b5b3",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (3x + 14) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 16"
+      "id": "enc-shift-c-9e38b5b3",
+      "type": "multiple-choice",
+      "prompt": "Every letter is shifted 17 places on, and after Z comes A. What does K become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "D"
+        },
+        {
+          "id": "B",
+          "text": "C"
+        },
+        {
+          "id": "C",
+          "text": "B"
+        },
+        {
+          "id": "D",
+          "text": "T"
+        }
       ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+      "answer": "C",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "K is number 10, if A is 0. $`10 + 17 = 27`$, and that's 1 after Z. Number 1 is B."
     },
     {
-      "id": "angle-letter-t-3c702f64",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 15`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 19"
+      "id": "enc-shift-c-3c702f64",
+      "type": "multiple-choice",
+      "prompt": "Every letter is shifted 15 places on, and after Z comes A. What does P become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "F"
+        },
+        {
+          "id": "B",
+          "text": "E"
+        },
+        {
+          "id": "C",
+          "text": "D"
+        },
+        {
+          "id": "D",
+          "text": "G"
+        }
       ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 15`$. Add $`15`$ to both sides: $`19 = x`$. So $`x = 19`$."
+      "answer": "B",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "P is number 15, if A is 0. $`15 + 15 = 30`$, and that's 4 after Z. Number 4 is E."
     },
     {
-      "id": "angle-letter-t-daa7a915",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 70`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 22"
+      "id": "enc-shift-c-daa7a915",
+      "type": "multiple-choice",
+      "prompt": "Every letter is shifted 4 places on, and after Z comes A. What does T become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "X"
+        },
+        {
+          "id": "B",
+          "text": "W"
+        },
+        {
+          "id": "C",
+          "text": "Y"
+        },
+        {
+          "id": "D",
+          "text": "P"
+        }
       ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 70`$. Add $`70`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "T is number 19, if A is 0. $`19 + 4 = 23`$. Number 23 is X."
     },
     {
-      "id": "angle-letter-t-78df22c6",
+      "id": "enc-shift-c-78df22c6",
+      "type": "multiple-choice",
+      "prompt": "Every letter is shifted 9 places on, and after Z comes A. What does W become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "F"
+        },
+        {
+          "id": "B",
+          "text": "E"
+        },
+        {
+          "id": "C",
+          "text": "N"
+        },
+        {
+          "id": "D",
+          "text": "G"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "W is number 22, if A is 0. $`22 + 9 = 31`$, and that's 5 after Z. Number 5 is F."
+    },
+    {
+      "id": "enc-affine-t-9e38b614",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 3x - 6`$",
+      "prompt": "A letter with the number x becomes $`(11x + 20) \\bmod 26`$. Which number does 5 become?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`11 \\cdot 5 + 20 = 75 = 2 \\cdot 26 + 23`$"
+    },
+    {
+      "id": "enc-affine-t-3c702fc5",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(7x + 16) \\bmod 26`$. Which number does 13 become?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`7 \\cdot 13 + 16 = 107 = 4 \\cdot 26 + 3`$"
+    },
+    {
+      "id": "enc-affine-t-daa7a976",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(3x + 9) \\bmod 26`$. Which number does 13 become?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 13 + 9 = 48 = 1 \\cdot 26 + 22`$"
+    },
+    {
+      "id": "enc-affine-t-78df2327",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(3x + 19) \\bmod 26`$. Which number does 5 become?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 5 + 19 = 34 = 1 \\cdot 26 + 8`$"
+    },
+    {
+      "id": "enc-affine-c-9e38b614",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(11x + 20) \\bmod 26`$. Which number does 5 become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`11 \\cdot 5 + 20 = 75 = 2 \\cdot 26 + 23`$"
+    },
+    {
+      "id": "enc-affine-c-3c702fc5",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(7x + 16) \\bmod 26`$. Which number does 13 become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`7 \\cdot 13 + 16 = 107 = 4 \\cdot 26 + 3`$"
+    },
+    {
+      "id": "enc-affine-c-daa7a976",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(3x + 9) \\bmod 26`$. Which number does 13 become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 13 + 9 = 48 = 1 \\cdot 26 + 22`$"
+    },
+    {
+      "id": "enc-affine-c-78df2327",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(3x + 19) \\bmod 26`$. Which number does 5 become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 5 + 19 = 34 = 1 \\cdot 26 + 8`$"
+    },
+    {
+      "id": "enc-back-t-9e38b675",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(3x + 20) \\bmod 26`$. Now it's 2. What was it before, from 0 to 25?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 20, so 8 is left modulo 26. The inverse of 3 is 9, and $`9 \\cdot 8 = 72 = 2 \\cdot 26 + 20`$."
+    },
+    {
+      "id": "enc-back-t-3c703026",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(9x + 1) \\bmod 26`$. Now it's 17. What was it before, from 0 to 25?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 1, so 16 is left modulo 26. The inverse of 9 is 3, and $`3 \\cdot 16 = 48 = 1 \\cdot 26 + 22`$."
+    },
+    {
+      "id": "enc-back-t-daa7a9d7",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(7x + 14) \\bmod 26`$. Now it's 10. What was it before, from 0 to 25?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 14, so 22 is left modulo 26. The inverse of 7 is 15, and $`15 \\cdot 22 = 330 = 12 \\cdot 26 + 18`$."
+    },
+    {
+      "id": "enc-back-t-78df2388",
+      "type": "command",
+      "prompt": "A letter with the number x becomes $`(9x + 13) \\bmod 26`$. Now it's 14. What was it before, from 0 to 25?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 13, so 1 is left modulo 26. The inverse of 9 is 3, and $`3 \\cdot 1 = 3 = 0 \\cdot 26 + 3`$."
+    },
+    {
+      "id": "enc-back-c-9e38b675",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(3x + 20) \\bmod 26`$. Now it's 2. What was it before, from 0 to 25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 20, so 8 is left modulo 26. The inverse of 3 is 9, and $`9 \\cdot 8 = 72 = 2 \\cdot 26 + 20`$."
+    },
+    {
+      "id": "enc-back-c-3c703026",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(9x + 1) \\bmod 26`$. Now it's 17. What was it before, from 0 to 25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 1, so 16 is left modulo 26. The inverse of 9 is 3, and $`3 \\cdot 16 = 48 = 1 \\cdot 26 + 22`$."
+    },
+    {
+      "id": "enc-back-c-daa7a9d7",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(7x + 14) \\bmod 26`$. Now it's 10. What was it before, from 0 to 25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 14, so 22 is left modulo 26. The inverse of 7 is 15, and $`15 \\cdot 22 = 330 = 12 \\cdot 26 + 18`$."
+    },
+    {
+      "id": "enc-back-c-78df2388",
+      "type": "multiple-choice",
+      "prompt": "A letter with the number x becomes $`(9x + 13) \\bmod 26`$. Now it's 14. What was it before, from 0 to 25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "Take away 13, so 1 is left modulo 26. The inverse of 9 is 3, and $`3 \\cdot 1 = 3 = 0 \\cdot 26 + 3`$."
+    },
+    {
+      "id": "enc-keys-t-9e38b6d6",
+      "type": "command",
+      "prompt": "An alphabet has 35 letters. How many keys does $`(ax + b) \\bmod 35`$ have, if every message must open again?",
+      "shell": "answer>",
+      "accept": [
+        "840"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "24 of the numbers below 35 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`24 \\cdot 35 = 840`$."
+    },
+    {
+      "id": "enc-keys-t-3c703087",
+      "type": "command",
+      "prompt": "An alphabet has 30 letters. How many keys does $`(ax + b) \\bmod 30`$ have, if every message must open again?",
+      "shell": "answer>",
+      "accept": [
+        "240"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "8 of the numbers below 30 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`8 \\cdot 30 = 240`$."
+    },
+    {
+      "id": "enc-keys-t-daa7aa38",
+      "type": "command",
+      "prompt": "An alphabet has 33 letters. How many keys does $`(ax + b) \\bmod 33`$ have, if every message must open again?",
+      "shell": "answer>",
+      "accept": [
+        "660"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "20 of the numbers below 33 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`20 \\cdot 33 = 660`$."
+    },
+    {
+      "id": "enc-keys-t-78df23e9",
+      "type": "command",
+      "prompt": "An alphabet has 35 letters. How many keys does $`(ax + b) \\bmod 35`$ have, if every message must open again?",
+      "shell": "answer>",
+      "accept": [
+        "840"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "24 of the numbers below 35 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`24 \\cdot 35 = 840`$."
+    },
+    {
+      "id": "enc-keys-c-9e38b6d6",
+      "type": "multiple-choice",
+      "prompt": "An alphabet has 35 letters. How many keys does $`(ax + b) \\bmod 35`$ have, if every message must open again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`59`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1225`$"
+        },
+        {
+          "id": "D",
+          "text": "$`840`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "24 of the numbers below 35 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`24 \\cdot 35 = 840`$."
+    },
+    {
+      "id": "enc-keys-c-3c703087",
+      "type": "multiple-choice",
+      "prompt": "An alphabet has 30 letters. How many keys does $`(ax + b) \\bmod 30`$ have, if every message must open again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`870`$"
+        },
+        {
+          "id": "C",
+          "text": "$`240`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "8 of the numbers below 30 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`8 \\cdot 30 = 240`$."
+    },
+    {
+      "id": "enc-keys-c-daa7aa38",
+      "type": "multiple-choice",
+      "prompt": "An alphabet has 33 letters. How many keys does $`(ax + b) \\bmod 33`$ have, if every message must open again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`640`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1089`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1056`$"
+        },
+        {
+          "id": "D",
+          "text": "$`660`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "20 of the numbers below 33 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`20 \\cdot 33 = 660`$."
+    },
+    {
+      "id": "enc-keys-c-78df23e9",
+      "type": "multiple-choice",
+      "prompt": "An alphabet has 35 letters. How many keys does $`(ax + b) \\bmod 35`$ have, if every message must open again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`840`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1225`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1190`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "24 of the numbers below 35 are coprime to it, so they work as $`a`$. $`b`$ can be anything: $`24 \\cdot 35 = 840`$."
+    },
+    {
+      "id": "enc-xor-t-9e38b737",
+      "type": "command",
+      "prompt": "What's the XOR of 27 and 6?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 11011 and 00110. The places that differ give 11101."
+    },
+    {
+      "id": "enc-xor-t-3c7030e8",
+      "type": "command",
+      "prompt": "What's the XOR of 23 and 31?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 10111 and 11111. The places that differ give 01000."
+    },
+    {
+      "id": "enc-xor-t-daa7aa99",
+      "type": "command",
+      "prompt": "What's the XOR of 13 and 17?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 01101 and 10001. The places that differ give 11100."
+    },
+    {
+      "id": "enc-xor-t-78df244a",
+      "type": "command",
+      "prompt": "What's the XOR of 28 and 18?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 11100 and 10010. The places that differ give 01110."
+    },
+    {
+      "id": "enc-xor-c-9e38b737",
+      "type": "multiple-choice",
+      "prompt": "What's the XOR of 27 and 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 11011 and 00110. The places that differ give 11101."
+    },
+    {
+      "id": "enc-xor-c-3c7030e8",
+      "type": "multiple-choice",
+      "prompt": "What's the XOR of 23 and 31?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 10111 and 11111. The places that differ give 01000."
+    },
+    {
+      "id": "enc-xor-c-daa7aa99",
+      "type": "multiple-choice",
+      "prompt": "What's the XOR of 13 and 17?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 01101 and 10001. The places that differ give 11100."
+    },
+    {
+      "id": "enc-xor-c-78df244a",
+      "type": "multiple-choice",
+      "prompt": "What's the XOR of 28 and 18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Secret writing",
+      "difficulty": "entry",
+      "explanation": "In binary, that's 11100 and 10010. The places that differ give 01110."
+    },
+    {
+      "id": "enc-key-t-9e38b798",
+      "type": "command",
+      "prompt": "The message 40 was locked with XOR, and 60 came out. What was the key?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 101000 and 111100 differ in the places of 010100."
+    },
+    {
+      "id": "enc-key-t-3c703149",
+      "type": "command",
+      "prompt": "The message 51 was locked with XOR, and 30 came out. What was the key?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 110011 and 011110 differ in the places of 101101."
+    },
+    {
+      "id": "enc-key-t-daa7aafa",
+      "type": "command",
+      "prompt": "The message 60 was locked with XOR, and 41 came out. What was the key?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 111100 and 101001 differ in the places of 010101."
+    },
+    {
+      "id": "enc-key-t-78df24ab",
+      "type": "command",
+      "prompt": "The message 41 was locked with XOR, and 53 came out. What was the key?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 101001 and 110101 differ in the places of 011100."
+    },
+    {
+      "id": "enc-key-c-9e38b798",
+      "type": "multiple-choice",
+      "prompt": "The message 40 was locked with XOR, and 60 came out. What was the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 101000 and 111100 differ in the places of 010100."
+    },
+    {
+      "id": "enc-key-c-3c703149",
+      "type": "multiple-choice",
+      "prompt": "The message 51 was locked with XOR, and 30 came out. What was the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`63`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 110011 and 011110 differ in the places of 101101."
+    },
+    {
+      "id": "enc-key-c-daa7aafa",
+      "type": "multiple-choice",
+      "prompt": "The message 60 was locked with XOR, and 41 came out. What was the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`101`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 111100 and 101001 differ in the places of 010101."
+    },
+    {
+      "id": "enc-key-c-78df24ab",
+      "type": "multiple-choice",
+      "prompt": "The message 41 was locked with XOR, and 53 came out. What was the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`94`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`61`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Secret writing",
+      "difficulty": "intermediate",
+      "explanation": "XOR the message and the result: 101001 and 110101 differ in the places of 011100."
+    },
+    {
+      "id": "enc-odd-t-9e38b7f9",
+      "type": "command",
+      "prompt": "For the Miller–Rabin test of 161, you write $`160 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 160 until it's odd: $`160 = 2^5 \\cdot 5`$."
+    },
+    {
+      "id": "enc-odd-t-3c7031aa",
+      "type": "command",
+      "prompt": "For the Miller–Rabin test of 53, you write $`52 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 52 until it's odd: $`52 = 2^2 \\cdot 13`$."
+    },
+    {
+      "id": "enc-odd-t-daa7ab5b",
+      "type": "command",
+      "prompt": "For the Miller–Rabin test of 81, you write $`80 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 80 until it's odd: $`80 = 2^4 \\cdot 5`$."
+    },
+    {
+      "id": "enc-odd-t-78df250c",
+      "type": "command",
+      "prompt": "For the Miller–Rabin test of 21, you write $`20 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 20 until it's odd: $`20 = 2^2 \\cdot 5`$."
+    },
+    {
+      "id": "enc-odd-c-9e38b7f9",
+      "type": "multiple-choice",
+      "prompt": "For the Miller–Rabin test of 161, you write $`160 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 160 until it's odd: $`160 = 2^5 \\cdot 5`$."
+    },
+    {
+      "id": "enc-odd-c-3c7031aa",
+      "type": "multiple-choice",
+      "prompt": "For the Miller–Rabin test of 53, you write $`52 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 52 until it's odd: $`52 = 2^2 \\cdot 13`$."
+    },
+    {
+      "id": "enc-odd-c-daa7ab5b",
+      "type": "multiple-choice",
+      "prompt": "For the Miller–Rabin test of 81, you write $`80 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 80 until it's odd: $`80 = 2^4 \\cdot 5`$."
+    },
+    {
+      "id": "enc-odd-c-78df250c",
+      "type": "multiple-choice",
+      "prompt": "For the Miller–Rabin test of 21, you write $`20 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "Halve 20 until it's odd: $`20 = 2^2 \\cdot 5`$."
+    },
+    {
+      "id": "enc-start-t-9e38b85a",
+      "type": "command",
+      "prompt": "What does the row of the Miller–Rabin test for 225 with the number 4 start with?",
+      "shell": "answer>",
+      "accept": [
+        "184"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`224 = 2^5 \\cdot 7`$, so it starts with the rest of $`4^7 = 16384 = 72 \\cdot 225 + 184`$."
+    },
+    {
+      "id": "enc-start-t-3c70320b",
+      "type": "command",
+      "prompt": "What does the row of the Miller–Rabin test for 29 with the number 4 start with?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`28 = 2^2 \\cdot 7`$, so it starts with the rest of $`4^7 = 16384 = 564 \\cdot 29 + 28`$."
+    },
+    {
+      "id": "enc-start-t-daa7abbc",
+      "type": "command",
+      "prompt": "What does the row of the Miller–Rabin test for 161 with the number 3 start with?",
+      "shell": "answer>",
+      "accept": [
+        "82"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`160 = 2^5 \\cdot 5`$, so it starts with the rest of $`3^5 = 243 = 1 \\cdot 161 + 82`$."
+    },
+    {
+      "id": "enc-start-t-78df256d",
+      "type": "command",
+      "prompt": "What does the row of the Miller–Rabin test for 13 with the number 4 start with?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`12 = 2^2 \\cdot 3`$, so it starts with the rest of $`4^3 = 64 = 4 \\cdot 13 + 12`$."
+    },
+    {
+      "id": "enc-start-c-9e38b85a",
+      "type": "multiple-choice",
+      "prompt": "What does the row of the Miller–Rabin test for 225 with the number 4 start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`185`$"
+        },
+        {
+          "id": "D",
+          "text": "$`184`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`224 = 2^5 \\cdot 7`$, so it starts with the rest of $`4^7 = 16384 = 72 \\cdot 225 + 184`$."
+    },
+    {
+      "id": "enc-start-c-3c70320b",
+      "type": "multiple-choice",
+      "prompt": "What does the row of the Miller–Rabin test for 29 with the number 4 start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`28 = 2^2 \\cdot 7`$, so it starts with the rest of $`4^7 = 16384 = 564 \\cdot 29 + 28`$."
+    },
+    {
+      "id": "enc-start-c-daa7abbc",
+      "type": "multiple-choice",
+      "prompt": "What does the row of the Miller–Rabin test for 161 with the number 3 start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`79`$"
+        },
+        {
+          "id": "D",
+          "text": "$`82`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`160 = 2^5 \\cdot 5`$, so it starts with the rest of $`3^5 = 243 = 1 \\cdot 161 + 82`$."
+    },
+    {
+      "id": "enc-start-c-78df256d",
+      "type": "multiple-choice",
+      "prompt": "What does the row of the Miller–Rabin test for 13 with the number 4 start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "$`12 = 2^2 \\cdot 3`$, so it starts with the rest of $`4^3 = 64 = 4 \\cdot 13 + 12`$."
+    },
+    {
+      "id": "enc-order-t-9e38b8bb",
+      "type": "command",
+      "prompt": "What's the order of 8 modulo 13?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 8, 12, 5, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-t-3c70326c",
+      "type": "command",
+      "prompt": "What's the order of 10 modulo 11?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 10, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-t-daa7ac1d",
+      "type": "command",
+      "prompt": "What's the order of 2 modulo 23?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-t-78df25ce",
+      "type": "command",
+      "prompt": "What's the order of 4 modulo 13?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 4, 3, 12, 9, 10, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-c-9e38b8bb",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 8 modulo 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 8, 12, 5, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-c-3c70326c",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 10 modulo 11?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 10, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-c-daa7ac1d",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 2 modulo 23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 2, 4, 8, 16, 9, 18, 13, 3, 6, 12, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-order-c-78df25ce",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 4 modulo 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Primes and powers",
+      "difficulty": "entry",
+      "explanation": "The powers leave the rests 4, 3, 12, 9, 10, 1. The order is the first exponent that gives 1."
+    },
+    {
+      "id": "enc-log-t-9e38b91c",
+      "type": "command",
+      "prompt": "$`3^x \\equiv 15 \\pmod{19}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 3 again and again, and keep the rest for 19: 3, 9, 8, 5, 15."
+    },
+    {
+      "id": "enc-log-t-3c7032cd",
+      "type": "command",
+      "prompt": "$`6^x \\equiv 7 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 13: 6, 10, 8, 9, 2, 12, 7."
+    },
+    {
+      "id": "enc-log-t-daa7ac7e",
+      "type": "command",
+      "prompt": "$`5^x \\equiv 6 \\pmod{7}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 5 again and again, and keep the rest for 7: 5, 4, 6."
+    },
+    {
+      "id": "enc-log-t-78df262f",
+      "type": "command",
+      "prompt": "$`6^x \\equiv 7 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 13: 6, 10, 8, 9, 2, 12, 7."
+    },
+    {
+      "id": "enc-log-c-9e38b91c",
+      "type": "multiple-choice",
+      "prompt": "$`3^x \\equiv 15 \\pmod{19}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 3 again and again, and keep the rest for 19: 3, 9, 8, 5, 15."
+    },
+    {
+      "id": "enc-log-c-3c7032cd",
+      "type": "multiple-choice",
+      "prompt": "$`6^x \\equiv 7 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 13: 6, 10, 8, 9, 2, 12, 7."
+    },
+    {
+      "id": "enc-log-c-daa7ac7e",
+      "type": "multiple-choice",
+      "prompt": "$`5^x \\equiv 6 \\pmod{7}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 5 again and again, and keep the rest for 7: 5, 4, 6."
+    },
+    {
+      "id": "enc-log-c-78df262f",
+      "type": "multiple-choice",
+      "prompt": "$`6^x \\equiv 7 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Primes and powers",
+      "difficulty": "intermediate",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 13: 6, 10, 8, 9, 2, 12, 7."
+    },
+    {
+      "id": "enc-send-t-9e38b97d",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 19`$ and $`g = 2`$. Your secret is 13. Which number do you send?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 2 again and again, and keep the rest for 19: 2, 4, 8, 16, 13, 7, 14, 9, 18, 17, 15, 11, 3."
+    },
+    {
+      "id": "enc-send-t-3c70332e",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 13`$ and $`g = 2`$. Your secret is 5. Which number do you send?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 2 again and again, and keep the rest for 13: 2, 4, 8, 3, 6."
+    },
+    {
+      "id": "enc-send-t-daa7acdf",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 11`$ and $`g = 6`$. Your secret is 7. Which number do you send?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 11: 6, 3, 7, 9, 10, 5, 8."
+    },
+    {
+      "id": "enc-send-t-78df2690",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 17`$ and $`g = 5`$. Your secret is 12. Which number do you send?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 5 again and again, and keep the rest for 17: 5, 8, 6, 13, 14, 2, 10, 16, 12, 9, 11, 4."
+    },
+    {
+      "id": "enc-send-c-9e38b97d",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 19`$ and $`g = 2`$. Your secret is 13. Which number do you send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 2 again and again, and keep the rest for 19: 2, 4, 8, 16, 13, 7, 14, 9, 18, 17, 15, 11, 3."
+    },
+    {
+      "id": "enc-send-c-3c70332e",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 13`$ and $`g = 2`$. Your secret is 5. Which number do you send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 2 again and again, and keep the rest for 13: 2, 4, 8, 3, 6."
+    },
+    {
+      "id": "enc-send-c-daa7acdf",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 11`$ and $`g = 6`$. Your secret is 7. Which number do you send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 6 again and again, and keep the rest for 11: 6, 3, 7, 9, 10, 5, 8."
+    },
+    {
+      "id": "enc-send-c-78df2690",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange, $`p = 17`$ and $`g = 5`$. Your secret is 12. Which number do you send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "entry",
+      "explanation": "Multiply by 5 again and again, and keep the rest for 17: 5, 8, 6, 13, 14, 2, 10, 16, 12, 9, 11, 4."
+    },
+    {
+      "id": "enc-agree-t-9e38b9de",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 3, and you get the number 9. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9^3`$. Multiply by 9 again and again, and keep the rest for 19: 9, 5, 7."
+    },
+    {
+      "id": "enc-agree-t-3c70338f",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 4, and you get the number 10. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`10^4`$. Multiply by 10 again and again, and keep the rest for 19: 10, 5, 12, 6."
+    },
+    {
+      "id": "enc-agree-t-daa7ad40",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange modulo 17, your secret is 7, and you get the number 9. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9^7`$. Multiply by 9 again and again, and keep the rest for 17: 9, 13, 15, 16, 8, 4, 2."
+    },
+    {
+      "id": "enc-agree-t-78df26f1",
+      "type": "command",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 8, and you get the number 17. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`17^8`$. Multiply by 17 again and again, and keep the rest for 19: 17, 4, 11, 16, 6, 7, 5, 9."
+    },
+    {
+      "id": "enc-agree-c-9e38b9de",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 3, and you get the number 9. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9^3`$. Multiply by 9 again and again, and keep the rest for 19: 9, 5, 7."
+    },
+    {
+      "id": "enc-agree-c-3c70338f",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 4, and you get the number 10. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`10^4`$. Multiply by 10 again and again, and keep the rest for 19: 10, 5, 12, 6."
+    },
+    {
+      "id": "enc-agree-c-daa7ad40",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange modulo 17, your secret is 7, and you get the number 9. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9^7`$. Multiply by 9 again and again, and keep the rest for 17: 9, 13, 15, 16, 8, 4, 2."
+    },
+    {
+      "id": "enc-agree-c-78df26f1",
+      "type": "multiple-choice",
+      "prompt": "In a Diffie–Hellman key exchange modulo 19, your secret is 8, and you get the number 17. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "intermediate",
+      "explanation": "It's $`17^8`$. Multiply by 17 again and again, and keep the rest for 19: 17, 4, 11, 16, 6, 7, 5, 9."
+    },
+    {
+      "id": "enc-break-t-9e38ba3f",
+      "type": "command",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 13`$ and $`g = 7`$. One side sends 11, the other one 12. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 7 leave the rests 7, 10, 5, 9, 11, 12, 6, 3, 8, 4, 2, 1. So the secrets are 5 and 6. $`5 \\cdot 6 = 30 = 2 \\cdot 12 + 6`$, and number 6 in this row is 12."
+    },
+    {
+      "id": "enc-break-t-3c7033f0",
+      "type": "command",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 7`$ and $`g = 3`$. One side sends 2, the other one 4. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 3 leave the rests 3, 2, 6, 4, 5, 1. So the secrets are 2 and 4. $`2 \\cdot 4 = 8 = 1 \\cdot 6 + 2`$, and number 2 in this row is 2."
+    },
+    {
+      "id": "enc-break-t-daa7ada1",
+      "type": "command",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 11`$ and $`g = 6`$. One side sends 7, the other one 3. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 6 leave the rests 6, 3, 7, 9, 10, 5, 8, 4, 2, 1. So the secrets are 3 and 2. $`3 \\cdot 2 = 6 = 0 \\cdot 10 + 6`$, and number 6 in this row is 5."
+    },
+    {
+      "id": "enc-break-t-78df2752",
+      "type": "command",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 7`$ and $`g = 5`$. One side sends 3, the other one 2. What's the key?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 5 leave the rests 5, 4, 6, 2, 3, 1. So the secrets are 5 and 4. $`5 \\cdot 4 = 20 = 3 \\cdot 6 + 2`$, and number 2 in this row is 4."
+    },
+    {
+      "id": "enc-break-c-9e38ba3f",
+      "type": "multiple-choice",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 13`$ and $`g = 7`$. One side sends 11, the other one 12. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 7 leave the rests 7, 10, 5, 9, 11, 12, 6, 3, 8, 4, 2, 1. So the secrets are 5 and 6. $`5 \\cdot 6 = 30 = 2 \\cdot 12 + 6`$, and number 6 in this row is 12."
+    },
+    {
+      "id": "enc-break-c-3c7033f0",
+      "type": "multiple-choice",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 7`$ and $`g = 3`$. One side sends 2, the other one 4. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 3 leave the rests 3, 2, 6, 4, 5, 1. So the secrets are 2 and 4. $`2 \\cdot 4 = 8 = 1 \\cdot 6 + 2`$, and number 2 in this row is 2."
+    },
+    {
+      "id": "enc-break-c-daa7ada1",
+      "type": "multiple-choice",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 11`$ and $`g = 6`$. One side sends 7, the other one 3. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 6 leave the rests 6, 3, 7, 9, 10, 5, 8, 4, 2, 1. So the secrets are 3 and 2. $`3 \\cdot 2 = 6 = 0 \\cdot 10 + 6`$, and number 6 in this row is 5."
+    },
+    {
+      "id": "enc-break-c-78df2752",
+      "type": "multiple-choice",
+      "prompt": "You listen to a Diffie–Hellman key exchange with $`p = 7`$ and $`g = 5`$. One side sends 3, the other one 2. What's the key?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Keys in public",
+      "difficulty": "advanced",
+      "explanation": "The powers of 5 leave the rests 5, 4, 6, 2, 3, 1. So the secrets are 5 and 4. $`5 \\cdot 4 = 20 = 3 \\cdot 6 + 2`$, and number 2 in this row is 4."
+    },
+    {
+      "id": "enc-secret-size-t-9e38baa0",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 3 and 7. What's $`\\varphi(n)`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 6 = 12`$"
+    },
+    {
+      "id": "enc-secret-size-t-3c703451",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 5 and 11. What's $`\\varphi(n)`$?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 10 = 40`$"
+    },
+    {
+      "id": "enc-secret-size-t-daa7ae02",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 3 and 7. What's $`\\varphi(n)`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 6 = 12`$"
+    },
+    {
+      "id": "enc-secret-size-t-78df27b3",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 7 and 11. What's $`\\varphi(n)`$?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 10 = 60`$"
+    },
+    {
+      "id": "enc-secret-size-c-9e38baa0",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 3 and 7. What's $`\\varphi(n)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 6 = 12`$"
+    },
+    {
+      "id": "enc-secret-size-c-3c703451",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 5 and 11. What's $`\\varphi(n)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`44`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 10 = 40`$"
+    },
+    {
+      "id": "enc-secret-size-c-daa7ae02",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 3 and 7. What's $`\\varphi(n)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 6 = 12`$"
+    },
+    {
+      "id": "enc-secret-size-c-78df27b3",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 7 and 11. What's $`\\varphi(n)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`77`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`76`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 10 = 60`$"
+    },
+    {
+      "id": "enc-private-t-9e38bb01",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 3 and 13, and $`e = 11`$. What's the secret $`d`$, from 1 to 23?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 12 = 24`$, and $`11 \\cdot 11 = 121 = 5 \\cdot 24 + 1`$."
+    },
+    {
+      "id": "enc-private-t-3c7034b2",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 3 and 7, and $`e = 7`$. What's the secret $`d`$, from 1 to 11?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 6 = 12`$, and $`7 \\cdot 7 = 49 = 4 \\cdot 12 + 1`$."
+    },
+    {
+      "id": "enc-private-t-daa7ae63",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 5 and 13, and $`e = 5`$. What's the secret $`d`$, from 1 to 47?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 4 \\cdot 12 = 48`$, and $`5 \\cdot 29 = 145 = 3 \\cdot 48 + 1`$."
+    },
+    {
+      "id": "enc-private-t-78df2814",
+      "type": "command",
+      "prompt": "An RSA key is made of the primes 3 and 7, and $`e = 5`$. What's the secret $`d`$, from 1 to 11?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 6 = 12`$, and $`5 \\cdot 5 = 25 = 2 \\cdot 12 + 1`$."
+    },
+    {
+      "id": "enc-private-c-9e38bb01",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 3 and 13, and $`e = 11`$. What's the secret $`d`$, from 1 to 23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 12 = 24`$, and $`11 \\cdot 11 = 121 = 5 \\cdot 24 + 1`$."
+    },
+    {
+      "id": "enc-private-c-3c7034b2",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 3 and 7, and $`e = 7`$. What's the secret $`d`$, from 1 to 11?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 6 = 12`$, and $`7 \\cdot 7 = 49 = 4 \\cdot 12 + 1`$."
+    },
+    {
+      "id": "enc-private-c-daa7ae63",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 5 and 13, and $`e = 5`$. What's the secret $`d`$, from 1 to 47?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`43`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 4 \\cdot 12 = 48`$, and $`5 \\cdot 29 = 145 = 3 \\cdot 48 + 1`$."
+    },
+    {
+      "id": "enc-private-c-78df2814",
+      "type": "multiple-choice",
+      "prompt": "An RSA key is made of the primes 3 and 7, and $`e = 5`$. What's the secret $`d`$, from 1 to 11?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(n) = 2 \\cdot 6 = 12`$, and $`5 \\cdot 5 = 25 = 2 \\cdot 12 + 1`$."
+    },
+    {
+      "id": "enc-lock-t-9e38bb62",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 91`$ and $`e = 5`$. Lock the message 3.",
+      "shell": "answer>",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243 = 2 \\cdot 91 + 61`$"
+    },
+    {
+      "id": "enc-lock-t-3c703513",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 65`$ and $`e = 5`$. Lock the message 3.",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243 = 3 \\cdot 65 + 48`$"
+    },
+    {
+      "id": "enc-lock-t-daa7aec4",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 91`$ and $`e = 5`$. Lock the message 4.",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4^5 = 1024 = 11 \\cdot 91 + 23`$"
+    },
+    {
+      "id": "enc-lock-t-78df2875",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 33`$ and $`e = 3`$. Lock the message 4.",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4^3 = 64 = 1 \\cdot 33 + 31`$"
+    },
+    {
+      "id": "enc-lock-c-9e38bb62",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 91`$ and $`e = 5`$. Lock the message 3.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`62`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`61`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243 = 2 \\cdot 91 + 61`$"
+    },
+    {
+      "id": "enc-lock-c-3c703513",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 65`$ and $`e = 5`$. Lock the message 3.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243 = 3 \\cdot 65 + 48`$"
+    },
+    {
+      "id": "enc-lock-c-daa7aec4",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 91`$ and $`e = 5`$. Lock the message 4.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4^5 = 1024 = 11 \\cdot 91 + 23`$"
+    },
+    {
+      "id": "enc-lock-c-78df2875",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 33`$ and $`e = 3`$. Lock the message 4.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "$`4^3 = 64 = 1 \\cdot 33 + 31`$"
+    },
+    {
+      "id": "enc-open-t-9e38bbc3",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 21`$ and the secret $`d = 5`$. Open the locked message 16.",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`16^{5}`$ with squares, and keep the rest for 21. Check it with $`e = 5`$: $`4^5 = 1024 = 48 \\cdot 21 + 16`$."
+    },
+    {
+      "id": "enc-open-t-3c703574",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 65`$ and the secret $`d = 29`$. Open the locked message 41.",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`41^{29}`$ with squares, and keep the rest for 65. Check it with $`e = 5`$: $`6^5 = 7776 = 119 \\cdot 65 + 41`$."
+    },
+    {
+      "id": "enc-open-t-daa7af25",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 55`$ and the secret $`d = 27`$. Open the locked message 17.",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`17^{27}`$ with squares, and keep the rest for 55. Check it with $`e = 3`$: $`8^3 = 512 = 9 \\cdot 55 + 17`$."
+    },
+    {
+      "id": "enc-open-t-78df28d6",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 55`$ and the secret $`d = 27`$. Open the locked message 51.",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`51^{27}`$ with squares, and keep the rest for 55. Check it with $`e = 3`$: $`6^3 = 216 = 3 \\cdot 55 + 51`$."
+    },
+    {
+      "id": "enc-open-c-9e38bbc3",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 21`$ and the secret $`d = 5`$. Open the locked message 16.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`16^{5}`$ with squares, and keep the rest for 21. Check it with $`e = 5`$: $`4^5 = 1024 = 48 \\cdot 21 + 16`$."
+    },
+    {
+      "id": "enc-open-c-3c703574",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 65`$ and the secret $`d = 29`$. Open the locked message 41.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`59`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`41^{29}`$ with squares, and keep the rest for 65. Check it with $`e = 5`$: $`6^5 = 7776 = 119 \\cdot 65 + 41`$."
+    },
+    {
+      "id": "enc-open-c-daa7af25",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 55`$ and the secret $`d = 27`$. Open the locked message 17.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`17^{27}`$ with squares, and keep the rest for 55. Check it with $`e = 3`$: $`8^3 = 512 = 9 \\cdot 55 + 17`$."
+    },
+    {
+      "id": "enc-open-c-78df28d6",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 55`$ and the secret $`d = 27`$. Open the locked message 51.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "Work out $`51^{27}`$ with squares, and keep the rest for 55. Check it with $`e = 3`$: $`6^3 = 216 = 3 \\cdot 55 + 51`$."
+    },
+    {
+      "id": "enc-primes-t-9e38bc24",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 221`$, and you find out that $`\\varphi(n) = 192`$. What's the larger prime?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 221 - 192 + 1 = 30`$, and the two primes with this sum and the product 221 are 13 and 17."
+    },
+    {
+      "id": "enc-primes-t-3c7035d5",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 1537`$, and you find out that $`\\varphi(n) = 1456`$. What's the larger prime?",
+      "shell": "answer>",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 1537 - 1456 + 1 = 82`$, and the two primes with this sum and the product 1537 are 29 and 53."
+    },
+    {
+      "id": "enc-primes-t-daa7af86",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 799`$, and you find out that $`\\varphi(n) = 736`$. What's the larger prime?",
+      "shell": "answer>",
+      "accept": [
+        "47"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 799 - 736 + 1 = 64`$, and the two primes with this sum and the product 799 are 17 and 47."
+    },
+    {
+      "id": "enc-primes-t-78df2937",
+      "type": "command",
+      "prompt": "An RSA key has $`n = 2419`$, and you find out that $`\\varphi(n) = 2320`$. What's the larger prime?",
+      "shell": "answer>",
+      "accept": [
+        "59"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 2419 - 2320 + 1 = 100`$, and the two primes with this sum and the product 2419 are 41 and 59."
+    },
+    {
+      "id": "enc-primes-c-9e38bc24",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 221`$, and you find out that $`\\varphi(n) = 192`$. What's the larger prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 221 - 192 + 1 = 30`$, and the two primes with this sum and the product 221 are 13 and 17."
+    },
+    {
+      "id": "enc-primes-c-3c7035d5",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 1537`$, and you find out that $`\\varphi(n) = 1456`$. What's the larger prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`53`$"
+        },
+        {
+          "id": "C",
+          "text": "$`55`$"
+        },
+        {
+          "id": "D",
+          "text": "$`82`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 1537 - 1456 + 1 = 82`$, and the two primes with this sum and the product 1537 are 29 and 53."
+    },
+    {
+      "id": "enc-primes-c-daa7af86",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 799`$, and you find out that $`\\varphi(n) = 736`$. What's the larger prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`47`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 799 - 736 + 1 = 64`$, and the two primes with this sum and the product 799 are 17 and 47."
+    },
+    {
+      "id": "enc-primes-c-78df2937",
+      "type": "multiple-choice",
+      "prompt": "An RSA key has $`n = 2419`$, and you find out that $`\\varphi(n) = 2320`$. What's the larger prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`57`$"
+        },
+        {
+          "id": "C",
+          "text": "$`59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 2419 - 2320 + 1 = 100`$, and the two primes with this sum and the product 2419 are 41 and 59."
+    },
+    {
+      "id": "enc-signed-t-9e38bc85",
+      "type": "command",
+      "prompt": "The public RSA key is $`n = 39`$ and $`e = 5`$. The signature is 7. Which message does it belong to?",
+      "shell": "answer>",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`7^5 = 16807 = 430 \\cdot 39 + 37`$."
+    },
+    {
+      "id": "enc-signed-t-3c703636",
+      "type": "command",
+      "prompt": "The public RSA key is $`n = 91`$ and $`e = 5`$. The signature is 10. Which message does it belong to?",
+      "shell": "answer>",
+      "accept": [
+        "82"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`10^5 = 100000 = 1098 \\cdot 91 + 82`$."
+    },
+    {
+      "id": "enc-signed-t-daa7afe7",
+      "type": "command",
+      "prompt": "The public RSA key is $`n = 21`$ and $`e = 5`$. The signature is 11. Which message does it belong to?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`11^5 = 161051 = 7669 \\cdot 21 + 2`$."
+    },
+    {
+      "id": "enc-signed-t-78df2998",
+      "type": "command",
+      "prompt": "The public RSA key is $`n = 21`$ and $`e = 5`$. The signature is 2. Which message does it belong to?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`2^5 = 32 = 1 \\cdot 21 + 11`$."
+    },
+    {
+      "id": "enc-signed-c-9e38bc85",
+      "type": "multiple-choice",
+      "prompt": "The public RSA key is $`n = 39`$ and $`e = 5`$. The signature is 7. Which message does it belong to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`38`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`7^5 = 16807 = 430 \\cdot 39 + 37`$."
+    },
+    {
+      "id": "enc-signed-c-3c703636",
+      "type": "multiple-choice",
+      "prompt": "The public RSA key is $`n = 91`$ and $`e = 5`$. The signature is 10. Which message does it belong to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`82`$"
+        },
+        {
+          "id": "C",
+          "text": "$`83`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`10^5 = 100000 = 1098 \\cdot 91 + 82`$."
+    },
+    {
+      "id": "enc-signed-c-daa7afe7",
+      "type": "multiple-choice",
+      "prompt": "The public RSA key is $`n = 21`$ and $`e = 5`$. The signature is 11. Which message does it belong to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`11^5 = 161051 = 7669 \\cdot 21 + 2`$."
+    },
+    {
+      "id": "enc-signed-c-78df2998",
+      "type": "multiple-choice",
+      "prompt": "The public RSA key is $`n = 21`$ and $`e = 5`$. The signature is 2. Which message does it belong to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "intermediate",
+      "explanation": "Check it with the public key: $`2^5 = 32 = 1 \\cdot 21 + 11`$."
+    },
+    {
+      "id": "enc-hash-t-9e38bce6",
+      "type": "command",
+      "prompt": "A hash has 112 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{112}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-t-3c703697",
+      "type": "command",
+      "prompt": "A hash has 88 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{88}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-t-daa7b048",
+      "type": "command",
+      "prompt": "A hash has 416 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "208"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{416}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-t-78df29f9",
+      "type": "command",
+      "prompt": "A hash has 72 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{72}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-c-9e38bce6",
+      "type": "multiple-choice",
+      "prompt": "A hash has 112 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`111`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`224`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{112}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-c-3c703697",
+      "type": "multiple-choice",
+      "prompt": "A hash has 88 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`176`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`88`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{88}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-c-daa7b048",
+      "type": "multiple-choice",
+      "prompt": "A hash has 416 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`832`$"
+        },
+        {
+          "id": "B",
+          "text": "$`208`$"
+        },
+        {
+          "id": "C",
+          "text": "$`209`$"
+        },
+        {
+          "id": "D",
+          "text": "$`415`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{416}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-hash-c-78df29f9",
+      "type": "multiple-choice",
+      "prompt": "A hash has 72 bits. It takes about $`2^k`$ tries to find two messages with the same hash. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RSA and signatures",
+      "difficulty": "entry",
+      "explanation": "By the birthday paradox, it's about the root of $`2^{72}`$. That halves the exponent."
+    },
+    {
+      "id": "enc-square-c-9e38bd47",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is a square modulo 23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "18"
+        },
+        {
+          "id": "B",
+          "text": "19"
+        },
+        {
+          "id": "C",
+          "text": "22"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "A",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`8^2 = 64 = 2 \\cdot 23 + 18`$. The squares modulo 23 are 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18."
+    },
+    {
+      "id": "enc-square-c-3c7036f8",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is a square modulo 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`4^2 = 16 = 2 \\cdot 7 + 2`$. The squares modulo 7 are 1, 2, 4."
+    },
+    {
+      "id": "enc-square-c-daa7b0a9",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is a square modulo 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "D",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`5^2 = 25 = 1 \\cdot 13 + 12`$. The squares modulo 13 are 1, 3, 4, 9, 10, 12."
+    },
+    {
+      "id": "enc-square-c-78df2a5a",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is a square modulo 11?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "C",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`4^2 = 16 = 1 \\cdot 11 + 5`$. The squares modulo 11 are 1, 3, 4, 5, 9."
+    },
+    {
+      "id": "enc-root-t-9e38bda8",
+      "type": "command",
+      "prompt": "$`x^2 \\equiv 10 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`6^2 = 36 = 2 \\cdot 13 + 10`$. The other solution is 7."
+    },
+    {
+      "id": "enc-root-t-3c703759",
+      "type": "command",
+      "prompt": "$`x^2 \\equiv 13 \\pmod{23}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`6^2 = 36 = 1 \\cdot 23 + 13`$. The other solution is 17."
+    },
+    {
+      "id": "enc-root-t-daa7b10a",
+      "type": "command",
+      "prompt": "$`x^2 \\equiv 2 \\pmod{7}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`3^2 = 9 = 1 \\cdot 7 + 2`$. The other solution is 4."
+    },
+    {
+      "id": "enc-root-t-78df2abb",
+      "type": "command",
+      "prompt": "$`x^2 \\equiv 3 \\pmod{11}`$. What's the smallest $`x`$ from 0 up?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`5^2 = 25 = 2 \\cdot 11 + 3`$. The other solution is 6."
+    },
+    {
+      "id": "enc-root-c-9e38bda8",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 \\equiv 10 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`6^2 = 36 = 2 \\cdot 13 + 10`$. The other solution is 7."
+    },
+    {
+      "id": "enc-root-c-3c703759",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 \\equiv 13 \\pmod{23}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`6^2 = 36 = 1 \\cdot 23 + 13`$. The other solution is 17."
+    },
+    {
+      "id": "enc-root-c-daa7b10a",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 \\equiv 2 \\pmod{7}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`3^2 = 9 = 1 \\cdot 7 + 2`$. The other solution is 4."
+    },
+    {
+      "id": "enc-root-c-78df2abb",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 \\equiv 3 \\pmod{11}`$. What's the smallest $`x`$ from 0 up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "$`5^2 = 25 = 2 \\cdot 11 + 3`$. The other solution is 6."
+    },
+    {
+      "id": "enc-split-t-9e38be09",
+      "type": "command",
+      "prompt": "Split 209 with Fermat's method. What's the smaller of the two factors?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 209 is $`15^2 = 225`$, and $`225 - 209 = 16 = 4^2`$. So it's $`(15 - 4)(15 + 4) = 11 \\cdot 19`$."
+    },
+    {
+      "id": "enc-split-t-3c7037ba",
+      "type": "command",
+      "prompt": "Split 2295 with Fermat's method. What's the smaller of the two factors?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 2295 is $`48^2 = 2304`$, and $`2304 - 2295 = 9 = 3^2`$. So it's $`(48 - 3)(48 + 3) = 45 \\cdot 51`$."
+    },
+    {
+      "id": "enc-split-t-daa7b16b",
+      "type": "command",
+      "prompt": "Split 3519 with Fermat's method. What's the smaller of the two factors?",
+      "shell": "answer>",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 3519 is $`60^2 = 3600`$, and $`3600 - 3519 = 81 = 9^2`$. So it's $`(60 - 9)(60 + 9) = 51 \\cdot 69`$."
+    },
+    {
+      "id": "enc-split-t-78df2b1c",
+      "type": "command",
+      "prompt": "Split 1189 with Fermat's method. What's the smaller of the two factors?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 1189 is $`35^2 = 1225`$, and $`1225 - 1189 = 36 = 6^2`$. So it's $`(35 - 6)(35 + 6) = 29 \\cdot 41`$."
+    },
+    {
+      "id": "enc-split-c-9e38be09",
+      "type": "multiple-choice",
+      "prompt": "Split 209 with Fermat's method. What's the smaller of the two factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 209 is $`15^2 = 225`$, and $`225 - 209 = 16 = 4^2`$. So it's $`(15 - 4)(15 + 4) = 11 \\cdot 19`$."
+    },
+    {
+      "id": "enc-split-c-3c7037ba",
+      "type": "multiple-choice",
+      "prompt": "Split 2295 with Fermat's method. What's the smaller of the two factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`45`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 2295 is $`48^2 = 2304`$, and $`2304 - 2295 = 9 = 3^2`$. So it's $`(48 - 3)(48 + 3) = 45 \\cdot 51`$."
+    },
+    {
+      "id": "enc-split-c-daa7b16b",
+      "type": "multiple-choice",
+      "prompt": "Split 3519 with Fermat's method. What's the smaller of the two factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`69`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`51`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 3519 is $`60^2 = 3600`$, and $`3600 - 3519 = 81 = 9^2`$. So it's $`(60 - 9)(60 + 9) = 51 \\cdot 69`$."
+    },
+    {
+      "id": "enc-split-c-78df2b1c",
+      "type": "multiple-choice",
+      "prompt": "Split 1189 with Fermat's method. What's the smaller of the two factors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The first square above 1189 is $`35^2 = 1225`$, and $`1225 - 1189 = 36 = 6^2`$. So it's $`(35 - 6)(35 + 6) = 29 \\cdot 41`$."
+    },
+    {
+      "id": "enc-runners-t-9e38be6a",
+      "type": "command",
+      "prompt": "Pollard's method splits 901. The two runners are at 740 and 859. Which prime divisor of 901 does that show?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`859 - 740 = 119 = 7 \\cdot 17`$, and its gcd with 901 is 17."
+    },
+    {
+      "id": "enc-runners-t-3c70381b",
+      "type": "command",
+      "prompt": "Pollard's method splits 2537. The two runners are at 1855 and 2150. Which prime divisor of 2537 does that show?",
+      "shell": "answer>",
+      "accept": [
+        "59"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`2150 - 1855 = 295 = 5 \\cdot 59`$, and its gcd with 2537 is 59."
+    },
+    {
+      "id": "enc-runners-t-daa7b1cc",
+      "type": "command",
+      "prompt": "Pollard's method splits 403. The two runners are at 16 and 140. Which prime divisor of 403 does that show?",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`140 - 16 = 124 = 4 \\cdot 31`$, and its gcd with 403 is 31."
+    },
+    {
+      "id": "enc-runners-t-78df2b7d",
+      "type": "command",
+      "prompt": "Pollard's method splits 713. The two runners are at 378 and 533. Which prime divisor of 713 does that show?",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`533 - 378 = 155 = 5 \\cdot 31`$, and its gcd with 713 is 31."
+    },
+    {
+      "id": "enc-runners-c-9e38be6a",
+      "type": "multiple-choice",
+      "prompt": "Pollard's method splits 901. The two runners are at 740 and 859. Which prime divisor of 901 does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`53`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`859 - 740 = 119 = 7 \\cdot 17`$, and its gcd with 901 is 17."
+    },
+    {
+      "id": "enc-runners-c-3c70381b",
+      "type": "multiple-choice",
+      "prompt": "Pollard's method splits 2537. The two runners are at 1855 and 2150. Which prime divisor of 2537 does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`61`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`59`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`2150 - 1855 = 295 = 5 \\cdot 59`$, and its gcd with 2537 is 59."
+    },
+    {
+      "id": "enc-runners-c-daa7b1cc",
+      "type": "multiple-choice",
+      "prompt": "Pollard's method splits 403. The two runners are at 16 and 140. Which prime divisor of 403 does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`124`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`140 - 16 = 124 = 4 \\cdot 31`$, and its gcd with 403 is 31."
+    },
+    {
+      "id": "enc-runners-c-78df2b7d",
+      "type": "multiple-choice",
+      "prompt": "Pollard's method splits 713. The two runners are at 378 and 533. Which prime divisor of 713 does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`155`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Squares and splitting",
+      "difficulty": "intermediate",
+      "explanation": "The difference is $`533 - 378 = 155 = 5 \\cdot 31`$, and its gcd with 713 is 31."
+    },
+    {
+      "id": "enc-group-t-9e38becb",
+      "type": "command",
+      "prompt": "A group has 48 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48."
+    },
+    {
+      "id": "enc-group-t-3c70387c",
+      "type": "command",
+      "prompt": "A group has 24 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 24: 1, 2, 3, 4, 6, 8, 12, 24."
+    },
+    {
+      "id": "enc-group-t-daa7b22d",
+      "type": "command",
+      "prompt": "A group has 6 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 6: 1, 2, 3, 6."
+    },
+    {
+      "id": "enc-group-t-78df2bde",
+      "type": "command",
+      "prompt": "A group has 47 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 47: 1, 47."
+    },
+    {
+      "id": "enc-group-c-9e38becb",
+      "type": "multiple-choice",
+      "prompt": "A group has 48 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48."
+    },
+    {
+      "id": "enc-group-c-3c70387c",
+      "type": "multiple-choice",
+      "prompt": "A group has 24 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 24: 1, 2, 3, 4, 6, 8, 12, 24."
+    },
+    {
+      "id": "enc-group-c-daa7b22d",
+      "type": "multiple-choice",
+      "prompt": "A group has 6 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 6: 1, 2, 3, 6."
+    },
+    {
+      "id": "enc-group-c-78df2bde",
+      "type": "multiple-choice",
+      "prompt": "A group has 47 elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`47`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The size of a subgroup divides 47: 1, 47."
+    },
+    {
+      "id": "enc-field-t-9e38bf2c",
+      "type": "command",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 5 times 2?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "5 is $`x^2 + 1`$ and 2 is $`x`$. With $`1 + 1 = 0`$, the product is $`x^3 + x`$. Put in $`x^3 = x + 1`$, and $`1`$ is left. That's 1."
+    },
+    {
+      "id": "enc-field-t-3c7038dd",
+      "type": "command",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 3 times 4?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "3 is $`x + 1`$ and 4 is $`x^2`$. With $`1 + 1 = 0`$, the product is $`x^3 + x^2`$. Put in $`x^3 = x + 1`$, and $`x^2 + x + 1`$ is left. That's 7."
+    },
+    {
+      "id": "enc-field-t-daa7b28e",
+      "type": "command",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 7 times 4?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "7 is $`x^2 + x + 1`$ and 4 is $`x^2`$. With $`1 + 1 = 0`$, the product is $`x^4 + x^3 + x^2`$. Put in $`x^3 = x + 1`$, and $`1`$ is left. That's 1."
+    },
+    {
+      "id": "enc-field-t-78df2c3f",
+      "type": "command",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 5 times 7?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "5 is $`x^2 + 1`$ and 7 is $`x^2 + x + 1`$. With $`1 + 1 = 0`$, the product is $`x^4 + x^3 + x + 1`$. Put in $`x^3 = x + 1`$, and $`x^2 + x`$ is left. That's 6."
+    },
+    {
+      "id": "enc-field-c-9e38bf2c",
+      "type": "multiple-choice",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 5 times 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "5 is $`x^2 + 1`$ and 2 is $`x`$. With $`1 + 1 = 0`$, the product is $`x^3 + x`$. Put in $`x^3 = x + 1`$, and $`1`$ is left. That's 1."
+    },
+    {
+      "id": "enc-field-c-3c7038dd",
+      "type": "multiple-choice",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 3 times 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "3 is $`x + 1`$ and 4 is $`x^2`$. With $`1 + 1 = 0`$, the product is $`x^3 + x^2`$. Put in $`x^3 = x + 1`$, and $`x^2 + x + 1`$ is left. That's 7."
+    },
+    {
+      "id": "enc-field-c-daa7b28e",
+      "type": "multiple-choice",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 7 times 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "7 is $`x^2 + x + 1`$ and 4 is $`x^2`$. With $`1 + 1 = 0`$, the product is $`x^4 + x^3 + x^2`$. Put in $`x^3 = x + 1`$, and $`1`$ is left. That's 1."
+    },
+    {
+      "id": "enc-field-c-78df2c3f",
+      "type": "multiple-choice",
+      "prompt": "In the field with 8 elements, a number stands for a polynomial, and $`x^3 = x + 1`$. What's 5 times 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "5 is $`x^2 + 1`$ and 7 is $`x^2 + x + 1`$. With $`1 + 1 = 0`$, the product is $`x^4 + x^3 + x + 1`$. Put in $`x^3 = x + 1`$, and $`x^2 + x`$ is left. That's 6."
+    },
+    {
+      "id": "enc-mirror-t-9e38bf8d",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 5x + 5 \\pmod{13}`$, there's the point $`P = (6, 11)`$. What's the second number of $`-P`$, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-11 \\equiv 2`$."
+    },
+    {
+      "id": "enc-mirror-t-3c70393e",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 5x + 1 \\pmod{7}`$, there's the point $`P = (3, 1)`$. What's the second number of $`-P`$, from 0 to 6?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-1 \\equiv 6`$."
+    },
+    {
+      "id": "enc-mirror-t-daa7b2ef",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 2x + 6 \\pmod{13}`$, there's the point $`P = (8, 1)`$. What's the second number of $`-P`$, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-1 \\equiv 12`$."
+    },
+    {
+      "id": "enc-mirror-t-78df2ca0",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 1 \\pmod{11}`$, there's the point $`P = (7, 3)`$. What's the second number of $`-P`$, from 0 to 10?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-3 \\equiv 8`$."
+    },
+    {
+      "id": "enc-mirror-c-9e38bf8d",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 5x + 5 \\pmod{13}`$, there's the point $`P = (6, 11)`$. What's the second number of $`-P`$, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-11 \\equiv 2`$."
+    },
+    {
+      "id": "enc-mirror-c-3c70393e",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 5x + 1 \\pmod{7}`$, there's the point $`P = (3, 1)`$. What's the second number of $`-P`$, from 0 to 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-1 \\equiv 6`$."
+    },
+    {
+      "id": "enc-mirror-c-daa7b2ef",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 2x + 6 \\pmod{13}`$, there's the point $`P = (8, 1)`$. What's the second number of $`-P`$, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-1 \\equiv 12`$."
+    },
+    {
+      "id": "enc-mirror-c-78df2ca0",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 1 \\pmod{11}`$, there's the point $`P = (7, 3)`$. What's the second number of $`-P`$, from 0 to 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image, so $`-3 \\equiv 8`$."
+    },
+    {
+      "id": "enc-curve-t-9e38bfee",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 4 \\pmod{17}`$, you add $`(4, 4)`$ and $`(11, 6)`$. What's the first number of the result, from 0 to 16?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{2}{7}`$, and modulo 17, that's 10. $`10^2 - 4 - 11 = 85`$, and the rest is 0."
+    },
+    {
+      "id": "enc-curve-t-3c70399f",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + x + 6 \\pmod{11}`$, you add $`(8, 8)`$ and $`(10, 2)`$. What's the first number of the result, from 0 to 10?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-6}{2}`$, and modulo 11, that's 8. $`8^2 - 8 - 10 = 46`$, and the rest is 2."
+    },
+    {
+      "id": "enc-curve-t-daa7b350",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 6 \\pmod{13}`$, you add $`(2, 3)`$ and $`(12, 12)`$. What's the first number of the result, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{9}{10}`$, and modulo 13, that's 10. $`10^2 - 2 - 12 = 86`$, and the rest is 8."
+    },
+    {
+      "id": "enc-curve-t-78df2d01",
+      "type": "command",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 2x + 4 \\pmod{7}`$, you add $`(2, 4)`$ and $`(6, 1)`$. What's the first number of the result, from 0 to 6?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-3}{4}`$, and modulo 7, that's 1. $`1^2 - 2 - 6 = -7`$, and the rest is 0."
+    },
+    {
+      "id": "enc-curve-c-9e38bfee",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 4 \\pmod{17}`$, you add $`(4, 4)`$ and $`(11, 6)`$. What's the first number of the result, from 0 to 16?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{2}{7}`$, and modulo 17, that's 10. $`10^2 - 4 - 11 = 85`$, and the rest is 0."
+    },
+    {
+      "id": "enc-curve-c-3c70399f",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + x + 6 \\pmod{11}`$, you add $`(8, 8)`$ and $`(10, 2)`$. What's the first number of the result, from 0 to 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-6}{2}`$, and modulo 11, that's 8. $`8^2 - 8 - 10 = 46`$, and the rest is 2."
+    },
+    {
+      "id": "enc-curve-c-daa7b350",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 4x + 6 \\pmod{13}`$, you add $`(2, 3)`$ and $`(12, 12)`$. What's the first number of the result, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{9}{10}`$, and modulo 13, that's 10. $`10^2 - 2 - 12 = 86`$, and the rest is 8."
+    },
+    {
+      "id": "enc-curve-c-78df2d01",
+      "type": "multiple-choice",
+      "prompt": "On the curve $`y^2 \\equiv x^3 + 2x + 4 \\pmod{7}`$, you add $`(2, 4)`$ and $`(6, 1)`$. What's the first number of the result, from 0 to 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-3}{4}`$, and modulo 7, that's 1. $`1^2 - 2 - 6 = -7`$, and the rest is 0."
+    },
+    {
+      "id": "enc-line-t-9e38c04f",
+      "type": "command",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(2, 50)`$ and $`(4, 60)`$. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{60 - 50}{4 - 2} = 5`$, so the height at 0 is $`50 - 5 \\cdot 2 = 40`$."
+    },
+    {
+      "id": "enc-line-t-3c703a00",
+      "type": "command",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(4, 72)`$ and $`(5, 80)`$. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{80 - 72}{5 - 4} = 8`$, so the height at 0 is $`72 - 8 \\cdot 4 = 40`$."
+    },
+    {
+      "id": "enc-line-t-daa7b3b1",
+      "type": "command",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(1, 10)`$ and $`(3, 22)`$. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{22 - 10}{3 - 1} = 6`$, so the height at 0 is $`10 - 6 \\cdot 1 = 4`$."
+    },
+    {
+      "id": "enc-line-t-78df2d62",
+      "type": "command",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(1, 49)`$ and $`(5, 89)`$. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{89 - 49}{5 - 1} = 10`$, so the height at 0 is $`49 - 10 \\cdot 1 = 39`$."
+    },
+    {
+      "id": "enc-line-c-9e38c04f",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(2, 50)`$ and $`(4, 60)`$. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{60 - 50}{4 - 2} = 5`$, so the height at 0 is $`50 - 5 \\cdot 2 = 40`$."
+    },
+    {
+      "id": "enc-line-c-3c703a00",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(4, 72)`$ and $`(5, 80)`$. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{80 - 72}{5 - 4} = 8`$, so the height at 0 is $`72 - 8 \\cdot 4 = 40`$."
+    },
+    {
+      "id": "enc-line-c-daa7b3b1",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(1, 10)`$ and $`(3, 22)`$. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{22 - 10}{3 - 1} = 6`$, so the height at 0 is $`10 - 6 \\cdot 1 = 4`$."
+    },
+    {
+      "id": "enc-line-c-78df2d62",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at 0. The pieces are $`(1, 49)`$ and $`(5, 89)`$. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Groups, curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is $`\\frac{89 - 49}{5 - 1} = 10`$, so the height at 0 is $`49 - 10 \\cdot 1 = 39`$."
+    },
+    {
+      "id": "enc-pieces-t-9e38c0b0",
+      "type": "command",
+      "prompt": "A secret is the value of a line at 0, modulo 7. The pieces are $`(1, 3)`$ and $`(3, 4)`$. What's the secret, from 0 to 6?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{1}{2}`$, and that's 4 modulo 7. So the secret is $`3 - 4 = -1`$, and the rest is 6."
+    },
+    {
+      "id": "enc-pieces-t-3c703a61",
+      "type": "command",
+      "prompt": "A secret is the value of a line at 0, modulo 19. The pieces are $`(1, 18)`$ and $`(3, 3)`$. What's the secret, from 0 to 18?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-15}{2}`$, and that's 2 modulo 19. So the secret is $`18 - 2 = 16`$."
+    },
+    {
+      "id": "enc-pieces-t-daa7b412",
+      "type": "command",
+      "prompt": "A secret is the value of a line at 0, modulo 13. The pieces are $`(1, 0)`$ and $`(2, 6)`$. What's the secret, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{6}{1}`$. So the secret is $`0 - 6 = -6`$, and the rest is 7."
+    },
+    {
+      "id": "enc-pieces-t-78df2dc3",
+      "type": "command",
+      "prompt": "A secret is the value of a line at 0, modulo 7. The pieces are $`(1, 2)`$ and $`(3, 4)`$. What's the secret, from 0 to 6?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{2}{2}`$, and that's 1 modulo 7. So the secret is $`2 - 1 = 1`$."
+    },
+    {
+      "id": "enc-pieces-c-9e38c0b0",
+      "type": "multiple-choice",
+      "prompt": "A secret is the value of a line at 0, modulo 7. The pieces are $`(1, 3)`$ and $`(3, 4)`$. What's the secret, from 0 to 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{1}{2}`$, and that's 4 modulo 7. So the secret is $`3 - 4 = -1`$, and the rest is 6."
+    },
+    {
+      "id": "enc-pieces-c-3c703a61",
+      "type": "multiple-choice",
+      "prompt": "A secret is the value of a line at 0, modulo 19. The pieces are $`(1, 18)`$ and $`(3, 3)`$. What's the secret, from 0 to 18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{-15}{2}`$, and that's 2 modulo 19. So the secret is $`18 - 2 = 16`$."
+    },
+    {
+      "id": "enc-pieces-c-daa7b412",
+      "type": "multiple-choice",
+      "prompt": "A secret is the value of a line at 0, modulo 13. The pieces are $`(1, 0)`$ and $`(2, 6)`$. What's the secret, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{6}{1}`$. So the secret is $`0 - 6 = -6`$, and the rest is 7."
+    },
+    {
+      "id": "enc-pieces-c-78df2dc3",
+      "type": "multiple-choice",
+      "prompt": "A secret is the value of a line at 0, modulo 7. The pieces are $`(1, 2)`$ and $`(3, 4)`$. What's the secret, from 0 to 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{2}{2}`$, and that's 1 modulo 7. So the secret is $`2 - 1 = 1`$."
+    },
+    {
+      "id": "enc-proof-t-9e38c111",
+      "type": "command",
+      "prompt": "In a proof without telling, the order is 7, the secret $`x = 4`$, and the random number $`r = 4`$. The question is $`c = 2`$. What's the answer $`s = r + cx`$, from 0 to 6?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`4 + 2 \\cdot 4 = 12 = 1 \\cdot 7 + 5`$"
+    },
+    {
+      "id": "enc-proof-t-3c703ac2",
+      "type": "command",
+      "prompt": "In a proof without telling, the order is 13, the secret $`x = 10`$, and the random number $`r = 11`$. The question is $`c = 4`$. What's the answer $`s = r + cx`$, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`11 + 4 \\cdot 10 = 51 = 3 \\cdot 13 + 12`$"
+    },
+    {
+      "id": "enc-proof-t-daa7b473",
+      "type": "command",
+      "prompt": "In a proof without telling, the order is 13, the secret $`x = 2`$, and the random number $`r = 12`$. The question is $`c = 10`$. What's the answer $`s = r + cx`$, from 0 to 12?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 10 \\cdot 2 = 32 = 2 \\cdot 13 + 6`$"
+    },
+    {
+      "id": "enc-proof-t-78df2e24",
+      "type": "command",
+      "prompt": "In a proof without telling, the order is 19, the secret $`x = 13`$, and the random number $`r = 12`$. The question is $`c = 12`$. What's the answer $`s = r + cx`$, from 0 to 18?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 12 \\cdot 13 = 168 = 8 \\cdot 19 + 16`$"
+    },
+    {
+      "id": "enc-proof-c-9e38c111",
+      "type": "multiple-choice",
+      "prompt": "In a proof without telling, the order is 7, the secret $`x = 4`$, and the random number $`r = 4`$. The question is $`c = 2`$. What's the answer $`s = r + cx`$, from 0 to 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`4 + 2 \\cdot 4 = 12 = 1 \\cdot 7 + 5`$"
+    },
+    {
+      "id": "enc-proof-c-3c703ac2",
+      "type": "multiple-choice",
+      "prompt": "In a proof without telling, the order is 13, the secret $`x = 10`$, and the random number $`r = 11`$. The question is $`c = 4`$. What's the answer $`s = r + cx`$, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`11 + 4 \\cdot 10 = 51 = 3 \\cdot 13 + 12`$"
+    },
+    {
+      "id": "enc-proof-c-daa7b473",
+      "type": "multiple-choice",
+      "prompt": "In a proof without telling, the order is 13, the secret $`x = 2`$, and the random number $`r = 12`$. The question is $`c = 10`$. What's the answer $`s = r + cx`$, from 0 to 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 10 \\cdot 2 = 32 = 2 \\cdot 13 + 6`$"
+    },
+    {
+      "id": "enc-proof-c-78df2e24",
+      "type": "multiple-choice",
+      "prompt": "In a proof without telling, the order is 19, the secret $`x = 13`$, and the random number $`r = 12`$. The question is $`c = 12`$. What's the answer $`s = r + cx`$, from 0 to 18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Groups, curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 12 \\cdot 13 = 168 = 8 \\cdot 19 + 16`$"
+    },
+    {
+      "id": "angle-letter-t-9e38c172",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 45) + (4x + 15) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 24"
@@ -132738,39 +137555,105 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = x - 6`$. Add $`6`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-9e38b5b3",
+      "id": "angle-letter-t-3c703b23",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 56) + (4x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-daa7b4d4",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 5 = 4x - 13`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 18"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`5 = x - 13`$. Add $`13`$ to both sides: $`18 = x`$. So $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-t-78df2e85",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 58) + (4x + 2) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-c-9e38c172",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 102) + (3x + 14) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 45) + (4x + 15) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = 6`$"
         },
         {
           "id": "B",
-          "text": "$`x = 15`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
-          "text": "$`x = 17`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
-          "text": "$`x = 45`$"
+          "text": "$`x = 39`$"
         }
       ],
-      "answer": "A",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-3c702f64",
+      "id": "angle-letter-c-3c703b23",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 15`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 56) + (4x + 19) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-daa7b4d4",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 5 = 4x - 13`$",
       "choices": [
         {
           "id": "A",
@@ -132778,30 +137661,30 @@
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = -8`$"
         },
         {
           "id": "C",
-          "text": "$`x = \\frac{191}{7}`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "D",
           "text": "$`x = 18`$"
         }
       ],
-      "answer": "A",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 15`$. Add $`15`$ to both sides: $`19 = x`$. So $`x = 19`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`5 = x - 13`$. Add $`13`$ to both sides: $`18 = x`$. So $`x = 18`$."
     },
     {
-      "id": "angle-letter-c-daa7a915",
+      "id": "angle-letter-c-78df2e85",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 6x - 70`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 58) + (4x + 2) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -13`$"
+          "text": "$`x = 6`$"
         },
         {
           "id": "B",
@@ -132809,34 +137692,7 @@
         },
         {
           "id": "C",
-          "text": "$`x = 22`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 29`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = 4x - 70`$. Add $`70`$ to both sides: $`88 = 4x`$. So $`x = 22`$."
-    },
-    {
-      "id": "angle-letter-c-78df22c6",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 18 = 3x - 6`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = \\frac{168}{5}`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 25`$"
         },
         {
           "id": "D",
@@ -132846,7 +137702,7 @@
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`18 = x - 6`$. Add $`6`$ to both sides: $`24 = x`$. So $`x = 24`$."
+      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
     }
   ],
   "runs": [

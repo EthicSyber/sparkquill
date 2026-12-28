@@ -3158,5 +3158,158 @@ export const TOOLS = [
     "example": "maxflow({(s, a, 4), (s, b, 3), (a, b, 2), (a, t, 2), (b, t, 5)}, s, t)",
     "least": 3,
     "most": 3
+  },
+  {
+    "name": "xor",
+    "call": "xor(a, b)",
+    "topic": "Encryption",
+    "about": "The binary digits of two numbers, compared one by one.",
+    "example": "xor(77, 42)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "affine",
+    "call": "affine(a, b)",
+    "topic": "Encryption",
+    "about": "The alphabet after the rule a x + b, and the rule that goes back.",
+    "example": "affine(5, 8)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "fermattest",
+    "call": "fermattest(n, a)",
+    "topic": "Encryption",
+    "about": "Fermat's test: whether n could be a prime. Without a, it takes 2.",
+    "example": "fermattest(341, 3)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "millerrabin",
+    "call": "millerrabin(n, a)",
+    "topic": "Encryption",
+    "about": "The test of Miller and Rabin: whether n could be a prime. Without a, it takes 2.",
+    "example": "millerrabin(561, 2)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "dlog",
+    "call": "dlog(g, h, n)",
+    "topic": "Encryption",
+    "about": "The smallest x for which g^x leaves the rest h, divided by n.",
+    "example": "dlog(3, 13, 17)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "diffie",
+    "call": "diffie(g, p, a, b)",
+    "topic": "Encryption",
+    "about": "The key that two people agree on in public, with the secrets a and b (Diffie-Hellman).",
+    "example": "diffie(5, 23, 6, 15)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "rsa",
+    "call": "rsa(p, q, e)",
+    "topic": "Encryption",
+    "about": "The number n = p q and the secret exponent d.",
+    "example": "rsa(61, 53, 17)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "legendre",
+    "call": "legendre(a, p)",
+    "topic": "Encryption",
+    "about": "1 if a is a square modulo the prime p, -1 if it isn't.",
+    "example": "legendre(5, 11)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "sqrtmod",
+    "call": "sqrtmod(a, n)",
+    "topic": "Encryption",
+    "about": "Every x with a square that leaves the rest a, divided by n.",
+    "example": "sqrtmod(4, 15)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "squarerests",
+    "call": "squarerests(n)",
+    "topic": "Encryption",
+    "about": "The rests that squares leave, divided by n.",
+    "example": "squarerests(13)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fermatsplit",
+    "call": "fermatsplit(n)",
+    "topic": "Encryption",
+    "about": "An odd number split as a difference of two squares.",
+    "example": "fermatsplit(8051)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rho",
+    "call": "rho(n, c)",
+    "topic": "Encryption",
+    "about": "A factor of n, by Pollard's rho method with the rule x^2 + c. Without c, it takes 1.",
+    "example": "rho(8051)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "curvepoints",
+    "call": "curvepoints(a, b, p)",
+    "topic": "Encryption",
+    "about": "The points of the curve y^2 = x^3 + a x + b modulo p.",
+    "example": "curvepoints(2, 3, 7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "curveadd",
+    "call": "curveadd(a, b, p, point, point)",
+    "topic": "Encryption",
+    "about": "Two points added on the curve y^2 = x^3 + a x + b modulo p.",
+    "example": "curveadd(2, 2, 17, (5, 1), (6, 3))",
+    "least": 5,
+    "most": 5
+  },
+  {
+    "name": "curvetimes",
+    "call": "curvetimes(a, b, p, point, k)",
+    "topic": "Encryption",
+    "about": "A point added to itself k times on the curve y^2 = x^3 + a x + b modulo p.",
+    "example": "curvetimes(2, 2, 17, (5, 1), 9)",
+    "least": 5,
+    "most": 5
+  },
+  {
+    "name": "fieldmul",
+    "call": "fieldmul(a, b, m)",
+    "topic": "Encryption",
+    "about": "Two rows of bits multiplied as polynomials, modulo a third one.",
+    "example": "fieldmul(87, 131, 283)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "secret",
+    "call": "secret(p, point, ...)",
+    "topic": "Encryption",
+    "about": "The secret behind shared pieces: the polynomial through them modulo p, at 0.",
+    "example": "secret(17, (1, 8), (3, 10))",
+    "least": 2,
+    "most": 12
   }
 ];

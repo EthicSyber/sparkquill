@@ -23,6 +23,7 @@ import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
+import * as lk from './locks.js';
 import * as lo from './logic.js';
 import * as mc from './machines.js';
 import * as mx from './matrix.js';
@@ -1770,6 +1771,26 @@ function wholePairs(a, b, c) {
   return explained([found[0] === 'word' ? found : found.map(([start, go]) => add(num(start), mul(num(go), sym('k')))), ...more]);
 }
 
+function affineRule(a, b) {
+  const [[back, rest], ...more] = lk.affine(int(a), int(b));
+  return explained([add(mul(num(back), sym('x')), num(rest)), ...more]);
+}
+
+/** A point with two whole numbers. */
+function wholePoint(v) {
+  const point = mx.vector(v);
+  if (point.length !== 2) throw new MathShapeError('This needs points with two numbers each.', { hint: 'Write (3, 6).' });
+  return point.map((x) => int(x));
+}
+
+/** A tool for a curve y^2 = x^3 + a x + b modulo p: three numbers, some points, and maybe more numbers. */
+const onCurve =
+  (work, spots) =>
+  (a, b, p, ...more) => {
+    const [found, ...rest] = work(int(a), int(b), int(p), ...more.slice(0, spots).map(wholePoint), ...more.slice(spots).map((v) => int(v)));
+    return explained([found[0] === 'word' ? found : found.map((v) => num(v)), ...rest]);
+  };
+
 function modulo(a, n) {
   const [x, y] = [expression(a), expression(n)];
   const left = fromTree(['call', 'mod', treeOf(x), treeOf(y)]);
@@ -2413,6 +2434,23 @@ const RUN = {
   timestable: wholeTool(wh.timesTable, 'grid'),
   luhn: wholeTool(wh.luhn),
   ean: wholeTool(wh.barcode),
+  xor: wholeTool(lk.xor),
+  affine: affineRule,
+  fermattest: wholeTool(lk.fermatTest),
+  millerrabin: wholeTool(lk.millerRabin),
+  dlog: wholeTool(lk.discreteLog),
+  diffie: wholeTool(lk.diffie),
+  rsa: wholeTool(lk.rsa, 'list'),
+  legendre: wholeTool(lk.legendre),
+  sqrtmod: wholeTool(lk.squareRoots, 'set'),
+  squarerests: wholeTool(lk.squareRests, 'set'),
+  fermatsplit: wholeTool(lk.fermatSplit, 'list'),
+  rho: wholeTool(lk.rho),
+  curvepoints: wholeTool(lk.curvePoints, 'set'),
+  curveadd: onCurve(lk.curveAdd, 2),
+  curvetimes: onCurve(lk.curveTimes, 1),
+  fieldmul: wholeTool(lk.fieldTimes),
+  secret: (p, ...points) => explained(lk.sharedSecret(int(p), points.map(wholePoint))),
   fibonacci: (n) => nt.fibonacci(int(n)),
   truth: (p) => explained(lo.tableOf(p)),
   equiv: (p, q) => explained(lo.equiv(p, q)),

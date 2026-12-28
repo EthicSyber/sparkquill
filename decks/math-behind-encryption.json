@@ -1,0 +1,936 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "math-behind-encryption",
+  "title": "The math behind encryption",
+  "description": "Secret writing, XOR, prime tests, primitive roots, Diffie–Hellman, RSA, signatures, squares on a clock, splitting numbers, groups, fields, elliptic curves and shared secrets. You type every answer, and it's compared as math.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "key-shift",
+      "type": "command",
+      "prompt": "Shift the word LOCK 5 letters on. What comes out?",
+      "accept": [
+        "QTHP",
+        "qthp"
+      ],
+      "category": "Letters and keys",
+      "difficulty": "entry",
+      "explanation": "L, O, C and K are 11, 14, 2 and 10. With 5 more, that's 16, 19, 7 and 15."
+    },
+    {
+      "id": "key-unshift",
+      "type": "command",
+      "prompt": "A word was shifted 7 letters on and is now JVKL. What was it?",
+      "accept": [
+        "CODE",
+        "code"
+      ],
+      "category": "Letters and keys",
+      "difficulty": "entry",
+      "explanation": "Go 7 back: J is 9, so 2, and that's C."
+    },
+    {
+      "id": "key-affine",
+      "type": "command",
+      "prompt": "Lock the word KEY with $`3x + 2`$ modulo 26, where A is 0. What comes out?",
+      "accept": [
+        "GOW",
+        "gow"
+      ],
+      "category": "Letters and keys",
+      "difficulty": "intermediate",
+      "explanation": "10, 4 and 24 become 32, 14 and 74, and their rests are 6, 14 and 22."
+    },
+    {
+      "id": "key-back",
+      "type": "command",
+      "prompt": "A letter becomes $`7x`$ modulo 26. What do you multiply by to get back, from 1 to 25?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Letters and keys",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 15 = 105 = 4 \\cdot 26 + 1`$"
+    },
+    {
+      "id": "key-allowed",
+      "type": "command",
+      "prompt": "Can you use $`4x + 1`$ modulo 26 to lock letters, so that they can be opened again? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Letters and keys",
+      "difficulty": "entry",
+      "explanation": "4 and 26 share the factor 2, so two letters become the same one."
+    },
+    {
+      "id": "key-count",
+      "type": "command",
+      "prompt": "An alphabet has 30 letters. For how many $`a`$ from 0 to 29 can $`ax + b`$ be undone modulo 30?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Letters and keys",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\varphi(30) = 30 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot \\frac{4}{5}`$."
+    },
+    {
+      "id": "key-frequency",
+      "type": "command",
+      "prompt": "In a long English text that was shifted, R (17) comes up most. By how many letters was it shifted, probably?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Letters and keys",
+      "difficulty": "entry",
+      "explanation": "The most common letter in English is E, and that's 4."
+    },
+    {
+      "id": "xor-small",
+      "type": "command",
+      "prompt": "$`13 \\oplus 6`$, where the sign means XOR",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "entry",
+      "explanation": "1101 and 0110 differ in three places: 1011."
+    },
+    {
+      "id": "xor-same",
+      "type": "command",
+      "prompt": "$`200 \\oplus 200`$, where the sign means XOR",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "entry",
+      "explanation": "Equal digits always give 0."
+    },
+    {
+      "id": "xor-find-key",
+      "type": "command",
+      "prompt": "The message 9 was locked to 20 with XOR. What's the key?",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "intermediate",
+      "explanation": "The key is the XOR of both: 01001 and 10100 give 11101."
+    },
+    {
+      "id": "xor-twice",
+      "type": "command",
+      "prompt": "The same key locks two messages with XOR to 21 and 25. What's the XOR of the two messages?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "intermediate",
+      "explanation": "The key drops out. 10101 and 11001 give 01100."
+    },
+    {
+      "id": "xor-keys",
+      "type": "command",
+      "prompt": "How many different keys with 12 bits are there?",
+      "accept": [
+        "4096"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "entry",
+      "explanation": "$`2^{12}`$"
+    },
+    {
+      "id": "xor-pad",
+      "type": "command",
+      "prompt": "A message has 50 bytes. How many bits does a one-time pad for it need?",
+      "accept": [
+        "400"
+      ],
+      "match": "math",
+      "category": "XOR",
+      "difficulty": "entry",
+      "explanation": "A byte has 8 bits, and the key is as long as the message."
+    },
+    {
+      "id": "test-odd-part",
+      "type": "command",
+      "prompt": "The Miller–Rabin test for 73 writes $`72 = 2^s \\cdot d`$ with an odd $`d`$. What's $`d`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Is it a prime?",
+      "difficulty": "entry",
+      "explanation": "$`72 = 8 \\cdot 9`$"
+    },
+    {
+      "id": "test-steps",
+      "type": "command",
+      "prompt": "The Miller–Rabin test for 161 writes $`160 = 2^s \\cdot d`$ with an odd $`d`$. What's $`s`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Is it a prime?",
+      "difficulty": "intermediate",
+      "explanation": "$`160 = 32 \\cdot 5`$"
+    },
+    {
+      "id": "test-row",
+      "type": "command",
+      "prompt": "In the Miller–Rabin row of a number, 40 comes right before the 1, and the number is 123. Can it be prime? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Is it a prime?",
+      "difficulty": "intermediate",
+      "explanation": "$`40^2 \\equiv 1`$, but 40 isn't 1 or $`-1`$, which would be 122."
+    },
+    {
+      "id": "test-start",
+      "type": "command",
+      "prompt": "What does the Miller–Rabin row for 29 with the number 2 start with?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Is it a prime?",
+      "difficulty": "intermediate",
+      "explanation": "$`28 = 2^2 \\cdot 7`$, and $`2^7 = 128 = 4 \\cdot 29 + 12`$."
+    },
+    {
+      "id": "test-certain",
+      "type": "command",
+      "prompt": "A Miller–Rabin test says that a number is composite. Can that be wrong? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Is it a prime?",
+      "difficulty": "entry",
+      "explanation": "A prime always passes, for every number that you test with."
+    },
+    {
+      "id": "test-many",
+      "type": "command",
+      "prompt": "One Miller–Rabin test is wrong with a chance of at most $`\\frac{1}{4}`$. How many tests bring the chance down to at most $`\\frac{1}{4096}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Is it a prime?",
+      "difficulty": "intermediate",
+      "explanation": "$`4^6 = 4096`$"
+    },
+    {
+      "id": "test-roots",
+      "type": "command",
+      "prompt": "How many solutions does $`x^2 \\equiv 1 \\pmod{35}`$ have among 0 to 34?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Is it a prime?",
+      "difficulty": "advanced",
+      "explanation": "Two modulo 5 and two modulo 7, so $`2 \\cdot 2`$. They're 1, 6, 29 and 34."
+    },
+    {
+      "id": "root-order",
+      "type": "command",
+      "prompt": "What's the order of 4 modulo 7?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "entry",
+      "explanation": "4, 16, 64 leave the rests 4, 2 and 1."
+    },
+    {
+      "id": "root-smallest",
+      "type": "command",
+      "prompt": "What's the smallest primitive root modulo 17?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "2 has only the order 8, because $`2^4 = 16 \\equiv -1`$."
+    },
+    {
+      "id": "root-many",
+      "type": "command",
+      "prompt": "How many primitive roots does 19 have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(18) = 6`$"
+    },
+    {
+      "id": "root-power",
+      "type": "command",
+      "prompt": "$`g`$ is a primitive root modulo 31. What's the order of $`g^6`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{30}{\\gcd(6, 30)}`$"
+    },
+    {
+      "id": "log-small",
+      "type": "command",
+      "prompt": "$`2^x \\equiv 5 \\pmod{13}`$. What's the smallest $`x`$ from 0 up?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "entry",
+      "explanation": "2, 4, 8, 3, 6, 12, 11, 9, 5"
+    },
+    {
+      "id": "log-three",
+      "type": "command",
+      "prompt": "$`3^x \\equiv 5 \\pmod 7`$. What's the smallest $`x`$ from 0 up?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "3, 2, 6, 4, 5"
+    },
+    {
+      "id": "log-next",
+      "type": "command",
+      "prompt": "2 has the order 12 modulo 13, and $`2^4 \\equiv 3`$. What's the next exponent after 4 that gives 3?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "intermediate",
+      "explanation": "The powers repeat every 12 steps."
+    },
+    {
+      "id": "log-baby",
+      "type": "command",
+      "prompt": "There are 900 possible exponents. About how many numbers does the list of small steps in baby-step giant-step have?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Primitive roots and logarithms",
+      "difficulty": "advanced",
+      "explanation": "The square root of 900. Then there are at most about 30 big steps."
+    },
+    {
+      "id": "dh-send",
+      "type": "command",
+      "prompt": "$`p = 13`$ and $`g = 2`$. Ada's secret is 5. Which number does she send?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Diffie–Hellman",
+      "difficulty": "entry",
+      "explanation": "$`2^5 = 32 = 2 \\cdot 13 + 6`$"
+    },
+    {
+      "id": "dh-key",
+      "type": "command",
+      "prompt": "$`p = 13`$. Ada gets the number 8 from Ben, and her secret is 5. What's the key?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Diffie–Hellman",
+      "difficulty": "intermediate",
+      "explanation": "$`8^2 = 64 \\equiv -1`$, so $`8^4 \\equiv 1`$ and $`8^5 \\equiv 8`$."
+    },
+    {
+      "id": "dh-both",
+      "type": "command",
+      "prompt": "$`p = 19`$ and $`g = 2`$. The secrets are 3 and 6. What's the key?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Diffie–Hellman",
+      "difficulty": "intermediate",
+      "explanation": "It's $`2^{18}`$, and by Fermat, that's 1. A bad choice of secrets!"
+    },
+    {
+      "id": "dh-break",
+      "type": "command",
+      "prompt": "$`p = 11`$ and $`g = 2`$. Ada sends 7, Ben sends 9. What's the key?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Diffie–Hellman",
+      "difficulty": "advanced",
+      "explanation": "$`2^7 \\equiv 7`$, so Ada's secret is 7. $`9^7 = (9^5) \\cdot 81 \\equiv 1 \\cdot 4`$."
+    },
+    {
+      "id": "dh-pairs",
+      "type": "command",
+      "prompt": "Eight people each want their own key with every other one. How many keys is that?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Diffie–Hellman",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{8 \\cdot 7}{2}`$"
+    },
+    {
+      "id": "dh-middle",
+      "type": "command",
+      "prompt": "Does Diffie–Hellman alone protect you from somebody who changes the messages on their way? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Diffie–Hellman",
+      "difficulty": "entry",
+      "explanation": "Whoever sits in the middle can make one key with each side. The numbers need a signature."
+    },
+    {
+      "id": "rsa-phi",
+      "type": "command",
+      "prompt": "An RSA key has the primes 7 and 17. What's $`\\varphi(n)`$?",
+      "accept": [
+        "96"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot 16`$"
+    },
+    {
+      "id": "rsa-secret",
+      "type": "command",
+      "prompt": "The primes are 7 and 17, and $`e = 5`$. What's $`d`$, from 1 to 95?",
+      "accept": [
+        "77"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\cdot 77 = 385 = 4 \\cdot 96 + 1`$"
+    },
+    {
+      "id": "rsa-lock",
+      "type": "command",
+      "prompt": "The public key is $`n = 85`$ and $`e = 3`$. Lock the message 6.",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "entry",
+      "explanation": "$`6^3 = 216 = 2 \\cdot 85 + 46`$"
+    },
+    {
+      "id": "rsa-open",
+      "type": "command",
+      "prompt": "$`n = 33`$ and $`d = 7`$. Open the message 3.",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "intermediate",
+      "explanation": "$`3^7 = 2187 = 66 \\cdot 33 + 9`$"
+    },
+    {
+      "id": "rsa-exponent",
+      "type": "command",
+      "prompt": "The primes are 7 and 13. Is $`e = 9`$ allowed? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "RSA",
+      "difficulty": "entry",
+      "explanation": "$`\\varphi(n) = 72`$, and 9 divides that."
+    },
+    {
+      "id": "rsa-smallest",
+      "type": "command",
+      "prompt": "The primes are 7 and 11. What's the smallest $`e`$ from 2 up that you can take?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "intermediate",
+      "explanation": "It has to be coprime to $`60 = 2^2 \\cdot 3 \\cdot 5`$."
+    },
+    {
+      "id": "rsa-break",
+      "type": "command",
+      "prompt": "The public key is $`n = 65`$ and $`e = 11`$. Break it: what's $`d`$, from 1 to 47?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "advanced",
+      "explanation": "$`65 = 5 \\cdot 13`$, so $`\\varphi(n) = 48`$, and $`11 \\cdot 35 = 385 = 8 \\cdot 48 + 1`$."
+    },
+    {
+      "id": "rsa-sum",
+      "type": "command",
+      "prompt": "$`n = 187`$ and $`\\varphi(n) = 160`$. What's the larger prime?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "advanced",
+      "explanation": "$`p + q = 187 - 160 + 1 = 28`$, and $`11 \\cdot 17 = 187`$."
+    },
+    {
+      "id": "rsa-root",
+      "type": "command",
+      "prompt": "$`n`$ has 600 digits, and $`e = 3`$. The locked message is 2744. What was the message?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "intermediate",
+      "explanation": "$`14^3 = 2744`$ is less than $`n`$, so it's an ordinary third root."
+    },
+    {
+      "id": "rsa-shared",
+      "type": "command",
+      "prompt": "Two RSA keys have $`n = 323`$ and $`n = 437`$. Which prime do they share?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "intermediate",
+      "explanation": "$`\\gcd(323, 437) = 19`$"
+    },
+    {
+      "id": "rsa-product",
+      "type": "command",
+      "prompt": "With the same RSA key and $`n = 55`$, 4 locks to 9 and 5 locks to 15. What does 20 lock to?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "RSA",
+      "difficulty": "advanced",
+      "explanation": "Multiply the locked messages: $`9 \\cdot 15 = 135 = 2 \\cdot 55 + 25`$."
+    },
+    {
+      "id": "sign-make",
+      "type": "command",
+      "prompt": "$`n = 33`$ and $`d = 7`$. Sign the number 4.",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`4^7 = 16384 = 496 \\cdot 33 + 16`$"
+    },
+    {
+      "id": "sign-check",
+      "type": "command",
+      "prompt": "$`n = 85`$ and $`e = 3`$. The message is 13, the signature 4. Is it valid? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`4^3 = 64`$, and that isn't 13."
+    },
+    {
+      "id": "sign-what",
+      "type": "command",
+      "prompt": "$`n = 55`$ and $`e = 3`$. For which message is 6 a valid signature?",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "Signatures",
+      "difficulty": "entry",
+      "explanation": "$`6^3 = 216 = 3 \\cdot 55 + 51`$"
+    },
+    {
+      "id": "hash-pair",
+      "type": "command",
+      "prompt": "A hash has 32 bits. About how many tries does it take to find two messages with the same hash? Write a power of 2 or the number.",
+      "accept": [
+        "65536"
+      ],
+      "match": "math",
+      "category": "Signatures",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{2^{32}} = 2^{16}`$"
+    },
+    {
+      "id": "hash-bits",
+      "type": "command",
+      "prompt": "Two messages with the same hash should take about $`2^{160}`$ tries. How many bits does the hash need?",
+      "accept": [
+        "320"
+      ],
+      "match": "math",
+      "category": "Signatures",
+      "difficulty": "intermediate",
+      "explanation": "Only half of the bits count."
+    },
+    {
+      "id": "sq-count",
+      "type": "command",
+      "prompt": "How many of the numbers from 1 to 22 are squares modulo 23?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Squares on a clock",
+      "difficulty": "entry",
+      "explanation": "Exactly half of them."
+    },
+    {
+      "id": "sq-is",
+      "type": "command",
+      "prompt": "Is 3 a square modulo 13? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Squares on a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`4^2 = 16 \\equiv 3`$"
+    },
+    {
+      "id": "sq-minus",
+      "type": "command",
+      "prompt": "Is $`-1`$ a square modulo 29? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Squares on a clock",
+      "difficulty": "intermediate",
+      "explanation": "29 leaves the rest 1 for 4. $`12^2 = 144 = 5 \\cdot 29 - 1`$"
+    },
+    {
+      "id": "sq-root",
+      "type": "command",
+      "prompt": "$`x^2 \\equiv 6 \\pmod{19}`$. What's the smaller solution from 0 up?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Squares on a clock",
+      "difficulty": "entry",
+      "explanation": "$`25 \\equiv 6`$. The other one is 14."
+    },
+    {
+      "id": "sq-four",
+      "type": "command",
+      "prompt": "How many solutions does $`x^2 \\equiv 9 \\pmod{55}`$ have among 0 to 54?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Squares on a clock",
+      "difficulty": "advanced",
+      "explanation": "Two modulo 5 times two modulo 11."
+    },
+    {
+      "id": "sq-split",
+      "type": "command",
+      "prompt": "$`17^2 \\equiv 6^2 \\pmod{253}`$, and 253 is a product of two primes. What's the larger prime?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Squares on a clock",
+      "difficulty": "advanced",
+      "explanation": "$`17^2 - 6^2 = (17 - 6)(17 + 6) = 11 \\cdot 23`$"
+    },
+    {
+      "id": "split-fermat",
+      "type": "command",
+      "prompt": "Split 1763 with Fermat's method. What's the smaller factor?",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Splitting numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`42^2 - 1763 = 1`$, so it's $`(42 - 1)(42 + 1)`$."
+    },
+    {
+      "id": "split-gap",
+      "type": "command",
+      "prompt": "Fermat's method finds $`x = 25`$ and $`y = 4`$. Which number was split?",
+      "accept": [
+        "609"
+      ],
+      "match": "math",
+      "category": "Splitting numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`25^2 - 4^2 = 21 \\cdot 29`$"
+    },
+    {
+      "id": "split-runner",
+      "type": "command",
+      "prompt": "In Pollard's method with $`x^2 + 1`$ for the number 91, the runner is at 26. Where is it after the next step?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Splitting numbers",
+      "difficulty": "entry",
+      "explanation": "$`26^2 + 1 = 677 = 7 \\cdot 91 + 40`$"
+    },
+    {
+      "id": "split-gcd",
+      "type": "command",
+      "prompt": "Pollard's runners for 1003 are at 180 and 95. Which prime divisor do they show you?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Splitting numbers",
+      "difficulty": "intermediate",
+      "explanation": "The difference is 85, and $`\\gcd(85, 1003) = 17`$."
+    },
+    {
+      "id": "group-odd",
+      "type": "command",
+      "prompt": "Do the whole numbers with multiplication form a group? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Groups and fields",
+      "difficulty": "entry",
+      "explanation": "2 has no inverse, because a half isn't whole."
+    },
+    {
+      "id": "group-inverse",
+      "type": "command",
+      "prompt": "The clock with 20 places is a group with addition. What's the inverse of 7 there, from 0 to 19?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Groups and fields",
+      "difficulty": "entry",
+      "explanation": "$`7 + 13 = 20 \\equiv 0`$"
+    },
+    {
+      "id": "group-orders",
+      "type": "command",
+      "prompt": "A group has 18 elements. How many different orders could an element have, by Lagrange?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Groups and fields",
+      "difficulty": "intermediate",
+      "explanation": "1, 2, 3, 6, 9 and 18"
+    },
+    {
+      "id": "field-size",
+      "type": "command",
+      "prompt": "Is there a field with 49 elements? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Groups and fields",
+      "difficulty": "entry",
+      "explanation": "$`49 = 7^2`$ is a power of a prime."
+    },
+    {
+      "id": "field-size-no",
+      "type": "command",
+      "prompt": "Is there a field with 36 elements? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Groups and fields",
+      "difficulty": "entry",
+      "explanation": "36 has two different prime divisors."
+    },
+    {
+      "id": "field-add",
+      "type": "command",
+      "prompt": "In the field with 256 elements, numbers are added digit by digit in binary, with $`1 + 1 = 0`$. What's $`10 + 3`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Groups and fields",
+      "difficulty": "entry",
+      "explanation": "1010 and 0011 give 1001."
+    },
+    {
+      "id": "field-times",
+      "type": "command",
+      "prompt": "In the field with 8 elements and the modulus $`x^3 + x + 1`$, a number stands for its binary digits. What's $`5 \\cdot 2`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Groups and fields",
+      "difficulty": "advanced",
+      "explanation": "$`(x^2 + 1) \\cdot x = x^3 + x`$, and $`x^3 = x + 1`$. So $`x + 1 + x = 1`$."
+    },
+    {
+      "id": "curve-on",
+      "type": "command",
+      "prompt": "Is the point (3, 1) on the curve $`y^2 = x^3 + 2x + 2`$ modulo 17? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Curves and pieces",
+      "difficulty": "entry",
+      "explanation": "$`27 + 6 + 2 = 35 \\equiv 1`$, and $`1^2 = 1`$."
+    },
+    {
+      "id": "curve-minus",
+      "type": "command",
+      "prompt": "What's the $`y`$ of $`-P`$ for $`P = (4, 5)`$ on a curve modulo 23, from 0 to 22?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "entry",
+      "explanation": "It's the mirror image: $`-5 \\equiv 18`$."
+    },
+    {
+      "id": "curve-add",
+      "type": "command",
+      "prompt": "On $`y^2 = x^3 + 2x + 3`$ modulo 7, what's the $`x`$ of $`(2, 1) + (3, 6)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is $`\\frac{5}{1} = 5`$, and $`x = 25 - 2 - 3 = 20 \\equiv 6`$."
+    },
+    {
+      "id": "curve-key",
+      "type": "command",
+      "prompt": "On a curve where $`19P = O`$, Ada's secret is 6 and Ben's is 5. Which multiple of $`P`$ is their key, from 0 to 18?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`30P = 19P + 11P`$"
+    },
+    {
+      "id": "share-line",
+      "type": "command",
+      "prompt": "Two pieces of a secret are (1, 12) and (2, 15), on a line without a clock. What's the secret, so the value at 0?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "entry",
+      "explanation": "The slope is 3, and $`12 - 3 = 9`$."
+    },
+    {
+      "id": "share-clock",
+      "type": "command",
+      "prompt": "Two pieces of a secret are (1, 4) and (2, 10), on a line modulo 13. What's the secret, from 0 to 12?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "advanced",
+      "explanation": "The slope is 6, and $`4 - 6 = -2 \\equiv 11`$."
+    },
+    {
+      "id": "share-degree",
+      "type": "command",
+      "prompt": "Any 5 of 9 people should be able to open a lock. Which degree does the polynomial have at most?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "entry",
+      "explanation": "5 points fix a polynomial with a degree of at most 4."
+    },
+    {
+      "id": "share-groups",
+      "type": "command",
+      "prompt": "How many groups of exactly 4 people can open a \"4 of 6\" lock?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Curves and pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{6}{4}`$"
+    },
+    {
+      "id": "zero-luck",
+      "type": "command",
+      "prompt": "In the cave with two ways, somebody who doesn't know the word has a chance of $`\\frac{1}{2}`$ each round. What's the chance after 8 rounds?",
+      "accept": [
+        "1/256"
+      ],
+      "match": "math",
+      "category": "Proofs without telling",
+      "difficulty": "entry",
+      "explanation": "$`\\left(\\frac{1}{2}\\right)^8`$"
+    },
+    {
+      "id": "zero-answer",
+      "type": "command",
+      "prompt": "In Schnorr's proof, the order is 11, the secret 4 and $`r = 9`$. The question is $`c = 5`$. What's the answer $`s = r + cx`$, from 0 to 10?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Proofs without telling",
+      "difficulty": "intermediate",
+      "explanation": "$`9 + 20 = 29 = 2 \\cdot 11 + 7`$"
+    },
+    {
+      "id": "zero-twice",
+      "type": "command",
+      "prompt": "In Schnorr's proof with the order 13, the same $`r`$ was used twice. The question 2 got the answer 5, and 3 got 12. What's the secret?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Proofs without telling",
+      "difficulty": "advanced",
+      "explanation": "$`(3 - 2) \\cdot x = 12 - 5`$"
+    }
+  ]
+}

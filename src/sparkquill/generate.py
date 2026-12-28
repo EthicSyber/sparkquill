@@ -94,6 +94,7 @@ TOPICS = (
     Topic("counting", "Endless counting", "Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.", "math"),
     Topic("networks", "Endless networks", "Dots and lines with a drawing: degrees, steps, bridges, drawing in one stroke, trees, cheapest nets, shortest ways, colors, pairs, flows, and faces without crossings.", "math"),
     Topic("whole-numbers", "Endless whole numbers", "Rests, bases, gcd and lcm, whole solutions, primes and divisors, check digits, inverses, two clocks at once, huge powers, Fermat and Euler.", "math"),
+    Topic("encryption", "Endless encryption math", "Secret writing, XOR, prime tests, orders and logarithms, Diffie–Hellman, RSA, signatures, squares, splitting numbers, groups, curves and shared secrets.", "math"),
 )
 
 
@@ -9259,6 +9260,328 @@ def _whl_phi(rng: Rng) -> Made:
     return _rest_is(f"What's {_f(f'{PHI}({n})')}, the number of numbers from 1 to {n} that are coprime to {n}?", right, [n - 1, right + 2, right - 2, n - right, n // 2], why)
 
 
+CODE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+SMALL_PRIMES = (7, 11, 13, 17, 19, 23)
+RSA_PRIMES = (3, 5, 7, 11, 13)
+#: Primes for curves with numbers that are small enough to work with on paper.
+CURVE_PRIMES = (7, 11, 13, 17)
+
+
+def _as_division(x: int, n: int) -> str:
+    return f"{x // n} {DOT} {n} + {x % n}"
+
+
+def _power_rest(a: int, k: int, n: int) -> str:
+    """How to get the rest of a power, step by step."""
+    row = _cycle(a, n)[:k]
+    return f"Multiply by {a} again and again, and keep the rest for {n}: {', '.join(map(str, row))}."
+
+
+def _in_bits(v: int, size: int) -> str:
+    return f"{v:0{size}b}"
+
+
+def _enc_shift(rng: Rng) -> Made:
+    x, k = rng.int(0, 25), rng.int(2, 24)
+    right = (x + k) % 26
+    others = _without((i % 26 for i in (x - k, right + 1, right - 1, right + 2)), right)
+    why = f"{CODE_LETTERS[x]} is number {x}, if A is 0. {_f(f'{x} + {k} = {x + k}')}" + (f", and that's {right} after Z" if x + k > 25 else "") + f". Number {right} is {CODE_LETTERS[right]}."
+    return {"prompt": f"Every letter is shifted {k} places on, and after Z comes A. What does {CODE_LETTERS[x]} become?", "right": CODE_LETTERS[right], "wrong": [CODE_LETTERS[i] for i in others], "why": why}
+
+
+def _affine_key(rng: Rng) -> tuple[int, int]:
+    return rng.pick((3, 5, 7, 9, 11)), rng.int(1, 20)
+
+
+def _enc_affine(rng: Rng) -> Made:
+    (a, b), x = _affine_key(rng), rng.int(3, 25)
+    v = a * x + b
+    if v < 26:
+        return _enc_affine(rng)
+    right = v % 26
+    return _rest_is(f"A letter with the number x becomes {_f(f'({a}x + {b}) {BMOD} 26')}. Which number does {x} become?", right, [a * x % 26, v // 26, right + 1, (x + b) % 26, 26 - right], f"{_f(f'{a} {DOT} {x} + {b} = {v} = {_as_division(v, 26)}')}")
+
+
+def _enc_back(rng: Rng) -> Made:
+    (a, b), x = _affine_key(rng), rng.int(2, 25)
+    y, undo = (a * x + b) % 26, pow(a, -1, 26)
+    t = (y - b) % 26
+    return _rest_is(f"A letter with the number x becomes {_f(f'({a}x + {b}) {BMOD} 26')}. Now it's {y}. What was it before, from 0 to 25?", x, [t, undo, a * y % 26, 26 - x, x + 1], f"Take away {b}, so {t} is left modulo 26. The inverse of {a} is {undo}, and {_f(f'{undo} {DOT} {t} = {undo * t} = {_as_division(undo * t, 26)}')}.")
+
+
+def _enc_keys(rng: Rng) -> Made:
+    n = rng.int(20, 40)
+    many = sum(math.gcd(a, n) == 1 for a in range(1, n))
+    return _rest_is(f"An alphabet has {n} letters. How many keys does {_f(f'(ax + b) {BMOD} {n}')} have, if every message must open again?", many * n, [n * n, many, (n - 1) * n, many * (n - 1), many + n], f"{many} of the numbers below {n} are coprime to it, so they work as {_f('a')}. {_f('b')} can be anything: {_f(f'{many} {DOT} {n} = {many * n}')}.")
+
+
+def _enc_xor(rng: Rng) -> Made:
+    a, b = rng.int(5, 31), rng.int(3, 31)
+    c = a ^ b
+    if a == b or c == a + b:
+        return _enc_xor(rng)
+    size = max(a, b).bit_length()
+    return _rest_is(f"What's the XOR of {a} and {b}?", c, [a + b, a | b, a & b, abs(a - b), c + 1], f"In binary, that's {_in_bits(a, size)} and {_in_bits(b, size)}. The places that differ give {_in_bits(c, size)}.")
+
+
+def _enc_key(rng: Rng) -> Made:
+    m, k = rng.int(33, 63), rng.int(9, 63)
+    c = m ^ k
+    if c in (0, m) or k == m:
+        return _enc_key(rng)
+    return _rest_is(f"The message {m} was locked with XOR, and {c} came out. What was the key?", k, [m + c, abs(m - c), m | c, k + 1, k - 1], f"XOR the message and the result: {_in_bits(m, 6)} and {_in_bits(c, 6)} differ in the places of {_in_bits(k, 6)}.")
+
+
+def _enc_odd(rng: Rng) -> Made:
+    s, d = rng.int(2, 6), rng.pick((3, 5, 7, 9, 11, 13, 15))
+    n = 2 ** s * d + 1
+    return _rest_is(f"For the Miller–Rabin test of {n}, you write {_f(f'{n - 1} = 2^s {DOT} d')} with an odd {_f('d')}. What's {_f('d')}?", d, [2 * d, 4 * d, s, d + 2, (n - 1) // 2], f"Halve {n - 1} until it's odd: {_f(f'{n - 1} = 2^{s} {DOT} {d}')}.")
+
+
+def _enc_start(rng: Rng) -> Made:
+    s, d, a = rng.int(2, 5), rng.pick((3, 5, 7)), rng.int(2, 5)
+    n = 2 ** s * d + 1
+    v = a ** d
+    if v < n or math.gcd(a, n) > 1:
+        return _enc_start(rng)
+    right = v % n
+    return _rest_is(f"What does the row of the Miller–Rabin test for {n} with the number {a} start with?", right, [d, right * right % n, a ** 2 % n, n - right, right + 1], f"{_f(f'{n - 1} = 2^{s} {DOT} {d}')}, so it starts with the rest of {_f(f'{a}^{d} = {v} = {_as_division(v, n)}')}.")
+
+
+def _enc_order(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    a = rng.int(2, p - 1)
+    k = len(_cycle(a, p))
+    return _rest_is(f"What's the order of {a} modulo {p}?", k, [p - 1, k + 1, 2 * k, p, k - 1, (p - 1) // 2], f"The powers leave the rests {', '.join(map(str, _cycle(a, p)))}. The order is the first exponent that gives 1.")
+
+
+def _root_of(rng: Rng, p: int) -> int:
+    """A primitive root modulo p, one of the small ones."""
+    return rng.pick([g for g in range(2, p) if len(_cycle(g, p)) == p - 1][:3])
+
+
+def _enc_log(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    g, x = _root_of(rng, p), rng.int(3, p - 2)
+    h = pow(g, x, p)
+    return _rest_is(f"{_f(_same_rest(f'{g}^x', h, p))}. What's the smallest {_f('x')} from 0 up?", x, [x + 1, x - 1, p - 1 - x, h, x + 2], _power_rest(g, x, p))
+
+
+def _enc_send(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    g, a = _root_of(rng, p), rng.int(3, p - 2)
+    right = pow(g, a, p)
+    return _rest_is(f"In a Diffie–Hellman key exchange, {_f(f'p = {p}')} and {_f(f'g = {g}')}. Your secret is {a}. Which number do you send?", right, [g * a % p, a, p - right, right * g % p, right + 1], _power_rest(g, a, p))
+
+
+def _enc_agree(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    b, a = rng.int(2, p - 2), rng.int(3, 9)
+    if len(_cycle(b, p)) < a:
+        return _enc_agree(rng)
+    right = pow(b, a, p)
+    return _rest_is(f"In a Diffie–Hellman key exchange modulo {p}, your secret is {a}, and you get the number {b}. What's the key?", right, [a * b % p, p - right, right * b % p, a, pow(a, b, p), right + 1], f"It's {_f(f'{b}^{a}')}. {_power_rest(b, a, p)}")
+
+
+def _enc_break(rng: Rng) -> Made:
+    p = rng.pick((7, 11, 13))
+    g, a, b = _root_of(rng, p), rng.int(2, p - 2), rng.int(2, p - 2)
+    one, two, right = pow(g, a, p), pow(g, b, p), pow(g, a * b, p)
+    if one == two or right == 1:
+        return _enc_break(rng)
+    e = a * b % (p - 1)
+    why = f"The powers of {g} leave the rests {', '.join(map(str, _cycle(g, p)))}. So the secrets are {a} and {b}. {_f(f'{a} {DOT} {b} = {a * b} = {_as_division(a * b, p - 1)}')}, and number {e} in this row is {right}."
+    return _rest_is(f"You listen to a Diffie–Hellman key exchange with {_f(f'p = {p}')} and {_f(f'g = {g}')}. One side sends {one}, the other one {two}. What's the key?", right, [one * two % p, (one + two) % p, p - right, a * b % p, right + 1], why)
+
+
+def _two_primes(rng: Rng) -> tuple[int, int]:
+    i, j = rng.int(0, 4), rng.int(0, 4)
+    p, q = RSA_PRIMES[min(i, j)], RSA_PRIMES[max(i, j)]
+    return (p, q) if p < q and p * q > 20 else _two_primes(rng)
+
+
+def _enc_secret_size(rng: Rng) -> Made:
+    p, q = _two_primes(rng)
+    right = (p - 1) * (q - 1)
+    return _rest_is(f"An RSA key is made of the primes {p} and {q}. What's {_f(f'{PHI}(n)')}?", right, [p * q, p * q - 1, (p - 1) * q, p + q, right + 1], f"{_f(f'{p - 1} {DOT} {q - 1} = {right}')}")
+
+
+def _rsa_key(rng: Rng) -> tuple[int, int, int, int]:
+    """Two primes, the public exponent and the secret one."""
+    p, q = _two_primes(rng)
+    size = (p - 1) * (q - 1)
+    e = rng.pick([k for k in (3, 5, 7, 11) if math.gcd(k, size) == 1 and k < size])
+    return p, q, e, pow(e, -1, size)
+
+
+def _enc_private(rng: Rng) -> Made:
+    p, q, e, d = _rsa_key(rng)
+    size = (p - 1) * (q - 1)
+    return _rest_is(f"An RSA key is made of the primes {p} and {q}, and {_f(f'e = {e}')}. What's the secret {_f('d')}, from 1 to {size - 1}?", d, [size - d, d + 2, size - e, d - 2, p * q - d], f"{_f(f'{PHI}(n) = {p - 1} {DOT} {q - 1} = {size}')}, and {_f(f'{e} {DOT} {d} = {e * d} = {_as_division(e * d, size)}')}.")
+
+
+def _enc_lock(rng: Rng) -> Made:
+    p, q, e, _ = _rsa_key(rng)
+    n, m = p * q, rng.int(2, 9)
+    v = m ** e
+    if v < n or e > 5 or v % n in (0, 1, m):
+        return _enc_lock(rng)
+    right = v % n
+    return _rest_is(f"An RSA key has {_f(f'n = {n}')} and {_f(f'e = {e}')}. Lock the message {m}.", right, [m * e % n, n - right, v // n, right + 1, right - 1], f"{_f(f'{m}^{e} = {v} = {_as_division(v, n)}')}")
+
+
+def _enc_open(rng: Rng) -> Made:
+    p, q, e, d = _rsa_key(rng)
+    n, m = p * q, rng.int(2, 9)
+    c = m ** e % n
+    if e > 5 or m ** e < n or c in (0, 1, m) or m % p == 0:
+        return _enc_open(rng)
+    return _rest_is(f"An RSA key has {_f(f'n = {n}')} and the secret {_f(f'd = {d}')}. Open the locked message {c}.", m, [c * d % n, n - m, m + 1, m + 3, d], f"Work out {_f(f'{c}^{{{d}}}')} with squares, and keep the rest for {n}. Check it with {_f(f'e = {e}')}: {_f(f'{m}^{e} = {m ** e} = {_as_division(m ** e, n)}')}.")
+
+
+def _enc_primes(rng: Rng) -> Made:
+    primes = [p for p in range(5, 60) if _is_prime(p)]
+    p, q = rng.pick(primes), rng.pick(primes)
+    if p >= q:
+        return _enc_primes(rng)
+    n, size = p * q, (p - 1) * (q - 1)
+    return _rest_is(f"An RSA key has {_f(f'n = {n}')}, and you find out that {_f(f'{PHI}(n) = {size}')}. What's the larger prime?", q, [p, q + 2, p + q, q - 2, q + 4], f"{_f(f'p + q = {n} - {size} + 1 = {p + q}')}, and the two primes with this sum and the product {n} are {p} and {q}.")
+
+
+def _enc_signed(rng: Rng) -> Made:
+    p, q, e, _ = _rsa_key(rng)
+    n, s = p * q, rng.int(2, 12)
+    v = s ** e
+    if v < n or e > 5 or v % n in (0, 1, s):
+        return _enc_signed(rng)
+    right = v % n
+    return _rest_is(f"The public RSA key is {_f(f'n = {n}')} and {_f(f'e = {e}')}. The signature is {s}. Which message does it belong to?", right, [s, n - right, s * e % n, right + 1, right + 2], f"Check it with the public key: {_f(f'{s}^{e} = {v} = {_as_division(v, n)}')}.")
+
+
+def _enc_hash(rng: Rng) -> Made:
+    bits = 8 * rng.int(2, 64)
+    return _rest_is(f"A hash has {bits} bits. It takes about {_f('2^k')} tries to find two messages with the same hash. What's {_f('k')}?", bits // 2, [bits, bits - 1, bits // 4, 2 * bits, bits // 2 + 1], f"By the birthday paradox, it's about the root of {_f(f'2^{{{bits}}}')}. That halves the exponent.")
+
+
+def _enc_square(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    squares = sorted({x * x % p for x in range(1, p)})
+    x = rng.int(4, p - 1) if p > 7 else rng.int(3, 4)
+    right = x * x % p
+    others = rng.shuffled([a for a in range(2, p) if a not in squares])[:3]
+    if right in (1, 4, 9, 16):
+        return _enc_square(rng)
+    return {"prompt": f"Which of these numbers is a square modulo {p}?", "right": str(right), "wrong": [str(v) for v in others], "why": f"{_f(f'{x}^2 = {x * x} = {_as_division(x * x, p)}')}. The squares modulo {p} are {', '.join(map(str, squares))}."}
+
+
+def _enc_root(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    x = rng.int(2, (p - 1) // 2)
+    if x * x < p:
+        return _enc_root(rng)
+    a = x * x % p
+    return _rest_is(f"{_f(_same_rest('x^2', a, p))}. What's the smallest {_f('x')} from 0 up?", x, [p - x, a, x + 1, x - 1, p - a], f"{_f(f'{x}^2 = {x * x} = {_as_division(x * x, p)}')}. The other solution is {p - x}.")
+
+
+def _enc_split(rng: Rng) -> Made:
+    x, y = rng.int(8, 60), rng.int(1, 9)
+    n = x * x - y * y
+    if n % 2 == 0 or y > x - 5 or y * y >= 2 * x - 1:
+        return _enc_split(rng)
+    a, b = x - y, x + y
+    return _rest_is(f"Split {n} with Fermat's method. What's the smaller of the two factors?", a, [b, x, a - 2, a + 2, y], f"The first square above {n} is {_f(f'{x}^2 = {x * x}')}, and {_f(f'{x * x} - {n} = {y * y} = {y}^2')}. So it's {_f(f'({x} - {y})({x} + {y}) = {a} {DOT} {b}')}.")
+
+
+def _enc_runners(rng: Rng) -> Made:
+    primes = [p for p in range(11, 60) if _is_prime(p)]
+    p, q, k = rng.pick(primes), rng.pick(primes), rng.int(2, 9)
+    n = p * q
+    if p == q or p * k >= n - 10 or k == q:
+        return _enc_runners(rng)
+    one = rng.int(2, n - p * k - 1)
+    two = one + p * k
+    return _rest_is(f"Pollard's method splits {n}. The two runners are at {one} and {two}. Which prime divisor of {n} does that show?", p, [q, p * k, k, p + 2, p - 2], f"The difference is {_f(f'{two} - {one} = {p * k} = {k} {DOT} {p}')}, and its gcd with {n} is {p}.")
+
+
+def _enc_group(rng: Rng) -> Made:
+    n = rng.int(6, 60)
+    found = [d for d in range(1, n + 1) if n % d == 0]
+    right = len(found)
+    return _rest_is(f"A group has {n} elements. How many different sizes can its subgroups have at most, by Lagrange's theorem?", right, [n, right - 1, right + 1, right + 2, right - 2], f"The size of a subgroup divides {n}: {', '.join(map(str, found))}.")
+
+
+def _enc_field(rng: Rng) -> Made:
+    a, b = rng.int(2, 7), rng.int(2, 7)
+    v = 0
+    for k in range(3):
+        v ^= (a << k) * (b >> k & 1)
+    if v < 8:
+        return _enc_field(rng)
+    right = v
+    for k in (1, 0):
+        right ^= (11 << k) * (right >> (3 + k) & 1)
+    text, whole = (" + ".join(("1", "x", "x^2", "x^3", "x^4")[i] for i in range(4, -1, -1) if w >> i & 1) for w in (right, v))
+    names = " and ".join(f"{w} is {_f(' + '.join(('1', 'x', 'x^2')[i] for i in (2, 1, 0) if w >> i & 1))}" for w in dict.fromkeys((a, b)))
+    return _rest_is(f"In the field with 8 elements, a number stands for a polynomial, and {_f('x^3 = x + 1')}. What's {a} times {b}?", right, [a * b, v, a ^ b, a * b % 8, right + 1, right - 1], f"{names}. With {_f('1 + 1 = 0')}, the product is {_f(whole)}. Put in {_f('x^3 = x + 1')}, and {_f(text)} is left. That's {right}.")
+
+
+def _curve_with_points(rng: Rng) -> tuple[int, int, int, list[tuple[int, int]]]:
+    p, a, b = rng.pick(CURVE_PRIMES), rng.int(1, 5), rng.int(1, 6)
+    points = [(x, y) for x in range(p) for y in range(p) if (y * y - x * x * x - a * x - b) % p == 0]
+    return (p, a, b, points) if (4 * a * a * a + 27 * b * b) % p and len(points) > 3 else _curve_with_points(rng)
+
+
+def _on_curve(a: int, b: int, p: int) -> str:
+    return _f(_same_rest("y^2", f"x^3 + {a if a > 1 else ''}x + {b}", p))
+
+
+def _enc_mirror(rng: Rng) -> Made:
+    p, a, b, points = _curve_with_points(rng)
+    x, y = rng.pick(points)
+    if y == 0:
+        return _enc_mirror(rng)
+    return _rest_is(f"On the curve {_on_curve(a, b, p)}, there's the point {_f(f'P = ({x}, {y})')}. What's the second number of {_f('-P')}, from 0 to {p - 1}?", p - y, [y, x, p - x, p - y + 1, p - y - 1], f"It's the mirror image, so {_f(f'-{y} {EQUIV} {p - y}')}.")
+
+
+def _enc_curve(rng: Rng) -> Made:
+    p, a, b, points = _curve_with_points(rng)
+    (x1, y1), (x2, y2) = rng.pick(points), rng.pick(points)
+    if x1 >= x2:
+        return _enc_curve(rng)
+    m = (y2 - y1) * pow(x2 - x1, -1, p) % p
+    v = m * m - x1 - x2
+    x = v % p
+    return _rest_is(f"On the curve {_on_curve(a, b, p)}, you add {_f(f'({x1}, {y1})')} and {_f(f'({x2}, {y2})')}. What's the first number of the result, from 0 to {p - 1}?", x, [(x1 + x2) % p, m, p - x, (m * m) % p, x + 1], f"The slope is {_f(_over_text(y2 - y1, x2 - x1))}, and modulo {p}, that's {m}. {_f(f'{m}^2 - {x1} - {x2} = {v}')}" + (f", and the rest is {x}." if v != x else "."))
+
+
+def _enc_line(rng: Rng) -> Made:
+    s, m = rng.int(2, 40), rng.int(2, 12)
+    i, j = rng.int(1, 4), rng.int(2, 6)
+    if i >= j:
+        return _enc_line(rng)
+    y, z = s + m * i, s + m * j
+    return _rest_is(f"A secret is the height of a line at 0. The pieces are {_f(f'({i}, {y})')} and {_f(f'({j}, {z})')}. What's the secret?", s, [m, y - 1, s + m, s - m, s + 1], f"The slope is {_f(_over_text(f'{z} - {y}', f'{j} - {i}') + f' = {m}')}, so the height at 0 is {_f(f'{y} - {m} {DOT} {i} = {s}')}.")
+
+
+def _enc_pieces(rng: Rng) -> Made:
+    p = rng.pick(SMALL_PRIMES)
+    s, m, j = rng.int(1, p - 1), rng.int(1, p - 1), rng.int(2, 4)
+    y, z = (s + m) % p, (s + m * j) % p
+    undo = pow(j - 1, -1, p)
+    how = f"The slope is {_f(_over_text(z - y, j - 1))}" + (f", and that's {m} modulo {p}" if undo > 1 or z - y != m else "")
+    return _rest_is(f"A secret is the value of a line at 0, modulo {p}. The pieces are {_f(f'(1, {y})')} and {_f(f'({j}, {z})')}. What's the secret, from 0 to {p - 1}?", s, [m, p - s, y, (s + 1) % p, (y + m) % p], f"{how}. So the secret is {_f(f'{y} - {m} = {y - m}')}" + (f", and the rest is {s}." if y < m else "."))
+
+
+def _enc_proof(rng: Rng) -> Made:
+    q = rng.pick(SMALL_PRIMES)
+    x, r, c = rng.int(2, q - 1), rng.int(1, q - 1), rng.int(2, q - 1)
+    v = r + c * x
+    if v < q:
+        return _enc_proof(rng)
+    right = v % q
+    return _rest_is(f"In a proof without telling, the order is {q}, the secret {_f(f'x = {x}')}, and the random number {_f(f'r = {r}')}. The question is {_f(f'c = {c}')}. What's the answer {_f('s = r + cx')}, from 0 to {q - 1}?", right, [c * x % q, (r + x) % q, q - right, right + 1, (r + c) % q], f"{_f(f'{r} + {c} {DOT} {x} = {v} = {_as_division(v, q)}')}")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -10262,6 +10585,37 @@ KINDS: dict[str, Kind] = {
     "whl-check": Kind("whole-numbers", "Around the clock", "intermediate", _whl_check),
     "whl-fermat": Kind("whole-numbers", "Around the clock", "advanced", _whl_fermat),
     "whl-phi": Kind("whole-numbers", "Around the clock", "intermediate", _whl_phi),
+    "enc-shift": Kind("encryption", "Secret writing", "entry", _enc_shift, typed=False),
+    "enc-affine": Kind("encryption", "Secret writing", "entry", _enc_affine),
+    "enc-back": Kind("encryption", "Secret writing", "intermediate", _enc_back),
+    "enc-keys": Kind("encryption", "Secret writing", "intermediate", _enc_keys),
+    "enc-xor": Kind("encryption", "Secret writing", "entry", _enc_xor),
+    "enc-key": Kind("encryption", "Secret writing", "intermediate", _enc_key),
+    "enc-odd": Kind("encryption", "Primes and powers", "entry", _enc_odd),
+    "enc-start": Kind("encryption", "Primes and powers", "intermediate", _enc_start),
+    "enc-order": Kind("encryption", "Primes and powers", "entry", _enc_order),
+    "enc-log": Kind("encryption", "Primes and powers", "intermediate", _enc_log),
+    "enc-send": Kind("encryption", "Keys in public", "entry", _enc_send),
+    "enc-agree": Kind("encryption", "Keys in public", "intermediate", _enc_agree),
+    "enc-break": Kind("encryption", "Keys in public", "advanced", _enc_break),
+    "enc-secret-size": Kind("encryption", "RSA and signatures", "entry", _enc_secret_size),
+    "enc-private": Kind("encryption", "RSA and signatures", "intermediate", _enc_private),
+    "enc-lock": Kind("encryption", "RSA and signatures", "entry", _enc_lock),
+    "enc-open": Kind("encryption", "RSA and signatures", "advanced", _enc_open),
+    "enc-primes": Kind("encryption", "RSA and signatures", "advanced", _enc_primes),
+    "enc-signed": Kind("encryption", "RSA and signatures", "intermediate", _enc_signed),
+    "enc-hash": Kind("encryption", "RSA and signatures", "entry", _enc_hash),
+    "enc-square": Kind("encryption", "Squares and splitting", "intermediate", _enc_square, typed=False),
+    "enc-root": Kind("encryption", "Squares and splitting", "intermediate", _enc_root),
+    "enc-split": Kind("encryption", "Squares and splitting", "intermediate", _enc_split),
+    "enc-runners": Kind("encryption", "Squares and splitting", "intermediate", _enc_runners),
+    "enc-group": Kind("encryption", "Groups, curves and pieces", "entry", _enc_group),
+    "enc-field": Kind("encryption", "Groups, curves and pieces", "advanced", _enc_field),
+    "enc-mirror": Kind("encryption", "Groups, curves and pieces", "entry", _enc_mirror),
+    "enc-curve": Kind("encryption", "Groups, curves and pieces", "advanced", _enc_curve),
+    "enc-line": Kind("encryption", "Groups, curves and pieces", "entry", _enc_line),
+    "enc-pieces": Kind("encryption", "Groups, curves and pieces", "advanced", _enc_pieces),
+    "enc-proof": Kind("encryption", "Groups, curves and pieces", "intermediate", _enc_proof),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 
